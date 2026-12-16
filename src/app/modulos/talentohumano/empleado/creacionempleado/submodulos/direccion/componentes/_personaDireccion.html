@@ -1,0 +1,239 @@
+<div class="f-contenedor-transaccion">
+
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="col-span-12">
+            <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Direcciones</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="130" class="!text-left">Tipo</th>
+                        <th class="!text-left">Dirección</th>
+                        <th width="130" class="!text-left">Teléfono fijo</th>
+                        <th width="100" class="!text-left">Acciones</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td width="130" class="!text-left">
+                            <p-select class="w-full" appendTo="body" [options]="ltipodireccion" [ngModel]="reg.tipodireccioncdetalle" [disabled]="true"></p-select>
+                        </td>
+                        <td class="!text-left">{{reg.direccion}}</td>
+                        <td width="130" class="!text-left">{{reg.telefonofijo}}</td>
+                        <td width="100">
+                            <div class="f-table-actions">
+                                <acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="summary">
+                    <div class="f-acciones-footer" *ngIf="ins">
+                        <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+                    </div>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>
+
+<app-persona-dir-geo></app-persona-dir-geo>
+
+<p-dialog appendTo="body" header="Dirección" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center">
+    <app-alert-dialog></app-alert-dialog>
+    <form #formDialogoDir="ngForm" autocomplete="off">
+        <div class="f-dialogo" style="max-width: 700px">
+            <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="pksecdir" class="f-outputlabel required">Código</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-1">
+                        <input class="!w-full" type="text" pInputText id="pksecdir" name="pksecdir" [(ngModel)]="registro.pk.secuencia" [disabled]="true" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="tipodireccioncdetalle" class="f-outputlabel required">Tipo dirección</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-4">
+                        <p-select class="w-full" appendTo="body" id="tipodireccioncdetalle" name="tipodireccioncdetalle" [options]="ltipodireccion" [(ngModel)]="registro.tipodireccioncdetalle"
+                            required [disabled]="!editable" [filter]="true" filterBy="label"></p-select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="principal" class="f-outputlabel">Dirección principal?</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-4">
+                        <p-checkbox size="large" id="principal" name="principal" [(ngModel)]="registro.principal" [binary]="true" [disabled]="!editable"></p-checkbox>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="cpaisdir" class="f-outputlabel required">País</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-1">
+                        <input class="!w-full" id="cpaisdir" name="cpaisdir" type="text" pInputText [(ngModel)]="registro.cpais" required [readOnly]="true" />
+                    </div>
+                    <div class="col-span-12 md:col-span-5">
+                        <input class="!w-full" type="text" pInputText id="npaisdir" name="npaisdir" [(ngModel)]="registro.mdatos.npais" [disabled]="true" />
+                    </div>
+                    <div class="col-span-12 md:col-span-3">
+                        <button pButton type="button" id="lovpaisesdir" name="lovpaisesdir" (click)="mostrarLovPaises()" icon="pi pi-directions" class="p-button-rounded" *ngIf="editable">
+                        </button>
+                    </div>
+                    <app-lov-paises (eventoCliente)="fijarLovPaisesSelec($event)"></app-lov-paises>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="cprovinciadir" class="f-outputlabel required">Provincia</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-1">
+                        <input class="!w-full" id="cprovinciadir" name="cprovinciadir" type="text" pInputText [(ngModel)]="registro.cpprovincia" required [readOnly]="true" />
+                    </div>
+                    <div class="col-span-12 md:col-span-5">
+                        <input class="!w-full" type="text" pInputText id="nprovinciadir" name="nprovinciadir" [(ngModel)]="registro.mdatos.nprovincia" [disabled]="true" />
+                    </div>
+                    <div class="col-span-12 md:col-span-3">
+                        <button pButton type="button" id="lovprovinciasdir" name="lovprovinciasdir" (click)="mostrarLovProvincias()" icon="pi pi-directions" class="p-button-rounded" *ngIf="editable">
+                        </button>
+                    </div>
+                    <app-lov-provincias (eventoCliente)="fijarLovProvinciasSelec($event)"></app-lov-provincias>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="ccantondir" class="f-outputlabel required">Cantón</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-1">
+                        <input class="!w-full" id="ccantondir" name="ccantondir" type="text" pInputText [(ngModel)]="registro.ccanton" required [readOnly]="true" />
+                    </div>
+                    <div class="col-span-12 md:col-span-5">
+                        <input class="!w-full" type="text" pInputText id="ncantondir" name="ncantondir" [(ngModel)]="registro.mdatos.ncanton" [disabled]="true" />
+                    </div>
+                    <div class="col-span-12 md:col-span-3">
+                        <button pButton type="button" id="lovcantonesdir" name="lovcantonesdir" (click)="mostrarLovCantones()" icon="pi pi-directions" class="p-button-rounded" *ngIf="editable">
+                        </button>
+                    </div>
+                    <app-lov-cantones (eventoCliente)="fijarLovCantonesSelec($event)"></app-lov-cantones>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="cparroquia" class="f-outputlabel required">Parroquia</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-1">
+                        <input class="!w-full" id="cparroquia" name="cparroquia" type="text" pInputText [(ngModel)]="registro.cparroquia" required [readOnly]="true" />
+                    </div>
+                    <div class="col-span-12 md:col-span-5">
+                        <input class="!w-full" type="text" pInputText id="nparroquiadir" name="nparroquiadir" [(ngModel)]="registro.mdatos.nparroquia" [disabled]="true" />
+                    </div>
+                    <div class="col-span-12 md:col-span-3">
+                        <button pButton type="button" id="lovparroquiasdir" name="lovparroquiasdir" (click)="mostrarLovParroquias()" icon="pi pi-directions" class="p-button-rounded" *ngIf="editable">
+                        </button>
+                    </div>
+                    <app-lov-parroquias (eventoCliente)="fijarLovParroquiasSelec($event)"></app-lov-parroquias>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="cciudaddir" class="f-outputlabel required">Ciudad</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-1">
+                        <input class="!w-full" id="cciudaddir" name="cciudaddir" type="text" pInputText [(ngModel)]="registro.cciudad" required [readOnly]="true" />
+                    </div>
+                    <div class="col-span-12 md:col-span-5">
+                        <input class="!w-full" type="text" pInputText id="nciudaddir" name="nciudaddir" [(ngModel)]="registro.mdatos.nciudad" [disabled]="true" />
+                    </div>
+                    <div class="col-span-12 md:col-span-3">
+                        <button pButton type="button" id="lovciudadesdir" name="lovciudadesdir" (click)="mostrarLovCiudades()" icon="pi pi-directions" class="p-button-rounded" *ngIf="editable">
+                        </button>
+                    </div>
+                    <app-lov-ciudades (eventoCliente)="fijarLovCiudadesSelec($event)"></app-lov-ciudades>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="codpostal" class="f-outputlabel required">Código postal.</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-2">
+                        <input class="!w-full" id="codpostal" name="codpostal" type="text" minlength="4" maxlength="6" pInputText [(ngModel)]="registro.codigopostal" required [disabled]="!editable" />
+                    </div>
+                    <div class="col-span-12 md:col-span-3">
+                        <button pButton type="button" name="generarcodigo" (click)="generarcodigo()" icon="pi pi-refresh" label="GENERAR CÓDIGO" [disabled]="!editable">
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="cciudaddir" class="f-outputlabel">Localización mapa</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-6">
+                        <label class="f-outputtext">{{registro.geom}}</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-3">
+                        <button pButton type="button" name="lovmapa" (click)="mostrarLovMapa()" icon="pi pi-map-marker" class="p-button-rounded" *ngIf="editable">
+                        </button>
+                    </div>
+                    <app-lov-mapa #mapa [registroExterno]="registro" tipoCapa="POINT" sridSource="4326" (eventoMapa)="fijarLovMapa($event)"></app-lov-mapa>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="direccion" class="f-outputlabel required">Dirección</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <textarea variant="filled" class="!w-full" pTextarea id="direccion" name="direccion" [(ngModel)]="registro.direccion" required mayusculas maxlength="2000" rows="4"
+                            [disabled]="!editable"></textarea>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="refdireccion" class="f-outputlabel required">Referencia</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <textarea variant="filled" class="!w-full" pTextarea id="refdireccion" name="refdireccion" [(ngModel)]="registro.referencia" required mayusculas maxlength="200" rows="4"
+                            [disabled]="!editable"></textarea>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="telefonofijodir" class="f-outputlabel">Teléfono fijo</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-4">
+                        <p-inputMask name="telefonofijodir" [(ngModel)]="registro.telefonofijo" mask="(99)-9999-999" [disabled]="!editable"></p-inputMask>
+                    </div>
+                    <div class="col-span-12 md:col-span-2">
+                        <label for="extencion" class="f-outputlabel">Extensión</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-2">
+                        <input class="!w-full" type="text" pInputText name="extencion" maxlength="6" entero [(ngModel)]="registro.extencion" [disabled]="!editable" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="celulardir" class="f-outputlabel">Celular</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-4">
+                        <p-inputMask name="celulardir" [(ngModel)]="registro.celular" mask="9999999999" [disabled]="!editable"></p-inputMask>
+                    </div>
+                </div>
+
+            </div>
+            <footer>
+                <acciones-dialogo [formAcciones]="formDialogoDir" [componente]="componentehijo"></acciones-dialogo>
+            </footer>
+        </div>
+    </form>
+</p-dialog>

@@ -1,0 +1,390 @@
+$base-color: #5d7373;
+$base-color-dark: #505f5f;
+$base-color-light: #f2f2f2;
+
+h1, h2, h3 {
+    margin: 0;
+}
+
+.grid {
+    margin: 0 !important;
+}
+
+.text-bold {
+    font-weight: bold;
+}
+
+.page {
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+}
+
+.info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 3em;
+}
+
+.info-section {
+    display: flex;
+    align-items: flex-start;
+    gap: 22px;
+    color: $base-color-dark;
+    font-size: 3rem;
+}
+
+.img-container {
+    display: flex;
+    justify-content: center;
+
+    img {
+        cursor: pointer;
+        width: 100px;
+    }
+}
+
+.footer {
+    align-self: center;
+}
+
+.main-title {
+    color: $base-color-dark;
+    font-size: 8rem;
+}
+
+.sub-title, .footer-title {
+    font-size: 4rem;
+}
+
+.footer-title {
+    margin-bottom: 1em;
+}
+
+:host ::ng-deep .pi-credit-card::before,
+:host ::ng-deep .pi-unlock::before {
+    font-size: 3rem;
+}
+
+:host ::ng-deep .pi-dollar::before,
+:host ::ng-deep .pi-clock::before {
+    font-size: 2rem;
+}
+
+:host ::ng-deep .pi-eye::before {
+    font-size: 1.5rem;
+}
+
+:host ::ng-deep .p-selectbutton .p-button.p-highlight:hover,
+:host ::ng-deep .p-selectbutton .p-button.p-highlight {
+    background-color: $base-color-dark;
+    border-color: $base-color-dark;
+}
+
+.sim, .ingreso {
+    background-color: $base-color-light;
+    border-radius: 20px;
+    display: grid;
+    gap: 6px;
+}
+
+.sim {
+    grid-template-rows: 1fr 4fr 7fr 1fr;
+}
+
+.ingreso {
+    grid-template-rows: 1fr 7fr 1fr .25fr;
+}
+
+.filter {
+    padding: 1em;
+    div {
+        margin-top: .75em;
+    }
+    label {
+        font-size: 1.25rem;
+        color: #0f265c;
+    }
+}
+
+.filter-section {
+    display: flex;
+    flex-direction: column;
+}
+
+.header-total {
+    padding: .5em;
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: rgb(238, 235, 235);
+    background: linear-gradient(90deg, #0c864f 0%, #15966d 100%);
+    border-radius: 6px 6px 0 0;
+    margin: 0 !important;
+}
+
+.wrapper {
+    display: flex;
+    gap: 6px;
+    margin-bottom: .5em !important;
+    padding: 0 !important;
+    flex-wrap: nowrap;
+    width: 90%;
+}
+
+.wrapper-grid,
+.wrapper-grid-first {
+    display: grid;
+    gap: 6px;
+    width: 100%;
+}
+
+.wrapper-grid {
+    grid-template-rows: 1fr 1fr;
+}
+
+.section-card {
+    padding: .6em;
+    font-size: 2rem;
+    font-weight: bold;
+    border-radius: 6px 6px 6px 6px;
+    background: linear-gradient(90deg, #eef3f3 0%, #d9e3e3 100%);
+}
+
+p-checkbox {
+    font-size: 1.25rem;
+}
+
+a {
+    display: flex;
+    align-items: center;
+}
+
+a::after {
+    content: 'Hola, click y conversamos';
+    color: #eef3f3;
+    background-color: $base-color-dark;
+    font-size: 1.1rem;
+    padding: 1em;
+    border-radius: 100px 50px 50px 100px;
+}
+
+.container {
+    position: relative;
+}
+
+.item-float-rigth {
+    position: absolute;
+    top: -3;
+    right: -1;
+    cursor: pointer;
+}
+
+.product-badge {
+    border-radius: 2px;
+    padding: .25em .5rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: .3px;
+}
+
+.product-badge.status-instock {
+    background: #C8E6C9;
+    color: #256029;
+}
+
+@media screen and (max-width: 839px) {
+    :host ::ng-deep .p-dialog {
+        width: 85vw !important;
+    }
+}
+
+@media screen and (max-width: 1668px) {
+    .sim {
+        grid-template-rows: 1fr 4fr 6.5fr 1fr;
+    }
+}
+
+@media screen and (max-width: 1607px) {
+    .main-title {
+        font-size: 7rem;
+    }
+
+    .sub-title, .footer-title {
+        font-size: 3.5rem;
+    }
+
+    .info-section {
+        font-size: 2.5rem;
+    }
+
+    .header-total {
+        font-size: 2rem;
+    }
+
+    .sim {
+        grid-template-rows: 1fr 4fr 6fr 1fr;
+    }
+}
+
+@media screen and (max-width: 1225px) {
+    .main-title {
+        font-size: 6rem;
+    }
+
+    .sub-title, .footer-title {
+        font-size: 3rem;
+    }
+
+    .info-section {
+        font-size: 2rem;
+    }
+
+    .filter {
+        label {
+            font-size: 1rem;
+        }
+    }
+
+    .page {
+        grid-template-columns: 2.5fr 1fr;
+    }
+}
+
+@media screen and (max-width: 1097px) {
+    .main-title {
+        font-size: 5.5rem;
+    }
+
+    .sub-title, .footer-title {
+        font-size: 2.5rem;
+    }
+
+    .info-section {
+        font-size: 1.5rem;
+    }
+}
+
+@media screen and (max-width: 1040px) {
+    .main-title {
+        font-size: 4.5rem;
+    }
+
+    .sub-title, .footer-title {
+        font-size: 2.5rem;
+    }
+
+    .info-section {
+        font-size: 1.5rem;
+    }
+
+    .page {
+        grid-template-columns: 2fr 1fr;
+    }
+}
+
+@media screen and (max-width: 915px) {
+    .main-title {
+        font-size: 3.5rem;
+    }
+
+    .sub-title, .footer-title {
+        font-size: 2.25rem;
+    }
+
+    .info-section {
+        font-size: 1.25rem;
+    }
+
+    .page {
+        grid-template-columns: 2fr 1.25fr;
+    }
+}
+
+@media screen and (max-width: 812px) {
+    .sim {
+        grid-template-rows: 1fr 4fr 6fr 1fr;
+    }
+}
+
+@media screen and (max-width: 799px) {
+    .main-title {
+        font-size: 3rem;
+    }
+
+    .sub-title, .footer-title {
+        font-size: 2rem;
+    }
+
+    .info-section {
+        font-size: 1rem;
+    }
+
+    .page {
+        grid-template-columns: 2fr 1.5fr;
+    }
+}
+
+@media screen and (max-width: 753px) {
+    .main-title {
+        font-size: 2.5rem;
+    }
+}
+
+@media screen and (max-width: 740px) {
+    .sim {
+        grid-template-rows: 1fr 4fr 6fr 1fr;
+    }
+}
+
+@media screen and (max-width: 715px) {
+    .main-title {
+        font-size: 4rem;
+    }
+
+    .sub-title, .footer-title {
+        font-size: 2.5rem;
+    }
+
+    .info-section {
+        font-size: 1.5rem;
+    }
+
+    .filter {
+        label {
+            font-size: 1.5rem;
+        }
+    }
+
+    .page {
+        grid-template-columns: none;
+        grid-template-rows: .75fr 1.25fr;
+    }
+}
+
+@media screen and (max-width: 585px) {
+    .main-title {
+        font-size: 3.5rem;
+    }
+
+    .sub-title, .footer-title {
+        font-size: 2.25rem;
+    }
+
+    .info-section {
+        font-size: 1.25rem;
+    }
+}
+
+@media screen and (max-width: 529px) {
+    .main-title, .sub-title {
+        text-align: center;
+    }
+}
+
+@media screen and (max-width: 492px) {
+    .sim {
+        grid-template-rows: 1fr 4fr 6fr 1fr;
+    }
+}

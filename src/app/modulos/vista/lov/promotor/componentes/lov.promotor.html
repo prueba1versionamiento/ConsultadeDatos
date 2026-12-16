@@ -1,0 +1,43 @@
+<p-dialog appendTo="body" header="Lista de personas" [(visible)]="displayLov" [style]="{width: '800px'}" [draggable]="false" position="top" appendTo="body" (onShow)="activarfocus()">
+	<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+		<app-alert-dialog></app-alert-dialog>
+	</div>
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12 ">
+			<p-table [value]="lregistros" [scrollable]="true" selectionMode="single" (onRowSelect)="seleccionaRegistro($event)" dataKey="idreg" scrollHeight="475px">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Promotor</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="100" class="!text-right">CPromotor</th>
+						<th width="140" class="!text-left">Identificación</th>
+						<th class="!text-left">Nombre</th>
+					</tr>
+					<tr>
+						<th width="100" class="!text-right">
+							<p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="fpkcpromotor" placeholder="Filtro"
+									[(ngModel)]="mfiltros.pk_cpromotor" [autofocus]="activefocus" mayusculas maxlength="9" (keyup.enter)="consultar()" /></p-floatlabel>
+						</th>
+						<th width="140" class="!text-left">
+							<p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="fidentificacion" placeholder="Filtro"
+									[(ngModel)]="mfiltros.identificacion" mayusculas maxlength="15" (keyup.enter)="consultar()" /></p-floatlabel>
+						</th>
+						<th class="!text-left">
+							<p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="nombre" [(ngModel)]="mfiltros.nombre" placeholder="Filtro"
+									mayusculas maxlength="100" (keyup.enter)="consultar()" /></p-floatlabel>
+						</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr [pSelectableRow]="reg">
+						<td width="100" class="!text-right">{{reg.cpromotor}}</td>
+						<td width="140" class="!text-left">{{reg.identificacion}}</td>
+						<td class="!text-left">{{reg.nombre}}</td>
+					</tr>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</p-dialog>

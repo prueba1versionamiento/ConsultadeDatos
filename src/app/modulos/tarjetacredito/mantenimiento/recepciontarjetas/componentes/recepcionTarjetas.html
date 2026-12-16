@@ -1,0 +1,52 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="mostrargrabar"></acciones-cabecera>
+    </div>
+
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 col-span-12 gap-1 mb-1 border border-1">
+        <div class="col-span-12 md:col-span-3">
+            <label for="fcargaarchivotarjeta" class="f-outputlabel required">Fecha en la que cargo el archivo de credencial</label>
+        </div>
+        <div class="col-span-12 md:col-span-3">
+            <p-datepicker  appendTo="body" name="fcargaarchivotarjeta" [(ngModel)]="mcampos.fcargaarchivotarjeta" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+                [yearRange]="anioactual-100+':'+anioactual" [dateFormat]="formatofecha" showButtonBar="true" required></p-datepicker>
+        </div>
+        <div class="col-span-12 md:col-span-3 text-center" *ngIf="!mostrargrabar">
+            <app-jasper [componente]="componentehijo" [formulario]="formFiltros" [mostrarVisorDialogo]="true" [mostrarexcel]="false" metododescargar="descargarReporte">
+            </app-jasper>
+        </div>
+    </form>
+
+    <div class="f-datacontent col-span-12">
+        <p-table [value]="lregistros" [scrollable]="true" scrollHeight="350px">
+            <ng-template pTemplate="caption">
+                <div class="text-lg font-bold">Recepción fisica de tarjeta</div>
+                <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+            </ng-template>
+            <ng-template pTemplate="header">
+                <tr>
+                    <th class="p-text-left">Persona</th>
+                    <th width="220" class="p-text-left">Nombre tarjeta</th>
+                    <th width="220" class="p-text-left">Número tarjeta</th>
+                    <th width="200" class="p-text-left">ABM</th>
+                    <th width="150" class="p-text-left">
+                        Recibe tarjeta <p-checkbox size="large" (onChange)="seleccionarTodos()" [(ngModel)]="todos" [binary]="true"></p-checkbox>
+                    </th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-reg>
+                <tr>
+                    <td class="p-text-left">{{reg.mdatos.npersona}}</td>
+                    <td width="220" class="p-text-left">{{reg.nombretarjeta}}</td>
+                    <td width="220" class="p-text-left">{{reg.numerotarjeta | ofuscarTarjeta: '4-11'}}</td>
+                    <td width="200" class="p-text-left">{{reg.mdatos.nabm}}</td>
+                    <td width="150" class="!text-center">
+                        <div class="flex justify-center">
+                            <p-checkbox size="large" [(ngModel)]="reg.recibeplastico" [binary]="true"></p-checkbox>
+                        </div>
+                    </td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </div>
+</div>

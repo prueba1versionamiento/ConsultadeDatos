@@ -1,0 +1,100 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+
+	<div class="grid grid-cols-12 col-span-12">
+		<div class="col-span-12 md:col-span-8 md:col-start-3">
+			<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+				<div class="col-span-12">
+					<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+						<div class="col-span-12 md:col-span-3">
+							<label for="fini" class="f-outputlabel">Fecha Inicio</label>
+						</div>
+						<div class="col-span-12 md:col-span-3">
+
+							<p-datepicker  appendTo="body" name="fechainicio" [(ngModel)]="fechainicio" [showTime]="true" [showSeconds]="true" [showIcon]="true" [monthNavigator]="true"
+								[yearNavigator]="true" [dateFormat]="formatofecha" showButtonBar="true" disabled></p-datepicker>
+
+						</div>
+
+						<div class="col-span-12 md:col-span-3">
+							<label for="ffin" class="f-outputlabel">Fecha Fin</label>
+						</div>
+						<div class="col-span-12 md:col-span-3">
+							<p-datepicker  appendTo="body" name="fechafin" [(ngModel)]="fechafin" [showTime]="true" [showSeconds]="true" [showIcon]="true" [monthNavigator]="true"
+								[yearNavigator]="true" [minDate]="fechainicio" [yearRange]="anioactual-100+':'+anioactual" [disabled]="!editable" [dateFormat]="formatofecha" showButtonBar="true"
+								required></p-datepicker>
+						</div>
+					</div>
+				</div>
+
+			</form>
+
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="mostrardetalleatm">
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12">
+						<label class="f-outputlabel justify-center ">DETALLE DE INGRESO EXTERNAS ATM</label>
+					</div>
+				</div>
+				<p-card :header="{{cajero.atm}}" class="col-span-12">
+					<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+						<div class="col-span-12 md:col-span-7">
+							<label for="comentario" class="f-outputlabel ">Fecha Inicio:</label>
+						</div>
+						<div class="col-span-12 md:col-span-5">
+							<label for="comentario" class="f-outputlabel ">{{cajero.fechaInicio}}</label>
+						</div>
+						<div class="col-span-12 md:col-span-7">
+							<label for="comentario" class="f-outputlabel ">Fecha Fin:</label>
+						</div>
+						<div class="col-span-12 md:col-span-5">
+							<label for="comentario" class="f-outputlabel ">{{cajero.fechaFin}}</label>
+						</div>
+						<div class="col-span-12 md:col-span-7">
+							<label for="comentario" class="f-outputlabel ">Total Registro:</label>
+						</div>
+						<div class="col-span-12 md:col-span-5">
+							<label for="comentario" class="f-outputlabel ">{{cajero.total_registros}}</label>
+						</div>
+						<div class="col-span-12 md:col-span-7">
+							<label for="comentario" class="f-outputlabel ">Monto:</label>
+						</div>
+						<div class="col-span-12 md:col-span-5">
+							<label for="comentario" class="f-outputlabel ">{{cajero.monto.toFixed(2)}}</label>
+						</div>
+						<div class="col-span-12 md:col-span-7">
+							<label for="comentario" class="f-outputlabel ">Reg. Procesados:</label>
+						</div>
+						<div class="col-span-12 md:col-span-5">
+							<label for="comentario" class="f-outputlabel ">{{cajero.registrosProcesados}}</label>
+						</div>
+						<div class="col-span-12 md:col-span-7">
+							<label for="comentario" class="f-outputlabel ">Mensaje:</label>
+						</div>
+						<div class="col-span-12 md:col-span-5">
+							<label for="comentario" class="f-outputlabel ">{{cajero.mensaje}}</label>
+						</div>
+						<div class="col-span-12" style="
+				text-align: center;
+				font-size: 14px;
+				font-weight: bold;
+				color: wheat;
+			">
+							<label style="background: #3eb952; padding: 5px" *ngIf="cajero.mensaje =='OK' && cajero.registrosProcesados==cajero.total_registros" for="comentario"
+								class="f-outputlabel ">EXITO</label>
+							<label style="background: #B71C1C;padding: 5px" *ngIf="cajero.errorInicial != undefined && cajero.registrosProcesados==0  " for="comentario"
+								class="f-outputlabel ">ERROR</label>
+							<label style="background: #a5852d;padding: 5px" *ngIf="cajero.mensaje !='OK' && cajero.registrosProcesados>0" for="comentario" class="f-outputlabel ">PROCESO
+								INCOMPLETO</label>
+						</div>
+					</div>
+				</p-card>
+
+			</div>
+
+		</div>
+	</div>
+</div>

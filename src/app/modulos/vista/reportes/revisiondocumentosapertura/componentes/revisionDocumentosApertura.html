@@ -1,0 +1,121 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+    </div>
+
+    <form #formFiltros="ngForm" class="f-filtros border border-1">
+        <div class="col-span-12 md:col-span-10 mt-4">
+            <app-lov-oper-vista (eventoOperVista)="fijarLovOperacionVistaSelec($event)" [componentePadre]="componentehijo" [buscarporcuenta]="false" [digdocumentos]="true"></app-lov-oper-vista>
+        </div>
+    </form>
+    <!-- Aprobación de Documentos: validación TVISDOCUMENTOVERIFICACION -->
+    <div class="grid grid-cols-12 gap-1 my-2" *ngIf="esModoRevision && !verificacionConsultada && registro?.csolicitud && enProcesoVerificacion">
+        <div class="col-span-12 text-center">
+            <span class="f-outputlabel">Validando verificación...</span>
+        </div>
+    </div>
+    <div class="grid grid-cols-12 gap-1 my-2" *ngIf="mostrarBotonAprobacion()">
+        <div class="col-span-12 text-center">
+            <button pButton type="button" label="Aprobación de Documentos" icon="pi pi-check-square" (click)="abrirDialogoRequisitos()" class="f-btn"></button>
+        </div>
+    </div>
+    <div class="grid grid-cols-12 gap-1 my-2" *ngIf="mostrarSeccionReemision()">
+        <div class="col-span-12 text-center">
+            <span class="text-sm text-green-700 font-semibold">Verificación completada.</span>
+        </div>
+    </div>
+    <div class="grid grid-cols-12 gap-1 my-2" *ngIf="mostrarSeccionReimpresion()">
+        <div class="col-span-12 text-center">
+            <span class="text-sm text-green-700 font-semibold">Verificación completada.</span>
+        </div>
+    </div>
+    <p-tabView>
+        <p-tabPanel header="Documentos General" [selected]="true">
+            <div *ngIf="esModoRevision && !mostrarDocumentosSegunVerificacion() && verificacionConsultada" class="f-datacontent grid grid-cols-12 gap-1">
+                <div class="col-span-12 text-center p-4 border rounded bg-yellow-50">Los documentos se habilitarán luego de completar la aprobación.</div>
+            </div>
+            <!-- Reemisión: solo Apertura (reemision=true) -->
+            <div class="f-datacontent grid grid-cols-12 gap-1" *ngIf="mostrarSeccionReemision()">
+                <div class="grid grid-cols-12 col-span-12 md:col-span-6 gap-1" *ngIf="isPersonaJuridico && consultaDocs">
+                    <app-docs-tramites class="col-span-12" #aperturaAComponent metododescargarJasper="descargarAperturaAprobacion" [firma]="false" [cdocumentotarea]="cdocumentotareaApertura"
+                        [tareaid]="registro.mdatos.idtarea" [ctarea]="ctarea" [componenteprincipal]="componentehijo" [labelReporte]="'Apertura de Cuentas Persona Jurídica'"
+                        [coperacion]="mcampos.coperacion" [reemision]="reemision" [validacionAdional]="mcampos.firmadigital" [porcentajeCompresion]="porcentajeCompresion"></app-docs-tramites>
+                </div>
+                <div class="grid grid-cols-12 col-span-12 md:col-span-6 gap-1" *ngIf="isPersonaNatural && consultaDocs">
+                    <app-docs-tramites class="col-span-12" #aperturaAComponent metododescargar="descargarAperturaAprobacion" [cdocumentotarea]="cdocumentotareaApertura"
+                        [tareaid]="registro.mdatos.idtarea" [ctarea]="ctarea" [componenteprincipal]="componentehijo" [labelReporte]="'Apertura de Cuentas Persona Natural'"
+                        [coperacion]="mcampos.coperacion" [reemision]="reemision" [validacionAdional]="mcampos.firmadigital" [porcentajeCompresion]="porcentajeCompresion"></app-docs-tramites>
+                </div>
+                <hr />
+            </div>
+            <!-- Reimpresión: solo Apertura (readOnlyDoc=true) -->
+            <div class="f-datacontent grid grid-cols-12 gap-1" *ngIf="mostrarSeccionReimpresion()">
+                <div class="grid grid-cols-12 col-span-12 md:col-span-6 gap-1" *ngIf="isPersonaJuridico">
+                    <app-docs-tramites class="col-span-12" #aperturaAComponent metododescargarJasper="descargarAperturaAprobacion" [firma]="false" [cdocumentotarea]="cdocumentotareaApertura"
+                        [tareaid]="registro.mdatos.idtarea" [ctarea]="ctarea" [componenteprincipal]="componentehijo" [labelReporte]="'Apertura de Cuentas Persona Jurídica'"
+                        [coperacion]="mcampos.coperacion" [readOnlyDoc]="true" [validacionAdional]="mcampos.firmadigital"></app-docs-tramites>
+                </div>
+                <div class="grid grid-cols-12 col-span-12 md:col-span-6 gap-1" *ngIf="isPersonaNatural">
+                    <app-docs-tramites class="col-span-12" #aperturaAComponent metododescargar="descargarAperturaAprobacion" [cdocumentotarea]="cdocumentotareaApertura"
+                        [tareaid]="registro.mdatos.idtarea" [ctarea]="ctarea" [componenteprincipal]="componentehijo" [labelReporte]="'Apertura de Cuentas Persona Natural'"
+                        [coperacion]="mcampos.coperacion" [readOnlyDoc]="true" [validacionAdional]="mcampos.firmadigital"></app-docs-tramites>
+                </div>
+                <hr />
+            </div>
+            <!-- Fallback no modo revision -->
+            <div class="f-datacontent grid grid-cols-12 gap-1" *ngIf="!esModoRevision && mostrarDocumentosSegunVerificacion()">
+                <div class="grid grid-cols-12 col-span-12 md:col-span-6 gap-1" *ngIf="isPersonaJuridico">
+                    <app-docs-tramites class="col-span-12" #aperturaAComponent metododescargarJasper="descargarAperturaAprobacion" [firma]="false" [cdocumentotarea]="cdocumentotareaApertura"
+                        [tareaid]="registro.mdatos.idtarea" [ctarea]="ctarea" [componenteprincipal]="componentehijo" [labelReporte]="'Apertura de Cuentas Persona Jurídica'"
+                        [coperacion]="mcampos.coperacion" [readOnlyDoc]="true" [validacionAdional]="mcampos.firmadigital"></app-docs-tramites>
+                </div>
+                <div class="grid grid-cols-12 col-span-12 md:col-span-6 gap-1" *ngIf="isPersonaNatural">
+                    <app-docs-tramites class="col-span-12" #aperturaAComponent metododescargar="descargarAperturaAprobacion" [cdocumentotarea]="cdocumentotareaApertura"
+                        [tareaid]="registro.mdatos.idtarea" [ctarea]="ctarea" [componenteprincipal]="componentehijo" [labelReporte]="'Apertura de Cuentas Persona Natural'"
+                        [coperacion]="mcampos.coperacion" [readOnlyDoc]="true" [validacionAdional]="mcampos.firmadigital"></app-docs-tramites>
+                </div>
+                <hr />
+            </div>
+        </p-tabPanel>
+        <p-tabPanel header="Documentos Flujo" [disabled]="!this.registro.csolicitud">
+            <app-descargar-docs-tramite></app-descargar-docs-tramite>
+        </p-tabPanel>
+    </p-tabView>
+
+    <p-dialog header="Aprobación de Documentos" [(visible)]="mostrarDialogoVerificacion" [modal]="true" [style]="{width: '700px'}" [closable]="!enProcesoGuardadoReq" appendTo="body">
+        <div class="grid grid-cols-12 gap-1">
+            <div class="col-span-12">
+                <p-table [value]="listaRequisitos" [scrollable]="true" scrollHeight="300px" dataKey="cdocumentorequisito">
+                    <ng-template pTemplate="header">
+                        <tr>
+                            <th style="width:90px" class="!text-center">
+                                <p-checkbox [(ngModel)]="seleccionarTodosReq" [binary]="true" (onChange)="toggleSeleccionTodosReq()"></p-checkbox>
+                                <span class="ml-1">Todos</span>
+                            </th>
+                            <th>Requisito</th>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-item>
+                        <tr>
+                            <td class="!text-center">
+                                <p-checkbox [(ngModel)]="item.seleccionado" [binary]="true" (onChange)="actualizarSeleccionTodosReq()"></p-checkbox>
+                            </td>
+                            <td>{{item.nombre}}</td>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="emptymessage">
+                        <tr>
+                            <td colspan="2" class="text-center">No hay requisitos disponibles</td>
+                        </tr>
+                    </ng-template>
+                </p-table>
+            </div>
+        </div>
+        <ng-template pTemplate="footer">
+            <button pButton type="button" label="Guardar" icon="pi pi-save" (click)="guardarVerificacionRequisitos()" [disabled]="enProcesoGuardadoReq || !haySeleccionRequisitos()"
+                class="f-btn"></button>
+            <button pButton type="button" label="Cancelar" icon="pi pi-times" severity="secondary" (click)="mostrarDialogoVerificacion=false" [disabled]="enProcesoGuardadoReq"
+                class="f-btn ml-2"></button>
+        </ng-template>
+    </p-dialog>
+</div>

@@ -1,0 +1,116 @@
+<div class="f-contenedor-transaccion">
+    <!-- <div class="f-acciones-cabecera col-span-12">
+        <acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+    </div> -->
+
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="col-span-12">
+            <p-table [value]="lregistros" [responsive]="true" dataKey="idreg">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Proveedores</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true" float="right">
+                        <div class="f-acciones-cab-tabla">
+                            <button type="button" pButton icon="pi pi-plus-circle" (click)="crearProveedor(false)" label="Crear proveedor natural"
+                                class="f-btn f-float-left p-button-warn mr-2"></button>
+
+                            <button type="button" pButton icon="pi pi-plus-circle" (click)="crearProveedor(true)" label="Crear proveedor jurídico" class="f-btn f-float-left p-button-warn"></button>
+                        </div>
+                    </acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th class="!text-left" width="30">Código</th>
+                        <th class="!text-left" width="40">Tipo de persona</th>
+                        <th class="!text-left" width="40">Tipo de identificación</th>
+                        <th class="!text-left" width="90">Identificación</th>
+                        <th class="!text-left" width="180">Nombre</th>
+                        <th class="!text-left" width="20">Es Proveedor</th>
+                        <th class="!text-right" width="20">Acciones</th>
+                    </tr>
+                    <tr class="f-filtros-tbl">
+                        <th>
+                            <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" pInputText name="fcordencompra" placeholder="Filtro" [(ngModel)]="mfiltrosigual.pk_cpersona"
+                                    entero maxlength="15" (keyup.enter)="consultar()" autocomplete="off" /></p-floatlabel>
+                        </th>
+                        <th>
+                            <p-select class="w-full" appendTo="body" name="ftipodepersona" [options]="ltipopersona" [(ngModel)]="mfiltrosigual.tipodepersona" (onChange)="consultar()" [filter]="true"
+                                filterBy="label" appendTo="body"></p-select>
+                        </th>
+                        <th>
+                            <p-select class="w-full" appendTo="body" name="ftipoidentif" [options]="ltipoidentificacion" [(ngModel)]="mfiltrosigual.tipoidentificacdetalle" (onChange)="consultar()"
+                                [filter]="true" filterBy="label" appendTo="body"></p-select>
+                        </th>
+                        <th>
+                            <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" pInputText placeholder="Filtro" [(ngModel)]="mfiltrosigual.identificacion" maxlength="15"
+                                    autofoco (keyup.enter)="consultar()" autocomplete="off" /></p-floatlabel>
+                        </th>
+                        <th>
+                            <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" pInputText name="fnombre" placeholder="Filtro" [(ngModel)]="mfiltros.nombre" mayusculas
+                                    maxlength="100" (keyup.enter)="consultar()" autocomplete="off" /></p-floatlabel>
+                        </th>
+                        <th></th>
+                        <th style="max-width: 90px;"></th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td>{{reg.pk.cpersona}}</td>
+                        <td>{{reg.tipodepersona=='N'? 'NATURAL':(reg.tipodepersona=='J'?'SOCIEDAD':null)}}</td>
+                        <td>{{reg.mdatos.ntipoidentificacion}}</td>
+                        <td>{{reg.identificacion}}</td>
+                        <td>{{reg.nombre}}</td>
+                        <td>
+                            <p-checkbox size="large" [ngModel]="reg.mdatos.esproveedor" [binary]="true" [disabled]="true"></p-checkbox>
+                        </td>
+
+                        <td class="!text-right">
+                            <div class="f-table-actions">
+                                <acciones-reg [componente]="componentehijo" [reg]="reg" [mostrarEliminar]="false"></acciones-reg>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="summary" *ngIf="ins">
+                    <div class="f-acciones-footer">
+                        <button type="button" pButton icon="pi pi-plus-circle" (click)="crearProveedor(false)" label="Crear proveedor natural" class="f-btn f-float-left p-button-warn mr-2"></button>
+
+                        <button type="button" pButton icon="pi pi-plus-circle" (click)="crearProveedor(true)" label="Crear proveedor jurídico" class="f-btn f-float-left p-button-warn"></button>
+                    </div>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>
+
+
+<p-dialog header="Proveedor Natural" [(visible)]="mostrarDialogoNatural" [modal]="true" position="center" [style]="{width: '98vw', height: '98vh'}" [draggable]="false" [resizable]="false"
+    styleClass="f-dialog-maximized" (onHide)="cerrarDialogoNatural()" [closeOnEscape]="false">
+    <div class="col-span-12">
+        <app-alert-dialog></app-alert-dialog>
+    </div>
+
+    <div class="col-span-12">
+        <app-proveedor-natural *ngIf="mostrarComponenteNatural"></app-proveedor-natural>
+    </div>
+
+    <footer>
+        <acciones-dialogo [componente]="componentehijo" etiquetaActualizar="Grabar" *ngIf="!estaVacio(provNatural)">
+        </acciones-dialogo>
+    </footer>
+</p-dialog>
+
+<p-dialog header="Proveedor Sociedad" [(visible)]="mostrarDialogoJuridica" [modal]="true" position="center" [style]="{width: '98vw', height: '98vh'}" [draggable]="false" [resizable]="false"
+    styleClass="f-dialog-maximized" (onHide)="cerrarDialogoSociedad()" [closeOnEscape]="false">
+    <div class="col-span-12">
+        <app-alert-dialog></app-alert-dialog>
+    </div>
+
+    <div class="col-span-12">
+        <app-proveedor-juridico *ngIf="mostrarComponenteJuridica"></app-proveedor-juridico>
+    </div>
+
+    <footer>
+        <acciones-dialogo [componente]="componentehijo" etiquetaActualizar="Grabar" *ngIf="!estaVacio(provJuridico)">
+        </acciones-dialogo>
+    </footer>
+</p-dialog>

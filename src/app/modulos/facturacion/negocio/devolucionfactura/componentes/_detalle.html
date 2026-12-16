@@ -1,0 +1,33 @@
+<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+    <div class="col-span-12">
+        <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px">
+            <ng-template pTemplate="caption">
+                <div class="text-lg font-bold">Items</div>
+            </ng-template>
+            <ng-template pTemplate="header">
+                <tr>
+                    <th class="!text-left">Producto</th>
+                    <th class="!text-left" width="90">Cantidad</th>
+                    <th class="!text-left" width="90">Subtotal</th>
+                    <th class="!text-left" width="90">Descuento</th>
+                    <th class="!text-left" width="90">Iva</th>
+                    <th class="!text-left" width="90">Ice</th>
+                    <th class="!text-left" width="90">IRBPNR</th>
+                    <th class="!text-left" width="90">Total</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-reg>
+                <tr>
+                    <td class="!text-left">{{reg.mdatos.nproducto}}</td>
+                    <td class="!text-left" width="90">{{reg.cantidad}}</td>
+                    <td class="!text-left" width="90">{{reg.subtotal | number:'1.2-2'}}</td>
+                    <td class="!text-left" width="90">{{reg.descuento | number:'1.2-2'}}</td>
+                    <td class="!text-left" width="90">{{reg.iva | number:'1.2-2'}}</td>
+                    <td class="!text-left" width="90">{{reg.ice | number:'1.2-2'}}</td>
+                    <td class="!text-left" width="90">{{reg.irbpnr | number:'1.2-2'}}</td>
+                    <td class="!text-left" width="90">{{reg.total | number:'1.2-2'}}</td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </div>
+</div>

@@ -1,0 +1,99 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+    </div>
+
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+
+
+            <div class="col-span-12 md:col-span-10 gap-2">
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 my-2">
+                    <div class="col-span-12 md:col-span-2">
+                        <label for="sucinicio" class="f-outputlabel required">Sucursal</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-1">
+                        <input class="!w-full" type="text" pInputText id="sini" name="sini" [(ngModel)]="mcampos.sucinicio" [disabled]="true" />
+                    </div>
+                    <div class="col-span-12 md:col-span-5">
+                        <p-select class="w-full" appendTo="body" id="sucinicio" name="sucinicio" [options]="lsucursales" [(ngModel)]="mcampos.sucinicio" required [disabled]="todasLasSucursales"
+                            [filter]="true" filterBy="label" (onChange)="fijarListaAgencias($event.value)"></p-select>
+                    </div>
+
+                    <div class="col-span-12 md:col-span-3 flex items-center gap-2">
+                        <p-checkbox size="large" inputId="alluser" name="alluser" [(ngModel)]="todasLasSucursales" [binary]="true" (onChange)="actualizarTodasSucursales()" />
+                        <label for="alluser" class="text-base"> Todos</label>
+                    </div>
+
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 my-2">
+                    <div class="col-span-12 md:col-span-2">
+                        <label for="ageinicio" class="f-outputlabel required">Cuenta Contable:</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-2">
+                        <input class="!w-full" type="text" pInputText id="cta" name="cta" required [(ngModel)]="mcampos.ccuentas" />
+                    </div>
+                </div>
+
+                @if(tran === 529){
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                    <div class="col-span-12 md:col-span-2">
+                        <label for="modelo" class="f-outputlabel required">Año
+                        </label>
+                    </div>
+                    <div class="col-span-12 md:col-span-2">
+                        <p-datepicker appendTo="body" [(ngModel)]="mcampos.anio" view="year" dateFormat="yy" inputId="anio" name="anio" [showIcon]="true" required></p-datepicker>
+                    </div>
+                </div>
+                }
+
+            </div>
+        </div>
+
+        @if(tran !== 529){
+        <div class="col-span-12 md:col-span-10">
+            <div class="col-span-12 mb-1">
+                <div class="title_separator f-margin-0">
+                    <i class="material-icons">info</i>
+                    <span>Fecha</span>
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 my-2 md:col-span-6">
+                <div class="col-span-12 md:col-span-2">
+                    <label for="fdesde" class="f-outputlabel required">Fecha desde:</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <p-datepicker name="fdesde" [(ngModel)]="mfiltros.finicio" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual"
+                        [dateFormat]="formatofecha" [maxDate]="mfiltros.ffin" required showButtonBar="true"  appendTo="body"></p-datepicker>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 my-2 md:col-span-6">
+                <div class="col-span-12 md:col-span-2">
+                    <label for="fnombre" class="f-outputlabel required">Fecha hasta:</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <p-datepicker name="ffin" [(ngModel)]="mfiltros.ffin" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual"
+                        [dateFormat]="formatofecha" [minDate]="mfiltros.finicio" required showButtonBar="true"  appendTo="body"></p-datepicker>
+                </div>
+            </div>
+        </div>
+        }
+    </form>
+
+    <div class="col-span-12 flex justify-center my-3">
+        <div class="w-full md:w-1/2">
+            <div class="flex justify-center">
+                <div class="col-span-2">
+                    <label class="f-outputlabel">Descargar reporte</label>
+                </div>
+                <div class="col-span-12 md:col-span-8 flex justify-end">
+                    <app-jasper #contabilidad [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporte"></app-jasper>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>

@@ -1,0 +1,160 @@
+<div class="f-contenedor-transaccion">
+	<form #formularioUsuario="ngForm" autocomplete="off">
+		<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+
+			<div class="col-span-12">
+				<div class="title_separator_bg">
+					<i class="material-icons">label_outline</i>
+					<span>Información del Funcionario</span>
+				</div>
+				<hr />
+			</div>
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+					<div class="col-span-12 md:col-span-4">
+						<label for="apellidopaterno" class="f-outputlabel">Apellido paterno</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<input class="!w-full" type="text" pInputText id="apellidopaterno" name="apellidopaterno" [(ngModel)]="natural.registro.apellidopaterno" maxlength="20" mayusculas readonly
+							autofoco [disabled]="true" />
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+					<div class="col-span-12 md:col-span-4">
+						<label for="nombre" class="f-outputlabel">Apellido materno</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<input class="!w-full" type="text" pInputText id="apellidomaterno" name="apellidomaterno" [(ngModel)]="natural.registro.apellidomaterno" maxlength="20" mayusculas readonly
+							[disabled]="true" />
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+					<div class="col-span-12 md:col-span-4">
+						<label for="nombres" class="f-outputlabel">Nombres</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<input class="!w-full" type="text" pInputText id="nombres" name="nombres" [(ngModel)]="natural.mcampos.nombres" maxlength="20" mayusculas readonly [disabled]="true" />
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+					<div class="col-span-12 md:col-span-4">
+						<label for="tipoidentificacdetalle" class="f-outputlabel">Tipo de identificación</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<p-select class="w-full" appendTo="body" id="tipoidentificacdetalle" name="tipoidentificacdetalle" [options]="detalle.componentehijo.ltipoidentificacion"
+							[(ngModel)]="detalle.registro.tipoidentificacdetalle" [disabled]="true" [filter]="true" filterBy="label"></p-select>
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+					<div class="col-span-12 md:col-span-4">
+						<label for="identificacion" class="f-outputlabel">Identificación</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<input class="!w-full" type="text" pInputText id="identificacion" name="identificacion" [(ngModel)]="detalle.registro.identificacion" maxlength="10" entero readonly
+							[disabled]="true" />
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+					<div class="col-span-12 md:col-span-4">
+						<label for="telefono" class="f-outputlabel">Teléfono</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<input class="!w-full" type="text" pInputText id="telefono" name="telefono" [(ngModel)]="direccion.registro.telefonofijo" maxlength="15" entero readonly [disabled]="true" />
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+					<div class="col-span-12 md:col-span-4">
+						<label for="celular" class="f-outputlabel">Celular</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<input class="!w-full" type="text" pInputText id="celular" name="celular" [(ngModel)]="detalle.registro.celular" maxlength="15" entero required [disabled]="!editable"
+							[disabled]="true" />
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+					<div class="col-span-12 md:col-span-4">
+						<label for="cpaisdir" class="f-outputlabel required">País</label>
+					</div>
+					<div class="col-span-12 md:col-span-1">
+						<input class="!w-full" id="cpaisdir" name="cpaisdir" type="text" pInputText [(ngModel)]="direccion.registro.cpais" required [readOnly]="true" [disabled]="true" />
+					</div>
+					<div class="col-span-12 md:col-span-6">
+						<input class="!w-full" type="text" pInputText id="npaisdir" name="npaisdir" [(ngModel)]="direccion.registro.mdatos.npais" [disabled]="true" />
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+					<div class="col-span-12 md:col-span-4">
+						<label for="cprovinciadir" class="f-outputlabel required">Provincia</label>
+					</div>
+					<div class="col-span-12 md:col-span-1">
+						<input class="!w-full" id="cprovinciadir" name="cprovinciadir" type="text" pInputText [(ngModel)]="direccion.registro.cpprovincia" required [readOnly]="true"
+							[disabled]="true" />
+					</div>
+					<div class="col-span-12 md:col-span-6">
+						<input class="!w-full" type="text" pInputText id="nprovinciadir" name="nprovinciadir" [(ngModel)]="direccion.registro.mdatos.nprovincia" [disabled]="true" />
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+					<div class="col-span-12 md:col-span-4">
+						<label for="ccantondir" class="f-outputlabel required">Cantón</label>
+					</div>
+					<div class="col-span-12 md:col-span-1">
+						<input class="!w-full" id="ccantondir" name="ccantondir" type="text" pInputText [(ngModel)]="direccion.registro.ccanton" required [readOnly]="true" [disabled]="true" />
+					</div>
+					<div class="col-span-12 md:col-span-6">
+						<input class="!w-full" type="text" pInputText id="ncantondir" name="ncantondir" [(ngModel)]="direccion.registro.mdatos.ncanton" [disabled]="true" />
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+					<div class="col-span-12 md:col-span-4">
+						<label for="cparroquia" class="f-outputlabel required">Parroquia</label>
+					</div>
+					<div class="col-span-12 md:col-span-1">
+						<input class="!w-full" id="cparroquia" name="cparroquia" type="text" pInputText [(ngModel)]="direccion.registro.cparroquia" required [readOnly]="true" [disabled]="true" />
+					</div>
+					<div class="col-span-12 md:col-span-6">
+						<input class="!w-full" type="text" pInputText id="nparroquiadir" name="nparroquiadir" [(ngModel)]="direccion.registro.mdatos.nparroquia" [disabled]="true" />
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+					<div class="col-span-12 md:col-span-4">
+						<label for="cciudaddir" class="f-outputlabel required">Ciudad</label>
+					</div>
+					<div class="col-span-12 md:col-span-1">
+						<input class="!w-full" id="cciudaddir" name="cciudaddir" type="text" pInputText [(ngModel)]="direccion.registro.cciudad" required [readOnly]="true" [disabled]="true" />
+					</div>
+					<div class="col-span-12 md:col-span-6">
+						<input class="!w-full" type="text" pInputText id="nciudaddir" name="nciudaddir" [(ngModel)]="direccion.registro.mdatos.nciudad" [disabled]="true" />
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+					<div class="col-span-12 md:col-span-4">
+						<label for="direccion" class="f-outputlabel required">Dirección</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<textarea variant="filled" class="!w-full" pTextarea name="direccion" [(ngModel)]="direccion.registro.direccion" required mayusculas maxlength="2000" rows="4"
+							[disabled]="true"></textarea>
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+					<div class="col-span-12 md:col-span-4">
+						<label for="refdireccion" class="f-outputlabel required">Referencia</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<textarea variant="filled" class="!w-full" pTextarea name="refdireccion" [(ngModel)]="direccion.registro.referencia" required mayusculas maxlength="200" rows="4"
+							[disabled]="true"></textarea>
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+					<div class="col-span-12 md:col-span-4">
+						<label for="email" class="f-outputlabel">Email corporativo</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<input class="!w-full" type="text" pInputText id="email" name="email" [(ngModel)]="detalle.registro.mdatos.emailcorporativo" maxlength="120" required [disabled]="true" />
+					</div>
+				</div>
+			</div>
+		</div>
+	</form>
+</div>
+<hr />

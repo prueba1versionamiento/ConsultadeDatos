@@ -1,0 +1,112 @@
+<div class="f-contenedor-transaccion">
+
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 border border-1" *ngIf="tran === 609">
+
+		<div class="col-span-12 gap-1 my-4">
+			<app-lov-oper-vista #LovOperVistaComponent (eventoOperVista)="fijarLovOperacionVistaSelec($event)" [componentePadre]="componentehijo"></app-lov-oper-vista>
+		</div>
+	</form>
+	<app-lov-personas #LovPersonasComponent (eventoCliente)="fijarLovPersonasSelec($event)"></app-lov-personas>
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 border border-1" *ngIf="tran==ctransaccionReimpresion || tran==ctransaccionImpresion">
+		<div class="grid grid-cols-12 col-span-12 gap-1 my-4">
+			<div class="col-span-2 md:col-span-1">
+				<p-floatlabel class="md-inputfield md-inputfield-fill">
+					<input class="!w-full" name="fpkcpersona" type="text" pInputText [(ngModel)]="rqMantenimiento.cpersona" required disabled />
+					<label>Código</label>
+				</p-floatlabel>
+			</div>
+			<div class="col-span-9 md:col-span-4">
+				<p-floatlabel class="md-inputfield md-inputfield-fill">
+					<input class="!w-full" type="text" pInputText name="fnpersona" [(ngModel)]="mcampos.npersona" required disabled />
+					<label>Nombre de Persona</label>
+				</p-floatlabel>
+			</div>
+			<div class="col-span-1 md:col-span-3">
+				<button pButton type="button" name="lovpersonas" (click)="mostrarLovPersonas()" icon="pi pi-directions" class="p-button-rounded">
+				</button>
+			</div>
+			<app-lov-personas (eventoCliente)="fijarLovPersonasSelec($event)"></app-lov-personas>
+		</div>
+	</form>
+	<form #formulario="ngForm" autocomplete="off">
+		<ng-container *ngIf="(tran==ctransaccionReimpresion || tran==ctransaccionImpresion); else elseTemplate">
+			<p-table [value]="listaCertificado" [scrollable]="true" selectionMode="single" dataKey="reg" scrollHeight="475px">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Lista Certificados</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="false" [siguiente]="false"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="150" class="!text-center">Num. Certificado</th>
+						<th width="50" class="!text-center">Posee Costo</th>
+						<th width="120" class="!text-center">Sucursal Emisión</th>
+						<th width="70" class="!text-center">Seleccione</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td width="150" class="!text-center">{{reg.pk.numerocertificado}}</td>
+						<td width="50" class="!text-center"> <i *ngIf="reg.tienecosto" class="pi pi-check"></i></td>
+						<td width="120" class="!text-center">{{reg.mdatos.nsucursal}}</td>
+						<td width="70" class="!text-center">
+							<p-radiobutton size="large" [inputId]="reg.pk.numerocertificado" name="certificado" [value]="reg" [(ngModel)]="certificadoSeleccionado" (click)="SeleccioneRegistro()"
+								[disabled]="grabo">
+							</p-radiobutton>
+						</td>
+
+					</tr>
+				</ng-template>
+			</p-table>
+		</ng-container>
+		<ng-template #elseTemplate>
+			<div class="f-datacontent grid grid-cols-12">
+				<div class="col-span-12 md:col-span-7 md:col-start-3">
+					<p-table [value]="lregistros" [scrollable]="true">
+						<ng-template pTemplate="caption">
+							<div class="text-lg font-bold">Rubros</div>
+						</ng-template>
+						<ng-template pTemplate="header">
+							<tr>
+								<th>Rubro</th>
+								<th class="!text-right">Monto</th>
+							</tr>
+						</ng-template>
+						<ng-template pTemplate="body" let-reg>
+							<tr>
+								<td>{{reg.nombre}}</td>
+								<td>
+									<p-inputgroup>
+										<p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+										<input class="!w-full" [name]="reg.nombre" pInputText [(ngModel)]="reg.monto" numero maxlength="10" style="text-align:right" [disabled]="reg.desabilitar"
+											(ngModelChange)="sumaTotal()" (keydown.enter)="calculaComision(reg.monto)" />
+									</p-inputgroup>
+								</td>
+							</tr>
+						</ng-template>
+						<ng-template pTemplate="footer">
+							<tr>
+								<td class="!text-right">TOTAL: </td>
+								<td class="!text-right">{{total | number:'1.2-2' }}</td>
+							</tr>
+						</ng-template>
+						<ng-template pTemplate="summary">
+						</ng-template>
+					</p-table>
+					<app-imprimir class="col-span-12"></app-imprimir>
+				</div>
+			</div>
+		</ng-template>
+	</form>
+	<div class="f-datacontent grid grid-cols-12 gap-1" [style.display]="grabo ? 'block' : 'none'">
+		<div class="grid grid-cols-12 col-span-8 gap-1">
+			<div class="col-span-6 md:col-span-2"> </div>
+			<div class="col-span-6 md:col-span-3">
+				<label class="f-outputlabel-left">Certificado no Adeudar:</label>
+			</div>
+			<div class="col-span-6 md:col-span-4">
+				<app-jasper #fiscal [componente]="componentehijo" [mostrarexcel]="false" metododescargar="descargarReporte">
+				</app-jasper>
+			</div>
+		</div>
+	</div>
+</div>

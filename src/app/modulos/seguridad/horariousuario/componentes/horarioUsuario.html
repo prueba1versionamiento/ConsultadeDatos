@@ -1,0 +1,141 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-2">
+				<label for="fpkdiasemana" class="f-outputlabel">Día de la semana</label>
+			</div>
+			<div class="col-span-12 md:col-span-3">
+				<p-select class="w-full" appendTo="body" id="fpkdiasemana" name="fpkdiasemana" [options]="ldiassemana" (onChange)="consultar()" [(ngModel)]="mfiltros.pk_diasemana" [filter]="true"
+					filterBy="label"></p-select>
+			</div>
+		</div>
+
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-2">
+				<label for="fpkcusuario" class="f-outputlabel">Usuario</label>
+			</div>
+			<div class="col-span-12 md:col-span-3">
+				<input class="!w-full" type="text" pInputText id="fpkcusuario" name="fpkcusuario" mayusculas [(ngModel)]="mfiltros.pk_cusuario" maxlength="20" autofoco (keyup.enter)="consultar()" />
+			</div>
+		</div>
+	</form>
+
+
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Horarios por usuario</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="100" class="!text-left">Usuario</th>
+						<th class="!text-left">Persona</th>
+						<th class="!text-left">Día de la semana</th>
+						<th class="!text-right">Hora inicio</th>
+						<th class="!text-right">Hora fin</th>
+						<th width="70" class="!text-center">Activo?</th>
+						<th width="100" class="!text-left">Acciones</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td width="100" class="!text-left">{{reg.pk.cusuario}}</td>
+						<td class="!text-left">{{reg.mdatos.npersona}}</td>
+						<td class="!text-left">{{obtenerDiaSemana(reg.pk.diasemana)}}</td>
+						<td class="!text-right">{{reg.horaini}}</td>
+						<td class="!text-right">{{reg.horafin}}</td>
+						<td width="70">
+							<div class="flex justify-center">
+								<p-checkbox size="large" [ngModel]="reg.activo" [binary]="true" [disabled]="true"></p-checkbox>
+							</div>
+						</td>
+						<td width="100">
+							<div class="f-table-actions">
+								<acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary">
+					<div class="f-acciones-footer" *ngIf="ins">
+						<button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+					</div>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>
+
+<app-lov-usuarios (eventoCliente)="fijarLovUsuariosSelec($event)"></app-lov-usuarios>
+
+<p-dialog appendTo="body" header="Horario" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" [contentStyle]="{'overflow':'visible'}">
+	<form #formDialogoHorario="ngForm" autocomplete="off">
+		<div class="f-dialogo" style="max-width: 600px">
+			<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="pkcusuario" class="f-outputlabel required">Usuario</label>
+					</div>
+					<div class="col-span-2 md:col-span-2">
+						<input class="!w-full" id="pkcusuario" name="pkcusuario" type="text" pInputText required [(ngModel)]="registro.pk.cusuario" [readOnly]="true" />
+					</div>
+					<div class="col-span-8 md:col-span-5">
+						<input class="!w-full" type="text" pInputText name="fnpersona" [(ngModel)]="registro.mdatos.npersona" [readOnly]="true" />
+					</div>
+					<div class="col-span-1 md:col-span-1">
+						<button pButton type="button" id="lovusuario" name="lovusuario" (click)="mostrarLovUsuarios()" icon="pi pi-directions" class="p-button-rounded"
+							*ngIf="!(!editable || !registro.esnuevo)">
+						</button>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="diasemana" class="f-outputlabel required">Día semana</label>
+					</div>
+					<div class="col-span-12 md:col-span-3">
+						<p-select class="w-full" appendTo="body" id="pkdiasemana" name="pkdiasemana" [options]="ldiassemana" required [disabled]="!editable || !registro.esnuevo"
+							[(ngModel)]="registro.pk.diasemana" [filter]="true" filterBy="label"></p-select>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="horaini" class="f-outputlabel required">Hora inicio</label>
+					</div>
+					<div class="col-span-12 md:col-span-2">
+						<p-inputMask id="horaini" name="horaini" [(ngModel)]="registro.horaini" required mask="99:99"></p-inputMask>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="horafin" class="f-outputlabel required">Hora fin</label>
+					</div>
+					<div class="col-span-12 md:col-span-2">
+						<p-inputMask id="horafin" name="horafin" [(ngModel)]="registro.horafin" required mask="99:99"></p-inputMask>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="estaactivo" class="f-outputlabel">Activo?</label>
+					</div>
+					<div class="col-span-12 md:col-span-3">
+						<p-checkbox size="large" name="estaactivo" [(ngModel)]="registro.activo" [binary]="true" [disabled]="!editable"></p-checkbox>
+					</div>
+				</div>
+
+			</div>
+			<footer>
+				<acciones-dialogo [formAcciones]="formDialogoHorario" [componente]="componentehijo"></acciones-dialogo>
+			</footer>
+		</div>
+	</form>
+</p-dialog>

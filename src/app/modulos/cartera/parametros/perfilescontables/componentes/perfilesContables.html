@@ -1,0 +1,29 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-1">
+				<p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="pkctipocredito" [(ngModel)]="mfiltros.pk_ctipocredito" [disabled]="true" />
+					<label>Código</label></p-floatlabel>
+			</div>
+			<div class="col-span-12 md:col-span-6">
+				<p-floatlabel class="md-inputfield md-inputfield-fill"><p-select class="w-full" appendTo="body" name="ctipocredito" [options]="ltipocredito" [(ngModel)]="mfiltros.pk_ctipocredito"
+						required (onChange)="consultar()" [filter]="true" filterBy="label"></p-select>
+					<label>Segmento</label></p-floatlabel>
+			</div>
+		</div>
+	</form>
+
+	<p-tabView>
+		<p-tabPanel header="Perfil por banda" [selected]="true">
+			<app-ran-tasa-mora></app-ran-tasa-mora>
+		</p-tabPanel>
+
+		<p-tabPanel header="Perfil por tipo de saldo">
+			<app-perfil-tiposaldo></app-perfil-tiposaldo>
+		</p-tabPanel>
+	</p-tabView>
+</div>

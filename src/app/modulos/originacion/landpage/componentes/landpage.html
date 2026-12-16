@@ -1,0 +1,189 @@
+<app-solicitud></app-solicitud>
+
+<div class="page mt-4 p-3">
+    <div class="info p-4">
+        <h1 class="main-title text-bold">Depósito a Plazo Fijo</h1>
+        <h2 class="sub-title text-bold">Inversiones con propósito</h2>
+
+        <div class="info-section">
+            <span class="pi pi-credit-card text-bold"></span>
+            <p>Recibe tus intereses de forma mensual o al vencimiento</p>
+        </div>
+        <div class="info-section">
+            <span class="pi pi-unlock text-bold"></span>
+            <p>Respaldo del Fondo de Seguro de Depósito</p>
+        </div>
+
+        <div class="footer mt-4">
+            <h2 class="footer-title">Asistente Virtual</h2>
+            <div class="img-container">
+                <a [href]="wsUrl" target="_blank" class="text-blue-600 underline hover:text-blue-800">
+                    <img src="assets/zima/icons/atencion-al-cliente.png" alt="atencion al cliente" />
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="sim p-2 pt-3" *ngIf="!mostrarIngreso">
+        <div class="grid justify-center">
+            <h2 style="color: #0f265c;">Simula tu inversión</h2>
+        </div>
+
+        <div class="filter-section">
+            <div class="filter">
+                <p-selectButton [unselectable]="true" styleClass="!w-full" style="width: 100% !important;" [options]="optionsSimulacion" (ngModelChange)="cargarDatos($event)"
+                    [(ngModel)]="tipoSimulacionSelected" optionLabel="label" optionValue="value"></p-selectButton>
+            </div>
+            <div class="filter">
+                <label for="monto" class="f-outputlabel required-opc">¿Cuánto quieres invertir?</label>
+                <p-inputgroup>
+                    <p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+                    <input class="!w-full" id="monto" name="monto" type="text" maxlength="15" numero autocomplete="off" [required]="true" style="width: 100%;" [(ngModel)]="solicitud.registro.efectivo"
+                        (ngModelChange)="montoUpdate.next($event)">
+                </p-inputgroup>
+            </div>
+            <div class="filter">
+                <label for="plazo" class="f-outputlabel required-opc">¿Cuántos días quieres mantener tu inversión?</label>
+                <p-inputgroup>
+                    <p-inputgroup-addon><i class="pi pi-clock"></i></p-inputgroup-addon>
+                    <input class="!w-full" id="plazo" name="plazo" type="text" maxlength="15" autocomplete="off" maxlength="4" entero [required]="true" style="width: 100%;"
+                        [(ngModel)]="solicitud.registro.plazo" (ngModelChange)="plazoUpdate.next($event)">
+                </p-inputgroup>
+            </div>
+        </div>
+
+        <div class="result-section">
+            <p-card styleClass="p-card-shadow">
+                <ng-template pTemplate="header">
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 header-total container">
+                        <span class="col-span-12 flex items-center justify-center">Intereses ganados</span>
+                        <span class="col-span-12 flex items-center justify-center">
+                            {{ mtotales?.int || 0 | currency }}
+                        </span>
+                        <div class="item-float-rigth" *ngIf="mtotales">
+                            <span class="pi pi-eye" (click)="mostrarTablaResultado()"></span>
+                        </div>
+                    </div>
+                </ng-template>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 body-item-card justify-center items-center">
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 shadow-6 section-card">
+                        <span class="col-span-12 flex items-center justify-center">
+                            Tasa
+                        </span>
+                        <span class="col-span-12 flex items-center justify-center">
+                            {{ '%' + (mtotales?.tasa || 0) }}
+                        </span>
+                    </div>
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 shadow-6 section-card">
+                        <span class="col-span-12 flex items-center justify-center">
+                            Total a recibir
+                        </span>
+                        <span class="col-span-12 flex items-center justify-center">
+                            {{ mtotales?.valcuo || 0 | currency }}
+                        </span>
+                    </div>
+                </div>
+            </p-card>
+        </div>
+
+        <div class="grid justify-center">
+            <button pButton type="button" label="SOLICITAR" class="p-button-rounded p-button-plain p-button-danger" (click)="ingresarDatos()" style="width: 50%; font-size: 1.5rem;"
+                [disabled]="buttonSolicitarDisabled">
+            </button>
+        </div>
+    </div>
+
+    <div class="ingreso p-4" *ngIf="mostrarIngreso">
+        <div class="grid justify-center">
+            <h2 style="color: #0f265c;">Comienza ahora</h2>
+        </div>
+
+        <form #formDatosPersonales="ngForm" autocomplete="off" class="filter-section">
+            <div class="filter mb-3">
+                <span class="p-float-label">
+                    <input class="!w-full" id="float-input" id="nombre" name="nombre" type="text" mayusculas pInputText autocomplete="off" [(ngModel)]="mcampos.primernombre" [required]="true">
+                    <label for="float-input">Nombres</label>
+                </span>
+            </div>
+            <div class="filter mb-3">
+                <span class="p-float-label">
+                    <input class="!w-full" id="float-input" id="apellidos" name="apellidos" type="text" mayusculas pInputText autocomplete="off" [(ngModel)]="mcampos.apellidopaterno"
+                        [required]="true">
+                    <label for="float-input">Apellidos</label>
+                </span>
+            </div>
+            <div class="filter mb-3">
+                <span class="p-float-label">
+                    <input class="!w-full" id="float-input" id="identificacion" name="identificacion" type="text" pInputText autocomplete="off" [(ngModel)]="mcampos.identificacion" [required]="true"
+                        maxlength="13" minlength="10">
+                    <label for="float-input">Documento de identidad</label>
+                </span>
+            </div>
+            <div class="filter mb-3">
+                <span class="p-float-label">
+                    <input class="!w-full" id="float-input" id="email" name="email" type="email" pInputText autocomplete="off" [(ngModel)]="mcampos.email" [required]="true">
+                    <label for="float-input">Email</label>
+                </span>
+            </div>
+            <div class="filter mb-3">
+                <span class="p-float-label">
+                    <input class="!w-full" id="float-input" entero id="celular" name="celular" type="text" pInputText autocomplete="off" [(ngModel)]="mcampos.celular" [required]="true" entero
+                        maxlength="10" minlength="10">
+                    <label for="float-input">Celular</label>
+                </span>
+            </div>
+            <div class="filter mb-3">
+                <span class="p-float-label">
+                    <input class="!w-full" id="float-input" entero id="promotor" name="promotor" type="text" pInputText autocomplete="off" [(ngModel)]="mcampos.promotor">
+                    <label for="float-input">Usuario promotor</label>
+                </span>
+            </div>
+            <div class="filter mb-3">
+                <p-select class="w-full" appendTo="body" [options]="lsucursales" id="sucursal" name="sucursal" [(ngModel)]="seleccionadoSucursal" optionLabel="nombre" [filter]="true" filterBy="nombre"
+                    [showClear]="true" placeholder="Seleccione una agencia" [required]="true">
+                    <ng-template pTemplate="selectedItem">
+                        <span>{{ seleccionadoSucursal.nombre }}</span>
+                    </ng-template>
+                    <ng-template let-sucursal pTemplate="item">
+                        <span>{{ sucursal.nombre }}</span>
+                    </ng-template>
+                </p-select>
+            </div>
+            <div class="filter mb-3">
+                <p-checkbox size="large" id="tercond" name="tercond" [(ngModel)]="terminosCondiciones" [binary]="true" label="He leído y acepto la política de privacidad"></p-checkbox>
+            </div>
+        </form>
+
+        <div class="grid justify-center">
+            <button pButton type="button" label="INICIAR" (click)="grabar()" class="p-button-rounded p-button-plain p-button-danger" style="width: 50%; font-size: 1.5rem;"
+                [disabled]="!ngForm?.valid || !terminosCondiciones">
+            </button>
+        </div>
+    </div>
+</div>
+
+<p-dialog appendTo="body" header="Detalle de la simulación" [(visible)]="showTablaResultado" [modal]="true" position="center" [style]="{width: '30vw'}" [contentStyle]="{'overflow':'auto'}">
+    <p-table [value]="mtable" responsiveLayout="scroll">
+        <ng-template pTemplate="caption">
+            <div class="flex items-center justify-between">
+                Tabla de amortización
+            </div>
+        </ng-template>
+        <ng-template pTemplate="header">
+            <tr>
+                <th>N°</th>
+                <th>Fecha</th>
+                <th>Valor retenido</th>
+                <th>Interés</th>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-detalle>
+            <tr>
+                <td>{{ detalle.num }}</td>
+                <td>{{ detalle.fven.substring(3) }}</td>
+                <td>{{ detalle.retenido }}</td>
+                <td><span class="product-badge status-instock">{{ detalle.int | currency }}</span></td>
+            </tr>
+        </ng-template>
+    </p-table>
+</p-dialog>

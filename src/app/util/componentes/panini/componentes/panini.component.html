@@ -1,0 +1,272 @@
+<p-fieldset legend="Captura de Cheques">
+	<div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<p-steps [model]="lpasospago" [(activeIndex)]="pasoactualpago" class=""></p-steps>
+		</div>
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="title_separator f-margin-0"></div>
+			<hr />
+		</div>
+	</div>
+
+	<div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<div class="col-span-12 "></div>
+
+			<div class="title_separator f-margin-0 col-span-9" style="height: 25px;">
+				<i class="material-icons">featured_play_list</i>
+				<span>Imagen Cheque</span>
+			</div>
+			<div class="col-span-3" *ngIf="paniniService.mostrarDialogoLoading">
+				<div class="col-span-12 img-loading-cheque"></div>
+				<span *ngIf="paniniService.msgDialogoLoading" style="margin-top: 5px;display: block;text-align: center;">{{paniniService.msgDialogoLoading}}</span>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1" style="text-align: center;">
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<button pButton type="button" label="Unir" style="margin-bottom:10px" class="f-btn blue-grey-btn" icon="ui-icon-call-merge" (click)="unirCheque()"
+						*ngIf="!unido && (chequeSeleccionado!=null && chequeSeleccionado.imganv1!=null)"> </button>
+
+					<button pButton type="button" label="Separar" style="margin-bottom:10px" class="f-btn blue-grey-btn" icon="ui-icon-swap-horiz" (click)="separarCheque()"
+						*ngIf="unido && (chequeSeleccionado!=null && chequeSeleccionado.imganv1!=null)"> </button>
+
+					<button pButton type="button" label="Girar" style="margin-bottom:10px" class="f-btn blue-grey-btn" icon="ui-icon-rotate-right" (click)="girarCheque()"
+						*ngIf="unido && (chequeSeleccionado!=null && chequeSeleccionado.imganv1!=null)"> </button>
+
+					<button pButton type="button" style="margin-bottom:10px" icon="pi pi-angle-left" (click)="chequeAnt()" *ngIf="(chequeSeleccionado!=null && chequeSeleccionado.imganv1!=null)">
+					</button>
+
+					<button pButton type="button" style="margin-bottom:10px" icon="pi pi-angle-right" (click)="chequeSig()" *ngIf="(chequeSeleccionado!=null && chequeSeleccionado.imganv1!=null)">
+					</button>
+				</div>
+			</div>
+		</div>
+
+		<div class="col-span-12 gap-1 mb-2 flex justify-center" style="height: 290px;">
+			<div [className]="classCheque" *ngIf="!unido || (giro && !lado)">
+				<img [src]="chequeSeleccionado!=null ? chequeSeleccionado.imganv1:null" class="img-thumbnail" style="min-height: 50px; max-height: 275px;" alt="Anverso" />
+			</div>
+			<div [className]="classCheque" *ngIf="!unido || (giro && lado)">
+				<img [src]="chequeSeleccionado!=null ? chequeSeleccionado.imgrev1:null" class="img-thumbnail" style="min-height: 50px; max-height: 275px;" alt="Reverso" />
+			</div>
+		</div>
+	</div>
+
+	<div class="f-datacontent grid grid-cols-12 gap-1 text-center">
+		<div class="col-span-12">
+			<p-table [value]="listaCheques" [scrollable]="true" scrollHeight="200px" sortField="docid" selectionMode="single" [(selection)]="chequeSeleccionado" dataKey="docid"
+				[metaKeySelection]="true" #tblcheques>
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Lista de cheques</div>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th>Nro. Cheque</th>
+						<th>Nro. Banco</th>
+						<th>Nro. Cuenta</th>
+						<th width="60">Pin</th>
+						<th class="!text-right">Valor</th>
+						<th width="90">Fecha Giro.</th>
+						<th width="80">Eliminar</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr [pSelectableRow]="reg">
+						<td pEditableColumn>
+							<p-cellEditor>
+								<ng-template pTemplate="input">
+									<input class="!w-full" type="text" pInputText entero required [(ngModel)]="reg.numcheque" onfocus="select()" maxlength="19" [disabled]="!editable"
+										style="width: 100% !important" (keyup)="eventoInput($event, reg, 'numcheque')">
+								</ng-template>
+								<ng-template pTemplate="output">
+									<input class="!w-full" type="text" pInputText entero required [(ngModel)]="reg.numcheque" onfocus="select()" maxlength="19" [disabled]="!editable"
+										style="width: 100% !important" (keyup)="eventoInput($event, reg, 'numcheque')">
+								</ng-template>
+							</p-cellEditor>
+						</td>
+						<td pEditableColumn>
+							<p-cellEditor>
+								<ng-template pTemplate="input">
+									<input class="!w-full" type="text" pInputText entero required [(ngModel)]="reg.numbanco" onfocus="select()" maxlength="19" [disabled]="!editable"
+										style="width: 100% !important" (keyup)="eventoInput($event, reg, 'numbanco')">
+								</ng-template>
+								<ng-template pTemplate="output">
+									<input class="!w-full" type="text" pInputText entero required [(ngModel)]="reg.numbanco" onfocus="select()" maxlength="19" [disabled]="!editable"
+										style="width: 100% !important" (keyup)="eventoInput($event, reg, 'numbanco')">
+								</ng-template>
+							</p-cellEditor>
+						</td>
+						<td pEditableColumn>
+							<p-cellEditor>
+								<ng-template pTemplate="input">
+									<input class="!w-full" type="text" pInputText entero required [(ngModel)]="reg.numcta" onfocus="select()" maxlength="19" [disabled]="!editable"
+										style="width: 100% !important" (keyup)="eventoInput($event, reg, 'numcta')">
+								</ng-template>
+								<ng-template pTemplate="output">
+									<input class="!w-full" type="text" pInputText entero required [(ngModel)]="reg.numcta" onfocus="select()" maxlength="19" [disabled]="!editable"
+										style="width: 100% !important" (keyup)="eventoInput($event, reg, 'numcta')">
+								</ng-template>
+							</p-cellEditor>
+						</td>
+						<td pEditableColumn width="60">
+							<p-cellEditor>
+								<ng-template pTemplate="input">
+									<input class="!w-full" type="text" pInputText entero required [(ngModel)]="reg.numpin" onfocus="select()" maxlength="8" [disabled]="!editable"
+										style="width: 100% !important" (keyup)="eventoInput($event, reg, 'numpin')">
+								</ng-template>
+								<ng-template pTemplate="output">
+									<input class="!w-full" type="text" pInputText entero required [(ngModel)]="reg.numpin" onfocus="select()" maxlength="8" [disabled]="!editable"
+										style="width: 100% !important" (keyup)="eventoInput($event, reg, 'numpin')">
+								</ng-template>
+							</p-cellEditor>
+						</td>
+						<td pEditableColumn>
+							<p-cellEditor>
+								<ng-template pTemplate="input">
+									<input class="!w-full" type="text" pInputText numero required [(ngModel)]="reg.monto" onfocus="select()" maxlength="19" [disabled]="!editable"
+										style="width: 100% !important" (keyup)="eventoInput($event, reg, 'monto')" (ngModelChange)="sumaTotal()">
+								</ng-template>
+								<ng-template pTemplate="output">
+									<input class="!w-full" type="text" pInputText numero required [(ngModel)]="reg.monto" onfocus="select()" maxlength="19" [disabled]="!editable"
+										style="width: 100% !important" (keyup)="eventoInput($event, reg, 'monto')" (ngModelChange)="sumaTotal()">
+								</ng-template>
+							</p-cellEditor>
+						</td>
+						<td pEditableColumn width="90">
+							<p-cellEditor>
+								<ng-template pTemplate="input">
+									<p-inputMask [(ngModel)]="reg.femision" mask="9999-99-99" (keyup)="eventoInput($event, reg, 'femision')" [disabled]="!editable"></p-inputMask>
+								</ng-template>
+								<ng-template pTemplate="output">
+									<p-inputMask [(ngModel)]="reg.femision" mask="9999-99-99" (keyup)="eventoInput($event, reg, 'femision')" [disabled]="!editable"></p-inputMask>
+								</ng-template>
+							</p-cellEditor>
+						</td>
+						<td width="80">
+							<div class="f-table-actions">
+								<button pButton type="button" (click)="eliminarCheque(reg)" icon="ui-icon-delete-forever" class="red-btn" *ngIf="editable"></button>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="footer">
+					<tr>
+						<td colspan="4" class="!text-right">Total: </td>
+						<td class="!text-right">{{montoTotal | number:'1.2-2'}}</td>
+						<td width="90"></td>
+						<td width="80"></td>
+					</tr>
+				</ng-template>
+			</p-table>
+		</div>
+
+		<div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1" [hidden]="!mostrarDialogFirmantes">
+			<div class="col-span-8 lg:col-span-9">
+				<p-fieldset legend="Firmas">
+					<div class="grid grid-cols-12 col-span-12 gap-1 mb-1" style="min-height: 100px; max-height: 300px; overflow: auto;">
+						<div class="col-span-6" *ngFor="let firmante of datosFirmas.Firmantes">
+							<div class="col-span-12 text-center" (click)="seleccionaToogle(firmante)" [ngClass]="{'f-dash-selected': existeFirmanteSeleccionado(firmante)}"
+								style="border: solid 1px #dcdcdc;background-color: #f9f5f5;">
+								<img [src]="firmante.Firmabase64" class="img-thumbnail" style="height: 180px;" alt="Firma" />
+							</div>
+						</div>
+					</div>
+				</p-fieldset>
+			</div>
+			<div class="col-span-4 lg:col-span-3">
+				<p-fieldset legend="Seleccionadas">
+					<div class="grid grid-cols-12 col-span-12 gap-1 mb-1" style="min-height: 100px; max-height: 200px; overflow: auto;">
+						<div class="col-span-12" *ngFor="let firmante of lfirmantesSeleccionados">
+							<div class="col-span-12 text-center" style="border: solid 1px #dcdcdc;background-color: #f9f5f5;">
+								<img [src]="firmante.Firmabase64" class="img-thumbnail" style="height: 60px;" alt="Firma" />
+							</div>
+						</div>
+					</div>
+				</p-fieldset>
+			</div>
+
+			<div class="col-span-12"></div>
+			<div class="col-span-12 gap-1 mb-2">
+				<p-button #btnverificarfirmas label="Verificar firmas (Ctrl+1)" icon="pi pi-check-circle" (click)="accionVerificarFirmas()" [disabled]="formDialogo!=null && !formDialogo.valid" />
+				<p-button label="Devolución (Ctrl+2)" severity="warn" con="pi pi-times-circle" (click)="accionVerificarFirmasRechazo()" />
+				<p-button label="Terminar (Ctrl+3)" severity="warn" con="pi pi-times-circle" (click)="accionVerificarFirmasCerrar()" />
+				<!-- <button type="button" class="w-full" pButton i  label="" class="f-btn p-button-warn"></button>
+
+				<button type="button" class="w-full" pButton icon="pi pi-times-circle"  label="" class="f-btn p-button-warn"></button> -->
+			</div>
+		</div>
+	</div>
+
+	<div class="col-span-12"></div>
+
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-8">
+			<button #btncapturar pButton type="button" label="Capturar" class="f-btn blue-grey-btn" icon="ui-icon-scanner" (click)="accionEscanear()"> </button>
+
+			<button #btniniproceso pButton type="button" label="Iniciar proceso" class="f-btn blue-grey-btn" icon="ui-icon-center-focus-strong" (click)="accionIniciarProceso()"></button>
+
+			<button #btndetener pButton type="button" label="Detener (Esc)" class="f-btn blue-grey-btn" icon="ui-icon-pan-tool" (click)="liberarDetenerDocs = true;">
+			</button>
+
+			<button #btnconfirmardatos pButton type="button" label="Confirmar datos" class="f-btn blue-grey-btn" icon="ui-icon-verified-user" (click)="accionConfirmarDatos()"> </button>
+
+			<button #btnevaluacion pButton type="button" label="Evaluar cheque(s)" class="f-btn blue-grey-btn" icon="ui-icon-verified-user" (click)="accionEvaluacion()">
+			</button>
+
+			<button #btnpagar pButton type="button" label="Pagar" class="f-btn ui-button-success" icon="pi pi-save" (click)="accionPagar()"> </button>
+		</div>
+
+
+		<div class="col-span-4 text-right">
+			<button pButton type="button" label="Liberar" class="f-btn blue-grey-btn f-float-right" icon="ui-icon-subdirectory-arrow-left" (click)="panLiberar()"> </button>
+
+			<button pButton type="button" label="Apagar" class="f-btn ui-button-success f-float-right" icon="ui-icon-power-settings-new" (click)="accionApagar()" *ngIf="prendido"> </button>
+
+			<button pButton type="button" label="Encender" class="f-btn ui-button-danger f-float-right" icon="ui-icon-power-settings-new" (click)="accionEncender()" *ngIf="!prendido"> </button>
+		</div>
+	</div>
+</p-fieldset>
+
+<p-dialog appendTo="body" header="CAPTURA DE CHEQUES" [(visible)]="mostrarDialogMultiCheque" [modal]="true" [closable]="false">
+	<form #formDialogo="ngForm">
+		<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-8">
+					<label class="f-outputlabel required">Cantidad Cheques:</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<input class="!w-full" type="text" pInputText id="nombre" name="nombre" [(ngModel)]="numCheques" required entero maxlength="3" autofoco (keyup.enter)="accionEscanearDialogo()" />
+				</div>
+			</div>
+		</div>
+		<footer>
+			<p-fieldset legend="Acciones">
+				<div class="col-span-12 gap-1 mb-2">
+					<button type="button" class="w-full" pButton icon="pi pi-check-circle" (click)="panEscanear()" label="Iniciar captura" class=""
+						[disabled]="formDialogo!=null && !formDialogo.valid"></button>
+					<button type="button" class="w-full" pButton icon="pi pi-times-circle" (click)="mostrarDialogMultiCheque=false" label="Cancelar" class="p-button-warn"></button>
+				</div>
+			</p-fieldset>
+		</footer>
+	</form>
+</p-dialog>
+
+
+
+
+<p-dialog appendTo="body" header="Mensaje" [(visible)]="mostrarDialogMensajes" [modal]="true" [closable]="false" [style]="{width: '400px'}">
+	<form #formDialogo="ngForm">
+		<div class="grid">
+			<div class="col-span-12">{{mensajeValidacion}}</div>
+		</div>
+		<footer>
+			<p-fieldset legend="Acciones">
+				<div class="col-span-12 gap-1 mb-2">
+					<button type="button" class="w-full" pButton icon="pi pi-check-circle" (click)="mostrarDialogMensajes=false;" autofoco label="Continuar" class="" *ngIf="procederpago"></button>
+
+					<button type="button" class="w-full" pButton icon="pi pi-times-circle" (click)="recargar(false)" autofoco label="Cerrar" class="p-button-warn" *ngIf="!procederpago"></button>
+				</div>
+			</p-fieldset>
+		</footer>
+	</form>
+</p-dialog>

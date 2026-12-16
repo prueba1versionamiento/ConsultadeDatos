@@ -1,0 +1,50 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+    </div>
+
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div class="col-span-10 md:col-span-2">
+                <label for="fcorte" class="f-outputlabel required">Fecha corte</label>
+            </div>
+            <div class="col-span-12 md:col-span-2">
+                <p-datepicker id="fcorte" name="fcorte" [(ngModel)]="mcampos.fcorte" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual"
+                    [dateFormat]="formatofecha" required></p-datepicker>
+            </div>
+        </div>
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div class="col-span-12 md:col-span-2">
+                <label for="csucursal" class="f-outputlabel">Sucursal</label>
+            </div>
+            <div class="col-span-12 md:col-span-2">
+                <p-select class="w-full" appendTo="body" name="csucursal" [options]="lsucursales" [(ngModel)]="mcampos.csucursal" [filter]="true" filterBy="label" appendTo="body"> </p-select>
+            </div>
+        </div>
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div class="col-span-10 md:col-span-2">
+                <label for="idfunc" class="f-outputlabel">Identificación funcionario:</label>
+            </div>
+            <div class="col-span-12 md:col-span-2">
+                <input class="!w-full" type="text" pInputText name="idfunc" id="idfunc" [(ngModel)]="mcampos.idfunc" entero maxlength="10">
+            </div>
+        </div>
+    </form>
+
+    <div class="col-span-12 flex justify-center my-3">
+        <div class="!text-right">
+            <label class="f-outputlabel">Reporte Empleados Pasivos</label>
+        </div>
+        <div class="!text-left">
+            <app-jasper #funcvinculados [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReportePasivos"></app-jasper>
+        </div>
+    </div>
+    <div class="col-span-12 flex justify-center my-3">
+        <div class="!text-right">
+            <label class="f-outputlabel">Reporte Empleados Activos</label>
+        </div>
+        <div class="!text-left">
+            <app-jasper #reportesact [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporteActivos"></app-jasper>
+        </div>
+    </div>
+</div>

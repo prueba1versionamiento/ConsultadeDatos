@@ -1,0 +1,98 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+	</div>
+
+	<div class="col-span-12">
+		<p-card class="border border-surface-300 rounded-xl p-4">
+			<ng-template pTemplate="title">
+				<div class="text-center">
+					Fecha Contable del Sistema
+				</div>
+			</ng-template>
+
+			<div class="flex flex-col items-center gap-3 py-4">
+				<i class="pi pi-calendar !text-5xl text-primary"></i>
+				<div class="text-4xl font-bold">
+					{{ fechacontable }}
+				</div>
+				<p-button label="Cambiar Fecha Contable" icon="pi pi-forward" severity="danger" [raised]="true" (onClick)="grabar()">
+				</p-button>
+			</div>
+			<div class="col-span-12 mt-2">
+				<p-message severity="warn" styleClass="!border !border-blue-200 rounded-lg mb-0">
+					<div class="flex flex-col">
+						<span class="font-semibold">
+							Advertencia: La ejecución de este proceso avanzará la fecha contable del sistema.
+						</span>
+						<small>
+							Confirme que todos los procesos correspondientes a la fecha contable actual hayan finalizado exitosamente antes de continuar
+						</small>
+					</div>
+				</p-message>
+
+			</div>
+
+			@if(errordependencialotes){
+			<div class="col-span-12 mt-2">
+				<p-message severity="error" styleClass="!border !border-blue-200 rounded-lg mb-0">
+					<div class="flex flex-col gap-3 w-full">
+						<div>
+							Existen procesos pendientes que impiden el cambio automático de fecha.
+						</div>
+						<p-button label="Ejecutar sin validaciones" severity="danger" icon="pi pi-exclamation-triangle" (onClick)="ejecutarsinvalidaciones()">
+						</p-button>
+					</div>
+				</p-message>
+			</div>
+			}
+
+		</p-card>
+
+	</div>
+
+	<div class="grid grid-cols-12 gap-4 mt-4">
+
+		<div class="col-span-12 md:col-span-3">
+			<p-card class="border border-surface-300 rounded-xl p-4">
+				<div class="text-center">
+					<i class="pi pi-calendar text-2xl text-primary"></i>
+					<div class="mt-2 text-sm text-500">Fecha Contable</div>
+					<div class="text-2xl font-bold">{{ integerToFormatoFecha(lregistros[0]?.pk?.fcontable) }}</div>
+				</div>
+			</p-card>
+		</div>
+
+		<div class="col-span-12 md:col-span-3">
+			<p-card class="border border-surface-300 rounded-xl p-4">
+				<div class="text-center">
+					<i class="pi pi-briefcase text-2xl text-primary"></i>
+					<div class="mt-2 text-sm text-500">Fecha Trabajo</div>
+					<div class="text-2xl font-bold">{{ integerToFormatoFecha(lregistros[0]?.ftrabajo) }}</div>
+				</div>
+			</p-card>
+		</div>
+
+		<div class="col-span-12 md:col-span-3">
+			<p-card class="border border-surface-300 rounded-xl p-4">
+				<div class="text-center">
+					<i class="pi pi-arrow-left text-2xl text-primary"></i>
+					<div class="mt-2 text-sm text-500">Fecha Anterior</div>
+					<div class="text-2xl font-bold">{{ integerToFormatoFecha(lregistros[0]?.fanterior) }}</div>
+				</div>
+			</p-card>
+		</div>
+
+		<div class="col-span-12 md:col-span-3">
+			<p-card class="border border-surface-300 rounded-xl p-4">
+				<div class="text-center">
+					<i class="pi pi-arrow-right text-2xl text-primary"></i>
+					<div class="mt-2 text-sm text-500">Próxima Fecha</div>
+					<div class="text-2xl font-bold">{{ integerToFormatoFecha(lregistros[0]?.fproxima) }}</div>
+				</div>
+			</p-card>
+		</div>
+
+	</div>
+
+</div>

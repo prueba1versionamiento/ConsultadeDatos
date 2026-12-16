@@ -1,0 +1,24 @@
+<div class="f-acciones-cabecera grid grid-cols-1">
+  <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+</div>
+
+<p-tabView #tabview (onChange)="handleChange($event)" dynamic="true" cache="true" *ngIf="this.tran !== ctransaccionCuentaBasica">
+  <p-tabPanel header="Referencias financieras" [selected]="true">
+    <app-referencia-financiera></app-referencia-financiera>
+  </p-tabPanel>
+  <p-tabPanel header="Cuenta activa">
+    <app-cuenta-activa></app-cuenta-activa>
+  </p-tabPanel>
+  <p-tabPanel header="No adeudar">
+    <app-no-adeudar></app-no-adeudar>
+  </p-tabPanel>
+  <p-tabPanel header="Ser socio">
+    <app-ser-socio></app-ser-socio>
+  </p-tabPanel>
+</p-tabView>
+
+<p-tabView #tabview (onChange)="handleChange($event)" dynamic="true" cache="true" *ngIf="this.tran === ctransaccionCuentaBasica">
+  <p-tabPanel header="Cuenta Básica" [selected]="true">
+    <app-cuenta-basica></app-cuenta-basica>
+  </p-tabPanel>
+</p-tabView>

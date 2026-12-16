@@ -1,0 +1,112 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+    </div>
+
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+        <div class="grid grid-cols-12 col-span-12 md:col-span-8 md:col-start-3 gap-1">
+            <div class="col-span-12 md:col-span-3">
+                <label for="ftipocomp" class="f-outputlabel required">Tipo comprobante</label>
+            </div>
+            <div class="col-span-12 md:col-span-5">
+                <p-select class="w-full" appendTo="body" name="ftipocomp" [options]="ltipocomprobante" [(ngModel)]="mfiltrosigual.pk_ctipocomprobante" required (onChange)="consultar()" [filter]="true"
+                    filterBy="label"></p-select>
+            </div>
+        </div>
+    </form>
+</div>
+
+<div class="f-contenedor-transaccion grid grid-cols-12 ">
+    <div class="col-span-12 md:col-span-8 md:col-start-3">
+        <p-table [value]="lregistros">
+            <ng-template pTemplate="caption">
+                <div class="text-lg font-bold">Versiones</div>
+                <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+            </ng-template>
+            <ng-template pTemplate="header">
+                <tr>
+                    <th class="!text-left">Versión</th>
+                    <th class="!text-left">Archivo xsl</th>
+                    <th width="100" class="!text-center"> Acciones</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-reg>
+                <tr>
+                    <td class="!text-left">{{reg.pk.version}}</td>
+                    <td class="!text-left">{{reg.nombrexsl}}</td>
+                    <td width="100" class="!text-center">
+                        <div class="flex justify-center">
+                            <acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+                        </div>
+                    </td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="summary">
+                <div class="f-acciones-footer" *ngIf="ins">
+                    <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Agregar versión" class="f-btn f-float-left p-button-warn"></button>
+                </div>
+            </ng-template>
+        </p-table>
+    </div>
+</div>
+
+<p-dialog appendTo="body" header="Versión tipo de comprobante" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" [style]="{width: '700px'}">
+    <div class="col-span-12">
+        <app-alert-dialog></app-alert-dialog>
+    </div>
+
+    <form #formDialogo="ngForm" autocomplete="off">
+        <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="version" class="f-outputlabel required">Versión:</label>
+                </div>
+                <div class="col-span-12 md:col-span-2">
+                    <input class="!w-full" type="text" pInputText name="version" [(ngModel)]="registro.pk.version" required mayusculas maxlength="10" autofoco
+                        [readOnly]="!editable || !registro.esnuevo" />
+                </div>
+            </div>
+
+            <div class="col-span-12">
+                <div class="title_separator">
+                    <i class="material-icons">adjust</i>
+                    <span>Archivo xsl</span>
+                </div>
+                <hr />
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-6 md:col-span-4">
+                    <p-fileUpload [chooseLabel]="registro?.nombrexsl || 'Escoger archivo'" [chooseIcon]="!estaVacio(registro?.nombrexsl) ? 'pi pi-check' : 'pi pi-upload'" [auto]="true" #fileuploadXsl
+                        name="archivocomp[]" customUpload="true" (uploadHandler)="onSelectArchivoXsl($event)" mode="basic" [uploadLabel]="" maxFileSize="1000000" [auto]="true" [disabled]="!editable"
+                        class="f-float-left">
+                    </p-fileUpload>
+                    <label class="f-outputtext f-float-left" style="width: initial;">{{registro.nombrexsl}}</label>
+                </div>
+            </div>
+
+            <div class="col-span-12">
+                <div class="title_separator">
+                    <i class="material-icons">adjust</i>
+                    <span>Imagen de fondo</span>
+                </div>
+                <hr />
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-4">
+                    <p-fileUpload [chooseLabel]="archivoFondo?.nombre || 'Escoger archivo'" [chooseIcon]="!estaVacio(archivoFondo?.nombre) ? 'pi pi-check' : 'pi pi-upload'" [auto]="true"
+                        #fileuploadFondo name="archivoimagen[]" customUpload="true" (uploadHandler)="onSelectArchivoFondo($event)" mode="basic" accept="image/*" [uploadLabel]="" maxFileSize="1000000"
+                        [auto]="true" [disabled]="!editable">
+                    </p-fileUpload>
+                </div>
+                <div class="col-span-12" *ngIf="!estaVacio(marchivosngstr['carchivoFondo']) ">
+                    <img id="archivoimagen" name="archivoimagen" [src]="'data:image/jpg;base64,'+marchivosngstr['carchivoFondo']" height="250" />
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo" etiquetaActualizar="Grabar"></acciones-dialogo>
+        </footer>
+    </form>
+</p-dialog>

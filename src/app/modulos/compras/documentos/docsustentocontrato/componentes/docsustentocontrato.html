@@ -1,0 +1,95 @@
+<div class="f-contenedor-transaccion">
+  <div class="f-acciones-cabecera col-span-12">
+    <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+  </div>
+  <form #formFiltros="ngForm" class="f-filtros grid border border-1">
+    <!-- <acciones-editar [formAcciones]="formFiltros" [componentes]="[componentehijo]" class="grid grid-cols-12 col-span-12 gap-1"></acciones-editar> -->
+    <div class="col-span-12">
+      <div class="title_separator">
+        <i class="material-icons">adjust</i>
+        <span>Información de proceso</span>
+      </div>
+      <hr />
+    </div>
+    <div class="grid grid-cols-12 col-span-12 gap-1">
+      <div class="col-span-12 md:col-span-2">
+        <label for="metodo" class="f-outputlabel required">Proveedor</label>
+      </div>
+      <div class="col-span-1 md:col-span-2">
+        <input class="!w-full" name="cproveedor" type="text" pInputText [(ngModel)]="this.mcampos.cproveedor" [readOnly]="editable" />
+      </div>
+      <div class="col-span-7 md:col-span-3">
+        <input class="!w-full" type="text" pInputText name="nproveedor" [(ngModel)]="this.mcampos.nproveedor" [readOnly]="editable" />
+      </div>
+      <div class="col-span-2 md:col-span-4">
+        <button pButton type="button" name="lovpersonas" (click)="mostrarLovProveedor()" icon="pi pi-directions" class="p-button-rounded">
+        </button>
+        <app-lov-proveedor #lovProveedor (eventoLov)="fijarLovProveedorSelec($event)"></app-lov-proveedor>
+      </div>
+    </div>
+    <div class="grid grid-cols-12 col-span-12 gap-1">
+      <app-docs-carga-transaccion [componenteprincipal]="componentehijo" [rutasDocumentos]="this.inicializarRutas()"></app-docs-carga-transaccion>
+    </div>
+  </form>
+
+
+  <form #formularioPersona="ngForm" autocomplete="off">
+    <div class="f-datacontent grid">
+      <!-- <acciones-editar [formAcciones]="formularioPersona" [componentes]="[componentehijo]" class="grid grid-cols-12 col-span-12 gap-1"></acciones-editar> -->
+      <div class="col-span-12">
+        <p-table [value]="lregistros" [scrollable]="true" scrollHeight="350px" dataKey="idreg">
+          <ng-template pTemplate="header">
+            <tr>
+              <th width="120" class="!text-left">Código Proceso</th>
+              <th width="80" class="!text-right">Módulo</th>
+              <th width="80" class="!text-right">Transacción</th>
+              <th width="80" class="!text-right">Usuario</th>
+              <th width="150" class="!text-left">Fecha Ingreso</th>
+              <th class="!text-left">Proceso</th>
+              <th width="120" class="!text-right">Estado</th>
+              <th width="80" class="!text-center">Acciones</th>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="body" let-reg>
+            <tr>
+              <td width="120" class="!text-left">{{reg.pk.coperacion}}</td>
+              <td width="80" class="!text-right">{{reg.cmodulo}}</td>
+              <td width="80" class="!text-right">{{reg.ctransaccion}}</td>
+              <td width="80" class="!text-right">{{reg.cusuarioing}}</td>
+              <td width="150" class="!text-left">{{ reg.freal | fechaentero}}</td>
+              <td class="!text-left">{{reg.mdatos.ntransaccion}}</td>
+              <td width="120" class="!text-right">{{ reg.monto | number:'1.2-2'}}</td>
+              <td width="80">
+                <div class="f-table-actions">
+                  <button type="button" pButton (click)="consultaMovimientos(reg)" icon="pi pi-search"> </button>
+                </div>
+              </td>
+            </tr>
+          </ng-template>
+        </p-table>
+      </div>
+    </div>
+  </form>
+
+
+  <!-- <p-dialog header="Webcam" [(visible)]="mostrarDialogoFotoPerfil" [modal]="true" position="center" [closable]="false">
+    <div class="f-dialogo" style="max-width: 500px">
+      <div class="f-datacontent grid">
+        <div class="grid grid-cols-12 col-span-12 gap-1">
+          <div class="col-span-12">
+            <label class="f-outputlabel required">Foto de perfil</label>
+          </div>
+          <div class="col-span-12">
+            <app-camara></app-camara>
+          </div>
+          <div class="col-span-12">
+            <span [hidden]="!camaraComponent.showVideo"><button pButton type="button" label="Aceptar foto" style="" class="f-btn" icon="fa fa-photo"
+                (click)="obtenerCamaraFotoPerfil()"></button></span>
+            <button pButton type="button" label="Cancelar" style="" class="f-btn p-button-warn" icon="fa fa-photo" (click)="cancelarCamara()"></button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </p-dialog>-->
+</div>

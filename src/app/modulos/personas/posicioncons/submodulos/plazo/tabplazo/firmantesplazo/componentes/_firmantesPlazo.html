@@ -1,0 +1,32 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-datacontent grid grid-cols-12 gap-1">
+
+		<div class="col-span-12 md:col-span-10 md:col-start-2">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="350px">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Firmantes</div>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="160" class="!text-left">Nombre</th>
+						<th width="70" class="!text-left">Y/O</th>
+						<th width="90" class="!text-right">Monto máximo</th>
+						<th width="90" class="!text-right">Orden presentación</th>
+						<th width="10"></th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td width="160" class="!text-left">{{reg.mdatos.npersona}}</td>
+						<td width="70" class="!text-left">{{reg.relacion}}</td>
+						<td width="90" class="!text-right">{{reg.montomaximo}} </td>
+						<td width="90" class="!text-right">{{reg.ordenpresentacion}} </td>
+						<td width="15"></td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary"></ng-template>
+			</p-table>
+		</div>
+
+	</div>
+</div>

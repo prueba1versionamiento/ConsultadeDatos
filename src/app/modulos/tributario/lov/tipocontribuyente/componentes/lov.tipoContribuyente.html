@@ -1,0 +1,63 @@
+<p-dialog header="Lista de tipos de contribuyentes" [(visible)]="displayLov" [breakpoints]="{'960px': '80vw', '640px': '100vw'}" [style]="{width: '75vw', 'max-width': '1000px'}" [draggable]="false"
+	position="top" appendTo="body">
+	<div class="grid grid-cols-12 gap-1 mb-1">
+		<app-alert-dialog></app-alert-dialog>
+	</div>
+
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12 p-fluid">
+			<p-table [value]="lregistros" [scrollable]="true" selectionMode="single" (onRowSelect)="seleccionaRegistro($event)" dataKey="idreg" scrollHeight="flex">
+				<ng-template pTemplate="caption">
+					<!-- <div class="text-lg font-bold">Tipo contribuyente</div> -->
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th class="!text-left">Tipo de regimen</th>
+						<th class="!text-left">Nombre</th>
+						<th width="80" class="!text-center">Obligado a llevar contabilidad?</th>
+						<th width="80" class="!text-center">Contribuyente especial?</th>
+						<th width="80" class="!text-center">Es agente de retención?</th>
+						<th width="80" class="!text-center">Es liq. compra?</th>
+					</tr>
+					<tr>
+						<th> </th>
+						<th class="!text-left">
+							<p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" pInputText name="fnombre" placeholder="Filtro" [(ngModel)]="mfiltros.nombre" autofoco
+									mayusculas (keyup.enter)="consultar()" autocomplete="off" /></p-floatlabel>
+						</th>
+						<th> </th>
+						<th> </th>
+						<th> </th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr [pSelectableRow]="reg">
+						<td class="!text-left">{{reg.mdatos.nregimen}}</td>
+						<td class="!text-left">{{reg.nombre}}</td>
+						<td>
+							<div class="flex justify-center">
+								<p-checkbox size="large" [ngModel]='reg.esobligadocontab' binary='true' disabled></p-checkbox>
+							</div>
+						</td>
+						<td>
+							<div class="flex justify-center">
+								<p-checkbox size="large" [ngModel]='reg.escontribuyenteespecial' binary='true' disabled></p-checkbox>
+							</div>
+						</td>
+						<td>
+							<div class="flex justify-center">
+								<p-checkbox size="large" [ngModel]='reg.esagenteretencion' binary='true' disabled></p-checkbox>
+							</div>
+						</td>
+						<td>
+							<div class="flex justify-center">
+								<p-checkbox size="large" [ngModel]='reg.esliqcompra' binary='true' disabled></p-checkbox>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</p-dialog>

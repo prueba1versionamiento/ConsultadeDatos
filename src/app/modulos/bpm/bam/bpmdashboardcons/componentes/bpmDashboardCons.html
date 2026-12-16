@@ -1,0 +1,147 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+
+	<form #formFiltros="ngForm" class="f-filtros grid border border-1">
+		<div class="grid grid-cols-12 gap-1 mb-2">
+			<div class="col-span-12 md:col-span-2">
+				<label for="fanio" class="f-outputlabel required">Año</label>
+			</div>
+			<div class="col-span-10 md:col-span-3">
+				<input class="!w-full" pInputText id="fanio" name="fanio" [(ngModel)]="anio" entero autofoco required maxlength="4" />
+			</div>
+			<div class="col-span-2 md:col-span-3">
+				<button type="button" class="!w-auto" pButton icon="pi pi-search" (click)="consultar()" class="p-button-rounded" label="Consultar" style="margin-left:10px">
+				</button>
+			</div>
+		</div>
+	</form>
+
+	<app-bpm-dash-tot></app-bpm-dash-tot>
+	<app-bpm-dash-pen></app-bpm-dash-pen>
+	<app-bpm-dash-fin></app-bpm-dash-fin>
+	<app-bpm-dash-tven></app-bpm-dash-tven>
+	<app-bpm-dash-tfin></app-bpm-dash-tfin>
+
+	<div class="f-datacontent">
+		<div class="grid grid-cols-12 gap-1 mb-2">
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-2">
+				<div class="col-span-8">
+					<div class="title_separator">
+						<i class="material-icons">adjust</i>
+						<span>No. Procesos creados</span>
+					</div>
+				</div>
+				<div class="col-span-4">
+					<app-jasper #reptotal [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporteTotal" clasealineacion="f-float-right"></app-jasper>
+				</div>
+			</div>
+			<hr />
+		</div>
+
+		<div class="col-span-12 md:col-span-4">
+			<p-chart type="pie" [data]="totales.pieTotPorProceso" [options]="{title: {display: true, text: 'TOTALES'}}"></p-chart>
+		</div>
+		<div class="col-span-12 md:col-span-4">
+			<p-chart type="line" [data]="totales.lineTotPorProcesoPorMes" [options]="{title: {display: true, text: 'POR MES'}}"></p-chart>
+		</div>
+		<div class="col-span-12 md:col-span-4">
+			<p-chart type="line" [data]="totales.lineTotPorMes" [options]="{title: {display: true, text: 'CONSOLIDADO POR MES'}}"></p-chart>
+		</div>
+
+
+		<div class="col-span-12">
+			<div class="title_separator">
+				<i class="material-icons">adjust</i>
+				<span>No. Procesos en curso</span>
+			</div>
+			<hr />
+		</div>
+		<div class="col-span-12 md:col-span-4">
+			<p-chart type="pie" [data]="pendientes.piePorProceso" [options]="{title: {display: true, text: 'TOTALES'}}"></p-chart>
+		</div>
+		<div class="col-span-12 md:col-span-4">
+			<p-chart type="line" [data]="pendientes.linePorProcesoPorMes" [options]="{title: {display: true, text: 'POR MES'}}"></p-chart>
+		</div>
+		<div class="col-span-12 md:col-span-4">
+			<p-chart type="line" [data]="pendientes.linePorMes" [options]="{title: {display: true, text: 'CONSOLIDADO POR MES'}}"></p-chart>
+		</div>
+
+
+		<div class="col-span-12">
+			<div class="title_separator">
+				<i class="material-icons">adjust</i>
+				<span>No. Procesos finalizados</span>
+			</div>
+			<hr />
+		</div>
+		<div class="col-span-12 md:col-span-4">
+			<p-chart type="pie" [data]="finalizados.pieTodos" [options]="{title: {display: true, text: 'TODOS'}}"></p-chart>
+		</div>
+		<div class="col-span-12 md:col-span-4">
+			<p-chart type="pie" [data]="finalizados.pieAprobados" [options]="{title: {display: true, text: 'APROBADOS'}}"></p-chart>
+		</div>
+		<div class="col-span-12 md:col-span-4">
+			<p-chart type="pie" [data]="finalizados.pieNegados" [options]="{title: {display: true, text: 'NEGADOS'}}"></p-chart>
+		</div>
+
+		<div class="col-span-12 md:col-span-4">
+			<p-chart type="line" [data]="finalizados.linePorMesTodos" [options]="{title: {display: true, text: 'TODOS POR MES'}}"></p-chart>
+		</div>
+		<div class="col-span-12 md:col-span-4">
+			<p-chart type="line" [data]="finalizados.linePorMesAprobados" [options]="{title: {display: true, text: 'APROBADOS POR MES'}}"></p-chart>
+		</div>
+		<div class="col-span-12 md:col-span-4">
+			<p-chart type="line" [data]="finalizados.linePorMesNegados" [options]="{title: {display: true, text: 'NEGADOS POR MES'}}"></p-chart>
+		</div>
+
+
+		<div class="col-span-12">
+			<div class="title_separator">
+				<i class="material-icons">adjust</i>
+				<span>No. Tareas vencidas</span>
+			</div>
+			<hr />
+		</div>
+		<div class="col-span-12 md:col-span-4">
+			<p-chart type="pie" [data]="tvencidas.piePorProceso" [options]="{title: {display: true, text: 'TOTALES'}}"></p-chart>
+		</div>
+		<div class="col-span-12 md:col-span-4">
+			<p-chart type="line" [data]="tvencidas.linePorProcesoPorMes" [options]="{title: {display: true, text: 'POR MES'}}"></p-chart>
+		</div>
+		<div class="col-span-12 md:col-span-4">
+			<p-chart type="line" [data]="tvencidas.linePorMes" [options]="{title: {display: true, text: 'CONSOLIDADO POR MES'}}"></p-chart>
+		</div>
+		<div class="col-span-12 md:col-span-3"></div>
+
+		<div class="grid grid-cols-12 col-span-12 md:col-span-6 gap-1">
+			<p-chart type="bar" [data]="tvencidas.barPorUsuario" [options]="{title: {display: true, text: 'POR USUARIOS'}}"></p-chart>
+		</div>
+
+
+		<div class="col-span-12">
+			<div class="title_separator">
+				<i class="material-icons">adjust</i>
+				<span>No. Tareas no Iniciadas</span>
+			</div>
+			<hr />
+		</div>
+		<div class="col-span-12 md:col-span-4">
+			<p-chart type="pie" [data]="tnoiniciadas.piePorProceso" [options]="{title: {display: true, text: 'TOTALES'}}"></p-chart>
+		</div>
+		<div class="col-span-12 md:col-span-4">
+			<p-chart type="line" [data]="tnoiniciadas.linePorProcesoPorMes" [options]="{title: {display: true, text: 'POR MES'}}"></p-chart>
+		</div>
+		<div class="col-span-12 md:col-span-4">
+			<p-chart type="line" [data]="tnoiniciadas.linePorMes" [options]="{title: {display: true, text: 'CONSOLIDADO POR MES'}}"></p-chart>
+		</div>
+		<div class="col-span-12 md:col-span-3"></div>
+
+		<div class="grid grid-cols-12 col-span-12 md:col-span-6 gap-1">
+			<p-chart type="bar" [data]="tnoiniciadas.barPorUsuario" [options]="{title: {display: true, text: 'POR USUARIOS'}}"></p-chart>
+		</div>
+
+	</div>
+</div>

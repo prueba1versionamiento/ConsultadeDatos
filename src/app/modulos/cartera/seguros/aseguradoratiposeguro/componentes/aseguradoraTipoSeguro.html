@@ -1,0 +1,110 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-2">
+				<label for="fpkcaseguradora" class="f-outputlabel required">Aseguradora</label>
+			</div>
+			<div class="col-span-2 md:col-span-2">
+				<input class="!w-full" id="fpkcaseguradora" name="fpkcaseguradora" type="text" pInputText [(ngModel)]="mfiltros.pk_caseguradora" required [readOnly]="true" />
+			</div>
+			<div class="col-span-9 md:col-span-5">
+				<input class="!w-full" type="text" pInputText id="nombre" name="nombre" [(ngModel)]="mcampos.nombre" [readOnly]="true" />
+			</div>
+			<div class="col-span-1 md:col-span-1">
+				<button pButton type="button" id="lovaseguradora" name="lovaseguradora" [disabled]="!editable" (click)="mostrarlovaseguradora()" icon="pi pi-directions"
+					class="p-button-rounded"></button>
+			</div>
+			<app-lov-aseguradora (eventoCliente)="fijarLovAseguradoraSelec($event)"></app-lov-aseguradora>
+		</div>
+
+	</form>
+
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Aseguradora por tipos de seguros</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="100" class="!text-left">Tipo de seguro</th>
+						<th class="!text-left">Forma de pago</th>
+						<th width="100" class="!text-left">Acciones</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td class="!text-left">{{reg.mdatos.tnombre}}</td>
+						<td width="100" class="!text-left">{{reg.formapago}}</td>
+						<td width="100">
+							<div class="f-table-actions">
+								<acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary">
+					<div class="f-acciones-footer" *ngIf="ins">
+						<button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+					</div>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>
+
+
+
+<p-dialog appendTo="body" header="Aseguradora por tipos de seguros" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center">
+	<form #formDialogo="ngForm" autocomplete="off">
+		<div class="f-dialogo" style="max-width: 700px">
+			<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-2">
+						<label for="pkcaseguradora" class="f-outputlabel">Código</label>
+					</div>
+					<div class="col-span-12 md:col-span-2">
+						<input class="!w-full" type="text" pInputText id="pkcaseguradora" name="pkcaseguradora" [(ngModel)]="registro.pk.caseguradora" [readOnly]="true" />
+					</div>
+					<div class="col-span-12 md:col-span-6">
+						<input class="!w-full" type="text" pInputText id="naseguradora" name="naseguradora" [(ngModel)]="registro.mdatos.naseguradora" [readOnly]="true" />
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-2">
+						<label for="ctiposeguro" class="f-outputlabel required">Tipo de seguro</label>
+					</div>
+					<div class="col-span-12 md:col-span-2">
+						<input class="!w-full" type="text" pInputText id="ctiposeguro" name="ctiposeguro" [(ngModel)]="registro.pk.ctiposeguro" [readOnly]="true" required />
+					</div>
+					<div class="col-span-9 md:col-span-6">
+						<input class="!w-full" type="text" pInputText id="fnombre" name="fnombre" [(ngModel)]="registro.mdatos.tnombre" [readOnly]="true" [disabled]="!registro.esnuevo" />
+					</div>
+					<div class="col-span-1 md:col-span-1">
+						<button pButton type="button" id="lovtiposeguro" name="lovtiposeguro" (click)="mostrarlovtiposaldo()" icon="pi pi-directions" class="p-button-rounded"></button>
+					</div>
+					<app-lov-tipo-seguro (eventoCliente)=fijarLovTipoSeguroSele($event)></app-lov-tipo-seguro>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-2">
+						<label for="formapwago" class="f-outputlabel">Forma de pago:</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<p-select class="w-full" appendTo="body" id="formapwago" name="formapwago" [options]="lfpago" [(ngModel)]="registro.formapago" [filter]="true" filterBy="label"></p-select>
+					</div>
+				</div>
+
+			</div>
+			<footer>
+				<acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo"></acciones-dialogo>
+			</footer>
+		</div>
+	</form>
+</p-dialog>

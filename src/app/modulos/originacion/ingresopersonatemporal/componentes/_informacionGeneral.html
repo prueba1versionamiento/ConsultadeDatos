@@ -1,0 +1,59 @@
+<form #formularioUsuario="ngForm" autocomplete="off" class="mt-3 p-3">
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+            <div class="col-span-12 md:col-span-4">
+                <label for="apellidopaterno" class="f-outputlabel required">Apellido paterno</label>
+            </div>
+            <div class="col-span-12 md:col-span-8">
+                <input class="!w-full" type="text" pInputText id="apellidopaterno" name="apellidopaterno" [(ngModel)]="registro.apellidopaterno" maxlength="30" required mayusculas autofoco
+                    [readOnly]="readonly === 'all'" />
+            </div>
+        </div>
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+            <div class="col-span-12 md:col-span-4">
+                <label for="primernombre" class="f-outputlabel required">Primer nombre</label>
+            </div>
+            <div class="col-span-12 md:col-span-8">
+                <input class="!w-full" type="text" pInputText id="primernombre" name="primernombre" [(ngModel)]="registro.primernombre" maxlength="30" required mayusculas
+                    [readOnly]="readonly === 'all'" />
+            </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+            <div class="col-span-12 md:col-span-4">
+                <label for="identiinfgen" class="f-outputlabel required">Tipo de identificación</label>
+            </div>
+            <div class="col-span-12 md:col-span-8">
+                <p-select class="w-full" appendTo="body" id="tipoidentificacdetalle" name="tipoidentificacdetalle" [options]="ltipoidentificacion" [(ngModel)]="registro.tipoidentificacdetalle"
+                    required [filter]="true" filterBy="label" [disabled]="readonly === 'all'"></p-select>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+            <div class="col-span-12 md:col-span-4">
+                <label for="identiinfgen" class="f-outputlabel required">Identificación</label>
+            </div>
+            <div class="col-span-12 md:col-span-8">
+                <input class="!w-full" type="text" pInputText id="identiinfgen" name="identiinfgen" [(ngModel)]="registro.identificacion" maxlength="13" [readOnly]="readonly" />
+            </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+            <div class="col-span-12 md:col-span-4">
+                <label for="email" class="f-outputlabel">Email</label>
+            </div>
+            <div class="col-span-12 md:col-span-8">
+                <input class="!w-full" type="email" pInputText id="email" name="email" [(ngModel)]="registro.email" maxlength="120" [readOnly]="readonly === 'all'" />
+            </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+            <div class="col-span-12 md:col-span-4">
+                <label for="celular" class="f-outputlabel required">Celular</label>
+            </div>
+            <div class="col-span-12 md:col-span-8">
+                <input class="!w-full" type="text" pInputText id="celular" name="celular" [(ngModel)]="registro.celular" maxlength="10" minlength="10" entero [readOnly]="readonly === 'all'" />
+            </div>
+        </div>
+    </div>
+</form>

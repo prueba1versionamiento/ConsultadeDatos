@@ -1,0 +1,39 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+    </div>
+    <form #formFiltros="ngForm" class="f-filtros grid shadow-box shadow-1">
+        <div class="col-span-12 md:col-span-8">
+            <div class="grid col-span-12 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="ffinicio" class="f-outputlabel required">Fecha de Inicio:</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <p-datepicker name="ffinicio" [(ngModel)]="mfiltros.finicio" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual"
+                        [dateFormat]="formatofecha" [maxDate]="fechaactual" required [locale]="locale_es" showButtonBar="true"></p-datepicker>
+                </div>
+            </div>
+
+            <div class="grid col-span-12 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="fnombre" class="f-outputlabel required">Fecha Fin:</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <p-datepicker name="ffin" [(ngModel)]="mfiltros.ffin" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual"
+                        [dateFormat]="formatofecha" [minDate]="mfiltros.finicio" required [maxDate]="fechaactual" [locale]="locale_es" showButtonBar="true"></p-datepicker>
+                </div>
+            </div>
+        </div>
+    </form>
+
+    <div class="f-datacontent grid grid-cols-12 gap-1">
+        <div class="grid grid-cols-12 col-span-12 md:col-span-6 md:col-start-4 gap-1">
+            <div class="col-span-12 md:col-span-3">
+                <label class="f-outputlabel">Descarga Reporte</label>
+            </div>
+            <div class="col-span-12 md:col-span-8">
+                <app-jasper #vista [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporte"></app-jasper>
+            </div>
+        </div>
+    </div>
+</div>

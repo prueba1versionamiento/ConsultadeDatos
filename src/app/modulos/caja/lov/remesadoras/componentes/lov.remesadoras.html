@@ -1,0 +1,30 @@
+<p-dialog appendTo="body" header="Lista de remesadoras" [(visible)]="displayLov" styleClass="w-[90%] md:w-[40%]" [draggable]="false" position="top" appendTo="body" (onShow)="activarfocus()">
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12 ">
+			<p-table [value]="lregistros" [scrollable]="true" selectionMode="single" (onRowSelect)="seleccionaRegistro($event)" dataKey="idreg" scrollHeight="475px">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Remesadoras</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="90" class="!text-right">Código</th>
+						<th class="!text-left">Nombre</th>
+					</tr>
+					<tr>
+						<th width="90" class="!text-right" *ngIf="tran!==1036">
+							<p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="fpk" placeholder="Filtro" [(ngModel)]="mfiltros.pk"
+									[autofocus]="activefocus" mayusculas maxlength="9" (keyup.enter)="consultar()" /></p-floatlabel>
+						</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr [pSelectableRow]="reg">
+						<td width="90" class="!text-right">{{reg.pk}}</td>
+						<td class="!text-left">{{reg.mdatos.nremesadora}}</td>
+					</tr>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</p-dialog>

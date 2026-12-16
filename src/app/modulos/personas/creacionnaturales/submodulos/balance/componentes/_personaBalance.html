@@ -1,0 +1,391 @@
+<div class="f-contenedor-transaccion">
+    <app-lov-catalogos-detalle (eventoCliente)="fijarLovCatalogosBalance($event)"></app-lov-catalogos-detalle>
+
+    <div class="flex">
+        <div class="flex-1 grid" (click)="mostrarActivos = true">
+            <p-card styleClass="w-full cursor-pointer shadow-3 hover:shadow-8 border border-1">
+                <ng-template pTemplate="body">
+                    <div class="container-card">
+                        <div class="flex flex-1 justify-center">
+                            <div class="text-lg">
+                                ACTIVO
+                            </div>
+                        </div>
+                        <div class="z-savings-account-border"></div>
+                        <div class="flex justify-between mb-2">
+                            <span>Total:</span>
+                            <span>$ {{totalactivos | number: '1.2-2'}}</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Patrimonio:</span>
+                            <span>$ {{patrimonio | number: '1.2-2'}}</span>
+                        </div>
+                    </div>
+
+                </ng-template>
+            </p-card>
+        </div>
+        <div class="flex-1 grid ml-4" (click)="mostrarPasivos = true">
+            <p-card styleClass="w-full cursor-pointer shadow-3 hover:shadow-8 border border-1">
+                <ng-template pTemplate="body">
+                    <div class="container-card">
+                        <div class="flex flex-1 justify-center">
+                            <div class="text-lg">
+                                PASIVOS
+                            </div>
+                        </div>
+                        <div class="z-savings-account-border"></div>
+                        <div class="flex justify-between mb-4">
+                            <span>Total:</span>
+                            <span>$ {{totalpasivos | number: '1.2-2'}}</span>
+                        </div>
+                    </div>
+                </ng-template>
+            </p-card>
+        </div>
+    </div>
+    <div class="flex mt-4">
+        <div class="flex-1 grid" (click)="mostrarIngreso = true">
+            <p-card styleClass="w-full cursor-pointer shadow-3 hover:shadow-8 border border-1">
+                <ng-template pTemplate="body">
+                    <div class="container-card">
+                        <div class="flex flex-1 justify-center">
+                            <div class="text-lg">
+                                INGRESOS
+                            </div>
+                        </div>
+                        <div class="z-savings-account-border"></div>
+                        <div class="flex justify-between mb-2">
+                            <span>Total:</span>
+                            <span>$ {{totalingresos | number: '1.2-2'}}</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Ingresos netos:</span>
+                            <span>$ {{ingresosnetos | number: '1.2-2'}}</span>
+                        </div>
+                    </div>
+                </ng-template>
+            </p-card>
+        </div>
+        <div class="flex-1 grid ml-4" (click)="mostrarEgresos = true">
+            <p-card styleClass="w-full cursor-pointer shadow-3 hover:shadow-8 border border-1">
+                <ng-template pTemplate="body">
+                    <div class="container-card">
+                        <div class="flex flex-1 justify-center">
+                            <div class="text-lg">
+                                GASTOS
+                            </div>
+                        </div>
+                        <div class="z-savings-account-border"></div>
+                        <div class="flex justify-between mb-4">
+                            <span>Total:</span>
+                            <span>$ {{totalegresos | number: '1.2-2'}}</span>
+                        </div>
+                    </div>
+                </ng-template>
+            </p-card>
+        </div>
+    </div>
+
+    <p-dialog header="BALANCE - ACTIVOS" [modal]="true" [(visible)]="mostrarActivos" [style]="{ width: '70vw' }">
+        <div class="col-span-12">
+            <app-alert-dialog></app-alert-dialog>
+        </div>
+        <p-table [value]="obtenerListaBalanceActivos()" [scrollable]="true" scrollHeight="475px" #tblactivos>
+            <ng-template pTemplate="caption">
+                <div class="text-lg font-bold">ACTIVOS</div>
+                <acciones-consulta [componente]="componentehijo" [consulta]="false"></acciones-consulta>
+            </ng-template>
+            <ng-template pTemplate="header">
+                <tr>
+                    <th width="175">Nombre</th>
+                    <th class="!text-right" width="150">Monto</th>
+                    <th>Descripción</th>
+                    <th width="50"></th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-reg>
+                <tr>
+                    <td width="175">{{reg.mdatos.nactivo}}</td>
+                    <td width="150">
+                        <p-inputgroup>
+                            <p-inputgroup-addon>
+                                <i class="pi pi-dollar"></i>
+                            </p-inputgroup-addon>
+                            <input class="!w-full" type="text" pInputText [(ngModel)]="reg.monto" (ngModelChange)="validarBalance()" numero [maxlength]="12"
+                                [disabled]="!reg.mdatos.permiteeditaractivos" />
+                        </p-inputgroup>
+                    </td>
+                    <td>
+                        <textarea variant="filled" class="w-full" pTextarea [(ngModel)]="reg.descripcion" rows="1" mayusculas [disabled]="!reg.mdatos.permiteeditaractivos"></textarea>
+                    </td>
+                    <td width="50">
+                        <div class="f-table-actions">
+                            <acciones-reg [componente]="componentehijo" [reg]="reg" [mostrarEditar]="false" [mostrarEliminar]="reg.mdatos.permiteeditaractivos"></acciones-reg>
+                        </div>
+                    </td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="footer">
+                <tr>
+                    <td style="text-align: right">Total:</td>
+                    <td>
+                        <p-inputgroup>
+                            <p-inputgroup-addon>
+                                <i class="pi pi-dollar"></i>
+                            </p-inputgroup-addon>
+                            <input class="!w-full" pInputText [(ngModel)]="totalactivos" numero [readOnly]="true" />
+                        </p-inputgroup>
+                    </td>
+                    <td></td>
+                    <td width="50"></td>
+                </tr>
+                <tr>
+                    <td style="text-align: right">Patrimonio:</td>
+                    <td>
+                        <p-inputgroup>
+                            <p-inputgroup-addon>
+                                <i class="pi pi-dollar"></i>
+                            </p-inputgroup-addon>
+                            <input class="!w-full" pInputText [(ngModel)]="patrimonio" numero [readOnly]="true" />
+                        </p-inputgroup>
+                    </td>
+                    <td></td>
+                    <td width="50"></td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="summary">
+                <div class="f-acciones-footer">
+                    @if(ins){
+                    <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="mostrarLovCatalogosBalanceActivos()" label="Agregar"
+                        class="f-btn f-float-left p-button-warn"></button>
+                    }
+
+                </div>
+            </ng-template>
+        </p-table>
+        <ng-template pTemplate="footer">
+            <button type="button" class="w-full" pButton icon="pi pi-check-circle" (click)="mostrarActivos = false" label="Aceptar" class="f-btn">
+            </button>
+        </ng-template>
+    </p-dialog>
+
+    <p-dialog header="BALANCE - PASIVOS" [modal]="true" [(visible)]="mostrarPasivos" [style]="{ width: '70vw' }">
+        <div class="col-span-12">
+            <app-alert-dialog></app-alert-dialog>
+        </div>
+        <p-table [value]="obtenerListaBalancePasivos()" [scrollable]="true" scrollHeight="475px" #tblpasivos>
+            <ng-template pTemplate="caption">
+                <div class="text-lg font-bold">PASIVOS</div>
+                <acciones-consulta [componente]="componentehijo" [consulta]="false"></acciones-consulta>
+            </ng-template>
+            <ng-template pTemplate="header">
+                <tr>
+                    <th width="175">Nombre</th>
+                    <th class="!text-right" width="150">Monto</th>
+                    <th>Descripción</th>
+                    <th width="50"></th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-reg>
+                <tr>
+                    <td width="175">{{reg.mdatos.npasivo}}</td>
+                    <td width="150">
+                        <p-inputgroup>
+                            <p-inputgroup-addon>
+                                <i class="pi pi-dollar"></i>
+                            </p-inputgroup-addon>
+                            <input class="!w-full" pInputText [(ngModel)]="reg.monto" (ngModelChange)="validarBalance()" numero [maxlength]="12" />
+                        </p-inputgroup>
+                    </td>
+                    <td>
+                        <textarea variant="filled" class="w-full" pTextarea [(ngModel)]="reg.descripcion" rows="1" mayusculas></textarea>
+                    </td>
+                    <td width="50">
+                        <div class="f-table-actions">
+                            <acciones-reg [componente]="componentehijo" [reg]="reg" [mostrarEditar]="false"></acciones-reg>
+                        </div>
+                    </td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="footer">
+                <tr>
+                    <td style="text-align: right">Total:</td>
+                    <td>
+                        <p-inputgroup>
+                            <p-inputgroup-addon>
+                                <i class="pi pi-dollar"></i>
+                            </p-inputgroup-addon>
+                            <input class="!w-full" pInputText [(ngModel)]="totalpasivos" numero [readOnly]="true" />
+                        </p-inputgroup>
+                    </td>
+                    <td></td>
+                    <td width="50"></td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="summary">
+                <div class="f-acciones-footer">
+                    @if(ins){
+                    <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="mostrarLovCatalogosBalancePasivos()" label="Agregar"
+                        class="f-btn f-float-left p-button-warn"></button>
+                    }
+
+                </div>
+            </ng-template>
+        </p-table>
+        <ng-template pTemplate="footer">
+            <button type="button" class="w-full" pButton icon="pi pi-check-circle" (click)="mostrarPasivos = false" label="Aceptar" class="f-btn">
+            </button>
+        </ng-template>
+    </p-dialog>
+
+    <p-dialog header="BALANCE - INGRESOS" [modal]="true" [(visible)]="mostrarIngreso" [style]="{ width: '70vw' }">
+        <div class="col-span-12">
+            <app-alert-dialog></app-alert-dialog>
+        </div>
+        <p-table [value]="obtenerListaBalanceIngresos()" [scrollable]="true" scrollHeight="475px" #tblingresos>
+            <ng-template pTemplate="caption">
+                <div class="text-lg font-bold">INGRESOS</div>
+                <acciones-consulta [componente]="componentehijo" [consulta]="false"></acciones-consulta>
+            </ng-template>
+            <ng-template pTemplate="header">
+                <tr>
+                    <th width="175">Nombre</th>
+                    <th class="!text-right" width="150">Monto</th>
+                    <th>Descripción</th>
+                    <th width="50"></th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-reg>
+                <tr>
+                    <td width="175">{{reg.mdatos.ningreso}}</td>
+                    <td width="150">
+                        <p-inputgroup>
+                            <p-inputgroup-addon>
+                                <i class="pi pi-dollar"></i>
+                            </p-inputgroup-addon>
+                            <input class="!w-full" pInputText [(ngModel)]="reg.monto" (ngModelChange)="validarBalance()" numero [maxlength]="12" [disabled]="!reg.mdatos.permiteeditaringresos" />
+                        </p-inputgroup>
+                    </td>
+                    <td>
+                        <textarea variant="filled" class="w-full" pTextarea [(ngModel)]="reg.descripcion" rows="1" mayusculas [disabled]="!reg.mdatos.permiteeditaringresos"></textarea>
+                    </td>
+                    <td width="50">
+                        <div class="f-table-actions">
+                            <acciones-reg [componente]="componentehijo" [reg]="reg" [mostrarEditar]="false" [mostrarEliminar]="reg.mdatos.permiteeditaringresos"></acciones-reg>
+                        </div>
+                    </td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="footer">
+                <tr>
+                    <td style="text-align: right">Total:</td>
+                    <td>
+                        <p-inputgroup>
+                            <p-inputgroup-addon>
+                                <i class="pi pi-dollar"></i>
+                            </p-inputgroup-addon>
+                            <input class="!w-full" pInputText [(ngModel)]="totalingresos" numero [readOnly]="true" />
+                        </p-inputgroup>
+                    </td>
+                    <td></td>
+                    <td width="50"></td>
+                </tr>
+                <tr>
+                    <td style="text-align: right">Ingresos netos:</td>
+                    <td>
+                        <p-inputgroup>
+                            <p-inputgroup-addon>
+                                <i class="pi pi-dollar"></i>
+                            </p-inputgroup-addon>
+                            <input class="!w-full" pInputText [(ngModel)]="ingresosnetos" numero [readOnly]="true" />
+                        </p-inputgroup>
+                    </td>
+                    <td></td>
+                    <td width="50"></td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="summary">
+                <div class="f-acciones-footer">
+                    @if(ins){
+                    <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="mostrarLovCatalogosBalanceIngresos()" label="Agregar"
+                        class="f-btn f-float-left p-button-warn"></button>
+                    }
+                </div>
+            </ng-template>
+        </p-table>
+        <ng-template pTemplate="footer">
+            <button type="button" class="w-full" pButton icon="pi pi-check-circle" (click)="mostrarIngreso = false" label="Aceptar" class="f-btn">
+            </button>
+        </ng-template>
+    </p-dialog>
+
+    <p-dialog header="BALANCE - GASTOS" [modal]="true" [(visible)]="mostrarEgresos" [style]="{ width: '70vw' }">
+        <div class="col-span-12">
+            <app-alert-dialog></app-alert-dialog>
+        </div>
+        <p-table [value]="obtenerListaBalanceEgresos()" [scrollable]="true" scrollHeight="475px" #tblegresos>
+            <ng-template pTemplate="caption">
+                <div class="text-lg font-bold">GASTOS</div>
+                <acciones-consulta [componente]="componentehijo" [consulta]="false"></acciones-consulta>
+            </ng-template>
+            <ng-template pTemplate="header">
+                <tr>
+                    <th width="175">Nombre</th>
+                    <th class="!text-right" width="150">Monto</th>
+                    <th>Descripción</th>
+                    <th width="50"></th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-reg>
+                <tr>
+                    <td width="175">{{reg.mdatos.negreso}}</td>
+                    <td class="!text-right" width="150">
+                        <p-inputgroup>
+                            <p-inputgroup-addon>
+                                <i class="pi pi-dollar"></i>
+                            </p-inputgroup-addon>
+                            <input class="!w-full" pInputText [(ngModel)]="reg.monto" (ngModelChange)="validarBalance()" numero [maxlength]="12" />
+                        </p-inputgroup>
+                    </td>
+                    <td>
+                        <textarea variant="filled" class="w-full" pTextarea [(ngModel)]="reg.descripcion" rows="1" mayusculas></textarea>
+                    </td>
+                    <td width="50">
+                        <div class="f-table-actions">
+                            <acciones-reg [componente]="componentehijo" [reg]="reg" [mostrarEditar]="false"></acciones-reg>
+                        </div>
+                    </td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="footer">
+                <tr>
+                    <td style="text-align: right">Total:</td>
+                    <td>
+                        <p-inputgroup>
+                            <p-inputgroup-addon>
+                                <i class="pi pi-dollar"></i>
+                            </p-inputgroup-addon>
+                            <input class="!w-full" pInputText [(ngModel)]="totalegresos" numero [readOnly]="true" />
+                        </p-inputgroup>
+                    </td>
+                    <td></td>
+                    <td width="50"></td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="summary">
+                <div class="f-acciones-footer" *ngIf="ins">
+                    @if(ins){
+                    <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="mostrarLovCatalogosBalanceEgresos()" label="Agregar"
+                        class="f-btn f-float-left p-button-warn"></button>
+                    }
+
+                </div>
+            </ng-template>
+        </p-table>
+        <ng-template pTemplate="footer">
+            <button type="button" class="w-full" pButton icon="pi pi-check-circle" (click)="mostrarEgresos = false" label="Aceptar" class="f-btn">
+            </button>
+        </ng-template>
+    </p-dialog>
+</div>

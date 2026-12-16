@@ -1,0 +1,123 @@
+<p-dialog appendTo="body" header="Mapa selección geográfica" [(visible)]="displayLov" [contentStyle]="{'width': '90vw'}" [draggable]="false" position="center" [closable]="true" appendTo="body"
+    (onHide)="cerrarMapa()">
+
+    <div class="col-span-12 mb-2">
+        <app-alert-dialog></app-alert-dialog>
+    </div>
+
+    <form #formFiltros="ngForm" class="f-filtros-lov grid border border-1">
+    </form>
+
+    <div class="f-datacontent">
+        <div class="grid grid-cols-12 gap-1 mb-2">
+            <div class="col-span-12 md:col-span-6">
+                <div class="flex justify-start items-center gap-2">
+                    <button pButton type="button" label="Aceptar" icon="pi pi-check-circle" (click)="seleccionaRegistro($event)" class="f-btn"></button>
+                    <button pButton type="button" label="Geolocalizar" icon="pi pi-check-circle" (click)="geoLocalizarReverse()" class="f-btn"></button>
+                    <button pButton type="button" label="Cancelar" icon="pi pi-times-circle" (click)="cerrarMapa()" class="f-btn p-button-warn"></button>
+                </div>
+            </div>
+
+            <div class="col-span-12 md:col-span-6">
+                <div class="flex justify-end items-center gap-2">
+                    <input class="!w-full" type="text" pInputText placeholder="Buscar dirección" [(ngModel)]="datobusqueda" (keyup.enter)="geoLocalizarSearch()" (focus)="mostrarBusqueda = true" />
+                    <button pButton type="button" (click)="geoLocalizarSearch()" icon="pi pi-search" class="blue-grey-btn"></button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-span-12">
+            <div #mapa id="map" [style.width.%]="100" [style.height]="!estaVacio(respGeolocReverse) ? 'calc(90vh - 150px)' : 'calc(90vh - 100px)'"></div>
+        </div>
+    </div>
+
+    @if(!estaVacio(respGeolocReverse)){
+    <div class="f-datacontent grid grid-cols-12">
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-4">
+            <div class="col-span-12 md:col-span-2">
+                <label class="f-outputlabel">Dirección:</label>
+            </div>
+            <div class="col-span-12 md:col-span-10 md:col-start-2">
+                <label class="f-outputtext">{{respGeolocReverse.display_name}}</label>
+            </div>
+        </div>
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-4">
+            <div class="col-span-12 md:col-span-2">
+                <label class="f-outputlabel">Calle:</label>
+            </div>
+            <div class="col-span-12 md:col-span-10 md:col-start-2">
+                <label class="f-outputtext">{{respGeolocReverse.address.road}}</label>
+            </div>
+        </div>
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-4">
+            <div class="col-span-12 md:col-span-2">
+                <label class="f-outputlabel">Barrio:</label>
+            </div>
+            <div class="col-span-12 md:col-span-10 md:col-start-2">
+                <label class="f-outputtext">{{respGeolocReverse.address.neighbourhood}}</label>
+            </div>
+        </div>
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-4">
+            <div class="col-span-12 md:col-span-2">
+                <label class="f-outputlabel">Distrito:</label>
+            </div>
+            <div class="col-span-12 md:col-span-10 md:col-start-2">
+                <label class="f-outputtext">{{respGeolocReverse.address.city_district}}</label>
+            </div>
+        </div>
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-4">
+            <div class="col-span-12 md:col-span-2">
+                <label class="f-outputlabel">Ciudad:</label>
+            </div>
+            <div class="col-span-12 md:col-span-10 md:col-start-2">
+                <label class="f-outputtext">{{respGeolocReverse.address.city}}</label>
+            </div>
+        </div>
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-4">
+            <div class="col-span-12 md:col-span-2">
+                <label class="f-outputlabel">Cantón:</label>
+            </div>
+            <div class="col-span-12 md:col-span-10 md:col-start-2">
+                <label class="f-outputtext">{{respGeolocReverse.address.county}}</label>
+            </div>
+        </div>
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-4">
+            <div class="col-span-12 md:col-span-2">
+                <label class="f-outputlabel">Provincia:</label>
+            </div>
+            <div class="col-span-12 md:col-span-10 md:col-start-2">
+                <label class="f-outputtext">{{respGeolocReverse.address.state}}</label>
+            </div>
+        </div>
+    </div>
+    }
+
+</p-dialog>
+
+
+<p-dialog appendTo="body" header="Direcciones encontradas" [(visible)]="dialogmapa" [closable]="true" appendTo="body" [draggable]="false">
+    <div class="f-datacontent" class="dialog-responsive">
+        <p-table [value]="respGeolocSearch" [scrollable]="true" selectionMode="single" (onRowSelect)="seleccionaItemSearch($event)" dataKey="place_id" scrollHeight="475px">
+            <ng-template pTemplate="header">
+                <tr>
+                    <th>Dirección</th>
+                    <th>Tipo</th>
+                    <th>Ciudad</th>
+                    <th>Pais</th>
+                    <th>Poblado</th>
+                    <th>Local/Distrito</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-reg>
+                <tr [pSelectableRow]="reg">
+                    <td>{{reg.display_name}}</td>
+                    <td>{{reg.type}}</td>
+                    <td> {{!estaVacio(reg.address.city) ? reg.address.city : reg.address.state}}</td>
+                    <td>{{reg.address.country}}</td>
+                    <td>{{!estaVacio(reg.address.village) ? reg.address.village : reg.address.neighbourhood}}</td>
+                    <td>{{!estaVacio(reg.address.locality) ? reg.address.locality : reg.address.city_district}}</td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </div>
+</p-dialog>

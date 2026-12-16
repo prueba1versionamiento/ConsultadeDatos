@@ -1,0 +1,56 @@
+<div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1">
+  <div class="col-span-12" style="max-height: 450px;">
+    <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+      <ng-template pTemplate="caption">
+        <div class="text-lg font-bold">Movimientos internos </div>
+        <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+      </ng-template>
+      <ng-template pTemplate="header">
+        <tr>
+          <th class="!text-center">Fecha</th>
+          <th class="!text-center">Documento</th>
+          <th class="!text-center">Valor</th>
+          <th class="!text-center">Signo</th>
+          <th class="!text-center">Concepto</th>
+          <th class="!text-center">Acciones</th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-reg>
+        <tr>
+          <td class="!text-left">{{reg.fvalor}}</td>
+          <td class="!text-left">{{reg.documento}}</td>
+          <td class="!text-right">{{reg.monto | number:'1.2-2'}}</td>
+          <td class="!text-right">{{ reg.debito ? 'D' : 'C'}}</td>
+          <td class="!text-left">{{reg.concepto}}</td>
+          <td width="100" class="!text-center">
+            <p-checkbox size="large" *ngIf="!esconsulta" name="conciliacion" [(ngModel)]="reg.conciliado" [binary]="true" (onChange)="calcularDiferencia(reg.debito, reg.monto, $event)"></p-checkbox>
+            <button *ngIf="esconsulta" type="button" pButton class="f-btn" label="Ver" (click)="consultarPorGrupo(reg)">
+            </button>
+          </td>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="summary" *ngIf="!esconsulta">
+        <div class="f-acciones-footer">
+          <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div class="col-span-6 text-left">
+              Diferencia:
+            </div>
+            <div class="col-span-6 text-right">
+              {{diferencia | number:'1.2-2'}}
+            </div>
+          </div>
+        </div>
+      </ng-template>
+    </p-table>
+  </div>
+</div>
+
+<p-dialog appendTo="body" header="Detalle Conciliación" [(visible)]="mostrardialog" [modal]="true" [style]="{width: '85vw'}">
+  <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+    <div class="col-span-12 md:col-span-6">
+      <app-conciliacion-banco-detalle-grupo #detallegrupo></app-conciliacion-banco-detalle-grupo>
+    </div>
+    <div class="col-span-12 md:col-span-6">
+      <app-movimiento-bancos-grupo #bancosgrupo></app-movimiento-bancos-grupo>
+    </div>
+  </div>

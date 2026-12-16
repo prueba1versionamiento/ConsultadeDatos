@@ -1,0 +1,77 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo" [mostrarRecargar]="false" [mostrarGrabar]="false"></acciones-cabecera>
+    </div>
+
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+
+        @if(tran == 44){
+        <div class="grid grid-cols-12 col-span-12 gap-2 my-4">
+            <div class="grid grid-cols-12 col-span-12 gap-1 md:col-span-3">
+                <div class="col-span-12">
+                    <p-floatlabel class="md-inputfield md-inputfield-fill">
+                        <p-select class="w-full" appendTo="body" name="sucursal" [options]="lsucursales" [(ngModel)]="mcampos.csucursalactivo" [required]="true" [filter]="true" filterBy="label">
+                        </p-select>
+                        <label>Sucursal</label>
+                    </p-floatlabel>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-4 gap-1 md:col-span-2 lg:col-span-1">
+                <div class="col-span-12">
+                    <p-floatlabel class="md-inputfield md-inputfield-fill">
+                        <input class="!w-full" name="anio" type="text" pInputText [(ngModel)]="mcampos.anio" maxlength="4" entero required />
+                        <label>Año</label>
+                    </p-floatlabel>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-8 gap-1 md:col-span-3">
+                <div class="col-span-12">
+                    <p-floatlabel class="md-inputfield md-inputfield-fill">
+                        <p-select class="w-full" appendTo="body" name="mes" [options]="lmeses" [(ngModel)]="mcampos.cmes" [required]="true" [filter]="true" filterBy="label"></p-select>
+                        <label>Mes</label>
+                    </p-floatlabel>
+                </div>
+            </div>
+        </div>
+        } @else{
+        <div class="grid grid-cols-12 col-span-12 gap-2">
+            <div class="col-span-12 md:col-span-2">
+                <label for="fini" class="f-outputlabel required">Fecha de corte</label>
+            </div>
+            <div class="col-span-1 md:col-span-2">
+                <p-datepicker appendTo="body" name="fcorte" [(ngModel)]="mcampos.fcorte" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual"
+                    [dateFormat]="formatofecha" required showButtonBar="true"></p-datepicker>
+            </div>
+        </div>
+        }
+    </form>
+
+    <!-- <div class="f-datacontent grid grid-cols-12 gap-1">
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div class="col-span-12 md:col-span-4">
+                <label for="activo" class="f-outputlabel">Depreciación gastos diferidos</label>
+            </div>
+            <div class="col-span-12 md:col-span-8">
+
+                <app-jasper [componente]="componentehijo" [formulario]="formFiltros" [mostrarVisorDialogo]="true" metododescargar="descargarReporte">
+                </app-jasper>
+            </div>
+        </div>
+    </div> -->
+    <div class="f-datacontent grid grid-cols-12 gap-1">
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div class="col-span-12 md:col-span-4">
+                @if(tran == 44){
+                <label for="activo" class="f-outputlabel">Amortización de gastos diferidos</label>
+                }@else {
+                <label for="activo" class="f-outputlabel">Detalle devengo diario</label>
+                }
+            </div>
+            <div class="col-span-12 md:col-span-8">
+                <app-jasper [componente]="componentehijo" [formulario]="formFiltros" [mostrarVisorDialogo]="true" metododescargar="descargarReporteAuxiliar"></app-jasper>
+            </div>
+        </div>
+    </div>
+</div>

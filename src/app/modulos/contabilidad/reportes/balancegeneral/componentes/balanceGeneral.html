@@ -1,0 +1,75 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+	</div>
+
+
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-3 md:col-span-3 "></div>
+
+			<div class="grid grid-cols-12 col-span-8 gap-1">
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-2">
+						<label for="cnivel" class="f-outputlabel required">Nivel</label>
+					</div>
+					<div class="col-span-12 md:col-span-1">
+						<input class="!w-full" type="text" pInputText id="aini" name="aini" [(ngModel)]="mcampos.cnivel" [disabled]="true" />
+					</div>
+					<div class="col-span-12 md:col-span-4">
+						<p-select class="w-full" appendTo="body" id="cnivel" name="cnivel" [options]="lnivel" [(ngModel)]="mcampos.cnivel" required [filter]="true" filterBy="label"></p-select>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="balanceporsucursal">
+					<div class="col-span-12 md:col-span-2">
+						<label for="csucursal" class="f-outputlabel required">Sucursal</label>
+					</div>
+					<div class="col-span-12 md:col-span-1">
+						<input class="!w-full" type="text" pInputText id="csucursal" name="csucursal" [(ngModel)]="mcampos.csucursalbalance" [disabled]="true" />
+					</div>
+					<div class="col-span-12 md:col-span-4">
+						<p-select class="w-full" appendTo="body" id="csuc" name="csuc" [options]="lsucursales" [(ngModel)]="mcampos.csucursalbalance" required [filter]="true"
+							filterBy="label"></p-select>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-2">
+						<label for="fdesde" class="f-outputlabel required">Fecha</label>
+					</div>
+					<div class="col-span-12 md:col-span-3">
+						<p-datepicker id="fdesde" name="fdesde" [(ngModel)]="mcampos.fcontable" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+							[yearRange]="anioactual-100+':'+anioactual" [dateFormat]="formatofecha" required (onSelect)="cambiarfecha()"  appendTo="body"></p-datepicker>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="esfinanio">
+					<div class="col-span-12 md:col-span-2">
+						<label for="fdesde" class="f-outputlabel required">Saldos al cierre</label>
+					</div>
+					<div class="col-span-1 md:col-span-3">
+						<p-checkbox size="large" name="chksaldocierre" [(ngModel)]="saldoCierreEjercicio" [binary]="true"></p-checkbox>
+					</div>
+				</div>
+			</div>
+		</div>
+
+
+
+	</form>
+
+	<div class="col-span-12 flex justify-center my-3">
+		<div class="w-full md:w-1/2">
+			<div class="flex justify-center">
+				<div class="col-span-2">
+					<label class="f-outputlabel">Descargar reporte</label>
+				</div>
+				<div class="col-span-10">
+					<app-jasper [componente]="componentehijo" [formulario]="formFiltros" clasealineacion="!text-center"></app-jasper>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

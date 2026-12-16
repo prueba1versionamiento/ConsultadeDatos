@@ -1,0 +1,129 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Parametros Anuales</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th class="!text-right" width="60">Año</th>
+						<th class="!text-right" width="150">Salario básico</th>
+						<th class="!text-right" width="150">Fracción básica</th>
+						<th class="!text-right">Canasta familiar básica</th>
+						<th class="!text-right">Fracción básica desgravada</th>
+						<th class="!text-right">Factor canasta básica familiar</th>
+						<th class="!text-left" width="100">Acciones</th>
+					</tr>
+					<tr class="f-filtros-tbl">
+						<th class="!text-right" width="60">
+							<p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="fcmodulo" placeholder="Filtro" [(ngModel)]="mfiltros.pk" entero
+									maxlength="4" autofoco (keyup.enter)="consultar()" /></p-floatlabel>
+						</th>
+						<th></th>
+						<th></th>
+						<th></th>
+						<th></th>
+						<th></th>
+						<th width="100" class="!text-left"></th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td class="!text-right" width="60">{{reg.pk}}</td>
+						<td class="!text-right" width="150">{{reg.salariobasico | number:'1.2-2'}}</td>
+						<td class="!text-right" width="150">{{reg.fraccionbasica | number:'1.2-2' }}</td>
+						<td class="!text-right">{{reg.canastafamiliarbasica | number:'1.2-2' }}</td>
+						<td class="!text-right">{{reg.fraccionbasicadesgravadas | number:'1.2-2' }}</td>
+						<td class="!text-right">{{reg.factorcanastabasicafamiliar | number:'1.2-2' }}</td>
+						<td class="!text-left" width="100">
+							<div class="f-table-actions">
+								<acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary">
+					<div class="f-acciones-footer" *ngIf="ins">
+						<button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+					</div>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>
+
+
+
+<p-dialog appendTo="body" header="Parámetros anuales" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" styleClass="w-[90%] md:w-[40%]" [contentStyle]="{'overflow':'visible'}">
+	<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+		<app-alert-dialog></app-alert-dialog>
+	</div>
+	<form #formDialogo="ngForm" autocomplete="off">
+		<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-4">
+					<label for="fpk" class="f-outputlabel required">Año:</label>
+				</div>
+				<div class="col-span-12 md:col-span-3">
+					<input class="!w-full" type="text" pInputText name="fpk" [(ngModel)]="registro.pk" required entero maxlength="4" [disabled]="!editable || !registro.esnuevo" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-4">
+					<label for="salariobasico" class="f-outputlabel required">Salario básico:</label>
+				</div>
+				<div class="col-span-12 md:col-span-3">
+					<input class="!w-full" type="text" pInputText name="salariobasico" [(ngModel)]="registro.salariobasico" required numero maxlength="20" [disabled]="!editable" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-4">
+					<label for="fraccionbasica" class="f-outputlabel required">Fracción básica:</label>
+				</div>
+				<div class="col-span-12 md:col-span-3">
+					<input class="!w-full" type="text" pInputText name="fraccionbasica" [(ngModel)]="registro.fraccionbasica" required numero maxlength="20" [disabled]="!editable" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-4">
+					<label for="canastafamiliarbasica" class="f-outputlabel required">Canasta familiar básica:</label>
+				</div>
+				<div class="col-span-12 md:col-span-3">
+					<input class="!w-full" type="text" pInputText name="canastafamiliarbasica" [(ngModel)]="registro.canastafamiliarbasica" required numero maxlength="20" [disabled]="!editable" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-4">
+					<label for="fraccionbasicadesgravadas" class="f-outputlabel required">Fracción básica desgravada:</label>
+				</div>
+				<div class="col-span-12 md:col-span-3">
+					<input class="!w-full" type="text" pInputText name="fraccionbasicadesgravadas" [(ngModel)]="registro.fraccionbasicadesgravadas" required numero maxlength="8"
+						[disabled]="!editable" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-4">
+					<label for="factorcanastabasicafamiliar" class="f-outputlabel required">Factor canasta básica familiar:</label>
+				</div>
+				<div class="col-span-12 md:col-span-3">
+					<input class="!w-full" type="text" pInputText name="factorcanastabasicafamiliar" [(ngModel)]="registro.factorcanastabasicafamiliar" required numero maxlength="8"
+						[disabled]="!editable" />
+				</div>
+			</div>
+		</div>
+		<footer>
+			<acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo"></acciones-dialogo>
+		</footer>
+	</form>
+</p-dialog>

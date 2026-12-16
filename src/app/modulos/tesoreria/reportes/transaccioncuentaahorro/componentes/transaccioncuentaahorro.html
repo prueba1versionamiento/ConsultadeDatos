@@ -1,0 +1,31 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 col-span-12 gap-1 mb-1 border border-1">
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-5">
+			<div class="col-span-12 md:col-span-3">
+				<label for="fcorte" class="f-outputlabel">Fecha Contable:</label>
+			</div>
+			<div class="col-span-12 md:col-span-6">
+				<p-datepicker name="fcorte" [(ngModel)]="mcampos.fcorte" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual"
+					[dateFormat]="formatofecha" [maxDate]="fcontable" showButtonBar="true"  appendTo="body" required></p-datepicker>
+			</div>
+		</div>
+	</form>
+
+	<div class="col-span-12 flex justify-center my-3">
+		<div class="w-full md:w-1/2">
+			<div class="flex justify-center">
+				<p-fieldset legend="Transacción Cuenta Ahorro">
+					<div class="grid">
+						<div class="col-span-12 md:col-span-8">
+							<app-jasper #fechacorte [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporte"></app-jasper>
+						</div>
+					</div>
+				</p-fieldset>
+			</div>
+		</div>
+	</div>
+</div>

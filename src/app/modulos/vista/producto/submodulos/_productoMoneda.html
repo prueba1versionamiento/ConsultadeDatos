@@ -1,0 +1,138 @@
+<div class="f-contenedor-transaccion">
+
+  <div class="f-datacontent grid grid-cols-12 gap-1 mb-2">
+    <div class="col-span-12">
+      <p-table [value]="lregistros" [scrollable]="true" scrollHeight="350px" dataKey="idreg">
+        <ng-template pTemplate="caption">
+          <div class="text-lg font-bold">Valores por moneda</div>
+          <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+        </ng-template>
+        <ng-template pTemplate="header">
+          <tr>
+            <th class="!text-left">Moneda</th>
+            <th class="!text-right">Depósito inicial</th>
+            <th class="!text-right">Certificados aportación</th>
+            <th class="!text-right">Gastos administración</th>
+            <th class="!text-right">Valor Bloqueado</th>
+            <th class="!text-right">Saldo tasa preferencial</th>
+            <th class="!text-right">Saldo máximo</th>
+            <th class="!text-center" width="100">Acciones</th>
+          </tr>
+          <tr>
+            <th class="!text-left">
+              <p-select class="w-full" appendTo="body" name="fcmon" [options]="lmoneda" [(ngModel)]="mcampos.cmoneda" [filter]="true" filterBy="label" onchange="filtrarMoneda()" appendTo="body">
+              </p-select>
+            </th>
+            <th></th>
+            <th></th>
+            <th></th>
+            <th></th>
+            <th></th>
+            <th class="!text-center" width="100"></th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-reg>
+          <tr>
+            <td class="!text-left">
+              <p-select class="w-full" appendTo="body" name="regmon" [options]="lmoneda" [(ngModel)]="reg.pk.cmoneda" [disabled]="true"></p-select>
+            </td>
+            <td class="!text-right">{{reg.montodepositoinicial | number:'1.2-2'}}</td>
+            <td class="!text-right">{{reg.certificadoaportacion | number:'1.2-2'}}</td>
+            <td class="!text-right">{{reg.gastosadministracion | number:'1.2-2'}}</td>
+            <td class="!text-right">{{reg.montobloqueado | number:'1.2-2'}}</td>
+            <td class="!text-right">{{reg.saldominimotasapreferencial | number:'1.2-2'}}</td>
+            <td class="!text-right">{{reg.saldomaximo | number:'1.2-2'}}</td>
+            <td class="!text-center" width="100">
+              <div class="f-table-actions">
+                <acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+              </div>
+            </td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="summary">
+          <div class="f-acciones-footer" *ngIf="ins">
+            <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+          </div>
+        </ng-template>
+      </p-table>
+    </div>
+  </div>
+</div>
+
+<p-dialog appendTo="body" header="Valores por moneda" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" [style]="{width: '50vw'}">
+  <div class="col-span-12">
+    <app-alert-dialog></app-alert-dialog>
+  </div>
+  <form #formDialogo="ngForm" autocomplete="off">
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-6">
+          <label for="moneda" class="f-outputlabel required">Moneda:</label>
+        </div>
+        <div class="col-span-12 md:col-span-6">
+          <p-select class="w-full" appendTo="body" name="moneda" [options]="lmoneda" [(ngModel)]="registro.pk.cmoneda" required [disabled]="!editable" [filter]="true" filterBy="label">
+          </p-select>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-6">
+          <label for="depini" class="f-outputlabel required">Valor total depósito inicial:</label>
+        </div>
+        <div class="col-span-12 md:col-span-6">
+          <input class="!w-full" type="text" pInputText name="depini" [(ngModel)]="registro.montodepositoinicial" required numero maxlength="10" [disabled]="!editable" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-6">
+          <label for="certapor" class="f-outputlabel required">Valor certificados de aportación:</label>
+        </div>
+        <div class="col-span-12 md:col-span-6">
+          <input class="!w-full" type="text" pInputText name="certapor" [(ngModel)]="registro.certificadoaportacion" required numero maxlength="10" [disabled]="!editable" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-6">
+          <label for="gastadmin" class="f-outputlabel required">Valor gastos de administración:</label>
+        </div>
+        <div class="col-span-12 md:col-span-6">
+          <input class="!w-full" type="text" pInputText name="gastadmin" [(ngModel)]="registro.gastosadministracion" required numero maxlength="10" [disabled]="!editable" />
+        </div>
+      </div>
+
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-6">
+          <label for="montobloc" class="f-outputlabel required">Valor Bloqueado:</label>
+        </div>
+        <div class="col-span-12 md:col-span-6">
+          <input class="!w-full" type="text" pInputText name="montobloc" [(ngModel)]="registro.montobloqueado" required numero maxlength="10" [disabled]="!editable" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-6">
+          <label for="saldotasapref" class="f-outputlabel required">Saldo minimo tasa preferencial:</label>
+        </div>
+        <div class="col-span-12 md:col-span-6">
+          <input class="!w-full" type="text" pInputText name="saldotasapref" [(ngModel)]="registro.saldominimotasapreferencial" required numero maxlength="10" [disabled]="!editable" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-6">
+          <label for="saldomaxoper" class="f-outputlabel required">Saldo máximo de las operaciones:</label>
+        </div>
+        <div class="col-span-12 md:col-span-6">
+          <input class="!w-full" type="text" pInputText name="saldomaxoper" [(ngModel)]="registro.saldomaximo" required numero maxlength="10" [disabled]="!editable" />
+        </div>
+      </div>
+    </div>
+    <footer>
+      <acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo"></acciones-dialogo>
+    </footer>
+  </form>
+</p-dialog>

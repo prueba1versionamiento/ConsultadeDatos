@@ -1,0 +1,56 @@
+<div class="f-contenedor-transaccion">
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1"
+			*ngIf="this.tran == 630  || this.tran == 631 || this.tran == 641 || this.tran == 642 || this.tran == 650 || this.tran == 651 || this.tran == 652 || this.tran == 660 || this.tran == 661  || this.tran == 662 ">
+			<div class="col-span-12 md:col-span-2">
+				<label for="pkcusuario" class="f-outputlabel">Usuario</label>
+			</div>
+			<div class="col-span-3 md:col-span-1">
+				<input class="!w-full" name="pkcusuario" type="text" pInputText [(ngModel)]="mfiltros.cusuario" [readOnly]="true" />
+			</div>
+			<div class="col-span-7 md:col-span-4">
+				<input class="!w-full" type="text" pInputText name="fusr" [(ngModel)]="mcampos.npersona" [readOnly]="true" />
+			</div>
+			<div class="col-span-2">
+				<button pButton type="button" name="lovusr" (click)="mostrarLovUsuarios()" icon="pi pi-directions" class="p-button-rounded f-float-right"></button>
+				<button pButton type="button" name="encerausu" (click)="mfiltros.cpersona=null;mcampos.npersona=null; mfiltros.cusuario=null;consultarDocumentosS3(mfiltros.ffin)"
+					icon="pi pi-replay"></button>
+				<app-lov-usuarios (eventoCliente)="fijarLovUsuariosSelec($event)"></app-lov-usuarios>
+			</div>
+		</div>
+		<div class="col-span-12 md:col-span-5" *ngIf="!ocultarfinicio">
+			<div class="col-span-12 md:col-span-5">
+				<label for="ffinicio" class="f-outputlabel">Fecha inicio:</label>
+			</div>
+			<div class="col-span-12 md:col-span-6">
+				<p-datepicker  appendTo="body" name="ffinicio" [(ngModel)]="mfiltros.finicio" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+					[yearRange]="anioactual-100+':'+anioactual" [dateFormat]="formatofecha" required showButtonBar="true"></p-datepicker>
+			</div>
+		</div>
+
+		<div class="col-span-12 md:col-span-5">
+			<div class="col-span-12 md:col-span-5">
+				<label for="ffin" class="f-outputlabel">Fecha de generación al S3:</label>
+			</div>
+			<div class="col-span-12 md:col-span-6">
+				<p-datepicker  appendTo="body" name="ffin" [(ngModel)]="mfiltros.ffin" (onSelect)="moveDate($event)" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+					[yearRange]="anioactual-100+':'+anioactual" [dateFormat]="formatofecha" required [maxDate]="fechaactual" showButtonBar="true"></p-datepicker>
+			</div>
+		</div>
+	</form>
+
+	<div class="col-span-12 flex justify-center my-3">
+		<div class="grid grid-cols-12 col-span-12 gap-1">
+			<div class="col-span-12 md:col-span-6">
+				<label class="f-outputlabel">Descargar reporte</label>
+			</div>
+			<div class="col-span-12 md:col-span-6">
+				<app-jasper #apertura [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporte" [mostrarexcel]="false"></app-jasper>
+			</div>
+			<div class="col-span-12" [hidden]="true">
+				<app-docs-transaccion [componenteprincipal]="componentehijo"></app-docs-transaccion>
+			</div>
+		</div>
+	</div>
+
+</div>

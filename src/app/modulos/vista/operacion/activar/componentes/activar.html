@@ -1,0 +1,52 @@
+<div class="f-contenedor-transaccion grid grid-cols-12">
+	<div class="f-contenedor-transaccion grid grid-cols-12 col-span-12 md:col-span-10 md:col-start-2">
+		<div class="f-acciones-cabecera col-span-12">
+			<acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+		</div>
+
+		<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 col-span-12 border border-1 justify-center">
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="mostrarCkecks">
+				<div class="col-span-12 md:col-span-3">
+					<label for="titular" class="f-outputlabel">Titular</label>
+				</div>
+				<div class="col-span-12 md:col-span-1">
+					<p-checkbox size="large" id="titular" name="titular" [(ngModel)]="titular" [binary]="true" (onChange)="checkTitular()"></p-checkbox>
+				</div>
+			</div>
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="mostrarCkecks" style="margin-bottom: 2rem;">
+				<div class="col-span-12 md:col-span-3">
+					<label for="tercero" class="f-outputlabel">Tercera Persona</label>
+				</div>
+				<div class="col-span-12 md:col-span-1">
+					<p-checkbox size="large" id="tercero" name="tercero" [(ngModel)]="tercero" [binary]="true" (onChange)="checkTercero()"></p-checkbox>
+				</div>
+			</div>
+			<div class="col-span-12 gap-1 my-4">
+				<app-lov-oper-vista (eventoOperVista)="fijarLovOperacionVistaSelec($event)" [componentePadre]="componentehijo"></app-lov-oper-vista>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-2">
+					<label for="btnact" class="f-outputlabel required">Activar operación</label>
+				</div>
+				<div class="col-span-2">
+					<button pButton type="button" id="calcular" name="calcular" (click)="grabar()" label="Activar" class="f-btn"></button>
+				</div>
+			</div>
+
+		</form>
+
+		<div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="mostrarReporte">
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-2">
+					<label for="solicitud" class="f-outputlabel"> Solicitud pdf</label>
+				</div>
+				<div class="col-span-2">
+					<app-jasper [componente]="componentehijo" [formulario]="formFiltros" [mostrarexcel]="false" metododescargar="descargarReporte">
+					</app-jasper>
+				</div>
+			</div>
+		</div>
+
+	</div>
+</div>

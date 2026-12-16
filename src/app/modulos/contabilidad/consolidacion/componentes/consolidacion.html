@@ -1,0 +1,36 @@
+<div class="f-contenedor-transaccion grid">
+  <div class="f-acciones-cabecera grid grid-cols-1">
+    <acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+  </div>
+
+  <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+    <div class="grid grid-cols-12 col-span-10 gap-1 mb-1">
+      <div class="col-span-12 md:col-span-3">
+        <label for="fdesde" class="f-outputlabel required">Fecha consolidacion</label>
+      </div>
+      <div class="col-span-12 md:col-span-2">
+        <p-datepicker id="fdesde" name="fdesde" [(ngModel)]="mcampos.consolidacion" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual"
+          [dateFormat]="formatofecha" [maxDate]="maxDateValue" required  appendTo="body"></p-datepicker>
+      </div>
+    </div>
+    <div class="grid grid-cols-12 col-span-10 gap-1 mb-1">
+      <div class="col-span-12 md:col-span-3">
+        <label for="cctadeprecfin" class="f-outputlabel">Cuenta a consolidar</label>
+      </div>
+      <div class="col-span-12 md:col-span-2">
+        <input class="!w-full" name="cctadeprecfin" type="text" pInputText [(ngModel)]="mcampos.ccuentaorigen" [required]="true" [readOnly]="true" />
+      </div>
+      <div class="col-span-12 md:col-span-5">
+        <input class="!w-full" name="nctadeprecfin" type="text" pInputText [(ngModel)]="mcampos.ncuentaorigen" [readOnly]="true" />
+      </div>
+      <div class="col-span-1 text-right">
+        <button pButton type="button" name="lovconsolidacion" (click)="mostrarLovConsolidacion()" icon="pi pi-directions" class="p-button-rounded" [disabled]="!editable"></button>
+        <app-lov-consolidacion (eventoCuentaContable)="fijarLovConsolidacionSelec($event)"></app-lov-consolidacion>
+      </div>
+    </div>
+    <div class="col-span-4 p-offset-4">
+      <button pButton type="button" name="grabar" id="grabar" label="EJECUTAR CONSOLIDACIÓN" style="margin-bottom:10px" class="f-btn" icon="pi pi-save" (click)="grabar()"> </button>
+    </div>
+  </div>
+
+</div>

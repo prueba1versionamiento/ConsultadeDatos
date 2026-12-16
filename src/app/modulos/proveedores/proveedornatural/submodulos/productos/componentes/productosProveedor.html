@@ -1,0 +1,102 @@
+<div class="f-contenedor-transaccion">
+
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-2">
+        <div class="col-span-12">
+            <p-table [value]="lregistros" [scrollable]="true" scrollHeight="400px">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Productos por proveedor</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="120" class="!text-left">Módulo</th>
+                        <th width="100" class="!text-left">Cproducto proveedor</th>
+                        <th width="120" class="!text-left">Producto vendedor (proveedor)</th>
+                        <th width="160" class="!text-left">Producto comprador</th>
+                        <th width="80" class="!text-center"> Acciones</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td width="120" class="!text-left">{{reg.mdatos.nmodulo}}</td>
+                        <td width="100" class="!text-left">{{reg.pk.cproductoproveedor}}</td>
+                        <td width="120" class="!text-left">{{reg.nombre}}</td>
+                        <td width="160" class="!text-left">
+                            <span *ngIf="!this.estaVacio(reg.coperacion)"> {{reg.mdatos.nproductoinv}}</span>
+                            <span *ngIf="this.estaVacio(reg.coperacion)"> {{reg.mdatos.nproductoact}}</span>
+                        </td>
+                        <td width="80" class="!text-center">
+                            <div class="f-table-actions">
+                                <acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="summary">
+                    <div class="f-acciones-footer" *ngIf="ins">
+                        <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo(esInventario = true)" label="Crear inventario"
+                            class="f-btn f-float-left p-button-warn"></button>
+                        <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo(esInventario = false)" label="Crear act. fijo"
+                            class="f-btn f-float-left p-button-warn"></button>
+                    </div>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>
+
+<p-dialog appendTo="body" header="Producto proveedor" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" [style]="{width: '650px'}">
+    <form #formDialogo="ngForm" autocomplete="off">
+        <div class="f-datacontent grid grid-cols-12 gap-1">
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="fpkcprod" class="f-outputlabel required">Código producto proveedor</label>
+                </div>
+                <div class="col-span-12 md:col-span-7">
+                    <input class="!w-full" type="text" pInputText name="pfpkcprodk" [(ngModel)]="registro.pk.cproductoproveedor" required mayusculas maxlength="50" [disabled]="!registro.esnuevo" />
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="fnombre" class="f-outputlabel required">Nombre</label>
+                </div>
+                <div class="col-span-12 md:col-span-7">
+                    <input class="!w-full" type="text" pInputText name="fnombre" [(ngModel)]="registro.nombre" required mayusculas maxlength="300" [disabled]="!editable" />
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="esInventario === true">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="fpkcpersona" class="f-outputlabel required">Producto inventario</label>
+                </div>
+                <div class="col-span-9 md:col-span-7">
+                    <input class="!w-full" pInputText type="text" name="fnpersona" [(ngModel)]="registro.mdatos.nproductoinv" [readOnly]="true" required />
+                </div>
+                <div class="col-span-1 md:col-span-1">
+                    <button pButton type="button" name="lovpersonas" (click)="mostrarLovProducto()" icon="pi pi-directions" class="p-button-rounded" autofoco>
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="esInventario === false">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="factfijo" class="f-outputlabel required">Producto activo fijo</label>
+                </div>
+                <div class="col-span-9 md:col-span-7">
+                    <input class="!w-full" pInputText type="text" name="factfijo" [(ngModel)]="registro.mdatos.nproductoact" [readOnly]="true" required />
+                </div>
+                <div class="col-span-1 md:col-span-1">
+                    <button pButton type="button" name="lovactfijo" (click)="mostrarLovProductoActivos()" icon="pi pi-directions" class="p-button-rounded" autofoco>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <app-lov-productoacf (eventoLov)="fijarLovProductoActivoSelec($event)"></app-lov-productoacf>
+        <app-lov-productos #lovProductos (eventoLov)=fijarLovProductoSelec($event)></app-lov-productos>
+        <footer>
+            <acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo"></acciones-dialogo>
+        </footer>
+    </form>
+</p-dialog>

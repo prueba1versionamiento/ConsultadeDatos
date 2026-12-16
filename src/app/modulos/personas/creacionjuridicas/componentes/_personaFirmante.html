@@ -1,0 +1,118 @@
+<div class="f-contenedor-transaccion">
+
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Firmantes</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="100" class="!text-left">C&oacute;digo</th>
+						<th width="120" class="!text-left">Identificación</th>
+						<th class="!text-left">Nombre</th>
+						<th width="100" class="!text-left">Acciones</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td width="100" class="!text-left">{{reg.pk.secuencia}}</td>
+						<td class="!text-left">{{reg.identificacion}}</td>
+						<td class="!text-left">{{reg.apellidopaterno}} {{reg.apellidomaterno}} {{reg.primernombre}} {{reg.segundonombre}}</td>
+						<td width="100">
+							<div class="f-table-actions">
+								<acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary">
+					<div class="f-acciones-footer" *ngIf="ins">
+						<button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+					</div>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>
+
+
+
+<p-dialog appendTo="body" header="Firmante" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center">
+	<form #formDialogoDir="ngForm" autocomplete="off">
+		<div class="f-dialogo" style="max-width: 700px">
+			<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="pksecfirma" class="f-outputlabel required">Código</label>
+					</div>
+					<div class="col-span-12 md:col-span-1">
+						<input class="!w-full" type="text" pInputText id="pksecfirma" name="pksecfirma" [(ngModel)]="registro.pk.secuencia" [disabled]="true" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+					<div class="col-span-12 md:col-span-5">
+						<label for="tipoidentificacdetalle" class="f-outputlabel required">Tipo de identificación</label>
+					</div>
+					<div class="col-span-12 md:col-span-7">
+						<p-select class="w-full" appendTo="body" id="tipoidentificacdetalle" name="tipoidentificacdetalle" [options]="ltipoidentificacion" [(ngModel)]="registro.tipoidentificacdetalle"
+							required [disabled]="!editable" [filter]="true" filterBy="label"></p-select>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+					<div class="col-span-12 md:col-span-5">
+						<label for="identifirmante" class="f-outputlabel">Identificacion</label>
+					</div>
+					<div class="col-span-12 md:col-span-4">
+						<input class="!w-full" type="text" pInputText id="identifirmante" name="identifirmante" maxlength="13" entero [(ngModel)]="registro.identificacion" [disabled]="!editable" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-6 gap-1">
+					<div class="col-span-12 md:col-span-5">
+						<label for="apellidopaterno" class="f-outputlabel">Apellido paterno</label>
+					</div>
+					<div class="col-span-12 md:col-span-7">
+						<input class="!w-full" type="text" pInputText id="apellidopaterno" name="apellidopaterno" maxlength="20" mayusculas [(ngModel)]="registro.apellidopaterno"
+							[disabled]="!editable" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-6 gap-1">
+					<div class="col-span-12 md:col-span-5">
+						<label for="apellidomaterno" class="f-outputlabel">Apellido materno</label>
+					</div>
+					<div class="col-span-12 md:col-span-7">
+						<input class="!w-full" type="text" pInputText id="apellidomaterno" name="apellidomaterno" maxlength="20" mayusculas [(ngModel)]="registro.apellidomaterno"
+							[disabled]="!editable" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-6 gap-1">
+					<div class="col-span-12 md:col-span-5">
+						<label for="primernombre" class="f-outputlabel">Primer nombre</label>
+					</div>
+					<div class="col-span-12 md:col-span-7">
+						<input class="!w-full" type="text" pInputText id="primernombre" name="primernombre" maxlength="20" mayusculas [(ngModel)]="registro.primernombre" [disabled]="!editable" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-6 gap-1">
+					<div class="col-span-12 md:col-span-5">
+						<label for="segundonombre" class="f-outputlabel">Segundo nombre</label>
+					</div>
+					<div class="col-span-12 md:col-span-7">
+						<input class="!w-full" type="text" pInputText id="segundonombre" name="segundonombre" maxlength="20" mayusculas [(ngModel)]="registro.segundonombre" [disabled]="!editable" />
+					</div>
+				</div>
+
+			</div>
+			<footer>
+				<acciones-dialogo [formAcciones]="formDialogoDir" [componente]="componentehijo"></acciones-dialogo>
+			</footer>
+		</div>
+	</form>
+</p-dialog>

@@ -1,0 +1,193 @@
+<!-- TODA LA FUNCIONALIDAD PARA CARGAR Y EXTRAER PAGINAS -->
+<ng-container *ngIf="cargarDatos; else mostrarDatos">
+    @if(estadoAcordion) {
+    <p-accordion class="w-full" [value]="0">
+        <ng-container *ngIf="lGruposTramitesDocumentos.size > 0; else noData">
+            <ng-container *ngFor="let grupo of lGruposTramitesDocumentos | keyvalue; let i = index">
+                <p-accordion-panel [value]="i">
+                    <p-accordion-header>
+                        <p-chip label="{{obtenerNombreGrupo(grupo.key) }}" />
+                    </p-accordion-header>
+                    <p-accordion-content>
+                        <div style="width: 100%;">
+                            <p-table [value]="grupo.value" [scrollable]="grupo.value.length > 5" [scrollHeight]="grupo.value.length > 5 ? '300px' : null" dataKey="idreg">
+                                <ng-template pTemplate="header" let-columns>
+                                    <tr>
+                                        <th style="width:10%">Siglas</th>
+                                        <th style="width:50%">Tipo de documento</th>
+                                        <th class="!text-center" style="width:5%">Requerido</th>
+                                        <!-- <th style="width:30%">Comentario</th>
+                                    <th class="!text-center" style="width:5%">Verificado</th>
+                                    <th class="!text-center" style="width:5%">Documento Invalido</th> -->
+                                        <th class="!text-center">Acciones</th>
+                                        <th class="!text-center">
+
+                                        </th>
+                                    </tr>
+                                </ng-template>
+                                <ng-template pTemplate="body" let-item let-columns="columns" let-index="rowIndex">
+                                    <tr>
+                                        <td>
+                                            {{item.mdatos['siglas']}}
+                                        </td>
+                                        <td>
+                                            {{item.mdatos['ntipodocumento']}}
+                                        </td>
+                                        <td>
+                                            <div class="flex justify-center">
+                                                <p-checkbox size="large" [(ngModel)]="item.requerido" [binary]="true" [disabled]="true"></p-checkbox>
+                                            </div>
+                                        </td>
+                                        <!-- <td>
+                                        <textarea variant="filled" class="!w-full" pTextarea name="comentario" [(ngModel)]="item.comentario" mayusculas cols="30" [required]="item.esdocumentoinvalido == true"></textarea>
+                                    </td>
+                                    <td class="!text-center">
+                                        @if(item.requiereverificacion){
+                                        <p-checkbox size="large" [(ngModel)]="item.verificado" [binary]="true" [disabled]="item.esdocumentoinvalido"></p-checkbox>
+                                        }
+                                    </td>
+                                    <td class="!text-center">
+                                        @if(item.requiereverificacion){
+                                        <p-checkbox size="large" [(ngModel)]="item.esdocumentoinvalido" [binary]="true" [disabled]="item.verificado"></p-checkbox>
+                                        }
+                                    </td> -->
+                                        <td class="justify-center">
+                                            <app-subir-docs-requisito [tbpmRequisitoItem]="item" [cdocumentoGeneral]="getclaveCompuesta(grupo.key,cpersonaDinamica)" [cdocumentoDestino]="item.pk"
+                                                [regRelacionado]="solicitudReg" [tramitetarea]="tramitetarea" [mostrarEliminar]="item.permitemodificar" [tbpmtarearequisito]="tbpmtarearequisito"
+                                                [subirarchivo]="item.permitemodificar" [porcentajeCompresion]="porcentajeCompresion"></app-subir-docs-requisito>
+                                        </td>
+                                        <td>
+                                            @if(item.permitemodificar){
+                                            <app-docs-extraer-pag (documentoextraido)="cargarArchivo($event)" (extraerDocumento)="extraerDocumentos($event)"
+                                                [cdocumentoGeneral]="getclaveCompuesta(grupo.key,cpersonaDinamica)" [cdocumentoDestino]="item.pk" [nombreDocDestino]="item.mdatos.siglas"
+                                                [isDisabled]="!habilitaPagina"></app-docs-extraer-pag>
+                                            }
+                                        </td>
+                                    </tr>
+                                </ng-template>
+                            </p-table>
+                        </div>
+                    </p-accordion-content>
+                </p-accordion-panel>
+            </ng-container>
+        </ng-container>
+
+        <!-- Mostrar un mensaje si el Map está vacío -->
+        <ng-template #noData>
+            <p>No hay documentos.</p>
+        </ng-template>
+    </p-accordion>
+    }
+</ng-container>
+
+
+<!-- FUNCIONALIDAD SOLO PARA MOSTRAR DATOS-->
+<ng-template #mostrarDatos>
+    @if(estadoAcordion) {
+    <p-accordion class="w-full" [value]="0">
+        <ng-container *ngIf="lGruposTramitesDocumentos.size > 0; else noData">
+            <ng-container *ngFor="let grupo of lGruposTramitesDocumentos | keyvalue; let i = index">
+
+                <p-accordion-panel [value]="i">
+                    <p-accordion-header>
+                        <p-chip label="{{obtenerNombreGrupo(grupo.key) }}" />
+                    </p-accordion-header>
+                    <p-accordion-content>
+                        <!-- Mostrar los valores dentro de cada grupo -->
+                        <div style="width: 100%;">
+                            <p-table [value]="grupo.value" [scrollable]="grupo.value.length > 5" [scrollHeight]="grupo.value.length > 5 ? '300px' : null" dataKey="idreg">
+                                <ng-template pTemplate="header" let-columns>
+                                    <tr>
+                                        @if(permiteVisualizar){
+                                        <th style="width:50%">Tipo de documento</th>
+                                        <th class="!text-center" style="width:20%">Acciones</th>
+                                        }@else{
+                                        @if(permiteverificar){
+                                        <th style="width:30%">Tipo de documento</th>
+                                        <th class="!text-center" style="width:10%">Requerido</th>
+                                        <th class="!text-center" style="width:10%">Requiere verificación</th>
+                                        <th style="width:30%">Comentario</th>
+                                        <th class="!text-center" style="width:5%">Verificado</th>
+                                        <th class="!text-center" style="width:5%">Documento Invalido</th>
+                                        <th class="!text-center" style="width:10%">Acciones</th>
+                                        }@else{
+                                        <th style="width:50%">Tipo de documento</th>
+                                        <th class="!text-center" style="width:10%">Requerido</th>
+                                        <th class="!text-center" style="width:10%">Requiere verificación</th>
+                                        <th class="!text-center" style="width:10%">Verificado</th>
+                                        <th class="!text-center" style="width:20%">Acciones</th>
+                                        }
+                                        }
+
+                                    </tr>
+                                </ng-template>
+                                <ng-template pTemplate="body" let-item let-columns="columns" let-index="rowIndex">
+                                    <tr>
+                                        @if(permiteVisualizar){
+                                        <td>
+                                            {{item.mdatos['ntipodocumento']}}
+                                        </td>
+                                        <td class="justify-center">
+                                            <app-subir-docs-requisito [tbpmRequisitoItem]="item" [cdocumentoGeneral]="getclaveCompuesta(grupo.key,cpersonaDinamica)" [cdocumentoDestino]="item.pk"
+                                                [regRelacionado]="solicitudReg" [tramitetarea]="tramitetarea" [mostrarEliminar]="false" [mostrarDescargar]="mostrarDescargar" [mostrarVer]="true"
+                                                [tbpmtarearequisito]="tbpmtarearequisito" [subirarchivo]="false"></app-subir-docs-requisito>
+                                        </td>
+                                        }@else{
+                                        <td>
+                                            {{item.mdatos['ntipodocumento']}}
+                                        </td>
+                                        <td>
+                                            <div class="flex justify-center">
+                                                <p-checkbox size="large" [(ngModel)]="item.requerido" [binary]="true" [disabled]="true"></p-checkbox>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="flex justify-center">
+                                                <p-checkbox size="large" [(ngModel)]="item.requiereverificacion" [binary]="true" [disabled]="true"></p-checkbox>
+                                            </div>
+                                        </td>
+
+                                        @if(permiteverificar){
+                                        <td>
+                                            <textarea variant="filled" class="!w-full" pTextarea name="comentario" [(ngModel)]="item.comentario" mayusculas cols="30"
+                                                [required]="item.esdocumentoinvalido == true"></textarea>
+                                        </td>
+                                        <td class="!text-center">
+                                            @if(item.requiereverificacion){
+                                            <p-checkbox size="large" [(ngModel)]="item.verificado" [binary]="true" [disabled]="item.esdocumentoinvalido"></p-checkbox>
+                                            }
+                                        </td>
+                                        <td class="!text-center">
+                                            @if(item.requiereverificacion){
+                                            <p-checkbox size="large" [(ngModel)]="item.esdocumentoinvalido" [binary]="true" [disabled]="item.verificado"></p-checkbox>
+                                            }
+                                        </td>
+                                        }@else{
+                                        <td>
+                                            <div class="flex justify-center">
+                                                <p-checkbox size="large" [(ngModel)]="item.verificado" [binary]="true" [disabled]="true"></p-checkbox>
+                                            </div>
+                                        </td>
+                                        }
+                                        <td class="justify-center">
+                                            <app-subir-docs-requisito [tbpmRequisitoItem]="item" [cdocumentoGeneral]="getclaveCompuesta(grupo.key,cpersonaDinamica)" [cdocumentoDestino]="item.pk"
+                                                [regRelacionado]="solicitudReg" [tramitetarea]="tramitetarea" [mostrarEliminar]="false" [tbpmtarearequisito]="tbpmtarearequisito"
+                                                [subirarchivo]="false"></app-subir-docs-requisito>
+                                        </td>
+                                        }
+                                    </tr>
+                                </ng-template>
+                            </p-table>
+                        </div>
+                    </p-accordion-content>
+                </p-accordion-panel>
+            </ng-container>
+        </ng-container>
+
+        <!-- Mostrar un mensaje si el Map está vacío -->
+        <ng-template #noData>
+            <p>No hay documentos.</p>
+        </ng-template>
+    </p-accordion>
+    }
+</ng-template>

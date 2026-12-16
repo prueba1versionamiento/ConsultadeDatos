@@ -1,0 +1,120 @@
+<div class="col-span-12 lg:col-span-2"></div>
+
+<div class="f-contenedor-transaccion col-span-12 lg:col-span-8">
+	<form #formulario="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-2">
+				<label for="fsucursal" class="f-outputlabel">Sucursales:</label>
+			</div>
+
+			<div class="col-span-3 md:col-span-2">
+				<div class="flex flex-col items-center leading-tight">
+					<label for="ingredient1" class="-mt-2">Todos</label>
+					<p-checkbox size="large" inputId="ingredient1" name="todossucursales" [(ngModel)]="todossucursales" [binary]="true" (onChange)="todosSucursal()" />
+				</div>
+			</div>
+			<div class="col-span-9 md:col-span-8">
+				<p-selectButton [unselectable]="true" styleClass="!w-full" style="width: 100% !important;" id="fsucursal" name="fsucursal" multiple="false" [options]="lsucursales" required
+					[(ngModel)]="csucursalseleccionados" (onChange)="seleccionaSucursal($event.value)">
+				</p-selectButton>
+			</div>
+		</div>
+
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="!todossucursales && lagencias.length>0">
+			<div class="col-span-12 md:col-span-2">
+				<label for="fagencia" class="f-outputlabel">Agencias:</label>
+			</div>
+
+			<div class="col-span-3 md:col-span-2">
+				<div class="flex flex-col items-center leading-tight">
+					<label for="ingredient2" class="-mt-2">Todos</label>
+					<p-checkbox size="large" inputId="ingredient2" name="todosagencias" [(ngModel)]="todosagencias" [binary]="true" (onChange)="todosAgencia()" />
+				</div>
+			</div>
+			<div class="col-span-9 md:col-span-8">
+				<p-selectButton [unselectable]="true" styleClass="!w-full" style="width: 100% !important;" id="fagencia" name="fagencia" multiple="true" [options]="lagencias"
+					[required]="!todosagencias" [(ngModel)]="cagenciaseleccionados" (onChange)="seleccionaAgencia($event.value)"></p-selectButton>
+			</div>
+		</div>
+
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-2">
+				<label for="fproductos" class="f-outputlabel">Productos:</label>
+			</div>
+
+			<div class="col-span-3 md:col-span-2">
+				<div class="flex flex-col items-center leading-tight">
+					<label for="ingredient3" class="-mt-2">Todos</label>
+					<p-checkbox size="large" inputId="ingredient3" name="todosproductos" [(ngModel)]="todosproductos" [binary]="true" (onChange)="todosProducto()" />
+				</div>
+			</div>
+			<div class="col-span-9 md:col-span-8">
+				<p-selectButton [unselectable]="true" styleClass="!w-full" style="width: 100% !important;" id="fproductos" name="fproductos" multiple="true" [options]="lproductos" required
+					[(ngModel)]="cproductoseleccionados" (onChange)="seleccionaProducto($event.value)">
+				</p-selectButton>
+			</div>
+		</div>
+
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="!todosproductos && ltiposproducto.length>0">
+			<div class="col-span-12 md:col-span-2">
+				<label for="ftiposproductos" class="f-outputlabel">Tipo de Productos:</label>
+			</div>
+
+			<div class="col-span-3 md:col-span-2">
+				<div class="flex flex-col items-center leading-tight">
+					<label for="ingredient4" class="-mt-2">Todos</label>
+					<p-checkbox size="large" inputId="ingredient4" name="todostiposproductos" [(ngModel)]="todostiposproductos" [binary]="true" (onChange)="todosTipoProducto()" />
+				</div>
+			</div>
+			<div class="col-span-9 md:col-span-8">
+				<p-selectButton [unselectable]="true" styleClass="!w-full" style="width: 100% !important;" id="ftiposproductos" name="ftiposproductos" multiple="true" [options]="ltiposproducto"
+					[required]="!todostiposproductos" [(ngModel)]="ctipoproductoseleccionados" (onChange)="seleccionaTipoProducto($event.value)"></p-selectButton>
+			</div>
+		</div>
+
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-2">
+				<label for="festados" class="f-outputlabel">Estados:</label>
+			</div>
+
+			<div class="col-span-3 md:col-span-2">
+				<div class="flex flex-col items-center leading-tight">
+					<label for="ingredient5" class="-mt-2">Todos</label>
+					<p-checkbox size="large" inputId="ingredient5" name="todosestados" [(ngModel)]="todosestados" [binary]="true" (onChange)="todosEstado()" />
+				</div>
+			</div>
+			<div class="col-span-9 md:col-span-8">
+				<p-selectButton [unselectable]="true" styleClass="!w-full" style="width: 100% !important;" id="festados" name="festados" multiple="true" [options]="lestados" required
+					[(ngModel)]="cestadosseleccionados" (onChange)="seleccionaEstado($event.value)">
+				</p-selectButton>
+			</div>
+		</div>
+
+		<div class="col-span-6">
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-4">
+					<label for="fdesde" class="f-outputlabel required">Fecha Desde</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<p-datepicker appendTo="body" name="fdesde" [(ngModel)]="mcampos.camposfecha.finicio" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+						[yearRange]="anioactual-100+':'+anioactual" [disabled]="!editable" [dateFormat]="formatofecha" required showButtonBar="true"></p-datepicker>
+				</div>
+			</div>
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-4">
+					<label for="fdesde" class="f-outputlabel required">Fecha Hasta</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<p-datepicker appendTo="body" name="fhasta" [(ngModel)]="mcampos.camposfecha.ffin" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+						[yearRange]="anioactual-100+':'+anioactual" [disabled]="!editable" [dateFormat]="formatofecha" required showButtonBar="true"></p-datepicker>
+				</div>
+			</div>
+		</div>
+	</form>
+
+	<div class="f-datacontent grid grid-cols-12 gap-1">
+		<div class="col-span-4">
+			<app-jasper [componente]="componentehijo" [formulario]="formulario" clasealineacion="!text-center"></app-jasper>
+		</div>
+	</div>
+</div>

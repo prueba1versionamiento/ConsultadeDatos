@@ -1,0 +1,124 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera col-span-12">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+	<div class="grid border border-1 p-3 pb-2" style="width: 100%;">
+		<div class="f-datacontent grid grid-cols-12 gap-1 mb-1 justify-center">
+			<p class="upload-instructions">
+				Subir archivo en formato .txt delimitado por punto y coma (;)<br />
+				<strong>COPERACION1;DETALLE</strong><br />
+				<strong>COPERACION2;DETALLE</strong><br />
+				<strong>...</strong>
+			</p>
+		</div>
+
+		<form #formularioOperacion="ngForm" autocomplete="off">
+			<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+				<div class="col-span-12">
+					<div class="title_separator">
+						<i class="material-icons">adjust</i>
+						<span>Carga de archivo</span>
+					</div>
+					<hr />
+				</div>
+
+				<!-- Columna de subida de archivo -->
+				<div class="col-span-12 md:col-span-8">
+					<p-fileUpload [chooseLabel]="nombreArchivoGeneral || 'Escoger archivo'" [chooseIcon]="!estaVacio(nombreArchivoGeneral) ? 'pi pi-check' : 'pi pi-upload'" [auto]="true"
+						name="creditos[]" mode="basic" (onSelect)="onSelectArchivo($event)" class="upload-hidden" accept=".txt" [maxFileSize]="1000000" [uploadLabel]="">
+					</p-fileUpload>
+				</div>
+			</div>
+		</form>
+	</div>
+
+	<p-tabView>
+		<p-tabPanel header="Registros Procesados">
+			<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+				<div class="col-span-12">
+					<p-table [value]="lregistros" [scrollable]="true" scrollHeight="350px" dataKey="idreg">
+						<ng-template pTemplate="caption">
+							<div class="text-lg font-bold">Operaciones de Crédito</div>
+						</ng-template>
+						<ng-template pTemplate="header">
+							<tr>
+								<th width="100" class="!text-left">Fecha apertura</th>
+								<th class="!text-left">Operacion</th>
+								<th width="50" class="!text-left">Estado</th>
+								<th width="100" class="!text-left">Identificación</th>
+								<th width="250" class="!text-left">Cliente</th>
+								<th width="60" class="!text-center">Monto</th>
+								<th width="60" class="!text-left">Plazo</th>
+								<th width="60" class="!text-left">Tasa</th>
+								<th width="200" class="!text-left">Sucursal</th>
+								<th width="100" class="!text-left">Fecha Vencimiento</th>
+								<th width="250" class="!text-left">Descripción destino</th>
+								<th width="70" class="!text-center">Es vinculado?</th>
+								<th width="150" class="!text-left">Motivo Seguimiento</th>
+								<th width="70" class="!text-center">Dar seguimiento? <p-checkbox size="large" (onChange)="seleccionarTodos()" [(ngModel)]="todos" [binary]="true"></p-checkbox></th>
+							</tr>
+						</ng-template>
+						<ng-template pTemplate="body" let-reg>
+							<tr>
+								<td width="100" class="!text-left">{{integerToFormatoFechaISO(reg.fapertura)}}</td>
+								<td width="100" class="!text-left">{{reg.coperacion}}</td>
+								<td width="50" class="!text-left">{{reg.cestatus}}</td>
+								<td width="100" class="!text-left">{{reg.identificacion}}</td>
+								<td width="250" class="!text-left">{{reg.nombres}}</td>
+								<td width="60" class="!text-right">{{reg.monto | number:'1.2-2'}}</td>
+								<td width="60" class="!text-left">{{reg.plazo}}</td>
+								<td width="60" class="!text-left">{{reg.tasa | number:'1.2-2'}}</td>
+								<td width="200" class="!text-left">{{reg.nsucursal}}</td>
+								<td width="100" class="!text-left">{{integerToFormatoFechaISO(reg.fvencimientoseguimiento)}}</td>
+								<td width="250" class="!text-left">{{reg.comentariodestino}}</td>
+								<td width="70">
+									<div class="flex justify-center">
+										<p-checkbox size="large" [ngModel]="reg.esvinculado" [binary]="true" [disabled]="true"></p-checkbox>
+									</div>
+								</td>
+								<td width="150" class="!text-left">{{reg.nmotivoseguimiento}}</td>
+								<td width="70">
+									<div class="flex justify-center">
+										<p-checkbox size="large" [(ngModel)]="reg.requiereseguimiento" [binary]="true" [disabled]="reg.requiereseguimiento"></p-checkbox>
+									</div>
+								</td>
+							</tr>
+						</ng-template>
+					</p-table>
+				</div>
+			</div>
+		</p-tabPanel>
+	</p-tabView>
+	<p-dialog header="Resultado de la Carga" [(visible)]="displayDialog" [modal]="true" [closable]="false" [style]="{width: '600px'}">
+		<!-- Tabla con 3 columnas -->
+		<p-table [value]="listaError" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[5, 10, 20, 50]" [showCurrentPageReport]="true"
+			currentPageReportTemplate="Mostrando {first} a {last} de {totalRecords} registros" paginatorPosition="bottom" pageLinks="3" [tableStyle]="{'width': '100%'}">
+			<ng-template pTemplate="caption">
+				<div class="text-lg font-bold">Registros con errores</div>
+			</ng-template>
+			<ng-template pTemplate="header">
+				<tr>
+					<th scope="col">Coperacion</th>
+					<th scope="col">Detalle</th>
+					<th scope="col">Observacion</th>
+				</tr>
+			</ng-template>
+			<ng-template pTemplate="body" let-row>
+				<tr>
+					<td>{{row.coperacion}}</td>
+					<td>{{row.detalle}}</td>
+					<td>{{row.observacion}}</td>
+				</tr>
+			</ng-template>
+		</p-table>
+
+		<!-- Espacio extra para evitar que el dropdown se recorte -->
+		<div style="height:50px"></div>
+
+		<!-- Botón Cerrar -->
+		<div class="p-d-flex p-jc-end p-mt-3">
+			<button pButton type="button" label="Cerrar" (click)="displayDialog=false"></button>
+		</div>
+	</p-dialog>
+
+</div>

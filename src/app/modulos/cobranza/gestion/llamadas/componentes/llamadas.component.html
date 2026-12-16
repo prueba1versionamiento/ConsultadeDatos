@@ -1,0 +1,317 @@
+<div class="f-contenedor-transaccion">
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12">
+            @for(item of msgs; track item.id){
+            <p-message [severity]="item.severity" [text]="item.summary" closable class="mb-2 w-full"></p-message>
+            }
+        </div>
+    </div>
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+    </div>
+
+    <div class="f-acciones-cabecera grid grid-cols-12">
+        <div class="grid grid-cols-12 col-span-4 gap-1">
+            <div class="col-span-3 md:col-span-3">
+                <label for="crangodias" class="f-outputlabel required">Días de mora:</label>
+            </div>
+            <div class="col-span-9 md:col-span-9">
+                <p-select class="w-full" appendTo="body" id="crangodias" name="crangodias" [options]="lrangodias" [disabled]="(tran===1024 && !esUsuarioApoyo)"
+                    (onChange)="cambiarFiltrorangodias($event)" [(ngModel)]="rangodiasSelecionada" required [filter]="true" filterBy="label"></p-select>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="col-span-12">
+            <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Créditos vigentes, vencidos y castigados</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="100" class="!text-left">Coperación</th>
+                        <th width="280" class="!text-left">Titular</th>
+                        <th width="100" class="!text-left">Identificación</th>
+                        <th (click)="cambiarOrden('monto')" width="80" class="!text-right">Monto <i
+                                [class]="columnaParaOrdenar !='monto' ? 'pi pi-sort' : ordenAscendente? 'pi pi-sort-up' : 'pi pi-sort-down' "></i></th>
+                        <th width="40" class="!text-right">Calificación</th>
+                        <th width="60" class="!text-right">Estado</th>
+                        <th (click)="cambiarOrden('diasmorosidad')" width="50" class="!text-center">Dias de Mora <i
+                                [class]="columnaParaOrdenar !='diasmorosidad' ? 'pi pi-sort' : ordenAscendente? 'pi pi-sort-up' : 'pi pi-sort-down' "></i></th>
+                        <th (click)="cambiarOrden('montocuota')" width="70" class="!text-right">Valor mora <i
+                                [class]="columnaParaOrdenar !='montocuota' ? 'pi pi-sort' : ordenAscendente? 'pi pi-sort-up' : 'pi pi-sort-down' "></i></th>
+                        <th width="50" class="!text-right">Fecha compromiso pago</th>
+                        <th width="100" class="!text-right">Última gestión</th>
+                        <th width="100" class="!text-right">Gestión de Cobro</th>
+                    </tr>
+                    <tr>
+                        <th class="!text-left"><input class="!w-full" type="text" pInputText placeholder="Buscar con 'enter'" [(ngModel)]="filterOperacion" maxlength="13"
+                                (keyup.enter)="filterTable()" /></th>
+                        <th class="!text-left"><input class="!w-full" type="text" pInputText placeholder="Buscar con 'enter'" [(ngModel)]="filterNombre" maxlength="40" (keyup.enter)="filterTable()" />
+                        </th>
+                        <th class="!text-left"><input class="!w-full" type="text" pInputText placeholder="Buscar con 'enter'" [(ngModel)]="filterIdentificacion" maxlength="13"
+                                (keyup.enter)="filterTable()" /></th>
+                        <th></th>
+                        <th></th>
+                        <th></th>
+                        <th></th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td class="!text-left">{{reg.coperacion}}</td>
+                        <td class="!text-left">{{reg.npersona}}</td>
+                        <td class="!text-left">{{reg.nidentificacion}}</td>
+                        <td width="80" class="!text-right">{{reg.monto | number:'1.2-2'}}</td>
+                        <td class="!text-right">{{reg.calificacion}}</td>
+                        <td class="!text-right"><p-chip [label]="reg.cestatus" styleClass="vencida"></p-chip> </td>
+                        <td width="50" class="!text-right">{{reg.diasmorosidad}}</td>
+                        <td width="70" class="!text-right">{{reg.montocuota | number:'1.2-2' }}</td>
+                        <td class="!text-right">{{integerToFormatoFechaISO(reg.fpromesapagoactual)}}</td>
+                        <td width="100" class="!text-right">{{reg.nnotificacionactual}}</td>
+                        <td width="110">
+                            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                                <div class="col-span-6">
+                                    <acciones-reg *ngIf="(tran===1024 && esUsuarioApoyo) || tran!==1024" [componente]="componentehijo" [reg]="reg"></acciones-reg>
+                                </div>
+                                <div class="col-span-6">
+                                    <button type="button" *ngIf="(tran===1024 && esUsuarioApoyo) || tran!==1024" pButton icon="pi pi-history" (click)="consultaHistorialLlamadas(reg)"
+                                        class="p-button-rounded" title="Ver historial de llamadas">
+                                    </button>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+
+</div>
+
+
+
+
+<p-dialog appendTo="body" header="Ingreso de gestión de cobro - LLAMADAS" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" [contentStyle]="{'overflow':'visible'}"
+    styleClass="w-[90%] md:w-[50%]">
+    <app-alert-dialog></app-alert-dialog>
+    <form #formDialogoProv="ngForm" autocomplete="off">
+        <div class="f-dialogo">
+
+            <div class="f-acciones-cabecera grid grid-cols-1">
+                <acciones-cabecera [componente]="componentehijo" [mostrarRecargar]="false"></acciones-cabecera>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                @for(item of msgs; track item.id){
+                <p-message [severity]="item.severity" [text]="item.summary" closable class="mb-2"></p-message>
+                }
+            </div>
+
+            <div class="col-span-12">
+                <div class="title_separator_bg">
+                    <i class="material-icons">article</i>
+                    <span>Detalles del crédito</span>
+                </div>
+                <hr />
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-8">
+                    <div class="col-span-3 md:col-span-3"><b>Titular: </b> </div>
+                    <div class="col-span-9 md:col-span-9"><span>{{registro.npersona}}</span></div>
+                    <div class="col-span-3 md:col-span-3"><b>Identificación: </b> </div>
+                    <div class="col-span-9 md:col-span-9"><span>{{registro.nidentificacion}}</span></div>
+                    <div class="col-span-3 md:col-span-3"><b>C. Operación: </b> </div>
+                    <div class="col-span-9 md:col-span-9"><span>{{registro.coperacion}}</span></div>
+                    <div class="col-span-3 md:col-span-3"><b>Monto: </b> </div>
+                    <div class="col-span-9 md:col-span-9"><span>{{registro.monto | number:'1.2-2' }}</span></div>
+                    <div class="col-span-3 md:col-span-3"><b>Última gestión: </b> </div>
+                    <div class="col-span-9 md:col-span-9"><span>{{registro.nnotificacionactual}}</span></div>
+                    <div class="col-span-3 md:col-span-3"><b>Última Fecha de compromiso: </b> </div>
+                    <div class="col-span-9 md:col-span-9"><span>{{integerToFormatoFechaISO(registro.fpromesapagoactual)}}</span></div>
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-4">
+                    <div class="col-span-3 md:col-span-3"><b>Dias mora: </b> </div>
+                    <div class="col-span-9 md:col-span-9"><span>{{registro.diasmorosidad}}</span></div>
+                    <div class="col-span-3 md:col-span-3"><b>Monto deuda: </b> </div>
+                    <div class="col-span-9 md:col-span-9"><span>{{registro.montocuota | number:'1.2-2'}}</span></div>
+                    <div class="col-span-3 md:col-span-9">
+                        <button type="button" class="w-full" pButton (click)="consultaOpeCartera(registro)" icon="pi pi-list" class="p-button-rounded mx-2 f-float-right"
+                            title="Ver detalles del crédito"></button>
+                        <button type="button" class="w-full" pButton (click)="consultaOpeVista(registro)" icon="pi pi-dollar" class="p-button-rounded mx-2 f-float-right"
+                            title="Ver detalles cuentas"></button>
+                    </div>
+                </div>
+            </div>
+            <br />
+
+            <div class="col-span-12">
+                <div class="title_separator_bg">
+                    <i class="material-icons">call</i>
+                    <span>Detalles de la llamada</span>
+                </div>
+                <hr />
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="metodo" class="f-outputlabel required">Contacto:</label>
+                </div>
+                <div class="col-span-12 md:col-span-7 flex items-center">
+                    <p-select class="w-full" appendTo="body" name="contacto" [options]="lreferencias" (onChange)="cambiarContacto($event)" [(ngModel)]="registro.mdatos.ncontacto"
+                        [required]="esCampoRequerido" [filter]="true" filterBy="label"></p-select>
+                </div>
+                <div class="col-span-12 md:col-span-1 flex items-center">
+                    <button type="button" class="w-full" pButton (click)="generaWhatsappLink(registro)" icon="pi pi-whatsapp" class="p-button-rounded" title="Enviar notificación por whatsapp"
+                        [disabled]="!habilitarWhatsapp"></button>
+                </div>
+                <div class="col-span-12 md:col-span-1 flex items-center">
+                    <button type="button" class="w-full" pButton (click)="notificarEmailCompromisoPago(registro)" icon="pi pi-envelope" class="p-button-rounded"
+                        title="Enviar notificación por correo electrónico" [disabled]="!habilitarEmail"></button>
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="registro.mdatos.otrocontacto">
+                <div class="col-span-12 md:col-span-6">
+                    <label for="llamada_telefono" class="f-outputlabel required">Número telefónico ( CONVENCIONAL / MÓVIL):</label>
+                </div>
+                <div class="col-span-12 md:col-span-2">
+                    <input class="!w-full" entero pInputText id="prefijo_telefono" name="prefijo_telefono" [(ngModel)]="registro.mdatos.prefijo_telefono" required maxlength="6"
+                        (ngModelChange)="agregarCaracterPorDefecto()" />
+                </div>
+                <div class="col-span-12 md:col-span-4">
+                    <input class="!w-full" entero pInputText id="llamada_telefono" name="llamada_telefono" [(ngModel)]="registro.mdatos.llamada_telefono" required maxlength="10" />
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="registro.mdatos.otrocontacto">
+                <div class="col-span-12 md:col-span-6">
+                    <label for="llamada_ncontacto" class="f-outputlabel required">Apellidos y nombres de la persona contactada:</label>
+                </div>
+                <div class="col-span-12 md:col-span-6">
+                    <input class="!w-full" type="text" pInputText id="llamada_ncontacto" name="llamada_ncontacto" [(ngModel)]="registro.mdatos.llamada_ncontacto" mayusculas required maxlength="60"
+                        (keypress)="validarTexto($event)" />
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="registro.mdatos.otrocontacto">
+                <div class="col-span-12 md:col-span-6">
+                    <label for="ctipovinculacion" class="f-outputlabel required">Tipo de vinculación con el titular del crédito:</label>
+                </div>
+                <div class="col-span-12 md:col-span-6">
+                    <p-select class="w-full" appendTo="body" id="ctipovinculacion" name="ctipovinculacion" [options]="ltipovinculacion" (onChange)="cambiarTipoVinculacion($event)"
+                        [(ngModel)]="registro.ctipovinculacion" required [filter]="true" filterBy="label"></p-select>
+                </div>
+            </div>
+            <br />
+            <div class="col-span-12">
+                <div class="title_separator_bg">
+                    <i class="material-icons">payment</i>
+                    <span>Compromiso de pago</span>
+                </div>
+                <hr />
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-6">
+                    <label for="resultado" class="f-outputlabel required">Resultado de la Cobranza:</label>
+                </div>
+                <div class="col-span-12 md:col-span-6">
+                    <p-select class="w-full" appendTo="body" name="resultado" [options]="lresultadocobranza" (onChange)="cambiarResultadoCobranza($event)"
+                        [(ngModel)]="registro.mdatos.cdetalleresultado" [required]="esCampoRequerido"></p-select>
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="compromisoPago">
+                <div class="col-span-12 md:col-span-6">
+                    <label for="modo" class="f-outputlabel required">Modo o tipo de pago:</label>
+                </div>
+                <div class="col-span-12 md:col-span-6">
+                    <p-select class="w-full" appendTo="body" name="modo" [options]="lmodosdepago" [(ngModel)]="registro.mdatos.cdetalleopcionpago" [required]="esCampoRequerido" [filter]="true"
+                        filterBy="label" (onClick)="validarCamposCompromisoPago(registro)"></p-select>
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="compromisoPago">
+                <div class="col-span-12 md:col-span-6">
+                    <label for="fpago" class="f-outputlabel">Fecha de compromiso de pago:
+                    </label>
+                </div>
+                <div class="col-span-12 md:col-span-6">
+                    <p-datepicker name="fpago" [required]="compromisoPago" [(ngModel)]="registro.mdatos.fpago" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+                        [yearRange]="anioactual+':'+(anioactual+2)" [dateFormat]="formatofecha" showButtonBar="true" [minDate]="minDate" [maxDate]="maxDate"
+                        (onSelect)="validarCamposCompromisoPago(registro)"></p-datepicker>
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 p-nogutte" *ngIf="compromisoPago">
+                <div class="col-span-12 md:col-span-6">
+                    <label for="montopago" class="f-outputlabel"> Monto de pago:</label>
+                </div>
+                <div class="col-span-12 md:col-span-6">
+                    <p-inputgroup>
+                        <p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+                        <input class="!w-full" id="montopago" name="montopago" type="text" pInputText [required]="esCampoRequerido" [(ngModel)]="registro.mdatos.montopago" numero
+                            (ngModelChange)="validarCamposCompromisoPago(registro)" />
+                    </p-inputgroup>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                @for(item of msgsInfo; track item.id){
+                <p-message [severity]="item.severity" [text]="item.summary" closable class="mb-2"></p-message>
+                }
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-6">
+                    <label for="observaciones" class="f-outputlabel">Observaciones (de 15 hasta 45 caracteres)</label>
+                </div>
+                <div class="col-span-2 md:col-span-6">
+                    <textarea variant="filled" class="!w-full" pTextarea name="observaciones" [(ngModel)]="registro.mdatos.observaciones" rows="3" mayusculas minlength="15" maxlength="45"
+                        (keydown)="observacionKeyPres($event)"></textarea>
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="esCompromisoPagoWhasapp">
+                <div class="col-span-12 md:col-span-6">
+                    <label for="compromiso" class="f-outputlabel required">Enviar compromiso de pago por whatsapp:</label>
+                </div>
+                <div class="col-span-12 md:col-span-6">
+                    <button type="button" class="w-full" pButton (click)="generaWhatsappLinkCompormisoPago(registro)" icon="pi pi-whatsapp" class="p-button-rounded" title="Abrir whatsapp"></button>
+                </div>
+            </div>
+        </div>
+    </form>
+</p-dialog>
+
+
+<p-dialog appendTo="body" header="Historial de Llamadas" [(visible)]="mostrarDialogoHistorial" [modal]="true" position="center" [contentStyle]="{'overflow':'visible'}" styleClass="w-[90%] md:w-[40%]">
+    <div class="f-dialogo">
+        <p *ngIf="lHistorialLlamadas.length == 0"> * No hay llamadas registradas a este crédito</p>
+        <p-timeline [value]="lHistorialLlamadas">
+            <ng-template pTemplate="content" let-event>
+                <span>{{event.contacto}}</span><br />
+                <b>{{event.nombre}}</b> {{integerToFormatoFechaISO(event.fpromesapago)}}<br />
+                <span>{{ event.numerotelefonico }}</span><br />
+                <small class="p-text-secondary">{{ event.comentario }}</small>
+                <hr />
+                <br />
+            </ng-template>
+            <ng-template pTemplate="opposite" let-event>
+                {{ event.freal | date: 'yyyy-MM-dd HH:mm:ss' }}
+            </ng-template>
+        </p-timeline>
+    </div>
+</p-dialog>
+
+
+<p-dialog appendTo="body" header="Operación de Crédito" [(visible)]="opeCar.mostrarDialogoGenerico" [modal]="true" [contentStyle]="{'width': '80vw', 'height': '40vw'}">
+    <div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12">
+            <app-consulta-operacion></app-consulta-operacion>
+        </div>
+    </div>
+</p-dialog>
+<p-dialog appendTo="body" header="Operaciónes Ahorros" [(visible)]="opeVis.mostrarDialogoGenerico" [modal]="true" [contentStyle]="{'width': '80vw'}">
+    <div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12">
+            <app-consolidado></app-consolidado>
+        </div>
+    </div>
+</p-dialog>

@@ -1,0 +1,78 @@
+<app-lov-cuentas-contables #lovctacompra (eventoCuentaContable)="fijarLovCtaCompra($event)"></app-lov-cuentas-contables>
+
+<div class="grid grid-cols-12 gap-1 mb-2 justify-center">
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-10 md:col-start-2">
+        <div class="col-span-3 md:col-span-3">
+            <label for="ntipoimpuesto" class="f-outputlabel required">Total factura</label>
+        </div>
+        <div class="col-span-3 md:col-span-3">
+            <label for="ntipoimpuesto" class="f-outputtext">{{ingresocompra.comprobante.registro.totalfact}}</label>
+        </div>
+
+        <div class="col-span-6 md:col-span-6 text-right">
+            <app-jasper [componente]="componentehijo" metododescargar="descargarReporteComprobanteCompra" [mostrarexcel]="false">
+            </app-jasper>
+        </div>
+    </div>
+
+    <div class="col-span-12 md:col-span-10 md:col-start-2">
+        <p-table [value]="lregistros" [scrollable]="true" scrollHeight="400px">
+            <ng-template pTemplate="header">
+                <tr>
+                    <th class="!text-left" width="150">Nombre</th>
+                    <th class="!text-right" width="40">Porcentaje</th>
+                    <th class="!text-left" width="80">No cuenta</th>
+                    <th class="!text-left" width="150">Cuenta</th>
+                    <th class="!text-left" width="120">Sucursal</th>
+                    <th class="!text-right" width="70"></th>
+                    <th class="!text-right" width="20">Débito</th>
+                    <th width="10"></th>
+                    <th class="!text-right" width="70"></th>
+                    <th class="!text-right" width="20">Crédito</th>
+                    <th class="!text-right" width="60"></th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-reg>
+                <tr>
+                    <td class="!text-left" width="150">{{reg.nombre}}</td>
+                    <td class="!text-right" width="40">{{reg.porcentaje | number:'1.2-2'}}</td>
+                    <td class="!text-left" width="80">{{reg.ccuenta}}</td>
+                    <td class="!text-left" width="150">{{reg.mdatos.ncuenta}}</td>
+                    <td class="!text-left" width="120">{{reg.mdatos.nsucursal}}</td>
+                    <td class="!text-right" width="70">
+                        <span *ngIf="reg.mdatos.debito">
+                            {{reg.monto | number:'1.2-2'}}
+                        </span>
+                    </td>
+                    <td class="!text-right" width="20">
+                        <p-checkbox size="large" [(ngModel)]="reg.mdatos.debito" [binary]="true" (onChange)="cambiaDebito(reg)" class="p-ml-3" [disabled]="true"></p-checkbox>
+                    </td>
+
+                    <td width="10"></td>
+
+                    <td class="!text-right" width="70">
+                        <span *ngIf="reg.mdatos.credito">
+                            {{reg.monto | number:'1.2-2'}}
+                        </span>
+                    </td>
+                    <td class="!text-right" width="20">
+                        <p-checkbox size="large" [(ngModel)]="reg.mdatos.credito" [binary]="true" (onChange)="cambiaCredito(reg)" class="p-ml-3" [disabled]="true"></p-checkbox>
+                    </td>
+                    <td width="60"></td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="footer">
+                <tr>
+                    <td colspan="5" style="text-align:right" width="540">TOTAL: </td>
+                    <td width="70" class="!text-right">{{ sumadeb | number:'1.2-2'}}</td>
+                    <td width="20"></td>
+
+                    <td width="70" class="!text-right">{{ sumacred | number:'1.2-2'}}</td>
+                    <td width="20"></td>
+
+                    <td width="60" class="!text-right">DIF: {{ dif | number:'1.2-2'}}</td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </div>
+</div>

@@ -1,0 +1,72 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+    </div>
+
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="tran !== 1 && tran !== 5">
+            <div class="col-span-12 md:col-span-2">
+                <label for="fpkcpersona" class="f-outputlabel required">Persona</label>
+            </div>
+            <div class="col-span-2 md:col-span-1">
+                <input class="!w-full" name="fpkcpersona" type="text" pInputText [(ngModel)]="mcampos.cpersona" required [readOnly]="true" />
+            </div>
+            <div class="col-span-9 md:col-span-4">
+                <input class="!w-full" type="text" pInputText name="fnpersona" [(ngModel)]="mcampos.npersona" [readOnly]="true" />
+            </div>
+            <div class="col-span-1 md:col-span-3">
+                <button pButton type="button" name="lovpersonas" (click)="mostrarLovPersonas()" icon="pi pi-directions" class="p-button-rounded" autofoco>
+                </button>
+            </div>
+        </div>
+        <app-lov-personas (eventoCliente)="fijarLovPersonasSelec($event)"></app-lov-personas>
+        <div class="col-span-12 md:col-span-2">
+            <label for="fpkcpersona" class="f-outputlabel required">Número de Boleto</label>
+        </div>
+        <div class="col-span-2 md:col-span-1">
+            <input class="!w-full" name="numboleto" id="numboleto" type="text" pInputText [(ngModel)]="rqConsulta.numboleto" required [readOnly]="false" maxlength="10" (keyup.enter)="consultar()" />
+        </div>
+    </form>
+</div>
+
+<app-jasper #repmov [componente]="componentehijo" [formulario]="formFiltros" [mostrarpdf]="false" [mostrarexcel]="false"></app-jasper>
+<app-imprimir class="col-span-12"></app-imprimir>
+
+<div class="f-datacontent grid grid-cols-12">
+    <div class="col-span-12">
+        <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px">
+            <ng-template pTemplate="caption">
+                <div class="text-lg font-bold">Consulta Sorteo Boleto</div>
+                <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+            </ng-template>
+            <ng-template pTemplate="header">
+                <tr>
+                    <th width="80">Cuenta</th>
+                    <th width="80">Zona</th>
+                    <th width="80">Nombre</th>
+                    <th width="80">Sucursal</th>
+                    <th width="80">Número Boleto</th>
+                    <th width="80">Fecha Registro</th>
+                    <th width="80">Promotor</th>
+                    <th width="80">Reverso</th>
+                    <th width="80">Estado</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-reg>
+                <tr>
+                    <td width="80">{{reg.coperacion}}</td>
+                    <td width="80">{{reg.czona}}</td>
+                    <td width="80">{{reg.nombre}}</td>
+                    <td width="80">{{reg.csucursal}}</td>
+                    <td width="80">{{reg.numboleto}}</td>
+                    <td width="80">{{reg.fingreso | date: 'yyyy-MM-dd'}}</td>
+                    <td width="80">{{reg.cpromotor}}</td>
+                    <td width="80">{{reg.reverso}}</td>
+                    <td width="80">{{reg.estado}}</td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="summary">
+            </ng-template>
+        </p-table>
+    </div>
+</div>

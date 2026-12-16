@@ -1,0 +1,84 @@
+<div class="f-acciones-cabecera grid grid-cols-1">
+	<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+</div>
+
+<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+	<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+		<div class="col-span-2 md:col-span-1">
+			<p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" name="fpkcpersona" type="text" pInputText [(ngModel)]="mcampos.cpersona" required [readOnly]="true" />
+				<label>Código</label></p-floatlabel>
+		</div>
+		<div class="col-span-9 md:col-span-1">
+			<p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="fidentificacion" [(ngModel)]="mcampos.identificacion" [readOnly]="true" />
+				<label>Identificación</label></p-floatlabel>
+		</div>
+		<div class="col-span-9 md:col-span-4">
+			<p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="fnpersona" [(ngModel)]="mcampos.npersona" [readOnly]="true" />
+				<label>Nombre de Persona</label></p-floatlabel>
+		</div>
+		<div class="col-span-1 md:col-span-3">
+			<button pButton type="button" name="lovpersonas" (click)="mostrarLovPersonas()" icon="pi pi-directions" class="p-button-rounded">
+			</button>
+		</div>
+		<app-lov-personas (eventoCliente)="fijarLovPersonasSelec($event)"></app-lov-personas>
+	</div>
+</form>
+
+<div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 justify-center">
+	<div class="grid grid-cols-12 col-span-6 gap-1">
+		<div class="col-span-12 md:col-span-3">
+			<label class="f-outputlabel">Descargar reporte</label>
+		</div>
+		<div class="col-span-12 md:col-span-8">
+			<app-jasper #reporte [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporte"></app-jasper>
+		</div>
+	</div>
+</div>
+<div class="f-contenedor-transaccion">
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Activos asignados</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="70" class="!text-center">Código de Asignación</th>
+						<th width="70" class="!text-center">Código de Activo</th>
+						<th width="200" class="!text-center">Nombre</th>
+						<th width="120" class="!text-center">Tipo</th>
+						<th width="80" class="!text-center">Valor de adquisición</th>
+						<th width="100" class="!text-center">Estado entrega</th>
+						<th width="90" class="!text-center">Fecha entrega</th>
+						<th width="190" class="!text-center">Observación entrega</th>
+						<th width="100" class="!text-center">Estado recepción</th>
+						<th width="90" class="!text-center">Fecha recepción</th>
+						<th width="190" class="!text-center">Observación recepción</th>
+						<th width="80" class="!text-center">Seleccionar</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td width="70" class="!text-right">{{reg.casignacion}}</td>
+						<td width="70" class="!text-right">{{reg.coperacion}}</td>
+						<td width="200" class="!text-left">{{reg.nombre}}</td>
+						<td width="120" class="!text-left">{{reg.tipo}}</td>
+						<td width="80" class="!text-right">{{reg.valoradquisicion}}</td>
+						<td width="100" class="!text-left">{{reg.estadoentrega}}</td>
+						<td width="90" class="!text-right">{{integerToFormatoFechaISO(reg.fentrega)}}</td>
+						<td width="190" class="!text-left">{{reg.obsentrega}}</td>
+						<td width="100" class="!text-left">{{reg.estadorecibe}}</td>
+						<td width="90" class="!text-right">{{integerToFormatoFechaISO(reg.frecibe)}}</td>
+						<td width="190" class="!text-left">{{reg.obsrecibe}}</td>
+						<td width="80">
+							<div class="flex justify-center">
+								<p-checkbox size="large" name="{{reg.idreg}}-chk" [(ngModel)]="reg.seleccionado" [binary]="true"></p-checkbox>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>

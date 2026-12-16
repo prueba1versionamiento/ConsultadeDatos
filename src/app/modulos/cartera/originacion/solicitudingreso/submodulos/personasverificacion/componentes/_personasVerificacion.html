@@ -1,0 +1,104 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-2">
+        <div class="col-span-12">
+            <p-table [value]="lregistros" [scrollable]="true" scrollHeight="350px" dataKey="idreg">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Verificar información</div>
+                </ng-template>
+                <ng-template pTemplate="header" let-columns>
+                    <tr>
+                        <th>Cperona</th>
+                        <th>Nombre</th>
+                        <th>Relación</th>
+                        @if(mostrarTodo){
+                        <th class="!text-center">Visualizar</th>
+                        <!--th class="!text-center">Modificar</th-->
+                        <th class="!text-center">Verificado?</th>
+                        }
+                        @if(mostrarModificar){
+                        <th class="!text-center">Modificar</th>
+                        }
+
+                        @if(mostrarVisualizar){
+                        <th class="!text-center">Visualizar</th>
+                        }
+
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg let-columns="columns" let-index="rowIndex">
+                    <tr>
+                        <td>{{reg.cpersona}}</td>
+                        <td>{{reg.nombre}}</td>
+                        <td>{{reg.relacion}}</td>
+                        @if(mostrarTodo){
+                        <td class="!text-center">
+                            <button type="button" class="w-full" pButton icon="pi pi-search" class="p-button-rounded p-button-warn" (click)="abrirdialoginformacion(reg, index)"></button>
+                        </td>
+                        <!--td class="!text-center">
+                            <button type="button" class="w-full" pButton icon="pi pi-user" class="p-button-rounded" (click)="modificarinformacion(reg)"></button>
+                        </td-->
+                        <td>
+                            <div class="flex flex-wrap gap-3 justify-center">
+                                <div class="flex items-center">
+                                    <p-radiobutton size="large" name="infoval" [value]="true" [(ngModel)]="reg.verificado" inputId="infovalid1" [disabled]="true"></p-radiobutton>
+                                    <label for="infovalid1" class="ml-2">Si</label>
+                                </div>
+
+                                <div class="flex items-center">
+                                    <p-radiobutton size="large" name="infoval" [value]="false" [(ngModel)]="reg.verificado" inputId="infovalid2" [disabled]="true"></p-radiobutton>
+                                    <label for="infovalid2" class="ml-2">No</label>
+                                </div>
+                            </div>
+                        </td>
+                        }
+                        @if(mostrarModificar){
+                        <td class="!text-center">
+                            <button type="button" class="w-full" pButton icon="pi pi-user" class="p-button-rounded" (click)="modificarinformacion(reg)"></button>
+                        </td>
+                        }
+                        @if(mostrarVisualizar){
+                        <td class="!text-center">
+                            <button type="button" class="w-full" pButton icon="pi pi-search" class="p-button-rounded p-button-warn" (click)="abrirdialoginformacion(reg, index)"></button>
+                        </td>
+                        }
+
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>
+
+<p-dialog appendTo="body" header="Verificar información" [(visible)]="mostrainformacion" [modal]="true" position="center" [closable]="true" [style]="{width: '98vw', height: '95vh'}"
+    [draggable]="false" [resizable]="false" styleClass="f-dialog-maximized" (onHide)="esconderVerificacion()">
+    <div class="f-dialogo">
+        <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+            <div class="sticky top-0 left-0 w-full z-50 p-2 col-span-12">
+                @for(item of msgsError; track item.id){
+                <p-message [severity]="item.severity" [text]="item.summary" closable class="mb-2"></p-message>
+                }
+            </div>
+
+            <div class="col-span-12">
+                <app-subir-docs-requisito [isdialog]="false" [mostrarmsg]="tran === 450 && mod === 7 ? true : false"></app-subir-docs-requisito>
+
+                @if(mcampos.tipoPersona == 'N'){
+                <app-verificar-informacion-naturales #verificarInformacionNatural (esValidoEmit)="fijarValidacionPersona($event)" [diccionariotitulos]="diccionariotitulos"
+                    (tabselect)="cargararchivo($event)"></app-verificar-informacion-naturales>
+                }
+
+                @if(mcampos.tipoPersona == 'J'){
+                <app-verificar-informacion-juridicas #verificarInformacionJuridicas (esValidoEmit)="fijarValidacionPersona($event)" [diccionariotitulos]="diccionariotitulos"
+                    (tabselect)="cargararchivo($event)"></app-verificar-informacion-juridicas>
+                }
+
+            </div>
+        </div>
+    </div>
+    <ng-template pTemplate="footer">
+        <div class="col-span-12 gap-1 mb-2">
+            <button type="button" class="w-full" pButton icon="pi pi-check-circle" (click)="validar()" label="Aceptar" class="p-button-rounded">
+            </button>
+        </div>
+    </ng-template>
+</p-dialog>

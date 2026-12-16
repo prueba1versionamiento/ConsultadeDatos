@@ -1,0 +1,58 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera col-span-12">
+        <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+    </div>
+
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+        <div class="col-span-12 md:col-span-2">
+            <label for="fpkcpersona" class="f-outputlabel required">Persona</label>
+        </div>
+        <div class="col-span-2 md:col-span-1">
+            <input class="!w-full" name="fpkcpersona" type="text" pInputText [(ngModel)]="mcampos.cpersona" required [readOnly]="true" />
+        </div>
+        <div class="col-span-9 md:col-span-4">
+            <input class="!w-full" type="text" pInputText name="fnpersona" [(ngModel)]="mcampos.npersona" [readOnly]="true" />
+        </div>
+        <div class="col-span-1 md:col-span-3">
+            <button pButton type="button" name="lovpersonas" (click)="mostrarLovPersonas()" icon="pi pi-directions" class="p-button-rounded" autofoco>
+            </button>
+        </div>
+
+        <app-lov-personas (eventoCliente)="fijarLovPersonasSelec($event)"></app-lov-personas>
+
+    </form>
+
+    <p-tabView>
+        <p-tabPanel header="Situación Financiera">
+
+            <!-- <div class="flex mb-3 gap-2 justify-end">
+                <p-button (click)="activeIndex = 0" rounded="true" label="Balance" styleClass="w-2rem h-2rem p-0" [outlined]="activeIndex !== 0" />
+                @for (item of personaNegocioComponent.lregistros; track item.pk.cnegocio) {
+                <p-button (click)="activeIndex = item.pk.cnegocio" rounded="true" label="{{item.nombrenegocio}}" styleClass="w-2rem h-2rem p-0" [outlined]="activeIndex !== item.pk.cnegocio" />
+                }
+            </div> -->
+
+            <p-accordion (activeIndexChange)="onActiveIndexChange($event)" [activeIndex]="activeIndex">
+                <p-accordionTab>
+                    <ng-template pTemplate="header">
+                        <span class="flex items-center gap-2 w-full">
+                            <p-chip label="BALANCE" styleClass="text-lg font-bold" />
+                        </span>
+                    </ng-template>
+
+                    <app-persona-balance (evento)="actualizarPatrimonio($event)"></app-persona-balance>
+                </p-accordionTab>
+                <app-persona-negocio></app-persona-negocio>
+            </p-accordion>
+        </p-tabPanel>
+        <p-tabPanel header="Mantenimiento auxiliar de inventario" [disabled]="!infoValidada">
+            <app-persona-inventario></app-persona-inventario>
+        </p-tabPanel>
+        <p-tabPanel header="Balance Consolidado/Estado Resultados" [disabled]="!infoValidada">
+            <app-resumen-balance></app-resumen-balance>
+        </p-tabPanel>
+    </p-tabView>
+
+
+
+</div>

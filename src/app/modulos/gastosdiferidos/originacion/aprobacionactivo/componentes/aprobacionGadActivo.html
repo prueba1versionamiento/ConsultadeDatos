@@ -1,0 +1,28 @@
+<div class="f-acciones-cabecera grid grid-cols-1">
+    <acciones-cabecera [componente]="componentehijo" etiquetaGrabar="{{etiquetaaprobar}}"></acciones-cabecera>
+</div>
+
+<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+    <div class="grid grid-cols-12 col-span-12 gap-1 my-4">
+        <div class="col-span-12 md:col-span-1">
+            <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" name="fpk" type="text" pInputText [(ngModel)]="mcampos.pk" required disabled />
+                <label>Código</label></p-floatlabel>
+        </div>
+        <div class="col-span-12 md:col-span-6">
+            <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="fnactivo" [(ngModel)]="mcampos.nactivo" disabled />
+                <label>Nombre Activo</label></p-floatlabel>
+        </div>
+        <div class="col-span-12 md:col-span-1">
+            <button pButton type="button" name="lovactivo" (click)="mostrarLovActivos()" icon="pi pi-directions" class="p-button-rounded"></button>
+        </div>
+        <app-lov-gastosdiferidos (eventoLov)="fijarLovActivoSelec($event)"></app-lov-gastosdiferidos>
+    </div>
+</form>
+
+<app-ope-activo></app-ope-activo>
+
+<p-tabView>
+    <p-tabPanel header="Tabla de Amortización" [selected]="true" leftIcon="fa fa-table">
+        <app-ope-cuota></app-ope-cuota>
+    </p-tabPanel>
+</p-tabView>

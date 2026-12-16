@@ -1,0 +1,63 @@
+<p-dialog appendTo="body" header="Lista nómina" [(visible)]="displayLov" [style]="{width: '50vw'}" [draggable]="false" position="top" appendTo="body">
+	<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+		<app-alert-dialog></app-alert-dialog>
+	</div>
+
+	<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+			<div class="col-span-12 md:col-span-4">
+				<label for="fcmes" class="f-outputlabel required">Filtro mes</label>
+			</div>
+			<div class="col-span-12 md:col-span-8">
+				<p-select class="w-full" appendTo="body" name="fcmes" [options]="lmes" [(ngModel)]="mfiltros.pk_cmes" (keyup.enter)="consultar()" appendTo="body"></p-select>
+			</div>
+		</div>
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+			<div class="col-span-12 md:col-span-4">
+				<label for="fcmes" class="f-outputlabel required">Filtro tipo nómina</label>
+			</div>
+			<div class="col-span-12 md:col-span-8">
+				<p-select class="w-full" appendTo="body" name="fctiponomina" [options]="ltiponomina" [(ngModel)]="mfiltros.pk_ctiponomina" (keyup.enter)="consultar()" appendTo="body"></p-select>
+			</div>
+		</div>
+	</div>
+
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12 ">
+			<p-table [value]="lregistros" [scrollable]="true" selectionMode="single" (onRowSelect)="seleccionaRegistro($event)" dataKey="idreg" scrollHeight="475px">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Periodos nómina</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th class="!text-right" width="80">Anio</th>
+						<th class="!text-left" width="120">Mes</th>
+						<th class="!text-left">Tipo Nómina</th>
+						<th class="!text-left">Fecha Nómina</th>
+						<th class="!text-left">Descripción</th>
+					</tr>
+					<tr class="f-filtros-tbl">
+						<th class="!text-right" width="80">
+							<p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="pkanio" placeholder="Filtro" [(ngModel)]="mfiltros.pk_anio"
+									entero maxlength="4" (keyup.enter)="consultar()" /></p-floatlabel>
+						</th>
+						<th></th>
+						<th></th>
+						<th></th>
+						<th></th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr [pSelectableRow]="reg">
+						<td class="!text-right" width="80">{{reg.pk.anio}}</td>
+						<td class="!text-left" width="120">{{reg.mdatos.nmes}}</td>
+						<td class="!text-left">{{reg.mdatos.ntiponomina}}</td>
+						<td class="!text-left">{{ integerToFormatoFechaISO(reg.fnomina) }}</td>
+						<td class="!text-left">{{reg.descripcion }}</td>
+					</tr>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</p-dialog>

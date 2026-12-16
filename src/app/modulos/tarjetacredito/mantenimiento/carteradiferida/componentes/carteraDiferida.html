@@ -1,0 +1,324 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+    </div>
+
+    <div class="f-datacontent col-span-12">
+        <p-table #dt1 [value]="lregistros" [scrollable]="true" scrollHeight="350px">
+            <ng-template pTemplate="caption">
+                <div class="text-lg font-bold">Lista Cartera Diferida</div>
+                <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true">
+                </acciones-consulta>
+            </ng-template>
+            <ng-template pTemplate="header">
+                <tr>
+                    <th width="200" class="p-text-left" pSortableColumn="idtransaccion">
+                        Cod. Transacción
+                        <p-sortIcon field="idtransaccion"></p-sortIcon>
+                    </th>
+                    <th width="30" class="p-text-left">Fecha Contable</th>
+                    <th width="70" class="p-text-left">Empresa</th>
+                    <th width="70" class="p-text-left">Fecha Proceso</th>
+                    <th width="70" class="p-text-left">Cuenta Tarjeta</th>
+                    <th width="70" class="p-text-left">Fecha Transaccion</th>
+                    <th width="70" class="p-text-left">Tarjeta</th>
+                    <th width="70" class="p-text-left">Tipo Diferido</th>
+                    <th width="70" class="p-text-left">Marca Tarjeta</th>
+                    <th width="70" class="p-text-left">Bin</th>
+                    <th width="70" class="p-text-left">Afinidad</th>
+                    <th width="70" class="p-text-left">Tipo Credito</th>
+                    <th width="70" class="p-text-left">Oficina</th>
+                    <th width="70" class="p-text-left">Estado Contable</th>
+                    <th width="70" class="p-text-left">Días Vencido</th>
+                    <th width="70" class="p-text-left">Origen Cliente</th>
+                    <th width="70" class="p-text-left">Tasa Interes</th>
+                    <th width="70" class="p-text-left">
+                        Número Pagos Vencidos
+                    </th>
+                    <th width="70" class="p-text-left">Autorización</th>
+                    <th width="70" class="p-text-left">Cuotas Aplicadas</th>
+                    <th width="70" class="p-text-left">Plazo Diferido</th>
+                    <th width="70" class="p-text-left">Saldo Capital</th>
+                    <th width="70" class="p-text-left">vg30</th>
+                    <th width="70" class="p-text-left">vg60</th>
+                    <th width="70" class="p-text-left">vg90</th>
+                    <th width="70" class="p-text-left">vg120</th>
+                    <th width="70" class="p-text-left">vg150</th>
+                    <th width="70" class="p-text-left">vg180</th>
+                    <th width="70" class="p-text-left">vg210</th>
+                    <th width="70" class="p-text-left">vg240</th>
+                    <th width="70" class="p-text-left">vg270</th>
+                    <th width="70" class="p-text-left">vg300</th>
+                    <th width="70" class="p-text-left">vg330</th>
+                    <th width="70" class="p-text-left">vg360</th>
+                    <th width="70" class="p-text-left">vgm360</th>
+                    <th width="70" class="p-text-left">ngi30</th>
+                    <th width="70" class="p-text-left">ngi60</th>
+                    <th width="70" class="p-text-left">ngi90</th>
+                    <th width="70" class="p-text-left">ngi120</th>
+                    <th width="70" class="p-text-left">ngi150</th>
+                    <th width="70" class="p-text-left">ngi180</th>
+                    <th width="70" class="p-text-left">ngi210</th>
+                    <th width="70" class="p-text-left">ngi240</th>
+                    <th width="70" class="p-text-left">ngi270</th>
+                    <th width="70" class="p-text-left">ngi300</th>
+                    <th width="70" class="p-text-left">ngi330</th>
+                    <th width="70" class="p-text-left">ngi360</th>
+                    <th width="70" class="p-text-left">ngim360</th>
+                    <th width="70" class="p-text-left">ixv30</th>
+                    <th width="70" class="p-text-left">ixv60</th>
+                    <th width="70" class="p-text-left">ixv90</th>
+                    <th width="70" class="p-text-left">ixv120</th>
+                    <th width="70" class="p-text-left">ixv150</th>
+                    <th width="70" class="p-text-left">ixv180</th>
+                    <th width="70" class="p-text-left">ixv210</th>
+                    <th width="70" class="p-text-left">ixv240</th>
+                    <th width="70" class="p-text-left">ixv270</th>
+                    <th width="70" class="p-text-left">ixv300</th>
+                    <th width="70" class="p-text-left">ixv330</th>
+                    <th width="70" class="p-text-left">ixv360</th>
+                    <th width="70" class="p-text-left">ixvm360</th>
+                    <th width="70" class="p-text-left">vc30</th>
+                    <th width="70" class="p-text-left">vc60</th>
+                    <th width="70" class="p-text-left">vc90</th>
+                    <th width="70" class="p-text-left">vc120</th>
+                    <th width="70" class="p-text-left">vc150</th>
+                    <th width="70" class="p-text-left">vc180</th>
+                    <th width="70" class="p-text-left">vc210</th>
+                    <th width="70" class="p-text-left">vc240</th>
+                    <th width="70" class="p-text-left">vc270</th>
+                    <th width="70" class="p-text-left">vc300</th>
+                    <th width="70" class="p-text-left">vc330</th>
+                    <th width="70" class="p-text-left">vc360</th>
+                    <th width="70" class="p-text-left">vcm360</th>
+                    <th width="70" class="p-text-left">
+                        Fecha Aplicación Cuota
+                    </th>
+                    <th width="70" class="p-text-left">Estación Proceso</th>
+                    <th width="70" class="p-text-left">Usuario Proceso</th>
+                    <th width="70" class="p-text-left">Estado Transacción</th>
+                    <th width="70" class="p-text-left">Estado liquidación</th>
+                    <th width="200" class="p-text-left">
+                        Observacion
+                        <p-sortIcon field="descripcion"></p-sortIcon>
+                    </th>
+                    <th width="70" class="p-text-left">Estado</th>
+                    <th width="70" class="p-text-left">F. Creacion</th>
+                    <th width="80" class="p-text-left">Acciones</th>
+                </tr>
+                <tr>
+                    <th>
+                        <input class="!w-full" pInputText type="text" (input)="dt1.filter($event.target.value, 'idtransaccion', 'contains')" [value]="dt1.filters['idtransaccion']?.value"
+                            placeholder="Buscar Transacción" class="p-column-filter" />
+                    </th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-reg>
+                <tr>
+                    <td width="200" class="p-text-left">
+                        {{reg.idtransaccion}}
+                    </td>
+                    <td width="70" class="p-text-left">
+                        {{reg.fechacontable}}
+                    </td>
+                    <td width="70" class="p-text-left">{{reg.empresa}}</td>
+                    <td width="70" class="p-text-left">{{reg.fechaproceso}}</td>
+                    <td width="70" class="p-text-left">
+                        {{reg.cuentatarjeta}}
+                    </td>
+                    <td width="40" class="p-text-left">
+                        {{reg.fechatransaccion}}
+                    </td>
+                    <td width="200" class="p-text-left">{{reg.tarjeta}}</td>
+                    <td width="70" class="p-text-left">{{reg.tipodiferido}}</td>
+                    <td width="70" class="p-text-left">{{reg.marcatarjeta}}</td>
+                    <td width="70" class="p-text-left">{{reg.bin}}</td>
+                    <td width="70" class="p-text-left">{{reg.afinidad}}</td>
+                    <td width="40" class="p-text-left">{{reg.tipocredito}}</td>
+                    <td width="200" class="p-text-left">{{reg.oficina}}</td>
+                    <td width="70" class="p-text-left">
+                        {{reg.estadocontable}}
+                    </td>
+                    <td width="70" class="p-text-left">{{reg.diasvencido}}</td>
+                    <td width="70" class="p-text-left">
+                        {{reg.origencliente}}
+                    </td>
+                    <td width="70" class="p-text-left">{{reg.tasainteres}}</td>
+                    <td width="40" class="p-text-left">
+                        {{reg.numeropagosvencidos}}
+                    </td>
+                    <td width="40" class="p-text-left">{{reg.autorizacion}}</td>
+                    <td width="40" class="p-text-left">
+                        {{reg.cuotasaplicadas}}
+                    </td>
+                    <td width="40" class="p-text-left">
+                        {{reg.plazodiferido}}
+                    </td>
+                    <td width="40" class="p-text-left">{{reg.saldocapital}}</td>
+                    <td width="40" class="p-text-left">{{reg.vg30}}</td>
+                    <td width="40" class="p-text-left">{{reg.vg60}}</td>
+                    <td width="40" class="p-text-left">{{reg.vg90}}</td>
+                    <td width="40" class="p-text-left">{{reg.vg120}}</td>
+                    <td width="40" class="p-text-left">{{reg.vg150}}</td>
+                    <td width="40" class="p-text-left">{{reg.vg180}}</td>
+                    <td width="40" class="p-text-left">{{reg.vg210}}</td>
+                    <td width="40" class="p-text-left">{{reg.vg240}}</td>
+                    <td width="40" class="p-text-left">{{reg.vg270}}</td>
+                    <td width="40" class="p-text-left">{{reg.vg300}}</td>
+                    <td width="40" class="p-text-left">{{reg.vg330}}</td>
+                    <td width="40" class="p-text-left">{{reg.vg360}}</td>
+                    <td width="40" class="p-text-left">{{reg.vgm360}}</td>
+                    <td width="40" class="p-text-left">{{reg.ngi30}}</td>
+                    <td width="40" class="p-text-left">{{reg.ngi60}}</td>
+                    <td width="40" class="p-text-left">{{reg.ngi90}}</td>
+                    <td width="40" class="p-text-left">{{reg.ngi120}}</td>
+                    <td width="40" class="p-text-left">{{reg.ngi150}}</td>
+                    <td width="40" class="p-text-left">{{reg.ngi180}}</td>
+                    <td width="40" class="p-text-left">{{reg.ngi210}}</td>
+                    <td width="40" class="p-text-left">{{reg.ngi240}}</td>
+                    <td width="40" class="p-text-left">{{reg.ngi270}}</td>
+                    <td width="40" class="p-text-left">{{reg.ngi300}}</td>
+                    <td width="40" class="p-text-left">{{reg.ngi330}}</td>
+                    <td width="40" class="p-text-left">{{reg.ngi360}}</td>
+                    <td width="40" class="p-text-left">{{reg.ngim360}}</td>
+                    <td width="40" class="p-text-left">{{reg.ixv30}}</td>
+                    <td width="40" class="p-text-left">{{reg.ixv60}}</td>
+                    <td width="40" class="p-text-left">{{reg.ixv90}}</td>
+                    <td width="40" class="p-text-left">{{reg.ixv120}}</td>
+                    <td width="40" class="p-text-left">{{reg.ixv150}}</td>
+                    <td width="40" class="p-text-left">{{reg.ixv180}}</td>
+                    <td width="40" class="p-text-left">{{reg.ixv210}}</td>
+                    <td width="40" class="p-text-left">{{reg.ixv240}}</td>
+                    <td width="40" class="p-text-left">{{reg.ixv270}}</td>
+                    <td width="40" class="p-text-left">{{reg.ixv300}}</td>
+                    <td width="40" class="p-text-left">{{reg.ixv330}}</td>
+                    <td width="40" class="p-text-left">{{reg.ixv360}}</td>
+                    <td width="40" class="p-text-left">{{reg.ixvm360}}</td>
+                    <td width="40" class="p-text-left">{{reg.vc30}}</td>
+                    <td width="40" class="p-text-left">{{reg.vc60}}</td>
+                    <td width="40" class="p-text-left">{{reg.vc90}}</td>
+                    <td width="40" class="p-text-left">{{reg.vc120}}</td>
+                    <td width="40" class="p-text-left">{{reg.vc150}}</td>
+                    <td width="40" class="p-text-left">{{reg.vc180}}</td>
+                    <td width="40" class="p-text-left">{{reg.vc210}}</td>
+                    <td width="40" class="p-text-left">{{reg.vc240}}</td>
+                    <td width="40" class="p-text-left">{{reg.vc270}}</td>
+                    <td width="40" class="p-text-left">{{reg.vc300}}</td>
+                    <td width="40" class="p-text-left">{{reg.vc330}}</td>
+                    <td width="40" class="p-text-left">{{reg.vc360}}</td>
+                    <td width="40" class="p-text-left">{{reg.vcm360}}</td>
+                    <td width="40" class="p-text-left">
+                        {{reg.fechaaplicacioncuota}}
+                    </td>
+                    <td width="40" class="p-text-left">
+                        {{reg.estacionproceso}}
+                    </td>
+                    <td width="40" class="p-text-left">
+                        {{reg.usuarioproceso}}
+                    </td>
+                    <td width="40" class="p-text-left">
+                        {{reg.estadotransaccion}}
+                    </td>
+                    <td width="40" class="p-text-left">
+                        {{reg.estadoliquidacion}}
+                    </td>
+                    <td width="200" class="p-text-left">{{reg.observacion}}</td>
+                    <td width="70" class="p-text-left">
+                        {{reg.estado? 'Activo':'Inactivo'}}
+                    </td>
+                    <td width="70" class="p-text-left">
+                        {{reg.fcreacion | date:'yyyy-MM-dd HH:mm:ss'}}
+                    </td>
+                    <td width="80">
+                        <div class="f-table-actions">
+                            <acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+                        </div>
+                    </td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </div>
+</div>

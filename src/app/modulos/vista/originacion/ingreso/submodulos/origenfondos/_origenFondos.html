@@ -1,0 +1,85 @@
+<div class="f-contenedor-transaccion">
+	<br>
+	<div class="flex justify-center">
+		<div class="w-full md:w-8/12 lg:w-6/12">
+
+			<p-table [value]="lorigenfondos" [scrollable]="true" scrollHeight="475px" dataKey="value">
+
+				<ng-template pTemplate="header">
+					<tr>
+						<th colspan="2" class="!text-left l!py-1">
+							INFORMACIÓN ECONÓMICA
+						</th>
+					</tr>
+				</ng-template>
+
+				<ng-template pTemplate="body" let-reg let-rowIndex="rowIndex">
+
+					@if (rowIndex === 0) {
+					<tr>
+						<td colspan="2" class="!text-left font-bold l!py-1">
+							SELECCIONE LA(S) OPCIÓN(ES) QUE CORRESPONDA SEGÚN LA ACTIVIDAD ECONÓMICA DE LA EMPRESA
+						</td>
+					</tr>
+					}
+
+					<tr>
+						<td class="!text-center" width="100">
+							<div class="flex justify-center">
+								<p-checkbox size="large" name="tipotrans" [(ngModel)]="reg.selected" [binary]="true" [disabled]="!editable" (onChange)="selectTipoTran($event.checked, reg.value)">
+								</p-checkbox>
+							</div>
+						</td>
+
+						<td class="!text-left l!py-1">
+							{{ reg.label }}
+						</td>
+					</tr>
+
+				</ng-template>
+
+				<ng-template pTemplate="footer">
+					<tr>
+						<td colspan="2" class="!text-left font-bold l!py-1">
+							PROPÓSITO / RELACIÓN
+						</td>
+					</tr>
+					<tr>
+						<td colspan="2" class="l!py-1">
+
+							@if(datos){
+							<div class="grid grid-cols-4 gap-4">
+								<div class="flex items-center gap-2">
+									<p-checkbox size="large" name="ahorro" [(ngModel)]="datos.registro.ahorro" [binary]="true" [disabled]="!editable">
+									</p-checkbox>
+									<span class="text-base">AHORRO</span>
+								</div>
+
+								<div class="flex items-center gap-2">
+									<p-checkbox size="large" name="inversiones" [(ngModel)]="datos.registro.inversiones" [binary]="true" [disabled]="!editable">
+									</p-checkbox>
+									<span class="text-base">INVERSIONES</span>
+								</div>
+
+								<div class="flex items-center gap-2">
+									<p-checkbox size="large" name="credito" [(ngModel)]="datos.registro.credito" [binary]="true" [disabled]="!editable">
+									</p-checkbox>
+									<span class="text-base">CRÉDITO</span>
+								</div>
+
+								<div class="flex items-center gap-2">
+									<p-checkbox size="large" name="otrosservicios" [(ngModel)]="datos.registro.otrosservicios" [binary]="true" [disabled]="!editable">
+									</p-checkbox>
+									<span class="text-base">OTROS SERVICIOS</span>
+								</div>
+							</div>
+							}
+
+						</td>
+					</tr>
+				</ng-template>
+			</p-table>
+
+		</div>
+	</div>
+</div>

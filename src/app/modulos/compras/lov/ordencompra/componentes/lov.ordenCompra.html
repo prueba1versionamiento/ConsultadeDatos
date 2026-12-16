@@ -1,0 +1,93 @@
+<p-dialog appendTo="body" header="Lista de órdenes compra" [(visible)]="displayLov" [style]="{width: '90vw'}" [draggable]="false" position="top" appendTo="body" (onShow)="activarfocus()">
+    <div class="col-span-12 gap-1 mb-1">
+        <app-alert-dialog></app-alert-dialog>
+    </div>
+
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="col-span-12">
+            <p-table [value]="lregistros" [scrollable]="true" selectionMode="single" (onRowSelect)="seleccionaRegistro($event)" dataKey="idreg">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Órdenes de compra</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="50" class="!text-center">Código</th>
+                        <th width="90" class="!text-center">F.Ingreso</th>
+                        <th width="100" class="!text-center">Usuario ingreso</th>
+                        <th width="90" class="!text-center">Sucursal</th>
+                        <th width="180" class="!text-left">Proveedor</th>
+                        <th width="80" class="!text-right">Monto</th>
+                        <th width="90" class="!text-left">Estado</th>
+                    </tr>
+                    <tr>
+                        <th width="50">
+                            <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="cordencompra" placeholder="Filtro"
+                                    [(ngModel)]="mfiltros.pk_cordencompra" entero-l maxlength="15" (keyup.enter)="consultar()" [autofocus]="activefocus" /></p-floatlabel>
+                        </th>
+                        <th class="!text-center" width="90">
+                            <p-floatlabel class="md-inputfield md-inputfield-fill"><p-datepicker name="ffingreso" [(ngModel)]="mcampos.fingreso" [showIcon]="true" [monthNavigator]="true"
+                                    [yearNavigator]="true" [yearRange]="(anioactual-100)+':'+anioactual" [dateFormat]="formatofecha" showButtonBar="true" appendTo="body" (onSelect)="consultar()"
+                                    (onClearClick)="consultar()"></p-datepicker></p-floatlabel>
+                        </th>
+                        <th width="100">
+                            <div class="grid grid-cols-12 gap-1 items-center">
+                                <div class="col-span-9 md:col-span-8">
+                                    <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="fnpersonausuario" [(ngModel)]="mcampos.npersonausuario"
+                                            [readOnly]="true" /></p-floatlabel>
+                                </div>
+                                <div class="col-span-1 md:col-span-2">
+                                    <button pButton type="button" name="lovusuarios" (click)="mostrarLovUsuarios()" icon="pi pi-directions" class="p-button-rounded">
+                                    </button>
+                                </div>
+                                <div class="col-span-1 md:col-span-1">
+                                    <button pButton type="button" name="encerfiltrousuario" (click)="limpiarFiltroUsuario()" icon="pi pi-replay">
+                                    </button>
+                                </div>
+                                <div class="col-span-1 md:col-span-1"></div>
+                                <app-lov-usuarios #lovUsuario (eventoCliente)="fijarLovUsuariosSelec($event)"></app-lov-usuarios>
+                            </div>
+                        </th>
+                        <th width="90">
+                            <p-floatlabel class="md-inputfield md-inputfield-fill"><p-select class="w-full" appendTo="body" name="fsucursal" [options]="lsucursales" [(ngModel)]="mfiltros.csucursal"
+                                    (onChange)="consultar()" [filter]="true" filterBy="label" appendTo="body">
+                                </p-select></p-floatlabel>
+                        </th>
+                        <th width="180">
+                            <div class="grid grid-cols-12 gap-1 items-center">
+                                <div class="col-span-9 md:col-span-10">
+                                    <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" name="npersona" type="text" pInputText name="fnpersona" [(ngModel)]="mcampos.npersona"
+                                            [readOnly]="true" /></p-floatlabel>
+                                </div>
+                                <div class="col-span-1 md:col-span-1">
+                                    <button pButton type="button" name="lovpersonas" (click)="mostrarLovProveedor()" icon="pi pi-directions" class="p-button-rounded">
+                                    </button>
+                                </div>
+                                <div class="col-span-1 md:col-span-1">
+                                    <button pButton type="button" name="encerfiltro" (click)="limpiarFiltroProveedor()" icon="pi pi-replay">
+                                    </button>
+                                </div>
+                                <app-lov-proveedor #lovProveedor (eventoLov)="fijarLovProveedorSelec($event)"></app-lov-proveedor>
+                            </div>
+                        </th>
+                        <th width="80"></th>
+                        <th width="90">
+                            <!-- <p-floatlabel class="md-inputfield md-inputfield-fill"><p-select class="w-full" appendTo="body"[options]="lestado" [(ngModel)]="mfiltrosigual.cestadoorden" (onChange)="consultar()" [filter]="true" filterBy="label"  appendTo="body"> </p-select></p-floatlabel> -->
+                        </th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr [pSelectableRow]="reg">
+                        <td width="50" class="!text-left">{{reg.pk.cordencompra}}</td>
+                        <td width="60" class="!text-center">{{reg.fingreso | fechaentero}}</td>
+                        <td width="60" class="!text-center">{{reg.cusuarioing}}</td>
+                        <td width="80" class="!text-left">{{reg.mdatos.nsucursal}}</td>
+                        <td width="150" class="!text-left">{{reg.mdatos.nproveedor}}</td>
+                        <td width="80" class="!text-right">{{reg.total | number:'1.2-2'}}</td>
+                        <td width="90" class="!text-left">{{reg.mdatos.nestado }}</td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</p-dialog>

@@ -1,0 +1,239 @@
+<p-panel>
+    <p-header>
+        <div class="f-acciones-footer">
+            <span>
+                <a (click)="mostrarMonitor=true;" style="cursor: pointer;">
+                    <i class="material-icons" style="margin-right: 10px;color: #7abb7c;box-shadow: 0px 1px 6px 1px;">image</i>
+                </a>
+            </span>
+            <span class="ui-panel-title" style="font-size:12px;display:inline-block;margin-top:2px; font-weight: bold;vertical-align: super;">BPM - DATOS DE LA ACTIVIDAD</span>
+        </div>
+    </p-header>
+
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="grid grid-cols-12 col-span-6 gap-1 md:col-span-3">
+            <div class="col-span-12 md:col-span-6">
+                <label class="f-outputlabel f-bold">MÓDULO</label>
+            </div>
+            <div class="col-span-12 md:col-span-6">
+                <label class="outputtext">{{registro.nmodulo}}</label>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-6 gap-1 md:col-span-4">
+            <div class="col-span-12 md:col-span-5">
+                <label class="f-outputlabel f-bold">PROCESO-{{registro.idflujo}}</label>
+            </div>
+            <div class="col-span-12 md:col-span-7">
+                <label class="outputtext">{{registro.nproceso}}</label>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-6 gap-1 md:col-span-5">
+            <div class="col-span-12 md:col-span-3">
+                <label class="f-outputlabel f-bold">TAREA-{{registro.idtarea}}</label>
+            </div>
+            <div class="col-span-12 md:col-span-9">
+                <label class="outputtext">{{registro.n_tarea}}</label>
+            </div>
+        </div>
+
+
+
+        <div class="grid grid-cols-12 col-span-6 gap-1 md:col-span-3">
+            <div class="col-span-12 md:col-span-6">
+                <label class="f-outputlabel f-bold">FECHA DE VENCIMIENTO</label>
+            </div>
+            <div class="col-span-12 md:col-span-6">
+                <label class="outputtext">{{registro.fmaximaejecucion|date: 'yyyy-MM-dd'}}</label>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-6 gap-1 md:col-span-4">
+            <div class="col-span-12 md:col-span-5">
+                <label class="f-outputlabel f-bold">TIEMPO ESTIM.(MIN)</label>
+            </div>
+            <div class="col-span-12 md:col-span-7">
+                <label class="outputtext">{{registro.tiempoestimado}}</label>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-6 gap-1 md:col-span-5">
+            <div class="col-span-12 md:col-span-3">
+                <label class="f-outputlabel f-bold">VENCIDA</label>
+            </div>
+            <div class="col-span-12 md:col-span-9">
+                <p-checkbox size="large" [(ngModel)]="registro.vencida" [binary]="true" [disabled]="true"></p-checkbox>
+            </div>
+        </div>
+
+
+
+
+
+        <div class="grid grid-cols-12 col-span-6 gap-1 md:col-span-3">
+            <div class="col-span-12 md:col-span-6">
+                <label class="f-outputlabel f-bold">IDENTIFICACIÓN</label>
+            </div>
+            <div class="col-span-12 md:col-span-6">
+                <label class="outputtext">{{registro.identificacion}}</label>
+            </div>
+        </div>
+
+
+        <div class="grid grid-cols-12 col-span-6 gap-1 md:col-span-4">
+            <div class="col-span-12 md:col-span-5">
+                <label class="f-outputlabel f-bold">NOMBRE</label>
+            </div>
+            <div class="col-span-12 md:col-span-7">
+                <label class="outputtext">{{registro.npersona}}</label>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-5">
+            <div class="col-span-12 md:col-span-3">
+                <label class="f-outputlabel f-bold">DETALLE</label>
+            </div>
+
+            <div class="col-span-12 md:col-span-5">
+                <label class="outputtext">{{registro.comentario}}</label>
+            </div>
+
+            <div class="col-span-4" style="zoom: 0.12; -moz-transform: scale(0.12); position: relative;display: inline-block;" *ngIf="registro.imagen != undefined">
+                <img *ngIf="registro.imagen!=null" src="data:image/jpg;base64,{{registro.imagen}}" class="f-mpb-thumbnail" style="" (click)="mostrarMonitorBpm()" />
+
+                <div *ngFor="let item of lnodos" style="position:absolute;border:2px solid #109c14; z-index:1000;box-shadow: 1px 1px 40px #109c14;" [style.top]="item['y']+'px'"
+                    [style.left]="item['x']+'px'" [style.height]="item['height']+'px'" [style.width]="item['width']+'px'">
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="col-span-6 md:col-span-3">
+            <button pButton type="button" label="Comentarios" style="margin-bottom:10px" class="f-btn blue-btn" icon="fa fa-comment" (click)="consultaComentarios()"></button>
+        </div>
+        <div class="col-span-6 md:col-span-3">
+            <button pButton type="button" label="Docs tarea" style="margin-bottom:10px" class="f-btn blue-btn" icon="fa fa-paperclip" (click)="mostrarDocumentosPorTarea()"></button>
+        </div>
+        <div class="col-span-6 md:col-span-3">
+            <button pButton type="button" label="Docs proceso" style="margin-bottom:10px" class="f-btn blue-btn" icon="fa fa-file" (click)="mostrarDocumentosPorProceso()"></button>
+        </div>
+    </div>
+</p-panel>
+
+
+<p-dialog appendTo="body" header="Monitor BPM" [(visible)]="mostrarMonitor" [modal]="true" styleClass="f-bpm-monitor">
+    <div style="display: flex;">
+        <div class="f-dialogo" style="zoom: 0.90; margin: 0px auto; width: 1024px;" *ngIf="registro.imagen != undefined">
+            <img *ngIf="registro.imagen!=null" src="data:image/jpg;base64,{{registro.imagen}}" style="position:absolute;" />
+            <div *ngFor="let item of lnodos">
+                <div style="position:relative;border:2px solid #109c14; z-index:1000;box-shadow: 1px 1px 40px #109c14;" [style.top]="item['y']+'px'" [style.left]="item['x']+'px'"
+                    [style.height]="item['height']+'px'" [style.width]="item['width']+'px'"></div>
+            </div>
+        </div>
+    </div>
+</p-dialog>
+
+
+<p-dialog appendTo="body" [(visible)]="mostrarComentarios" [modal]="true" position="center">
+    <div class="f-dialogo" style="max-width: 700px">
+        <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+            <p-table [value]="lcomentarios" [scrollable]="true" scrollHeight="350px" dataKey="idreg">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Comentarios</div>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th class="!text-left" width="80">Cod.Tarea</th>
+                        <th class="!text-left">Tarea</th>
+                        <th class="!text-left">Comentario</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td class="!text-left" width="80">{{reg.ctarea}}</td>
+                        <td class="!text-left">{{reg.nombre}}</td>
+                        <td class="!text-left">{{reg.comentario}}</td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</p-dialog>
+
+
+<p-dialog appendTo="body" header="Mensaje" [(visible)]="bpmMostrarDialogoExito" [modal]="true" position="center" [closable]="false">
+    <div class="f-dialogo" style="max-width: 350px">
+        <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+            <div class="col-span-12">
+                <label>{{bpmMensajeExito}}</label>
+            </div>
+            <div class="col-span-12">
+                <label style="font-weight:bold;">{{bpmMensajeFin}}</label>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-5">
+                    <button type="button" class="w-full" pButton icon="pi pi-check-circle" (click)="llamarBuzon()" label="Ok" class="f-btn">
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</p-dialog>
+
+
+<p-dialog appendTo="body" header="Ejecución de tarea" [(visible)]="mostrarEjecucionTarea" [modal]="true" position="center" class="dialog-bpm-finaliza-tarea" appendTo="body">
+    <form #formDialogoTarea="ngForm" autocomplete="off" class="">
+        <div class="f-dialogo" style="min-width: 600px">
+            <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 pb-3">
+                    <div class="col-span-12 md:col-span-3">
+                        <label class="f-outputlabel required">Acción</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-9">
+                        <p-radiobutton size="large" name="accionestarea" [value]="accion.value" [(ngModel)]="bpmresultadotarea" [label]="accion.label" class="mr-5"
+                            *ngFor="let accion of laccionestarea">
+                        </p-radiobutton>
+                    </div>
+                </div>
+            </div>
+
+            <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label class="f-outputlabel required">Comentario</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-9">
+                        <textarea variant="filled" class="!w-full" pTextarea id="bpmcomentario" name="bpmcomentario" [(ngModel)]="bpmcomentario" required mayusculas maxlength="100"
+                            cols="5"></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <footer>
+            <button type="button" class="w-full" pButton icon="pi pi-check-circle" (click)="confirmarEjecucionTarea()" label="Confirmar" class="f-btn mr-3" [disabled]="!formDialogoTarea.valid">
+            </button>
+            <button type="button" class="w-full" pButton icon="pi pi-check-circle" (click)="cancelarEjecucionTarea()" label="Cancelar" class="f-btn p-button-warn">
+            </button>
+        </footer>
+    </form>
+</p-dialog>
+
+
+<p-dialog appendTo="body" header="Gestión Documental" [(visible)]="mostrarDocumentos" [modal]="true" position="center" [closable]="true">
+    <div class="f-dialogo" style="max-width: 750px; max-height: 700px;">
+        <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+            <div class="col-span-12">
+                <app-docs-panel></app-docs-panel>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-5">
+                    <button type="button" class="w-full" pButton icon="pi pi-check-circle" (click)="mostrarDocumentos=false" label="Aceptar" class="f-btn">
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</p-dialog>

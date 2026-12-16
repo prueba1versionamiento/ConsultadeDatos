@@ -1,0 +1,59 @@
+<form #formFiltros="ngForm" class="f-filtros grid border border-1">
+    <app-persona-natural></app-persona-natural>
+    <app-persona-detalle></app-persona-detalle>
+    <app-adquisicion-proveedor></app-adquisicion-proveedor>
+
+    <app-informacion-general-proveedor [detalle]="personaDetalleComponent" [adquisicion]="adquisicionProveedorComponent" [orden]="orden" [ingresoordencompra]="componentehijo">
+    </app-informacion-general-proveedor>
+
+    <app-orden-compra [ingresoordencompra]="componentehijo"></app-orden-compra>
+</form>
+
+
+<p-tabView>
+    <p-tabPanel header="Detalle del Comprobante">
+        <app-orden-detalle [ingresoordencompra]="componentehijo"></app-orden-detalle>
+
+        <div class="grid grid-cols-12 gap-1 mb-2">
+            <div class="col-span-8">
+                <p-tabView>
+                    <p-tabPanel header="Comprobante de retención">
+                        <app-retencion></app-retencion>
+                        <app-retencion-consolidado [ingresoordencompra]="componentehijo"></app-retencion-consolidado>
+                        <app-retencion-detalle [ingresoordencompra]="componentehijo"></app-retencion-detalle>
+                    </p-tabPanel>
+                </p-tabView>
+            </div>
+
+            <div class="col-span-4">
+                <p-tabView>
+                    <p-tabPanel header="Totales">
+                        <div class="grid grid-cols-12 gap-1 mb-2">
+                            <div class="col-span-5 text-right"></div>
+
+                            <div class="col-span-4 text-right">
+                            </div>
+                            <div class="col-span-3 text-right">
+                                Calculado
+                            </div>
+                        </div>
+                        <p-dataView #dv [value]="detalle.ltotalimpuestos" layout="grid" emptyMessage="">
+                            <ng-template let-items #grid>
+                                <div class="grid grid-cols-12 gap-1 mb-2" *ngFor="let reg of items">
+                                    <div class="col-span-5 text-right"></div>
+
+                                    <div class="col-span-4 text-right">
+                                        {{reg.nombre}}
+                                    </div>
+                                    <div class="col-span-3 text-right">
+                                        {{reg.valorpresentacion | number:'1.2-2'}}
+                                    </div>
+                                </div>
+                            </ng-template>
+                        </p-dataView>
+                    </p-tabPanel>
+                </p-tabView>
+            </div>
+        </div>
+    </p-tabPanel>
+</p-tabView>

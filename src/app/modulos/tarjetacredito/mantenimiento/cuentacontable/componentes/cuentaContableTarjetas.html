@@ -1,0 +1,14 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+
+        <p-tabView style="max-width: 100%">
+            <p-tabPanel header="Cuentas contables activas" [selected]="true">
+                <app-tarjeta-cuenta-activas></app-tarjeta-cuenta-activas>
+            </p-tabPanel>
+            <p-tabPanel header="Cuentas contables inactivas">
+                <app-tarjeta-cuenta-inactivas></app-tarjeta-cuenta-inactivas>
+            </p-tabPanel>
+        </p-tabView>
+    </div>
+</div>

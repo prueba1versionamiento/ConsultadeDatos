@@ -1,0 +1,92 @@
+<div class="grid grid-cols-12">
+    <div class="col-span-12" style="max-height: 400px;">
+        <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px">
+            <ng-template pTemplate="caption">
+                <div class="text-lg font-bold">Detalle de la Factura</div>
+            </ng-template>
+            <ng-template pTemplate="header">
+                <tr>
+                    <th width="70" class="!text-left">Módulo</th>
+                    <th width="60" class="!text-left">Tipo</th>
+                    <th width="130" class="!text-left">Producto</th>
+                    <th width="40" class="!text-right">Precio unitario</th>
+                    <th width="40" class="!text-right">Cantidad</th>
+                    <th width="35" class="!text-right">Subtotal</th>
+                    <th width="30" class="!text-right">Descuento</th>
+                    <th width="40" class="!text-right">Total</th>
+                    <th width="40" class="!text-right">Cantidad Pendiente Por Recibir</th>
+                    <th width="40" class="!text-right">Cantidad Recibida</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-reg>
+                <tr>
+                    <td width="70" class="!text-left">{{reg.mdatos.nmodulo}}</td>
+                    <td width="60" class="!text-left">{{reg.mdatos.ntipo}}</td>
+                    <td width="130" class="text-left text-capitalize">
+                        <span pTooltip="{{reg.mdatos.ncategoria}}" style="max-width: 110px;">{{reg.mdatos.nombre}}</span>
+                        <span *ngIf="!estaVacio(reg.mdatos.ndescripcionliquidacion)" style="max-width: 110px;">&nbsp;({{reg.mdatos.ndescripcionliquidacion}})</span>
+                    </td>
+                    <td width="40" class="!text-right" pEditableColumn>
+                        <p-cellEditor>
+                            <ng-template pTemplate="input">
+                                <input class="!w-full" type="text" pInputText [(ngModel)]="reg.preciounitario" required numero maxlength="15" [options]="{precision : 7}" onfocus="select()"
+                                    [disabled]="true" />
+                            </ng-template>
+                            <ng-template pTemplate="output">
+                                {{ mostrarPrecioUnitarioIva(reg) | number:'1.7-7'}}
+                            </ng-template>
+                        </p-cellEditor>
+                    </td>
+                    <td width="40" class="!text-right" pEditableColumn>
+                        <p-cellEditor>
+                            <ng-template pTemplate="input">
+                                <input class="!w-full" type="text" pInputText [(ngModel)]="reg.cantidad" required entero maxlength="15" [options]="{precision : 2}" [min]="cantidadminima"
+                                    onfocus="select()" [disabled]="true" />
+                            </ng-template>
+                            <ng-template pTemplate="output">
+                                {{reg.cantidad}}
+                            </ng-template>
+                        </p-cellEditor>
+                    </td>
+                    <td width="35" class="!text-right">{{ mostrarSubtotalIva(reg) | number:'1.7-7'}}</td>
+                    <td width="30" class="!text-right" pEditableColumn>
+                        <p-cellEditor>
+                            <ng-template pTemplate="input">
+                                <input class="!w-full" type="text" pInputText [(ngModel)]="reg.descuento" required numero maxlength="10" [max]="reg.subtotal-0.01" onfocus="select()"
+                                    [disabled]="true" />
+                            </ng-template>
+                            <ng-template pTemplate="output">
+                                {{reg.descuento | number:'1.2-2'}}
+                            </ng-template>
+                        </p-cellEditor>
+                    </td>
+                    <td width="40" class="!text-right">{{ mostrartotalIva(reg) | number:'1.7-7'}}</td>
+                    <td width="40" class="!text-right" pEditableColumn>
+                        <p-cellEditor>
+                            <ng-template pTemplate="input">
+                                <input class="!w-full" type="text" pInputText [(ngModel)]="reg.mdatos.ncantidadpendiente" required entero maxlength="15" [options]="{precision : 2}"
+                                    [min]="cantidadminima" onfocus="select()" [disabled]="true" />
+                            </ng-template>
+                            <ng-template pTemplate="output">
+                                {{reg.mdatos.ncantidadpendiente}}
+                            </ng-template>
+                        </p-cellEditor>
+                    </td>
+                    <td width="40" class="!text-right" pEditableColumn>
+                        <p-cellEditor>
+                            <ng-template pTemplate="input">
+                                <input class="!w-full" type="text" pInputText [(ngModel)]="reg.cantidadrecibida" required numero maxlength="15" [options]="{precision : 0}" [min]="cantidadminima"
+                                    onfocus="select()" (ngModelChange)="recibioEnBodega(reg)" [disabled]="false" />
+                            </ng-template>
+                            <ng-template pTemplate="output">
+                                {{reg.cantidadrecibida}}
+                            </ng-template>
+                        </p-cellEditor>
+                    </td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="footer">
+            </ng-template>
+        </p-table>
+    </div>
+</div>

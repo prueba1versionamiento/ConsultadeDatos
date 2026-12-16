@@ -1,0 +1,65 @@
+<div class="f-acciones-cabecera grid grid-cols-1">
+    <acciones-cabecera [componente]="componentehijo" [mostrarRecargar]="false" [esTramite]="true">
+        @if(tran == 120 || tran == 122 ){
+        <app-jasper #solicitud [componente]="componentehijo" [componentepadre]="componentehijo" [mostrarexcel]="false" metododescargar="descargarReporteSolicitud" class="f-btn"></app-jasper>
+        }
+    </acciones-cabecera>
+</div>
+
+<!-- <app-bpm-datos class="f-bpm-data" (eventoFin)="dialogoMotivosNegacionCredito($event)"></app-bpm-datos> -->
+<app-tramite-datos class="f-bpm-data" [componentepadre]="componentehijo" (eventoFin)="dialogoMotivosNegacionCredito($event)" (eventoConsulta)="consultar()"></app-tramite-datos>
+
+<p-tabView>
+    <p-tabPanel header="Datos generales" [selected]="true">
+        <app-solicitud></app-solicitud>
+        <app-datos></app-datos>
+        <app-datos-generales [solicitud]="solicitudComponent" [datos]="datosComponent"></app-datos-generales>
+    </p-tabPanel>
+    <p-tabPanel header="Cuentas débito">
+        <app-cuentas-debito></app-cuentas-debito>
+    </p-tabPanel>
+    <p-tabPanel header="Tabla de amortización">
+        <app-tabla-amortizacion></app-tabla-amortizacion>
+    </p-tabPanel>
+    <p-tabPanel header="Personas relación">
+        <app-personas-relacion (lregistroauxevent)="actualizarRegistroAuxiliar($event)"></app-personas-relacion>
+    </p-tabPanel>
+    <p-tabPanel header="Garantías reales / financieras">
+        <app-garantias-relacion [solicitud]="solicitudComponent" [datos]="datosComponent"></app-garantias-relacion>
+    </p-tabPanel>
+    <p-tabPanel header="Gastos de liquidación">
+        <app-gastos-liq></app-gastos-liq>
+    </p-tabPanel>
+    <p-tabPanel header="Seguro">
+        <app-seguros></app-seguros>
+    </p-tabPanel>
+</p-tabView>
+
+<p-dialog appendTo="body" header="Motivos de negación de crédito" [(visible)]="mostrarMotivosNegacion" [style]="{width: '80hw'}" [modal]="true" position="center" [closable]="false">
+    <form #formDialogoMotivo="ngForm" autocomplete="off" class="">
+        <div class="f-dialogo" style="min-width: 700px">
+            <div class="f-datacontent grid grid-cols-12 gap-1">
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 pb-3">
+                    <div class="col-span-12 md:col-span-1">
+                        <label class="f-outputlabel">Motivo</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-11">
+                        <p-select class="w-full" appendTo="body" name="motivonegacioncdetalle" [options]="solicitudComponent.lmotivonegacion"
+                            [(ngModel)]="solicitudComponent.registro.motivonegacioncdetalle" optionLabel="label" optionValue="value" [filter]="true" filterBy="label" filterBy="label" required
+                            appendTo="body">
+                        </p-select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <button type="button" class="w-full" pButton icon="pi pi-check-circle" (click)="confirmarMotivo()" label="Confirmar" class="f-btn mr-3" [disabled]="!formDialogoMotivo.valid">
+            </button>
+            <button type="button" class="w-full" pButton icon="pi pi-check-circle" (click)="mostrarMotivosNegacion = false" label="Cancelar" class="f-btn p-button-warn">
+            </button>
+        </footer>
+    </form>
+</p-dialog>
+
+<app-score></app-score>

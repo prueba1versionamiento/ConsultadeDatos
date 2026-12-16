@@ -1,0 +1,53 @@
+<div class="shadow grid grid-cols-12 col-span-12 gap-1 mb-1 w-full shadow-1 p-3 mt-3">
+	<div class="col-span-12">
+		<p-table [value]="lregistros" [(selection)]="formulariosSeleccionados" dataKey="mdatos.numeroregistro" [scrollable]="true" scrollHeight="475px">
+			<ng-template pTemplate="caption">
+				<div class="text-lg font-bold">Formularios de billetes falsos ingresados</div>
+				<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+			</ng-template>
+			<ng-template pTemplate="header">
+				<tr>
+					<th width="200" class="!text-left">Instituci&oacute;n</th>
+					<th width="100" class="!text-right">Fecha de registro</th>
+					<th width="200" class="!text-left">Lugar de recepci&oacute;n</th>
+					<th width="100" class="!text-left">N° de Formulario</th>
+					<th width="100" class="!text-center">Enviar Formulario</th>
+				</tr>
+			</ng-template>
+			<ng-template pTemplate="body" let-reg>
+				<tr>
+					<td width="200" class="!text-left"> {{ reg.nombreinstitucionfinanciera }}</td>
+					<td width="100" class="!text-left">{{ reg.mdatos.frecepcion }}</td>
+					<td width="200" class="!text-left">{{ reg.lugarrecepcion }}</td>
+					<td width="100" class="!text-left">{{ reg.mdatos.numeroregistro }}</td>
+					<td width="100" class="!text-center">
+						<p-tableCheckbox [value]="reg"></p-tableCheckbox>
+					</td>
+				</tr>
+			</ng-template>
+		</p-table>
+	</div>
+	<div class="col-span-12">
+		<p-table [value]="formulariosSeleccionados" [scrollable]="true" scrollHeight="475px">
+			<ng-template pTemplate="caption">
+				<div class="text-lg font-bold">Formularios de billetes falsos que se enviar&aacute;n</div>
+			</ng-template>
+			<ng-template pTemplate="header">
+				<tr>
+					<th width="200" class="!text-left">Instituci&oacute;n</th>
+					<th width="100" class="!text-right">Fecha de registro</th>
+					<th width="200" class="!text-left">Lugar de recepci&oacute;n</th>
+					<th width="150" class="!text-left">N° de Formulario</th>
+				</tr>
+			</ng-template>
+			<ng-template pTemplate="body" let-reg>
+				<tr>
+					<td width="200" class="!text-left"> {{ reg.nombreinstitucionfinanciera }}</td>
+					<td width="100" class="!text-left"> {{ reg.mdatos.frecepcion }}</td>
+					<td width="200" class="!text-left">{{ reg.lugarrecepcion }}</td>
+					<td width="100" class="!text-left">{{ reg.mdatos.numeroregistro }}</td>
+				</tr>
+			</ng-template>
+		</p-table>
+	</div>
+</div>

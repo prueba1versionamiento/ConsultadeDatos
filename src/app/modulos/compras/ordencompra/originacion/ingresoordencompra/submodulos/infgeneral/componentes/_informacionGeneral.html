@@ -1,0 +1,185 @@
+<div class="f-contenedor-transaccion">
+    <form #formularioUsuario="ngForm" autocomplete="off">
+        <div class="f-datacontent grid grid-cols-12 gap-1 mb-2">
+            <div class="col-span-12">
+                <acciones-editar [formAcciones]="formularioUsuario" [componentes]="[componentehijo,detalle.componentehijo,adquisicion.componentehijo, orden.componentehijo]"
+                    class="grid grid-cols-12 col-span-12 gap-1" [mostrarEditar]="!estaVacio(orden.registro.cpersonaproveedor)">
+                </acciones-editar>
+            </div>
+
+            <div class="col-span-12">
+                <div class="title_separator_bg">
+                    <i class="material-icons">label_outline</i>
+                    <span>Datos del comprador</span>
+                </div>
+                <hr />
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label class="f-outputlabel">Nombre</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <label class="f-outputtext">{{mcampos.ncomprador}}</label>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label class="f-outputlabel">Tipo</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <label class="f-outputtext">{{mcampos.ntiporegimencomprador}} : {{mcampos.ntipocontribuyentecomprador}}</label>
+                </div>
+            </div>
+
+            <div class="col-span-12">
+                <div class="title_separator_bg">
+                    <i class="material-icons">label_outline</i>
+                    <span>Datos del proveedor</span>
+                </div>
+                <hr />
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 md:col-span-6" *ngIf="tran === 50">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="fpkcpersona" class="f-outputlabel ">Proveedor</label>
+                </div>
+                <div class="col-span-2 md:col-span-2">
+                    <input class="!w-full" name="fpkcpersona" type="text" pInputText [(ngModel)]="orden.registro.cpersonaproveedor" required [readOnly]="true" />
+                </div>
+                <div class="col-span-9 md:col-span-5">
+                    <input class="!w-full" name="npersona" type="text" pInputText name="fnpersona" [(ngModel)]="orden.registro.mdatos.nproveedor" [readOnly]="true" />
+                </div>
+                <div class="col-span-1 md:col-span-1">
+                    <button pButton type="button" name="lovpersonas" (click)="mostrarLovProveedor()" icon="pi pi-directions" class="p-button-rounded" autofoco *ngIf="!orden.formvalidado"></button>
+                </div>
+                <app-lov-proveedor #lovProveedor (eventoLov)="fijarLovProveedorSelec($event)"></app-lov-proveedor>
+            </div>
+
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="tipoidentificacdetalle" class="f-outputlabel ">Tipo de identificación</label>
+                </div>
+                <div class="col-span-12 md:col-span-6">
+                    <p-select class="w-full" appendTo="body" name="tipoidentificacdetalle" [options]="detalle.componentehijo.ltipoidentificacion" [(ngModel)]="detalle.registro.tipoidentificacdetalle"
+                        [readonly]="true">
+                    </p-select>
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="identiinfgen" class="f-outputlabel ">Identificación</label>
+                </div>
+                <div class="col-span-12 md:col-span-4">
+                    <label class="f-outputtext">{{detalle.registro.identificacion}}</label>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 md:col-span-6 items-center">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="obligadollevarcontab" class="f-outputlabel">Obligado a llevar contabilidad</label>
+                </div>
+                <div class="col-span-12 md:col-span-2">
+                    <p-checkbox size="large" name="obligadollevarcontab" [(ngModel)]="adquisicion.registro.mdatos.obligadollevarcontab" [binary]="true" [disabled]="true" required readonly>
+                    </p-checkbox>
+                </div>
+
+                <div class="col-span-12 md:col-span-3">
+                    <label for="fagret" class="f-outputlabel">Es agente de retención</label>
+                </div>
+                <div class="col-span-12 md:col-span-1">
+                    <p-checkbox size="large" name="fagret" [(ngModel)]="adquisicion.registro.mdatos.esagenteretencion" [binary]="true" [disabled]="true" required readonly>
+                    </p-checkbox>
+                </div>
+            </div>
+
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="cregimen" class="f-outputlabel ">Tipo de regimen local</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <label class="f-outputtext">{{adquisicion.registro.mdatos.ntiporegimen}}</label>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="ccompra" class="f-outputlabel ">Tipo de contribuyente</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <label class="f-outputtext">{{adquisicion.registro.mdatos.ncontribuyente}}</label>
+                </div>
+            </div>
+
+            <div class="col-span-12">
+                <div class="title_separator_bg">
+                    <i class="material-icons">label_outline</i>
+                    <span>Datos de compras</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="grid grid-cols-12 col-span-12 gap-1 md:col-span-6">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="sucursal" class="f-outputlabel">Sucursal</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-4">
+                        <p-select class="w-full" appendTo="body" name="sucursal" [options]="lsucursales" [(ngModel)]="orden.registro.csucursal" required [filter]="true" filterBy="label"
+                            (onChange)="ingresoordencompra.fijarListaAgencias($event.value)" [disabled]="!editable">
+                        </p-select>
+                    </div>
+
+                    <div class="col-span-12 md:col-span-2">
+                        <label for="agencia" class="f-outputlabel">Agencia</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-2">
+                        <p-select class="w-full" appendTo="body" name="agencia" [options]="lagencias" [(ngModel)]="orden.registro.cagencia" required [filter]="true" filterBy="label"
+                            [disabled]="!editable">
+                        </p-select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 md:col-span-6">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="fingreso" class="f-outputlabel">Fecha de ingreso</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-3">
+                        <label class="">{{(orden.fechaactual) | date:"yyyy-MM-dd HH:mm:ss"}}</label>
+                    </div>
+
+                    <div class="col-span-12 md:col-span-2">
+                        <label for="fvalidez" class="f-outputlabel required">Estado</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-3">
+                        <label class="">{{orden.registro.mdatos.nestado}}</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1">
+                <div class="grid grid-cols-12 col-span-12 gap-1 md:col-span-6">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="descripcion" class="f-outputlabel">Descripción</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <textarea variant="filled" class="!w-full" pTextarea name="descripcion" [(ngModel)]="orden.registro.descripcion" rows="5" mayusculas maxlength="300" required
+                            [disabled]="!editable"></textarea>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 md:col-span-6">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="formapago" class="f-outputlabel">Formas de pago</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <p-multiSelect appendTo="body" class="!w-full" name="formapago" [options]="orden.lformapago" [(ngModel)]="orden.lformapagoseleccionadas" display="chip" required
+                            [disabled]="!editable">
+                        </p-multiSelect>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>

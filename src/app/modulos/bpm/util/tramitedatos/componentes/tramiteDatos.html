@@ -1,0 +1,411 @@
+<p-panel class="col-span-12">
+    <p-header>
+        <div class="flex items-center">
+            <span class="text-md font-bold">DATOS DEL TRÁMITE</span>
+        </div>
+    </p-header>
+
+    <div class="f-datacontent overflow-auto h-[110px]">
+        <ul class="list-none gap-1 mb-2 col-span-12 p-0 m-0 flex flex-col w-full md:flex-row items-center {{lpasos.length <= 5 ? 'justify-center': ''}}">
+            <li *ngFor="let paso of lpasos; index as i" [ngClass]="i == this.lpasos.length - 1 ? classUltimoItem : classItem">
+                <ng-container *ngIf="mostrarTextoTarea(paso); then mostrarConTexto else mostarSinTexto"></ng-container>
+                <ng-template #mostrarConTexto>
+                    <div [ngClass]="paso.orden == pasoactual ? claseActual : paso.complete ? claseCompleta : clasePorCompletar " style="border-radius: 15px;">
+                        <div class="md:mr-3 my-2">
+                            <span [ngClass]="paso.orden == pasoactual ? classCuaActu : paso.complete ? classCuaComp : classCuaPorComp " style="width:25px;height:25px">
+                                <i [ngClass]="paso.orden < pasoactual ? classIconComp : '' "></i>
+                                <div *ngIf="paso.orden >= pasoactual">{{i+1}}</div>
+                            </span>
+                        </div>
+                        <div>
+                            <div [ngClass]="paso.orden == pasoactual ? classActTiulo : classTitulo ">{{paso.label | titlecase}}</div>
+                        </div>
+                    </div>
+                </ng-template>
+                <ng-template #mostarSinTexto>
+                    <div [ngClass]="paso.orden == pasoactual ? claseActualSinTexto : paso.complete ? claseCompletaSinTexto : clasePorCompletarSinTexto " style="border-radius: 15px"
+                        pTooltip="{{paso.label |titlecase}}" tooltipPosition="left">
+                        <span [ngClass]="paso.orden == pasoactual ? classCuaActu : paso.complete ? classCuaComp : classCuaPorComp " style="width:25px;height:25px">
+                            <i [ngClass]="paso.orden < pasoactual ? classIconComp : '' "></i>
+                            <div *ngIf="paso.orden >= pasoactual">{{i+1}}</div>
+                        </span>
+                    </div>
+                </ng-template>
+                <div *ngIf="i < this.lpasos.length - 1"
+                    [class]="mostrarTextoTarea(paso) ? 'w-4/12 absolute top-1/2 left-full bg-gray-300 hidden md:block' : 'w-full absolute top-1/2 left-full bg-gray-300 hidden md:block'"
+                    style="transform: translateY(-50%); height: 2px"></div>
+            </li>
+        </ul>
+    </div>
+
+    <div class="f-datacontent flex justify-between">
+        <div class="col-span-6 sm:flex sm:justify-center sm:col-span-3 md:col-span-2">
+            <button pButton type="button" label="Información tramite" style="margin-bottom:10px" class="f-btn blue-btn" icon="fa fa-comment" (click)="mostrarInfoTramite()"></button>
+        </div>
+        <div class="col-span-6 sm:flex sm:justify-center sm:col-span-3 md:col-span-2">
+            <button pButton type="button" label="Comentarios" style="margin-bottom:10px" class="f-btn blue-btn" icon="fa fa-comment" (click)="consultaComentarios()"></button>
+        </div>
+        <div class="col-span-6 sm:flex sm:justify-center sm:col-span-3 md:col-span-2">
+            <button pButton type="button" label="Requisitos tarea" style="margin-bottom:10px" class="f-btn blue-btn" icon="fa fa-paperclip" (click)="mostrarDocumentosPorTarea()"></button>
+        </div>
+        <div class="col-span-6 sm:flex sm:justify-center sm:col-span-3 md:col-span-2">
+            <button pButton type="button" label="Requisitos trámite" style="margin-bottom:10px" class="f-btn blue-btn" icon="fa fa-paperclip" (click)="mostrarDocumentosPorTramite()"></button>
+        </div>
+        <div class="col-span-6 sm:flex sm:justify-center sm:col-span-3 md:col-span-2">
+            <button pButton type="button" label="Requisitos proceso" style="margin-bottom:10px" class="f-btn blue-btn" icon="fa fa-file" (click)="mostrarDocumentosPorProceso()"></button>
+        </div>
+    </div>
+</p-panel>
+
+<p-dialog appendTo="body" header="Información trámite" [(visible)]="mostrarInformacionTramite" [modal]="true" position="center">
+    <div class="f-dialogo" style="max-width: 90%">
+        <div class="f-datacontent grid grid-cols-12" style="max-height: 475px;">
+            <div class="grid grid-cols-12 col-span-6 gap-1 md:col-span-4">
+                <div class="col-span-12 md:col-span-7">
+                    <label class="f-outputlabel font-bold">MÓDULO</label>
+                </div>
+                <div class="col-span-12 md:col-span-5">
+                    <label class="outputtext">{{registro.nmodulo}}</label>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-6 gap-1 md:col-span-3">
+                <div class="col-span-12 md:col-span-5">
+                    <label class="f-outputlabel font-bold">PROCESO-{{registro.idflujo}}</label>
+                </div>
+                <div class="col-span-12 md:col-span-7">
+                    <label class="outputtext">{{registro.nproceso}}</label>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-6 gap-1 md:col-span-5">
+                <div class="col-span-12 md:col-span-3">
+                    <label class="f-outputlabel font-bold">TAREA-{{registro.idtarea}}</label>
+                </div>
+                <div class="col-span-12 md:col-span-9">
+                    <label class="outputtext">{{registro.n_tarea}}</label>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-6 gap-1 md:col-span-4">
+                <div class="col-span-12 md:col-span-7">
+                    <label class="f-outputlabel font-bold">FECHA DE VENCIMIENTO</label>
+                </div>
+                <div class="col-span-12 md:col-span-5">
+                    <label class="outputtext">{{registro.fmaximaejecucion|date: 'yyyy-MM-dd'}}</label>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-6 gap-1 md:col-span-3">
+                <div class="col-span-12 md:col-span-5">
+                    <label class="f-outputlabel font-bold">IDENTIFICACIÓN</label>
+                </div>
+                <div class="col-span-12 md:col-span-7">
+                    <label class="outputtext">{{registro.identificacion}}</label>
+                </div>
+            </div>
+
+
+            <div class="grid grid-cols-12 col-span-6 gap-1 md:col-span-5">
+                <div class="col-span-12 md:col-span-3">
+                    <label class="f-outputlabel font-bold">NOMBRE</label>
+                </div>
+                <div class="col-span-12 md:col-span-9">
+                    <label class="outputtext">{{registro.npersona}}</label>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</p-dialog>
+
+<p-dialog appendTo="body" [(visible)]="mostrarComentarios" [modal]="true" position="center">
+    <div class="f-dialogo" style="width: 40vw;">
+        <div class="f-datacontent">
+            <p-table [value]="lcomentarios" [scrollable]="true" scrollHeight="475px" dataKey="idreg" class="w-full">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Comentarios</div>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th class="!text-left" width="80">Id Tarea</th>
+                        <th class="!text-left">Tarea</th>
+                        <th class="!text-left">Comentario</th>
+                        <th class="!text-left">Instrucción Operativa</th>
+                        <th class="!text-left">Usuario</th>
+
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td class="!text-left" width="80">{{reg.id}}</td>
+                        <td class="!text-left">{{reg.nombre}}</td>
+
+                        <td class="!text-left">{{reg.comentario}}</td>
+                        <td class="!text-left">{{reg.instruccionoperativa}}</td>
+                        <td class="!text-center">{{reg.cusuario}}</td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</p-dialog>
+
+
+<p-dialog appendTo="body" header="Mensaje" [(visible)]="bpmMostrarDialogoExito" [modal]="true" position="center" [closable]="false">
+    <div class="f-dialogo" style="max-width: 350px">
+        <div class="f-datacontent">
+            <div class="col-span-12">
+                <label>{{bpmMensajeExito}}</label>
+            </div>
+            <div class="col-span-12">
+                <label style="font-weight:bold;">{{bpmMensajeFin}}</label>
+            </div>
+            @if(!estaVacio(bpmMensajeInfo)){
+            <div class="col-span-12">
+                <label style="font-weight:bold;">{{bpmMensajeInfo}}</label>
+            </div>
+            }
+            <div class="grid grid-cols-12 gap-1 mb-2">
+                <div class="col-span-5">
+                    <button type="button" class="w-full" pButton icon="pi pi-check-circle" (click)="llamarBuzon()" label="Ok" class="f-btn">
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</p-dialog>
+
+
+<p-dialog appendTo="body" header="Ejecución de tarea" [(visible)]="mostrarEjecucionTarea" [modal]="true" position="center" class="dialog-bpm-finaliza-tarea" [style]="{width: '60vw'}" appendTo="body">
+    <form #formDialogoTarea="ngForm" autocomplete="off">
+        <div class="f-dialogo" style="min-width: 600px">
+            <div class="f-datacontent">
+                <div class="grid grid-cols-12 gap-1 mb-2 pb-3">
+                    <div class="col-span-12 md:col-span-3">
+                        <label class="f-outputlabel required">Acción</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-9 flex gap-4">
+                        <div *ngFor="let accion of laccionestarea" class="flex items-center gap-1 justify-start" style="border-radius: 10px !important">
+                            <p-radiobutton size="large" [inputId]="accion.value" name="accionestarea" [value]="accion.value" [(ngModel)]="bpmresultadotarea" (onClick)="validarComentarios($event)"
+                                required />
+                            <label [for]="accion.value" class="ml-2">{{ accion.label }}</label>
+                        </div>
+
+                    </div>
+                    @if(componentepadre!=undefined && componentepadre['scoreComponet'] !=undefined){
+                    <div class="col-span-12 flex justify-center p-1">
+                        <p-card [style]="{ 
+                          'width': '100%', 
+                          'max-width': '500px',
+                          'border-radius': '24px',
+                          'box-shadow': '0 10px 40px rgba(0, 0, 0, 0.1)'
+                        }">
+                            <div style="display: flex; flex-direction: column; align-items: center; gap: 1rem; padding: 1rem;">
+
+                                <div [style]="{
+                                          'position': 'relative',
+                                          'width': '50px',
+                                          'height': '50px',
+                                          'border-radius': '50%',
+                                          'background-color': componentepadre.scoreComponet.scoreColor,
+                                          'box-shadow': '0 0 0 8px rgba(255, 255, 255, 0.3), 0 8px 30px rgba(0, 0, 0, 0.15)',
+                                          'animation': 'pulse 2s ease-in-out infinite'
+                                        }">
+                                    <div [style]="{
+                                      'position': 'absolute',
+                                      'inset': '-4px',
+                                      'border-radius': '50%',
+                                      'background': componentepadre.scoreComponet.scoreColor,
+                                      'filter': 'blur(12px)',
+                                      'opacity': '0.6'
+                                    }"></div>
+                                </div>
+
+                                <div style="text-align: center;">
+                                    <div [style]="{
+                                          'font-size': '5rem',
+                                          'font-weight': '800',
+                                          'line-height': '1',
+                                          'color': componentepadre.scoreComponet.scoreColor,
+                                          'margin-bottom': '0.5rem'
+                                        }">
+                                        {{ componentepadre.scoreComponet.totalGeneral | number:'1.2-2' }}
+                                    </div>
+                                    <div style="font-size: 1.125rem; font-weight: 600; color: #64748b; text-transform: uppercase; letter-spacing: 0.1em;">
+                                        Total Score
+                                    </div>
+                                </div>
+
+                                <div style="font-size: 1.125rem; font-weight: 600; color: #64748b; text-transform: uppercase; letter-spacing: 0.1em;">
+                                    {{componentepadre.scoreComponet.resultado}}
+                                </div>
+                                <button (click)="componentepadre.scoreComponet.mostralscore=true" [style]="{
+                                          'padding': '1rem 3rem',
+                                          'border': 'none',
+                                          'border-radius': '50px',
+                                          'background-color': componentepadre.scoreComponet.scoreColor,
+                                          'color': 'white',
+                                          'font-size': '1rem',
+                                          'font-weight': '600',
+                                          'cursor': 'pointer',
+                                          'box-shadow': '0 4px 15px rgba(0, 0, 0, 0.2)',
+                                          'margin-top': '1rem'
+                                        }">
+                                    Ver Detalle
+                                </button>
+                            </div>
+                        </p-card>
+                    </div>
+                    }
+                </div>
+            </div>
+            <!-- lescalamiento.length > 1 porque agrega el null -->
+            @if(bpmresultadotarea == 'A' && lautorizaciones.length > 1){
+            <div class="f-datacontent">
+                <div class="grid grid-cols-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="ctareaautorizacion" class="f-outputlabel required">Solicitar autorización:</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-9">
+                        <p-select class="w-full" appendTo="body" name="ctareaautorizacion" [options]="lautorizaciones" [(ngModel)]="mcampos.ctareaautorizacion" [filter]="true"></p-select>
+                    </div>
+                </div>
+            </div>
+            }
+
+            <!-- lescalamiento.length > 1 porque agrega el null -->
+            @if(bpmresultadotarea == 'C' && lcorrecciones.length > 1){
+            <div class="f-datacontent">
+                <div class="grid grid-cols-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="ctareacorreccion" class="f-outputlabel required">Redirigir a la tarea:</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-9">
+                        <p-select class="w-full" appendTo="body" name="ctareacorreccion" [options]="lcorrecciones" [(ngModel)]="mcampos.ctareacorreccion" required [filter]="true"></p-select>
+                    </div>
+                </div>
+            </div>
+            }
+            <!-- Autorizacion para policiticas mensajes -->
+            @if(bpmresultadotarea == 'A' && tran == 455){
+            <div class="f-datacontent">
+                <div class="col-span-12">
+                    <p-table [value]="lcomentarios" [scrollable]="true" scrollHeight="350px" dataKey="idreg" class="w-full">
+                        <ng-template pTemplate="caption">
+                            <div class="text-lg font-bold">Comentarios</div>
+                        </ng-template>
+                        <ng-template pTemplate="header">
+                            <tr>
+                                <th class="!text-left">Tarea</th>
+                                <th class="!text-left">Comentario</th>
+                                <th class="!text-left">Usuario</th>
+
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="body" let-reg>
+                            <tr>
+                                <td class="!text-left">{{reg.nombre}}</td>
+                                <td class="!text-left">{{reg.comentario}}</td>
+                                <td class="!text-center">{{reg.cusuario}}</td>
+                            </tr>
+                        </ng-template>
+                    </p-table>
+                </div>
+            </div>
+            }
+
+            <div class="f-datacontent">
+                <div class="grid grid-cols-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label class="f-outputlabel required">Comentario</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-9">
+                        <textarea variant="filled" class="!w-full" pTextarea id="bpmcomentario" name="bpmcomentario" [(ngModel)]="bpmcomentario" required mayusculas rows="6" cols="5"></textarea>
+                    </div>
+                </div>
+            </div>
+            @if(mod == 7){
+            <div class="f-datacontent">
+                <div class="grid grid-cols-12 gap-1 mb-2">
+                    <div class="col-span-12 md:col-span-3">
+                        <label class="f-outputlabel required">Instrucción Operativa</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-9">
+                        <textarea variant="filled" class="!w-full" pTextarea id="instruccionoperativa" name="instruccionoperativa" [(ngModel)]="instruccionoperativa" mayusculas
+                            maxLength="200"></textarea>
+                    </div>
+                </div>
+            </div>
+            }
+        </div>
+        <footer>
+            <button type="button" class="w-full" pButton icon="pi pi-check-circle" (click)="confirmarEjecucionTarea()" label="Confirmar" class="f-btn mr-3" [disabled]="!formDialogoTarea.valid">
+            </button>
+            <button type="button" class="w-full" pButton icon="pi pi-check-circle" (click)="cancelarEjecucionTarea()" label="Cancelar" class="f-btn p-button-warn">
+            </button>
+        </footer>
+    </form>
+</p-dialog>
+
+<p-dialog appendTo="body" #tareadocumentos header="Requisitos y/o Documentos" [(visible)]="mostrarTareaDocumentos" [modal]="true" position="center" [closable]="true"
+    (onShow)="activarAccordionDefault()" (onHide)="resetearAccordionDefault()" [style]="{ 'width': '98vw', 'max-height': '90%' }" [draggable]="false" [resizable]="false"
+    styleClass="f-dialog-maximized">
+    <div class="f-dialogo">
+        <div class="f-datacontent">
+            <div class="col-span-12">
+                <app-docs-tarea-requisitos #tarearequisitos [ctareasiguiente]="bpmresultadotarea === 'A' ? mcampos.ctareaautorizacion : (bpmresultadotarea === 'C' ? mcampos.ctareacorreccion : null)"
+                    [personasVerificacion]="personasVerificacion" [esDigitalizacionDeDocumentos]="esDigitalizacionDeDocumentos"></app-docs-tarea-requisitos>
+            </div>
+        </div>
+    </div>
+    <ng-template pTemplate="footer">
+        <div class="mb-2">
+            <button type="button" class="w-full" pButton icon="pi pi-check-circle" (click)="mostrarTareaDocumentos=false" label="Aceptar" class="f-btn">
+            </button>
+        </div>
+    </ng-template>
+</p-dialog>
+
+
+<p-dialog appendTo="body" #tramitedocumentos header="Requisitos y/o Documentos" [(visible)]="mostrarTramiteDocumentos" [modal]="true" position="center" [closable]="true"
+    (onShow)="activarAccordionDefault()" (onHide)="resetearAccordionDefault()" [style]="{ 'width': '98vw', 'max-height': '90%' }" [draggable]="false" [resizable]="false"
+    styleClass="f-dialog-maximized">
+    <div class="f-dialogo">
+        <div class="f-datacontent">
+            <div class="col-span-12">
+                <app-docs-tramite-requisitos [ctareasiguiente]="bpmresultadotarea === 'A' ? mcampos.ctareaautorizacion : (bpmresultadotarea === 'C' ? mcampos.ctareacorreccion : null)"
+                    [personasVerificacion]="personasVerificacion" [esDigitalizacionDeDocumentos]="esDigitalizacionDeDocumentos"></app-docs-tramite-requisitos>
+            </div>
+        </div>
+    </div>
+    <ng-template pTemplate="footer">
+        <div class="mb-2">
+            <button type="button" class="w-full" pButton icon="pi pi-check-circle" (click)="mostrarTramiteDocumentos=false" label="Aceptar" class="f-btn">
+            </button>
+        </div>
+    </ng-template>
+</p-dialog>
+
+<p-dialog appendTo="body" #procesodocumentos header="Requisitos y/o Documentos" [(visible)]="mostrarProcesoDocumentos" [modal]="true" position="center" [closable]="true"
+    (onShow)="activarAccordionDefault()" (onHide)="resetearAccordionDefault()" [style]="{ 'width': '98vw', 'max-height': '90%' }" [draggable]="false" [resizable]="false"
+    styleClass="f-dialog-maximized">
+    <div class="f-dialogo">
+        <div class="f-datacontent">
+            <div class="col-span-12">
+                <div class="col-span-12">
+                    <app-docs-tarea-requisitos #requisitosproceso
+                        [ctareasiguiente]="bpmresultadotarea === 'A' ? mcampos.ctareaautorizacion : (bpmresultadotarea === 'C' ? mcampos.ctareacorreccion : null)"
+                        [personasVerificacion]="personasVerificacion" [esDigitalizacionDeDocumentos]="esDigitalizacionDeDocumentos" [verificarinformacion]="validaInformacionTarea"
+                        [requisitosProceso]="true"></app-docs-tarea-requisitos>
+                </div>
+            </div>
+        </div>
+    </div>
+    <ng-template pTemplate="footer">
+        <div class="mb-2">
+            <button type="button" class="w-full" pButton icon="pi pi-check-circle" (click)="mostrarProcesoDocumentos=false" label="Aceptar" class="f-btn">
+            </button>
+        </div>
+    </ng-template>
+</p-dialog>

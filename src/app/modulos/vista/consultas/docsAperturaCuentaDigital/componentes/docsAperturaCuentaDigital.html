@@ -1,0 +1,20 @@
+<div class="f-contenedor-transaccion">
+  <div class="f-acciones-cabecera grid grid-cols-1">
+    <acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+  </div>
+
+  <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 border border-1">
+    <div class="col-span-12 my-4">
+      <app-lov-oper-vista (eventoOperVista)="fijarLovOperacionVistaSelec($event)" [componentePadre]="componentehijo" [buscarporcuenta]="false">
+      </app-lov-oper-vista>
+    </div>
+  </form>
+
+  <form #formularioPersona="ngForm" autocomplete="off">
+    <div class="f-datacontent grid grid-cols-12 gap-1">
+      <div class="col-span-12">
+        <app-docs-carga-transaccion [componenteprincipal]="componentehijo" [rutasDocumentos]="this.inicializarRutasPrueba()"></app-docs-carga-transaccion>
+      </div>
+    </div>
+  </form>
+</div>

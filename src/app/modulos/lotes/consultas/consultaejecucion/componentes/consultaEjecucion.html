@@ -1,0 +1,46 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+	</div>
+
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-8">
+			<div class="col-span-12 md:col-span-3">
+				<label for="fpkclote" class="f-outputlabel required">Lote</label>
+			</div>
+			<div class="col-span-12 md:col-span-6">
+				<p-select class="w-full" appendTo="body" id="fpkclote" name="fpkclote" [options]="llote" [(ngModel)]="filtroLote" [filter]="true" filterBy="label" required></p-select>
+			</div>
+		</div>
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-8">
+			<div class="col-span-12 md:col-span-3">
+				<label for="ftrabajo" class="f-outputlabel">Fecha de proceso</label>
+			</div>
+			<div class="col-span-12 md:col-span-4">
+				<p-datepicker appendTo="body" name="ftrabajo" [(ngModel)]="fproceso" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual"
+					[dateFormat]="formatofecha" showButtonBar="true" [defaultDate]="defaultDate" [minDate]="fechaMaxima"></p-datepicker>
+			</div>
+		</div>
+	</form>
+
+	<div class="grid">
+		<div class="col-span-12">
+			<acciones-consulta [componente]="componentehijo" [anterior]="false" [siguiente]="false"></acciones-consulta>
+		</div>
+	</div>
+
+	<p-tabView [activeIndex]="index" (onChange)="handleChange($event)">
+		<p-tabPanel header="Log general" [selected]="true">
+			<app-lote-resultado-cabecera (numeroejecucion)="fijarNumeroEjecucion($event)"></app-lote-resultado-cabecera>
+		</p-tabPanel>
+		<p-tabPanel header="Log proceso previo">
+			<app-lote-resultado-previo></app-lote-resultado-previo>
+		</p-tabPanel>
+		<p-tabPanel header="Log registros">
+			<app-lote-resultado-individual></app-lote-resultado-individual>
+		</p-tabPanel>
+		<p-tabPanel header="Log proceso fin">
+			<app-lote-resultado-fin></app-lote-resultado-fin>
+		</p-tabPanel>
+	</p-tabView>
+</div>

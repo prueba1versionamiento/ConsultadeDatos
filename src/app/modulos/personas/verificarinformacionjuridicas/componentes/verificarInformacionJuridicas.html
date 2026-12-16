@@ -1,0 +1,106 @@
+<p-scrollPanel [style]="{ width: '100%', height: scrollPanelHeight  }">
+    <p-tabView (onChange)="tabPanelInformacionFinanciera($event)">
+        <p-tabPanel [header]="diccionariotitulos[1]" [selected]="true">
+            @if (!soloVisualizar) {
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-2">
+                    <label class="f-outputlabel">Información validada?</label>
+                </div>
+                <div class="col-span-10">
+                    <div class="flex flex-wrap gap-3">
+                        <div class="flex items-center">
+                            <p-radiobutton size="large" name="infoval" [value]="true" [(ngModel)]="linfovalidado[0].verificado" inputId="infovalid1" (onClick)="emitirValidacionInformacion(0, 1)"
+                                [disabled]="!habilitarEdi"></p-radiobutton>
+                            <label for="infovalid1" class="ml-2">Si</label>
+                        </div>
+
+                        <div class="flex items-center">
+                            <p-radiobutton size="large" name="infoval" [value]="false" [(ngModel)]="linfovalidado[0].verificado" inputId="infovalid2" (onClick)="emitirValidacionInformacion(0, 1)"
+                                [disabled]="!habilitarEdi"></p-radiobutton>
+                            <label for="infovalid2" class="ml-2">No</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            }
+            <app-persona-juridica></app-persona-juridica>
+            <app-persona-detalle-jur></app-persona-detalle-jur>
+            <app-informacion-general-jur [juridica]="personaJuridicaComponent" [detalle]="personaDetalleComponent"></app-informacion-general-jur>
+        </p-tabPanel>
+        <p-tabPanel [header]="diccionariotitulos[2]" [disabled]="!personaDetalleComponent.formvalidado">
+            @if (!soloVisualizar) {
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-2">
+                    <label class="f-outputlabel">Información validada?</label>
+                </div>
+                <div class="col-span-10">
+                    <div class="flex flex-wrap gap-3">
+                        <div class="flex items-center">
+                            <p-radiobutton size="large" name="infoval1" [value]="true" [(ngModel)]="linfovalidado[1].verificado" inputId="infovalid3" (onClick)="emitirValidacionInformacion(1, 2)"
+                                [disabled]="!habilitarEdi"></p-radiobutton>
+                            <label for="infovalid3" class="ml-2">Si</label>
+                        </div>
+
+                        <div class="flex items-center">
+                            <p-radiobutton size="large" name="infoval1" [value]="false" [(ngModel)]="linfovalidado[1].verificado" inputId="infovalid4" (onClick)="emitirValidacionInformacion(1, 2)"
+                                [disabled]="!habilitarEdi"></p-radiobutton>
+                            <label for="infovalid4" class="ml-2">No</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            }
+            <app-persona-direccion></app-persona-direccion>
+        </p-tabPanel>
+        <p-tabPanel [header]="diccionariotitulos[3]" [disabled]="!personaDetalleComponent.formvalidado">
+            @if (!soloVisualizar) {
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-2">
+                    <label class="f-outputlabel">Información validada?</label>
+                </div>
+                <div class="col-span-10">
+                    <div class="flex flex-wrap gap-3">
+                        <div class="flex items-center">
+                            <p-radiobutton size="large" name="infoval2" [value]="true" [(ngModel)]="linfovalidado[2].verificado" inputId="infovalid5" (onClick)="emitirValidacionInformacion(2, 3)"
+                                [disabled]="!habilitarEdi"></p-radiobutton>
+                            <label for="infovalid5" class="ml-2">Si</label>
+                        </div>
+
+                        <div class="flex items-center">
+                            <p-radiobutton size="large" name="infoval2" [value]="false" [(ngModel)]="linfovalidado[2].verificado" inputId="infovalid6" (onClick)="emitirValidacionInformacion(2, 3)"
+                                [disabled]="!habilitarEdi"></p-radiobutton>
+                            <label for="infovalid6" class="ml-2">No</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            }
+            <app-persona-juridica-estado-financiero></app-persona-juridica-estado-financiero>
+        </p-tabPanel>
+        <p-tabPanel [header]="diccionariotitulos[5]" [disabled]="!personaDetalleComponent.formvalidado">
+            @if (!soloVisualizar) {
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-2">
+                    <label class="f-outputlabel">Información validada?</label>
+                </div>
+                <div class="col-span-10">
+                    <div class="flex flex-wrap gap-3">
+                        <div class="flex items-center">
+                            <p-radiobutton size="large" name="infoval3" [value]="true" [(ngModel)]="linfovalidado[3].verificado" inputId="infovalid7" (onClick)="emitirValidacionInformacion(3, 5)"
+                                [disabled]="!habilitarEdi"></p-radiobutton>
+                            <label for="infovalid7" class="ml-2">Si</label>
+                        </div>
+
+                        <div class="flex items-center">
+                            <p-radiobutton size="large" name="infoval3" [value]="false" [(ngModel)]="linfovalidado[3].verificado" inputId="infovalid8" (onClick)="emitirValidacionInformacion(3, 5)"
+                                [disabled]="!habilitarEdi"></p-radiobutton>
+                            <label for="infovalid8" class="ml-2">No</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            }
+            <app-persona-ref-comercial></app-persona-ref-comercial>
+        </p-tabPanel>
+    </p-tabView>
+</p-scrollPanel>

@@ -1,0 +1,30 @@
+<p-dialog appendTo="body" header="Solicitudes de personas" [(visible)]="displayLov" [style]="{width: '600px'}" [draggable]="false" position="top">
+
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12 ">
+			<p-table [value]="lregistros" [scrollable]="true" selectionMode="single" (onRowSelect)="seleccionaRegistro($event)" dataKey="idreg" scrollHeight="475px">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Solicitudes</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th class="!text-left">Producto</th>
+						<th class="!text-left">Tipo Producto</th>
+						<th width="70" class="!text-left">Moneda</th>
+						<th width="100" class="!text-right">Monto</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr [pSelectableRow]="reg">
+						<td class="!text-left">{{reg.producto}}</td>
+						<td class="!text-left">{{reg.tipoproducto}}</td>
+						<td width="70" class="!text-left">{{reg.moneda}}</td>
+						<td width="100" class="!text-right">{{reg.montooriginal | number:'1.2-2'}}</td>
+					</tr>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+
+</p-dialog>

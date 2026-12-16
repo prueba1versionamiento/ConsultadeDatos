@@ -1,0 +1,119 @@
+<div class="f-contenedor-transaccion grid grid-cols-12">
+    <div class="f-acciones-cabecera col-span-12 flex w-full justify-end">
+        <acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+    </div>
+    <div class="col-span-12 flex justify-center">
+        <div class="w-full md:w-10/12">
+            <form #formFiltros="ngForm" class="f-filtros grid border border-1 md:justify-center">
+                <div class="grid grid-cols-12 col-span-12 gap-1 my-3">
+                    <div class="col-span-1 md:col-span-1 "></div>
+                    <div class="col-span-12 md:col-span-10">
+                        <div class="grid grid-cols-12 col-span-12 gap-2 my-3" *ngIf="tran === 67">
+                            <div class="col-span-12 md:col-span-1">
+                                <label for="sucinicio" class="f-outputlabel required">Sucursal</label>
+                            </div>
+                            <div class="col-span-12 md:col-span-1">
+                                <input class="!w-full" type="text" pInputText id="sini" name="sini" [(ngModel)]="mcampos.sucinicio" [disabled]="true" />
+                            </div>
+                            <div class="col-span-12 md:col-span-5">
+                                <p-select class="w-full" appendTo="body" id="sucinicio" name="sucinicio" [options]="lsucursales" [(ngModel)]="mcampos.sucinicio" required
+                                    [disabled]="todasLasSucursales" [filter]="true" filterBy="label" (onChange)="fijarListaAgencias($event.value)"></p-select>
+                            </div>
+                            <div class="col-span-12 md:col-span-2 flex items-center gap-2">
+                                <p-checkbox size="large" inputId="alluser" name="alluser" [(ngModel)]="todasLasSucursales" [binary]="true" (onChange)="actualizarTodasSucursales()" />
+                                <label for="alluser" class="text-base"> Todos</label>
+                            </div>
+
+                        </div>
+
+                        <div class="grid grid-cols-12 col-span-12 gap-2 my-3" *ngIf="tran === 67">
+                            <div class="col-span-12 md:col-span-1">
+                                <label for="ageinicio" class="f-outputlabel required">Agencia</label>
+                            </div>
+                            <div class="col-span-12 md:col-span-1">
+                                <input class="!w-full" type="text" pInputText id="aini" name="aini" [(ngModel)]="mcampos.ageinicio" [disabled]="true" />
+                            </div>
+                            <div class="col-span-12 md:col-span-5">
+                                <p-select class="w-full" appendTo="body" id="ageinicio" name="ageinicio" [options]="lagencias" [(ngModel)]="mcampos.ageinicio" required [disabled]="todasLasSucursales"
+                                    [filter]="true" filterBy="label"></p-select>
+                            </div>
+                            <div class="col-span-12 md:col-span-2"></div>
+                        </div>
+
+                        <div class="grid grid-cols-12 col-span-12 gap-2 my-3" *ngIf="tran === 67 || tran === 367">
+                            <div class="col-span-12 md:col-span-1">
+                                <label for="pkcusuario" class="f-outputlabel">Usuario</label>
+                            </div>
+                            <div class="col-span-2 md:col-span-1">
+                                <input class="!w-full" name="pkcusuario" type="text" pInputText [(ngModel)]="mcampos.cusuario" [readOnly]="true" />
+                            </div>
+                            <div class="col-span-9 md:col-span-6">
+                                <input class="!w-full" type="text" pInputText id="fusr" name="fusr" [(ngModel)]="mcampos.npersona" [readOnly]="true" />
+                            </div>
+                            <div class="col-span-1 md:col-span-1">
+                                <button pButton type="button" name="lovusr" (click)="mostrarLovUsuarios()" icon="pi pi-directions" class="p-button-rounded"></button>
+                                <app-lov-usuarios (eventoCliente)="fijarLovUsuariosSelec($event)"></app-lov-usuarios>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-12 col-span-12 gap-2 my-3">
+                            <div class="col-span-12 md:col-span-2">
+                                <label for="festados" class="f-outputlabel">Estados:</label>
+                            </div>
+                            <div class="col-span-12 md:col-span-4">
+                                <p-select class="w-full" appendTo="body" id="festados" name="festados" [options]="lestados" [(ngModel)]="cestadosseleccionados" required [disabled]="todosestados"
+                                    [filter]="true" filterBy="label"></p-select>
+                            </div>
+                            <!--<p-selectButton [unselectable]="true"styleClass="!w-full" style="width: 100% !important;" name="festados" multiple="multiple" [options]="lestados"[(ngModel)]="cestadosseleccionados" (onChange)="seleccionaEstado($event.value)"></p-selectButton>-->
+                            <div class="col-span-12 md:col-span-3 flex items-center gap-2">
+                                <p-checkbox size="large" name="allstate" [(ngModel)]="todosestados" [binary]="true" (onChange)="todosEstado()"></p-checkbox>
+                                <label for="allstate" class="text-base"> Todos</label>
+                            </div>
+                        </div>
+
+                        <div class="col-span-12 md:col-span-8">
+                            <div class="grid grid-cols-12">
+                                <div class="col-span-12 title_separator">
+                                    <i class="material-icons">info</i>
+                                    <span>Rango de fecha</span>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-12 col-span-12 gap-1 my-3 md:col-span-6">
+                                <div class="col-span-12 md:col-span-2">
+                                    <label for="fdesde" class="f-outputlabel required">Fecha desde:</label>
+                                </div>
+                                <div class="col-span-12 md:col-span-4">
+                                    <p-datepicker appendTo="body" name="fdesde" [(ngModel)]="mfiltros.finicio" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+                                        [yearRange]="anioactual-100+':'+anioactual" [dateFormat]="formatofecha" [maxDate]="mfiltros.ffin" showButtonBar="true" required></p-datepicker>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-12 col-span-12 gap-1 my-3 md:col-span-6">
+                                <div class="col-span-12 md:col-span-2">
+                                    <label for="fnombre" class="f-outputlabel required">Fecha hasta:</label>
+                                </div>
+                                <div class="col-span-12 md:col-span-4">
+                                    <p-datepicker appendTo="body" name="ffin" [(ngModel)]="mfiltros.ffin" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+                                        [yearRange]="anioactual-100+':'+anioactual" [dateFormat]="formatofecha" [minDate]="mfiltros.finicio" showButtonBar="true" required></p-datepicker>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="col-span-12 flex justify-center my-3">
+        <div class="w-full md:w-1/2">
+            <div class="flex justify-center">
+                <div class="col-span-2">
+                    <label class="f-outputlabel">Descargar reporte</label>
+                </div>
+                <div class="col-span-10">
+                    <app-jasper [componente]="componentehijo" [formulario]="formFiltros" [mostrarexcel]="true" clasealineacion="f-center"></app-jasper>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

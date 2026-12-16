@@ -1,0 +1,121 @@
+<div class="f-acciones-cabecera grid grid-cols-1">
+    <acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="true"></acciones-cabecera>
+</div>
+
+<div class="f-contenedor-transaccion grid grid-cols-12 gap-1 mb-1">
+    <div class="grid grid-cols-12 col-span-12 md:col-span-10 md:col-start-2">
+        <form #formulario="ngForm" class="f-filtros grid grid-cols-12 col-span-12 gap-1 border border-1">
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12" style="margin-bottom: 14px" *ngIf="tran === 645 || tran === 636">
+                    <div class="title_separator_bg w-full text-center p-2 border-round">
+                        <label class="text-white">
+                            OPERACIÓN PARA DEBITO
+                        </label>
+                    </div>
+                </div>
+                <div class="col-span-12" style="margin-bottom: 14px" *ngIf="tran === 646">
+                    <div class="title_separator_bg w-full text-center p-2 border-round">
+                        <label class="text-white">
+                            OPERACIÓN PARA ESTADO DE CUENTA
+                        </label>
+                    </div>
+                </div>
+                <app-lov-oper-vista (eventoOperVista)="fijarLovOperacionVistaSelec($event)" [componentePadre]="componentehijo" class="col-span-12 my-4"></app-lov-oper-vista>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 items-center" *ngIf="tran === 645 || tran === 636">
+                <div class="col-span-12">
+                    <div class="title_separator_bg w-full text-center p-2 border-round">
+                        <label class="text-white">
+                            OPERACIÓN PARA EL ESTADO DE CUENTA
+                        </label>
+                    </div>
+                </div>
+                <div class="col-span-12 md:col-span-2">
+                    <label for="pkcusuario" class="f-outputlabel">Operacion Estado Cuenta</label>
+                </div>
+                <div class="col-span-3 md:col-span-2">
+                    <input class="!w-full" name="pkcusuario" type="text" pInputText [(ngModel)]="mcampos.coperacionestadocuenta" [readOnly]="true" />
+                </div>
+                <div class="col-span-7 md:col-span-4">
+                    <input class="!w-full" type="text" pInputText name="fusr" [(ngModel)]="mcampos.nombrecuenta" [readOnly]="true" />
+                </div>
+                <div class="col-span-2">
+                    <button pButton type="button" name="lovusr" (click)="mostrarLovOperacionEstadoCuenta()" icon="pi pi-directions" [disabled]="!editable"
+                        class="p-button-rounded f-float-right"></button>
+                    <button pButton type="button" name="encerausu" (click)="mcampos.nombrecuenta=null;mcampos.coperacionestadocuenta=null;" icon="pi pi-replay"></button>
+                    <app-lov-operacion-vista (eventoOperVista)="fijarLovOperacionSelec($event)" class="col-span-12 my-4"></app-lov-operacion-vista>
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="fdesde" class="f-outputlabel required">Fecha Actual</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <p-datepicker appendTo="body" name="fdesde" [(ngModel)]="mcampos.camposfecha.finicio" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+                            [yearRange]="anioactual-100+':'+anioactual" [disabled]="true" [dateFormat]="formatofecha" required showButtonBar="true"></p-datepicker>
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="fdesde" class="f-outputlabel required">Número de mes(es)</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-2">
+                        <input class="!w-full" type="number" maxlength="1" min="1" max="3" pInputText name="mes" [(ngModel)]="mcampos.nummes" required />
+                    </div>
+                </div>
+            </div>
+            <div class="f-datacontent grid grid-cols-12 col-span-12 gap-1" *ngIf="tran === 645 || tran === 636">
+                <div class="col-span-12 md:col-span-7 md:col-start-3">
+                    <p-table [value]="lregistros" [scrollable]="true">
+                        <ng-template pTemplate="caption">
+                            <div class="text-lg font-bold">Rubros</div>
+                        </ng-template>
+                        <ng-template pTemplate="header">
+                            <tr>
+                                <th>Rubro</th>
+                                <th class="!text-right">Monto</th>
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="body" let-reg>
+                            <tr>
+                                <td>{{reg.nombre}}</td>
+                                <td>
+                                    <p-inputgroup>
+                                        <p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+                                        <input class="!w-full" [name]="reg.nombre" pInputText [(ngModel)]="reg.montoCalculado" numero maxlength="10" style="text-align: right"
+                                            [disabled]="reg.desabilitar" (ngModelChange)="sumaTotal()" (keydown.enter)="calculaComision(reg.monto)" />
+                                    </p-inputgroup>
+                                </td>
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="footer">
+                            <tr>
+                                <td class="!text-right">TOTAL:</td>
+                                <td class="!text-right">
+                                    {{total * mcampos.nummes| number:'1.2-2' }}
+                                </td>
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="summary"> </ng-template>
+                    </p-table>
+
+                    <div class="col-span-12"></div>
+                </div>
+            </div>
+        </form>
+
+        <div class="f-datacontent grid grid-cols-12 col-span-12 gap-1" [style.display]="tran === 645 ? '' : 'none'">
+            <div class="grid grid-cols-12 col-span-12 md:col-span-6 md:col-start-4 gap-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label class="f-outputlabel">Descargar reporte</label>
+                </div>
+                <div class="col-span-12 md:col-span-8 flex justify-end">
+                    <app-jasper [componente]="componentehijo" [formulario]="formulario" [mostrarexcel]="false"></app-jasper>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>

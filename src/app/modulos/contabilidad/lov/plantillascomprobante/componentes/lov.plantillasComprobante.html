@@ -1,0 +1,31 @@
+<p-dialog appendTo="body" header="Plantillas Contables" [(visible)]="displayLov" [style]="{width: '700px'}" [draggable]="false" position="top">
+
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12 ">
+			<p-table [value]="lregistros" [scrollable]="true" selectionMode="single" (onRowSelect)="seleccionaRegistro($event)" dataKey="pk.ccuenta" scrollHeight="475px">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Plantillas Contables</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="100" class="!text-right">Código</th>
+						<th class="!text-left">Nombre</th>
+					</tr>
+					<tr>
+						<th width="90" class="!text-right"><input class="!w-full" type="text" pInputText name="fcplant" placeholder="Filtro" [(ngModel)]="mfiltros.pk_cplantilla" entero autofoco
+								maxlength="4" (keyup.enter)="ejecutarCons($event)" /></th>
+						<th class="!text-left"><input class="!w-full" type="text" pInputText name="nombre" placeholder="Filtro" [(ngModel)]="mfiltros.nombre" mayusculas maxlength="100"
+								(keyup.enter)="ejecutarCons($event)" /></th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr [pSelectableRow]="reg">
+						<td width="100" class="!text-left">{{reg.pk.cplantilla}}</td>
+						<td class="!text-left">{{reg.nombre}}</td>
+					</tr>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</p-dialog>

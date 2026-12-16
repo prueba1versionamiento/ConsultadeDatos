@@ -1,0 +1,217 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+    </div>
+
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+        <div class="col-span-12 md:col-span-8">
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="tipoprocesado" class="f-outputlabel required">Estado Procesado</label>
+                </div>
+                <div class="col-span-12 md:col-span-9">
+                    <p-selectButton [unselectable]="true" styleClass="!w-full" style="width: 100% !important;" name="tipoprocesado" [options]="tipoprocesado"
+                        [(ngModel)]="mcampos.procesado"></p-selectButton>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="cmodulo" class="f-outputlabel">Módulos</label>
+                </div>
+                <div class="col-span-12 md:col-span-3">
+                    <p-select class="!w-full" appendTo="body" name="cmodulo" [options]="lmodulos" [(ngModel)]="mcampos.cmodulo" [filter]="true" filterBy="label" (onChange)="consultar()"></p-select>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="sucursal" class="f-outputlabel">Sucursal</label>
+                </div>
+                <div class="col-span-12 md:col-span-3">
+                    <p-select class="w-full" appendTo="body" name="sucursal" [options]="lsucursal" [(ngModel)]="mcampos.csucursal" [filter]="true" filterBy="label" (onChange)="consultar()"></p-select>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="fini" class="f-outputlabel">Fecha Inicio</label>
+                </div>
+                <div class="col-span-12 md:col-span-3">
+                    <p-datepicker fluid class="!w-full" appendTo="body" name="fini" [(ngModel)]="fini" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+                        [yearRange]="anioactual-100+':'+anioactual" [dateFormat]="formatofecha" showButtonBar="true" (onBlur)="cambioFechaIniFin('fini', 'ffin', true)"></p-datepicker>
+                </div>
+
+                <div class="col-span-12 md:col-span-3">
+                    <label for="ffin" class="f-outputlabel">Fecha Fin</label>
+                </div>
+                <div class="col-span-12 md:col-span-3">
+                    <p-datepicker fluid class="!w-full" appendTo="body" name="ffin" [(ngModel)]="ffin" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+                        [yearRange]="anioactual-100+':'+anioactual" [dateFormat]="formatofecha" showButtonBar="true" (onBlur)="cambioFechaIniFin('fini', 'ffin', false)"></p-datepicker>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="numdocumento" class="f-outputlabel">Secuencial</label>
+                </div>
+                <div class="col-span-12 md:col-span-3">
+                    <input class="!w-full" type="text" pInputText name="numdocumento" [(ngModel)]="mcampos.numdocumento" mayusculas maxlength="60" (keyup.enter)="consultar()" />
+                </div>
+
+                <div class="col-span-12 md:col-span-3">
+                    <label for="identificacioncontribuyente" class="f-outputlabel">Identificación</label>
+                </div>
+                <div class="col-span-12 md:col-span-3">
+                    <input class="!w-full" type="text" pInputText name="identificacioncontribuyente" [(ngModel)]="mcampos.identificacioncontribuyente" mayusculas maxlength="60"
+                        (keyup.enter)="consultar()" />
+                </div>
+            </div>
+        </div>
+    </form>
+
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="col-span-12" *ngIf="mcampos.procesado">
+            <p-table [value]="comprobanteProcesado.lregistros" [scrollable]="true" scrollHeight="475px">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Documentos electrónicos procesados</div>
+                    <acciones-consulta [componente]="comprobanteProcesado.componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="90" class="!text-left">Módulo</th>
+                        <th width="120" class="!text-left">Sucursal</th>
+                        <th width="150" class="!text-left">Tipo de documento</th>
+                        <th width="150" class="!text-left">Contribuyente</th>
+                        <th width="80" class="!text-left">Identificación</th>
+                        <th width="50" class="!text-left">Serie</th>
+                        <th width="60" class="!text-left">Secuencial</th>
+                        <th width="90" class="!text-center">Fecha comprobante</th>
+                        <th width="80" class="!text-left">Estado</th>
+                        <!-- <th width="80" class="!text-center">Fecha autorización</th> -->
+                        <th width="50" class="!text-center">Mail enviado?</th>
+                        <th width="120" class="!text-right">Acciones</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td width="90" class="!text-left">{{reg.mdatos.nmodulo}}</td>
+                        <td width="120" class="!text-left">{{reg.mdatos.nsucursal}}</td>
+                        <td width="150" class="!text-left">{{reg.mdatos.ntipodocumento}}</td>
+                        <td width="150" class="!text-left">{{reg.mdatos.npersona}}</td>
+                        <td width="80" class="!text-left">{{reg.identificacioncontribuyente}}</td>
+                        <td width="50" class="!text-left">{{reg.mdatos.cestablecimiento}}-{{reg.numpuntoemision}}</td>
+                        <td width="60" class="!text-left">{{reg.numdocumento}}</td>
+                        <td width="90" class="!text-center">{{integerToFormatoFechaISO(reg.fcomprobante)}}</td>
+                        <td width="80" class="!text-left">{{reg.mdatos.nestadosri}}</td>
+                        <!-- <td width="80" class="!text-center">{{reg.fautorizacionrechazo | fechaentero}}</td> -->
+                        <td width="50">
+                            <div class="flex justify-center">
+                                <p-checkbox size="large" [(ngModel)]="reg.mailenviado" [binary]="true" [disabled]="true"></p-checkbox>
+                            </div>
+                        </td>
+
+                        <td width="120" class="!text-right">
+                            <div class="f-table-actions flex justify-end">
+                                <button type="button" class="w-full" pButton (click)="mostrarDialogErrores(reg)" label="Ver Errores" class="f-btn p-button-warn"
+                                    *ngIf="reg.estadosricdet!='AUT'"></button>
+
+                                <button pButton type="button" icon="f-pdf" class="f-btn ml-2" (click)="descargarRide(reg)" *ngIf="reg.estadosricdet=='AUT'"> </button>
+
+                                <button type="button" class="w-full" pButton icon="pi pi-trash" class="p-button-warn ml-2" label="Anular" (click)="anularComprobante(reg)"
+                                    *ngIf="reg.estadosricdet!='ANU' && tran==41"></button>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+
+        <div class="col-span-12" *ngIf="!mcampos.procesado">
+            <p-table [value]="comprobante.lregistros" [scrollable]="true" scrollHeight="475px">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Documentos electrónicos pendientes</div>
+                    <acciones-consulta [componente]="comprobante.componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="90" class="!text-left">Módulo</th>
+                        <th width="120" class="!text-left">Sucursal</th>
+                        <th width="150" class="!text-left">Tipo de documento</th>
+                        <th width="150" class="!text-left">Contribuyente</th>
+                        <th width="80" class="!text-left">Identificación</th>
+                        <th width="50" class="!text-left">Serie</th>
+                        <th width="60" class="!text-left">Secuencial</th>
+                        <th width="90" class="!text-center">Fecha comprobante</th>
+                        <th width="80" class="!text-left">Estado</th>
+                        <!-- <th width="80" class="!text-center">Fecha autorización</th> -->
+                        <th width="120" class="!text-right">Acciones</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td width="90" class="!text-left">{{reg.mdatos.nmodulo}}</td>
+                        <td width="120" class="!text-left">{{reg.mdatos.nsucursal}}</td>
+                        <td width="150" class="!text-left">{{reg.mdatos.ntipodocumento}}</td>
+                        <td width="150" class="!text-left">{{reg.mdatos.npersona}}</td>
+                        <td width="80" class="!text-left">{{reg.identificacioncontribuyente}}</td>
+                        <td width="50" class="!text-left">{{reg.mdatos.cestablecimiento}}-{{reg.numpuntoemision}}</td>
+                        <td width="60" class="!text-left">{{reg.numdocumento}}</td>
+                        <td width="90" class="!text-center">{{integerToFormatoFechaISO(reg.fcomprobante)}}</td>
+                        <td width="80" class="!text-left">{{reg.mdatos.nestadosri}}</td>
+                        <!-- <td width="80" class="!text-center">{{reg.fautorizacionrechazo | fechaentero}}</td> -->
+
+                        <td width="120" class="!text-right">
+                            <div class="f-table-actions">
+                                <button type="button" class="w-full" pButton (click)="mostrarDialogErrores(reg)" label="Ver Errores" class="f-btn p-button-warn"
+                                    *ngIf="reg.estadosricdet=='DEV' || reg.estadosricdet=='NAT'"> </button>
+                                <button type="button" class="w-full" pButton icon="pi pi-trash" class="p-button-warn" label="Anular" (click)="anularComprobante(reg)"
+                                    *ngIf="reg.estadosricdet!='ANU' && tran==41"></button>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>
+
+<app-comprobantes #comprobante [principal]="componentehijo"></app-comprobantes>
+<app-comprobantes-procesados #comprobanteProcesado [principal]="componentehijo"></app-comprobantes-procesados>
+<app-comprobante-errores></app-comprobante-errores>
+<app-jasper #reporteride [componente]="componentehijo" [mostrarexcel]="false" [mostrarpdf]="false"></app-jasper>
+
+
+<p-dialog appendTo="body" header="ERRORES - SRI - COMPROBANTE ELECTRÓNICO" [(visible)]="comprobanteErrores.mostrarDialogoGenerico" [modal]="true" position="center" [style]="{width: '70vw'}">
+    <div class="col-span-12">
+        <app-alert-dialog></app-alert-dialog>
+    </div>
+    <form #formDialogo="ngForm" autocomplete="off">
+        <div class="f-datacontent col-span-12">
+            <p-table [value]="comprobanteErrores.lregistros" [scrollable]="true" scrollHeight="475px">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Lista de errores</div>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th class="!text-left" width="40">Tipo</th>
+                        <th class="!text-right" width="30">Código</th>
+                        <th class="!text-left" width="120">Mensaje</th>
+                        <th class="!text-left" width="200">Información adicional</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td class="!text-left" width="40">{{reg.mdatos.ntipo}}</td>
+                        <td class="!text-right" width="30">{{reg.mdatos.codigo}}</td>
+                        <td class="!text-left" width="120">{{reg.mdatos.mensaje}}</td>
+                        <td class="!text-left" width="200">{{reg.mdatos.infadicional}}</td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+        <footer>
+            <acciones-dialogo [formAcciones]="formDialogo" [componente]="comprobanteErrores.componentehijo" [mostrarConfirmar]="false"></acciones-dialogo>
+        </footer>
+    </form>
+</p-dialog>

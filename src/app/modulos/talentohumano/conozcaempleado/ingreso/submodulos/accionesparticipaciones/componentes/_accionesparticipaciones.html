@@ -1,0 +1,128 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12" style="max-height: 500px;">
+            <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Acciones y participaciones en empresas</div>
+                    <ng-container *ngIf="tran != 1021">
+                        <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                    </ng-container>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th class="!text-left">N.</th>
+                        <th class="!text-left">Empresa</th>
+                        <th class="!text-left">RUC</th>
+                        <th class="!text-left">Actividad económica</th>
+                        <th class="!text-left">% Capital</th>
+                        <th class="text-text">Valor acciones</th>
+                        <th width="100" class="!text-left">Acciones</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg let-index="rowIndex">
+                    <tr>
+                        <td class="!text-left">{{index +1}}</td>
+                        <td class="!text-left">{{reg.empresa}}</td>
+                        <td class="!text-left">{{reg.ruc}}</td>
+                        <td class="!text-left">{{reg.mdatos.mtipoactividadcdetalle}}</td>
+                        <td class="!text-left">{{reg.capitalporcentaje}} %</td>
+                        <td class="!text-right" width="150">{{reg.vacciones | number:'1.2-2'}}</td>
+                        <td width="100">
+                            <div class="f-table-actions">
+                                <acciones-reg [componente]="componentehijo" [reg]="reg" [mostrarVisualizar]="true"></acciones-reg>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="footer">
+                    <tr>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td style="text-align: right">Total:</td>
+                        <td>
+                            <p-inputgroup>
+                                <p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+                                <input class="!w-full" type="text" pInputText [(ngModel)]="totalacciones" numero [readOnly]="true" />
+                            </p-inputgroup>
+                        </td>
+                        <td width="100"></td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="summary">
+                    <div class="f-acciones-footer" *ngIf="ins">
+                        <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+                    </div>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>
+
+<p-dialog appendTo="body" header="Acciones" [(visible)]="mostrarDialogoGenerico" [modal]="true" [style]="{width: '700px'}" [contentStyle]="{'overflow':'visible'}">
+    <form #formDialogoRefPersonal="ngForm" autocomplete="off">
+        <div class="f-dialogo">
+            <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="insfinanciera" class="f-outputlabel required">Empresa</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <textarea variant="filled" class="!w-full" pTextarea name="insfinanciera" [(ngModel)]="registro.empresa" rows="2" maxlength="150" mayusculas required
+                            [disabled]="!editable"></textarea>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="ruc" class="f-outputlabel required">RUC</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <input class="!w-full" type="text" pInputText name="ruc" [(ngModel)]="registro.ruc" maxlength="20" mayusculas required [disabled]="!editable" />
+                    </div>
+                </div>
+
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="tipocuenta" class="f-outputlabel required">Actividad económica</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <p-select class="w-full" appendTo="body" id="ctipovinculacion" name="tipocuenta" [options]="lactividadeconomica" [(ngModel)]="registro.tipoactividadcdetalle" required
+                            [disabled]="!editable" (onChange)="actualizarRegistro($event,registro)">
+                        </p-select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="numuenta" class="f-outputlabel required">Capital</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-4">
+
+                        <p-inputgroup>
+                            <input class="!w-full" type="text" pInputText name="numuenta" [(ngModel)]="registro.capitalporcentaje" maxlength="3" entero required [disabled]="!editable" />
+                            <p-inputgroup-addon>
+                                %
+                            </p-inputgroup-addon>
+                        </p-inputgroup>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 mt-2">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="saldo" class="f-outputlabel required">Valor acciones</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <input class="!w-full" type="text" pInputText name="saldo" [(ngModel)]="registro.vacciones" maxlength="12" numero required [disabled]="!editable" />
+                    </div>
+                </div>
+            </div>
+            <footer>
+                <acciones-dialogo [formAcciones]="formDialogoRefPersonal" [componente]="componentehijo"></acciones-dialogo>
+            </footer>
+        </div>
+    </form>
+</p-dialog>

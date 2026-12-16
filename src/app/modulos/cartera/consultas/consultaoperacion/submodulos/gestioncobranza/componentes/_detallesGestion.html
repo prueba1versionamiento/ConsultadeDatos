@@ -1,0 +1,90 @@
+<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+	<div class="col-span-12" style="max-height: 50vh;">
+		<div class="col-span-12">
+			<div class="title_separator_bg">
+				<i class="material-icons">label_outline</i>
+				<span>DETALLES GESTIÓN</span>
+			</div>
+			<hr />
+		</div>
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 " *ngIf="esllamada">
+			<div class="col-span-3 md:col-span-2">
+				<label for="tipocontacto" class="f-outputlabel required">Tipo Contacto:</label>
+			</div>
+			<div class="col-span-9 md:col-span-4">
+				<input class="!w-full" type="text" pInputText id="tipocontacto" name="tipocontacto" [(ngModel)]="mcampos.tipocontacto" maxlength="30" required mayusculas [disabled]="true"
+					class="w-full" />
+			</div>
+			<div class="col-span-3 md:col-span-2">
+				<label for="numerotelefonico" class="f-outputlabel">Numero Telefónico:</label>
+			</div>
+			<div class="col-span-9 md:col-span-4">
+				<input class="!w-full" type="text" pInputText id="numerotelefonico" name="numerotelefonico" [(ngModel)]="mcampos.numerotelefonico" maxlength="30" mayusculas [disabled]="true"
+					class="w-full" />
+			</div>
+		</div>
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 " *ngIf="esllamada">
+			<div class="col-span-3 md:col-span-2">
+				<label for="contacto" class="f-outputlabel required">Contacto:</label>
+			</div>
+			<div class="col-span-9 md:col-span-4">
+				<input class="!w-full" type="text" pInputText id="contacto" name="contacto" [(ngModel)]="mcampos.contacto" maxlength="30" required mayusculas [disabled]="true" class="w-full" />
+			</div>
+			<div class="col-span-3 md:col-span-2">
+				<label for="tipovinculacion" class="f-outputlabel">Tipo Vinculación:</label>
+			</div>
+			<div class="col-span-9 md:col-span-4">
+				<input class="!w-full" type="text" pInputText id="tipovinculacion" name="tipovinculacion" [(ngModel)]="mcampos.tipovinculacion" maxlength="30" mayusculas [disabled]="true"
+					class="w-full" />
+			</div>
+		</div>
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 ">
+			<div class="col-span-3 md:col-span-2">
+				<label for="resultado" class="f-outputlabel required">Resultado notificación:</label>
+			</div>
+			<div class="col-span-9 md:col-span-4">
+				<input class="!w-full" type="text" pInputText id="resultado" name="resultado" [(ngModel)]="mcampos.resultado" maxlength="30" required mayusculas [disabled]="true" class="w-full" />
+			</div>
+			<div class="col-span-3 md:col-span-2">
+				<label for="fechapago" class="f-outputlabel">Fecha pago:</label>
+			</div>
+			<div class="col-span-9 md:col-span-4">
+				<input class="!w-full" type="text" pInputText id="fechapago" name="fechapago" value="{{ integerToDate(mcampos.fechapago) | date:'yyyy-MM-dd' }} " maxlength="30" mayusculas
+					[disabled]="true" class="w-full" />
+			</div>
+		</div>
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 ">
+			<div class="col-span-3 md:col-span-2">
+				<label for="montopago" class="f-outputlabel required">Monto pago:</label>
+			</div>
+			<div class="col-span-9 md:col-span-4">
+				<input class="!w-full" type="text" pInputText id="montopago" name="montopago" [(ngModel)]="mcampos.montopago" maxlength="30" required mayusculas [disabled]="true" class="w-full" />
+			</div>
+			<div class="col-span-3 md:col-span-2">
+				<label for="comentario" class="f-outputlabel">Comentario:</label>
+			</div>
+			<div class="col-span-9 md:col-span-4">
+				<input class="!w-full" type="text" pInputText id="comentario" name="comentario" [(ngModel)]="mcampos.comentario" maxlength="30" mayusculas [disabled]="true" class="w-full" />
+			</div>
+			<div class="col-span-3 md:col-span-2">
+				<label for="modopago" class="f-outputlabel">Modo pago:</label>
+			</div>
+			<div class="col-span-9 md:col-span-4">
+				<input class="!w-full" type="text" pInputText id="modopago" name="modopago" [(ngModel)]="mcampos.modopago" maxlength="30" mayusculas [disabled]="true" class="w-full" />
+			</div>
+			<div class="col-span-3 md:col-span-2">
+				<label for="modopago" class="f-outputlabel">Motivo de atraso:</label>
+			</div>
+			<div class="col-span-9 md:col-span-4">
+				<input class="!w-full" type="text" pInputText id="motivoatraso" name="motivoatraso" [(ngModel)]="mcampos.motivoatraso" maxlength="30" mayusculas [disabled]="true" class="w-full" />
+			</div>
+		</div>
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 ">
+			<div class="col-span-3 md:col-span-2">
+				<label for="abogado" class="f-outputlabel required">Abogado:</label>
+			</div>
+			<div class="col-span-9 md:col-span-4">
+				<input class="!w-full" type="text" pInputText id="abogado" name="abogado" [(ngModel)]="mcampos.nabogado" maxlength="30" required mayusculas [disabled]="true" class="w-full" />
+			</div>
+		</div>
+	</div>

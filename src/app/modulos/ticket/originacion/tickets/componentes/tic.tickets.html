@@ -1,0 +1,443 @@
+<div class="f-acciones-cabecera grid grid-cols-1">
+	<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+</div>
+
+<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 col-span-12 gap-1 mb-1 border border-1">
+	<div class="col-span-12">
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="tran != 111">
+			<div class="col-span-12 md:col-span-3">
+				<label for="socioocliente" class="f-outputlabel">La persona que reclama es socio de la cooperativa?</label>
+			</div>
+			<div class="col-span-12 md:col-span-3">
+				<p-selectButton [unselectable]="true" styleClass="!w-full" style="width: 100% !important;" name="socioocliente" [options]="opcionesClienteSocio" [(ngModel)]="esClienteSocio"
+					optionLabel="label" optionValue="value"></p-selectButton>
+			</div>
+		</div>
+		<div *ngIf="tran != 111">
+			<div class="grid grid-cols-12 gap-1 mb-1 md:col-span-12 mt-3" *ngIf="esClienteSocio; else mostrarNoClienteSocio">
+				<div class="col-span-12 md:col-span-2">
+					<p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" name="fcpersona" type="text" pInputText [ngModel]="mfiltros.cpersona" [readOnly]="true" />
+						<label>Persona</label></p-floatlabel>
+				</div>
+				<div class="col-span-12 md:col-span-2">
+					<p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" name="fidenti" type="text" pInputText [ngModel]="mfiltros.identificacion" [readOnly]="true" />
+						<label>Identificación</label></p-floatlabel>
+				</div>
+				<div class="col-span-12 md:col-span-5">
+					<p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="npersona" [(ngModel)]="mcampos.nombre" [readOnly]="true" />
+						<label>Nombre</label></p-floatlabel>
+				</div>
+				<div class="col-span-12 md:col-span-1">
+					<button pButton type="button" id="lovpersona" name="lovpersona" (click)="mostrarLovPersonas()" icon="pi pi-directions" class="p-button-rounded" autofoco></button>
+				</div>
+
+				<div class="col-span-12 md:col-span-2 flex items-center gap-2">
+					<p-checkbox size="large" name="consultartodos" [(ngModel)]="mcampos.consultartodos" [binary]="true" (onChange)="setearPersona()"></p-checkbox>
+					<label for="alluser" class="text-base"> Todos</label>
+				</div>
+
+				<app-lov-personas (eventoCliente)="fijarLovPersonaSelec($event)"></app-lov-personas>
+			</div>
+		</div>
+		<ng-template #mostrarNoClienteSocio>
+			<div class="grid grid-cols-12 gap-1 mb-1 md:col-span-12 mt-3">
+				<div class="col-span-2">
+					<p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" name="identificacion" type="text" pInputText [(ngModel)]="mfiltros.identificacion"
+							(keyup.enter)="consultar()" autofoco entero maxlength="15" required />
+						<label>Identificación</label></p-floatlabel>
+				</div>
+			</div>
+		</ng-template>
+
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 mt-2">
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-2">
+				<div class="col-span-12 md:col-span-4">
+					<label for="ffinicio" class="f-outputlabel">Fecha inicio:</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<p-datepicker name="ffinicio" [(ngModel)]="mcampos.finicio" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual"
+						[dateFormat]="formatofecha" required showButtonBar="true"></p-datepicker>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-2">
+				<div class="col-span-12 md:col-span-4">
+					<label for="ffin" class="f-outputlabel">Fecha fin:</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<p-datepicker name="ffin" [(ngModel)]="mcampos.ffin" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual"
+						[dateFormat]="formatofecha" required showButtonBar="true"></p-datepicker>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 gap-1 mb-1 md:col-span-6 md:ml-2">
+				<ng-container *ngIf="tran == 110">
+					<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+						<div class="col-span-12 md:col-span-4">
+							<label for="cnivelusuario" class="f-outputlabel">Niveles de Usuario</label>
+						</div>
+						<div class="col-span-12 md:col-span-8">
+							<p-select class="w-full" appendTo="body" name="cnivelusuario" [options]="lnivelusuario" [(ngModel)]="mcampos.cnivelusuarioseleccionado" required></p-select>
+						</div>
+					</div>
+				</ng-container>
+				<div class="col-span-12 md:col-span-6">
+					<button type="button" class="w-full" pButton icon="pi pi-search" (click)="consultar()" class="f-btn" label="Consultar" style="margin-left:10px">
+					</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+</form>
+
+<div class="col-span-12">
+	<p-table [value]="lregistros" [scrollable]="true" scrollHeight="450px" [dataKey]="'idreg'">
+		<ng-template pTemplate="caption">
+			<div class="text-lg font-bold">Tickets de quejas y reclamos</div>
+			<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+		</ng-template>
+
+		<ng-template pTemplate="header">
+			<tr>
+				<th style="width: 5rem"></th>
+				<th width="100" class="!text-left">Código Ticket</th>
+				<th width="100" class="!text-left">Fecha Ingreso</th>
+				<th class="!text-left">Identificación</th>
+				<th class="!text-left">Nombres</th>
+				<th class="!text-left">Apellidos</th>
+				<th class="!text-left">Celular</th>
+				<th class="!text-left">Usuario Ingreso</th>
+				<th class="!text-left">Usuario Modificación</th>
+				<th width="100" class="!text-right">Monto reclamo</th>
+				<th class="!text-left">Motivo</th>
+				<th width="100" class="!text-left">{{tran === 110 ? 'Editar' : ''}} </th>
+			</tr>
+		</ng-template>
+
+		<ng-template pTemplate="body" let-reg>
+			<!-- Fila principal -->
+			<tr>
+				<td>
+					<p-button type="button" [text]="true" [rounded]="true" [plain]="true" [icon]="reg.$expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'" (onClick)="toggleRow(reg)"></p-button>
+				</td>
+				<td width="100" class="!text-left">{{reg.pk}}</td>
+				<td width="100" class="!text-left">{{reg.fingreso | date:'yyyy-MM-dd'}}</td>
+				<td class="!text-left">{{reg.identificacion}}</td>
+				<td class="!text-left">{{reg.nombres}}</td>
+				<td class="!text-left">{{reg.apellidos}}</td>
+				<td class="!text-left">{{reg.celular}}</td>
+				<td class="!text-left">{{reg.mdatos.nusuarioingreso}}</td>
+				<td class="!text-left">{{reg.mdatos.nusuariomodificacion}}</td>
+				<td width="100" class="!text-right">{{reg.montoreclamo | number:'1.2-2'}}</td>
+				<td class="!text-left">{{reg.mdatos.nconcepto}}</td>
+				<td width="100">
+					<div class="f-table-actions">
+						<ng-container *ngIf="tran == 110">
+							<acciones-reg [componente]="componentehijo" [reg]="reg" [mostrarEliminar]="false"></acciones-reg>
+						</ng-container>
+						<ng-container *ngIf="tran == 120">
+							<acciones-reg [componente]="componentehijo" [reg]="reg" [mostrarEliminar]="true" [mostrarEditar]="false"></acciones-reg>
+						</ng-container>
+					</div>
+				</td>
+			</tr>
+
+			<!-- Row Expansion - DENTRO del mismo ng-template -->
+			<tr *ngIf="reg.$expanded">
+				<td colspan="11"> <!-- COLSPAN=11 (número de columnas) -->
+					<div class="p-3">
+						<p-table [value]="reg.mdatos.ticketAccion" [dataKey]="'pk'">
+							<ng-template pTemplate="header">
+			<tr>
+				<th pSortableColumn="nivel">Descripción<p-sortIcon field="descripcion" /></th>
+				<th pSortableColumn="nivel">Usuario Escala<p-sortIcon field="usuarioescala" /></th>
+				<th pSortableColumn="nivel">Comentario Detalle<p-sortIcon field="descripcion" /></th>
+			</tr>
+		</ng-template>
+		<ng-template pTemplate="body" let-ticketaccion>
+			<tr>
+				<td>{{ ticketaccion.mdatos.nombrenivel }}</td>
+				<td>{{ ticketaccion.mdatos.nusuarioasignado}}</td>
+				<td>{{ ticketaccion.comentario }}</td>
+			</tr>
+		</ng-template>
+		<ng-template pTemplate="emptymessage">
+			<tr>
+				<td colspan="6">No Existe nivel asignado.</td>
+			</tr>
+		</ng-template>
+	</p-table>
+</div>
+</td>
+</tr>
+</ng-template>
+</p-table>
+</div>
+
+<p-dialog appendTo="body" header="Ticket" [(visible)]="mostrarDialogoGenerico" [modal]="true" [style]="{width: '1200px'}" position="center">
+	<div class="col-span-12">
+		<app-alert-dialog></app-alert-dialog>
+	</div>
+	<form #formDialogo="ngForm" autocomplete="off">
+		<div class="grid grid-cols-12 gap-1 mb-1">
+			<div class="col-span-6">
+				<app-docs-transaccion #docAnexo [componenteprincipal]="componentehijo"></app-docs-transaccion>
+			</div>
+			<div class="col-span-6">
+				<app-TicDocAnexo></app-TicDocAnexo>
+			</div>
+		</div>
+
+
+		<div class="f-dialogo">
+			<div class="f-datacontent grid ">
+				<ng-container *ngIf="tran ==110 || (tran ==111 && !anular ); else anularTicket">
+					<ng-container *ngTemplateOutlet="contentBasicModalTicket"></ng-container>
+
+					<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6" *ngIf="registro.cestado == '2'">
+						<div class="col-span-12 md:col-span-6 lg:col-span-3">
+							<label for="ctiporesolucion" class="f-outputlabel">Tipo resolucion</label>
+						</div>
+						<div class="col-span-12 md:col-span-9">
+							<p-select class="w-full" appendTo="body" name="ctiporesolucion" [options]="ltiporesolucion" [(ngModel)]="registro.ctiporesolucion" [disabled]="!editable" required
+								appendTo="body"></p-select>
+						</div>
+					</div>
+
+					<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+						<div class="col-span-12 md:col-span-6 lg:col-span-3">
+							<label for="prioridad" class="f-outputlabel">Prioridad</label>
+						</div>
+						<div class="col-span-12 md:col-span-9">
+							<p-select class="w-full" appendTo="body" name="prioridad" [options]="lprioridad" [(ngModel)]="registro.cprioridad" [disabled]="true" required [filter]="true"
+								filterBy="label"></p-select>
+						</div>
+					</div>
+
+					<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6" *ngIf="esReclamoQueja == 'R'">
+						<div class="col-span-12 md:col-span-6 lg:col-span-3">
+							<label for="montoreclamo" class="f-outputlabel required">Monto Reclamo</label>
+						</div>
+						<div class="col-span-12 md:col-span-9">
+							<input class="!w-full" type="text" pInputText name="montoreclamo" [(ngModel)]="registro.montoreclamo" maxlength="17" readonly numero />
+						</div>
+					</div>
+
+					<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6" *ngIf="registro.cestado == '2' && esReclamoQueja == 'R'">
+						<div class="col-span-12 md:col-span-6 lg:col-span-3">
+							<label for="montorestituido" class="f-outputlabel required">Monto Restituido</label>
+						</div>
+						<div class="col-span-12 md:col-span-9">
+							<input class="!w-full" type="text" pInputText name="montorestituido" [(ngModel)]="registro.montorestituido" maxlength="17" required numero />
+						</div>
+					</div>
+					<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6" *ngIf="registro.cestado == '2' && esReclamoQueja == 'R'">
+						<div class="col-span-12 md:col-span-6 lg:col-span-3">
+							<label for="interesrestituido" class="f-outputlabel required">Interes Restituido</label>
+						</div>
+						<div class="col-span-12 md:col-span-9">
+							<input class="!w-full" type="text" pInputText name="interesrestituido" [(ngModel)]="registro.interesrestuido" maxlength="17" required numero />
+						</div>
+					</div>
+
+					<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+						<div class="col-span-12 md:col-span-2">
+							<label for="descripcion" class="f-outputlabel">Descripción</label>
+						</div>
+						<div class="col-span-12 md:col-span-9">
+							<textarea variant="filled" class="!w-full" pTextarea name="descripcion" [(ngModel)]="registro.descripcion" required mayusculas maxlength="20000" rows="15"
+								readonly></textarea>
+						</div>
+					</div>
+
+					<div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="registro.cestado == '2'">
+						<div class="col-span-12 md:col-span-2">
+							<label for="comentario" class="f-outputlabel">Gestión Realizada</label>
+						</div>
+						<div class="col-span-12 md:col-span-9">
+							<textarea variant="filled" class="!w-full" pTextarea name="comentario" [(ngModel)]="registro.comentario" required mayusculas maxlength="3999" rows="15"
+								[disabled]="!editable"></textarea>
+						</div>
+					</div>
+
+					<!-- SECCION DE ACCIONES -->
+					<div class="col-span-12">
+						<div class="title_separator">
+							<i class="material-icons">adjust</i>
+							<span>Acción del Ticket</span>
+						</div>
+						<hr />
+					</div>
+
+					<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+						<div class="col-span-12 md:col-span-6 lg:col-span-3">
+							<label for="nnivel" class="f-outputlabel">Nivel Actual</label>
+						</div>
+						<div class="col-span-12 md:col-span-1">
+							<input class="!w-full" name="cnivelactual" type="text" pInputText [ngModel]="accionComponente.registro.mdatos.cnivelactual" [readOnly]="true" />
+						</div>
+						<div class="col-span-12 md:col-span-5">
+							<input class="!w-full" name="nnivel" type="text" pInputText [ngModel]="accionComponente.registro.mdatos.nnivel" [readOnly]="true" />
+						</div>
+					</div>
+
+					<div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="registro.cestado == '1'">
+						<div class="col-span-12 md:col-span-6 lg:col-span-3">
+							<label for="cnivel" class="f-outputlabel">Nivel Superior</label>
+						</div>
+						<div class="col-span-12 md:col-span-1">
+							<input class="!w-full" name="cnivelsuperior" type="text" pInputText [ngModel]="accionComponente.registro.cnivel" [readOnly]="true" />
+						</div>
+						<div class="col-span-12 md:col-span-5">
+							<p-select class="w-full" appendTo="body" name="cnivel" [options]="lnivel" [(ngModel)]="accionComponente.registro.cnivel" [filter]="true" filterBy="label"
+								appendTo="body"></p-select>
+						</div>
+					</div>
+
+					<div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="registro.cestado == '1'">
+						<div class="col-span-12 md:col-span-6 lg:col-span-3">
+							<label for="pkcusuario" class="f-outputlabel">Asigna ticket a Usuario?</label>
+						</div>
+						<div class="col-span-2 md:col-span-1">
+							<input class="!w-full" name="pkcusuario" type="text" pInputText [(ngModel)]="accionComponente.registro.cusuario" [readOnly]="true" />
+						</div>
+						<div class="col-span-9 md:col-span-5">
+							<input class="!w-full" type="text" pInputText id="fusr" name="fusr" [(ngModel)]="accionComponente.registro.mdatos.npersona" [readOnly]="true" />
+						</div>
+						<div class="col-span-1 md:col-span-1">
+							<button pButton type="button" name="lovusr" (click)="mostrarLovUsuarios()" icon="pi pi-directions" class="p-button-rounded"></button>
+							<app-lov-usuarios (eventoCliente)="fijarLovUsuariosSelec($event)"></app-lov-usuarios>
+						</div>
+					</div>
+
+
+					<div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="registro.cestado == '2'">
+						<div class="col-span-12 md:col-span-3">
+							<label class="f-outputlabel">Reclamo o queja aceptada</label>
+						</div>
+						<div class="col-span-12 md:col-span-8">
+							<div *ngFor="let aceptado of maceptado" class="field-checkbox">
+								<p-radiobutton size="large" [inputId]="aceptado.key" name="aceptado" [value]="aceptado.key" [(ngModel)]="accionComponente.registro.aceptado" required></p-radiobutton>
+								<label [for]="aceptado.key">{{aceptado.name}}</label>
+							</div>
+						</div>
+					</div>
+					<div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="registro.cestado == '2' && tran !== 110">
+						<div class="col-span-12 md:col-span-3">
+							<label for="acccomentario" class="f-outputlabel">Cometario</label>
+						</div>
+						<div class="col-span-12 md:col-span-8">
+							<textarea variant="filled" class="!w-full" pTextarea name="acccomentario" [(ngModel)]="accionComponente.registro.comentario" required mayusculas maxlength="3999" rows="15"
+								[disabled]="!editable"></textarea>
+						</div>
+					</div>
+				</ng-container>
+			</div>
+			<footer>
+				<acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo"></acciones-dialogo>
+			</footer>
+		</div>
+
+
+
+		<ng-template #anularTicket>
+			<ng-container *ngTemplateOutlet="contentBasicModalTicket"></ng-container>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-6 lg:col-span-3">
+					<label for="prioridad" class="f-outputlabel">Prioridad</label>
+				</div>
+				<div class="col-span-12 md:col-span-9">
+					<p-select class="w-full" appendTo="body" name="prioridad" [options]="lprioridad" [(ngModel)]="registro.cprioridad" [disabled]="true" required [filter]="true"
+						filterBy="label"></p-select>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="ccol-span-12 md:col-span-span-6 lg:col-span-3">
+					<label for="anular" class="f-outputlabel">¿Deseas anular este ticket?</label>
+				</div>
+				<div class="col-span-12 md:col-span-9">
+					<p-checkbox size="large" name="anular" [(ngModel)]="registro.mdatos.anular" [binary]="true" required [disabled]="!editable"></p-checkbox>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-2">
+					<label for="comentarioanulacion" class="f-outputlabel">Motivo de Anulación de Ticket:</label>
+				</div>
+				<div class="col-span-12 md:col-span-9">
+					<textarea variant="filled" class="!w-full" pTextarea name="comentarioanulacion" [(ngModel)]="registro.comentarioanulacion" required mayusculas maxlength="300" rows="4"
+						[disabled]="!editable"></textarea>
+				</div>
+			</div>
+
+		</ng-template>
+
+
+
+	</form>
+</p-dialog>
+
+
+<ng-template #contentBasicModalTicket>
+	<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+		<div class="col-span-12 md:col-span-6 lg:col-span-3">
+			<label for="modulo" class="f-outputlabel">Modulo</label>
+		</div>
+		<div class="col-span-12 md:col-span-9">
+			<p-select class="w-full" appendTo="body" name="modulo" [options]="lmodulos" [(ngModel)]="registro.mdatos.cmodulo" [disabled]="true"></p-select>
+		</div>
+	</div>
+
+	<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+		<div class="col-span-12 md:col-span-6 lg:col-span-3">
+			<label for="ctiporeclamo" class="f-outputlabel">Tipo {{esReclamoQueja == 'R' ? 'reclamo' : 'queja'}}</label>
+		</div>
+		<div class="col-span-12 md:col-span-4 lg:col-span-6">
+			<p-select class="w-full" appendTo="body" name="ctiporeclamo" [options]="ltiporeclamo" [(ngModel)]="registro.mdatos.ctiporeclamo" [disabled]="true"></p-select>
+		</div>
+	</div>
+
+	<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+		<div class="col-span-12 md:col-span-6 lg:col-span-3">
+			<label for="concepto" class="f-outputlabel">Concepto</label>
+		</div>
+		<div class="col-span-12 md:col-span-9">
+			<p-select class="w-full" appendTo="body" name="concepto" [options]="lconcepto" [(ngModel)]="registro.cconcepto" [disabled]="true"></p-select>
+		</div>
+	</div>
+
+	<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+		<div class="col-span-12 md:col-span-6 lg:col-span-3">
+			<label for="ccanalrecepcion" class="f-outputlabel">Canal Recepción</label>
+		</div>
+		<div class="col-span-12 md:col-span-9">
+			<p-select class="w-full" appendTo="body" name="ccanalrecepcion" [options]="lcanalrecepcion" [(ngModel)]="registro.ccanalrecepcion" [disabled]="true" required [filter]="true"
+				filterBy="label"></p-select>
+		</div>
+	</div>
+
+	<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+		<div class="col-span-12 md:col-span-6 lg:col-span-3">
+			<label for="ctipotransaccion" class="f-outputlabel">Tipo Transacción</label>
+		</div>
+		<div class="col-span-12 md:col-span-9">
+			<p-select class="w-full" appendTo="body" name="ctipotransaccion" [options]="ltipotransaccion" [(ngModel)]="registro.ctipotransaccion" [disabled]="true" required [filter]="true"
+				filterBy="label"></p-select>
+		</div>
+	</div>
+
+	<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+		<div class="col-span-12 md:col-span-6 lg:col-span-3">
+			<label for="cestado" class="f-outputlabel">Estado</label>
+		</div>
+		<div class="col-span-12 md:col-span-9">
+			<p-select class="w-full" appendTo="body" name="cestado" [options]="lestado" [(ngModel)]="registro.cestado" required [filter]="true" filterBy="label"
+				[disabled]="tran==120 || (tran==111 && anular) "></p-select>
+		</div>
+	</div>
+</ng-template>
+
+<app-tic-acciones></app-tic-acciones>

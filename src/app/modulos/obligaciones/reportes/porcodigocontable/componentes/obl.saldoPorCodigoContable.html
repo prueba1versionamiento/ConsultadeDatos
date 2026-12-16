@@ -1,0 +1,82 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-5">
+			<div class="col-span-12 md:col-span-3">
+				<label for="fcalculo" class="f-outputlabel">Fecha:</label>
+			</div>
+			<div class="col-span-12 md:col-span-6">
+				<p-datepicker name="fcalculo" [(ngModel)]="mfiltros.fcalculo" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual"
+					[dateFormat]="formatofecha" required showButtonBar="true"></p-datepicker>
+			</div>
+		</div>
+	</form>
+
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<div class="title_separator">
+				<i class="material-icons">adjust</i> <span>Saldos por codigo contable</span>
+			</div>
+			<hr />
+		</div>
+
+		<div class="col-span-1"> </div>
+		<div class="col-span-4">
+			<p-fieldset legend="CAPITAL">
+				<div class="grid grid-cols-12 gap-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="activo" class="f-outputlabel">Consolidado</label>
+					</div>
+					<div class="col-span-12 md:col-span-8 flex justify-end">
+						<app-jasper #capital [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporteCapital"></app-jasper>
+					</div>
+
+					<div class="col-span-12 md:col-span-4">
+						<label for="activo" class="f-outputlabel">Por sucursal</label>
+					</div>
+					<div class="col-span-12 md:col-span-8 flex justify-end">
+						<app-jasper #capitalsuc [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporteCapitalPorSucursal"></app-jasper>
+					</div>
+				</div>
+			</p-fieldset>
+		</div>
+
+		<div class="col-span-1"> </div>
+
+		<div class="col-span-4">
+			<p-fieldset legend="INTERÉS FECHA MÁXIMA AYER">
+				<div class="grid grid-cols-12 gap-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="activo" class="f-outputlabel">Consolidado</label>
+					</div>
+					<div class="col-span-12 md:col-span-8 flex justify-end">
+						<app-jasper #interes [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporteInteres"></app-jasper>
+					</div>
+
+					<div class="col-span-12 md:col-span-4">
+						<label for="activo" class="f-outputlabel">Por sucursal</label>
+					</div>
+					<div class="col-span-12 md:col-span-8 flex justify-end">
+						<app-jasper #interessuc [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporteInteresPorSucursal"></app-jasper>
+					</div>
+
+					<div class="col-span-12 md:col-span-4">
+						<label class="f-outputlabel">Detallado</label>
+					</div>
+					<div class="col-span-12 md:col-span-4">
+						<p-select class="w-full" appendTo="body" name="lcuentas" [options]="lCuentasContables" [(ngModel)]="mcampos.cuentacontable" required [filter]="true"
+							filterBy="label"></p-select>
+					</div>
+					<div class="col-span-12 md:col-span-4 flex justify-end">
+						<app-jasper #interesdet [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporteDetalleInteresCuentaContable"></app-jasper>
+					</div>
+				</div>
+			</p-fieldset>
+		</div>
+
+	</div>
+
+</div>

@@ -1,0 +1,60 @@
+<div class="f-contenedor-transaccion">
+	<app-lov-billetesfalsos-transferencia (eventoCliente)="fijarLovDatosTransferencia($event)"></app-lov-billetesfalsos-transferencia>
+	<p-tabView>
+		<p-tabPanel header="Recepción de formularios" [selected]="true">
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="f-acciones-cabecera grid grid-cols-1 col-span-12">
+					<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<div class="grid grid-cols-12 gap-1">
+						<div class="col-span-2 md:col-span-2">
+							<label for="fcusuario" class="f-outputlabel required">Usuario origen</label>
+						</div>
+
+						<div class="col-span-2 md:col-span-3">
+							<input class="!w-full" id="fcusuario" name="fcusuario" type="text" [(ngModel)]="cusuario" pInputText [readOnly]="true" />
+						</div>
+						<div class="col-span-4 md:col-span-6">
+							<input class="!w-full" type="text" pInputText name="fnpersona" [(ngModel)]="ctransferencia" [readOnly]="true" />
+						</div>
+						<div class="col-span-1 md:col-span-1">
+							<button pButton type="button" id="lovdocumento" name="lovdocumento" (click)="mostrarLovBilletesFalsos()" icon="pi pi-directions" class="p-button-rounded" autofoco></button>
+						</div>
+					</div>
+				</div>
+				<div class="col-span-12">
+					<p-table [value]="lregistros" [(selection)]="transferencia" [scrollable]="true" scrollHeight="475px" dataKey="pk.cregistrobf" class="w-full">
+						<ng-template pTemplate="caption">
+							<div class="text-lg font-bold">Formularios de billetes falsos ingresados</div>
+							<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+						</ng-template>
+						<ng-template pTemplate="header">
+							<tr>
+								<th width="200" class="!text-left">Instituci&oacute;n</th>
+								<th width="100" class="!text-right">Fecha de registro</th>
+								<th width="200" class="!text-left">Lugar de recepci&oacute;n</th>
+								<th width="100" class="!text-left">N° de Formulario</th>
+								<th width="100" class="!text-center">Recibir Formulario</th>
+							</tr>
+						</ng-template>
+						<ng-template pTemplate="body" let-reg>
+							<tr>
+								<td width="200" class="!text-left"> {{ reg.mdatos.institucion }}</td>
+								<td width="100" class="!text-left">{{ integerToFormatoFechaISO(reg.pk.fingreso) }}</td>
+								<td width="200" class="!text-left">{{ reg.mdatos.lugarrecepcion }}</td>
+								<td width="100" class="!text-left">{{ reg.mdatos.numeroregistro }}</td>
+								<td width="100" class="!text-center">
+									<p-tableCheckbox [value]="reg" [binary]="true"></p-tableCheckbox>
+								</td>
+							</tr>
+						</ng-template>
+					</p-table>
+				</div>
+			</div>
+		</p-tabPanel>
+		<p-tabPanel header="Formularios recibidos">
+			<app-registro-billetes-falsos></app-registro-billetes-falsos>
+		</p-tabPanel>
+	</p-tabView>
+</div>

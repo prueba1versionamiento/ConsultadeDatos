@@ -1,0 +1,71 @@
+<div class="f-acciones-cabecera grid grid-cols-1">
+	<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+</div>
+
+<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+	<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+		<div class="col-span-12 md:col-span-2">
+			<label for="fpkcpersona" class="f-outputlabel required">Persona</label>
+		</div>
+		<div class="col-span-12 md:col-span-1">
+			<p-floatlabel class="md-inputfield md-inputfield-fill">
+				<input class="!w-full" name="fpkcpersona" type="text" pInputText [(ngModel)]="mcampos.cpersona" required disabled [readOnly]="true" />
+				<label for="fpkcpersona">Código</label>
+			</p-floatlabel>
+		</div>
+		<div class="col-span-12 md:col-span-4">
+			<p-floatlabel class="md-inputfield md-inputfield-fill">
+				<input class="!w-full" type="text" pInputText name="fnpersona" [(ngModel)]="mcampos.npersona" required disabled [readOnly]="true" />
+				<label for="fnpersona">Nombre de Persona</label>
+			</p-floatlabel>
+		</div>
+		<div class="col-span-12 md:col-span-3">
+			<button pButton type="button" name="lovpersonas" (click)="mostrarLovPersonas()" icon="pi pi-directions" class="p-button-rounded">
+			</button>
+		</div>
+		<app-lov-personas (eventoCliente)="fijarLovPersonasSelec($event)"></app-lov-personas>
+	</div>
+</form>
+<p-table [value]="lreg" #dt responsiveLayout="scroll" rowGroupMode="rowspan" [groupRowsBy]="groupRows" [globalFilterFields]="['csolicitud']" sortField="csolicitud" sortMode="single">
+	<ng-template pTemplate="caption">
+		<div class="text-lg font-bold font-semibold font-italic">SOLICITUDES CRÉDITOS</div>
+		<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+	</ng-template>
+	<ng-template pTemplate="header">
+		<tr>
+			<th width="100" class="!text-center">Fecha</th>
+			<th width="140" class="!text-center">Solicitud</th>
+			<th class="!text-left">Usuario Ingreso</th>
+			<th class="!text-left">Monto Original</th>
+			<th class="!text-center">Grupo</th>
+			<th class="!text-center">Usuario</th>
+			<th class="!text-center">Acciones</th>
+		</tr>
+	</ng-template>
+	<ng-template pTemplate="body" let-reg let-rowIndex="rowIndex" let-rowgroup="rowgroup" let-rowspan="rowspan">
+		<tr>
+			<td width="100" class="!text-center" *ngIf="rowgroup" [attr.rowspan]="rowspan">{{integerToDate(reg.fingreso) | date:"yyyy-MM-dd"}}</td>
+			<td width="140" class="!text-center" *ngIf="rowgroup" [attr.rowspan]="rowspan">{{reg.csolicitud}}</td>
+			<td class="text-left font-medium" *ngIf="rowgroup" [attr.rowspan]="rowspan">{{reg.cusuarioingreso}}</td>
+			<td width="100" class="!text-center" *ngIf="rowgroup" [attr.rowspan]="rowspan">{{reg.montooriginal}}</td>
+			<td width="100" class="!text-center">{{reg.grupo}}</td>
+			<td width="100" class="!text-center">{{reg.usuario}}</td>
+			<td width="100" class="!text-center" *ngIf="rowgroup" [rowSpan]="rowspan">
+				<button pButton type="button" name="btnanular" (click)="mostrarDialogAnular(reg)" icon="pi pi-history" class="p-button-rounded" pTooltip="Anular Solicitud">
+				</button>
+			</td>
+		</tr>
+	</ng-template>
+</p-table>
+
+<p-dialog appendTo="body" header="Anulacion Solicitud de Crédito" [(visible)]="displayAnulaSol" [style]="{width: '50vw'}" [draggable]="false" [resizable]="false">
+	<app-alert-dialog></app-alert-dialog>
+	<div class="col-span-12 py-4 p-3">
+		<textarea variant="filled" class="w-full" pTextarea name="comentario" [(ngModel)]="registro.comentario" rows="4" mayusculas maxlength="200" required></textarea>
+	</div>
+
+	<ng-template pTemplate="footer">
+		<p-button (click)="anularSolicitudFallido()" label="No" styleClass="p-button-sm" icon="pi pi-times"></p-button>
+		<p-button (click)="anularSolicitud()" label="Si" styleClass="p-button-sm" icon="pi pi-check"></p-button>
+	</ng-template>
+</p-dialog>

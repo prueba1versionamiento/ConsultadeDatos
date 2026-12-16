@@ -1,0 +1,182 @@
+<div class="f-acciones-cabecera grid grid-cols-1">
+	<acciones-cabecera [componente]="componentehijo" etiquetaGrabar="Iniciar solicitud" [mostrarGrabar]="iniciosolicitud || esarreglopago">
+	</acciones-cabecera>
+</div>
+
+<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+	<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+		<div class="col-span-1">
+			<p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" name="fcpersona" type="text" pInputText [ngModel]="mcampos.cpersona" required [readOnly]="true" />
+				<label>Persona</label></p-floatlabel>
+		</div>
+		<div class="col-span-12 md:col-span-2">
+			<p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="fidenti" [(ngModel)]="mcampos.identificacion" [readOnly]="true" />
+				<label>Identificación</label></p-floatlabel>
+		</div>
+		<div class="col-span-11 md:col-span-5">
+			<p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText id="npersona" name="npersona" [(ngModel)]="mcampos.nombre" [readOnly]="true" />
+				<label>Nombre persona</label></p-floatlabel>
+		</div>
+		<div class="col-span-1">
+			<button pButton type="button" name="lovpersona" autofoco (click)="mostrarLovPersona()" icon="pi pi-directions" class="p-button-rounded"></button>
+			<app-lov-personas (eventoCliente)="fijarLovPersonaSelec($event)"></app-lov-personas>
+		</div>
+
+		<div class="col-span-3">
+			<p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" name="fcsolicitud" type="text" pInputText [ngModel]="mcampos.csolicitud" [readOnly]="true" />
+				<label>Solicitud</label></p-floatlabel>
+		</div>
+	</div>
+
+	<div class="col-span-12"></div>
+
+	<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+		<div class="col-span-3">
+			<p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" name="fcsolicitudfit" type="text" pInputText [ngModel]="mcampos.csolicitudfit" required [readOnly]="true" />
+				<label>Solicitud Fit</label></p-floatlabel>
+		</div>
+		<div class="col-span-1">
+			<button pButton type="button" name="lovsolicitudfit" (click)="mostrarLovSolicitudFit()" icon="pi pi-directions" class="p-button-rounded"></button>
+		</div>
+		<app-lov-solicitud-fit (eventoSolicitud)="fijarLovSolicitudFit($event)"></app-lov-solicitud-fit>
+	</div>
+
+
+	<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-4">
+			<div class="col-span-12 md:col-span-4">
+				<label for="sucursal" class="f-outputlabel">Sucursal</label>
+			</div>
+			<div class="col-span-12 md:col-span-8">
+				<p-select class="w-full" appendTo="body" id="sucursal" name="sucursal" [options]="lsucursales" [(ngModel)]="mcampos.csucursal" [filter]="true" filterBy="label" [disabled]="true"
+					(onChange)="fijarListaAgencias($event.value)">
+				</p-select>
+			</div>
+		</div>
+
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-4">
+			<div class="col-span-12 md:col-span-4">
+				<label for="agencia" class="f-outputlabel">Agencia</label>
+			</div>
+			<div class="col-span-12 md:col-span-8">
+				<p-select class="w-full" appendTo="body" id="agencia" name="agencia" [options]="lagencias" [(ngModel)]="mcampos.cagencia" [filter]="true" filterBy="label" [disabled]="true">
+				</p-select>
+			</div>
+		</div>
+
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-4" *ngIf="esarreglopago">
+			<div class="col-span-12 md:col-span-6">
+				<label for="ctipoarr" class="f-outputlabel required">Tipo arreglo de pagos</label>
+			</div>
+			<div class="col-span-12 md:col-span-6">
+				<p-select class="w-full" appendTo="body" id="ctipoarr" name="ctipoarr" [options]="solicitudComponent.ltipoarreglo" [(ngModel)]="mcampos.ctipoarreglopagos" [filter]="true"
+					filterBy="label" [required]="true">
+				</p-select>
+			</div>
+		</div>
+	</div>
+
+	<div class="col-span-12" *ngIf="esarreglopago">
+		<p-table [value]="lregistros" [scrollable]="true" scrollHeight="350px" dataKey="coperacion">
+			<ng-template pTemplate="caption">
+				<div class="text-lg font-bold">Operaciones a realizar arreglo de pagos</div>
+				<acciones-consulta [componente]="componentehijo" [anterior]="false" [siguiente]="false"></acciones-consulta>
+			</ng-template>
+			<ng-template pTemplate="header">
+				<tr>
+					<th width="100" class="!text-left">Operación</th>
+					<th width="50" class="!text-left">Moneda</th>
+					<th class="!text-left">Producto</th>
+					<th class="!text-left">Tipo de producto</th>
+					<th width="80" class="!text-left">Estatus</th>
+					<th width="100" class="!text-right">Capital original</th>
+					<th width="100" class="!text-right">Saldo capital</th>
+					<th width="100" class="!text-center">Arreglo pago</th>
+				</tr>
+			</ng-template>
+			<ng-template pTemplate="body" let-reg>
+				<tr>
+					<td width="100" class="!text-left">{{reg.coperacion}}</td>
+					<td width="50" class="!text-left">{{reg.cmoneda}}</td>
+					<td class="!text-left">{{reg.nproducto}}</td>
+					<td class="!text-left">{{reg.ntipoproducto}}</td>
+					<td width="80" class="!text-left">{{reg.nestatus}}</td>
+					<td width="100" class="!text-right">{{ reg.montooriginal | number:'1.2-2'}} </td>
+					<td width="100" class="!text-right">{{ reg.scapital | number:'1.2-2'}}</td>
+					<td width="100">
+						<div class="flex justify-center">
+							<p-checkbox size="large" name="{{reg.coperacion}}-chk" (onChange)="actualizarMontoArregloPagos()" [(ngModel)]="reg.aprobar" [binary]="true"></p-checkbox>
+						</div>
+					</td>
+				</tr>
+			</ng-template>
+		</p-table>
+	</div>
+</form>
+
+<p-tabView>
+	<p-tabPanel header="Datos generales" [selected]="true">
+		<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+			<div class="col-span-3">
+				<button pButton type="button" name="simular" id="simular" label="Simular" style="margin-bottom:10px" class="f-btn" icon="pi pi-refresh" (click)="grabarSimulacion()"
+					[disabled]="!datosGeneralesComponent.formularioSolicitud.valid" *ngIf="iniciosolicitud || esarreglopago || this.tran === 104"> </button>
+			</div>
+			<div class="col-span-6"></div>
+			<div class="col-span-3" *ngIf="tablaAmortizacionComponent.lregistros.length>0">
+				<app-jasper #tblapagos [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporteTablaPagos" clasealineacion="f-float-right">
+				</app-jasper>
+			</div>
+		</div>
+
+		<app-solicitud></app-solicitud>
+		<app-datos-generales [solicitud]="solicitudComponent"></app-datos-generales>
+		<app-tabla-amortizacion [mostraracciones]="false"></app-tabla-amortizacion>
+	</p-tabPanel>
+</p-tabView>
+
+
+<p-dialog appendTo="body" header="Vinculaciones legales y familiares" [(visible)]="mostrarDialogoVinculaciones" [modal]="true" position="center" [style]="{width: '70vw'}" [closable]="false">
+	<div class="col-span-12">
+		<app-alert-dialog></app-alert-dialog>
+	</div>
+	<form #formDialogo="ngForm" autocomplete="off">
+		<div class="f-datacontent col-span-12">
+			<p-table [value]="listasvinculados" [scrollable]="true" scrollHeight="350px" dataKey="cpersonavinc">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Lista de vinculaciones</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th class="!text-left" width="170">Nombres</th>
+						<th class="!text-left" width="90">Identificación</th>
+						<th class="!text-left" width="170">Nombres Vinc</th>
+						<th class="!text-left" width="90">Identificación Vinc</th>
+						<th class="!text-left" width="100">Tipo Vinc</th>
+						<th class="!text-center" width="100">Acciones</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td class="!text-left" width="170">{{reg.nombres}}</td>
+						<td class="!text-left" width="90">{{reg.identificacion}}</td>
+						<td class="!text-left" width="170">{{reg.nombresvinc}}</td>
+						<td class="!text-left" width="90">{{reg.identificacionvinc}}</td>
+						<td class="!text-left" width="100">{{reg.ntipovinculacionfamiliar}}</td>
+						<td class="!text-center" width="100">
+							<div class="flex justify-center">
+								<p-checkbox size="large" name="{{reg.idreg}}" [(ngModel)]="reg.seleccionado" [binary]="true" (onChange)="cambiaCheckVinculacionesFamiliares(reg)"></p-checkbox>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+			</p-table>
+		</div>
+		<footer>
+			<acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo" metodoActualizar="registrarVerificacionListasVinculados"
+				metodoCancelar="cancelarDialogoVinculacionesFamiliares"></acciones-dialogo>
+		</footer>
+	</form>
+</p-dialog>
+
+<valida-listas-negras (registroevent)="registrarVerificacionListasNegras($event)" [componente]="componentehijo"></valida-listas-negras>

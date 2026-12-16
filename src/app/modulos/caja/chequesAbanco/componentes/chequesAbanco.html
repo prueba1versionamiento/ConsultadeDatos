@@ -1,0 +1,31 @@
+<div class="f-acciones-cabecera grid grid-cols-1">
+	<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+</div>
+<div class="f-contenedor-transaccion grid grid-cols-12">
+
+	<div class="grid grid-cols-12 col-span-12 md:col-span-10 md:col-start-2">
+
+		<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 col-span-12 gap-1 mb-1 border border-1 justify-center">
+			<div class="col-span-12 gap-1 my-4">
+				<app-lov-oper-vista (eventoOperVista)="fijarLovOperacionVistaSelec($event)" [componentePadre]="componentehijo"></app-lov-oper-vista>
+			</div>
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-4">
+					<label for="doc" class="f-outputlabel required">Documento</label>
+				</div>
+				<div class="col-span-12 md:col-span-3">
+					<input class="!w-full" type="text" pInputText name="doc" [(ngModel)]="rqMantenimiento.documento" required maxlength="15" />
+				</div>
+			</div>
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-4">
+					<label for="monto" class="f-outputlabel required">Monto a enviar en cheques:</label>
+				</div>
+				<div class="col-span-12 md:col-span-3">
+					<input class="!w-full" type="text" pInputText id="monto" required name="monto" [(ngModel)]="rqMantenimiento.monto" numero />
+				</div>
+			</div>
+
+		</form>
+	</div>
+</div>

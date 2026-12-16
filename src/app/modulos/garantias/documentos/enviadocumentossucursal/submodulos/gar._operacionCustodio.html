@@ -1,0 +1,44 @@
+<div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="tran == 165">
+    <div class="col-span-11" style="max-height: 500px;">
+        <p-table [value]="lregistrosConsulta" [scrollable]="true" scrollHeight="475px">
+            <ng-template pTemplate="caption">
+                <div class="text-lg font-bold">Garant&iacute;as a enviar</div>
+                <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+            </ng-template>
+
+            <ng-template pTemplate="header">
+                <tr>
+                    <th width="150" class="!text-left">Identificación</th>
+                    <th class="!text-left">Nombre Socio</th>
+                    <th width="100" class="!text-right">Monto</th>
+                    <th width="100" class="!text-left">Número Socio</th>
+                    <th width="150" class="!text-left">Número Operación</th>
+                    <th width="150" class="!text-left">Fecha</th>
+                    <th width="100" class="!text-center">
+                        <div class="flex justify-center flex-row">
+                            Para enviar <p-checkbox size="large" (onChange)="seleccionarTodos()" [(ngModel)]="todos" [binary]="true" class="ml-2"></p-checkbox>
+                        </div>
+                    </th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-reg>
+                <tr>
+                    <td width="150" class="!text-left">{{reg.mdatos.identificacion}}</td>
+                    <td class="!text-left">{{reg.mdatos.npersona}}</td>
+                    <td width="100" class="!text-right">{{reg.mdatos.monto | number:'1.2-2'}}</td>
+                    <td width="100" class="!text-left">{{reg.mdatos.csocio}}</td>
+                    <td width="150" class="!text-left">{{reg.pk.coperacion}}</td>
+                    <td width="150" class="!text-left">{{ integerToFormatoFechaISO(reg.mdatos.faprobacion)}}</td>
+                    <td width="100" class="!text-center">
+                        <div class="flex justify-center">
+                            <p-checkbox size="large" [(ngModel)]="reg.mdatos.enviasucursal" [binary]="true" (onChange)="enviarRegistro(reg)"></p-checkbox>
+                        </div>
+                    </td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="summary">
+            </ng-template>
+        </p-table>
+
+    </div>
+</div>

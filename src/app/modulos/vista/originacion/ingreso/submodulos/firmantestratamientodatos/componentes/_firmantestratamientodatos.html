@@ -1,0 +1,55 @@
+<div class="f-contenedor-transaccion">
+
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="col-span-12">
+            <p-table [value]="lfirmantesTratamientoDatos" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Tratamiento de datos</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true" [consulta]="true">
+                    </acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="190" class="!text-left">Identificaci&oacute;n</th>
+                        <th width="190" class="!text-left">Persona</th>
+                        <th width="150" class="!text-left">Encuesta de protecci&oacute;n de datos</th>
+                        <th width="100" class="!text-left">Acciones</th>
+                        <th width="140" class="!text-left">Descargar reporte Protecci&oacute;n de datos</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td width="200" class="!text-left">{{reg.identificacion}}</td>
+                        <td width="200" class="!text-left">{{reg.nombre}}</td>
+                        <td class="!text-center" *ngIf="!estaVacio(reg.mdatos.esconsentimientobiometria)"> <i class="pi pi-check"></i></td>
+                        <td class="!text-center" *ngIf="estaVacio(reg.mdatos.esconsentimientobiometria)"> <i class="pi pi-times"></i></td>
+                        <td width="100">
+                            <div class="f-table-actions">
+                                <button class="w-full" type="button" pButton icon="pi pi-lock" (click)="mostrarDialogoPDatos(reg)" title="Tratamiento de datos"
+                                    [disabled]="!estaVacio(reg.mdatos.esconsentimientobiometria)"></button>
+                            </div>
+                        </td>
+                        <td width="100">
+                            <!-- <button type="button" pButton icon="f-pdf" (click)="descargarReporteTratamientoDeDatos(reg)" title="Reporte Tratamiento de datos" [disabled]="estaVacio(reg.mdatos.esconsentimientobiometria)"></button> -->
+                            <app-docs-tramites [reg]="reg" [cpersona]="reg.pk.cpersona" metododescargar="descargarNuevoReporteTratamientoDeDatos" [ctarea]="ctareaCDP"
+                                [cdocumentotarea]="cdocumentotareaCDP" [componenteprincipal]="componentehijo"
+                                *ngIf="reg.pk.cpersona && !estaVacio(reg.mdatos.esconsentimientobiometria) && cargacomponente" [validacionAdional]="digitalizarDocumentos"
+                                [porcentajeCompresion]="porcentajeCompresion"></app-docs-tramites>
+                        </td>
+                    </tr>
+                    <app-jasper #firmtratdatos class="pointer-events-none hidden" [componente]="componentehijo" [mostrarexcel]="false">
+                    </app-jasper>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>
+
+<p-dialog appendTo="body" [(visible)]="mostrarDialogoTratamDatos" [modal]="true" position="center" [contentStyle]="{'overflow':'visible'}" [closable]="false">
+    <div class="f-dialogo" style="max-width: 750px">
+        <div class="col-span-12" *ngIf="mostrarDialogoTratamDatos">
+            <app-tratamientoDatos [dTratamientoDatos]="datosTratamientoDatos" (cerrarDialogo)="mostrarDialogoTratamDatos = false"
+                (resultadoTratamientoDatos)="resultadoTratamientoDatos($event)"></app-tratamientoDatos>
+        </div>
+    </div>
+</p-dialog>

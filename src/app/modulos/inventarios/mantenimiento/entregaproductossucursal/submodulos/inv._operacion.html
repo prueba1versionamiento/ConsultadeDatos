@@ -1,0 +1,44 @@
+<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+    <div class="col-span-12">
+        <p-table [value]="lregistros" [scrollable]="true" scrollHeight="500px" sortField="pk.cdenominacion">
+            <ng-template pTemplate="caption">
+                <div class="text-lg font-bold">Lista de productos a enviar a la sucursal: {{mcampos.nsucursal}}</div>
+                <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+            </ng-template>
+
+            <ng-template pTemplate="header">
+                <tr>
+                    <th width="80" class="!text-left">Código</th>
+                    <th class="!text-left">Nombre Producto</th>
+                    <th width="120" class="!text-right">Precio unitario</th>
+                    <th width="80" class="!text-right">Cantidad</th>
+                    <th width="80" class="!text-right">Total</th>
+                    <th width="100" class="!text-right">Cantidad Envia</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-reg>
+                <tr>
+                    <td width="80" class="!text-left">{{reg.pk.coperacion}}</td>
+                    <td class="!text-left">{{reg.mdatos.nproducto}}</td>
+                    <td width="120" class="!text-right">{{reg.scostounitario | number:'1.7-7'}}</td>
+                    <td width="80" class="!text-right">{{reg.scantidad}}</td>
+                    <td width="80" class="!text-right">{{reg.scostototal | number:'1.2-2'}}</td>
+                    <td width="100" class="!text-right" pEditableColumn>
+                        <p-cellEditor>
+                            <ng-template pTemplate="input">
+                                <input class="!w-full" type="text" pInputText [(ngModel)]="reg.mdatos.cantidadenvia" required numero maxlength="15" [options]="{precision : 0}" [min]="1"
+                                    onfocus="select()" (ngModelChange)="validaCantidadProductosEnvia(reg)" [disabled]="estaVacio(reg.scantidad)" />
+                            </ng-template>
+                            <ng-template pTemplate="output">
+                                {{reg.mdatos.cantidadenvia}}
+                            </ng-template>
+                        </p-cellEditor>
+                    </td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="summary">
+            </ng-template>
+        </p-table>
+
+    </div>
+</div>

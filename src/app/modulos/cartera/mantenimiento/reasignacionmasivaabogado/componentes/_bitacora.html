@@ -1,0 +1,32 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-datacontent grid grid-cols-12 col-span-12 gap-1">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="350px" dataKey="idreg">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Bitácora</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th class="!text-left">Fecha de proceso</th>
+						<th class="!text-left">Fecha inicio</th>
+						<th class="!text-left">Fecha fin</th>
+						<th class="!text-left">Estado</th>
+						<th class="!text-left">Errores</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td class="!text-left">{{reg.pk.fproceso}}</td>
+						<td class="!text-left">{{reg.finicio | fechaentero}}</td>
+						<td class="!text-left">{{reg.ffinalizacion | fechaentero}}</td>
+						<td class="!text-left">{{reg.cestado}}</td>
+						<td class="!text-left">{{reg.error}}</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary">
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>

@@ -1,0 +1,103 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+    </div>
+
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="col-span-12">
+            <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Plazos declaración renta</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="70" class="!text-left">Dígito identificación</th>
+                        <th width="70" class="!text-right">Año</th>
+                        <th width="100" class="!text-center">Fecha plazo naturales</th>
+                        <th width="100" class="!text-center">Fecha plazo jurídicas</th>
+                        <th width="100" class="!text-center"> Acciones</th>
+                    </tr>
+                    <tr>
+                        <th width="70"></th>
+                        <th width="70" class="!text-right"><input class="!w-full" type="text" pInputText name="fanio" [(ngModel)]="mfiltros.pk_anio" entero maxlength="60"
+                                (keyup.enter)="ejecutarCons($event)"></th>
+                        <th width="100"></th>
+                        <th width="100"></th>
+                        <th width="100"></th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td width="70" class="!text-left">{{reg.pk.digitoidentificacion}}</td>
+                        <td width="70" class="!text-right">{{reg.pk.anio}}</td>
+                        <td width="100" class="!text-center">{{reg.mdatos.fplazonatural| date:"yyyy-MM-dd"}}</td>
+                        <td width="100" class="!text-center">{{reg.mdatos.fplazojuridica| date:"yyyy-MM-dd"}}</td>
+                        <td width="100" class="!text-center">
+                            <div class="flex justify-center">
+                                <acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="summary">
+                    <div class="f-acciones-footer" *ngIf="ins">
+                        <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+                    </div>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>
+
+
+
+<p-dialog appendTo="body" header="Plazos declaración renta" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" [style]="{width: '450px'}">
+    <form #formDialogo="ngForm" autocomplete="off">
+        <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-5">
+                    <label for="pkcdetalle" class="f-outputlabel required">Dígito identificación:</label>
+                </div>
+                <div class="col-span-12 md:col-span-2">
+                    <input class="!w-full" type="text" pInputText id="pkcdetalle" name="pkcdetalle" [(ngModel)]="registro.pk.digitoidentificacion" [disabled]="!editable || !registro.esnuevo"
+                        maxlength="2" entero required />
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-5">
+                    <label for="pkanio" class="f-outputlabel required">Año:</label>
+                </div>
+                <div class="col-span-12 md:col-span-2">
+                    <input class="!w-full" type="text" pInputText id="pkanio" name="pkanio" [(ngModel)]="registro.pk.anio" [disabled]="!editable || !registro.esnuevo" entero maxlength="4" required>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-5">
+                    <label for="fnatural" class="f-outputlabel required">Fecha plazo natural:</label>
+                </div>
+                <div class="col-span-9 md:col-span-7">
+                    <p-datepicker name="fnatural" [(ngModel)]="registro.mdatos.fplazonatural" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+                        [yearRange]="anioactual-1+':'+(anioactual+20)" [dateFormat]="formatofecha" required showButtonBar="true" appendTo="body"></p-datepicker>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-5">
+                    <label for="fjuridica" class="f-outputlabel required">Fecha plazo jurídica:</label>
+                </div>
+                <div class="col-span-9 md:col-span-7">
+                    <p-datepicker name="fjuridica" [(ngModel)]="registro.mdatos.fplazojuridica" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+                        [yearRange]="anioactual-1+':'+(anioactual+20)" [dateFormat]="formatofecha" required showButtonBar="true" appendTo="body"></p-datepicker>
+                </div>
+            </div>
+
+        </div>
+        <footer>
+            <acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo"></acciones-dialogo>
+        </footer>
+    </form>
+</p-dialog>

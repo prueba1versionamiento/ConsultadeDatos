@@ -1,0 +1,100 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-2">
+				<label for="fcpersona" class="f-outputlabel required">Persona</label>
+			</div>
+			<div class="col-span-12 md:col-span-1">
+				<input class="!w-full" name="fcpersona" type="text" pInputText [ngModel]="mfiltros.cpersona" required [readOnly]="true" />
+			</div>
+			<div class="col-span-12 md:col-span-3">
+				<input class="!w-full" type="text" pInputText id="npersona" name="npersona" [(ngModel)]="mcampos.npersona" [readOnly]="true" />
+			</div>
+			<div class="col-span-12 md:col-span-3">
+				<button pButton type="button" id="lovpersona" name="lovpersona" (click)="mostrarLovPersona()" icon="pi pi-directions" class="p-button-rounded">
+				</button>
+			</div>
+			<app-lov-personas #lovpersona (eventoCliente)="fijarLovPersonaSelec($event)"></app-lov-personas>
+		</div>
+	</form>
+
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Multas</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th class="!text-left" width="60">Código</th>
+						<th class="!text-left">Fecha de multa</th>
+						<th class="!text-left">Monto</th>
+						<th class="!text-left">Motivo</th>
+						<th width="100" class="!text-left">Acciones</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td class="!text-left" width="60">{{reg.pk.cmulta}}</td>
+						<td class="!text-left">{{ integerToFormatoFechaISO(reg.fmulta) }}</td>
+						<td class="!text-left">{{ reg.monto }}</td>
+						<td class="!text-left">{{ reg.motivo }}</td>
+						<td width="100">
+							<div class="f-table-actions">
+								<acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary">
+					<div class="f-acciones-footer" *ngIf="ins">
+						<button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+					</div>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>
+
+
+
+<p-dialog appendTo="body" header="Multa" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" [contentStyle]="{'overflow':'visible'}">
+	<form #formDialogoProv="ngForm" autocomplete="off">
+		<div class="f-dialogo" style="max-width: 500px">
+			<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="fmulta" class="f-outputlabel required">Fecha de multa</label>
+					</div>
+					<div class="col-span-12 md:col-span-6">
+						<p-datepicker name="fmulta" [(ngModel)]="registro.mdatos.fmulta" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual"
+							[disabled]="!editable" [dateFormat]="formatofecha" showButtonBar="true" required  appendTo="body"></p-datepicker>
+					</div>
+				</div>
+				<div class="col-span-12 md:col-span-3">
+					<label for="motivo" class="f-outputlabel required">Motivo:</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<textarea variant="filled" class="!w-full" pTextarea name="motivo" [(ngModel)]="registro.motivo" rows="3" mayusculas maxlength="120" [disabled]="!editable"></textarea>
+				</div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="monto" class="f-outputlabel">Monto</label>
+					</div>
+					<div class="col-span-12 md:col-span-3">
+						<input class="!w-full" type="text" pInputText name="monto" [(ngModel)]="registro.monto" required numero maxlength="8" [disabled]="!editable" />
+					</div>
+				</div>
+			</div>
+			<footer>
+				<acciones-dialogo [formAcciones]="formDialogoProv" [componente]="componentehijo"></acciones-dialogo>
+			</footer>
+		</div>
+	</form>
+</p-dialog>

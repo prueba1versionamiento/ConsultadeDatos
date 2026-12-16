@@ -1,0 +1,41 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo" [hidden]="!permiteguardar"></acciones-cabecera>
+	</div>
+
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-2">
+				<label for="fcpersona" class="f-outputlabel required">Persona:</label>
+			</div>
+			<div class="col-span-12 md:col-span-1">
+				<input class="!w-full" name="fcpersona" type="text" pInputText [ngModel]="mcampos.cpersona" [disabled]="true" />
+			</div>
+			<div class="col-span-12 md:col-span-3">
+				<input class="!w-full" type="text" pInputText name="npersona" [(ngModel)]="mcampos.npersona" required [disabled]="true" />
+			</div>
+			<div class="col-span-12 md:col-span-3">
+				<button pButton type="button" name="lovpersona" (click)="mostrarLovUsuarioa()" icon="pi pi-directions" class="p-button-rounded">
+				</button>
+			</div>
+			<!--	<app-lov-personas (eventoCliente)="fijarLovPersonaSelec($event)"></app-lov-personas>-->
+			<app-lov-usuarios (eventoCliente)="fijarLovUsuario($event)"></app-lov-usuarios>
+		</div>
+	</form>
+
+	<div class="col-span-12"></div>
+
+	<div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<app-usuario-detalle></app-usuario-detalle>
+		</div>
+
+		<div class="col-span-12 md:col-span-4">
+			<app-usuario-canal></app-usuario-canal>
+		</div>
+
+		<div class="col-span-12 md:col-span-8">
+			<app-usuario-rol></app-usuario-rol>
+		</div>
+	</div>
+</div>

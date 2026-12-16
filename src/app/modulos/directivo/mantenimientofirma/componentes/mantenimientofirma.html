@@ -1,0 +1,50 @@
+<div class="f-acciones-cabecera grid grid-cols-1">
+	<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+</div>
+
+<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+	<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+		<div class="col-span-2 md:col-span-1 p-inputgroup">
+			<p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="pk_cpersona" [(ngModel)]="mcampos.cpersona" disabled />
+				<label>Persona</label></p-floatlabel>
+		</div>
+
+		<div class="col-span-10 md:col-span-4 p-inputgroup">
+			<p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="npersona" [(ngModel)]="mcampos.npersona" disabled />
+				<label>Nombre</label></p-floatlabel>
+		</div>
+	</div>
+</form>
+
+<p-tabView [scrollable]="true">
+	<p-tabPanel header="Información general" [selected]="true">
+		<app-directivo-pernatural></app-directivo-pernatural>
+		<app-directivo-perdetalle></app-directivo-perdetalle>
+		<app-directivo-info></app-directivo-info>
+		<app-directivo-info-general [natural]="perNaturalInfoComponent" [detalle]="perDetalleInfoComponent" [directivo]="directivoInfoComponent"></app-directivo-info-general>
+	</p-tabPanel>
+	<p-tabPanel header="Direccion" [disabled]="tran === 4">
+		<app-directivo-direccion></app-directivo-direccion>
+	</p-tabPanel>
+	<p-tabPanel header="Detalle Financiero" [disabled]="tran === 4">
+		<app-directivo-detfinaciero></app-directivo-detfinaciero>
+	</p-tabPanel>
+	<p-tabPanel header="Inversion y Fondos Complementarios" [disabled]="tran === 4">
+		<app-directivo-inversion-fondo></app-directivo-inversion-fondo>
+	</p-tabPanel>
+	<p-tabPanel header="Acciones y Participaciones" [disabled]="tran === 4">
+		<app-directivo-participacion></app-directivo-participacion>
+	</p-tabPanel>
+	<p-tabPanel header="Derechos" [disabled]="tran === 4">
+		<app-directivo-derecho></app-directivo-derecho>
+	</p-tabPanel>
+	<p-tabPanel header="Cuenta por Cobrar" [disabled]="tran === 4">
+		<app-directivo-cuentaxcobrar></app-directivo-cuentaxcobrar>
+	</p-tabPanel>
+	<p-tabPanel header="Vehiculo" [disabled]="tran === 4">
+		<app-directivo-vehiculo></app-directivo-vehiculo>
+	</p-tabPanel>
+	<p-tabPanel header="Bienes" [disabled]="tran === 4">
+		<app-directivo-bienes></app-directivo-bienes>
+	</p-tabPanel>
+</p-tabView>

@@ -1,0 +1,36 @@
+<div class="f-acciones-cabecera grid grid-cols-1">
+  <acciones-cabecera [componente]="componentehijo" [mostrarRecargar]="false" [esTramite]="true"></acciones-cabecera>
+  <!-- <acciones-cabecera [componente]="componentehijo" [mostrarRecargar]="false" metodoGrabar="grabar" etiquetaGrabar="Grabar datos"></acciones-cabecera> -->
+  <!-- <button pButton type="button" label="Grabar datos" style="margin-bottom:10px" class="f-btn blue-grey-btn" icon="pi pi-save" (click)="grabar()"> </button> -->
+</div>
+
+<!-- <app-bpm-datos class="f-bpm-data" (eventoFin)="grabarEjecutarBpm($event)"></app-bpm-datos> -->
+<app-tramite-datos class="f-bpm-data" (eventoConsulta)="consultar()" (eventoFin)="grabarEjecutarBpm($event)"></app-tramite-datos>
+
+<p-tabView>
+  <p-tabPanel header="Datos generales" [selected]="true">
+    <app-solicitud></app-solicitud>
+    <app-debitos></app-debitos>
+    <app-datos-generales [solicitud]="solicitudComponent" [debitos]="debitosComponent"></app-datos-generales>
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6" *ngIf="notienedpf">
+      <div class="col-span-12 md:col-span-4">
+        <label for="capitalizaint" class="f-outputlabel">Acepto débito por sorteo</label>
+      </div>
+      <div class="col-span-12 md:col-span-4">
+        <p-checkbox size="large" id="capitalizaint" name="capitalizaint" [(ngModel)]="rqMantenimiento.aceptosorteo" [binary]="true"></p-checkbox>
+      </div>
+    </div>
+    <app-tabla-amortizacion [mostraracciones]="false"></app-tabla-amortizacion>
+  </p-tabPanel>
+  <p-tabPanel header="Personas relación">
+    <app-personas-relacion></app-personas-relacion>
+  </p-tabPanel>
+  <p-tabPanel header="Forma pago">
+    <app-forma-pago [personasRelacion]="personasRelacionComponent"></app-forma-pago>
+  </p-tabPanel>
+  <p-tabPanel header="Firmantes">
+    <app-sfirmantes></app-sfirmantes>
+  </p-tabPanel>
+</p-tabView>
+
+<valida-listas-negras (registroevent)="registrarVerificacionListasNegras($event)" [componente]="componentehijo"></valida-listas-negras>

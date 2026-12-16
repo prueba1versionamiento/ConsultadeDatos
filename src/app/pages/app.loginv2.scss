@@ -1,0 +1,67 @@
+/** campos de login Nuevo*/
+$primary: #9b9b9b;
+$secondary: darkred;
+$white: black;
+$darkred: darkred;
+
+
+.form__field {
+
+  width: 100%;
+  border: 0;
+  border-color: none;
+  border-bottom: 2px solid $darkred;
+  outline: 0;
+  font-size: 1.3rem;
+  color: $white;
+  background: transparent;
+
+
+  &::placeholder {
+    text-align: center;
+  }
+
+  &:placeholder-shown~.form__label {
+    font-size: 1.3rem;
+    cursor: text;
+    top: 20px;
+  }
+}
+
+.form__field:focus {
+  box-shadow: none;
+  padding-bottom: 6px;
+  font-weight: 700;
+  border-width: 3px;
+  border-image: linear-gradient(to right, $secondary, $secondary);
+  border-image-slice: 1;
+}
+
+.form__field {
+
+  &:required,
+  &:invalid {
+    box-shadow: none;
+  }
+}
+
+.container_login {
+  // width:100%;
+  height: 100vh;
+  overflow: auto;
+  // object-fit:cover;
+  display: table;
+  width: 100%;
+}
+
+.color-daquilema {
+  background-color: var(--background-color-login);
+}
+
+.letras-v2 {
+  text-align: center;
+  font-weight: bolder;
+  font-size: 16px;
+  color: var(--background-color-login);
+  font-family: Arial;
+}

@@ -1,0 +1,227 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+    </div>
+
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+
+    </form>
+
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-2">
+        <div class="col-span-6 md:col-span-4">
+            <p-fieldset legend="Movimientos individuales">
+                <form #formInv="ngForm">
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-4">
+                            <label for="fcontabiliza" class="f-outputlabel-normal-center">Fecha contable</label>
+                        </div>
+
+                        <div class="col-span-4 text-center">
+                            <p-datepicker name="finimov" [(ngModel)]="mcampos.finimov" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-5+':'+anioactual"
+                                [dateFormat]="formatofecha" showButtonBar="true" required>
+                            </p-datepicker>
+                        </div>
+
+                        <div class="col-span-4 text-center">
+                            <p-datepicker name="ffinmov" [(ngModel)]="mcampos.ffinmov" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-5+':'+anioactual"
+                                [dateFormat]="formatofecha" showButtonBar="true" required>
+                            </p-datepicker>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="csucursal" class="f-outputlabel">Sucursal</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <p-select class="w-full" appendTo="body" name="csucursal" [options]="lsucursales" [(ngModel)]="mcampos.csucursal" [filter]="true" filterBy="label" appendTo="body">
+                            </p-select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="ccuentacontable" class="f-outputlabel">Cuenta contable</label>
+                        </div>
+
+                        <div class="col-span-2 md:col-span-2">
+                            <input class="!w-full" name="ccuentacontable" type="text" pInputText [(ngModel)]="mcampos.ccuentacontable" [readOnly]="true" />
+                        </div>
+                        <div class="col-span-6 md:col-span-5">
+                            <input class="!w-full" name="ncuentacontable" type="text" pInputText [(ngModel)]="mcampos.ncuentacontable" [readOnly]="true" />
+                        </div>
+
+                        <div class="col-span-1 text-right">
+                            <button pButton type="button" name="lovctacompra" (click)="mostrarLovCtaContable()" icon="pi pi-directions" class="p-button-rounded"></button>
+                            <app-lov-cuentas-contables #lovctacontable (eventoCuentaContable)="fijarLovCtaContable($event)"></app-lov-cuentas-contables>
+                        </div>
+                    </div>
+
+                    <div class="col-span-12 flex justify-center text-center">
+                        <app-jasper #reporte [componente]="componentehijo" [formulario]="formInv" metododescargar="descargarReporte"> </app-jasper>
+                    </div>
+                </form>
+            </p-fieldset>
+        </div>
+
+
+        <div class="col-span-6 md:col-span-4">
+            <p-fieldset legend="Movimientos por factura">
+                <form #formFact="ngForm">
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-4">
+                            <label for="fcontabilizafact" class="f-outputlabel-normal-center">Fecha contable</label>
+                        </div>
+
+                        <div class="col-span-4 text-center">
+                            <p-datepicker name="finifact" [(ngModel)]="mcampos.finifact" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-5+':'+anioactual"
+                                [dateFormat]="formatofecha" showButtonBar="true" required>
+                            </p-datepicker>
+                        </div>
+
+                        <div class="col-span-4 text-center">
+                            <p-datepicker name="ffinfact" [(ngModel)]="mcampos.ffinfact" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-5+':'+anioactual"
+                                [dateFormat]="formatofecha" showButtonBar="true" required>
+                            </p-datepicker>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="csucursalfact" class="f-outputlabel">Sucursal</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <p-select class="w-full" appendTo="body" name="csucursalfact" [options]="lsucursales" [(ngModel)]="mcampos.csucursalfact" [filter]="true" filterBy="label" appendTo="body">
+                            </p-select>
+                        </div>
+                    </div>
+
+                    <div class="col-span-12 flex justify-center text-center">
+                        <app-jasper #reportefact [componente]="componentehijo" [formulario]="formFact" metododescargar="descargarReporteFactura"> </app-jasper>
+                    </div>
+                </form>
+            </p-fieldset>
+        </div>
+
+        <div class="col-span-6 md:col-span-4">
+            <p-fieldset legend="Movimientos por orden de compra">
+                <form #formOrden="ngForm">
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-4">
+                            <label for="fcontabilizaorden" class="f-outputlabel-normal-center">Fecha contable</label>
+                        </div>
+
+                        <div class="col-span-4 text-center">
+                            <p-datepicker name="finiorden" [(ngModel)]="mcampos.finiorden" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-5+':'+anioactual"
+                                [dateFormat]="formatofecha" showButtonBar="true" required>
+                            </p-datepicker>
+                        </div>
+
+                        <div class="col-span-4 text-center">
+                            <p-datepicker name="ffinorden" [(ngModel)]="mcampos.ffinorden" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-5+':'+anioactual"
+                                [dateFormat]="formatofecha" showButtonBar="true" required>
+                            </p-datepicker>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="csucursalorden" class="f-outputlabel">Sucursal</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <p-select class="w-full" appendTo="body" name="csucursalorden" [options]="lsucursales" [(ngModel)]="mcampos.csucursalorden" [filter]="true" filterBy="label"
+                                appendTo="body"> </p-select>
+                        </div>
+                    </div>
+
+                    <div class="col-span-12"></div>
+
+                    <div class="col-span-12 flex justify-center text-center">
+                        <app-jasper #reporteorden [componente]="componentehijo" [formulario]="formOrden" metododescargar="descargarReporteOrden"> </app-jasper>
+                    </div>
+                </form>
+            </p-fieldset>
+        </div>
+
+        <div class="col-span-6 md:col-span-4">
+            <p-fieldset legend="Cuentas por pagar">
+                <form #formcxp="ngForm">
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-4">
+                            <label for="fcontabilizacxp" class="f-outputlabel-normal-center">Fecha contable</label>
+                        </div>
+
+                        <div class="col-span-4 text-center">
+                            <p-datepicker name="finicxp" [(ngModel)]="mcampos.finicxp" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-5+':'+anioactual"
+                                [dateFormat]="formatofecha" showButtonBar="true" required>
+                            </p-datepicker>
+                        </div>
+
+                        <div class="col-span-4 text-center">
+                            <p-datepicker name="ffincxp" [(ngModel)]="mcampos.ffincxp" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-5+':'+anioactual"
+                                [dateFormat]="formatofecha" showButtonBar="true" required>
+                            </p-datepicker>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="csucursalcxp" class="f-outputlabel">Sucursal</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <p-select class="w-full" appendTo="body" name="csucursalcxp" [options]="lsucursales" [(ngModel)]="mcampos.csucursalcxp" [filter]="true" filterBy="label" appendTo="body">
+                            </p-select>
+                        </div>
+                    </div>
+
+                    <div class="col-span-12"></div>
+
+                    <div class="col-span-12 flex justify-center text-center">
+                        <app-jasper #reportecxp [componente]="componentehijo" [formulario]="formcxp" metododescargar="generaReporteCxp"> </app-jasper>
+                    </div>
+                </form>
+            </p-fieldset>
+        </div>
+
+
+        <div class="col-span-6 md:col-span-4">
+            <p-fieldset legend="Cuentas por cobrar">
+                <form #formcxc="ngForm">
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-4">
+                            <label for="fcontabilizacxc" class="f-outputlabel-normal-center">Fecha contable</label>
+                        </div>
+
+                        <div class="col-span-4 text-center">
+                            <p-datepicker name="finicxc" [(ngModel)]="mcampos.finicxc" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-5+':'+anioactual"
+                                [dateFormat]="formatofecha" showButtonBar="true" required>
+                            </p-datepicker>
+                        </div>
+
+                        <div class="col-span-4 text-center">
+                            <p-datepicker name="ffincxc" [(ngModel)]="mcampos.ffincxc" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-5+':'+anioactual"
+                                [dateFormat]="formatofecha" showButtonBar="true" required>
+                            </p-datepicker>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="csucursalcxp" class="f-outputlabel">Sucursal</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <p-select class="w-full" appendTo="body" name="csucursalcxc" [options]="lsucursales" [(ngModel)]="mcampos.csucursalcxc" [filter]="true" filterBy="label" appendTo="body">
+                            </p-select>
+                        </div>
+                    </div>
+
+                    <div class="col-span-12"></div>
+
+                    <div class="col-span-12 flex justify-center text-center">
+                        <app-jasper #reportecxc [componente]="componentehijo" [formulario]="formcxc" metododescargar="generaReporteCxc"> </app-jasper>
+                    </div>
+                </form>
+            </p-fieldset>
+        </div>
+    </div>
+</div>

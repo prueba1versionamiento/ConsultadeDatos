@@ -1,0 +1,152 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo" metodoGrabar="grabarDiferimiento"></acciones-cabecera>
+	</div>
+
+	<form #formFiltros="ngForm" class="f-filtros grid border border-1 justify-center col-span-12">
+		<div class="col-span-12">
+			<app-lov-oper-cartera (eventoOperCartera)="fijarLovOperacionCarteraSelec($event)" [componentePadre]="componentehijo">
+			</app-lov-oper-cartera>
+		</div>
+
+		<p-fieldset class="col-span-12 gap-2">
+			<p-header>Opciones de refinanciación tabla: {{mcampos.ctabla === 1 ? 'FRANCESA' : 'ALEMANA'}}</p-header>
+			<div class="grid grid-cols-12 col-span-12 gap-2">
+				<div class="grid grid-cols-12 md:col-span-6 gap-2">
+					@if (mcampos.numcuotavencida !== undefined) {
+					<div class="col-span-12">
+						<div class="title_separator">
+							<i class="material-icons">timer_off</i>
+							<span>Cuota Vencida</span>
+						</div>
+						<hr />
+					</div>
+					<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+						<div class="col-span-3">
+							<p-floatlabel class="md-inputfield md-inputfield-fill">
+								<input class="!w-full" type="text" pInputText name="ncuotaven" [(ngModel)]="mcampos.numcuotavencida" disabled entero />
+								<label for="ncuotaven">Número</label>
+							</p-floatlabel>
+						</div>
+						<div class="col-span-6">
+							<p-floatlabel class="md-inputfield md-inputfield-fill">
+								<input class="!w-full" type="text" pInputText name="fcuotaven" [(ngModel)]="mcampos.fechacuotavencida" disabled class="!text-right" />
+								<label for="fcuotaven">Fecha Vencimiento</label>
+							</p-floatlabel>
+						</div>
+					</div>
+					}
+
+					<div class="col-span-12">
+						<div class="title_separator">
+							<i class="material-icons">timer</i>
+							<span>Cuota Actual</span>
+						</div>
+						<hr />
+					</div>
+					<div class="col-span-12"></div>
+					<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+						<div class="col-span-3">
+							<p-floatlabel class="md-inputfield md-inputfield-fill">
+								<input class="!w-full" type="text" pInputText name="ncuotaact" [(ngModel)]="mcampos.numcuotaactual" disabled entero />
+								<label for="ncuotaact">Número</label>
+							</p-floatlabel>
+						</div>
+						<div class="col-span-6">
+							<p-floatlabel class="md-inputfield md-inputfield-fill">
+								<input class="!w-full" type="text" pInputText name="fcuotaactual" [(ngModel)]="mcampos.fechacuotaactual" disabled class="!text-right" />
+								<label for="fcuotaactual">Fecha Vencimiento</label>
+							</p-floatlabel>
+						</div>
+						<div class="col-span-3">
+							<p-floatlabel class="md-inputfield md-inputfield-fill">
+								<input class="!w-full" type="text" pInputText name="ncuotasven" [(ngModel)]="mcampos.numcuotasven" disabled entero />
+								<label for="ncuotasven">Vencidas</label>
+							</p-floatlabel>
+						</div>
+
+					</div>
+					<div class="col-span-12"></div>
+					<div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="mcampos.ctabla === 1">
+						<!--div class="col-span-3">
+							<p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="valcuota" [(ngModel)]="mcampos.valorcuota" disabled numero />
+								<label>Valor cuota</label></p-floatlabel>
+						</div-->
+						<!--div class="col-span-6">
+							<p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="valnuevo" [(ngModel)]="rqMantenimiento.valorcuota" numero />
+								<label>Valor nueva cuota</label></p-floatlabel>
+						</div-->
+
+					</div>
+
+					<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+						<div class="col-span-6" *ngIf="tran === 42 || tran === 408 || tran === 409 ">
+							<p-floatlabel class="md-inputfield md-inputfield-fill">
+								<input class="!w-full" type="text" pInputText name="ncuotasdif" [(ngModel)]="rqMantenimiento.mdatos.cuotasdiferir" entero maxlength="1" required />
+								<label>Cuotas a diferir</label>
+							</p-floatlabel>
+						</div>
+					</div>
+
+					<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+						<div class="col-span-6" *ngIf="tran === 45">
+							<p-floatlabel class="md-inputfield md-inputfield-fill">
+								<input class="!w-full" type="text" pInputText name="ncuotasdif" [(ngModel)]="rqMantenimiento.mdatos.cuotasdiferir" entero maxlength="1" required />
+								<label>Cuotas a reprogramar</label>
+							</p-floatlabel>
+						</div>
+					</div>
+
+					<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 my-2">
+						<div class="col-span-6">
+							<p-floatlabel class="md-inputfield md-inputfield-fill">
+								<p-select class="w-full" appendTo="body" name="tipodiferimiento" [options]="ltipodiferimiento" [(ngModel)]="rqMantenimiento.mdatos.tipodiferimiento" required
+									[filter]="true" filterBy="label"></p-select>
+								<label for="tipodiferimiento">Tipo diferimiento</label>
+							</p-floatlabel>
+						</div>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 md:col-span-6">
+					<div class="col-span-12">
+
+						<p-table [value]="lrubrosvencidos" [scrollable]="true">
+							<ng-template pTemplate="caption">
+								<div class="text-lg font-bold">Valores vencidos por rubro </div>
+							</ng-template>
+							<ng-template pTemplate="header">
+								<tr>
+									<th width="100" class="!text-left">Rubro</th>
+									<th class="!text-left">Nombre</th>
+									<th width="120" class="!text-right">Monto</th>
+								</tr>
+							</ng-template>
+							<ng-template pTemplate="body" let-reg>
+								<tr>
+									<td width="100" class="!text-left">{{reg.csaldo}}</td>
+									<td class="!text-left">{{reg.nsaldo}}</td>
+									<td width="120" class="!text-right">{{reg.monto | number:'1.2-2'}}</td>
+								</tr>
+							</ng-template>
+							<ng-template pTemplate="footer">
+							</ng-template>
+							<ng-template pTemplate="summary">
+							</ng-template>
+						</p-table>
+					</div>
+				</div>
+			</div>
+
+
+			<div class="col-span-12 mt-3">
+				<div class="col-span-12">
+					<button pButton type="button" name="simular" id="simular" label="Simular" style="margin-bottom:10px" class="f-btn" icon="pi pi-refresh" (click)="ejecutaSimulacion()"
+						[disabled]="!formFiltros.valid" *ngIf="!iniciodiferimiento"> </button>
+				</div>
+			</div>
+		</p-fieldset>
+	</form>
+
+	<app-tabla-amortizacion [mostrarTablaReal]="iniciodiferimiento && grabo" [mostrarTablaPagos]="false" [mostrarTablaAlivioFin]="true"></app-tabla-amortizacion>
+</div>

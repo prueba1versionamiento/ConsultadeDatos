@@ -1,0 +1,63 @@
+<div class="f-acciones-cabecera grid grid-cols-1">
+    <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+</div>
+
+<div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="tran == 2"></div>
+<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1" *ngIf="tran != 2">
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-2">
+            <label for="fpkcpersona" class="f-outputlabel required">Persona</label>
+        </div>
+        <div class="col-span-2 md:col-span-1">
+            <input class="!w-full" id="fpkcpersona" name="fpkcpersona" type="text" pInputText [(ngModel)]="mcampos.cpersona" required [readOnly]="true" />
+        </div>
+        <div class="col-span-9 md:col-span-4">
+            <input class="!w-full" type="text" pInputText name="fnpersona" [(ngModel)]="mcampos.npersona" [readOnly]="true" />
+        </div>
+        <div class="col-span-1 md:col-span-3">
+            <button pButton type="button" name="lovpersonas" (click)="mostrarLovPersonas()" icon="pi pi-directions" class="p-button-rounded" autofoco>
+            </button>
+        </div>
+    </div>
+    <app-lov-personas (eventoCliente)="fijarLovPersonasSelec($event)"></app-lov-personas>
+</form>
+
+<p-tabView (onChange)="tabPanelInformacionFinanciera($event)">
+    <p-tabPanel header="Información general" [selected]="true">
+        <app-persona-juridica></app-persona-juridica>
+        <app-persona-detalle-jur></app-persona-detalle-jur>
+        <app-informacion-general-jur [juridica]="personaJuridicaComponent" [detalle]="personaDetalleComponent"></app-informacion-general-jur>
+    </p-tabPanel>
+    <p-tabPanel header="Dirección" [disabled]="!personaDetalleComponent.formvalidado">
+        <app-persona-direccion></app-persona-direccion>
+    </p-tabPanel>
+    <p-tabPanel header="Sucursal" [disabled]="!personaDetalleComponent.formvalidado">
+        <app-persona-sucursal></app-persona-sucursal>
+    </p-tabPanel>
+    <!--p-tabPanel header="Firmantes" [disabled]="!personaDetalleComponent.formvalidado">
+        <app-persona-firmante></app-persona-firmante>
+    </p-tabPanel-->
+    <p-tabPanel header="Administradores" [disabled]="!personaDetalleComponent.formvalidado">
+        <app-persona-administ></app-persona-administ>
+    </p-tabPanel>
+    <p-tabPanel header="Accionistas" [disabled]="!personaDetalleComponent.formvalidado">
+        <app-persona-accionista></app-persona-accionista>
+    </p-tabPanel>
+    <p-tabPanel header="Información financiera" [disabled]="!personaDetalleComponent.formvalidado">
+        <app-informacion-financiera></app-informacion-financiera>
+    </p-tabPanel>
+    <p-tabPanel header="Balance" [disabled]="!personaDetalleComponent.formvalidado">
+        <app-persona-juridica-estado-financiero (eventoTotalesEstadoResultado)="personaEstadoResultadoComp.obtenerBalanceTotales($event)"></app-persona-juridica-estado-financiero>
+    </p-tabPanel>
+    <p-tabPanel header="Estado Resultado" [disabled]="!personaDetalleComponent.formvalidado">
+        <app-persona-juridica-estado-resultado></app-persona-juridica-estado-resultado>
+    </p-tabPanel>
+    <p-tabPanel header="Referencia comercial" [disabled]="!personaDetalleComponent.formvalidado">
+        <app-persona-ref-comercial></app-persona-ref-comercial>
+    </p-tabPanel>
+    <p-tabPanel header="Comentario" [disabled]="!personaDetalleComponent.formvalidado">
+        <app-persona-comentario></app-persona-comentario>
+    </p-tabPanel>
+</p-tabView>
+
+<valida-listas-negras (registroevent)="registrarVerificacionListasNegras($event)" [componente]="componentehijo"></valida-listas-negras>

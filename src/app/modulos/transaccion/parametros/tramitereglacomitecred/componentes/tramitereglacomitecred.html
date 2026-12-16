@@ -1,0 +1,197 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 mb-1 border border-1">
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-1">
+				<label for="sucinicio" class="f-outputlabel required">Sucursal</label>
+			</div>
+			<div class="col-span-12 md:col-span-1">
+				<input class="!w-full" type="text" pInputText id="sini" name="sini" [(ngModel)]="mcampos.sucinicio" [disabled]="true" />
+			</div>
+			<div class="col-span-12 md:col-span-4">
+				<p-select class="w-full" appendTo="body" id="sucinicio" name="sucinicio" [options]="lsucursales" [(ngModel)]="mfiltros.csucursal" required [disabled]="todasLasSucursales"
+					[filter]="true" filterBy="label"></p-select>
+			</div>
+			<div class="col-span-12 md:col-span-2">
+				<div class="flex flex-col items-center leading-tight">
+					<label for="ingredient1" class="-mt-2">Todos</label>
+					<p-checkbox size="large" inputId="ingredient1" name="alluser" [(ngModel)]="todasLasSucursales" [binary]="true" (onChange)="actualizarTodasSucursales()" />
+				</div>
+			</div>
+		</div>
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+			<div class="col-span-12 md:col-span-2">
+				<label for="ftarea" class="f-outputlabel">Tarea</label>
+			</div>
+			<div class="col-span-12 md:col-span-10">
+				<p-select class="w-full" appendTo="body" name="tipotarea" [options]="ltareasfiltro" [(ngModel)]="mfiltros.pk_ctarea" [filter]="true"></p-select>
+			</div>
+		</div>
+	</form>
+	<div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1">
+		<div class="col-span-12" style="max-height: 500px;">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Reglas comit&eacute; de cr&eacute;dito</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th class="!text-left">Secuencia</th>
+						<th class="!text-left">Tarea</th>
+						<th class="!text-left">Sucursal</th>
+						<th class="!text-left">Tipo arreglo de pagos</th>
+						<th class="!text-left">Monto m&iacute;nimo</th>
+						<th class="!text-left">Monto m&aacute;ximo</th>
+						<th class="!text-left">Grupo</th>
+						<th class="!text-left">Usuario</th>
+						<th width="100" class="!text-left">Acciones</th>
+					</tr>
+					<tr>
+						<th></th>
+						<th></th>
+						<th></th>
+						<th></th>
+						<th></th>
+						<th></th>
+						<th class="!text-left"><input class="!w-full" type="text" pInputText name="fgrupo" [(ngModel)]="mfiltros.cgrupo" mayusculas maxlength="100"
+								(keyup.enter)="ejecutarCons($event)" /></th>
+						<th></th>
+						<th></th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg let-index="rowIndex">
+					<tr>
+						<td width="80" class="!text-left">{{reg.pk.secuencia}}</td>
+						<td class="!text-left">{{reg.mdatos.ntarea}}</td>
+						<td class="!text-left">{{reg.mdatos.nsucursal}}</td>
+						<td class="!text-left">{{reg.mdatos.ntipoarreglopagos}}</td>
+						<td class="!text-left">{{reg.montominimo | number:'1.2-2'}}</td>
+						<td class="!text-left">{{reg.montomaximo | number:'1.2-2'}}</td>
+						<td class="!text-left">{{reg.mdatos.ngrupo}}</td>
+						<td class="!text-left">{{reg.mdatos.npersona}}</td>
+						<td width="100">
+							<div class="f-table-actions">
+								<acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary">
+					<div class="f-acciones-footer" *ngIf="ins">
+						<button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+					</div>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>
+
+
+
+<p-dialog appendTo="body" header="Regla comit&eacute; de cr&eacute;dito" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" [contentStyle]="{'overflow':'visible'}">
+	<form #formDialogoEstatus="ngForm" autocomplete="off">
+		<div class="f-dialogo" style="max-width: 700px">
+			<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="tipotarea" class="f-outputlabel required">Tarea</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<p-select class="w-full" appendTo="body" name="tipotarea" [options]="ltipotarea" [(ngModel)]="registro.pk.ctarea" required [filter]="true" [disabled]="!editable"
+							(onChange)="fijarTipoTarea()"></p-select>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="sucursal" class="f-outputlabel required">Sucursal</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<p-select class="w-full" appendTo="body" name="sucursal" [options]="lsucursal" [(ngModel)]="registro.csucursal" required [filter]="true" [disabled]="!editable"
+							(onChange)="fijarSucursal()"></p-select>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="tipoarreglo" class="f-outputlabel required">Tipo arreglo de pagos</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<p-select class="w-full" appendTo="body" name="tipoarreglo" [options]="larreglopagos" [(ngModel)]="registro.ctipoarreglopagos" required [filter]="true" [disabled]="!editable"
+							(onChange)="fijarTipoArregloPagos()"></p-select>
+					</div>
+				</div>
+
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="montominimo" class="f-outputlabel required">Monto m&iacute;nimo</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<input class="!w-full" type="text" pInputText name="montominimo" [(ngModel)]="registro.montominimo" required numero maxlength="19" [disabled]="!editable" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="montomax" class="f-outputlabel required">Monto m&aacute;ximo</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<input class="!w-full" type="text" pInputText name="montomax" [(ngModel)]="registro.montomaximo" required numero maxlength="19" [disabled]="!editable" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="grupo" class="f-outputlabel required">Grupo</label>
+					</div>
+					<div class="col-span-2 md:col-span-2">
+						<input class="!w-full" name="cgrupo" type="text" pInputText [(ngModel)]="registro.cgrupo" [readOnly]="true" [disabled]="!editable" />
+					</div>
+					<div class="col-span-9 md:col-span-6">
+						<input class="!w-full" type="text" pInputText name="ngrupo" [(ngModel)]="registro.mdatos.ngrupo" [readOnly]="true" />
+					</div>
+					<div class="col-span-1">
+						<button pButton type="button" name="lovgrupos" (click)="mostrarLovGrupos()" icon="pi pi-directions" class="p-button-rounded"></button>
+						<app-lov-bpm-grupos (eventoCliente)=fijarLovGruposSelec($event)></app-lov-bpm-grupos>
+					</div>
+					<!-- <div class="col-span-1">
+						<button pButton type="button" name="enceragrupo" (click)="registro.cgrupo=null;registro.mdatos.ngrupo=null" icon="pi pi-replay"></button>
+					</div> -->
+
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="usuario" class="f-outputlabel required">Usuario</label>
+					</div>
+					<div class="col-span-2 md:col-span-2">
+						<input class="!w-full" name="cusuario" type="text" pInputText [(ngModel)]="registro.cusuario" [readOnly]="true" [disabled]="!editable" />
+					</div>
+					<div class="col-span-9 md:col-span-6">
+						<input class="!w-full" type="text" pInputText name="fusr" [(ngModel)]="registro.mdatos.npersona" [readOnly]="true" [disabled]="!editable" />
+					</div>
+					<div class="col-span-1">
+						<button pButton type="button" name="lovusr" (click)="mostrarLovUsuarios()" icon="pi pi-directions" class="p-button-rounded">
+						</button>
+						<app-lov-usuarios #lovusuario (eventoCliente)="fijarLovUsuariosSelec($event)"></app-lov-usuarios>
+					</div>
+					<!-- <div class="col-span-1">
+						<button pButton type="button" name="encerausuario" (click)="registro.cusuario=null;registro.mdatos.npersona=null" icon="pi pi-replay">
+						</button>
+					</div> -->
+				</div>
+
+
+			</div>
+			<footer>
+				<acciones-dialogo [formAcciones]="formDialogoEstatus" [componente]="componentehijo"></acciones-dialogo>
+			</footer>
+		</div>
+	</form>
+</p-dialog>

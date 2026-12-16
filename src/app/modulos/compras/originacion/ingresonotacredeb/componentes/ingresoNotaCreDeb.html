@@ -1,0 +1,72 @@
+<div class="f-acciones-cabecera grid grid-cols-1">
+    <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+</div>
+
+<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+    <div class="grid grid-cols-12 col-span-12 gap-1 my-4">
+        <div class="col-span-12 md:col-span-1">
+            <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" name="fpk" type="text" pInputText [(ngModel)]="mcampos.ccomprobante" required disabled />
+                <label>Código</label></p-floatlabel>
+        </div>
+        <div class="col-span-12 md:col-span-6">
+            <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="Fnproveedor" [(ngModel)]="mcampos.nproveedor" disabled />
+                <label>Nombre Proveedor</label></p-floatlabel>
+        </div>
+        <div class="col-span-12 md:col-span-1">
+            <button pButton type="button" name="lovactivo" (click)="mostrarLovComprobante()" icon="pi pi-directions" class="p-button-rounded"></button>
+        </div>
+        <app-lov-comprobante-compra (eventoLov)="fijarLovComprobanteSelec($event)"></app-lov-comprobante-compra>
+    </div>
+</form>
+
+<form #formFiltros="ngForm" class="f-filtros grid border border-1">
+    <app-persona-natural></app-persona-natural>
+    <app-persona-detalle></app-persona-detalle>
+    <app-adquisicion-proveedor></app-adquisicion-proveedor>
+
+    <app-informacion-general-proveedor [detalle]="personaDetalleComponent" [adquisicion]="adquisicionProveedorComponent" [comprobante]="comprobante" [ingresocompra]="componentehijo">
+    </app-informacion-general-proveedor>
+
+    <app-comprobante-compra [ingresocompra]="componentehijo"></app-comprobante-compra>
+</form>
+
+
+<p-tabView>
+    <p-tabPanel header="Detalle {{comprobante.registro.mdatos.ntipocomprobante}}">
+        <app-comprobante-detalle [ingresocompra]="componentehijo"></app-comprobante-detalle>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div class="col-span-8">
+                <p-tabView>
+                    <p-tabPanel header="Comprobante de retención">
+                        <app-retencion-consolidado [ingresocompra]="componentehijo"></app-retencion-consolidado>
+                        <app-retencion-detalle></app-retencion-detalle>
+                    </p-tabPanel>
+                </p-tabView>
+            </div>
+
+            <div class="col-span-4">
+                <p-tabView>
+                    <p-tabPanel header="Totales">
+                        <p-dataView #dv [value]="detalle.ltotalimpuestos" layout="grid" emptyMessage="">
+                            <ng-template let-items #grid>
+                                <div class="grid grid-cols-12 gap-1 mb-2" *ngFor="let reg of items">
+                                    <div class="col-span-8 text-right">
+                                        {{reg.nombre}}
+                                    </div>
+                                    <div class="col-span-4 text-right">
+                                        {{reg.valor | number:'1.2-2'}}
+                                    </div>
+                                </div>
+                            </ng-template>
+                        </p-dataView>
+                    </p-tabPanel>
+                </p-tabView>
+            </div>
+        </div>
+    </p-tabPanel>
+
+    <p-tabPanel header="Nota de crédito/débito">
+        <app-nota-credeb [ingresoNota]="componentehijo"></app-nota-credeb>
+    </p-tabPanel>
+</p-tabView>

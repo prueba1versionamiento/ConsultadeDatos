@@ -1,0 +1,34 @@
+<div class="f-acciones-cabecera grid grid-cols-1">
+    <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+</div>
+
+<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-2">
+            <label for="fpkcpersona" class="f-outputlabel required">Persona</label>
+        </div>
+        <div class="col-span-2 md:col-span-1">
+            <input class="!w-full" id="fpkcpersona" name="fpkcpersona" type="text" pInputText [(ngModel)]="mcampos.cpersona" required [readOnly]="true" />
+        </div>
+        <div class="col-span-9 md:col-span-4">
+            <input class="!w-full" type="text" pInputText name="fnpersona" [(ngModel)]="mcampos.npersona" [readOnly]="true" />
+        </div>
+        <div class="col-span-1 md:col-span-3">
+            <button pButton type="button" name="lovpersonas" (click)="mostrarLovPersonas()" icon="pi pi-directions" class="p-button-rounded">
+            </button>
+        </div>
+        <app-lov-personas (eventoCliente)="fijarLovPersonasSelec($event)"></app-lov-personas>
+    </div>
+</form>
+
+<p-tabView>
+    <p-tabPanel header="Información general" [selected]="true">
+        <app-persona-juridica></app-persona-juridica>
+        <app-persona-detalle-jur></app-persona-detalle-jur>
+        <app-emisor></app-emisor>
+        <app-informacion-general-jur [juridica]="personaJuridicaComponent" [detalle]="personaDetalleComponent" [emisor]="emisorComponent"></app-informacion-general-jur>
+    </p-tabPanel>
+    <p-tabPanel header="Calificación Emisor" [disabled]="emisorComponent.registro == null || emisorComponent.registro.esnuevo">
+        <app-emisor-calificacion></app-emisor-calificacion>
+    </p-tabPanel>
+</p-tabView>

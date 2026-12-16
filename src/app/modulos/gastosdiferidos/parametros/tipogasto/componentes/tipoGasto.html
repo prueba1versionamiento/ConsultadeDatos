@@ -1,0 +1,225 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+    </div>
+
+
+    <div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12">
+            <p-treeTable [value]="root" selectionMode="single" [(selection)]="nodoSeleccionado">
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="120">Cod. Clase</th>
+                        <th width="65" class="!text-right">Activo</th>
+                        <th class="!text-left">Nombre</th>
+                        <th width="90" class="!text-right">Nivel</th>
+                        <th width="130">Acciones</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-rowNode let-data="rowData">
+                    <tr [ttSelectableRow]="rowNode">
+                        <td width="120">
+                            <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
+                            {{data.reg.pk.ctipoproducto}}
+                        </td>
+                        <td width="65" class="!text-right">
+                            <p-checkbox size="large" [(ngModel)]="data.reg.activo" [binary]="true" [disabled]="true" [hidden]="data.nombre=='ROOT'"></p-checkbox>
+                        </td>
+                        <td class="!text-left"><span [className]="!data.reg.eshoja? '':''">{{data.nombre}}</span></td>
+                        <td width="90" class="!text-right">{{data.reg.nivel}}</td>
+                        <td width="130" class="!text-right">
+                            <div class="f-table-actions">
+                                <app-acciones-arbol [componente]="componentehijo" [nodo]="rowNode"></app-acciones-arbol>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+            </p-treeTable>
+        </div>
+
+    </div>
+</div>
+
+<app-tipoproducto-gad></app-tipoproducto-gad>
+
+
+<p-dialog appendTo="body" header="Clase de Activo" [(visible)]="mostrarDialogoGenerico" [modal]="true" [style]="{width: '850px'}" [closable]="false">
+    <form #formDialogoProv="ngForm" autocomplete="off">
+        <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="tipoitem" class="f-outputlabel required">Tipo Categoría</label>
+                </div>
+                <div class="col-span-12 md:col-span-9">
+                    <p-selectButton [unselectable]="true" styleClass="!w-full" style="width: 100% !important;" name="tipoitem" [options]="tiposnodo" [(ngModel)]="registro.eshoja"
+                        [disabled]="!editable || !registro.esnuevo">
+                    </p-selectButton>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="nombre" class="f-outputlabel required">Nombre</label>
+                </div>
+                <div class="col-span-12 md:col-span-9">
+                    <input class="!w-full" type="text" pInputText name="nombre" [(ngModel)]="registro.nombre" required mayusculas maxlength="60" [disabled]="!editable" />
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 items-center">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="activo" class="f-outputlabel">Activo?</label>
+                </div>
+                <div class="col-span-12 md:col-span-2">
+                    <p-checkbox size="large" name="activo" [(ngModel)]="registro.activo" [binary]="true" [disabled]="!editable"></p-checkbox>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="descrip" class="f-outputlabel">Descripción</label>
+                </div>
+                <div class="col-span-12 md:col-span-9">
+                    <textarea name="descrip" variant="filled" class="!w-full" pTextarea [rows]="5" [cols]="30" [(ngModel)]="tipoprodgad.registro.descripcion" maxlength="250"
+                        [disabled]="!editable"></textarea>
+                </div>
+            </div>
+
+
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="registro.nivel === 1">
+                <div class="col-span-12">
+                    <div class="title_separator">
+                        <i class="material-icons">adjust</i>
+                        <span>Depreciación</span>
+                    </div>
+                    <hr />
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="mesesvidautil" class="f-outputlabel required">Vida útil (meses)</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-2">
+                        <input class="!w-full" type="text" pInputText name="mesesvidautil" [(ngModel)]="tipoprodgad.registro.mesesvidautil" required entero maxlength="3" [disabled]="!editable" />
+                    </div>
+                </div>
+
+                <!-- <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="frec" class="f-outputlabel required">Frecuencia</label>
+					</div>
+					<div class="col-span-12 md:col-span-4">
+						<p-select class="w-full" appendTo="body"name="frec" [options]="lfrecuencia" [(ngModel)]="tipoprodgad.registro.cfrecuenciadeprec" [disabled]="!editable"
+							[required]="!tipoprodgad.registro.mesesvidautil || tipoprodgad.registro.mesesvidautil>0" [filter]="true" filterBy="label" >
+						</p-select>
+					</div>
+				</div> -->
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="metodo" class="f-outputlabel required">Metodo</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-4">
+                        <p-select class="w-full" appendTo="body" name="metodo" [options]="lmetodosdepreciacion" [(ngModel)]="tipoprodgad.registro.cdetallemetododeprec" [disabled]="!editable"
+                            [required]="!tipoprodgad.registro.mesesvidautil || tipoprodgad.registro.mesesvidautil>0" [filter]="true" filterBy="label"></p-select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="tipofecha" class="f-outputlabel required">Modo fecha</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-4">
+                        <p-select class="w-full" appendTo="body" name="tipofecha" [options]="ltipofechadepreciacion" [(ngModel)]="tipoprodgad.registro.cdetallefechadeprec" [disabled]="!editable"
+                            [required]="!tipoprodgad.registro.mesesvidautil || tipoprodgad.registro.mesesvidautil>0" [filter]="true" filterBy="label">
+                        </p-select>
+                    </div>
+                </div>
+
+            </div>
+
+
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="registro.eshoja">
+                <div class="col-span-12">
+                    <div class="title_separator">
+                        <i class="material-icons">adjust</i>
+                        <span>Cuentas contables</span>
+                    </div>
+                    <hr />
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="ccontable" class="f-outputlabel">Cuenta contable activo</label>
+                    </div>
+                    <div class="col-span-2 md:col-span-2">
+                        <input class="!w-full" name="ccontable" type="text" pInputText [(ngModel)]="tipoprodgad.registro.ccuenta" [required]="tipoprodgad.registro.mesesvidautil > 0"
+                            [readOnly]="true" />
+                    </div>
+                    <div class="col-span-6 md:col-span-6">
+                        <input class="!w-full" name="nccontable" type="text" pInputText [(ngModel)]="tipoprodgad.registro.mdatos.ncuenta" [readOnly]="true" />
+                    </div>
+
+                    <div class="col-span-1 text-right">
+                        <button pButton type="button" name="lovcuenta" (click)="mostrarLovCtaActivo()" icon="pi pi-directions" class="p-button-rounded"></button>
+                        <app-lov-cuentas-contables #ctaActivo (eventoCuentaContable)="fijarLovCtaActivo($event)"></app-lov-cuentas-contables>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="cctadeprec" class="f-outputlabel">Cuenta depreciación</label>
+                    </div>
+                    <div class="col-span-2 md:col-span-2">
+                        <input class="!w-full" name="cctadeprec" type="text" pInputText [(ngModel)]="tipoprodgad.registro.cuentadepreciacion" [required]="tipoprodgad.registro.mesesvidautil > 0"
+                            [readOnly]="true" />
+                    </div>
+                    <div class="col-span-6 md:col-span-6">
+                        <input class="!w-full" name="nctadeprec" type="text" pInputText [(ngModel)]="tipoprodgad.registro.mdatos.ncuentadepreciacion" [readOnly]="true" />
+                    </div>
+
+                    <div class="col-span-1 text-right">
+                        <button pButton type="button" name="lovcuenta" (click)="mostrarLovCtaDepreciacion()" icon="pi pi-directions" class="p-button-rounded"></button>
+                        <app-lov-cuentas-contables #ctaDepreciacion (eventoCuentaContable)="fijarLovCtaDepreciacion($event)">
+                        </app-lov-cuentas-contables>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="cctagastodeprec" class="f-outputlabel">Cuenta gasto depreciación</label>
+                    </div>
+                    <div class="col-span-2 md:col-span-2">
+                        <input class="!w-full" name="cctagastodeprec" type="text" pInputText [(ngModel)]="tipoprodgad.registro.cuentagastodepreciacion"
+                            [required]="tipoprodgad.registro.mesesvidautil > 0" [readOnly]="true" />
+                    </div>
+                    <div class="col-span-6 md:col-span-6">
+                        <input class="!w-full" name="nctagastodeprec" type="text" pInputText [(ngModel)]="tipoprodgad.registro.mdatos.ncuentagastodepreciacion" [readOnly]="true" />
+                    </div>
+
+                    <div class="col-span-1 text-right">
+                        <button pButton type="button" name="lovcuentagas" (click)="mostrarLovCtaGasto()" icon="pi pi-directions" class="p-button-rounded"></button>
+                        <app-lov-cuentas-contables #ctaGasto (eventoCuentaContable)="fijarLovCtaGasto($event)"></app-lov-cuentas-contables>
+                    </div>
+                </div>
+            </div>
+
+
+
+            <div class="col-span-12" *ngIf="registro.nivel === 1">
+                <div class="title_separator">
+                    <i class="material-icons">adjust</i>
+                    <span>Campos</span>
+                </div>
+                <hr />
+            </div>
+            <div class="col-span-12">
+                <app-tipoprod-gad-campo [mostrar]="registro.nivel === 1"></app-tipoprod-gad-campo>
+            </div>
+        </div>
+        <footer>
+            <acciones-dialogo [formAcciones]="formDialogoProv" [componente]="componentehijo"></acciones-dialogo>
+        </footer>
+    </form>
+</p-dialog>

@@ -1,0 +1,84 @@
+<div class="f-datacontent w-1/2 mx-auto">
+    <form #formFiltros="ngForm" class="f-filtros border border-1">
+        <div class="col-span-12">
+            <p-table [value]="lregistros" [scrollable]="true" scrollHeight="350px" dataKey="idreg">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">INFORMACION SOBRE BILLETES FALSOS DETECTADOS</div>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th class="!text-center">Serie y Número (Únicamente en caso de billetes)</th>
+                        <th class="!text-center">Serie Año</th>
+                        <th class="!text-center">Denominación</th>
+                        <th width="100" class="!text-center">Acciones</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td class="60">{{reg.serienumero}}</td>
+                        <td class="60">{{reg.serieanio}}</td>
+                        <td width="60">$ {{reg.denominacion.label}}</td>
+                        <td width="100">
+                            <div class="f-table-actions">
+                                <acciones-reg [mostrarEditar]="false" [componente]="componentehijo" [reg]="reg"></acciones-reg>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="summary">
+                    <div class="f-acciones-footer" *ngIf="ins">
+                        <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+                    </div>
+                </ng-template>
+            </p-table>
+        </div>
+    </form>
+</div>
+<p-dialog appendTo="body" header="Información sobre Billetes Falsos Detectados" [(visible)]="mostrarDialogoBilletes" [modal]="true" position="center" [contentStyle]="{'overflow':'visible'}"
+    styleClass="w-[90%] md:w-[50%]">
+    <form #formDialogoProv="ngForm" autocomplete="off">
+        <div class="f-dialogo">
+            <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="serienumero" class="f-outputlabel required">Serie y Número (Únicamente en caso de billetes)</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-6">
+                        <input class="!w-full" id="serienumero" name="serienumero" type="text" pInputText [(ngModel)]="mcampos.serienumero" [readOnly]="false" mayusculas maxlength="11" />
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="cdenominacion" class="f-outputlabel required">Denominación</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-6">
+                        <p-select class="w-full" name="cdenominacion" [options]="lbilletes" [(ngModel)]="mcampos.cdenominacion" [filter]="true" filterBy="label" appendTo="body"></p-select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="serieanio" class="f-outputlabel required">Serie Año</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-6">
+                        <input class="!w-full" id="serieanio" name="serieanio" type="text" pInputText [(ngModel)]="mcampos.serieanio" [readOnly]="false" mayusculas maxlength="16" />
+                    </div>
+                </div>
+            </div>
+            <footer>
+                <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="cargarBilleteDetalle()" label="Confirmar" class="f-btn f-float-left p-button-warn"></button>
+            </footer>
+        </div>
+    </form>
+    <div class="f-datacontent grid grid-cols-12 gap-1" [style.display]="grabo ? 'block' : 'none'">
+        <div class="grid grid-cols-12 col-span-8 gap-1">
+            <div class="col-span-6 md:col-span-3"> </div>
+            <div class="col-span-6 md:col-span-3">
+                <label class="f-outputlabel-left">Formulario retención especies presuntamente falsas:</label>
+            </div>
+            <div class="col-span-6 md:col-span-1">
+                <app-jasper #fiscal [componente]="componentehijo" [mostrarexcel]="false" metododescargar="descargarReporte">
+                </app-jasper>
+            </div>
+        </div>
+    </div>
+</p-dialog>

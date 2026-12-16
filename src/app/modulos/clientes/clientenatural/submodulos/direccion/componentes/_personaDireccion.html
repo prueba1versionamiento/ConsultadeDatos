@@ -1,0 +1,240 @@
+<div class="f-contenedor-transaccion my-4">
+
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="col-span-12">
+            <p-table [value]="lregistros" [scrollable]="true" scrollHeight="350px" dataKey="idreg">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Direccion Tributaria</div>
+                    <!-- <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta> -->
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="100" class="!text-left">Tipo</th>
+                        <th width="130" class="!text-left">Dirección</th>
+                        <th width="130" class="!text-left">Teléfono fijo</th>
+                        <th width="70" class="!text-center">Dirección tributaria/Facturación</th>
+                        <th width="130" class="!text-left">Identificación tributaria</th>
+                        <th width="130" class="!text-left">País</th>
+                        <th width="100" class="!text-left">Acciones</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td width="100" class="!text-left">{{reg.mdatos.ntipodireccion}} </td>
+                        <td width="130" class="!text-left">{{reg.direccion}}</td>
+                        <td width="130" class="!text-left">{{reg.telefonofijo}}</td>
+                        <td width="70">
+                            <div class="flex justify-center">
+                                <p-checkbox size="large" [(ngModel)]="reg.esdirecciontributaria" [binary]="true" [disabled]="true"></p-checkbox>
+                            </div>
+                        </td>
+                        <td width="130" class="!text-left">{{reg.identificaciontributaria}}</td>
+                        <td width="130" class="!text-left">{{reg.mdatos.npais}}</td>
+                        <td width="100">
+                            <div class="f-table-actions" *ngIf="personadetalle.editable">
+                                <acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="summary">
+                    <div class="f-acciones-footer" *ngIf="ins">
+                        <button type="button" pButton icon="pi pi-plus-circle" (click)="agregarNuevaDireccion()" label="Agregar dirección tributaria" class="f-btn f-float-left p-button-warn w-auto"
+                            [disabled]="!personadetalle.editable"></button>
+                    </div>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>
+
+<app-persona-dir-geo></app-persona-dir-geo>
+
+<p-dialog header="Dirección" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" appendTo="body">
+    <div class="sticky top-0 left-0 w-full z-50 p-2">
+        @for(item of msgserror; track item.id){
+        <p-message [severity]="item.severity" [text]="item.summary" closable class="mb-2"></p-message>
+        }
+    </div>
+    <form #formDialogoDir="ngForm" autocomplete="off">
+        <div class="f-dialogo" style="max-width: 800px">
+            <div class="f-datacontent">
+                <div class="grid grid-cols-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="tipodireccioncdetalle" class="f-outputlabel required">Tipo dirección</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-4">
+                        <p-select class="w-full" appendTo="body" id="tipodireccioncdetalle" name="tipodireccioncdetalle" [options]="ltipodireccion" [(ngModel)]="registro.tipodireccioncdetalle"
+                            required [disabled]="!editable || !mantenercampocritico" (onChange)="registrarEtiqueta(registro, ltipodireccion, 'tipodireccioncdetalle', 'ntipodireccion');"
+                            [filter]="true" filterBy="label">
+                        </p-select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="dirtributaria" class="f-outputlabel">Dirección tributaria/facturación?</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-1">
+                        <p-checkbox size="large" name="dirtributaria" [(ngModel)]="registro.esdirecciontributaria" [binary]="true" [disabled]="!editable"
+                            (onChange)="actualizarDireccionTributaria()"></p-checkbox>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 gap-1 mb-1"
+                    *ngIf="registro.esdirecciontributaria && ((!estaVacio(registro.cpais) && registro.cpais!='EC') || personadetalle.registro.tipoidentificacdetalle!='R')">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="tipoidentificatributariacdet" class="f-outputlabel required">Identificación tributaria</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-4">
+                        <p-select class="w-full" appendTo="body" name="tipoidentificatributariacdet" [options]="ltipoidentificasri" [(ngModel)]="registro.tipoidentificatributariacdet" required
+                            [disabled]="!editable" (onChange)="cambiaTipoIdentificacion()" [filter]="true" filterBy="label">
+                        </p-select>
+                    </div>
+                    <div class="col-span-12 md:col-span-3">
+                        <input class="!w-full" name="idtributaria" type="text" pInputText [(ngModel)]="registro.identificaciontributaria" required [disabled]="!editable" maxlength="20" />
+                    </div>
+
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-2 grid-nogutter pt-0">
+                        <div class="col-span-12 md:col-span-3"></div>
+                        <div class="col-span-12 md:col-span-9">
+                            <small>Para residentes naturales es el RUC o cédula. Para no residentes: naturales(es pasaporte o identificación tributaria), para jurídicos la identificación tributaria
+                                del respectivo país</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="cpaisdir" class="f-outputlabel required">País</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-1">
+                        <input class="!w-full" id="cpaisdir" name="cpaisdir" type="text" pInputText [(ngModel)]="registro.cpais" required [readOnly]="true" />
+                    </div>
+                    <div class="col-span-12 md:col-span-5">
+                        <input class="!w-full" type="text" pInputText id="npaisdir" name="npaisdir" [(ngModel)]="registro.mdatos.npais" [disabled]="true" />
+                    </div>
+                    <div class="col-span-12 md:col-span-3">
+                        <button pButton type="button" id="lovpaisesdir" name="lovpaisesdir" (click)="mostrarLovPaises()" icon="pi pi-directions" class="p-button-rounded"
+                            [disabled]="!editable || !mantenercampocritico">
+                        </button>
+                    </div>
+                    <app-lov-paises (eventoCliente)="fijarLovPaisesSelec($event)"></app-lov-paises>
+                </div>
+
+                <div class="grid grid-cols-12 gap-1 mb-1" *ngIf="registro.cpais=='EC'">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="cprovinciadir" class="f-outputlabel required">Provincia</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-1">
+                        <input class="!w-full" id="cprovinciadir" name="cprovinciadir" type="text" pInputText [(ngModel)]="registro.cpprovincia" [readOnly]="true" />
+                    </div>
+                    <div class="col-span-12 md:col-span-5">
+                        <input class="!w-full" type="text" pInputText id="nprovinciadir" name="nprovinciadir" [(ngModel)]="registro.mdatos.nprovincia" [disabled]="true" />
+                    </div>
+                    <div class="col-span-12 md:col-span-3">
+                        <button pButton type="button" id="lovprovinciasdir" name="lovprovinciasdir" (click)="mostrarLovProvincias()" icon="pi pi-directions" class="p-button-rounded"
+                            [disabled]="!editable || !mantenercampocritico">
+                        </button>
+                    </div>
+                    <app-lov-provincias (eventoCliente)="fijarLovProvinciasSelec($event)"></app-lov-provincias>
+                </div>
+
+                <div class="grid grid-cols-12 gap-1 mb-1" *ngIf="registro.esdirecciontributaria && !estaVacio(registro.cpais) && registro.cpais!='EC'">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="tiporegimenextcdet" class="f-outputlabel required">Tipo de régimen fiscal del exterior </label>
+                    </div>
+                    <div class="col-span-12 md:col-span-6">
+                        <p-select class="w-full" appendTo="body" name="tiporegimenextcdet" [options]="ltiporegimenfiscalexterior" [(ngModel)]="registro.tiporegimenextcdet" required
+                            [disabled]="!editable" (onChange)="cambiaTipoRegimenExterior()" [filter]="true" filterBy="label">
+                        </p-select>
+                        <small>Requerido cuando es residente fiscal en el exterior</small>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 gap-1 mb-1" *ngIf="registro.esdirecciontributaria && !estaVacio(registro.cpais) && registro.cpais!='EC'">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="extconveniodobletributacion" class="f-outputlabel required">Aplica convenio de doble tributación?</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-4">
+                        <p-selectButton name="extconveniodobletributacion" [options]="lafirmacion" [(ngModel)]="registro.extconveniodobletributacion" required optionLabel="label" optionValue="value"
+                            [disabled]="!editable"></p-selectButton>
+                        <small class="grid grid-cols-12 gap-1 mb-1">(cuando es residente fiscal en el exterior)</small>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 gap-1 mb-1" *ngIf="registro.esdirecciontributaria && !estaVacio(registro.cpais) && registro.cpais!='EC'">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="extsujetoaretencion" class="f-outputlabel required">Pago sujeto a retención en aplicación de la norma legal?</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-4">
+                        <p-selectButton name="extsujetoaretencion" [options]="lafirmacion" [(ngModel)]="registro.extsujetoaretencion" required optionLabel="label" optionValue="value"
+                            [disabled]="!editable">
+                        </p-selectButton>
+                        <small *ngIf="!registro.extsujetoaretencion" class="grid grid-cols-12 gap-1 mb-1">Si el pago al exterior aplicando convenios de doble tributación corresponde a un gasto
+                            deducible y sobrepasa
+                            las 20 fracciones básicas desgravadas deberá retenerse el 22%</small>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 gap-1 mb-1" *ngIf="registro.cpais=='EC'">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="ccantondir" class="f-outputlabel required">Cantón</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-1">
+                        <input class="!w-full" id="ccantondir" name="ccantondir" type="text" pInputText [(ngModel)]="registro.ccanton" [readOnly]="true" />
+                    </div>
+                    <div class="col-span-12 md:col-span-5">
+                        <input class="!w-full" type="text" pInputText id="ncantondir" name="ncantondir" [(ngModel)]="registro.mdatos.ncanton" [disabled]="true" />
+                    </div>
+                    <div class="col-span-12 md:col-span-3">
+                        <button pButton type="button" id="lovcantonesdir" name="lovcantonesdir" (click)="mostrarLovCantones()" icon="pi pi-directions" class="p-button-rounded"
+                            [disabled]="!editable || !mantenercampocritico">
+                        </button>
+                    </div>
+                    <app-lov-cantones (eventoCliente)="fijarLovCantonesSelec($event)"></app-lov-cantones>
+                </div>
+
+                <div class="grid grid-cols-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="direccion" class="f-outputlabel required">Dirección</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <textarea variant="filled" class="!w-full" pTextarea name="direccion" [(ngModel)]="registro.direccion" required mayusculas maxlength="2000" rows="4"
+                            [disabled]="!editable || !mantenercampocritico"></textarea>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="telefonofijodir" class="f-outputlabel">Teléfono fijo</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-4">
+                        <input class="!w-full" type="text" pInputText id="telefonofijodir" name="telefonofijodir" [(ngModel)]="registro.telefonofijo" maxlength="15" entero
+                            [disabled]="!editable || !mantenercampocritico" />
+                    </div>
+                    <div class="col-span-12 md:col-span-2">
+                        <label for="extencion" class="f-outputlabel">Extensión</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-2">
+                        <input class="!w-full" type="text" pInputText name="extencion" maxlength="6" entero [(ngModel)]="registro.extencion" [disabled]="!editable || !mantenercampocritico" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="celulardir" class="f-outputlabel">Celular</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-4">
+                        <input class="!w-full" type="text" pInputText id="celulardir" name="celulardir" [(ngModel)]="registro.celular" maxlength="15" minlength="10" entero
+                            [disabled]="!editable || !mantenercampocritico" />
+                    </div>
+                </div>
+
+            </div>
+            <footer>
+                <acciones-dialogo [formAcciones]="formDialogoDir" [componente]="componentehijo" [mostrarConfirmar]="mantenercampocritico"></acciones-dialogo>
+            </footer>
+        </div>
+    </form>
+</p-dialog>

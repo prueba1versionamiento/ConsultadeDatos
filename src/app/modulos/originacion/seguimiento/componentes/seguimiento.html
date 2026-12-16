@@ -1,0 +1,37 @@
+<div class="f-acciones-cabecera col-span-12" id="top">
+    <acciones-cabecera [mostrarGrabar]="false" [componente]="componentehijo"></acciones-cabecera>
+</div>
+
+<div class="mb-3">
+    <app-filtros-planificacion (onFiltroChange)="onChangeFilters()"></app-filtros-planificacion>
+</div>
+
+<p-accordion [multiple]="false" *ngIf="tran === 5 || tran === 11 || tran === 12">
+    <p-accordionTab header="Indicadores" [selected]="true">
+        <app-indicadores></app-indicadores>
+    </p-accordionTab>
+</p-accordion>
+
+<div class="col-span-12" *ngIf="(tran === 11 && appService.crol === '58') || appService.crol === '2'">
+    <app-jasper #reportegeneral [mostrarexcel]="true" [mostrarpdf]="true" [componente]="componentehijo" [formulario]="formFiltros" metododescargar="generateJasperReportExcel"
+        clasealineacion="f-float-right">
+    </app-jasper>
+</div>
+<div class="border border-1 p-3 mt-3">
+    <div class="title_separator_bg w-full text-center p-2 border-round mb-4">LISTA DE RESULTADOS</div>
+    <app-table-planificacion [key]="this.tran" [procesosAgrupados]="procesosAgrupados" [(rowsPagination)]="rowsPagination" [iconRow]="tran === 5 ? 'pi pi-bars' : 'pi pi-pencil'"
+        [(totalRegistros)]="totalRegistros" [showFiltros]="true" (selectedProceso)="mostrarDialogoSegui($event)" (changePageEvent)="cargarProcesos($event)"></app-table-planificacion>
+</div>
+
+<p-dialog appendTo="body" [(visible)]="mostrarDialogoSeguimiento" [closable]="tran === 5 || tran === 11 || tran === 12" [modal]="true" position="center" styleClass="w-[90%] md:w-[70%]"
+    [contentStyle]="{'overflow':'auto'}">
+    <ng-template pTemplate="header">
+        <div class="inline-flex items-center justify-center gap-2 !w-full" *ngIf="tran !== 5 && tran !== 11 && tran !== 12">
+            <button pButton type="button" id="guardarSeguimiento" name="guardarSeguimiento" label="Guardar" (click)="guardarSeguimiento()" icon="pi pi-directions" class="!w-full">
+            </button>
+            <button pButton type="button" id="cancelarSeguimiento" name="cancelarSeguimiento" label="Cancelar" icon="pi pi-plus-circle" (click)="cancelarSeguimiento()" class="p-button-danger !w-full">
+            </button>
+        </div>
+    </ng-template>
+    <app-informacion-planificacion></app-informacion-planificacion>
+</p-dialog>

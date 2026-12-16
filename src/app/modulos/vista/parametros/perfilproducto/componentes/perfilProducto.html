@@ -1,0 +1,111 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-2">
+				<label for="fcproducto" class="f-outputlabel">Producto</label>
+			</div>
+			<div class="col-span-12 md:col-span-1">
+				<input class="!w-full" type="text" pInputText id="fcproducto" name="fcproducto" [(ngModel)]="mfiltros.pk_cproducto" [readOnly]="true" />
+			</div>
+			<div class="col-span-12 md:col-span-4">
+				<p-select class="w-full" appendTo="body" id="fcproducto" name="fcproducto" [options]="lproducto" [(ngModel)]="mfiltros.pk_cproducto" (onChange)="filtrarTipoProducto($event.value)"
+					required [filter]="true" filterBy="label">
+				</p-select>
+			</div>
+		</div>
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-2">
+				<label for="fctipoproducto" class="f-outputlabel">Tipo Producto</label>
+			</div>
+			<div class="col-span-12 md:col-span-1">
+				<input class="!w-full" type="text" pInputText id="fctipoproducto" name="fctipoproducto" [(ngModel)]="mfiltros.pk_ctipoproducto" [readOnly]="true" />
+			</div>
+			<div class="col-span-12 md:col-span-4">
+				<p-select class="w-full" appendTo="body" id="fctipoproducto" name="fctipoproducto" [options]="ltipoproducto" [(ngModel)]="mfiltros.pk_ctipoproducto" (onChange)="consultar()" required
+					[filter]="true" filterBy="label"></p-select>
+			</div>
+		</div>
+	</form>
+
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="350px" dataKey="idreg">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Tasas por rubro</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="200" class="!text-left">Rubro</th>
+						<th width="80" class="!text-left">Cuenta contable</th>
+						<th width="150" class="!text-left">Nombre cuenta</th>
+						<th width="100" class="!text-center">Acciones</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td width="200" class="!text-left">{{reg.mdatos.nomSaldo}}</td>
+						<td width="80" class="!text-left">{{reg.codigocontable}}</td>
+						<td width="150" class="!text-left">{{reg.mdatos.ncuenta}}</td>
+						<td width="100" class="!text-center">
+							<div class="f-table-actions">
+								<acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary">
+					<div class="f-acciones-footer" *ngIf="ins">
+						<button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+					</div>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>
+
+
+
+<p-dialog appendTo="body" header="Perfil producto" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" [contentStyle]="{'overflow':'visible'}">
+	<form #formDialogo="ngForm" autocomplete="off">
+		<div class="f-dialogo" style="max-width: 700px">
+			<div class="f-datacontent grid grid-cols-12 gap-1 mb-1 items-center">
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-2">
+						<label for="csaldo" class="f-outputlabel required">Rubro</label>
+					</div>
+					<div class="col-span-12 md:col-span-2">
+						<input class="!w-full" type="text" pInputText name="csaldo" [(ngModel)]="registro.pk.csaldo" [readOnly]="true" required />
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<p-select class="w-full" appendTo="body" name="ncsaldo" [options]="lsaldo" [(ngModel)]="registro.pk.csaldo" required [filter]="true" filterBy="label"></p-select>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 items-center">
+					<div class="col-span-12 md:col-span-2">
+						<label for="ccontable" class="f-outputlabel">Cuenta contable</label>
+					</div>
+					<div class="col-span-2 md:col-span-2">
+						<input class="!w-full" name="ccontable" type="text" pInputText [(ngModel)]="registro.codigocontable" [required]="true" [readOnly]="true" />
+					</div>
+					<div class="col-span-6 md:col-span-7">
+						<input class="!w-full" name="nccontable" type="text" pInputText [(ngModel)]="registro.mdatos.ncuenta" [readOnly]="true" />
+					</div>
+
+					<div class="col-span-1 text-right">
+						<button pButton type="button" name="lovcuenta" (click)="mostrarLovCta()" icon="pi pi-directions" class="p-button-rounded"></button>
+						<app-lov-cuentas-contables (eventoCuentaContable)="fijarLovCta($event)"></app-lov-cuentas-contables>
+					</div>
+				</div>
+			</div>
+			<footer>
+				<acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo"></acciones-dialogo>
+			</footer>
+		</div>
+	</form>
+</p-dialog>

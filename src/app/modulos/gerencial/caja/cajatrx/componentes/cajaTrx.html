@@ -1,0 +1,95 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+    </div>
+
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+        <div class="col-span-8">
+            <div class="col-span-12 md:col-span-2">
+                <label for="fcagencia" class="f-outputlabel required">Agencia</label>
+            </div>
+            <div class="col-span-2 md:col-span-4">
+                <input class="!w-full" name="fcsucursal" type="text" pInputText [(ngModel)]="mcampos.nsucursal" required [readOnly]="true" />
+            </div>
+            <div class="col-span-9 md:col-span-4">
+                <input class="!w-full" type="text" pInputText name="fcagencia" [(ngModel)]="mcampos.nagencia" [readOnly]="true" />
+            </div>
+            <div class="col-span-1">
+                <button pButton type="button" (click)="mostrarLovAgencia()" class="f-float-right" icon="pi pi-directions" class="p-button-rounded">
+                </button>
+            </div>
+            <app-lov-agencias (eventoLov)="fijarLovAgencias($event)"></app-lov-agencias>
+        </div>
+
+        <div class="col-span-8">
+            <div class="col-span-12 md:col-span-2">
+                <label for="ffini" class="f-outputlabel">Fecha inicial</label>
+            </div>
+            <div class="col-span-12 md:col-span-3">
+                <p-datepicker appendTo="body" name="ffini" [(ngModel)]="mfiltrosigual.fini" required [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+                    [yearRange]="anioactual-100+':'+anioactual" [dateFormat]="formatofecha" showButtonBar="true"></p-datepicker>
+            </div>
+
+            <div class="col-span-12 md:col-span-2">
+                <label for="fffin" class="f-outputlabel">Fecha Fin</label>
+            </div>
+            <div class="col-span-12 md:col-span-3">
+                <p-datepicker appendTo="body" name="fffin" [(ngModel)]="mfiltrosigual.ffin" required [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+                    [yearRange]="anioactual-100+':'+anioactual" [dateFormat]="formatofecha" showButtonBar="true"></p-datepicker>
+            </div>
+        </div>
+
+        <div class="col-span-8">
+            <div class="col-span-12 md:col-span-2">
+                <label for="fpkcusuario" class="f-outputlabel">Usuario</label>
+            </div>
+            <div class="col-span-4 md:col-span-3">
+                <input class="!w-full" type="text" pInputText name="fpkcusuario" [(ngModel)]="mfiltrosigual.cusuario" [readOnly]="true" />
+            </div>
+            <div class="col-span-8 md:col-span-5">
+                <input class="!w-full" type="text" pInputText name="fpkcusuario" [(ngModel)]="mcampos.npersona" [readOnly]="true" />
+            </div>
+            <div class="col-span-1">
+                <button pButton type="button" (click)="mostrarLovUsuarios()" icon="pi pi-directions" class="p-button-rounded f-float-right">
+                </button>
+            </div>
+            <app-lov-usuarios (eventoCliente)="fijarLovUsuariosSelec($event)"></app-lov-usuarios>
+        </div>
+
+        <div class="col-span-4">
+            <button type="button" class="w-full" pButton icon="pi pi-search" (click)="consultaAgenciaUsuario()" class="f-btn f-float-right" label="Consultar">
+            </button>
+        </div>
+    </form>
+
+    <div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12">
+            <p-chart type="bar" [data]="dataAgenciaUsuario" [options]="optionsAgenciaUsuario" height="300"></p-chart>
+        </div>
+
+
+        <div class="col-span-12" style="max-height: 300px;">
+            <p-table [value]="lagenciausuario" [scrollable]="true" scrollHeight="475px">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Consolidado de Transacciones</div>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th class="!text-left">Transacción</th>
+                        <th width="90" class="!text-right">Monto</th>
+                        <th width="80" class="!text-right">Cantidad</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td>{{reg.ntran}}</td>
+                        <td width="90" class="!text-right">{{reg.monto | number:'1.2-2'}}</td>
+                        <td width="80" class="!text-right">{{reg.cant}}</td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="summary">
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>

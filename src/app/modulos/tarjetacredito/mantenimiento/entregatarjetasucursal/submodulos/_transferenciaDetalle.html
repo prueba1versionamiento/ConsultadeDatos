@@ -1,0 +1,38 @@
+<div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1">
+    <div class="grid grid-cols-12 col-span-12 md:col-span-6 md:col-start-4 gap-1">
+        <div class="col-span-12">
+            <p-table [value]="lregistros" [scrollable]="true" scrollHeight="500px">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Tarjetas que se entregan al usuario: {{nusuario}}</div>
+                </ng-template>
+
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="150" class="p-text-left">Código</th>
+                        <th width="150" class="p-text-left">Nombre tarjeta</th>
+                        <th class="p-text-right">Número Tarjeta</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td width="150" class="p-text-left">{{reg.pk?.coperacion}}</td>
+                        <td width="150" class="p-text-left">{{reg.mdatos.nombretarjeta}}</td>
+                        <td class="p-text-right">{{reg.mdatos.numerotarjeta | ofuscarTarjeta: '4-11'}}</td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="footer">
+                    <tr>
+                        <td colspan="2" class="p-text-right">Total: </td>
+                        <td class="p-text-right">
+                            <p-inputgroup>
+                                <label for="pk" class="f-outputtext">{{ lregistros.length }}</label>
+                            </p-inputgroup>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="summary">
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>

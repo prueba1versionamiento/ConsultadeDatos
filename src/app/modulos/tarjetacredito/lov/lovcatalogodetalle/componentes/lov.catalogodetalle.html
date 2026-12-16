@@ -1,0 +1,62 @@
+<p-dialog appendTo="body" header="Lista de Catalogos" [(visible)]="displayLov" [style]="{width: '600px'}" [draggable]="false" position="top" (onShow)="activarfocus()">
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <app-alert-dialog></app-alert-dialog>
+    </div>
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="col-span-12 ">
+            <p-table [value]="lregistros" [scrollable]="true" selectionMode="single" (onRowSelect)="seleccionaRegistro($event)" dataKey="idreg" scrollHeight="475px">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Catalogo Tarjeta</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="40" class="p-text-left" pSortableColumn="pk.ccatalogodetalle">
+                            Cod. CatalogoDetalle
+                            <p-sortIcon field="pk.ccatalogodetalle"></p-sortIcon>
+                        </th>
+                        <th width="40" class="p-text-left" pSortableColumn="pk.ccatalogo">
+                            Cod. Catalogo
+                            <p-sortIcon field="pk.ccatalogo"></p-sortIcon>
+                        </th>
+                        <th width="30" class="p-text-left">Nombre</th>
+                        <th width="200" class="p-text-left">Observacion</th>
+                        <th width="70" class="p-text-left">Estado</th>
+                    </tr>
+                    <tr>
+                        <th width="100" class="!text-right">
+                            <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="ccatalogodetalle" placeholder="Filtro"
+                                    [(ngModel)]="mfiltros.pk_ccatalogodetalle" [autofocus]="activefocus" maxlength="64" (keyup.enter)="consultar()" /></p-floatlabel>
+                        </th>
+                        <th width="100" class="!text-right">
+                            <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="ccatalogo" placeholder="Filtro"
+                                    [(ngModel)]="mfiltros.pk_ccatalogo" maxlength="64" (keyup.enter)="consultar()" /></p-floatlabel>
+                        </th>
+                        <th width="100" class="!text-right">
+                            <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="nombre" placeholder="Filtro" [(ngModel)]="mfiltros.nombre"
+                                    maxlength="64" (keyup.enter)="consultar()" /></p-floatlabel>
+                        </th>
+                        <th colspan="3"></th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr [pSelectableRow]="reg">
+                        <td width="40" class="p-text-left">
+                            {{reg.pk.ccatalogodetalle}}
+                        </td>
+                        <td width="40" class="p-text-left">
+                            {{reg.pk.ccatalogo}}
+                        </td>
+                        <td width="30" class="p-text-left">{{reg.nombre}}</td>
+                        <td width="200" class="p-text-left">
+                            {{reg.observacion}}
+                        </td>
+                        <td width="70" class="p-text-left">
+                            {{reg.estado? 'Activo':'Inactivo'}}
+                        </td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</p-dialog>

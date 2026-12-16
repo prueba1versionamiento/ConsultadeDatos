@@ -1,0 +1,45 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+	</div>
+
+
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-1 md:col-span-1 "></div>
+
+			<div class="grid grid-cols-12 col-span-10 gap-1">
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-1"></div>
+					<div class="col-span-12 md:col-span-3">
+						<label for="fdesde" class="f-outputlabel-left">FECHA ANTERIOR</label>
+					</div>
+					<div class="col-span-12 md:col-span-3">
+						<label for="fhasta" class="f-outputlabel-left">FECHA ACTUAL</label>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-1"></div>
+					<div class="col-span-1 md:col-span-3">
+						<p-datepicker id="fdesde" name="fdesde" [(ngModel)]="mcampos.fdesde" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+							[yearRange]="anioactual-100+':'+anioactual" [dateFormat]="formatofecha" required  appendTo="body"></p-datepicker>
+					</div>
+					<div class="col-span-1 md:col-span-3">
+						<p-datepicker id="fhasta" name="fhasta" [(ngModel)]="mcampos.fhasta" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+							[yearRange]="anioactual-100+':'+anioactual" [dateFormat]="formatofecha" required [minDate]="mcampos.fdesde"  appendTo="body"></p-datepicker>
+					</div>
+				</div>
+
+			</div>
+		</div>
+
+	</form>
+
+	<div class="f-datacontent grid col-span-12 justify-center">
+		<div class="col-span-4">
+			<app-jasper [componente]="componentehijo" [formulario]="formFiltros" clasealineacion="!text-center"></app-jasper>
+		</div>
+	</div>
+</div>

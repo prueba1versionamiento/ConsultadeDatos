@@ -1,0 +1,45 @@
+<div class="f-contenedor-transaccion grid grid-cols-12">
+    <div class="f-contenedor-transaccion grid grid-cols-12 col-span-12 md:col-span-10 md:col-start-2">
+
+        <div class="f-acciones-cabecera col-span-12">
+            <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+        </div>
+
+        <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 col-span-12 gap-1 border border-1" autocomplete="off">
+            <app-lov-oper-vista (eventoOperVista)="fijarLovOperacionVistaSelec($event)" [componentePadre]="componentehijo" class="col-span-12 my-4"></app-lov-oper-vista>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-6 lg:col-span-2">
+                    <label for="condicionoperativa" class="f-outputlabel required">Condicion Operativa</label>
+                </div>
+                <div class="col-span-12 md:col-span-6 lg:col-span-5">
+                    <p-select class="w-full" appendTo="body" name="condicionoperativa" [options]="lcondicionoperativa" [(ngModel)]="mcampos.condicionoperativa" [disabled]="false" required
+                        [filter]="true" filterBy="label" (onChange)="consultarConcepto()">
+                    </p-select>
+                </div>
+            </div>
+
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-6 lg:col-span-2">
+                    <label for="conceptocondicionoperativa" class="f-outputlabel required">Concepto</label>
+                </div>
+                <div class="col-span-12 md:col-span-6 lg:col-span-5">
+                    <p-select class="w-full" appendTo="body" name="conceptocondicionoperativa" [options]="lcconceptocondicionoperativa" [(ngModel)]="mcampos.conceptocondicionoperativa"
+                        [disabled]="false" [filter]="true" required filterBy="label">
+                    </p-select>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-2">
+                    <label for="comentper" class="f-outputlabel">Comentario</label>
+                </div>
+                <div class="col-span-12 md:col-span-10">
+                    <textarea variant="filled" class="!w-full" pTextarea name="comentper" [(ngModel)]="mcampos.comentario" rows="4" mayusculas maxlength="1200" [disabled]="!editable"
+                        required> </textarea>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

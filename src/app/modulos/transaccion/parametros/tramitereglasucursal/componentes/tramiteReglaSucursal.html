@@ -1,0 +1,130 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="500px" dataKey="idreg">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Reglas Sucursal</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th class="!text-left">Nº</th>
+						<th class="!text-left">Tarea</th>
+						<th class="!text-left">Sucursal</th>
+						<th class="!text-left">Grupo</th>
+						<th class="!text-left">Usuario</th>
+						<th width="100" class="!text-left">Acciones</th>
+					</tr>
+					<!-- 		<tr>
+						<th class="!text-right"><input class="!w-full" type="text" pInputText  name="fcestado" [(ngModel)]="mfiltros.pk" mayusculas maxlength="3" autofoco (keyup.enter)="ejecutarCons($event)" /></th>
+						<th class="!text-left"><input class="!w-full" type="text" pInputText  name="fnombre" [(ngModel)]="mfiltros.nombre" mayusculas maxlength="60" (keyup.enter)="ejecutarCons($event)" /></th>
+						<th></th>
+						<th></th>
+					</tr> -->
+				</ng-template>
+				<ng-template pTemplate="body" let-reg let-index="rowIndex">
+					<tr>
+						<td width="80" class="!text-left">{{index + 1}}</td>
+						<td class="!text-left">{{reg.mdatos.ntarea}}</td>
+						<td class="!text-left">{{reg.mdatos.nsucursal}}</td>
+						<td class="!text-left">{{reg.mdatos.ngrupo}}</td>
+						<td class="!text-left">{{reg.mdatos.npersona}}</td>
+						<td width="100">
+							<div class="f-table-actions">
+								<acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary">
+					<div class="f-acciones-footer" *ngIf="ins">
+						<button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+					</div>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>
+
+
+
+<p-dialog appendTo="body" header="Regla Sucursal" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" [contentStyle]="{'overflow':'visible'}">
+	<form #formDialogoEstatus="ngForm" autocomplete="off">
+		<div class="f-dialogo" style="max-width: 700px">
+			<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="tipotarea" class="f-outputlabel required">Tarea</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<p-select class="w-full" appendTo="body" name="tipotarea" [options]="ltipotarea" [(ngModel)]="registro.pk.ctarea" required [filter]="true" [disabled]="!editable"
+							(onChange)="fijarTipoTarea()"></p-select>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="sucursal" class="f-outputlabel required">Sucursal</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<p-select class="w-full" appendTo="body" name="sucursal" [options]="lsucursal" [(ngModel)]="registro.pk.csucursal" required [filter]="true" [disabled]="!editable"
+							(onChange)="fijarSucursal()"></p-select>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="grupo" class="f-outputlabel required">Grupo</label>
+					</div>
+					<div class="col-span-2 md:col-span-2">
+						<input class="!w-full" name="cgrupo" type="text" pInputText [(ngModel)]="registro.cgrupo" [readOnly]="true" [disabled]="!editable" />
+					</div>
+					<div class="col-span-9 md:col-span-6">
+						<input class="!w-full" type="text" pInputText name="ngrupo" [(ngModel)]="registro.mdatos.ngrupo" [readOnly]="true" />
+					</div>
+					<div class="col-span-1">
+						<button pButton type="button" name="lovgrupos" (click)="mostrarLovGrupos()" icon="pi pi-directions" class="p-button-rounded"></button>
+						<app-lov-bpm-grupos (eventoCliente)=fijarLovGruposSelec($event)></app-lov-bpm-grupos>
+					</div>
+					<!-- <div class="col-span-1">
+						<button pButton type="button" name="enceragrupo" (click)="registro.cgrupo=null;registro.mdatos.ngrupo=null" icon="pi pi-replay"></button>
+					</div> -->
+
+
+					<!-- <div class="col-span-12 md:col-span-8">
+						<input class="!w-full" type="text" pInputText name="grupo" [(ngModel)]="registro.cgrupo" required entero maxlength="3" [disabled]="!editable" />
+					</div> -->
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="usuario" class="f-outputlabel required">Usuario</label>
+					</div>
+					<div class="col-span-2 md:col-span-2">
+						<input class="!w-full" name="cusuario" type="text" pInputText [(ngModel)]="registro.cusuario" [readOnly]="true" [disabled]="!editable" />
+					</div>
+					<div class="col-span-9 md:col-span-6">
+						<input class="!w-full" type="text" pInputText name="fusr" [(ngModel)]="registro.mdatos.npersona" [readOnly]="true" [disabled]="!editable" />
+					</div>
+					<div class="col-span-1">
+						<button pButton type="button" name="lovusr" (click)="mostrarLovUsuarios()" icon="pi pi-directions" class="p-button-rounded">
+						</button>
+						<app-lov-usuarios #lovusuario (eventoCliente)="fijarLovUsuariosSelec($event)"></app-lov-usuarios>
+					</div>
+					<!-- <div class="col-span-1">
+						<button pButton type="button" name="encerausuario" (click)="registro.cusuario=null;registro.mdatos.npersona=null" icon="pi pi-replay">
+						</button>
+					</div> -->
+				</div>
+
+			</div>
+			<footer>
+				<acciones-dialogo [formAcciones]="formDialogoEstatus" [componente]="componentehijo"></acciones-dialogo>
+			</footer>
+		</div>
+	</form>
+</p-dialog>

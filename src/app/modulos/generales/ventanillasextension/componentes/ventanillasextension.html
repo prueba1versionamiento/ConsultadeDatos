@@ -1,0 +1,174 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+    </div>
+
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 col-span-12 gap-1 border border-1">
+        <div class="col-span-12 md:col-span-6">
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-2">
+                    <label for="filtersucursal" class="f-outputlabel">Sucursal: </label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <p-select class="w-full" appendTo="body" name="filtersucursal" [options]="lsucursales" [(ngModel)]="mcampos.csucursal" [filter]="true" [disabled]="!editable"
+                        (onChange)="cambiarSucursalFiltro($event)" filterBy="label"></p-select>
+                </div>
+                <div class="col-span-12 md:col-span-2"></div>
+            </div>
+
+            <div class=" grid grid-cols-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-2">
+                    <label for="filtroagencia" class="f-outputlabel">Agencia: </label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <p-select class="w-full" appendTo="body" name="filtroagencia" [options]="lagenciasFilto" [(ngModel)]="mcampos.cagencia" [filter]="true" [disabled]="!editable"
+                        filterBy="label"></p-select>
+                </div>
+            </div>
+
+        </div>
+    </form>
+
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="col-span-12">
+            <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Ventanillas de extensión</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th class="!text-right" width="60">Código</th>
+                        <th class="!text-left" width="150">Sucursal</th>
+                        <th class="!text-left" width="150">Agencia</th>
+                        <th class="!text-left" width="200">Nombre</th>
+                        <th class="!text-left" width="200">Responsable Agencia</th>
+                        <th class="!text-center" width="100">Acciones</th>
+                    </tr>
+                    <tr class="f-filtros-tbl">
+                        <th width="60" class="!text-right">
+                            <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="cventanillaextension" placeholder="Filtro"
+                                    [(ngModel)]="mcampos.cventanillaextension" entero maxlength="4" autofoco (keyup.enter)="consultar()" /></p-floatlabel>
+                        </th>
+                        <th width="150"></th>
+                        <th width="150"></th>
+                        <th width="200"></th>
+                        <th width="200"></th>
+                        <th width="100"></th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td class="!text-right" width="60">{{reg.pk.cventanillaextension}}</td>
+                        <td class="!text-left" width="150">{{reg.mdatos.nsucursal}}</td>
+                        <td class="!text-left" width="150">{{reg.mdatos.nagencia}}</td>
+                        <td class="!text-left" width="200">{{reg.nombre}}</td>
+                        <td class="!text-left" width="200">{{reg.mdatos.nresponsable}} </td>
+                        <td class="!text-center" width="100">
+                            <div class="f-table-actions">
+                                <acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="summary">
+                    <div class="f-acciones-footer" *ngIf="ins">
+                        <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+                    </div>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>
+
+
+
+<p-dialog appendTo="body" header="Ventanillas de extensión" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" [style]="{width: '40vw'}">
+    <div class="col-span-12">
+        <app-alert-dialog></app-alert-dialog>
+    </div>
+    <form #formDialogo="ngForm" autocomplete="off">
+        <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="pk" class="f-outputlabel required">Código</label>
+                </div>
+                <div class="col-span-12 md:col-span-9">
+                    <input class="!w-full" type="text" pInputText name="pk" [(ngModel)]="registro.pk.cventanillaextension" required entero maxlength="4" [disabled]="!editable || !registro.esnuevo" />
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="csucursal" class="f-outputlabel required">Sucursal:</label>
+                </div>
+                <div class="col-span-12 md:col-span-9">
+                    <p-select class="w-full" appendTo="body" name="csucursal" [options]="lsucursales" [(ngModel)]="registro.pk.csucursal" [disabled]="!editable && !registro.esnuevo" required
+                        [filter]="true" filterBy="label" (onChange)="cambiarSucursal($event)"></p-select>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="cagencia" class="f-outputlabel required">Agencia:</label>
+                </div>
+                <div class="col-span-12 md:col-span-9">
+                    <p-select class="w-full" appendTo="body" name="cagencia" [options]="lagencias" [(ngModel)]="registro.pk.cagencia" [disabled]="!editable && !registro.esnuevo" required
+                        [filter]="true" filterBy="label" (onChange)="cambiarNombreAgencia($event)"></p-select>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="nombre" class="f-outputlabel required">Nombre</label>
+                </div>
+                <div class="col-span-12 md:col-span-9">
+                    <input class="!w-full" type="text" pInputText name="nombre" [(ngModel)]="registro.nombre" required mayusculas maxlength="60" [disabled]="!editable" />
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="fpkcpersona" class="f-outputlabel required">Responsable de agencia</label>
+                </div>
+                <div class="col-span-2 md:col-span-3">
+                    <input class="!w-full" name="fpkcpersona" type="text" pInputText [(ngModel)]="registro.cpersonajefe" required [readOnly]="true" />
+                </div>
+                <div class="col-span-9 md:col-span-5">
+                    <input class="!w-full" type="text" pInputText name="fnpersona" [(ngModel)]="registro.mdatos.nresponsable" [readOnly]="true" />
+                </div>
+                <div class="col-span-1 md:col-span-1">
+                    <button pButton type="button" name="lovpersonas" (click)="mostrarLovPersonas()" icon="pi pi-directions" class="p-button-rounded" autofoco>
+                    </button>
+                </div>
+            </div>
+
+            <app-lov-personas (eventoCliente)="fijarLovPersonasSelec($event)"></app-lov-personas>
+
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="fpkcpersonagestor" class="f-outputlabel required">Gestor Operativo</label>
+                </div>
+                <div class="col-span-2 md:col-span-3">
+                    <input class="!w-full" name="fpkcpersonagestor" type="text" pInputText [(ngModel)]="registro.cpersonagestor" required [readOnly]="true" />
+                </div>
+                <div class="col-span-9 md:col-span-5">
+                    <input class="!w-full" type="text" pInputText name="fnpersonagestor" [(ngModel)]="registro.mdatos.npersonagestor" [readOnly]="true" />
+                </div>
+                <div class="col-span-1 md:col-span-1">
+                    <button pButton type="button" name="lovpersonasgestor" (click)="mostrarLovPersonasGestor()" icon="pi pi-directions" class="p-button-rounded" autofoco>
+                    </button>
+                </div>
+            </div>
+
+            <app-lov-personas #gestoroperativo (eventoCliente)="fijarLovPersonasSelecGestor($event)"></app-lov-personas>
+
+
+
+        </div>
+        <footer>
+            <acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo"></acciones-dialogo>
+        </footer>
+    </form>
+</p-dialog>

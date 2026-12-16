@@ -1,0 +1,104 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+	</div>
+
+	<div class="grid grid-cols-12 col-span-12">
+		<div class="col-span-12 md:col-span-8 md:col-start-3">
+			<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-8">
+					<div class="col-span-12 md:col-span-3">
+						<label for="ftrabajo" class="f-outputlabel">Fecha de proceso</label>
+					</div>
+					<div class="col-span-12 md:col-span-4">
+						<p-datepicker  appendTo="body" name="ftrabajo" [(ngModel)]="fproceso" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+							[yearRange]="anioactual-100+':'+anioactual" [dateFormat]="formatofecha" showButtonBar="true"></p-datepicker>
+					</div>
+				</div>
+			</form>
+
+			<div class="grid">
+				<div class="col-span-12">
+					<acciones-consulta [componente]="componentehijo" [anterior]="false" [siguiente]="false"></acciones-consulta>
+				</div>
+			</div>
+
+
+			<p-tabView (activeIndexChange)="onTabChange($event)">
+				<p-tabPanel header="CAJEROS" [selected]="atmtab">
+
+					<div class="col-span-12 lg:col-span-12">
+						<div class="card height-100">
+							<p-table [value]="listaAtm" [paginator]="true" [rows]="15" [scrollable]="true" scrollHeight="475px" dataKey="idreg" selectionMode="single"
+								(onRowSelect)="seleccionaRegistro($event)" [(selection)]="selected">
+								<ng-template pTemplate="caption">
+									<div class="text-lg font-bold">LOG DE LOS ATM</div>
+								</ng-template>
+								<ng-template pTemplate="header">
+									<tr>
+										<th width="50" class="!text-right">Nombre</th>
+										<th width="20" class="!text-right">Secuencia</th>
+										<th width="100" class="!text-right">Fecha inicio</th>
+										<th width="100" class="!text-right">Fecha Fin</th>
+										<th width="50" class="!text-left">Estado</th>
+										<th width="50" class="!text-left">Monto</th>
+										<th width="40" class="!text-right">Total</th>
+										<th width="40" class="!text-right">Ejecutados</th>
+										<th width="40" class="!text-right">Error</th>
+										<th width="50" class="!text-right">Mensaje </th>
+									</tr>
+								</ng-template>
+								<ng-template pTemplate="body" let-atm>
+									<tr [pSelectableRow]="atm">
+										<td width="50" class="!text-right">{{atm.pk.cdispositivo}} </td>
+										<td width="20" class="!text-right">{{atm.pk.csecuencia}}</td>
+										<td width="100" class="!text-right">{{atm.fechainicio}} </td>
+										<td width="100" class="!text-right">{{atm.fechafin }}</td>
+										<td width="50" class="!text-left">{{atm.estado }}</td>
+										<td width="50" class="!text-left">{{atm.montoprocesado }}</td>
+										<td width="40" class="!text-right">{{atm.totalregistros }}</td>
+										<td width="40" class="!text-right">{{atm.registrosprocesados }}</td>
+										<td width="40" class="!text-right">{{atm.totalregistros - atm.registrosprocesados }}</td>
+										<td width="50" class="!text-right">{{atm.mensajeproceso}} </td>
+									</tr>
+								</ng-template>
+							</p-table>
+						</div>
+					</div>
+
+				</p-tabPanel>
+				<p-tabPanel header="DETALLE TRANSACCIONES" [selected]="atmdetalle">
+
+					<div class="col-span-12 lg:col-span-12">
+						<div class="card height-100">
+							<p-table [value]="listaDetalleAtm" [paginator]="true" [rows]="20" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+								<ng-template pTemplate="caption">
+									<div class="text-lg font-bold">REGISTROS PROCESADOS DE {{atmseleccionado.pk.cdispositivo}} FECHA ENTRE {{atmseleccionado.fechainicio}} -
+										{{atmseleccionado.fechafin}}
+									</div>
+								</ng-template>
+								<ng-template pTemplate="header">
+									<tr>
+										<th width="100" class="!text-right">Fecha</th>
+										<th width="100" class="!text-right">Hora</th>
+										<th width="100" class="!text-right">Monto</th>
+
+									</tr>
+								</ng-template>
+								<ng-template pTemplate="body" let-atm>
+									<tr>
+
+										<td width="100" class="!text-right">{{atm.de_local_date}}</td>
+										<td width="100" class="!text-right">{{atm.de_local_time}}</td>
+										<td width="100" class="!text-right">{{atm.de004_tran_amount}}</td>
+									</tr>
+								</ng-template>
+							</p-table>
+						</div>
+					</div>
+				</p-tabPanel>
+
+			</p-tabView>
+		</div>
+	</div>
+</div>

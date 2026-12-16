@@ -1,0 +1,85 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+    </div>
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+        <div class="col-span-12 md:col-span-8">
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <span for="fcorte">Fecha corte:</span>
+                </div>
+                <div class="col-span-12 md:col-span-1">
+                    <p-radiobutton size="large" name="ffiltros" value="fcorte" [(ngModel)]="radioButtonval" inputId="fcorte"></p-radiobutton>
+                </div>
+                <div class="col-span-12 md:col-span-2" *ngIf="radioButtonval==='fcorte'">
+                    <label for="fdesde" class="f-outputlabel required">Desde:</label>
+                </div>
+                <div class="col-span-12 md:col-span-2" *ngIf="radioButtonval==='fcorte'">
+                    <p-datepicker name="fdesde" [(ngModel)]="mfiltros.finicio" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual"
+                        [dateFormat]="formatofecha" showButtonBar="true"></p-datepicker>
+                </div>
+
+                <div class="col-span-12 md:col-span-2" *ngIf="radioButtonval==='fcorte'">
+                    <label for="ffin" class="f-outputlabel required">Hasta:</label>
+                </div>
+                <div class="col-span-12 md:col-span-2" *ngIf="radioButtonval==='fcorte'">
+                    <p-datepicker name="ffin" [(ngModel)]="mfiltros.ffin" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual"
+                        [dateFormat]="formatofecha" [maxDate]="maxDateValue" showButtonBar="true"></p-datepicker>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <span for="fpro">Fecha programada para envio:</span>
+                </div>
+                <div class="col-span-12 md:col-span-1">
+                    <p-radiobutton size="large" name="ffiltros" value="fpro" [(ngModel)]="radioButtonval" inputId="fpro"></p-radiobutton>
+                </div>
+                <div class="col-span-12 md:col-span-2" *ngIf="radioButtonval==='fpro'">
+                    <label for="fdesdepro" class="f-outputlabel required">Desde:</label>
+                </div>
+                <div class="col-span-12 md:col-span-2" *ngIf="radioButtonval==='fpro'">
+                    <p-datepicker name="fdesdepro" [(ngModel)]="mfiltros.finiciopro" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual"
+                        [dateFormat]="formatofecha" showButtonBar="true"></p-datepicker>
+                </div>
+
+                <div class="col-span-12 md:col-span-2" *ngIf="radioButtonval==='fpro'">
+                    <label for="ffinpro" class="f-outputlabel required">Hasta:</label>
+                </div>
+                <div class="col-span-12 md:col-span-2" *ngIf="radioButtonval==='fpro'">
+                    <p-datepicker name="ffinpro" [(ngModel)]="mfiltros.ffinpro" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual"
+                        [dateFormat]="formatofecha" [maxDate]="maxDateValue" showButtonBar="true"></p-datepicker>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="fnombre" class="f-outputlabel required">Tipo de notificación:</label>
+                </div>
+                <div class="col-span-12 md:col-span-1">
+                    <input class="!w-full" type="text" pInputText id="itipogestionccatalogo" name="itipogestionccatalogo" [(ngModel)]="tipogestionccatalogo" [disabled]="true" />
+                </div>
+                <div class="col-span-12 md:col-span-1">
+                    <input class="!w-full" type="text" pInputText id="itipogestioncdetalle" name="itipogestioncdetalle" required [(ngModel)]="mcampos.tipogestioncdetalle" [disabled]="true" />
+                </div>
+                <div class="col-span-12 md:col-span-7">
+                    <p-select class="w-full" appendTo="body" id="dtipogestioncdetalle" name="dtipogestioncdetalle" [options]="lgestioncob" required [(ngModel)]="mcampos.tipogestioncdetalle"
+                        [filter]="true" filterBy="label">
+                    </p-select>
+                </div>
+            </div>
+        </div>
+    </form>
+
+    <div class="f-datacontent grid grid-cols-12 gap-1">
+        <div class="grid grid-cols-12 col-span-12 md:col-span-6 md:col-start-4 gap-1">
+            <div class="col-span-12 md:col-span-3">
+                <label class="f-outputlabel">Descarga Reporte</label>
+            </div>
+            <div class="col-span-12 md:col-span-8">
+                <app-jasper #jasper [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporte"></app-jasper>
+            </div>
+        </div>
+    </div>
+</div>

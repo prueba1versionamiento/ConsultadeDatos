@@ -1,0 +1,68 @@
+<div class="f-contenedor-transaccion">
+	<form #formularioBeneficiario="ngForm" autocomplete="off">
+		<div class="f-datacontent">
+			@if(!validarTranImpresion()){
+			<acciones-editar [formAcciones]="formularioBeneficiario" [componentes]="[componentehijo]" class="grid grid-cols-12 col-span-12 gap-1 mb-1"></acciones-editar>
+			}
+			<div class="flex justify-center">
+				<div class="w-full md:w-8/12 lg:w-6/12">
+					<div class="grid grid-cols-12 gap-1">
+						<div class="col-span-12 md:col-span-6 mb-2">
+							<label class="f-outputlabel required">
+								¿Los fondos con los cuales se transaccionará son de su propiedad?
+							</label>
+						</div>
+
+						<div class="col-span-12 md:col-span-6 flex items-center mb-2">
+							<div class="grid grid-cols-12 w-full">
+								<div *ngFor="let accion of lopcionesFondos" class="col-span-6 flex items-center gap-2">
+									<p-radiobutton size="large" [inputId]="accion.value" name="fondospropios" [value]="accion.value" [(ngModel)]="registro.fondospropios" [disabled]="!editable"
+										required>
+									</p-radiobutton>
+									<label [for]="accion.value">
+										{{ accion.label }}
+									</label>
+								</div>
+							</div>
+						</div>
+
+						@if(!estaVacio(registro.fondospropios) && registro.fondospropios ==0){
+						<div class="col-span-12 md:col-span-6 mb-2">
+							<label class="f-outputlabel required">
+								Nombres y apellidos:
+							</label>
+						</div>
+
+						<div class="col-span-12 md:col-span-6 flex items-center mb-2">
+							<input class="!w-full" type="text" pInputText id="nben" name="nben" [(ngModel)]="registro.nombrebeneficiario" mayusculas letras [disabled]="!editable" required
+								(blur)="quitarEspacios('nombrebeneficiario')" />
+						</div>
+
+						<div class="col-span-12 md:col-span-6 mb-2">
+							<label class="f-outputlabel required">
+								Número de identificación:
+							</label>
+						</div>
+
+						<div class="col-span-12 md:col-span-6 flex items-center mb-2">
+							<input class="!w-full" type="text" pInputText id="idben" name="idben" [(ngModel)]="registro.identificacionbeneficiario" maxlength="13" [disabled]="!editable" required
+								(blur)="quitarEspacios('identificacionbeneficiario')" />
+						</div>
+
+						<div class="col-span-12 md:col-span-6 mb-2">
+							<label class="f-outputlabel required">
+								Relación con el titular de la cuenta:
+							</label>
+						</div>
+
+						<div class="col-span-12 md:col-span-6 flex items-center mb-2">
+							<p-select class="w-full" appendTo="body" id="ctipovinculacion" name="ctipovinculacion" [options]="ltipovinculacion" [(ngModel)]="registro.ctipovinculacion" required
+								[filter]="true" filterBy="label" [disabled]="!editable"></p-select>
+						</div>
+						}
+					</div>
+				</div>
+			</div>
+		</div>
+	</form>
+</div>

@@ -1,0 +1,78 @@
+<div class="f-contenedor-transaccion">
+  <div class="f-datacontent grid grid-cols-12">
+    <div class="col-span-12">
+      <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" sortField="num">
+        <ng-template pTemplate="caption">
+          <div class="text-lg font-bold"></div>
+          <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+
+          <div class="f-acciones-cab-tabla">
+            <app-jasper #tblamort [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporteTablaAmort" etiqueta="Tabla real:"></app-jasper>
+            <app-jasper #tblamortcobrado [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporteTablaAmortCobrado" etiqueta="Tabla saldos:"></app-jasper>
+          </div>
+        </ng-template>
+        <ng-template pTemplate="header">
+          <tr>
+            <th class="!text-right">Núm. Cuota</th>
+            <th class="!text-right" width="85">Fecha de vencimiento</th>
+            <th class="!text-center">Estado</th>
+            <th class="!text-center">Dias</th>
+            <th class="!text-right">Capital</th>
+            <th class="!text-right">Interés</th>
+            <th class="!text-right">Int. Dif</th>
+            <th class="!text-right">Cxc</th>
+            <th class="!text-right">Seguros</th>
+            <th class="!text-right">Valor cuota</th>
+            <th class="!text-right">Capital Reducido</th>
+            <th class="!text-right">Serv. tasa máxima</th>
+            <th class="!text-right">Serv. tasa diferenciada</th>
+            <th class="!text-right">Mora</th>
+            <th class="!text-right">Val.Pagar</th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-reg>
+          <tr>
+            <td class="!text-right">{{reg.num}}</td>
+            <td class="!text-right" width="85">
+              <span *ngIf="reg.ven" style="color: red;">{{reg.fven}}</span>
+              <span *ngIf="!reg.ven">{{reg.fven}}</span>
+            </td>
+            <td class="!text-center">{{reg.estatus}}</td>
+            <td class="!text-center">{{reg.dias}}</td>
+            <td class="!text-right">{{ reg.cap | number:'1.2-2'}} </td>
+            <td class="!text-right">{{ reg.int | number:'1.2-2'}}</td>
+            <td class="!text-right">{{ reg.idi | number:'1.2-2'}}</td>
+            <td class="!text-right">{{reg.cxc | number:'1.2-2'}}</td>
+            <td class="!text-right">{{reg.seg | number:'1.2-2'}}</td>
+            <td class="!text-right">{{ reg.valcuo | number:'1.2-2'}}</td>
+            <td class="!text-right">{{ reg.cred | number:'1.2-2'}}</td>
+            <td class="!text-right">{{ reg.sfm | number:'1.2-2'}}</td>
+            <td class="!text-right">{{ reg.sfd | number:'1.2-2'}}</td>
+            <td class="!text-right">{{ reg.mor | number:'1.2-2'}}</td>
+            <td class="!text-right">{{ reg.valpagar | number:'1.2-2'}}</td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="footer">
+          <tr>
+            <td></td>
+            <td width="85"></td>
+            <td></td>
+            <td></td>
+            <td class="!text-right">{{ mtotales.cap | number:'1.2-2' }}</td>
+            <td class="!text-right">{{ mtotales.int | number:'1.2-2' }}</td>
+            <td class="!text-right">{{ mtotales.idi | number:'1.2-2' }}</td>
+            <td class="!text-right">{{ mtotales.cxc | number:'1.2-2' }}</td>
+            <td class="!text-right">{{ mtotales.seg | number:'1.2-2' }}</td>
+            <td class="!text-right">{{ mtotales.valcuo | number:'1.2-2' }}</td>
+            <td></td>
+            <td class="!text-right">{{ mtotales.sfm | number:'1.2-2' }}</td>
+            <td class="!text-right">{{ mtotales.sfd | number:'1.2-2' }}</td>
+            <td class="!text-right">{{ mtotales.mor | number:'1.2-2' }}</td>
+            <td class="!text-right">{{ mtotales.valpagar | number:'1.2-2' }}</td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="summary"></ng-template>
+      </p-table>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,133 @@
+<div class="f-contenedor-transaccion grid grid-cols-12 gap-1 mb-2 justify-center">
+	<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-10 md:col-start-2">
+		<div class="f-acciones-cabecera col-span-12">
+			<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+		</div>
+
+
+		<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 col-span-12 gap-1 border border-1 justify-center">
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-2">
+					<label for="fcpersona" class="f-outputlabel required">Persona</label>
+				</div>
+				<div class="col-span-2 md:col-span-1">
+					<input class="!w-full" name="fcpersona" type="text" pInputText [(ngModel)]="mcampos.cpersona" required [readOnly]="true" />
+				</div>
+				<div class="col-span-9 md:col-span-8">
+					<input class="!w-full" type="text" pInputText name="fnpersona" [(ngModel)]="mcampos.npersona" [readOnly]="true" />
+				</div>
+				<div class="col-span-1">
+					<button pButton type="button" name="lovpersonas" (click)="mostrarLovPersonas()" icon="pi pi-directions" class="p-button-rounded" autofoco>
+					</button>
+				</div>
+				<app-lov-personas (eventoCliente)="fijarLovPersonasSelec($event)"></app-lov-personas>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-2">
+					<label for="fcoperacion" class="f-outputlabel required">Operación</label>
+				</div>
+				<div class="col-span-9 md:col-span-8">
+					<input class="!w-full" id="fcoperacion" name="fcoperacion" type="text" pInputText [(ngModel)]="mcampos.coperacionvista" (keyup.enter)="consultarDatosOperacion()" required />
+				</div>
+				<div class="col-span-2 md:col-span-1">
+					<input class="!w-full" type="text" pInputText id="fcmoneda" name="fcmoneda" [(ngModel)]="mcampos.cmoneda" [readOnly]="true" />
+				</div>
+				<div class="col-span-1">
+					<button pButton type="button" id="lovoperacion" name="lovoperacion" (click)="mostrarLovOperacionVista()" icon="pi pi-directions" class="p-button-rounded">
+					</button>
+				</div>
+				<app-lov-operacion-vista (eventoOperVista)="fijarLovOperacionVistaSelec($event)"></app-lov-operacion-vista>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-8 gap-1 lg:col-span-7">
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12">
+						<div class="title_separator f-margin-0">
+							<i class="material-icons">info</i>
+							<span>Datos persona que cobra el cheque</span>
+						</div>
+						<hr />
+					</div>
+					<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+						<div class="col-span-7 md:col-span-5">
+							<label class="f-outputlabel required">Número de cheque</label>
+						</div>
+						<div class="col-span-5 md:col-span-3">
+							<input class="!w-full" name="numpap" type="text" pInputText [(ngModel)]="rqMantenimiento.documento" entero required />
+						</div>
+						<div class="col-span-5 md:col-span-4 flex items-center">
+							<p-checkbox size="large" name="chkdatos" [(ngModel)]="mcampos.mismodepositante" [binary]="true" (onChange)="verificaDatos()" />
+							<label for="ingredient1" class="ml-2"> Mismo dueño </label>
+						</div>
+					</div>
+					<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+						<div class="col-span-7 md:col-span-5">
+							<label class="f-outputlabel required">Identificación</label>
+						</div>
+						<div class="col-span-5 md:col-span-3">
+							<p-select class="w-full" appendTo="body" name="tipoidentipersonatran" [options]="ltipoidentificacion" [(ngModel)]="rqMantenimiento.tipoidentipersonatran" required
+								[filter]="true" filterBy="label"></p-select>
+						</div>
+						<div class="col-span-5 md:col-span-4">
+							<input class="!w-full" name="identipersonatran" type="text" pInputText [(ngModel)]="rqMantenimiento.identipersonatran" required />
+						</div>
+					</div>
+					<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+						<div class="col-span-7 md:col-span-5">
+							<label for="numpap" class="f-outputlabel required">Nombre</label>
+						</div>
+						<div class="col-span-5 md:col-span-7">
+							<input class="!w-full" name="nombrepersonatran" type="text" pInputText [(ngModel)]="rqMantenimiento.nombrepersonatran" mayusculas required />
+						</div>
+					</div>
+				</div>
+			</div>
+
+		</form>
+
+
+
+		<form #formulario="ngForm" autocomplete="off" class="col-span-12">
+			<div class="f-datacontent grid grid-cols-12 gap-1">
+				<div class="col-span-12 md:col-span-7 md:col-start-4">
+					<p-table [value]="lregistros" [scrollable]="true" #tblret>
+						<ng-template pTemplate="caption">
+							<div class="text-lg font-bold">Rubros</div>
+						</ng-template>
+						<ng-template pTemplate="header">
+							<tr>
+								<th>Rubro</th>
+								<th class="!text-right">Monto</th>
+							</tr>
+						</ng-template>
+						<ng-template pTemplate="body" let-reg>
+							<tr>
+								<td>{{reg.nombre}}</td>
+								<td>
+									<p-inputgroup>
+										<p-inputgroup-addon>
+											<i class="pi pi-dollar"></i>
+										</p-inputgroup-addon>
+										<input class="!w-full" [name]="reg.nombre" pInputText [(ngModel)]="reg.monto" numero maxlength="10" style="text-align:right" (ngModelChange)="sumaTotal()" />
+									</p-inputgroup>
+								</td>
+							</tr>
+						</ng-template>
+						<ng-template pTemplate="footer">
+							<tr>
+								<td class="!text-right">TOTAL: </td>
+								<td class="!text-right">{{total | number:'1.2-2' }}</td>
+							</tr>
+						</ng-template>
+						<ng-template pTemplate="summary">
+						</ng-template>
+					</p-table>
+
+					<div class="col-span-12"></div>
+
+				</div>
+			</div>
+		</form>
+	</div>
+</div>

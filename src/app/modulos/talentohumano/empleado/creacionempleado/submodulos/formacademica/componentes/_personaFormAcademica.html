@@ -1,0 +1,134 @@
+<div class="f-contenedor-transaccion">
+
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Información académica</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th class="!text-left">País</th>
+						<th class="!text-left">Nivel de estudio</th>
+						<th class="!text-left">Profesión</th>
+						<th class="!text-left">Institución</th>
+						<th class="!text-left">Título</th>
+						<th class="!text-left">F.Inicio</th>
+						<th class="!text-left">F.Graduación</th>
+
+						<th width="100" class="!text-left">Acciones</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td class="!text-left">{{reg.mdatos.npais}}</td>
+						<td class="!text-left">{{reg.mdatos.nnivelestudios}}</td>
+						<td class="!text-left">{{reg.mdatos.nprofesion}}</td>
+						<td class="!text-left">{{reg.institucion}}</td>
+						<td class="!text-left">{{reg.titulo}}</td>
+						<td class="!text-left">{{integerToFormatoFechaISO(reg.finicio)}}</td>
+						<td class="!text-left">{{integerToFormatoFechaISO(reg.fgraduacion)}}</td>
+
+						<td width="100">
+							<div class="f-table-actions">
+								<acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary">
+					<div class="f-acciones-footer" *ngIf="ins">
+						<button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+					</div>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>
+
+
+
+<p-dialog appendTo="body" header="Información académica" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" [style]="{width: '700px'}" [contentStyle]="{'overflow':'visible'}">
+	<form #formDialogoRefPersonal="ngForm" autocomplete="off">
+		<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="cpaisdir" class="f-outputlabel required">País</label>
+				</div>
+				<div class="col-span-12 md:col-span-1">
+					<input class="!w-full" name="cpaisform" type="text" pInputText [(ngModel)]="registro.cpais" required [readOnly]="true" />
+				</div>
+				<div class="col-span-12 md:col-span-7">
+					<input class="!w-full" type="text" pInputText name="cpaisform" [(ngModel)]="registro.mdatos.npais" [disabled]="true" />
+				</div>
+				<div class="col-span-12 md:col-span-1 text-right">
+					<button pButton type="button" name="lovpaisesform" (click)="mostrarLovPaises()" icon="pi pi-directions" class="p-button-rounded">
+					</button>
+				</div>
+				<app-lov-paises (eventoCliente)="fijarLovPaises($event)"></app-lov-paises>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="institucion" class="f-outputlabel required">Institución</label>
+				</div>
+				<div class="col-span-12 md:col-span-9">
+					<input class="!w-full" type="text" pInputText name="institucion" [(ngModel)]="registro.institucion" maxlength="100" required mayusculas [disabled]="!editable" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="nivelestudioscdetalle" class="f-outputlabel required">Nivel de estudios</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<p-select class="w-full" appendTo="body" name="nivelestudioscdetalle" [options]="lnivelestudios" [(ngModel)]="registro.nivelestudioscdetalle" required [disabled]="!editable"
+						[filter]="true" filterBy="label" (onChange)="registrarEtiqueta(registro, lnivelestudios, 'nivelestudioscdetalle', 'nnivelestudios')"></p-select>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="profesioncdetalle" class="f-outputlabel required">Profesión</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<p-select class="w-full" appendTo="body" name="profesioncdetalle" [options]="lprofesion" [(ngModel)]="registro.profesioncdetalle" required [disabled]="!editable" [filter]="true"
+						filterBy="label" (onChange)="registrarEtiqueta(registro, lprofesion, 'profesioncdetalle', 'nprofesion')"></p-select>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="titulo" class="f-outputlabel required">Título</label>
+				</div>
+				<div class="col-span-12 md:col-span-9">
+					<input class="!w-full" type="text" pInputText name="titulo" [(ngModel)]="registro.titulo" maxlength="150" required mayusculas [disabled]="!editable" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="finicio" class="f-outputlabel">Fecha de inicio</label>
+				</div>
+				<div class="col-span-12 md:col-span-3">
+					<p-datepicker name="finicio" [(ngModel)]="registro.mdatos.finicio" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="(anioactual-20)+':'+anioactual"
+						[maxDate]="fechaactual" [disabled]="!editable" [dateFormat]="formatofecha" showButtonBar="true" required  appendTo="body"></p-datepicker>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="fgraduacion" class="f-outputlabel">Fecha de graduación</label>
+				</div>
+				<div class="col-span-12 md:col-span-3">
+					<p-datepicker name="fgraduacion" [(ngModel)]="registro.mdatos.fgraduacion" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+						[yearRange]="(anioactual-20)+':'+anioactual" [maxDate]="fechaactual" [disabled]="!editable" [dateFormat]="formatofecha" showButtonBar="true"  appendTo="body"></p-datepicker>
+				</div>
+			</div>
+		</div>
+		<footer>
+			<acciones-dialogo [formAcciones]="formDialogoRefPersonal" [componente]="componentehijo"></acciones-dialogo>
+		</footer>
+	</form>
+</p-dialog>

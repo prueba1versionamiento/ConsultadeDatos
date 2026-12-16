@@ -1,0 +1,33 @@
+<div class="f-acciones-cabecera col-span-12" id="top">
+    <acciones-cabecera [mostrarGrabar]="false" [componente]="componentehijo"></acciones-cabecera>
+</div>
+
+<div class="mb-3">
+    <app-filtros-planificacion (onFiltroChange)="obtenerProcesos()"></app-filtros-planificacion>
+</div>
+
+<div class="border border-1 p-3 mt-3">
+    <div class="title_separator_bg w-full text-center p-2 border-round mb-4">LISTA DE RESULTADOS</div>
+    <app-table-planificacion [procesosAgrupados]="procesosAgrupados" [(rowsPagination)]="rowsPagination" [(totalRegistros)]="totalRegistros" [showFiltros]="true"
+        (selectedProceso)="mostrarDialogoPlanif($event)" (changePageEvent)="cargarProcesos($event)"></app-table-planificacion>
+</div>
+
+<div class="border border-1 p-3 mt-3">
+    <div class="title_separator_bg w-full text-center p-2 border-round mb-4">RUTEO PLANIFICACIÓN DIARIA</div>
+    <app-table-planificacion [key]="this.tran" [procesosAgrupados]="procesosAgrupadosRuteo" [(rowsPagination)]="rowsPaginationRuteo" [lazy]="false" [(totalRegistros)]="procesosAgrupadosRuteo.length"
+        [showExports]="true" (selectedProceso)="mostrarDialogoPlanif($event)"></app-table-planificacion>
+</div>
+
+<p-dialog appendTo="body" [(visible)]="mostrarDialogoPlanificacion" [closable]="false" [modal]="true" position="center" styleClass="w-[90%] md:w-[70%]" [contentStyle]="{'overflow':'auto'}"
+    class="hide-close-btn">
+    <ng-template pTemplate="header">
+        <div class="inline-flex items-center justify-center gap-2 !w-full ">
+            <button pButton class="!w-full" type="button" id="guardarSeguimiento" name="guardarSeguimiento" label="Guardar" (click)="guardarPlanificacion()" icon="pi pi-directions">
+            </button>
+            <button pButton type="button" id="cancelarSeguimiento" name="cancelarSeguimiento" label="Cancelar" icon="pi pi-plus-circle" (click)="cancelarPlanificacion()"
+                class="p-button-danger !w-full">
+            </button>
+        </div>
+    </ng-template>
+    <app-informacion-planificacion></app-informacion-planificacion>
+</p-dialog>

@@ -1,0 +1,77 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+    </div>
+
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="col-span-12">
+            <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">TASAS DE PRECANCELACÓN RANGO DE PLAZO</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th class="!text-right">Plazo desde</th>
+                        <th class="!text-right">Plazo hasta</th>
+                        <th class="!text-right">Tasa</th>
+                        <th width="100" class="!text-left">Acciones</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td class="!text-right">{{reg.plazodesde}}</td>
+                        <td class="!text-right">{{reg.plazohasta}}</td>
+                        <td class="!text-right">{{reg.tasa | number:'1.2-2'}}</td>
+                        <td width="100">
+                            <div class="f-table-actions">
+                                <acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="summary">
+                    <div class="f-acciones-footer" *ngIf="ins">
+                        <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+                    </div>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>
+
+<p-dialog appendTo="body" header="TASAS DE PRECANCELACIÓN" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center">
+    <form #formDialogo="ngForm" autocomplete="off">
+        <div class="f-dialogo" style="max-width: 400px">
+            <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+                <div class="col-span-6">
+                    <label for="plazodesde" class="f-outputlabel required">Plazo desde</label>
+                </div>
+                <div class="col-span-4">
+                    <input class="!w-full" type="text" pInputText id="plazodesde" name="plazodesde" [(ngModel)]="registro.plazodesde" autofoco required entero maxlength="3"
+                        [disabled]="!registro.esnuevo" />
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-6">
+                        <label for="plazohasta" class="f-outputlabel required">Plazo hasta</label>
+                    </div>
+                    <div class="col-span-4">
+                        <input class="!w-full" type="text" pInputText id="plazohasta" name="plazohasta" [(ngModel)]="registro.plazohasta" required entero maxlength="4"
+                            [disabled]="!registro.esnuevo" />
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-6">
+                        <label for="tasa" class="f-outputlabel required">Tasa</label>
+                    </div>
+                    <div class="col-span-4">
+                        <input class="!w-full" type="text" pInputText id="tasa" name="tasa" [(ngModel)]="registro.tasa" required numero maxlength="5" [disabled]="!registro.esnuevo" />
+                    </div>
+                </div>
+            </div>
+            <footer>
+                <acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo"></acciones-dialogo>
+            </footer>
+        </div>
+    </form>
+</p-dialog>

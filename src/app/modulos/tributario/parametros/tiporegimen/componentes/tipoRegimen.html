@@ -1,0 +1,76 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+    </div>
+
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="col-span-12">
+            <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Tipos de régimen</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="40" class="!text-right">Código</th>
+                        <th width="220" class="!text-left">Nombre</th>
+                        <th width="80" class="!text-center">Activo</th>
+                        <th width="80" class="!text-center"> Acciones</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td width="40" class="!text-right">{{reg.pk}}</td>
+                        <td width="220" class="!text-left">{{reg.nombre}}</td>
+                        <td width="80">
+                            <div class="flex justify-center">
+                                <p-checkbox size="large" [ngModel]="reg.activo" [binary]="true" [disabled]="true"></p-checkbox>
+                            </div>
+                        </td>
+                        <td width="80" class="!text-center">
+                            <div class="flex justify-center">
+                                <acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="summary">
+                    <div class="f-acciones-footer" *ngIf="ins">
+                        <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+                    </div>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>
+
+
+
+<p-dialog appendTo="body" header="Tipo regimen" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" [style]="{width: '500px'}">
+    <form #formDialogo="ngForm" autocomplete="off">
+        <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="fnombre" class="f-outputlabel required">Nombre:</label>
+                </div>
+                <div class="col-span-12 md:col-span-9">
+                    <input class="!w-full" type="text" pInputText id="fnombre" name="fnombre" [(ngModel)]="registro.nombre" required mayusculas maxlength="200" [disabled]="!editable">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 items-center">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="factivo" class="f-outputlabel required">Activo:</label>
+                </div>
+                <div class="col-span-12 md:col-span-2">
+                    <p-checkbox size="large" name="factivo" [(ngModel)]="registro.activo" [binary]="true"></p-checkbox>
+                </div>
+            </div>
+
+        </div>
+        <footer>
+            <acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo"></acciones-dialogo>
+        </footer>
+    </form>
+</p-dialog>

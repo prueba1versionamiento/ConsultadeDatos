@@ -1,0 +1,133 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Sesiones por usuario</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="100" class="!text-left">Usuario</th>
+						<th class="!text-left">Terminal</th>
+						<th class="!text-right">Núm intentos fallidos</th>
+						<th class="!text-left">Fecha inicio</th>
+						<th class="!text-left">Fecha última acción</th>
+						<th class="!text-left">Minutos inactividad</th>
+						<th class="!text-left">Estado</th>
+						<th width="100" class="!text-left">Acciones</th>
+					</tr>
+					<tr>
+						<th class="!text-right"><input class="!w-full" type="text" pInputText name="fcusuario" [(ngModel)]="mfiltros.pk_cusuario" autofoco mayusculas maxlength="20"
+								(keyup.enter)="ejecutarCons($event)" /></th>
+						<th></th>
+						<th></th>
+						<th></th>
+						<th></th>
+						<th></th>
+						<th></th>
+						<th></th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td width="100" class="!text-left">{{reg.pk.cusuario}}</td>
+						<td class="!text-left">{{reg.cterminal}}</td>
+						<td class="!text-left">{{reg.numerointentos}}</td>
+						<td class="!text-left">{{reg.finicio | fechaentero}}</td>
+						<td class="!text-left">{{reg.fultimaaccion | fechaentero}}</td>
+						<td class="!text-left">{{reg.mdatos.minutosinactividad}}</td>
+						<td class="!text-left">{{reg.cestado}}</td>
+						<td width="100">
+							<div class="f-table-actions">
+								<acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>
+
+
+
+<p-dialog appendTo="body" header="Sesion de usuario" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center">
+	<form #formDialogoHorario="ngForm" autocomplete="off">
+		<div class="f-dialogo" style="max-width: 700px">
+			<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="pkcusuario" class="f-outputlabel">Usuario</label>
+					</div>
+					<div class="col-span-12 md:col-span-3">
+						<input class="!w-full" type="text" pInputText id="pkcusuario" name="pkcusuario" [(ngModel)]="registro.pk.cusuario" [disabled]="true" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="cterminal" class="f-outputlabel">Terminal</label>
+					</div>
+					<div class="col-span-12 md:col-span-3">
+						<input class="!w-full" type="text" pInputText id="cterminal" name="cterminal" [(ngModel)]="registro.cterminal" [readOnly]="true" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="numerointentos" class="f-outputlabel">Num. intentos fallidos</label>
+					</div>
+					<div class="col-span-12 md:col-span-3">
+						<input class="!w-full" type="text" pInputText id="numerointentos" name="numerointentos" [(ngModel)]="registro.numerointentos" [readOnly]="true" />
+					</div>
+				</div>
+
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="finicio" class="f-outputlabel">Fecha inicio</label>
+					</div>
+					<div class="col-span-12 md:col-span-4">
+						{{ registro.finicio | fechaentero}}
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="fultimaaccion" class="f-outputlabel">Fecha última acción</label>
+					</div>
+					<div class="col-span-12 md:col-span-4">
+						{{ registro.fultimaaccion | fechaentero}}
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="useragent" class="f-outputlabel">Minutos inactividad</label>
+					</div>
+					<div class="col-span-12 md:col-span-4">
+						<input class="!w-full" type="text" pInputText id="minutosinactividad" name="minutosinactividad" [(ngModel)]="registro.mdatos.minutosinactividad" [readOnly]="true" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="useragent" class="f-outputlabel">Browser</label>
+					</div>
+					<div class="col-span-12 md:col-span-9">
+						<textarea pTextarea variant="filled" class="!w-full" id="useragent" name="useragent" [(ngModel)]="registro.useragent" [readOnly]="true"></textarea>
+					</div>
+				</div>
+
+			</div>
+			<footer>
+				<acciones-dialogo [formAcciones]="formDialogoHorario" [componente]="componentehijo"></acciones-dialogo>
+			</footer>
+		</div>
+	</form>
+</p-dialog>

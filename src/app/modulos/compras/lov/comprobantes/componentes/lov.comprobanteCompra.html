@@ -1,0 +1,122 @@
+<p-dialog appendTo="body" header="Lista de comprobantes compra" [(visible)]="displayLov" [style]="{width: '95vw'}" [draggable]="false" position="top" appendTo="body">
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <app-alert-dialog></app-alert-dialog>
+    </div>
+
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="col-span-12 ">
+            <p-table [value]="lregistros" [scrollable]="true" selectionMode="single" (onRowSelect)="seleccionaRegistro($event)" dataKey="idreg">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Comprobantes compra</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="50" class="!text-right">Cod. Comprobante</th>
+                        <th width="90" class="!text-left">Tipo</th>
+                        <th width="60" class="!text-center">Fecha comprobante</th>
+                        <th width="150" class="!text-left">Proveedor</th>
+                        <th width="80" class="!text-left">Sucursal</th>
+                        <th width="80" class="!text-left">Número</th>
+                        <th width="120" class="!text-left">Número autorización SRI</th>
+                        <th width="80" class="!text-right">Monto</th>
+                        <th width="80" class="!text-left">Estado</th>
+                        <th width="50" class="!text-center">Es reembolso</th>
+                        <th width="70" class="!text-left">Usuario</th>
+                    </tr>
+                    <tr>
+                        <th width="10">
+                            <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="cfacturacompra" placeholder="Filtro"
+                                    [(ngModel)]="mfiltros.pk_cfacturacompra" entero-l maxlength="15" autofoco (keyup.enter)="consultar()" /></p-floatlabel>
+                        </th>
+                        <th width="90"></th>
+                        <th class="!text-center" width="60">
+                            <p-floatlabel class="md-inputfield md-inputfield-fill"><p-datepicker name="ffinicio" [(ngModel)]="mcampos.fcomprobante" [showIcon]="true" [monthNavigator]="true"
+                                    [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual" [dateFormat]="formatofecha" showButtonBar="true" appendTo="body" (onSelect)="consultar()"
+                                    (onClearClick)="consultar()"></p-datepicker></p-floatlabel>
+                        </th>
+
+                        <th width="150">
+                            <div class="grid grid-cols-12 gap-1 items-center">
+                                <div class="col-span-9 md:col-span-10">
+                                    <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" name="npersona" type="text" pInputText name="fnpersona" [(ngModel)]="mcampos.npersona"
+                                            [readOnly]="true" /></p-floatlabel>
+                                </div>
+                                <div class="col-span-1 md:col-span-1">
+                                    <button pButton type="button" name="lovpersonas" (click)="mostrarLovProveedor()" icon="pi pi-directions" class="p-button-rounded">
+                                    </button>
+                                </div>
+                                <div class="col-span-1 md:col-span-1">
+                                    <button pButton type="button" name="encerfiltro" (click)="limpiarFiltroProveedor()" icon="pi pi-replay">
+                                    </button>
+                                </div>
+                                <app-lov-proveedores #lovProveedor (eventoLov)="fijarLovProveedorSelec($event)"></app-lov-proveedores>
+                            </div>
+                        </th>
+
+                        <th width="80">
+                            <p-floatlabel class="md-inputfield md-inputfield-fill"><p-select class="w-full" appendTo="body" [options]="lsucursales" [(ngModel)]="mfiltros.csucursal"
+                                    (onChange)="consultar()" [filter]="true" filterBy="label" appendTo="body">
+                                </p-select></p-floatlabel>
+                        </th>
+                        <th width="80">
+                            <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="fnumfactura" placeholder="Filtro"
+                                    [(ngModel)]="mfiltros.numcomprobante" entero-l maxlength="20" (keyup.enter)="consultar()" /></p-floatlabel>
+                        </th>
+                        <th width="120">
+                            <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="fnumsri" placeholder="Filtro"
+                                    [(ngModel)]="mfiltros.numautorizacionsri" entero-l minlength="10" maxlength="49" (keyup.enter)="consultar()" /></p-floatlabel>
+                        </th>
+
+                        <th width="80"></th>
+                        <th width="80">
+                            <p-select class="w-full" appendTo="body" [options]="lestado" [(ngModel)]="mfiltrosigual.cestatus" (onChange)="consultar()" [filter]="true" filterBy="label" appendTo="body">
+                            </p-select>
+                        </th>
+                        <th width="50"></th>
+                        <th width="70">
+                            <div class="grid grid-cols-12 gap-1 items-center">
+                                <div class="col-span-9 md:col-span-8">
+                                    <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="fnpersonausuario" [(ngModel)]="mcampos.npersonausuario"
+                                            [readOnly]="true" /></p-floatlabel>
+                                </div>
+                                <div class="col-span-1 md:col-span-2">
+                                    <button pButton type="button" name="lovusuarios" (click)="mostrarLovUsuarios()" icon="pi pi-directions" class="p-button-rounded">
+                                    </button>
+                                </div>
+                                <div class="col-span-1 md:col-span-1">
+                                    <button pButton type="button" name="encerfiltrousuario" (click)="limpiarFiltroUsuario()" icon="pi pi-replay">
+                                    </button>
+                                </div>
+                                <div class="col-span-1 md:col-span-1"></div>
+                                <app-lov-usuarios #lovUsuario (eventoCliente)="fijarLovUsuariosSelec($event)"></app-lov-usuarios>
+                            </div>
+                        </th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr [pSelectableRow]="reg">
+                        <td width="50" class="!text-left">{{reg.pk.cfacturacompra}}</td>
+                        <td width="90" class="!text-left">{{reg.mdatos.ntipocomprobante}}</td>
+                        <td width="60" class="!text-center">{{integerToDate(reg.fcomprobante) | date:"yyyy-MM-dd"}}</td>
+                        <td width="150" class="!text-left">{{reg.mdatos.nproveedor}}</td>
+                        <td width="80" class="!text-left">{{reg.mdatos.nsucursal}}</td>
+                        <td width="80" class="!text-left">
+                            <span *ngIf="![3,7].includes(reg.ctipocomprobante)">{{reg.numcomprobante | mask: '999-999-999999999'}}</span>
+                            <span *ngIf="[3,7].includes(reg.ctipocomprobante)">{{reg.numcomprobante}}</span>
+                        </td>
+                        <td width="120" class="text-left white-space-nowrap overflow-hidden text-overflow-ellipsis">{{reg.numautorizacionsri }}</td>
+                        <td width="80" class="!text-right">{{reg.totalfact | number:'1.2-2'}}</td>
+                        <td width="80" class="!text-left">{{reg.mdatos.nestado }}</td>
+                        <td width="50">
+                            <div class="flex justify-center">
+                                <p-checkbox size="large" [ngModel]="reg.esreembolso" [binary]="true" [disabled]="true"></p-checkbox>
+                            </div>
+                        </td>
+                        <td width="70" class="!text-left">{{reg.cusuarioing }}</td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</p-dialog>

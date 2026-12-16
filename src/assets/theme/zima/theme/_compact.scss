@@ -1,0 +1,28 @@
+/* Add your variable customizations of theme here */
+$borderRadius: 4px;
+
+$buttonPadding: 0.643rem 1.2rem;
+$buttonIconOnlyWidth: 2.5rem;
+$buttonIconOnlyPadding: 0.643rem;
+
+$inputPadding: .45rem .65rem;
+$inputListItemPadding: .45rem .45rem;
+$inputListHeaderPadding: .45rem;
+$inputGroupAddOnMinWidth: 2.45rem;
+
+$tableHeaderPadding: .45rem .45rem;
+$tableHeaderCellPadding: .45rem .45rem;
+$tableHeaderCellFontWeight: bold;
+$tableHeaderCellBorder: 1px solid #f9f9f9;
+$tableHeaderCellBorderWidth: 0 0 1px 0;
+
+$tableBodyCellPadding: .3rem .45rem;
+$tableFooterCellPadding: .45rem .45rem;
+$tableFooterPadding: .45rem .45rem;
+
+
+$tableBodyRowEvenBg: rgba(0, 0, 0, .02);
+$tableBodyRowHoverBg: rgba(0, 0, 0, .04);
+$tableBodyRowTextHoverColor: $textColor;
+$tableBodyCellBorder: 1px solid #e4e4e4;
+$tableBodyCellBorderWidth: 0 0 0px 0;

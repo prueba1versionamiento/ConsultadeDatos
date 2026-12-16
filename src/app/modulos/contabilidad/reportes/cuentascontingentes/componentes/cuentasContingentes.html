@@ -1,0 +1,39 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera col-span-12">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+	<form #formFiltros="ngForm" class="f-filtros grid border border-1">
+		<div class="grid grid-cols-12 col-span-12 gap-1 my-2">
+			<div class="col-span-12 md:col-span-1">
+				<label for="ffinicio" class="f-outputlabel">Fecha de incio:</label>
+			</div>
+			<div class="col-span-12 md:col-span-2">
+				<p-datepicker name="ffinicio" [(ngModel)]="mfiltros.finicio" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual"
+					[dateFormat]="formatofecha" [maxDate]="fechaactual" showButtonBar="true" required  appendTo="body"></p-datepicker>
+			</div>
+		</div>
+		<div class="grid grid-cols-12 col-span-12 gap-1 my-2">
+			<div class="col-span-12 md:col-span-1">
+				<label for="fnombre" class="f-outputlabel">Fecha fin:</label>
+			</div>
+			<div class="col-span-12 md:col-span-2">
+				<p-datepicker name="ffin" [(ngModel)]="mfiltros.ffin" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual"
+					[dateFormat]="formatofecha" [maxDate]="fechaactual" showButtonBar="true" required  appendTo="body"></p-datepicker>
+			</div>
+		</div>
+	</form>
+
+	<div class="col-span-12 flex justify-center my-3">
+		<div class="w-full md:w-1/2">
+			<div class="flex justify-center">
+				<div class="col-span-2">
+					<label class="f-outputlabel">Descargar reporte</label>
+				</div>
+				<div class="col-span-10">
+					<app-jasper [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporte"></app-jasper>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

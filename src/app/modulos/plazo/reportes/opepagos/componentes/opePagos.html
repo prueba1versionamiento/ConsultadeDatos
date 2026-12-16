@@ -1,0 +1,96 @@
+<div class="f-contenedor-transaccion grid grid-cols-12">
+	<div class="col-span-12 flex justify-center">
+		<div class="w-full md:w-10/12">
+			<div class="f-acciones-cabecera flex w-full justify-end">
+				<acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+			</div>
+
+			<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+				<div class="grid grid-cols-12 col-span-12 gap-1 my-2 md:col-span-8" *ngIf="tran === 604">
+					<div class="col-span-12 md:col-span-2">
+						<label for="sucursal" class="f-outputlabel">Sucursal</label>
+					</div>
+					<div class="col-span-12 md:col-span-4">
+						<p-select class="w-full" appendTo="body" name="sucursal" [options]="lsucursales" [(ngModel)]="mfiltros.csucursal" (onChange)="cambiarSucursal($event)" [filter]="true"
+							filterBy="label"></p-select>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 my-2 md:col-span-8" *ngIf="tran === 604">
+					<div class="col-span-12 md:col-span-2">
+						<label for="agencia" class="f-outputlabel">Agencia</label>
+					</div>
+					<div class="col-span-12 md:col-span-4">
+						<p-select class="w-full" appendTo="body" name="agencia" [options]="lagencias" [(ngModel)]="mfiltros.cagencia" (onChange)="cambiarAgencia($event)" [filter]="true"
+							filterBy="label"></p-select>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 my-2" *ngIf="tran === 604 || tran === 304">
+					<div class="col-span-12 md:col-span-2">
+						<label for="pkcusuario" class="f-outputlabel">Usuario</label>
+					</div>
+					<div class="col-span-2 md:col-span-1">
+						<input class="!w-full" name="pkcusuario" type="text" pInputText [(ngModel)]="mcampos.cusuario" [readOnly]="true" />
+					</div>
+					<div class="col-span-9 md:col-span-6">
+						<input class="!w-full" type="text" pInputText id="fusr" name="fusr" [(ngModel)]="mcampos.npersona" [readOnly]="true" />
+					</div>
+					<div class="col-span-1 md:col-span-1">
+						<button pButton type="button" name="lovusr" (click)="mostrarLovUsuarios()" icon="pi pi-directions" class="p-button-rounded"></button>
+						<app-lov-usuarios (eventoCliente)="fijarLovUsuariosSelec($event)"></app-lov-usuarios>
+					</div>
+				</div>
+
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 my-2">
+					<div class="grid grid-cols-12 col-span-12 gap-1">
+						<div class="title_separator  col-span-12 f-margin-0">
+							<i class="material-icons">info</i>
+							<span>Fecha de pago</span>
+						</div>
+					</div>
+				</div>
+
+
+				<div class="grid grid-cols-12 col-span-12 gap-1">
+					<div class="grid grid-cols-12 col-span-12 gap-1 my-2 md:col-span-6">
+						<div class="col-span-12 md:col-span-4">
+							<label for="ffinicio" class="f-outputlabel required">Fecha de incio:</label>
+						</div>
+						<div class="col-span-12 md:col-span-8">
+							<p-datepicker name="ffinicio" [(ngModel)]="mfiltros.finicio" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual"
+								[dateFormat]="formatofecha" [maxDate]="mfiltros.ffin" required showButtonBar="true" appendTo="body"></p-datepicker>
+						</div>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1">
+					<div class="grid grid-cols-12 col-span-12 gap-1 my-2 md:col-span-6">
+						<div class="col-span-12 md:col-span-4">
+							<label for="fnombre" class="f-outputlabel required">Fecha fin:</label>
+						</div>
+						<div class="col-span-12 md:col-span-8">
+							<p-datepicker name="ffin" [(ngModel)]="mfiltros.ffin" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual"
+								[dateFormat]="formatofecha" [minDate]="mfiltros.finicio" required showButtonBar="true" appendTo="body"></p-datepicker>
+						</div>
+					</div>
+				</div>
+			</form>
+
+		</div>
+	</div>
+
+	<div class="col-span-12 flex justify-center my-2">
+		<div class="w-full md:w-1/2">
+			<div class="flex justify-center">
+				<div class="col-span-2">
+					<label class="f-outputlabel">Descargar reporte</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<app-jasper #plazo [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporte"></app-jasper>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

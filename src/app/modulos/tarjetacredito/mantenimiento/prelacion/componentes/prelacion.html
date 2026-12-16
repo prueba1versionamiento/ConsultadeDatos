@@ -1,0 +1,72 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+    </div>
+
+    <div class="f-datacontent col-span-12">
+        <p-table #dt1 [value]="lregistros" sortField="pk.idcargaMovimiento" sortMode="single" [scrollable]="true" scrollHeight="350px" rowGroupMode="subheader" groupRowsBy="pk.idcargaMovimiento"
+            responsiveLayout="scroll">
+            <span> {{lregistros}} </span>
+            <ng-template pTemplate="caption">
+                <div class="text-lg font-bold">Lista Prelación</div>
+                <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+            </ng-template>
+            <ng-template pTemplate="header">
+                <tr>
+                    <th width="30" class="p-text-left">Cod. Tipo Relación</th>
+                    <th width="30" class="p-text-left">Carga movimiento</th>
+                    <th width="70" class="p-text-left">No Cuenta</th>
+                    <th width="120" class="p-text-left">F. Proceso</th>
+                    <th width="30" class="p-text-left">Monto</th>
+                    <th width="200" class="p-text-left">
+                        Observacion
+                        <p-sortIcon field="descripcion"></p-sortIcon>
+                    </th>
+                    <th width="70" class="p-text-left">Estado</th>
+                    <th width="120" class="p-text-left">F. Creacion</th>
+                    <th width="30" class="p-text-left">Monto Pago</th>
+                    <th width="30" class="p-text-left">Estado catalogo</th>
+                    <th width="30" class="p-text-left">
+                        Estado catalogo detalle
+                    </th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-reg>
+                <tr>
+                    <td width="40" class="p-text-left">
+                        {{reg[0].pk.ctipoprelacion}}
+                    </td>
+                    <td width="40" class="p-text-left">
+                        {{reg[1].nombreArchivo}}
+                    </td>
+                    <td width="40" class="p-text-left">
+                        {{reg[0].pk.cuentaTc}}
+                    </td>
+                    <td width="70" class="p-text-left">
+                        {{reg[0].fechaproceso | date:'yyyy-MM-dd HH:mm:ss'}}
+                    </td>
+                    <td width="30" class="p-text-left">
+                        {{reg[0].monto | number:'1.2-2'}}
+                    </td>
+                    <td width="200" class="p-text-left">
+                        {{reg[1].observacion}}
+                    </td>
+                    <td width="70" class="p-text-left">
+                        {{reg[0].estado? 'Activo':'Inactivo'}}
+                    </td>
+                    <td width="70" class="p-text-left">
+                        {{reg[0].fcreacion | date:'yyyy-MM-dd HH:mm:ss'}}
+                    </td>
+                    <td width="30" class="p-text-left">{{reg[0].montopago}}</td>
+                    <td width="40" class="p-text-left">
+                        {{reg[0].estadoPrelacionCatalogo}}
+                    </td>
+                    <td width="40" class="p-text-left">
+                        {{reg[0].estadoPrelacionCatalogoDetalle}}
+                    </td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </div>
+    <br />
+</div>

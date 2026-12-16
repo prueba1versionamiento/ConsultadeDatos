@@ -1,0 +1,40 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-2">
+				<label for="fcproducto" class="f-outputlabel required">Producto</label>
+			</div>
+			<div class="col-span-12 md:col-span-1">
+				<input class="!w-full" type="text" pInputText id="fcproducto" name="fcproducto" [(ngModel)]="mfiltros.pk_cproducto" [readOnly]="true" entero required autofoco maxlength="5" />
+			</div>
+			<div class="col-span-12 md:col-span-5">
+				<p-select class="w-full" appendTo="body" id="fcproducto" name="fcproducto" [options]="lproducto" [(ngModel)]="mfiltros.pk_cproducto" (onChange)="cambiarTipoProducto($event)" required
+					[filter]="true" filterBy="label"></p-select>
+			</div>
+		</div>
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-2">
+				<label for="fctipoproducto" class="f-outputlabel required">Tipo Producto</label>
+			</div>
+			<div class="col-span-12 md:col-span-1">
+				<input class="!w-full" type="text" pInputText id="fctipoproducto" name="fctipoproducto" [(ngModel)]="mfiltros.pk_ctipoproducto" [readOnly]="true" entero required maxlength="5" />
+			</div>
+			<div class="col-span-12 md:col-span-5">
+				<p-select class="w-full" appendTo="body" id="fctipoproducto" name="fctipoproducto" [options]="ltipoproducto" [(ngModel)]="mfiltros.pk_ctipoproducto" (onChange)="mostrar($event)"
+					required [filter]="true" filterBy="label">
+				</p-select>
+			</div>
+		</div>
+	</form>
+	<p-tabView>
+		<p-tabPanel header="Perfil por banda" [selected]="true">
+			<app-perfil-banda></app-perfil-banda>
+		</p-tabPanel>
+		<p-tabPanel header="Perfil por tipo de saldo">
+			<app-perfil-producto-saldo></app-perfil-producto-saldo>
+		</p-tabPanel>
+	</p-tabView>
+</div>

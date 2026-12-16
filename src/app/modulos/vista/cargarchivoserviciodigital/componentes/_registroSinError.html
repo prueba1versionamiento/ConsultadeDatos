@@ -1,0 +1,48 @@
+<div class="f-contenedor-transaccion">
+	<div class="grid f-datacontent">
+		<div class="col-span-12">
+			<p-table [value]="listaRegistros" [scrollable]="true" scrollHeight="350px" dataKey="idreg">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Registro(s) sin Error(es)</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th class="!text-left">Secuencia</th>
+						<th class="!text-left">Proveedor</th>
+						<th class="!text-left">Descripción</th>
+						<th class="!text-left">Referencia</th>
+						<th class="!text-left">Comisión</th>
+						<th class="!text-left">Domiciliado</th>
+						<th class="!text-left">Registrado Sri</th>
+						<th class="!text-left">Estado</th>
+						<th class="!text-left">Fecha Registro</th>
+						<th class="!text-left">Fecha Fin Registro</th>
+						<th class="!text-left">Usuario Registra</th>
+						<th class="!text-left">Usuario Actualiza</th>
+						<th class="!text-left">Observación</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td class="!text-left">{{reg.pk}}</td>
+						<td class="!text-left">{{reg.proveedor}}</td>
+						<td class="!text-left">{{reg.descripcion}}</td>
+						<td class="!text-left">{{reg.referencia}}</td>
+						<td class="!text-left">{{reg.marcaservicioscomision}}</td>
+						<td class="!text-left">{{reg.domiciliado}}</td>
+						<td class="!text-left">{{reg.registradosri}}</td>
+						<td class="!text-left">{{reg.estado}}</td>
+						<td class="!text-left">{{reg.fcreacion | date: 'yyyy-MM-dd'}}</td>
+						<td class="!text-left">{{reg.factualizacion | date: 'yyyy-MM-dd'}}</td>
+						<td class="!text-left">{{reg.usuariocreacion}}</td>
+						<td class="!text-left">{{reg.usuarioactualizacion}}</td>
+						<td class="!text-left">{{reg.observacion}}</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary">
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>

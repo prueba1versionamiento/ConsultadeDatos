@@ -1,0 +1,406 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+    </div>
+
+    <div class="grid grid-cols-12 gap-1">
+        <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 col-span-12 md:col-span-10 md:col-start-2 border border-1" autocomplete="off">
+            <app-lov-oper-vista (eventoOperVista)="fijarLovOperacionVistaSelec($event)" [componentePadre]="componentehijo" class="col-span-12 my-4"></app-lov-oper-vista>
+            <div class="col-span-12" *ngIf="tran==25"></div>
+            <div class="grid grid-cols-12 col-span-5 gap-1" *ngIf="tran!==25">
+                <div class="col-span-12">
+                    <div class="title_separator f-margin-0">
+                        <i class="material-icons pi pi-user-outline"></i>
+                        <span>Dueño de la cuenta</span>
+                    </div>
+                    <hr />
+                </div>
+                <div class="col-span-6" *ngIf="marchivosngstr['cfotoduenio'] != undefined">
+                    <img id="cfotoduenio" name="cfotoduenio" [src]="marchivosngstr['cfotoduenio']" />
+                </div>
+                <div class="col-span-6 flex justify-center items-center" *ngIf="marchivosngstr['cfirmaduenio'] != undefined">
+                    <img name="cfirmaduenio" [src]="marchivosngstr['cfirmaduenio']" (click)="mostrarDialogoImagenes=true" />
+                </div>
+
+            </div>
+
+
+            <div class="grid grid-cols-12 col-span-7 gap-1">
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="tran==8">
+                    <div class="col-span-12">
+                        <div class="title_separator f-margin-0">
+                            <i class="material-icons">print</i>
+                            <span>Datos de impresión</span>
+                        </div>
+                        <hr />
+                    </div>
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-4">
+                            <label for="lado" class="f-outputlabel">Lado</label>
+                        </div>
+                        <div class="col-span-8">
+                            <input class="!w-full" type="text" id="lado" name="lado" pInputText [(ngModel)]="lado" disabled />
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-4">
+                            <label for="numlinea" class="f-outputlabel required">Prox línea</label>
+                        </div>
+                        <div class="col-span-5 md:col-span-2">
+                            <input class="!w-full" type="text" id="numlinea" name="numlinea" pInputText [(ngModel)]="lineaimp" required entero maxlength="2" readonly />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="tran==5">
+                    <div class="col-span-12">
+                        <div class="title_separator f-margin-0">
+                            <i class="material-icons">print</i>
+                            <span>Datos de impresión</span>
+                        </div>
+                        <hr />
+                    </div>
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-4">
+                            <label for="numespecie" class="f-outputlabel required">#Libreta (Especie)</label>
+                        </div>
+                        <div class="col-span-4 md:col-span-3">
+                            <input class="!w-full" type="text" name="numespecie" pInputText [(ngModel)]="rqMantenimiento.numespecie" [required]="campolibretaoblig" entero maxlength="15"
+                                [readonly]="grabo" [disabled]="!mcampos.manejalibreta" />
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12">
+                        <div class="title_separator f-margin-0">
+                            <i class="material-icons">info</i>
+                            <span>Datos del depositante</span>
+                        </div>
+                        <hr />
+                    </div>
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-4">
+                        </div>
+                        <div class="col-span-4 flex items-center" *ngIf="mcampos.tipoidentificacion !== 'R'">
+                            <p-checkbox size="large" inputId="ny" name="chkdatos" [(ngModel)]="mcampos.mismodepositante" [binary]="true" (onChange)="verificaDatos()"
+                                [disabled]="controllavado">
+                            </p-checkbox>
+                            <label for="ny" class="ml-2">Mismo dueño</label>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-4">
+                            <label class="f-outputlabel required">Identificación</label>
+                        </div>
+                        <div class="col-span-4">
+                            <p-select class="w-full" appendTo="body" name="tipoidentipersonatran" [options]="ltipoidentificacion" [(ngModel)]="rqMantenimiento.tipoidentipersonatran" required
+                                [filter]="true" filterBy="label" [disabled]="controllavado"></p-select>
+                        </div>
+                        <div class="col-span-4">
+                            <input class="!w-full" name="identipersonatran" type="text" (keypress)="controlEspacio($event)" pInputText [(ngModel)]="rqMantenimiento.identipersonatran" required
+                                [readonly]="controllavado" />
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-4">
+                            <label for="numpap" class="f-outputlabel required">Nombre</label>
+                        </div>
+                        <div class="col-span-8">
+                            <input class="!w-full" name="nombrepersonatran" type="text" pInputText [(ngModel)]="rqMantenimiento.nombrepersonatran" (ngModelChange)="verificarEspaciosNombre($event)"
+                                mayusculas required [readonly]="controllavado" />
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="(!mcampos.mismodepositante || esRepresentanteLicitud) && (tran==1 || tran==8)">
+                        <div class="col-span-4 flex align-center">
+                            <label for="motivotransaccion" class="f-outputlabel required">Motivo</label>
+                        </div>
+                        <div class="col-span-8 flex flex-col gap-4">
+                            <div class="flex items-center">
+                                <p-radiobutton size="large" inputId="motivo_pag" name="motivotransaccion" value="PAG" [(ngModel)]="rqMantenimiento.mdatos.motivotransaccion" required size="large"
+                                    [disabled]="controllavado" />
+                                <label for="motivo_pag" class="ml-2 cursor-pointer">
+                                    Pago / Obligaciones
+                                </label>
+                            </div>
+
+                            <div class="flex items-center">
+                                <p-radiobutton size="large" inputId="motivo_aho" name="motivotransaccion" value="AHO" [(ngModel)]="rqMantenimiento.mdatos.motivotransaccion" required size="large"
+                                    [disabled]="controllavado" />
+                                <label for="motivo_aho" class="ml-2 cursor-pointer">
+                                    Ahorro / Negocio
+                                </label>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="controaltadenominacion">
+                    <div class="col-span-12">
+                        <div class="title_separator f-margin-0">
+                            <i class="material-icons">info</i>
+                            <span>Billetes de alta denominacion</span>
+                        </div>
+                        <hr />
+                    </div>
+
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-7 md:col-span-5">
+                            <label for="forigen" class="f-outputlabel required">Origen Denominación</label>
+                        </div>
+                        <div class="col-span-5 md:col-span-7">
+                            <input class="!w-full" name="forigen" type="text" pInputText [(ngModel)]="rqMantenimiento.origendenominacion" mayusculas required [disabled]="rqMantenimiento.origen" />
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-7 md:col-span-5">
+                            <label for="fdestino" class="f-outputlabel required">Destino Denominación</label>
+                        </div>
+                        <div class="col-span-5 md:col-span-7">
+                            <input class="!w-full" name="fdestino" type="text" pInputText [(ngModel)]="rqMantenimiento.destinodenominacion" mayusculas required [disabled]="rqMantenimiento.destino" />
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-7 md:col-span-9">
+                        </div>
+                        <div class="col-span-2 md:col-span-3">
+                            <app-jasper #altadenominacion [componente]="componentehijo" [formulario]="formFiltros" [mostrarexcel]="false" clasealineacion="f-float-right"
+                                metododescargar="descargarReporteAltaDenominacion">
+                            </app-jasper>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="controllavado">
+                    <div class="col-span-12">
+                        <div class="title_separator f-margin-0">
+                            <i class="material-icons">info</i>
+                            <span>Licitud de fondos</span>
+                        </div>
+                        <hr />
+                    </div>
+
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-7 md:col-span-5">
+                            <label for="forigen" class="f-outputlabel required">Origen</label>
+                        </div>
+                        <div class="col-span-5 md:col-span-7">
+                            <input class="!w-full" name="forigen" type="text" pInputText [(ngModel)]="rqMantenimiento.origen" mayusculas minlength="25" maxlength="300" required [readonly]="grabo" />
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-7 md:col-span-5">
+                            <label for="fdestino" class="f-outputlabel required">Destino</label>
+                        </div>
+                        <div class="col-span-5 md:col-span-7">
+                            <input class="!w-full" name="fdestino" type="text" pInputText [(ngModel)]="rqMantenimiento.destino" mayusculas minlength="25" maxlength="300" required [readonly]="grabo" />
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="!mcampos.mismodepositante || esRepresentanteLicitud">
+                        <div class="col-span-7 md:col-span-5">
+                            <label class="f-outputlabel required">Motivo de transacción</label>
+                        </div>
+                        <div class="col-span-5 md:col-span-7">
+                            <p-select class="w-full" appendTo="body" name="motivotran" [options]="lmotivotransaccion" [(ngModel)]="cdetallemotivo" required [filter]="true" filterBy="label"
+                                [readonly]="grabo"></p-select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="mostrarReporte">
+                        <div class="col-span-7 md:col-span-5">
+                            <!-- <label class="f-outputlabel required">Formulario lleno?</label> -->
+                        </div>
+                        <div class="col-span-3 md:col-span-4">
+                            <!-- <p-checkbox size="large" name="chkfondos" [(ngModel)]="licitudfondos" [binary]="true" [disabled]="!rqMantenimiento.origen || !rqMantenimiento.destino"></p-checkbox> -->
+                        </div>
+                        <div class="col-span-2 md:col-span-3">
+                            <app-jasper #lavado [componente]="componentehijo" [formulario]="formFiltros" [mostrarexcel]="false" clasealineacion="f-float-right"
+                                metododescargar="descargarReporteLavado">
+                            </app-jasper>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1 justify-center">
+                <div class="col-span-12 md:col-span-8 md:col-start-3">
+                    <p-table [value]="lregistros" [scrollable]="true" #tbldeposito>
+                        <ng-template pTemplate="caption">
+                            <div class="text-lg font-bold">Depósito</div>
+                        </ng-template>
+
+                        <ng-template pTemplate="header">
+                            <tr>
+                                <th>Rubro</th>
+                                <th class="!text-right">Monto</th>
+                                <th width="80"></th>
+                            </tr>
+                        </ng-template>
+
+                        <ng-template pTemplate="body" let-reg>
+                            <tr>
+                                <td>{{reg.nombre}}</td>
+
+                                <td class="!text-right">
+                                    <p-inputgroup>
+                                        <p-inputgroup-addon>
+                                            <i class="pi pi-dollar"></i>
+                                        </p-inputgroup-addon>
+                                        <input class="!w-full" type="text" [name]="reg.nombre" pInputText [(ngModel)]="reg.monto" numero maxlength="10" (ngModelChange)="sumaTotal()"
+                                            [disabled]="reg.rubro === 2 || controllavado || controaltadenominacion" />
+                                    </p-inputgroup>
+                                </td>
+
+                                <td class="!text-right" width="80">
+
+                                    <!--<div class="p-inputgroup" *ngIf="reg.rubro === 1 && tran!=5">-->
+                                    <div class="p-inputgroup" *ngIf="reg.rubro === 1">
+                                        <label class="f-outputlabel" style="color: blue;" (click)="mostrarDetalleBilletes()">Detalle</label>
+                                    </div>
+
+                                    <div class="p-inputgroup" *ngIf="reg.rubro === 2">
+                                        <label class="f-outputlabel" style="color: blue;" (click)="mostrarDetalleCheques()">Detalle</label>
+                                    </div>
+
+                                </td>
+                            </tr>
+                        </ng-template>
+
+                        <ng-template pTemplate="footer">
+                            <tr *ngIf="false">
+                                <td style="
+                                font-weight: 100;
+                                ">AD. BOLETOS</td>
+                                <td class="!text-right">
+                                    <p-select class="w-full" appendTo="body" [options]="listasorteo" [(ngModel)]="montoadicionalsorteo" (onChange)="actualizarMonto()"
+                                        name="montoadicionalsorteo"></p-select>
+                                </td>
+                                <td width="80"></td>
+
+                            </tr>
+
+                            <tr>
+                                <td class="!text-right">TOTAL: </td>
+                                <td class="!text-right">
+                                    <div class="flex items-center">
+                                        <i class="pi pi-dollar"></i>
+                                        <label for="pk" class="f-outputtext">{{total | number:'1.2-2' }}</label>
+                                    </div>
+                                </td>
+                                <td width="80"></td>
+                            </tr>
+
+                            <tr *ngIf="tran===5">
+                                <br>
+                                <br>
+                                <br>
+                                <br>
+                                <br>
+                                <br>
+                                <td style="
+                                font-weight: 100;
+                                "></td>
+                                <td class="!text-right">
+
+                                </td>
+                                <td width="80"></td>
+
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="summary">
+                        </ng-template>
+                    </p-table>
+                    <div class="col-span-12"></div>
+                    <app-imprimir (eventimprimir)="ejecutarreimrpesion($event)"></app-imprimir>
+                </div>
+                <app-locales (eventoCheques)="fijarValorCheques($event)"></app-locales>
+                <app-billetes (eventoBilletes)="fijarValorBilletes($event)"></app-billetes>
+            </div>
+
+
+            @if(mod ===5 && (tran ===1|| tran === 8)){
+            <div class="col-span-12 md:col-span-2 my-2 text-center">
+                <button class="!w-auto" pButton type="button" id="lovoperacioncar" name="lovoperacion" (click)="consultarOperacionCartera()" label="Consultar operaciones cartera"></button>
+            </div>
+
+            }
+
+
+            @if(presentarcarteraoperaciones){
+            <div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1 justify-center">
+                <div class="col-span-12 md:col-span-8 md:col-start-3">
+                    <p-table [value]="loperacioncartera" [scrollable]="true" scrollHeight="flex" dataKey="idreg">
+                        <ng-template pTemplate="caption">
+                            <div class="text-lg font-bold">Préstamos</div>
+                        </ng-template>
+
+                        <ng-template pTemplate="header">
+                            <tr>
+                                <th width="120" class="!text-left">Operación</th>
+                                <th width="80" class="!text-right">Estado</th>
+                                <th width="120" class="!text-right">Valor vencido a pagar</th>
+                                <th width="120" class="!text-right">Fecha próxima cuota</th>
+                                <th width="120" class="!text-right">Valor próxima cuota</th>
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="body" let-reg>
+                            <tr>
+                                <td width="120" class="!text-left">{{reg.coperacion}}</td>
+                                <td width="80" class="!text-right">{{reg.nestadocredito}}</td>
+                                <td width="120" class="!text-right">{{ reg.montopagonormal | number:'1.2-2'}}</td>
+                                <td width="80" class="!text-right">{{reg.fvencimientocuotaact}}</td>
+                                <td width="120" class="!text-right">{{ reg.montocuotaact | number:'1.2-2'}}</td>
+                            </tr>
+                        </ng-template>
+                    </p-table>
+                </div>
+            </div>
+            }
+        </form>
+    </div>
+</div>
+
+<p-confirmDialog header="Aviso" icon="pi pi-exclamation-triangle" [style]="{ 'width': '400px', 'height': '175px' }"></p-confirmDialog>
+
+<p-dialog header="Documento licitud de fondos" [(visible)]="mostrarDialogoLicitud" [modal]="true" position="center" [style]="{width: '600px'}" [closable]="cerrarDialogoLicitud">
+
+    <div class="grid grid-cols-12 gap-1">
+        <div class="col-span-12">
+            <app-alert-dialog></app-alert-dialog>
+        </div>
+        <div class="col-span-12">
+            <label class="f-outputlabel required">
+                Se requiere generar el documento de Licitud de Fondos para la posterior firma del socio.
+            </label>
+        </div>
+    </div>
+
+    <div class="flex justify-center items-center mt-3">
+        <app-jasper #lavado [componente]="componentehijo" [formulario]="formFiltros" [mostrarexcel]="false" metododescargar="descargarReporteLavado">
+        </app-jasper>
+    </div>
+
+    @if(controaltadenominacion) {
+    <div class="grid grid-cols-12 gap-1">
+        <br />
+        <div class="col-span-12">
+            <label class="f-outputlabel text-red-600 font-semibold">
+                * El formulario de billetes de alta denominación ha sido procesado. Genere el documento para la firma del socio *
+            </label>
+        </div>
+    </div>
+    }
+</p-dialog>
+
+<p-dialog header="Creación rápida de tercera persona" [(visible)]="mostrarDialogoCrearTerceraPersona" [style]="{width: '75vw', height: '85vh'}" [modal]="true" [closeOnEscape]="false">
+    <div class="col-span-12">
+        <app-alert-dialog></app-alert-dialog>
+    </div>
+    <app-creacion-tercera-persona [tipoIdentificacion]="rqMantenimiento.tipoidentipersonatran" [identificacion]="rqMantenimiento.identipersonatran" [esactualizacion]="actualizarDatosTerceraPersona"
+        (emitirDataPersona)="recibirDataPersona($event)"></app-creacion-tercera-persona>
+</p-dialog>

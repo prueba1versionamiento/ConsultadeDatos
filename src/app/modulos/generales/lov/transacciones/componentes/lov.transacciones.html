@@ -1,0 +1,43 @@
+<p-dialog appendTo="body" header="Lista de transacciones" [(visible)]="displayLov" [style]="{width: '600px'}" [draggable]="false" position="top" appendTo="body" (onShow)="activarfocus()">
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="col-span-12 ">
+            <p-table [value]="lregistros" [scrollable]="true" selectionMode="single" (onRowSelect)="seleccionaRegistro($event)" dataKey="pk.ctransaccion" scrollHeight="475px">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Transacciones</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th class="!text-right" width="70" *ngIf="mostrarModulo">Módulo</th>
+                        <th class="!text-right" width="90">Transacción</th>
+                        <th class="!text-left">Nombre</th>
+                        <th class="!text-center" width="70">Tiene pantalla?</th>
+                    </tr>
+                    <tr>
+                        <th class="!text-right" width="70" *ngIf="mostrarModulo">
+                            <input class="!w-full" type="text" pInputText name="fcmodulo" [(ngModel)]="mfiltros.pk_cmodulo" entero [autofocus]="activefocus" maxlength="2"
+                                [disabled]="mdesabilitaFiltros['pk_cmodulo']" (keyup.enter)="consultar();" />
+                        </th>
+                        <th class="!text-right" width="90"><input class="!w-full" type="text" pInputText name="fpk" [(ngModel)]="mfiltros.pk_ctransaccion" entero maxlength="4"
+                                (keyup.enter)="consultar()" />
+                        </th>
+                        <th class="!text-left"><input class="!w-full" type="text" pInputText name="nombre" [(ngModel)]="mfiltros.nombre" mayusculas maxlength="80" (keyup.enter)="consultar()" /></th>
+                        <th class="!text-center" width="70"></th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr [pSelectableRow]="reg">
+                        <td class="!text-right" width="70" *ngIf="mostrarModulo">{{reg.pk.cmodulo}}</td>
+                        <td class="!text-right" width="90">{{reg.pk.ctransaccion}}</td>
+                        <td class="!text-left">{{reg.nombre}}</td>
+                        <td width="70">
+                            <div class="flex justify-center">
+                                <p-checkbox size="large" [ngModel]="reg.ruta!=null? true: false" [binary]="true" [disabled]="true"></p-checkbox>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</p-dialog>

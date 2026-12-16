@@ -1,0 +1,44 @@
+<p-dialog appendTo="body" header="Vinculaciones legales y familiares" [(visible)]="displayLov" [modal]="true" position="center" [style]="{width: '70vw'}" [closable]="false">
+	<div class="col-span-12">
+		<app-alert-dialog></app-alert-dialog>
+	</div>
+	<form #formDialogo="ngForm" autocomplete="off">
+		<div class="f-datacontent col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="cpersonavinc">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Lista de vinculaciones</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th class="!text-left" width="170">Nombres</th>
+						<th class="!text-left" width="90">Identificación</th>
+						<th class="!text-left" width="170">Nombres Vinc</th>
+						<th class="!text-left" width="90">Identificación Vinc</th>
+						<th class="!text-left" width="100">Tipo Vinc</th>
+						<th class="!text-center" width="100">Acciones</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td class="!text-left" width="170">{{reg.nombres}}</td>
+						<td class="!text-left" width="90">{{reg.identificacion}}</td>
+						<td class="!text-left" width="170">{{reg.nombresvinc}}</td>
+						<td class="!text-left" width="90">{{reg.identificacionvinc}}</td>
+						<td class="!text-left" width="100">{{reg.ntipovinculacionfamiliar}}</td>
+						<td class="!text-center" width="100">
+							<div class="flex justify-center">
+								<p-checkbox size="large" name="{{reg.cpersonavinc}}" [(ngModel)]="reg.seleccionado" [binary]="true" (onChange)="cambiaCheckVinculacionesFamiliares(reg)"></p-checkbox>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+			</p-table>
+		</div>
+		<footer>
+			<acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo" [mostrarConfirmar]="false" metodoCancelar="closeDialog">
+				<button type="button" class="w-full" pButton icon="pi pi-check-circle" (click)="seleccionaRegistro($event)" class="f-btn" label="Aceptar" title="Aceptar"></button>
+			</acciones-dialogo>
+		</footer>
+	</form>
+</p-dialog>

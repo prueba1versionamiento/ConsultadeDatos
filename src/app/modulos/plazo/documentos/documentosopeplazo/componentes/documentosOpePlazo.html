@@ -1,0 +1,54 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+    </div>
+
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-8">
+            <div class="col-span-12 md:col-span-2">
+                <label for="fcpersona" class="f-outputlabel required">Persona</label>
+            </div>
+            <div class="col-span-1">
+                <input class="!w-full" name="fcpersona" type="text" pInputText [ngModel]="mcampos.cpersona" required [readOnly]="true" />
+            </div>
+            <div class="col-span-2 md:col-span-2">
+                <input class="!w-full" name="fidenti" type="text" pInputText [(ngModel)]="mcampos.identificacion" required [readOnly]="true" />
+            </div>
+            <div class="col-span-10 md:col-span-6">
+                <input class="!w-full" type="text" pInputText name="npersona" [(ngModel)]="mcampos.nombre" [readOnly]="true" />
+            </div>
+            <div class="col-span-1">
+                <button pButton type="button" name="lovpersona" (click)="mostrarLovPersona()" icon="pi pi-directions" class="p-button-rounded" autofoco></button>
+            </div>
+            <app-lov-personas (eventoCliente)="fijarLovPersonaSelec($event)"></app-lov-personas>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-8">
+            <div class="col-span-12 md:col-span-2">
+                <label for="fcoperacion" class="f-outputlabel required">Operación</label>
+            </div>
+            <div class="col-span-9 md:col-span-8">
+                <input class="!w-full" name="fcoperacion" type="text" pInputText [(ngModel)]="mfiltrosigual.pk" (keyup.enter)="consultarDatosOperacion()" required />
+            </div>
+            <div class="col-span-2 md:col-span-1">
+                <input class="!w-full" type="text" pInputText name="fcmoneda" [(ngModel)]="mcampos.cmoneda" [readOnly]="true" />
+            </div>
+            <div class="col-span-1">
+                <button pButton type="button" name="lovoperacion" (click)="mostrarLovOperacion()" icon="pi pi-directions" class="p-button-rounded">
+                </button>
+            </div>
+            <app-lov-operacion-plazo (eventoOperPlazo)="fijarLovOperacionSelec($event)"></app-lov-operacion-plazo>
+        </div>
+    </form>
+
+    <p-tabView>
+        <p-tabPanel header="Documentos" [selected]="true">
+            <app-docs-transaccion [componenteprincipal]="componentehijo"></app-docs-transaccion>
+        </p-tabPanel>
+        <p-tabPanel header="Datos generales">
+            <app-solicitud></app-solicitud>
+            <app-datos-generales [solicitud]="solicitudComponent"></app-datos-generales>
+        </p-tabPanel>
+
+    </p-tabView>
+</div>

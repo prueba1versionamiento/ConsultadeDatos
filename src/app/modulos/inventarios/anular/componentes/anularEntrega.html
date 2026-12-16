@@ -1,0 +1,77 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+    </div>
+    <form #formFiltros="ngForm" class="f-filtros border border-1 grid grid-cols-12 gap-1 mb-1">
+
+        <app-lov-oper-inventario class="col-span-12 my-4" (eventoOperInventario)="fijarLovOperacionInventarioSelec($event)" [componentePadre]="componentehijo"></app-lov-oper-inventario>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-8">
+            <div class="col-span-12 md:col-span-3">
+                <label for="fdesde" class="f-outputlabel required">Fecha contable</label>
+            </div>
+            <div class="col-span-3">
+                <p-datepicker appendTo="body" name="fdesde" [(ngModel)]="mcampos.fcontable" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual"
+                    [dateFormat]="formatofecha" required showButtonBar="true"> </p-datepicker>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div class="col-span-12 md:col-span-2">
+                <label for="fpkcmodulo" class="f-outputlabel">Transacción</label>
+            </div>
+            <div class="col-span-2 md:col-span-1">
+                <input class="!w-full" id="fpkcmodulo" name="fpkcmodulo" type="text" pInputText [(ngModel)]="mfiltros.cmodulo" [readOnly]="true" />
+            </div>
+            <div class="col-span-2 md:col-span-1">
+                <input class="!w-full" id="fpkctransaccion" name="fpkctransaccion" type="text" pInputText [(ngModel)]="mfiltros.ctransaccion" [readOnly]="true" />
+            </div>
+            <div class="col-span-9 md:col-span-6">
+                <input class="!w-full" type="text" pInputText id="fntransaccion" name="fntransaccion" [(ngModel)]="mcampos.ntransaccion" [readOnly]="true" />
+            </div>
+            <div class="col-span-1 md:col-span-1">
+                <button pButton type="button" id="lovtransacciones" name="lovtransacciones" (click)="mostrarLovTransacciones()" icon="pi pi-directions" class="p-button-rounded"></button>
+            </div>
+            <app-lov-transacciones (eventoTransaccion)="fijarLovTransaccionesSelec($event)"></app-lov-transacciones>
+        </div>
+
+
+    </form>
+</div>
+
+<div class="f-datacontent grid grid-cols-12">
+    <div class="col-span-12">
+        <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+            <ng-template pTemplate="caption">
+                <div class="text-lg font-bold">Movimientos de la cuenta.</div>
+                <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+            </ng-template>
+            <ng-template pTemplate="header">
+                <tr>
+                    <th class="!text-left" width="120">Operación</th>
+                    <th class="!text-left" width="150">Módulo</th>
+                    <th class="!text-right" width="80">Transacción</th>
+                    <th class="!text-left">Nombre</th>
+                    <th class="!text-left" width="150">Fecha</th>
+                    <th class="!text-right" width="120">Monto</th>
+                    <th width="120" class="!text-left">Acciones</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-reg>
+                <tr>
+                    <td class="!text-left" width="120">{{reg.pk.coperacion}}</td>
+                    <td class="!text-left" width="150">{{reg.mdatos.nmodulo}}</td>
+                    <td class="!text-right" width="80">{{reg.ctransaccion}}</td>
+                    <td class="!text-left">{{reg.mdatos.ntransaccion}}</td>
+                    <td class="!text-left" width="150">{{ reg.freal | fechaentero}}</td>
+                    <td class="!text-right" width="120">{{ reg.monto | number:'1.2-2'}}</td>
+                    <td width="120">
+                        <div class="f-table-actions">
+                            <reversar-caja [componente]="componentehijo" [reg]="reg" [etiqueta]="'Anular'"></reversar-caja>
+                        </div>
+                    </td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </div>
+</div>

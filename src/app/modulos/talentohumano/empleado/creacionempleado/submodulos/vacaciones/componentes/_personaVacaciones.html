@@ -1,0 +1,35 @@
+<div class="f-contenedor-transaccion">
+
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Periodos de vacaciones</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th class="!text-left">Periodo inicio</th>
+						<th class="!text-left">Periodo fin</th>
+						<th class="!text-right"># días vacaciones</th>
+						<th class="!text-right"># días solicitados</th>
+						<th class="!text-right"># horas solicitadas</th>
+						<th class="!text-right"># días disponibles</th>
+						<th class="!text-right"># horas disponibles</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td class="!text-left">{{integerToFormatoFechaISO(reg.fperiodoinicio)}}</td>
+						<td class="!text-left">{{integerToFormatoFechaISO(reg.fperiodofin)}}</td>
+						<td class="!text-right">{{reg.numdiasvacaciones}}</td>
+						<td class="!text-right">{{reg.numdiassolicitados}}</td>
+						<td class="!text-right">{{reg.numhorassolicitadas}}</td>
+						<td class="!text-right">{{reg.numdiasdisponibles}}</td>
+						<td class="!text-right">{{reg.numhorasdisponibles}}</td>
+					</tr>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>

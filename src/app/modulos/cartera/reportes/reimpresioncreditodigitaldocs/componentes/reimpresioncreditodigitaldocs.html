@@ -1,0 +1,52 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+    </div>
+
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-8">
+            <div class="col-span-12 md:col-span-3">
+                <label for="fcpersona" class="f-outputlabel">Persona:</label>
+            </div>
+            <div class="col-span-12 md:col-span-1">
+                <input class="!w-full" name="fcpersona" type="text" pInputText [ngModel]="mfiltros.cpersona" [readOnly]="true" required />
+            </div>
+            <div class="col-span-12 md:col-span-7">
+                <input class="!w-full" type="text" pInputText id="npersona" name="npersona" [(ngModel)]="mcampos.npersona" [disabled]="true" />
+            </div>
+            <div class="col-span-12 md:col-span-1">
+                <button pButton type="button" id="lovpersona" name="lovpersona" (click)="mostrarLovPersona()" icon="pi pi-directions" class="p-button-rounded f-float-right"></button>
+            </div>
+            <app-lov-personas (eventoCliente)="fijarLovPersonaSelec($event)"></app-lov-personas>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-8">
+            <div class="col-span-12 md:col-span-3">
+                <label for="fcoperacion" class="f-outputlabel required">Operación</label>
+            </div>
+            <div class="col-span-2 md:col-span-1">
+                <input class="!w-full" type="text" pInputText id="fcmoneda" name="fcmoneda" [(ngModel)]="mcampos.cmoneda" [readOnly]="true" required />
+            </div>
+            <div class="col-span-9 md:col-span-7">
+                <input class="!w-full" id="fcoperacion" name="fcoperacion" type="text" pInputText [(ngModel)]="mcampos.coperacion" [readOnly]="true" />
+            </div>
+            <div class="col-span-12 md:col-span-1">
+                <button pButton type="button" id="lovoperacion" name="lovoperacion" (click)="mostrarLovOperacion()" icon="pi pi-directions" class="p-button-rounded f-float-right">
+                </button>
+            </div>
+            <app-lov-operacion-cartera (eventoOperCartera)="fijarLovOperacionSelec($event)"></app-lov-operacion-cartera>
+        </div>
+    </form>
+    <div class="grid grid-cols-12 gap-1 mb-2" *ngIf="mostrarDocLogs">
+        <div class="col-span-12 flex justify-center">
+            <p-fieldset legend="Logs Facetec">
+                <app-jasper [componente]="componentehijo" [formulario]="formFiltros" [mostrarVisorDialogo]="true" metododescargar="descargarReporte">
+                </app-jasper>
+            </p-fieldset>
+        </div>
+    </div>
+    <app-docs-transaccion [componenteprincipal]="componentehijo" [generarReporte]="true" [mostrarVer]="true" (genReporte)="descargarDocsReporte($event)"></app-docs-transaccion>
+</div>
+<div [hidden]="true">
+    <app-jasper #docscreditopreaprobado [componente]="componentehijo" [formulario]="formFiltros" [mostrarVisorDialogo]="true"></app-jasper>
+</div>

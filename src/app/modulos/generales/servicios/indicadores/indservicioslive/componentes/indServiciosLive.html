@@ -1,0 +1,82 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+	<div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<highcharts-chart [constructorType]="chartConstructor" [options]="chartOptions" style="width: 100%; height: 400px; display: block;"></highcharts-chart>
+		</div>
+	</div>
+</div>
+
+<p-dialog appendTo="body" header="Datos transacción" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center">
+	<form #formDialogo="ngForm" autocomplete="off">
+		<div class="f-dialogo" style="max-width: 800px">
+			<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="pk" class="f-outputlabel">Transacción</label>
+					</div>
+					<div class="col-span-12 md:col-span-3">
+						<label class="f-outputtext">{{puntoSeleccionado.nt}}</label>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="pk" class="f-outputlabel">Tiempo Proceso</label>
+					</div>
+					<div class="col-span-12 md:col-span-3">
+						<label class="f-outputtext">{{puntoSeleccionado.y}} (Min.)</label>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="nombre" class="f-outputlabel">Tiempo Servicios:</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<label class="f-outputtext">{{puntoSeleccionado.ts}} (Seg.)</label>
+					</div>
+				</div>
+
+				<div class="col-span-12">
+					<p-table [value]="ldatosdetalle" [scrollable]="true" scrollHeight="350px">
+						<ng-template pTemplate="caption">
+							<div class="text-lg font-bold">Detalle log</div>
+						</ng-template>
+						<ng-template pTemplate="header">
+							<tr>
+								<th>Método</th>
+								<th width="120">Fecha inicio</th>
+								<th width="120">Fecha fin</th>
+								<th width="80">Tiempo</th>
+								<th width="100">IP</th>
+								<th width="60">Exito?</th>
+							</tr>
+						</ng-template>
+						<ng-template pTemplate="body" let-reg>
+							<tr>
+								<td>{{reg.nm}}</td>
+								<td width="120">{{reg.fi}}</td>
+								<td width="120">{{reg.ff}}</td>
+								<td width="80">{{reg.t}} (Seg.)</td>
+								<td width="100">{{reg.ip}}</td>
+								<td width="60">{{reg.ex==true? 'SI': 'NO'}}</td>
+							</tr>
+						</ng-template>
+					</p-table>
+				</div>
+			</div>
+			<footer>
+				<div class="col-span-12"></div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<button type="button" class="w-full" pButton icon="pi pi-times-circle" (click)="mostrarDialogoGenerico = false" label="Cerrar" class="f-btn p-button-warn">
+					</button>
+				</div>
+				<div class="col-span-12"></div>
+			</footer>
+		</div>
+	</form>
+</p-dialog>

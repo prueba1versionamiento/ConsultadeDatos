@@ -1,0 +1,43 @@
+<p-dialog appendTo="body" header="Lista de requisitos" [(visible)]="displayLov" [style]="{width: '60vw'}" [draggable]="false" position="top" appendTo="body">
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="col-span-12 ">
+            <p-table [value]="lregistros" [scrollable]="true" selectionMode="single" (onRowSelect)="seleccionaRegistro($event)" dataKey="idreg" scrollHeight="475px">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Requisitos</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th class="!text-right" width="90">Código</th>
+                        <th class="!text-left">Siglas</th>
+                        <th class="!text-left">Nombre</th>
+                        <th class="!text-left" width="250">Tipo documento</th>
+                    </tr>
+                    <tr>
+                        <th class="!text-right" width="90">
+                            <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="fpk" placeholder="Filtro" [(ngModel)]="mfiltros.pk" entero
+                                    maxlength="9" (keyup.enter)="consultar()" autocomplete="off" /></p-floatlabel>
+                        </th>
+                        <th class="!text-right" width="90">
+                            <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="fsiglas" placeholder="Filtro" [(ngModel)]="mfiltros.siglas"
+                                    mayusculas maxlength="9" (keyup.enter)="consultar()" autocomplete="off" /></p-floatlabel>
+                        </th>
+                        <th class="!text-left">
+                            <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="nombre" [(ngModel)]="mfiltros.nombre" autofoco
+                                    placeholder="Filtro" mayusculas maxlength="100" (keyup.enter)="consultar()" autocomplete="off" /></p-floatlabel>
+                        </th>
+                        <th class="!text-left"></th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr [pSelectableRow]="reg">
+                        <td class="!text-right" width="50">{{reg.pk}}</td>
+                        <td class="!text-left">{{reg.siglas}}</td>
+                        <td class="!text-left">{{reg.nombre}}</td>
+                        <td class="!text-left" width="100">{{reg.mdatos.ntipodocumento}}</td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</p-dialog>

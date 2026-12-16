@@ -1,0 +1,43 @@
+<div class="f-contenedor-transaccion">
+  <div class="f-acciones-cabecera grid grid-cols-1">
+    <acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+  </div>
+  <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+    <div class="grid grid-cols-12 col-span-12 md:col-span-10 md:col-start-2 gap-1 mb-1">
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-2">
+          <label for="nentidad" class="f-outputlabel required">Entidad financiera</label>
+        </div>
+        <div class="col-span-12 md:col-span-4">
+          <p-select class="w-full" appendTo="body" name="nentidad" [options]="lEntidadFinanciera" [(ngModel)]="mcampos.idEntidad" required [filter]="true" filterBy="label"
+            (onChange)="filtroConvenios(mcampos.idEntidad)">
+          </p-select>
+        </div>
+      </div>
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-2">
+          <label for="fconvenio" class="f-outputlabel required">Fecha convenio</label>
+        </div>
+        <div class="col-span-12 md:col-span-4">
+          <p-select class="w-full" appendTo="body" name="fconvenio" [options]="lconvenios" [(ngModel)]="mcampos.idConvenio" required [filter]="true" filterBy="label" (onChange)="setearFiltroEstado()">
+          </p-select>
+        </div>
+      </div>
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-2">
+          <label for="estado" class="f-outputlabel required">Estado</label>
+        </div>
+        <div class="col-span-12 md:col-span-4">
+          <p-select class="w-full" appendTo="body" name="estado" [options]="lestados" [(ngModel)]="mcampos.idEstado" required [filter]="true" filterBy="label">
+          </p-select>
+        </div>
+      </div>
+    </div>
+  </form>
+
+  <div class="f-datacontent grid grid-cols-12 gap-1">
+    <div class="col-span-12 flex justify-center">
+      <app-jasper #reporte [componente]="componentehijo" [formulario]="formFiltros" metododescargar="reporteRegistros" clasealineacion="f-center"></app-jasper>
+    </div>
+  </div>
+</div>

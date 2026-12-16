@@ -1,0 +1,74 @@
+<div class="f-contenedor-transaccion grid grid-cols-12">
+	<div class="col-span-12 flex justify-start">
+		<div class="w-full">
+			<div class="f-acciones-cabecera flex w-full justify-end">
+				<acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+			</div>
+			<div class="col-span-12">
+				<app-alert-dialog></app-alert-dialog>
+			</div>
+			<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-9">
+						<app-lov-oper-plazo (eventoOperPlazo)="fijarLovOperacionPlazoSelec($event)" [componentePadre]="componentehijo"></app-lov-oper-plazo>
+					</div>
+					<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+						<div class="col-span-12 md:col-span-1">
+							<label for="fpkcmodulo" class="f-outputlabel">Transacción</label>
+						</div>
+						<div class="col-span-2 md:col-span-1">
+							<input class="!w-full" id="fpkcmodulo" name="fpkcmodulo" type="text" pInputText [(ngModel)]="mfiltros.cmodulo" [readOnly]="true" />
+						</div>
+						<div class="col-span-2 md:col-span-1">
+							<input class="!w-full" id="fpkctransaccion" name="fpkctransaccion" type="text" pInputText [(ngModel)]="mfiltros.ctransaccion" [readOnly]="true" />
+						</div>
+						<div class="col-span-9 md:col-span-6">
+							<input class="!w-full" type="text" pInputText id="fntransaccion" name="fntransaccion" [(ngModel)]="mcampos.ntransaccion" [readOnly]="true" />
+						</div>
+						<div class="col-span-1 md:col-span-1">
+							<button pButton type="button" id="lovtransacciones" name="lovtransacciones" (click)="mostrarLovTransacciones()" icon="pi pi-directions" class="p-button-rounded"></button>
+						</div>
+						<app-lov-transacciones (eventoTransaccion)="fijarLovTransaccionesSelec($event)"></app-lov-transacciones>
+					</div>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>
+
+<div class="f-datacontent grid grid-cols-12">
+	<div class="col-span-12">
+		<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+			<ng-template pTemplate="caption">
+				<div class="text-lg font-bold">Movimientos de la cuenta.</div>
+				<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+			</ng-template>
+			<ng-template pTemplate="header">
+				<tr>
+					<th width="120" class="!text-left">Operación</th>
+					<th width="80" class="!text-right">Módulo</th>
+					<th width="80" class="!text-right">Transacción</th>
+					<th class="!text-left">Nombre</th>
+					<th width="150" class="!text-left">Fecha</th>
+					<th width="100" class="!text-right">Monto</th>
+					<th width="120" class="!text-left">Acciones</th>
+				</tr>
+			</ng-template>
+			<ng-template pTemplate="body" let-reg>
+				<tr>
+					<td width="100" class="!text-left">{{reg.pk.coperacion}}</td>
+					<td class="!text-left">{{reg.cmodulo}}</td>
+					<td class="!text-left">{{reg.ctransaccion}}</td>
+					<td class="!text-left">{{reg.mdatos.ntransaccion}}</td>
+					<td class="!text-left">{{ reg.freal | fechaentero}}</td>
+					<td class="!text-left">{{ reg.monto | number:'1.2-2'}}</td>
+					<td width="120">
+						<div class="f-table-actions">
+							<reversar-caja [componente]="componentehijo" [reg]="reg" [formulario]="formureversocaja"></reversar-caja>
+						</div>
+					</td>
+				</tr>
+			</ng-template>
+		</p-table>
+	</div>
+</div>

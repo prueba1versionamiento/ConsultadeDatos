@@ -1,0 +1,99 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+    </div>
+
+    <form #formFiltros="ngForm" class="f-filtros border border-1">
+        <div class="col-span-12 md:col-span-10 mt-4">
+            <app-lov-oper-vista (eventoOperVista)="fijarLovOperacionVistaSelec($event)" [componentePadre]="componentehijo" [buscarporcuenta]="false" [digdocumentos]="true"></app-lov-oper-vista>
+        </div>
+    </form>
+    <p-tabView>
+        <p-tabPanel header="Documentos General" [selected]="true">
+            <div class="f-datacontent grid grid-cols-12 gap-1">
+                <div class="grid grid-cols-12 col-span-12 md:col-span-6 gap-1" *ngIf="isPersonaJuridico">
+                    <app-docs-tramites class="col-span-12" #aperturaAComponent metododescargarJasper="descargarAperturaAprobacion" [firma]="false" [cdocumentotarea]="cdocumentotareaApertura"
+                        [tareaid]="registro.mdatos.idtarea" [ctarea]="ctarea" [componenteprincipal]="componentehijo" [labelReporte]="'Apertura de Cuentas Persona Jurídica'"
+                        [coperacion]="mcampos.coperacion" [readOnlyDoc]="true" [validacionAdional]="mcampos.firmadigital"></app-docs-tramites>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 md:col-span-6 gap-1" *ngIf="isPersonaNatural">
+                    <app-docs-tramites class="col-span-12" #aperturaAComponent metododescargar="descargarAperturaAprobacion" [cdocumentotarea]="cdocumentotareaApertura"
+                        [tareaid]="registro.mdatos.idtarea" [ctarea]="ctarea" [componenteprincipal]="componentehijo" [labelReporte]="'Apertura de Cuentas Persona Natural'"
+                        [coperacion]="mcampos.coperacion" [readOnlyDoc]="true" [validacionAdional]="mcampos.firmadigital"></app-docs-tramites>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 md:col-span-6 gap-1" *ngIf="mostrarSolicitudConsejoAdmi">
+                    <app-docs-tramites class="col-span-12" #documentSoliAdmiComponent metododescargar="descargarNuevoReporteCertificadoAportacion" [cdocumentotarea]="cdocumentotareaSolAdm"
+                        [tareaid]="registro.mdatos.idtarea" [ctarea]="ctarea" [componenteprincipal]="componentehijo" [labelReporte]="'Solicitud Consejo Administración'" *ngIf="isPersonaNatural"
+                        [coperacion]="mcampos.coperacion" [readOnlyDoc]="true" [validacionAdional]="mcampos.firmadigital"></app-docs-tramites>
+
+                    <app-docs-tramites class="col-span-12" #documentSoliAdmiComponent metododescargarJasper="descargarNuevoReporteCertificadoAportacion" [firma]="false"
+                        [cdocumentotarea]="cdocumentotareaSolAdm" [tareaid]="registro.mdatos.idtarea" [ctarea]="ctarea" [componenteprincipal]="componentehijo"
+                        [labelReporte]="'Solicitud Consejo Administración'" *ngIf="isPersonaJuridico" [coperacion]="mcampos.coperacion" [readOnlyDoc]="true"
+                        [validacionAdional]="mcampos.firmadigital"></app-docs-tramites>
+                </div>
+                @if(!mostrarDocumentoCRS){
+                <div class="grid grid-cols-12 col-span-12 md:col-span-6 gap-1" *ngIf="isPersonaNatural || isPersonaJuridico">
+                    <app-docs-tramites class="col-span-12" #documentCRSComponent metododescargar="descargarNuevoReporteCRS" [cdocumentotarea]="cdocumentotareaCRS" [tareaid]="registro.mdatos.idtarea"
+                        [ctarea]="ctarea" [componenteprincipal]="componentehijo" [labelReporte]="'Documento CRS'" *ngIf="isPersonaNatural" [coperacion]="mcampos.coperacion" [readOnlyDoc]="true"
+                        [validacionAdional]="mcampos.firmadigital"></app-docs-tramites>
+
+                    <app-docs-tramites class="col-span-12" #documentCRSComponent metododescargarJasper="descargarNuevoReporteCRS" [firma]="false" [cdocumentotarea]="cdocumentotareaCRS"
+                        [tareaid]="registro.mdatos.idtarea" [ctarea]="ctarea" [componenteprincipal]="componentehijo" [labelReporte]="'Documento CRS'" *ngIf="isPersonaJuridico"
+                        [coperacion]="mcampos.coperacion" [readOnlyDoc]="true" [validacionAdional]="mcampos.firmadigital"></app-docs-tramites>
+                </div>
+                }
+                <div class="grid grid-cols-12 col-span-12 md:col-span-6 gap-1" *ngIf="isPersonaNatural || isPersonaJuridico">
+                    <app-docs-tramites class="col-span-12" #documentContratoComponent metododescargar="descargarNuevoContratoPorProducto" [cdocumentotarea]="cdocumentotareaContrato"
+                        [tareaid]="registro.mdatos.idtarea" [ctarea]="ctarea" [componenteprincipal]="componentehijo" labelReporte="Contrato" *ngIf="isPersonaNatural" [coperacion]="mcampos.coperacion"
+                        [readOnlyDoc]="true" [validacionAdional]="mcampos.firmadigital"></app-docs-tramites>
+
+                    <app-docs-tramites class="col-span-12" #documentContratoComponent metododescargarJasper="descargarNuevoContratoPorProducto" [firma]="false"
+                        [cdocumentotarea]="cdocumentotareaContrato" [tareaid]="registro.mdatos.idtarea" [ctarea]="ctarea" [componenteprincipal]="componentehijo" labelReporte="Contrato"
+                        *ngIf="isPersonaJuridico" [coperacion]="mcampos.coperacion" [readOnlyDoc]="true" [validacionAdional]="mcampos.firmadigital"></app-docs-tramites>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 md:col-span-6 gap-1" *ngIf="mostrarTablaAhorroProgramado">
+                    <app-docs-tramites class="col-span-12" #tablaAhorroComponente metododescargar="descargarNuevoTablaAhorroProgramado" [cdocumentotarea]="cdocumentotareaTabla"
+                        [tareaid]="registro.mdatos.idtarea" [ctarea]="ctarea" [componenteprincipal]="componentehijo" [labelReporte]="'Tabla de pagos'" *ngIf="isPersonaNatural"
+                        [coperacion]="mcampos.coperacion" [readOnlyDoc]="true" [validacionAdional]="mcampos.firmadigital"></app-docs-tramites>
+
+                    <app-docs-tramites class="col-span-12" #tablaAhorroComponente metododescargarJasper="descargarNuevoTablaAhorroProgramado" [firma]="false" [cdocumentotarea]="cdocumentotareaTabla"
+                        [tareaid]="registro.mdatos.idtarea" [ctarea]="ctarea" [componenteprincipal]="componentehijo" [labelReporte]="'Tabla de pagos'" *ngIf="isPersonaJuridico"
+                        [coperacion]="mcampos.coperacion" [readOnlyDoc]="true" [validacionAdional]="mcampos.firmadigital"></app-docs-tramites>
+                </div>
+                <hr />
+            </div>
+            <div class="f-datacontent grid grid-cols-12" *ngIf="isExistSolicitudRetiro">
+                <div class="grid grid-cols-12 col-span-6 gap-1 items-center justify-center" *ngIf="solicitudRetiroSocio.ctiporetirocdetalle === '2'">
+
+                    <div class="col-span-12 md:col-span-3">
+                        <label class="f-outputlabel">Solicitud Retiro Cierre de Cuenta</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8 flex justify-end">
+                        <app-jasper [componente]="componentehijo" [formulario]="formFiltros" [mostrarexcel]="false" metododescargar="descargarReporteCierreCuenta"></app-jasper>
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-6 gap-1 items-center justify-center" *ngIf="solicitudRetiroSocio.ctiporetirocdetalle === '1'">
+
+                    <div class="col-span-12 md:col-span-3">
+                        <label class="f-outputlabel">Solicitud Retiro Socio</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8 flex justify-end">
+                        <app-jasper #reporteRetiroSocio [componente]="componentehijo" [formulario]="formFiltros" [mostrarexcel]="false" metododescargar="descargarReporteRetiroSocio"></app-jasper>
+                    </div>
+                    <div class="col-span-12 md:col-span-3" *ngIf="solicitudRetiroSocio.nbeneficiario && solicitudRetiroSocio.identbeneficiario">
+                        <label class="f-outputlabel">Solicitud Retiro Socio(Benefeciario)</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8 flex justify-end" *ngIf="solicitudRetiroSocio.nbeneficiario && solicitudRetiroSocio.identbeneficiario">
+                        <app-jasper [componente]="componentehijo" [formulario]="formFiltros" [mostrarexcel]="false" metododescargar="descargarReporteRetiroSocioBenf"></app-jasper>
+                    </div>
+                </div>
+            </div>
+        </p-tabPanel>
+        <p-tabPanel header="Documentos Flujo" [disabled]="!this.registro.csolicitud">
+            <app-descargar-docs-tramite></app-descargar-docs-tramite>
+        </p-tabPanel>
+    </p-tabView>
+</div>

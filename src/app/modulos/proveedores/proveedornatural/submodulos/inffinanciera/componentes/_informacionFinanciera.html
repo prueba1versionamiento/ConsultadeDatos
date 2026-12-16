@@ -1,0 +1,185 @@
+<div class="f-contenedor-transaccion">
+
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-2">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="350px" dataKey="idreg">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Situación Financiera</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="60" class="!text-left">Año</th>
+						<th class="!text-right">Activos</th>
+						<th class="!text-right">Pasivos</th>
+						<th class="!text-right">Patrimonio</th>
+						<th class="!text-right">Ventas / Ingresos anuales</th>
+						<th class="!text-right">Egresos anuales</th>
+						<th class="!text-right">Utilidad</th>
+						<th class="!text-right">Capital de trabajo</th>
+						<th width="100" class="!text-left">Acciones</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td width="60" class="!text-left">{{reg.pk.fsituacionfinanciera}}</td>
+						<td class="!text-right">{{reg.totalactivos | number:'1.2-2'}}</td>
+						<td class="!text-right">{{reg.totalpasivos | number:'1.2-2'}}</td>
+						<td class="!text-right">{{reg.patrimonio | number:'1.2-2'}}</td>
+						<td class="!text-right">{{reg.totalingresos | number:'1.2-2'}}</td>
+						<td class="!text-right">{{reg.totalegresos | number:'1.2-2'}}</td>
+						<td class="!text-right">{{reg.utilidad | number:'1.2-2'}}</td>
+						<td class="!text-right">{{reg.capitaltrabajo | number:'1.2-2'}}</td>
+						<td width="100">
+							<div class="f-table-actions">
+								<acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary">
+					<div class="f-acciones-footer" *ngIf="ins">
+						<button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+					</div>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>
+
+<p-dialog appendTo="body" header="Situación financiera" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" [contentStyle]="{'overflow':'visible'}">
+	<app-alert-dialog></app-alert-dialog>
+	<form #formularioFinanciera="ngForm" autocomplete="off">
+		<div class="f-dialogo" style="max-width: 700px">
+			<div class="f-datacontent grid grid-cols-12 gap-1">
+				<div class="col-span-12">
+					<acciones-editar [formAcciones]="formularioFinanciera" [componentes]="[componentehijo]"></acciones-editar>
+				</div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+					<div class="col-span-12 md:col-span-7">
+						<label for="aniosf" class="f-outputlabel required">Año</label>
+					</div>
+					<div class="col-span-12 md:col-span-5">
+						<p-inputgroup>
+							<p-inputgroup-addon>
+								<i class="pi pi-dollar"></i>
+							</p-inputgroup-addon>
+							<input class="!w-full" type="text" pInputText id="aniosf" name="aniosf" [(ngModel)]="registro.pk.fsituacionfinanciera" maxlength="4" required entero
+								[disabled]="!editable || !registro.esnuevo" />
+						</p-inputgroup>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6" *ngIf="tran != 6"></div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6" *ngIf="tran != 6">
+					<div class="col-span-12 md:col-span-7">
+						<label for="activos" class="f-outputlabel required">Activos</label>
+					</div>
+					<div class="col-span-12 md:col-span-5">
+						<p-inputgroup>
+							<p-inputgroup-addon>
+								<i class="pi pi-dollar"></i>
+							</p-inputgroup-addon>
+							<input class="!w-full" type="text" pInputText id="totalactivos" name="totalactivos" [(ngModel)]="registro.totalactivos" maxlength="15" required numero
+								[disabled]="!editable" (ngModelChange)="calcularPatrimonio()" />
+						</p-inputgroup>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6" *ngIf="tran != 6">
+					<div class="col-span-12 md:col-span-7">
+						<label for="pasivos" class="f-outputlabel required">Pasivos</label>
+					</div>
+					<div class="col-span-12 md:col-span-5">
+						<p-inputgroup>
+							<p-inputgroup-addon>
+								<i class="pi pi-dollar"></i>
+							</p-inputgroup-addon>
+							<input class="!w-full" type="text" pInputText id="totalpasivos" name="totalpasivos" [(ngModel)]="registro.totalpasivos" maxlength="15" required numero
+								[disabled]="!editable" (ngModelChange)="calcularPatrimonio()" />
+						</p-inputgroup>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6" *ngIf="tran != 6">
+					<div class="col-span-12 md:col-span-7">
+						<label for="patrimonio" class="f-outputlabel required">Patrimonio</label>
+					</div>
+					<div class="col-span-12 md:col-span-5">
+						<p-inputgroup>
+							<p-inputgroup-addon>
+								<i class="pi pi-dollar"></i>
+							</p-inputgroup-addon>
+							<input class="!w-full" type="text" pInputText id="patrimonio" name="patrimonio" [(ngModel)]="registro.patrimonio" maxlength="15" required numero [disabled]="true" />
+						</p-inputgroup>
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6"></div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+					<div class="col-span-12 md:col-span-7">
+						<label for="totalingresos" class="f-outputlabel required">Ventas/Ingresos anuales</label>
+					</div>
+					<div class="col-span-12 md:col-span-5">
+						<p-inputgroup>
+							<p-inputgroup-addon>
+								<i class="pi pi-dollar"></i>
+							</p-inputgroup-addon>
+							<input class="!w-full" type="text" pInputText id="totalingresos" name="totalingresos" [(ngModel)]="registro.totalingresos" maxlength="15" required numero
+								[disabled]="!editable" (ngModelChange)="calcularUtilidad()" />
+						</p-inputgroup>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+					<div class="col-span-12 md:col-span-7">
+						<label for="totalegresos" class="f-outputlabel required">Egresos anuales</label>
+					</div>
+					<div class="col-span-12 md:col-span-5">
+						<p-inputgroup>
+							<p-inputgroup-addon>
+								<i class="pi pi-dollar"></i>
+							</p-inputgroup-addon>
+							<input class="!w-full" type="text" pInputText id="totalegresos" name="totalegresos" [(ngModel)]="registro.totalegresos" maxlength="15" required numero
+								[disabled]="!editable" (ngModelChange)="calcularUtilidad()" />
+						</p-inputgroup>
+					</div>
+				</div>
+
+				<!-- <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+					<div class="col-span-12 md:col-span-7">
+						<label for="utilidad" class="f-outputlabel required">Utilidad</label>
+					</div>
+					<div class="col-span-12 md:col-span-5">
+						<p-inputgroup>
+									<p-inputgroup-addon>
+										<i class="pi pi-dollar"></i>
+									</p-inputgroup-addon>
+							<input class="!w-full" type="text" pInputText id="utilidad" name="utilidad" [(ngModel)]="registro.utilidad" maxlength="15" required numero [disabled]="true" />
+								</p-inputgroup>
+					</div>
+				</div> -->
+
+				<!-- <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6"></div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+					<div class="col-span-12 md:col-span-7">
+						<label for="captra" class="f-outputlabel">Capital de trabajo</label>
+					</div>
+					<div class="col-span-12 md:col-span-5">
+						<p-inputgroup>
+									<p-inputgroup-addon>
+										<i class="pi pi-dollar"></i>
+									</p-inputgroup-addon>
+							<input class="!w-full" type="text" pInputText id="captra" name="captra" [(ngModel)]="registro.capitaltrabajo" maxlength="15" numero [disabled]="!editable" />
+								</p-inputgroup>
+					</div>
+				</div> -->
+
+			</div>
+			<footer>
+				<acciones-dialogo [formAcciones]="formularioFinanciera" [componente]="componentehijo"></acciones-dialogo>
+			</footer>
+		</div>
+	</form>
+</p-dialog>

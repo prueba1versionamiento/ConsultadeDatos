@@ -1,0 +1,64 @@
+<p-dialog appendTo="body" header="Lista de activos" [(visible)]="displayLov" [style]="{width: '80vw'}" [draggable]="false" position="top">
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12 ">
+			<p-table [value]="lregistros" [scrollable]="true" selectionMode="single" (onRowSelect)="seleccionaRegistro($event)" dataKey="idreg">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Activos</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th class="!text-left" width="70">Código</th>
+						<th class="!text-left" width="70">Migrado</th>
+						<th class="!text-left" width="130">Sucursal</th>
+						<th class="!text-left" width="160">Area</th>
+						<th class="!text-left" width="200">Tipo</th>
+						<th class="!text-left">Nombre</th>
+						<th class="!text-left" width="80">Estado</th>
+						<th class="!text-right" width="80">F.Compra</th>
+					</tr>
+					<tr class="f-filtros-tbl">
+						<th class="!text-right" width="70">
+							<p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="fcoperacion" placeholder="Filtro" [(ngModel)]="mfiltrosigual.pk"
+									autofoco maxlength="9" (keyup.enter)="consultar()" /></p-floatlabel>
+						</th>
+						<th class="!text-right" width="70">
+							<p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="fcactivo" placeholder="Filtro"
+									[(ngModel)]="mfiltrosigual.cactivofijo" maxlength="9" (keyup.enter)="consultar()" /></p-floatlabel>
+						</th>
+						<th class="!text-left" width="130">
+							<p-floatlabel class="md-inputfield md-inputfield-fill"><p-select class="w-full" appendTo="body" name="fsucursal" [options]="lsucursales" [(ngModel)]="mfiltros.csucursal"
+									[filter]="true" filterBy="label" appendTo="body" (onChange)="consultar()"></p-select></p-floatlabel>
+						</th>
+						<th class="!text-left" width="160">
+							<p-floatlabel class="md-inputfield md-inputfield-fill"><p-select class="w-full" appendTo="body" name="farea" [options]="lareas" [(ngModel)]="mfiltros.carea" [filter]="true"
+									filterBy="label" appendTo="body" (onChange)="consultar()"></p-select></p-floatlabel>
+						</th>
+						<th class="!text-left" width="200">
+							<p-floatlabel class="md-inputfield md-inputfield-fill"><p-select class="w-full" appendTo="body" name="ftipoproducto" [options]="ltipoproducto"
+									[(ngModel)]="mcampos.pk_ctipoproducto" [filter]="true" filterBy="label" appendTo="body" (onChange)="consultar()"></p-select></p-floatlabel>
+						</th>
+						<th class="!text-left">
+							<p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="nombre" [(ngModel)]="mfiltros['nombre']" placeholder="Filtro"
+									mayusculas maxlength="100" (keyup.enter)="consultar()" /></p-floatlabel>
+						</th>
+						<th class="!text-left" width="80"></th>
+						<th class="!text-left" width="80"></th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr [pSelectableRow]="reg">
+						<td class="!text-left" width="70">{{reg.cope}}</td>
+						<td class="!text-left" width="70">{{reg.cmigrado}}</td>
+						<td class="!text-left" width="130">{{reg.nsucursal}}</td>
+						<td class="!text-left" width="160">{{reg.narea}}</td>
+						<td class="!text-left" width="200">{{reg.ntipo}}</td>
+						<td class="!text-left">{{reg.nombre}}</td>
+						<td class="!text-left" width="80">{{reg.nestatus}}</td>
+						<td class="!text-left" width="80">{{integerToFormatoFechaISO(reg.fcompra)}}</td>
+					</tr>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</p-dialog>

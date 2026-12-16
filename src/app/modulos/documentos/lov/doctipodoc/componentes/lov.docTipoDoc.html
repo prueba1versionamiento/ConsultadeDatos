@@ -1,0 +1,54 @@
+<p-dialog appendTo="body" header="Lista de tipos de documentos" [(visible)]="displayLov" [style]="{width: '800px'}" [draggable]="false" position="top" appendTo="body"
+  [contentStyle]="{'overflow':'visible'}">
+
+  <form #formFiltros="ngForm" class="f-filtros-lov grid border border-1" autocomplete="off">
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+      <div class="col-span-12 md:col-span-3">
+        <label for="fcmodelo" class="f-outputlabel required">Modelo documento</label>
+      </div>
+      <div class="col-span-12 md:col-span-7">
+        <p-select class="w-full" appendTo="body" id="fcmodelo" name="fcmodelo" [options]="ldocmodelo" (onChange)="consultar()" [(ngModel)]="mfiltros.pk_cmodelo" required [filter]="true"
+          filterBy="label"></p-select>
+      </div>
+    </div>
+  </form>
+
+  <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+    <div class="col-span-12 ">
+      <p-table [value]="lregistros" [scrollable]="true" selectionMode="single" (onRowSelect)="seleccionaRegistro($event)" dataKey="idreg" scrollHeight="475px">
+        <ng-template pTemplate="caption">
+          <div class="text-lg font-bold">Tipos de documentos</div>
+          <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+        </ng-template>
+        <ng-template pTemplate="header">
+          <tr>
+            <th class="!text-left">Nombre</th>
+            <th class="!text-left" width="70px">Siglas</th>
+            <th class="!text-left">Carpeta</th>
+          </tr>
+          <tr>
+            <th class="!text-left">
+              <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="nombre" [(ngModel)]="mfiltros.nombre" placeholder="Filtro" mayusculas
+                  maxlength="100" (keyup.enter)="consultar()" /></p-floatlabel>
+            </th>
+            <th class="!text-left" width="70px">
+              <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="siglas" [(ngModel)]="mfiltros.siglas" placeholder="Filtro" mayusculas
+                  maxlength="100" (keyup.enter)="consultar()" /></p-floatlabel>
+            </th>
+            <th class="!text-left">
+              <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="carpeta" [(ngModel)]="mfiltros.carpeta" placeholder="Filtro" mayusculas
+                  maxlength="100" (keyup.enter)="consultar()" /></p-floatlabel>
+            </th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-reg>
+          <tr [pSelectableRow]="reg">
+            <td class="!text-left">{{reg.nombre}}</td>
+            <td class="!text-left" width="70px">{{reg.siglas}}</td>
+            <td class="!text-left">{{reg.carpeta}}</td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </div>
+  </div>
+</p-dialog>

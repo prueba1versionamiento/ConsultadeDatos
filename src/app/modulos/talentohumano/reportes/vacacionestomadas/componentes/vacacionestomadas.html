@@ -1,0 +1,59 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+    </div>
+
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div class="col-span-1 md:col-span-1 "></div>
+            <div class="col-span-12 md:col-span-10">
+                <div class="grid grid-cols-12 col-span-12 gap-1 my-2">
+                    <div class="col-span-12 md:col-span-1">
+                        <label for="sucursal" class="f-outputlabel required">Sucursal</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-1">
+                        <input class="!w-full" type="text" pInputText id="sini" name="sini" [(ngModel)]="mcampos.sucursal" [disabled]="true" />
+                    </div>
+                    <div class="col-span-12 md:col-span-5">
+                        <p-select class="w-full" appendTo="body" [disabled]="todasLasSucursales" id="sucursal" name="sucursal" [options]="lsucursales" [(ngModel)]="mcampos.sucursal" required
+                            [filter]="true" filterBy="label"></p-select>
+                    </div>
+                    <div class="col-span-12 md:col-span-2 flex items-center gap-2 mx-2">
+                        <p-checkbox size="large" name="allsuc" [(ngModel)]="todasLasSucursales" [binary]="true"></p-checkbox>
+                        <label for="alluser" class="text-base"> Todos</label>
+                    </div>
+                </div>
+
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 my-2">
+                    <div class="col-span-12 md:col-span-1">
+                        <label for="fdesde" class="f-outputlabel required">Desde</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-2">
+                        <p-datepicker id="fdesde" name="fdesde" [(ngModel)]="mcampos.fdesde" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+                            [yearRange]="anioactual-100+':'+anioactual" [dateFormat]="formatofecha" required  appendTo="body"></p-datepicker>
+                    </div>
+                    <div class="col-span-12 md:col-span-1">
+                        <label for="fhasta" class="f-outputlabel required">Hasta</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-2">
+                        <p-datepicker id="fhasta" name="fhasta" [(ngModel)]="mcampos.fhasta" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+                            [yearRange]="anioactual-100+':'+anioactual" [dateFormat]="formatofecha" required [minDate]="mcampos.fdesde"  appendTo="body"></p-datepicker>
+                    </div>
+                    <div class="col-span-1 md:col-span-1"> </div>
+                </div>
+            </div>
+        </div>
+    </form>
+
+
+    <div class="col-span-12 flex justify-center my-3">
+        <div class="!text-right">
+            <label class="f-outputlabel">Reporte: </label>
+        </div>
+        <div class="!text-left">
+            <app-jasper #vacacionestomadas [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporteVacaciones" clasealineacion="!text-center"></app-jasper>
+        </div>
+    </div>
+
+</div>

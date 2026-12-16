@@ -1,0 +1,103 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-2">
+				<label for="fcperiodoevaluacion" class="f-outputlabel required">Periodo de evaluación</label>
+			</div>
+			<div class="col-span-12 md:col-span-1">
+				<input class="!w-full" name="fcperiodoevaluacion" type="text" pInputText [ngModel]="mfiltros.pk_cperiodoevaluacion" required [readOnly]="true" />
+			</div>
+			<div class="col-span-12 md:col-span-3">
+				<input class="!w-full" type="text" pInputText name="nperiodo" [(ngModel)]="mcampos.nperiodoevaluacion" [readOnly]="true" />
+			</div>
+			<div class="col-span-12 md:col-span-3">
+				<button pButton type="button" name="btnlovperiodo" (click)="mostrarLovPeriodoEvaluacion()" icon="pi pi-directions" class="p-button-rounded">
+				</button>
+			</div>
+			<app-lov-periodo-evaluacion #lovperiodoeval (eventoCliente)="fijarLovPeriodoEvaluacionSelec($event)"></app-lov-periodo-evaluacion>
+		</div>
+	</form>
+
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Resultados de Evaluación</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th class="!text-left">Persona</th>
+						<th width="200" class="!text-left">Puntuación</th>
+						<th width="100" class="!text-left">Acciones</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td class="!text-left">{{reg.mdatos.npersona}}</td>
+						<td width="200" class="!text-left">{{reg.puntuacion}}</td>
+						<td width="100">
+							<div class="f-table-actions">
+								<acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary">
+					<div class="f-acciones-footer" *ngIf="ins">
+						<button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+					</div>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>
+
+
+
+<p-dialog appendTo="body" header="Resultado de la Evaluación" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" [contentStyle]="{'overflow':'visible'}">
+	<form #formDialogoProv="ngForm" autocomplete="off">
+		<div class="f-dialogo" style="max-width: 700px">
+			<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="cpersona" class="f-outputlabel required">Persona</label>
+					</div>
+					<div class="col-span-12 md:col-span-1">
+						<input class="!w-full" id="cpersona" name="cpersona" type="text" pInputText [ngModel]="registro.pk.cpersona" required [readOnly]="true" />
+					</div>
+					<div class="col-span-12 md:col-span-7">
+						<input class="!w-full" type="text" pInputText id="npersona" name="npersona" [(ngModel)]="registro.mdatos.npersona" [readOnly]="true" />
+					</div>
+					<div class="col-span-12 md:col-span-1">
+						<button pButton type="button" id="lovpersona" name="lovpersona" (click)="mostrarLovPersona()" icon="pi pi-directions" class="p-button-rounded">
+						</button>
+					</div>
+					<app-lov-personas #lovpersona (eventoCliente)="fijarLovPersonaSelec($event)"></app-lov-personas>
+				</div>
+				<div class="col-span-12 md:col-span-3">
+					<label for="desc" class="f-outputlabel required">Descripción:</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<textarea variant="filled" class="!w-full" pTextarea name="descripcion" [(ngModel)]="registro.descripcion" rows="3" mayusculas maxlength="150" [disabled]="!editable"></textarea>
+				</div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="puntuacion" class="f-outputlabel">Puntuación</label>
+					</div>
+					<div class="col-span-12 md:col-span-3">
+						<input class="!w-full" type="text" pInputText name="puntuacion" [(ngModel)]="registro.puntuacion" required numero maxlength="6" [disabled]="!editable" />
+					</div>
+				</div>
+			</div>
+			<footer>
+				<acciones-dialogo [formAcciones]="formDialogoProv" [componente]="componentehijo"></acciones-dialogo>
+			</footer>
+		</div>
+	</form>
+</p-dialog>

@@ -1,0 +1,111 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+	</div>
+
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+	</form>
+
+	<div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<div class="title_separator">
+				<i class="material-icons">adjust</i> <span>Generar reportes intersucursales</span>
+			</div>
+			<hr />
+		</div>
+
+		<div class="col-span-1"></div>
+		<div class="col-span-3">
+			<p-fieldset legend="SALDOS TRANSFERENCIAS INTERNAS">
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label class="f-outputlabel">Fecha</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<p-datepicker id="fdesde" name="fdesde" [(ngModel)]="mcampos.fconsulta" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+							[yearRange]="anioactual-100+':'+anioactual" [dateFormat]="formatofecha" required></p-datepicker>
+					</div>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<app-jasper #jaspersaldos [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporte"></app-jasper>
+				</div>
+			</p-fieldset>
+		</div>
+		<div class="col-span-1"></div>
+		<div class="col-span-6">
+			<p-fieldset legend="AUXILIAR">
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label class="f-outputlabel">Fecha desde</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<p-datepicker id="fdesde" name="fdesde" [(ngModel)]="mcampos.fdesde" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+							[yearRange]="anioactual-100+':'+anioactual" [dateFormat]="formatofecha" required></p-datepicker>
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label class="f-outputlabel">Fecha hasta</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<p-datepicker id="fhasta" name="fhasta" [(ngModel)]="mcampos.fhasta" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+							[yearRange]="anioactual-100+':'+anioactual" [dateFormat]="formatofecha" required [minDate]="mcampos.fdesde"></p-datepicker>
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label class="f-outputlabel">Sucursal registro</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<p-select class="w-full" appendTo="body" name="csuc" [options]="lsucursales" [(ngModel)]="mcampos.csucursalregistro" [filter]="true" filterBy="label"></p-select>
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label class="f-outputlabel">Sucursal afectación</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<p-select class="w-full" appendTo="body" name="csuc" [options]="lsucursales" [(ngModel)]="mcampos.csucursaltransf" [filter]="true" filterBy="label"></p-select>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label class="f-outputlabel">Tipo</label>
+					</div>
+					<div class="col-span-6 md:col-span-4">
+						<div class="flex items-center gap-2">
+							<p-radiobutton size="large" name="tipo" value="1" [(ngModel)]="mcampos.cclase"></p-radiobutton>
+							<label for="size_normal" class="f-outputlabel">Por cobrar</label>
+						</div>
+					</div>
+
+					<div class="col-span-6 md:col-span-4">
+						<div class="flex items-center gap-2">
+							<p-radiobutton size="large" name="tipo" value="2" [(ngModel)]="mcampos.cclase"></p-radiobutton>
+							<label for="size_normal" class="f-outputlabel">Por pagar</label>
+						</div>
+					</div>
+
+				</div>
+				<div class="grid grid-cols-12 col-span-12 gap-4 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label class="f-outputlabel"></label>
+					</div>
+					<div class="col-span-12 md:col-span-4 flex justify-start gap-2">
+						<p-checkbox size="large" name="automaticos" [(ngModel)]="automaticos" [binary]="true"></p-checkbox>
+						<label for="chkdatos" class="f-outputlabel"> Automáticos</label>
+					</div>
+					<div class="col-span-12 md:col-span-4 flex justify-end gap-2">
+						<p-checkbox size="large" name="manuales" [(ngModel)]="manuales" [binary]="true"></p-checkbox>
+						<label for="chkdatos" class="f-outputlabel"> Manuales</label>
+					</div>
+				</div>
+
+				<div class="col-span-12 md:col-span-8">
+					<app-jasper #jaspermovimientos [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarMovimientos"></app-jasper>
+				</div>
+			</p-fieldset>
+		</div>
+	</div>
+</div>

@@ -1,0 +1,99 @@
+<div class="f-contenedor-transaccion">
+	<form #formAval="ngForm" autocomplete="off">
+		<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+			<acciones-editar [formAcciones]="formAval" [componentes]="[componentehijo]" class="grid grid-cols-12 col-span-12 gap-1 mb-1"></acciones-editar>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-5">
+					<label for="aval" class="f-outputlabel required">Avalúo</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<p-inputgroup>
+						<p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+						<input class="!w-full" type="text" pInputText id="aval" name="aval" maxlength="10" numero required [(ngModel)]="registro.valoravaluo" [disabled]="!editable" />
+					</p-inputgroup>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-4">
+					<label for="avalcom" class="f-outputlabel required">Valor comercial</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<p-inputgroup>
+						<p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+						<input class="!w-full" type="text" pInputText id="avalcom" name="avalcom" maxlength="10" numero required [(ngModel)]="registro.valorcomercial" [disabled]="!editable" />
+					</p-inputgroup>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-5">
+					<label for="avalreal" class="f-outputlabel required">Valor de realización</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<p-inputgroup>
+						<p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+						<input class="!w-full" type="text" pInputText id="avalreal" name="avalreal" maxlength="10" numero required [(ngModel)]="registro.valorrealizacion" [disabled]="!editable" />
+					</p-inputgroup>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-4">
+					<label for="avalreal" class="f-outputlabel required">Detalle de avalúo</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<textarea variant="filled" class="!w-full" pTextarea id="det" name="det" [(ngModel)]="registro.detalleavaluo" required maxlength="100" rows="4" [disabled]="!editable"></textarea>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-4">
+					<label for="fentreg" class="f-outputlabel required">Fecha de avalúo</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<p-datepicker appendTo="body" id="fentreg" name="fentreg" [(ngModel)]="registro.mdatos.fentregaavaluo" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+						[yearRange]="anioactual-100+':'+anioactual" [disabled]="!editable" [dateFormat]="formatofecha" showButtonBar="true" [maxDate]="fechaactual"></p-datepicker>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-5">
+					<label for="fvenc" class="f-outputlabel required">Fecha vencimiento avalúo</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<p-datepicker appendTo="body" id="fvenc" name="fvenc" [(ngModel)]="registro.mdatos.fvencimientoavaluo" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+						[yearRange]="anioactual-100+':'+anioactual" [disabled]="!editable" [dateFormat]="formatofecha" showButtonBar="true" [minDate]="fechaactual"></p-datepicker>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-5">
+					<label for="finsp" class="f-outputlabel required">Fecha de inspección</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<p-datepicker appendTo="body" id="finsp" name="finsp" [(ngModel)]="registro.mdatos.finspeccion" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+						[yearRange]="anioactual-100+':'+anioactual" [disabled]="!editable" [dateFormat]="formatofecha" showButtonBar="true" [maxDate]="fechaactual"></p-datepicker>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-4">
+					<label for="fcavaluador" class="f-outputlabel required">Avaluador</label>
+				</div>
+				<div class="col-span-2">
+					<input class="!w-full" id="fcavaluador" name="fcavaluador" type="text" pInputText [ngModel]="registro.cpersonaavaluador" required [readOnly]="true" />
+				</div>
+				<div class="col-span-10 md:col-span-5">
+					<input class="!w-full" type="text" pInputText id="navaluador" name="navaluador" [(ngModel)]="registro.mdatos.navaluador" [readOnly]="true" />
+				</div>
+				<div class="col-span-1">
+					<button pButton type="button" id="lovaval" name="lovaval" (click)="mostrarLovPersona()" *ngIf="editable" icon="pi pi-directions" class="p-button-rounded f-float-right"></button>
+				</div>
+				<app-lov-personas (eventoCliente)="fijarLovPersonaSelec($event)"></app-lov-personas>
+			</div>
+
+		</div>
+	</form>
+</div>

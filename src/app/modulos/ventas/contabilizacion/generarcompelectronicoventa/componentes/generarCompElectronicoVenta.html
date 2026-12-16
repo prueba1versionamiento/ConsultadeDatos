@@ -1,0 +1,38 @@
+<div class="f-acciones-cabecera">
+    <acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false" class="grid grid-cols-1"> </acciones-cabecera>
+</div>
+
+<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+    <div class="col-span-12 md:col-span-1">
+        <p-floatlabel class="md-inputfield md-inputfield-fill">
+            <input class="!w-full" pInputText type="text" name="pk_coperacion" type="text" [(ngModel)]="mcampos.cfactura" required disabled />
+            <label>Cod Factura</label>
+        </p-floatlabel>
+    </div>
+
+    <div class="col-span-12 md:col-span-2">
+        <p-floatlabel class="md-inputfield md-inputfield-fill">
+            <input class="!w-full" pInputText type="text" name="ccomprobante" type="text" [(ngModel)]="mcampos.ccomprobante" required disabled />
+            <label>Num Comprobante</label>
+        </p-floatlabel>
+    </div>
+
+    <div class="col-span-12 md:col-span-5">
+        <p-floatlabel class="md-inputfield md-inputfield-fill">
+            <input class="!w-full" pInputText type="text" type="text" name="nproveedor" [(ngModel)]="mcampos.nproveedor" disabled />
+            <label>Socio</label>
+        </p-floatlabel>
+    </div>
+
+
+    <div class="col-span-12 md:col-span-1">
+        <button pButton type="button" name="lovactivo" (click)="mostrarLovComprobante()" icon="pi pi-directions" class="p-button-rounded" autofoco></button>
+    </div>
+    <app-lov-comprobante-venta (eventoLov)="fijarLovComprobante($event)"></app-lov-comprobante-venta>
+</form>
+<p-tabView>
+    <p-tabPanel header="Factura electrónica venta">
+        <app-comp-electronico [ingresoventa]="componentehijo"></app-comp-electronico>
+
+    </p-tabPanel>
+</p-tabView>

@@ -1,0 +1,160 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+		<div class="col-span-12">
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-7">
+				<div class="col-span-12 md:col-span-2">
+					<label for="fcmoneda" class="f-outputlabel required">Destino giro</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<p-select class="w-full" appendTo="body" id="fcmoneda" name="fcmoneda" [options]="lgirodestino" [(ngModel)]="mfiltros.pk_cdestino" required [filter]="true" filterBy="label"
+						(onChange)="cambiarDestinoGiro($event.value)">
+					</p-select>
+				</div>
+			</div>
+		</div>
+
+	</form>
+
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Tarifario destino de giros</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="40" class="!text-left">Código</th>
+						<th width="90" class="!text-right">Monto desde</th>
+						<th width="90" class="!text-right">Monto hasta</th>
+						<th width="90" class="!text-right">Valor fijo</th>
+						<th width="90" class="!text-right">Porcentaje</th>
+						<th width="90" class="!text-right">Impuesto IVA</th>
+						<th width="90" class="!text-right">Impuesto SD</th>
+						<th class="!text-right">Monto desde SD</th>
+						<th width="90" class="!text-center">Acciones</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<!-- <td width="40" class="!text-left">{{reg.mdatos.cdestino}}</td> -->
+						<td width="40" class="!text-left">{{reg.pk.cdestino}}</td>
+						<td width="90" class="!text-right">{{reg.montodesde}}</td>
+						<td width="90" class="!text-right">{{reg.montohasta}}</td>
+						<td width="90" class="!text-right">{{reg.valorfijo}}</td>
+						<td width="90" class="!text-right">{{reg.porcentaje}}</td>
+						<td width="90" class="!text-right">{{reg.mdatos.ivaporcentaje}}</td>
+						<td width="90" class="!text-right">{{reg.mdatos.sdporcentaje}}</td>
+						<td class="!text-right">{{reg.motntodesdesd}}</td>
+
+						<td width="90" class="!text-center">
+							<div class="f-table-actions">
+								<acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary">
+					<div class="f-acciones-footer" *ngIf="ins">
+						<button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+					</div>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>
+
+
+<lov-imp-giros #lovimp (eventoConcepto)="fijarLovIvaGiro($event)"></lov-imp-giros>
+<lov-imp-giros #lovsa (eventoConcepto)="fijarLovSdGiro($event)"></lov-imp-giros>
+<p-dialog appendTo="body" header="Tarifario destino giro" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center">
+	<form #formDialogoEmpresa="ngForm" autocomplete="off">
+		<div class="f-dialogo" style="width: 800px">
+			<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="montodesde" class="f-outputlabel required">Monto desde</label>
+					</div>
+					<div class="col-span-12 md:col-span-3">
+						<input class="!w-full" type="text" pInputText name="montodesde" [(ngModel)]="registro.montodesde" required numero [options]="{precision : 2}" maxlength="19"
+							[disabled]="!editable" />
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="montohasta" class="f-outputlabel required">Monto hasta</label>
+					</div>
+					<div class="col-span-12 md:col-span-3">
+						<input class="!w-full" type="text" pInputText name="montohasta" [(ngModel)]="registro.montohasta" required numero [options]="{precision : 2}" maxlength="19"
+							[disabled]="!editable" />
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="valorfijo" class="f-outputlabel required">Valor fijo</label>
+					</div>
+					<div class="col-span-12 md:col-span-3">
+						<input class="!w-full" type="text" pInputText name="valorfijo" [(ngModel)]="registro.valorfijo" required numero [options]="{precision : 2}" maxlength="19"
+							[disabled]="!editable" />
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="porcentaje" class="f-outputlabel">Procentaje</label>
+					</div>
+					<div class="col-span-12 md:col-span-3">
+						<input class="!w-full" type="text" pInputText name="porcentaje" [(ngModel)]="registro.porcentaje" numero [options]="{precision : 2}" maxlength="8" [disabled]="!editable" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="civa" class="f-outputlabel required">Código impuesto IVA</label>
+					</div>
+					<div class="col-span-2 md:col-span-2">
+						<input class="!w-full" name="civa" type="text" pInputText [(ngModel)]="registro.cimpuestoiva" [readOnly]="true" class="!text-right" />
+					</div>
+					<div class="col-span-6 md:col-span-6">
+						<input class="!w-full" type="text" pInputText name="niva" [(ngModel)]="registro.mdatos.niva" [readOnly]="true" />
+					</div>
+					<div class="col-span-1 md:col-span-1">
+						<button pButton type="button" name="loviva" (click)="mostrarLovIvaGiro()" icon="pi pi-directions" class="p-button-rounded"></button>
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="csd" class="f-outputlabel required">Código impuesto SD</label>
+					</div>
+					<div class="col-span-2 md:col-span-2">
+						<input class="!w-full" name="csd" type="text" pInputText [(ngModel)]="registro.cimpuestosd" [readOnly]="true" required class="!text-right" />
+					</div>
+					<div class="col-span-6 md:col-span-6">
+						<input class="!w-full" type="text" pInputText name="nsd" [(ngModel)]="registro.mdatos.nsd" [readOnly]="true" />
+					</div>
+					<div class="col-span-1 md:col-span-1">
+						<button pButton type="button" name="lovsa" (click)="mostrarLovSdGiro()" icon="pi pi-directions" class="p-button-rounded"></button>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="motntodesdesd" class="f-outputlabel required">Monto desde SD</label>
+					</div>
+					<div class="col-span-12 md:col-span-3">
+						<input class="!w-full" type="text" pInputText name="motntodesdesd" [(ngModel)]="registro.motntodesdesd" required numero [options]="{precision : 2}" maxlength="19"
+							[disabled]="!editable" />
+					</div>
+				</div>
+
+			</div>
+			<footer>
+				<acciones-dialogo [formAcciones]="formDialogoEmpresa" [componente]="componentehijo"></acciones-dialogo>
+			</footer>
+		</div>
+	</form>
+</p-dialog>

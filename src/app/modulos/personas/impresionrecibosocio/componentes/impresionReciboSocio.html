@@ -1,0 +1,19 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+    </div>
+</div>
+
+<p-tabView>
+    <p-tabPanel header="Vista" [selected]="true">
+        <app-imp-recibo-vista></app-imp-recibo-vista>
+    </p-tabPanel>
+
+    <p-tabPanel header="Préstamos">
+        <app-imp-recibo-prestamos></app-imp-recibo-prestamos>
+    </p-tabPanel>
+
+    <p-tabPanel header="Plazo">
+        <app-imp-recibo-plazo></app-imp-recibo-plazo>
+    </p-tabPanel>
+</p-tabView>

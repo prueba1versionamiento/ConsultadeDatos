@@ -1,0 +1,63 @@
+<div class="f-contenedor-transaccion">
+  <div class="f-acciones-cabecera grid grid-cols-1">
+    <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+  </div>
+
+  <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+      <div class="col-span-12 md:col-span-2">
+        <label for="fcpersona" class="f-outputlabel required">Persona</label>
+      </div>
+      <div class="col-span-3 md:col-span-1">
+        <input class="!w-full" name="fcpersona" type="text" pInputText [ngModel]="mfiltros.cpersona" required [readOnly]="true" />
+      </div>
+      <div class="col-span-8 md:col-span-3">
+        <input class="!w-full" type="text" pInputText id="npersona" name="npersona" [(ngModel)]="mcampos.npersona" [readOnly]="true" />
+      </div>
+      <div class="col-span-1 md:col-span-3">
+        <button pButton type="button" id="lovpersona" name="lovpersona" (click)="mostrarLovPersona()" icon="pi pi-directions" class="p-button-rounded" autofoco>
+        </button>
+      </div>
+      <app-lov-personas (eventoCliente)="fijarLovPersonaSelec($event)"></app-lov-personas>
+    </div>
+  </form>
+
+  <form #formularioPersona="ngForm" autocomplete="off">
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+      <div class="col-span-12">
+        <div class="title_separator">
+          <i class="material-icons">adjust</i>
+          <span>Información de solicitud</span>
+        </div>
+        <hr />
+      </div>
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-2">
+          <label for="csolicitud" class="f-outputlabel required">Id. Solicitud</label>
+        </div>
+        <div class="col-span-12 md:col-span-1">
+          <input class="!w-full" type="text" pInputText id="csolicitud" name="csolicitud" [(ngModel)]="mcampos.csolicitud" [readOnly]="true" />
+        </div>
+      </div>
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-2">
+          <label for="fingreso" class="f-outputlabel required">Fecha ingreso</label>
+        </div>
+        <div class="col-span-12 md:col-span-3">
+          <input class="!w-full" type="text" pInputText id="fingreso" name="fingreso" [(ngModel)]="mcampos.fingreso" [readOnly]="true" />
+        </div>
+      </div>
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-2">
+          <label for="nestado" class="f-outputlabel required">Estado</label>
+        </div>
+        <div class="col-span-12 md:col-span-3">
+          <input class="!w-full" type="text" pInputText id="nestado" name="nestado" [(ngModel)]="mcampos.nestado" [readOnly]="true" />
+        </div>
+      </div>
+      <div class="col-span-12">
+        <app-docs-carga-transaccion [componenteprincipal]="componentehijo" [rutasDocumentos]="this.rutaDocumentoPermiso()"></app-docs-carga-transaccion>
+      </div>
+    </div>
+  </form>
+</div>

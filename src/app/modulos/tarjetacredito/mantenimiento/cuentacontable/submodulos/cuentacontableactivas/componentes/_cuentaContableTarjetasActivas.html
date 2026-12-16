@@ -1,0 +1,180 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-datacontent col-span-12">
+        <p-table #dt1 [value]="lregistros" [scrollable]="true" scrollHeight="350px">
+            <ng-template pTemplate="caption">
+                <div class="text-lg font-bold">
+                    Lista Cuenta Contable Movimiento Tarjeta
+                </div>
+                <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+            </ng-template>
+            <ng-template pTemplate="header">
+                <tr>
+                    <th width="40" class="p-text-left" pSortableColumn="pk.codigotransaccion">
+                        Cod. Transacción
+                        <p-sortIcon field="pk.codigotransaccion"></p-sortIcon>
+                    </th>
+                    <th width="30" class="p-text-left">Débito</th>
+                    <th width="200" class="p-text-left" pSortableColumn="descripcion">
+                        Descripción
+                        <p-sortIcon field="descripcion"></p-sortIcon>
+                    </th>
+                    <th width="70" class="p-text-left">C. Débito</th>
+                    <th width="70" class="p-text-left">C. Crédito</th>
+                    <th width="70" class="p-text-left">OC. Débito</th>
+                    <th width="70" class="p-text-left">OC. Crédito</th>
+                    <th width="80" class="p-text-left">Acciones</th>
+                </tr>
+                <tr>
+                    <th>
+                        <input class="!w-full" pInputText type="text" (input)="dt1.filter($event.target.value, 'pk.codigotransaccion', 'contains')" [value]="dt1.filters['pk.codigotransaccion']?.value"
+                            placeholder="Buscar" class="p-column-filter" />
+                    </th>
+                    <th></th>
+                    <th>
+                        <input class="!w-full" pInputText type="text" (input)="dt1.filter($event.target.value, 'descripcion', 'contains')" [value]="dt1.filters['descripcion']?.value"
+                            placeholder="Buscar por descripción" class="p-column-filter" />
+                    </th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-reg>
+                <tr>
+                    <td width="40" class="p-text-left">
+                        {{reg.pk.codigotransaccion}}
+                    </td>
+                    <td width="30" class="p-text-left">
+                        <p-checkbox size="large" [(ngModel)]="reg.pk.tiporegistro" [binary]="true" disabled></p-checkbox>
+                    </td>
+                    <td width="200" class="p-text-left">{{reg.descripcion}}</td>
+                    <td width="70" class="p-text-left">{{reg.cuentadebito}}</td>
+                    <td width="70" class="p-text-left">
+                        {{reg.cuentacredito}}
+                    </td>
+                    <td width="70" class="p-text-left">
+                        {{reg.ocuentadebito}}
+                    </td>
+                    <td width="70" class="p-text-left">
+                        {{reg.ocuentacredito}}
+                    </td>
+                    <td width="80">
+                        <div class="f-table-actions">
+                            <acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+                        </div>
+                    </td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="summary">
+                <div class="f-acciones-footer" *ngIf="ins">
+                    <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+                </div>
+            </ng-template>
+        </p-table>
+    </div>
+
+    <p-dialog appendTo="body" header="Cuentas Contables" [(visible)]="mostrarDialogoGenerico" [style]="{width: '800px'}" [draggable]="false" position="top">
+        <form #formDialogoCuentaContable="ngForm" autocomplete="off">
+            <div class="f-dialogo" style="max-width: 800px">
+                <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-2">
+                            <label for="pkcodigotransaccion" class="f-outputlabel" required>
+                                Cod. Transacción</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-3">
+                            <input class="!w-full" type="text" pInputText id="pkcodigotransaccion" entero required name="pkcodigotransaccion" [(ngModel)]="registro.pk.codigotransaccion"
+                                [disabled]="habilitar" maxlength="6" />
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-2">
+                            <label for="pktiporegistro" class="f-outputlabel required" required>Débito</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-2">
+                            <p-checkbox size="large" name="pktiporegistro" id="pktiporegistro" required [(ngModel)]="registro.pk.tiporegistro" [binary]="true" [disabled]="habilitar"></p-checkbox>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-2">
+                            <label for="descripcion" class="f-outputlabel" required>
+                                Descripción</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-6">
+                            <input class="!w-full" type="text" pInputText id="descripcion" required name="descripcion" maxlength="255" [(ngModel)]="registro.descripcion" [disabled]="!editable" />
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-2">
+                            <label for="cuentacredito" class="f-outputlabel">
+                                Cuenta Crédito</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-3">
+                            <input class="!w-full" type="text" pInputText id="cuentacredito" entero name="cuentacredito" maxlength="10" [(ngModel)]="registro.cuentacredito" [disabled]="!editable" />
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-2">
+                            <label for="cuentadebito" class="f-outputlabel">
+                                Cuenta Débito</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-3">
+                            <input class="!w-full" type="text" pInputText id="cuentadebito" entero name="cuentadebito" maxlength="10" [(ngModel)]="registro.cuentadebito" [disabled]="!editable" />
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-2">
+                            <label for="ocuentacredito" class="f-outputlabel">
+                                O Cuenta Crédito</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-3">
+                            <input class="!w-full" type="text" pInputText id="ocuentacredito" entero name="ocuentacredito" maxlength="10" [(ngModel)]="registro.ocuentacredito"
+                                [disabled]="!editable" />
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-2">
+                            <label for="ocuentadebito" class="f-outputlabel">
+                                O Cuenta Débito</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-3">
+                            <input class="!w-full" type="text" pInputText id="ocuentadebito" entero name="ocuentadebito" maxlength="10" [(ngModel)]="registro.ocuentadebito" [disabled]="!editable" />
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-12 col-span-6 gap-1">
+                        <div class="col-span-12 md:col-span-3">
+                            <label for="eajuste" class="f-outputlabel">eajuste</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-2">
+                            <p-checkbox size="large" name="eajuste" id="eajuste" [(ngModel)]="registro.eajuste" [binary]="true" [disabled]="!editable"></p-checkbox>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-12 col-span-6 gap-1">
+                        <div class="col-span-12 md:col-span-3">
+                            <label for="ecobran" class="f-outputlabel">ecobran</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-2">
+                            <p-checkbox size="large" name="ecobran" id="ecobran" [(ngModel)]="registro.ecobran" [binary]="true" [disabled]="!editable"></p-checkbox>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-12 col-span-6 gap-1">
+                        <div class="col-span-12 md:col-span-3">
+                            <label for="esegdes" class="f-outputlabel">esegdes</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-2">
+                            <p-checkbox size="large" name="esegdes" id="esegdes" [(ngModel)]="registro.esegdes" [binary]="true" [disabled]="!editable"></p-checkbox>
+                        </div>
+                    </div>
+                </div>
+                <footer>
+                    <acciones-dialogo [formAcciones]="formDialogoCuentaContable" [componente]="componentehijo"></acciones-dialogo>
+                </footer>
+            </div>
+        </form>
+    </p-dialog>
+</div>

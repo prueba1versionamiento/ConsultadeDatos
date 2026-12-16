@@ -1,0 +1,157 @@
+<div class="f-contenedor-transaccion">
+  <div class="f-acciones-cabecera grid grid-cols-1">
+    <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+  </div>
+
+  <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 col-span-12 gap-1 mb-1 border border-1">
+    <div class="grid grid-cols-12 gap-1 mb-1 md:col-span-8 lg:col-span-8">
+      <div class="col-span-12 md:col-span-2">
+        <label for="fini" class="f-outputlabel required">Fecha inicio</label>
+      </div>
+      <div class="col-span-12 md:col-span-2">
+        <p-datepicker name="fini" [(ngModel)]="fini" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-2+':'+anioactual+2" [dateFormat]="formatofecha" required
+          showButtonBar="true" (onBlur)="cambioFechaIniFin('fini', 'ffin', true)"></p-datepicker>
+      </div>
+
+      <div class="col-span-12 md:col-span-2">
+        <label for="ffin" class="f-outputlabel required">Fecha fin</label>
+      </div>
+      <div class="col-span-12 md:col-span-2">
+        <p-datepicker name="ffin" [(ngModel)]="ffin" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-2+':'+anioactual+2" [dateFormat]="formatofecha" required
+          showButtonBar="true" (onBlur)="cambioFechaIniFin('fini', 'ffin', false)"></p-datepicker>
+      </div>
+      <div class="col-span-12 md:col-span-2">
+        <label for="enviados" class="f-outputlabel required">Enviados</label>
+      </div>
+      <div class="col-span-12 md:col-span-1">
+        <p-checkbox size="large" name="enviados" [(ngModel)]="mcampos.enviados" [binary]="true" [disabled]="!editable"></p-checkbox>
+      </div>
+    </div>
+  </form>
+
+  <div class="f-datacontent grid grid-cols-12">
+    <div class="col-span-12">
+      <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px">
+        <ng-template pTemplate="caption">
+          <div class="text-lg font-bold">Operaciones de cartera a justificar en la CFN</div>
+          <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+        </ng-template>
+        <ng-template pTemplate="header">
+          <tr>
+            <th class="!text-left" width="80">Operación</th>
+            <th class="!text-left" width="70">Identificación</th>
+            <th class="!text-left">Nombre</th>
+            <th class="!text-right" width="70">Monto Operación</th>
+            <th class="!text-right" width="70">Monto Acreditado</th>
+            <th class="!text-left" width="70">Fecha Aprertura</th>
+            <th class="!text-left" width="70">Resultado</th>
+            <th class="!text-left" width="120">Mensaje</th>
+            <th class="!text-left" width="90">F.Envío</th>
+
+            <th width="100" class="!text-center">
+              Envío CFN <br />
+              <p-checkbox size="large" (onChange)="seleccionarTodos()" [(ngModel)]="todos" [binary]="true"></p-checkbox>
+            </th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-reg>
+          <tr>
+            <td class="!text-left" width="80">{{reg.cop}}</td>
+            <td class="!text-left" width="70">{{reg.iden}}</td>
+            <td class="!text-left">{{reg.nombre}}</td>
+            <td class="!text-right" width="70">{{reg.monOpe | number:'1.2-2'}}</td>
+            <td class="!text-right" width="70">{{reg.monAcre | number:'1.2-2'}}</td>
+            <td class="!text-left" width="70">{{reg.faper}}</td>
+            <td class="!text-left" width="70">{{reg.cres==null? 'No enviado': reg.cres =='0000' ? 'Enviado': 'Con error [' + reg.cres + ']'}}</td>
+            <td class="text-left f-text-overflow" width="120">{{reg.mensajedet}}</td>
+            <td class="!text-left" width="90">{{ reg.freal | date: 'yyyy-MM-dd HH:mm:ss' }}</td>
+
+            <td width="100" class="!text-center">
+              <div class="f-table-actions">
+                <p-checkbox size="large" [(ngModel)]="reg.justificar" [binary]="true" *ngIf="reg.cres!='0000'"></p-checkbox>
+
+                <button type="button" class="w-full" pButton (click)="mostrarObjervaciones(reg)" icon="pi pi-list" class="f-btn p-button-rounded" title="Observaciones" label="OBS"
+                  *ngIf="!estaVacio(reg.obs)"></button>
+                <button type="button" class="w-full" pButton (click)="selectRegistro(reg)" icon="pi pi-search" class="f-btn p-button-rounded" title="Ver" label="CFN" *ngIf="reg.cres=='0000'"></button>
+              </div>
+            </td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="summary"></ng-template>
+      </p-table>
+    </div>
+  </div>
+</div>
+
+<p-dialog appendTo="body" header="Operación" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" [style]="{width: '500px'}">
+  <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+    <app-alert-dialog></app-alert-dialog>
+  </div>
+
+  <form #formDialogo="ngForm" autocomplete="off">
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-4">
+          <label for="montoJustificar" class="f-outputlabel">Monto a justificar</label>
+        </div>
+        <div class="col-span-12 md:col-span-8">
+          <input class="!w-full" type="text" pInputText name="montoJustificar" [(ngModel)]="registroCFN.montoJustificar" numero [disabled]="true" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-4">
+          <label for="montoJustificado" class="f-outputlabel">Monto justificado</label>
+        </div>
+        <div class="col-span-12 md:col-span-8">
+          <input class="!w-full" type="text" pInputText name="montoJustificado" [(ngModel)]="registroCFN.montoJustificado" numero [disabled]="true" />
+        </div>
+      </div>
+    </div>
+    <footer>
+      <acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo" [mostrarConfirmar]="false"></acciones-dialogo>
+    </footer>
+  </form>
+</p-dialog>
+
+
+<p-dialog appendTo="body" header="Observaciones" [(visible)]="mostrarDialogoObs" [modal]="true" position="center" [style]="{width: '600px'}">
+  <form #formDialogoObs="ngForm" autocomplete="off">
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+      <div class="col-span-12">
+        <p-dataView [value]="lobservacionescfn" [rows]="5">
+          <p-header>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+              <div class="col-span-4">
+                <label class="f-outputlabel-normal-left ui-output-important">Secuencia</label>
+              </div>
+              <div class="col-span-4">
+                <label class="f-outputlabel-normal-left ui-output-important">Da error</label>
+              </div>
+              <div class="col-span-4">
+                <label class="f-outputlabel-normal-left ui-output-important">Descripción</label>
+              </div>
+            </div>
+          </p-header>
+          <ng-template let-item #list let-lobservacionescfn>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngFor="let item of lobservacionescfn">
+              <div class="col-span-4">
+                <label class="f-outputtext">{{item.secuencia}}</label>
+              </div>
+              <div class="col-span-4">
+                <label class="f-outputtext">{{item.daerror}}</label>
+              </div>
+              <div class="col-span-4">
+                <label class="f-outputtext">{{item.descMsj}}</label>
+              </div>
+            </div>
+          </ng-template>
+        </p-dataView>
+      </div>
+    </div>
+    <footer>
+      <button type="button" name="acc_cerr" pButton icon="pi pi-times-circle" (click)="cerrarDialogoObs()" label="Cerrar" class="f-btn p-button-warn">
+      </button>
+    </footer>
+  </form>
+</p-dialog>

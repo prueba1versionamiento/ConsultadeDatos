@@ -1,0 +1,227 @@
+<div class="f-contenedor-transaccion">
+    <form #formAval="ngForm" autocomplete="off">
+        <div class="f-datacontent grid grid-cols-12 gap-1">
+            <acciones-editar [formAcciones]="formAval" [componentes]="[componentehijo]" class="grid grid-cols-12 col-span-12"></acciones-editar>
+
+
+            <div class="col-span-12">
+                <div class="title_separator_bg">
+                    <i class="material-icons">label_outline</i>
+                    <span>Información de avalúos</span>
+                </div>
+                <hr />
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="valoravaluo" class="f-outputlabel required">Avalúo
+                            <i class="material-icons f-tooltip" pTooltip="Valor de la garantía. Monto del avalúo de la garantía o valor nominal del título.">info</i>
+                        </label>
+                    </div>
+                    <div class="col-span-12 md:col-span-4">
+                        <p-inputgroup>
+                            <p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+                            <input class="!w-full" type="text" pInputText name="valoravaluo" maxlength="13" numero required [(ngModel)]="registro.valoravaluo" [disabled]="!editable" />
+                        </p-inputgroup>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="fentregaavaluo" class="f-outputlabel required">Fecha de avalúo</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-4">
+                        <p-datepicker appendTo="body" name="fentregaavaluo" [(ngModel)]="registro.mdatos.fentregaavaluo" required [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+                            [yearRange]="anioactual-4+':'+(anioactual+1)" [disabled]="!editable" [dateFormat]="formatofecha" showButtonBar="true" [maxDate]="fechaactual"> </p-datepicker>
+                    </div>
+                </div>
+
+                @if (componenteprincipal.registro.ctipogarantia!='A12' && componenteprincipal.registro.ctipogarantia!='A15' && componenteprincipal.registro.ctipogarantia!='A16') {
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="fvenc" class="f-outputlabel">Fecha vencimiento avalúo</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-4">
+                        <p-datepicker appendTo="body" name="fvenc" [(ngModel)]="registro.mdatos.fvencimientoavaluo" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+                            [yearRange]="anioactual-2+':'+(anioactual+75)" [disabled]="!editable" [dateFormat]="formatofecha" showButtonBar="true" [minDate]="fechaactual"> </p-datepicker>
+                    </div>
+                </div>
+                }
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="finsp" class="f-outputlabel">Fecha de inspección</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-4">
+                        <p-datepicker appendTo="body" name="finsp" [(ngModel)]="registro.mdatos.finspeccion" required [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+                            [yearRange]="anioactual-2+':'+(anioactual+75)" [disabled]="!editable" [dateFormat]="formatofecha" showButtonBar="true" [maxDate]="fechaactual"> </p-datepicker>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="montoavaluocomercial" class="f-outputlabel required-opc">Avalúo comercial
+                            <i class="material-icons f-tooltip" pTooltip="Monto del avalúo comercial de la garantía.
+						Sera de uso *obligatorio cuando el campo tipo de garantía registre los códigos: “A12” o “A13”">info</i>
+                        </label>
+                    </div>
+                    <div class="col-span-12 md:col-span-4">
+                        <p-inputgroup>
+                            <p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+                            <input class="!w-full" type="text" pInputText name="montoavaluocomercial" maxlength="13" numero
+                                [required]="componenteprincipal.registro.ctipogarantia=='A12' ||componenteprincipal.registro.ctipogarantia=='A15' || componenteprincipal.registro.ctipogarantia=='A13'"
+                                [(ngModel)]="registro.valorcomercial" [disabled]="!editable" />
+                        </p-inputgroup>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="avalrealiz" class="f-outputlabel required-opc">Valor de realización
+                            <i class="material-icons f-tooltip" pTooltip="En el caso de garantías prendarias: “A12” o hipotecarias: “A13” se debe reportar el valor de realización">info</i>
+                        </label>
+                    </div>
+                    <div class="col-span-12 md:col-span-4">
+                        <p-inputgroup>
+                            <p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+                            <input class="!w-full" type="text" pInputText name="avalrealiz" maxlength="13" numero
+                                [required]="componenteprincipal.registro.ctipogarantia=='A12' ||componenteprincipal.registro.ctipogarantia=='A15' || componenteprincipal.registro.ctipogarantia=='A13'"
+                                [(ngModel)]="registro.valorrealizacion" [disabled]="!editable" />
+                        </p-inputgroup>
+                    </div>
+                </div>
+                @if (componenteprincipal.registro.ctipogarantia!='A12' && componenteprincipal.registro.ctipogarantia!='A15' && componenteprincipal.registro.ctipogarantia!='A16') {
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="valorcatastral" class="f-outputlabel required-opc">Avalúo catastral
+                            <i class="material-icons f-tooltip" pTooltip="Monto del avalúo catastral de la garantía.
+						Sera de uso *obligatorio cuando el campo tipo de garantía registre el código: “A13”">info</i>
+                        </label>
+                    </div>
+                    <div class="col-span-12 md:col-span-4">
+                        <p-inputgroup>
+                            <p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+                            <input class="!w-full" type="text" pInputText name="valorcatastral" maxlength="13" numero [required]="componenteprincipal.registro.ctipogarantia=='A13'"
+                                [(ngModel)]="registro.valorcatastral" [disabled]="!editable" />
+                        </p-inputgroup>
+                    </div>
+                </div>
+
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="valoravaluoterreno" class="f-outputlabel required-opc">Avalúo de terreno
+                            <i class="material-icons f-tooltip" pTooltip="Monto del avalúo catastral de la garantía.
+						Sera de uso *obligatorio cuando el campo tipo de garantía registre el código: “A13”">info</i>
+                        </label>
+                    </div>
+                    <div class="col-span-12 md:col-span-4">
+                        <p-inputgroup>
+                            <p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+                            <input class="!w-full" type="text" pInputText name="valoravaluoterreno" maxlength="13" numero [required]="componenteprincipal.registro.ctipogarantia=='A13'"
+                                [(ngModel)]="registro.valoravaluoterreno" [disabled]="!editable" (ngModelChange)="calculoValorM2Vivienda()" />
+                        </p-inputgroup>
+                    </div>
+                    <div class="col-span-12 md:col-span-1">
+                        <label for="metrosdeterreno" class="f-outputlabel required-opc">M2</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-3">
+                        <p-inputgroup>
+                            <input class="!w-full" type="text" pInputText name="metrosdeterreno" maxlength="12" numero [required]="componenteprincipal.registro.ctipogarantia=='A13'"
+                                [(ngModel)]="registro.metrosdeterreno" [disabled]="!editable" (ngModelChange)="calculoValorM2Vivienda()" />
+                        </p-inputgroup>
+                    </div>
+                </div>
+                <ng-container *ngIf="tipobien!='110'">
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="valoravaluoconstruccion" class="f-outputlabel required-opc">Avalúo de construcción
+                                <i class="material-icons f-tooltip" pTooltip="Monto del avalúo catastral de la garantía.
+                            Sera de uso *obligatorio cuando el campo tipo de garantía registre el código: “A13”">info</i>
+                            </label>
+                        </div>
+                        <div class="col-span-12 md:col-span-4">
+                            <p-inputgroup>
+                                <p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+                                <input class="!w-full" type="text" pInputText name="valoravaluoconstruccion" maxlength="13" numero [required]="componenteprincipal.registro.ctipogarantia=='A13'"
+                                    [(ngModel)]="registro.valoravaluoconstruccion" [disabled]="!editable" (ngModelChange)="calculoValorM2Vivienda()" />
+                            </p-inputgroup>
+                        </div>
+                        <div class="col-span-12 md:col-span-1">
+                            <label for="metrosdecontruccion" class="f-outputlabel required-opc">M2</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-3">
+                            <p-inputgroup>
+                                <input class="!w-full" type="text" pInputText name="metrosdecontruccion" maxlength="12" numero [required]="componenteprincipal.registro.ctipogarantia=='A13'"
+                                    [(ngModel)]="registro.metrosdecontruccion" [disabled]="!editable" (ngModelChange)="calculoValorM2Vivienda()" />
+                            </p-inputgroup>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="valorm2vivienda" class="f-outputlabel required-opc">Valor m2 vivienda
+                                <i class="material-icons f-tooltip" pTooltip="Valor de m2 de construcción de la vivienda
+            Sera de uso *obligatorio cuando el campo tipo de garantía registre el código: “A13”">info</i>
+                            </label>
+                        </div>
+                        <div class="col-span-12 md:col-span-4">
+                            <p-inputgroup>
+                                <p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+                                <input class="!w-full" type="text" pInputText name="valorm2vivienda" maxlength="7" numero [required]="componenteprincipal.registro.ctipogarantia=='A13'"
+                                    [(ngModel)]="registro.valorm2vivienda" [disabled]="true" />
+                            </p-inputgroup>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="aniosconstruccion" class="f-outputlabel required-opc">Año de construcción
+                                <i class="material-icons f-tooltip" pTooltip="Años de construcción.
+						Sera de uso *obligatorio cuando el campo tipo de garantía registre el código: “A13”">info</i>
+                            </label>
+                        </div>
+                        <div class="col-span-12 md:col-span-4">
+                            <p-inputgroup>
+                                <p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+                                <input class="!w-full" type="text" pInputText name="aniosconstruccion" id="aniosconstruccion" maxlength="12" entero
+                                    [required]="componenteprincipal.registro.ctipogarantia=='A13'" [(ngModel)]="registro.aniosconstruccion" [disabled]="!editable" maxlength="4" />
+                            </p-inputgroup>
+                        </div>
+                    </div>
+                </ng-container>
+                }
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="fcavaluador" class="f-outputlabel">
+                        {{ evaluarTipoGarantia() ? 'Entidad' : 'Avaluador' }}
+                    </label>
+                </div>
+                <div class="col-span-2">
+                    <input class="!w-full" name="fcavaluador" type="text" pInputText [ngModel]="registro.cpersonaavaluador" [readOnly]="true" required [disabled]="!editable" />
+                </div>
+                <div class="col-span-10 md:col-span-5">
+                    <input class="!w-full" type="text" pInputText name="navaluador" [(ngModel)]="registro.mdatos.navaluador" [readOnly]="true" [disabled]="!editable" />
+                </div>
+                <div class="col-span-1">
+                    <button pButton type="button" name="lovaval" (click)="mostrarLovPersona()" *ngIf="editable" icon="pi pi-directions" class="p-button-rounded f-float-right"></button>
+                </div>
+                <app-lov-personas (eventoCliente)="fijarLovPersonaSelec($event)"></app-lov-personas>
+            </div>
+
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="avalreal" class="f-outputlabel required">Detalle de {{ evaluarTipoGarantia() ? 'garantía' : 'avalúo' }}</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <textarea variant="filled" class="!w-full" pTextarea name="det" [(ngModel)]="registro.detalleavaluo" required maxlength="100" rows="4" [disabled]="!editable"></textarea>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>

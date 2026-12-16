@@ -1,0 +1,43 @@
+<app-lov-catalogos-detalle (eventoCliente)="fijarLovCatalogosBalance($event)"></app-lov-catalogos-detalle>
+<div class="grid" *ngFor="let nivelHijo of mostrarLovCatNivelHijo(codigo_cuenta)">
+
+    <div class="col-span-1"></div>
+    <div class="col-span-9">
+        <div class="flex font-semibold">{{nivelHijo.nombre}}
+            <button type="button" *ngIf="nivelHijo.mdatos.esdetalle == 1" pButton icon="pi pi-plus-circle" (click)="mostrarLovCatalogoDetalle(nivelHijo.pk)" label="Agregar"
+                class="flex items-center justify-center f-btn f-float-right p-button-warn"></button>
+        </div>
+
+        <br />
+        <div class="grid" *ngFor="let catdetalle of refactListaBalanceActivos(nivelHijo.pk)">
+            <div class="col-span-1"></div>
+            <div class="col-span-4 font-italic">
+                {{catdetalle.mdatos.cuenta}}
+            </div>
+            <div class="col-span-4 p-inputgroup">
+                <p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+                <input class="!w-full" type="text" pInputText id="monto_{{i}}" name="monto_{{i}}" [(ngModel)]="catdetalle.monto" numero [maxlength]="12"
+                    (ngModelChange)="validarEstadoResultadoSinMensaje()" />
+            </div>items-center
+            <div class="col-span-12 flex items-center justify-center md:col-span-3 lg:col-span-3">
+                <div class="f-table-actions">
+                    <acciones-reg [componente]="basePadre.componentehijo" [reg]="catdetalle" [mostrarEditar]="false"></acciones-reg>
+                </div>
+            </div>
+        </div>
+
+        <div *ngIf="mostrarLovCatNivelHijo(nivelHijo.pk).length > 0">
+            <br />
+            <cuenta-catalogo-nivel [basePadre]="basePadre" [codigo_cuenta]="nivelHijo.pk" [lcatNivel]="lcatNivel"
+                (eventoEnviarTotalesEstadoResultadoHijo)="obtenerTotalesEstadoResultado($event)"></cuenta-catalogo-nivel>
+        </div>
+
+        <div class="flex flex-row-reverse flex-wrap">
+            <p-inputgroup>
+                <p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+                <input class="!w-full" type="text" pInputText [(ngModel)]="basePadre.mcampos.totalEstadoResultado[nivelHijo.pk]" numero [readOnly]="true" />
+            </p-inputgroup>
+            <span class="p-inputgroup-addon">TOTAL {{nivelHijo.nombre}}</span>
+        </div>
+    </div>
+</div>

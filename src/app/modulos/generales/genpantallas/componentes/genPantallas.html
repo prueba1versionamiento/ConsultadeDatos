@@ -1,0 +1,81 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<button pButton type="button" class="f-btn" icon="pi pi-search" label="Consultar" (click)="consultaEntidad()"> </button>
+
+	</div>
+
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-2">
+				<label for="fcmodulo" class="f-outputlabel">Tabla</label>
+			</div>
+			<div class="col-span-12 md:col-span-3">
+				<input class="!w-full" type="text" pInputText id="fcmodulo" name="fcmodulo" [(ngModel)]="mfiltros.ntabla" autofoco maxlength="100" mayusculas />
+			</div>
+		</div>
+	</form>
+
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-6">
+			<div class="col-span-12 md:col-span-4">
+				<label for="ruta" class="f-outputlabel">Ruta pantalla: app/modulos/</label>
+			</div>
+			<div class="col-span-12 md:col-span-4">
+				<input class="!w-full" type="text" pInputText id="ruta" name="ruta" [(ngModel)]="mcampos.ruta" maxlength="100" />
+			</div>
+		</div>
+
+		<div class="col-span-6">
+			<div class="col-span-12 md:col-span-4">
+				<label for="selector" class="f-outputlabel">Selector</label>
+			</div>
+			<div class="col-span-12 md:col-span-4">
+				<input class="!w-full" type="text" pInputText id="selector" name="selector" [(ngModel)]="mcampos.selector" maxlength="100" />
+			</div>
+		</div>
+
+		<div class="col-span-6">
+			<div class="col-span-12 md:col-span-4">
+				<label for="carp" class="f-outputlabel">Nombre carpeta</label>
+			</div>
+			<div class="col-span-12 md:col-span-4">
+				<input class="!w-full" type="text" pInputText id="carp" name="carp" [(ngModel)]="mcampos.ncarpeta" maxlength="100" />
+			</div>
+		</div>
+
+		<div class="col-span-6">
+			<div class="col-span-12 md:col-span-4">
+				<label for="nclases" class="f-outputlabel">Nombre clases</label>
+			</div>
+			<div class="col-span-12 md:col-span-4">
+				<input class="!w-full" type="text" pInputText id="nclases" name="nclases" [(ngModel)]="mcampos.nclases" maxlength="100" />
+			</div>
+		</div>
+	</div>
+
+	<div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<p-pickList [source]="lfiltrosorg" [target]="lfiltros" sourceHeader="Campos Entidad" targetHeader="Filtros" dragdrop="true" [sourceStyle]="{'height':'170px'}"
+				[targetStyle]="{'height':'170px'}">
+				<ng-template let-reg pTemplate="item">
+					<div class="f-acciones-footer">
+						<div class="f-outputlabel-center">{{reg.nombre}}</div>
+					</div>
+				</ng-template>
+			</p-pickList>
+		</div>
+	</div>
+
+	<div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<p-pickList [source]="lcamposorg" [target]="lcampos" sourceHeader="Campos Entidad" targetHeader="Campos" dragdrop="true" [sourceStyle]="{'height':'300px'}"
+				[targetStyle]="{'height':'300px'}">
+				<ng-template let-reg pTemplate="item">
+					<div class="f-acciones-footer">
+						<div class="f-outputlabel-center">{{reg.nombre}}</div>
+					</div>
+				</ng-template>
+			</p-pickList>
+		</div>
+	</div>
+</div>

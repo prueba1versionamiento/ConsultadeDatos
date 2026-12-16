@@ -1,0 +1,107 @@
+<div class="f-contenedor-transaccion">
+  <div class="f-acciones-cabecera grid grid-cols-1">
+    <acciones-cabecera [componente]="componentehijo" etiquetaGrabar="Ejecutar batch"></acciones-cabecera>
+  </div>
+
+  <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+      <div class="col-span-12 md:col-span-2">
+        <label for="fpkcmodulo" class="f-outputlabel required">Módulo</label>
+      </div>
+      <div class="col-span-9 md:col-span-4">
+        <input class="!w-full" type="text" pInputText name="fnmodulo" [(ngModel)]="mcampos.nmodulo" [readOnly]="true" />
+      </div>
+    </div>
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+      <div class="col-span-12 md:col-span-2">
+        <label for="fpkcmodulo" class="f-outputlabel required">Transacción</label>
+      </div>
+      <div class="col-span-9 md:col-span-4">
+        <input class="!w-full" type="text" pInputText name="fntransaccion" [(ngModel)]="mcampos.ntransaccion" [readOnly]="true" />
+      </div>
+    </div>
+  </form>
+
+  <div class="f-datacontent grid grid-cols-12 gap-1">
+    <div class="col-span-12"></div>
+
+    <div class="col-span-8 lg:col-span-6">
+      <p-progressBar mode="indeterminate" showValue="true" *ngIf="!lotefinalizado"></p-progressBar>
+    </div>
+    <div class="col-span-12"></div>
+    <div class="col-span-8 lg:col-span-6">
+      <div class="col-span-12">
+        <div class="col-span-3">
+          <label class="f-outputlabel-left">Módulo</label>
+        </div>
+        <div class="col-span-3">
+          <label class="f-outputlabel-left">Total</label>
+        </div>
+        <div class="col-span-3">
+          <label class="f-outputlabel-left">Errores</label>
+        </div>
+        <div class="col-span-3">
+          <label class="f-outputlabel-left">Porcentaje</label>
+        </div>
+      </div>
+      <p-dataView [value]="lprogreso">
+        <ng-template let-reg #list let-lprogreso>
+          <div class="grid" style="padding:10px;border-bottom:1px solid #D5D5D5;" *ngFor="let reg of lprogreso">
+            <div class="col-span-12">
+              <div class="col-span-3 col-span-3">
+                <label class="f-outputtext">{{ reg.nmodulo }}</label>
+              </div>
+              <div class="col-span-3 col-span-3">
+                <label class="f-outputtext">{{ reg.total }}</label>
+              </div>
+              <div class="col-span-3 col-span-3">
+                <label class="f-outputtext">{{ reg.error }}</label>
+              </div>
+              <div class="col-span-3 col-span-3">
+                <label class="f-outputtext">{{ reg.porcentaje }} %</label>
+              </div>
+            </div>
+          </div>
+        </ng-template>
+      </p-dataView>
+    </div>
+    <div class="col-span-12"></div>
+
+
+    <div class="col-span-12">
+      <p-table [value]="lregistros" [scrollable]="true" scrollHeight="350px" dataKey="idreg">
+        <ng-template pTemplate="caption">
+          <div class="text-lg font-bold">Fin de día</div>
+        </ng-template>
+        <ng-template pTemplate="header">
+          <tr>
+            <th class="!text-right" width="70">Orden Módulo</th>
+            <th class="!text-center" width="70">Módulo activo?</th>
+            <th class="!text-left" width="180">Módulo</th>
+            <th class="!text-right" width="70">Orden Tarea</th>
+            <th class="!text-left">Tarea</th>
+            <th class="!text-center" width="70">Activo?</th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-reg>
+          <tr>
+            <td class="!text-right" width="70">{{reg.mdatos.ordenmod}}</td>
+            <td width="70">
+              <div class="flex justify-center">
+                <p-checkbox size="large" [ngModel]="reg.mdatos.activomod == '1' ? true : false" [binary]="true" [disabled]="true"></p-checkbox>
+              </div>
+            </td>
+            <td class="!text-left" width="180">{{reg.mdatos.nmodulo}}</td>
+            <td class="!text-right" width="70">{{reg.orden}}</td>
+            <td class="!text-left">{{reg.mdatos.ntarea}}</td>
+            <td width="70">
+              <div class="flex justify-center">
+                <p-checkbox size="large" [ngModel]="reg.activo == '1' ? true : false" [binary]="true" [disabled]="true"></p-checkbox>
+              </div>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </div>
+  </div>
+</div>

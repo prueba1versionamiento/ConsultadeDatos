@@ -1,0 +1,45 @@
+$primaryColor: #236798;
+$primaryLightestColor: #E3F2FD;
+$primaryMenuTextColor: #ffffff;
+$primaryTextColor: #ffffff;
+$accentColor: #678CA9;
+$accentTextColor: #ffffff;
+$backgroundLogin: $primaryColor;
+
+//@import '../../../sass/styles/theme/theme-light/variables';
+//@import '../../../sass/styles/theme/compact';
+
+/* variables customizadas por la empresa */
+@import './theme_variables_light';
+@import './compact';
+/* Fin Variables customizadas por la empresa */
+
+@import '../../../sass/styles/theme/theme-base/components';
+@import '../../../sass/styles/theme/extensions/vendor_extensions';
+
+
+/** variables zima */
+$zLogoClienteBg: #ffffff;
+$zSeparatorBg: $accentColor;
+$zActualRolBg: $primaryColor;
+$zActualRolTextColor: #ffffff;
+$zRolesBorder: inherit;
+$zOutputLabelPadding: 0.3rem 1.5rem 0.3rem 0.5rem;
+$zOutputLabelBg: #f9f9f9;
+$zOutputLabelFiltrosBg: #fdfdfd;
+$zOutputLabelBorder: solid 1px #ececec;
+$zOutputLabelColor: #636363;
+$zOutputTextPadding: 0.3rem 0.3rem 0.3rem 0.5rem;
+$zOutputTextColor: #636363;
+$zPdfViewerBg: inherit;
+$zTableHeaderTextAlign: center;
+$zTableOddBg: #f8f9fa;
+$zTituloBg: #f4f4f4;
+$zFiltrosMdInputFieldBg: #f7f7f7;
+$zTabsPrincipalesBg: #f7f7f7;
+$zTabsPrincipalesHighLightBg: #fff1c9;
+$zTabsPrincipalesHighLightBorderColor: #ffce3d;
+$zQueryButton: #06649b; //0B5999
+
+@import '../../../zima/css/plantilla';
+/** fin variables zima */

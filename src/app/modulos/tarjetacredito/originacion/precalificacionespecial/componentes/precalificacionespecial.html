@@ -1,0 +1,182 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo" etiquetaGrabar="Iniciar solicitud" [mostrarGrabar]="iniciarsolicitud"></acciones-cabecera>
+	</div>
+
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 mb-1 border border-1" autocomplete="off">
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-2 md:col-span-1">
+				<label for="persona" class="f-outputlabel required">Persona</label>
+			</div>
+			<div class="col-span-2 md:col-span-1">
+				<p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" name="fpkcpersona" type="text" pInputText [(ngModel)]="mcampos.identificacion" readonly required />
+					<label>Identificación</label></p-floatlabel>
+			</div>
+			<div class="col-span-9 md:col-span-4">
+				<p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="fnpersona" [(ngModel)]="mcampos.npersona" readonly required />
+					<label>Nombre de Persona</label></p-floatlabel>
+			</div>
+			<div class="col-span-1 md:col-span-3">
+				<button pButton type="button" name="lovpersonas" (click)="mostrarLovPersonas()" icon="pi pi-directions" class="p-button-rounded">
+				</button>
+			</div>
+			<app-lov-personas (eventoCliente)="fijarLovPersonasSelec($event)"></app-lov-personas>
+		</div>
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-4">
+				<div class="col-span-12 md:col-span-4">
+					<label for="csuc" class="f-outputlabel">Sucursal</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<p-select class="w-full" appendTo="body" id="sucursal" name="sucursal" [options]="lsucursales" [(ngModel)]="solicitudComponent.registro.csucursal" [filter]="true" filterBy="label"
+						(onChange)="fijarListaAgencias($event.value)" [disabled]="!editable">
+					</p-select>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-4">
+				<div class="col-span-12 md:col-span-4">
+					<label for="csuc" class="f-outputlabel">Agencia</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<p-select class="w-full" appendTo="body" id="agencia" name="agencia" [options]="lagencias" [(ngModel)]="solicitudComponent.registro.cagencia" [filter]="true" filterBy="label"
+						[disabled]="!editable">
+					</p-select>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-4">
+				<div class="col-span-12 text-right">
+					<button type="button" pButton icon="pi pi-search" (click)="consultaScoreEquifax()" class="f-btn" label="Consulta Score" style="margin-left:10px"></button>
+				</div>
+			</div>
+		</div>
+
+	</form>
+</div>
+
+<app-persona-detalle></app-persona-detalle>
+<app-solicitud-tcr></app-solicitud-tcr>
+<!-- <app-serv-gauge [hidden]="tran === 101"></app-serv-gauge> -->
+
+<div class="f-contenedor-transaccion">
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+
+		<!-- <div class="col-span-12 md:col-span-7">
+			<div [chart]="gauge.chart"></div>
+		</div> -->
+
+		<div class="col-span-12 md:col-span-6">
+			<div class="col-span-12">
+				<div class="title_separator_bg">
+					<i class="material-icons">label_outline</i>
+					<span>Datos de la persona</span>
+				</div>
+				<hr />
+			</div>
+			<div class="grid grid-cols-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-4">
+					<label for="email" class="f-outputlabel ">Email</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<input class="!w-full" type="text" pInputText name="email" [(ngModel)]="personaDetalleComponent.registro.email" [disabled]="true" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-4">
+					<label for="celular" class="f-outputlabel">Celular</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<input class="!w-full" type="text" pInputText name="celular" [(ngModel)]="personaDetalleComponent.registro.celular" [disabled]="true" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-4">
+					<label for="score" class="f-outputlabel">Puntaje score</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<input class="!w-full" type="text" pInputText name="score" entero [(ngModel)]="solicitudComponent.registro.score" [disabled]="true" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-4">
+					<label for="cuposugerido" class="f-outputlabel">Cupo sugerido</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<input class="!w-full" type="text" pInputText name="cuposugerido" numero [(ngModel)]="solicitudComponent.registro.cuposugerido" [disabled]="true" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-4">
+					<label for="tipodeproducto" class="f-outputlabel">Tipo de producto</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<input class="!w-full" type="text" pInputText name="tipodeproducto" mayusculas [(ngModel)]="solicitudComponent.registro.tipodeproducto" [disabled]="true" />
+				</div>
+			</div>
+
+			@if(tipopersona === 'N'){
+			<div class="grid grid-cols-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-4">
+					<label for="firmadigital" class="f-outputlabel">Digitalizar documentos:</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<p-checkbox size="large" name="firmadigital" [(ngModel)]="solicitudComponent.registro.firmadigital" [binary]="true"
+						[disabled]="!editable || !digitalizarDocumentosCheck"></p-checkbox>
+				</div>
+			</div>
+			}
+		</div>
+
+	</div>
+</div>
+
+<p-dialog  appendTo="body" header="Vinculaciones legales y familiares" [(visible)]="mostrarDialogoVinculaciones" [modal]="true" position="center" [style]="{width: '70vw'}" [closable]="false">
+	<div class="col-span-12">
+		<app-alert-dialog></app-alert-dialog>
+	</div>
+	<form #formDialogo="ngForm" autocomplete="off">
+		<div class="f-datacontent col-span-12">
+			<p-table [value]="listasvinculados" [scrollable]="true" scrollHeight="350px" dataKey="cpersonavinc">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Lista de vinculaciones</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th class="!text-left" width="170">Nombres</th>
+						<th class="!text-left" width="90">Identificación</th>
+						<th class="!text-left" width="170">Nombres Vinc</th>
+						<th class="!text-left" width="90">Identificación Vinc</th>
+						<th class="!text-left" width="100">Tipo Vinc</th>
+						<th class="!text-center" width="100">Acciones</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td class="!text-left" width="170">{{reg.nombres}}</td>
+						<td class="!text-left" width="90">{{reg.identificacion}}</td>
+						<td class="!text-left" width="170">{{reg.nombresvinc}}</td>
+						<td class="!text-left" width="90">{{reg.identificacionvinc}}</td>
+						<td class="!text-left" width="100">{{reg.ntipovinculacionfamiliar}}</td>
+						<td class="!text-center" width="100">
+							<div class="flex justify-center">
+								<p-checkbox size="large" name="{{reg.idreg}}" [(ngModel)]="reg.seleccionado" [binary]="true" (onChange)="cambiaCheckVinculacionesFamiliares(reg)"></p-checkbox>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+			</p-table>
+		</div>
+		<footer>
+			<acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo" metodoActualizar="registrarVerificacionListasVinculados"
+				metodoCancelar="cancelarDialogoVinculacionesFamiliares"></acciones-dialogo>
+		</footer>
+	</form>
+</p-dialog>
+
+<valida-listas-negras (registroevent)="registrarVerificacionListasNegras($event)" [componente]="componentehijo"></valida-listas-negras>

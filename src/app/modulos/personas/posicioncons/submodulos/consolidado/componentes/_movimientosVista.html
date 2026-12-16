@@ -1,0 +1,69 @@
+<div class="f-contenedor-transaccion">
+
+	<form #formFiltros="ngForm" class="grid grid-cols-12 gap-1 mt-2">
+		<div class="col-span-11  mt-3 mx-3 sm:col-span-3 md:col-span-3 lg:col-span-2">
+			<div class="p-field">
+				<p-floatlabel class="md-inputfield md-inputfield-fill">
+					<input class="!w-full" name="coperacion" type="text" id="coperacion" pInputText [ngModel]="mcampos.coperacion" [disabled]="true">
+					<label for="coperacion">Operación</label>
+				</p-floatlabel>
+			</div>
+		</div>
+		<div class="col-span-11 mt-3 mx-3 sm:col-span-6 md:col-span-3 lg:col-span-2">
+			<div class="p-field">
+				<p-floatlabel class="md-inputfield md-inputfield-fill">
+					<input class="!w-full" name="ntipoprod" type="text" id="ntipoprod" pInputText [ngModel]="mcampos.ntipoprod" [disabled]="true">
+					<label for="ntipoprod">Producto</label>
+				</p-floatlabel>
+			</div>
+		</div>
+		<div class="col-span-11 mt-3 mx-3 sm:col-span-3 md:col-span-3 lg:col-span-2">
+			<div class="p-field">
+				<p-floatlabel class="md-inputfield md-inputfield-fill">
+					<p-datepicker name="fdesde" [(ngModel)]="mcampos.camposfecha.finicio" appendTo="body" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [readonlyInput]="true"
+						yearRange="2015:2080" [dateFormat]="formatofecha"></p-datepicker>
+					<label for="calendar">Fecha inicio</label>
+				</p-floatlabel>
+			</div>
+		</div>
+	</form>
+</div>
+
+<div class="f-datacontent">
+	<div class="col-span-12" style="max-height: 50vh;">
+		<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+			<ng-template pTemplate="caption">
+				<div class="text-lg font-bold">Módulos</div>
+				<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+			</ng-template>
+			<ng-template pTemplate="header">
+				<tr>
+					<th class="!text-right" width="80">Fecha</th>
+					<th class="!text-left" width="60">Hora</th>
+					<th class="!text-left">Transacción</th>
+					<th class="!text-left" width="50">Rubro</th>
+					<th class="!text-left" width="60">Siglas</th>
+					<th class="!text-left" width="110">Documento</th>
+					<th class="!text-left" width="60">Reverso</th>
+					<th class="!text-right" width="90">Débitos</th>
+					<th class="!text-right" width="90">Créditos</th>
+					<th class="!text-right" width="90">Saldo</th>
+				</tr>
+			</ng-template>
+			<ng-template pTemplate="body" let-reg>
+				<tr>
+					<td class="!text-right" width="80">{{reg.f}}</td>
+					<td class="!text-left" width="60">{{reg.h}}</td>
+					<td class="!text-left">{{reg.n_t}}</td>
+					<td class="!text-left" width="50">{{reg.r}}</td>
+					<td class="!text-left" width="60">{{reg.sig}}</td>
+					<td class="!text-left" width="110">{{reg.doc}}</td>
+					<td class="!text-left" width="60">{{reg.rev}}</td>
+					<td class="!text-right" width="90">{{ reg.d | number:'1.2-2'}}</td>
+					<td class="!text-right" width="90">{{ reg.c | number:'1.2-2'}}</td>
+					<td class="!text-right" width="90">{{ reg.s | number:'1.2-2'}} </td>
+				</tr>
+			</ng-template>
+		</p-table>
+	</div>
+</div>

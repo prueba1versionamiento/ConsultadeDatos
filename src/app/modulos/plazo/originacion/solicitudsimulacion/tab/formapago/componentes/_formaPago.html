@@ -1,0 +1,201 @@
+<div class="f-contenedor-transaccion">
+
+    <div class="f-datacontent">
+        <div class="col-span-12">
+            <p-table [value]="lregistros" [scrollable]="true" scrollHeight="350px" dataKey="idreg">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Forma de pago</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="70" class="!text-center">Efectivo?</th>
+                        <th width="70" class="!text-center">Cheque?</th>
+                        <th width="70" class="!text-center">Crédito?</th>
+                        <th width="120" class="!text-right">Monto</th>
+                        <th class="!text-left">Operación vista</th>
+                        <th class="!text-left">Numero Cuenta</th>
+                        <th class="!text-left">Identificación</th>
+                        <th class="!text-left">Beneficiario</th>
+                        <th width="100" class="!text-center">Acciones</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td width="70">
+                            <div class="flex justify-center">
+                                <p-checkbox size="large" [ngModel]="reg.efectivo" [binary]="true" [disabled]="true"></p-checkbox>
+                            </div>
+                        </td>
+                        <td width="70">
+                            <div class="flex justify-center">
+                                <p-checkbox size="large" [ngModel]="reg.cheques" [binary]="true" [disabled]="true"></p-checkbox>
+                            </div>
+                        </td>
+                        <td width="70">
+                            <div class="flex justify-center">
+                                <p-checkbox size="large" [ngModel]="reg.credito" [binary]="true" [disabled]="true"></p-checkbox>
+                            </div>
+                        </td>
+                        <td width="120" class="text-left md:text-left">
+                            {{reg.valor | number:'1.2-2'}}
+                        </td>
+                        <td class="text-left md:text-left">
+                            {{reg.coperacionvista}}
+                        </td>
+                        <td class="text-left md:text-left">
+                            {{reg.ccuenta}}
+                        </td>
+                        <td class="text-left md:text-left">
+                            {{reg.identificacion}}
+                        </td>
+                        <td class="text-left md:text-left">
+                            {{reg.beneficiario}}
+                        </td>
+                        <td width="100">
+                            <div class="f-table-actions">
+                                <acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="summary">
+                    <div class="f-acciones-footer" *ngIf="ins">
+                        <div *ngIf="false">
+                            <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo(); agregaEfectivo();" label="Efectivo"
+                                class="f-btn f-float-left p-button-warn"></button>
+                            <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo(); agregaCheque();" label="Cheque" class="f-btn f-float-left p-button-warn"
+                                disabled></button>
+                        </div>
+                        <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo(); agregaCredito();" label="Crédito a cuenta"
+                            class="f-btn f-float-left p-button-warn"></button>
+                    </div>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>
+
+<app-lov-personas (eventoCliente)="fijarLovPersonaSelec($event)"></app-lov-personas>
+<app-lov-operacion-vista (eventoOperVista)="fijarLovOperacionSelec($event)"></app-lov-operacion-vista>
+<app-lov-cuentas-contables (eventoCuentaContable)="fijarLovCuentaContableSelec($event)"></app-lov-cuentas-contables>
+
+<p-dialog appendTo="body" header="Forma de pago" [(visible)]="mostrarDialogoGenerico" [style]="{width: '600px'}" [modal]="true" position="center">
+    <div class="col-span-12">
+        <app-alert-dialog></app-alert-dialog>
+    </div>
+    <form #formDialogoProv="ngForm" autocomplete="off">
+        <div class="f-dialogo">
+            <div class="f-datacontent grid grid-cols-12 gap-1 mb-1" *ngIf="registro.cheques">
+                <div class="grid grid-cols-12 gap-1 mb-2">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="valor" class="f-outputlabel">Monto</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-4">
+                        <p-inputgroup>
+                            <p-inputgroup-addon>
+                                <i class="pi pi-dollar"></i>
+                            </p-inputgroup-addon>
+                            <input class="!w-full" type="text" pInputText name="valor" [(ngModel)]="registro.valor" numero maxlength="15" [disabled]="!editable" />
+                        </p-inputgroup>
+                    </div>
+                </div>
+            </div>
+
+            <div class="f-datacontent grid grid-cols-12 gap-1" *ngIf="registro.cheques">
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="fcpersona" class="f-outputlabel required">Persona</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-3">
+                        <input class="!w-full" name="fcpersona" type="text" pInputText [ngModel]="registro.cpersona" required [readOnly]="true" />
+                    </div>
+                    <div class="col-span-12 md:col-span-1">
+                        <button pButton type="button" name="lovpersona" (click)="mostrarLovPersona()" icon="pi pi-directions" class="p-button-rounded" class="f-float-left"></button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="ident" class="f-outputlabel required">Identificación</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-4">
+                        <input class="!w-full" type="text" pInputText name="ident" [(ngModel)]="registro.identificacion" [readOnly]="true" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="npersona" class="f-outputlabel required">Nombre</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-9">
+                        <input class="!w-full" type="text" pInputText name="npersona" [(ngModel)]="registro.beneficiario" [readOnly]="true" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="f-datacontent grid grid-cols-12 gap-1" *ngIf="registro.credito">
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="coperacion" class="f-outputlabel required">Tipo de cuenta</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <div *ngFor="let accion of ltipocuenta" class="flex items-center gap-1 justify-start">
+                            <p-radiobutton size="large" [inputId]="accion.value" name="tipocred" [value]="accion.value" [(ngModel)]="mcampos.cfpago" />
+                            <label [for]="accion.value" class="ml-2">{{ accion.label }}</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="mcampos.cfpago=='V' || !estaVacio(registro.coperacionvista)">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="operacionvista" class="f-outputlabel required">Cuenta vista</label>
+                    </div>
+                    <div class="col-span-10 md:col-span-8">
+                        <input class="!w-full" type="text" pInputText name="operacionvista" required [(ngModel)]="registro.coperacionvista" [readOnly]="true" />
+                    </div>
+                    <div class="col-span-2 md:col-span-1">
+                        <button pButton type="button" name="lovoperacionvista" (click)="mostrarLovOperacionVista()" *ngIf="editable" icon="pi pi-directions" class="p-button-rounded f-float-right"
+                            autofoco></button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="mcampos.cfpago=='C' || !estaVacio(registro.ccuenta)">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="ccuenta" class="f-outputlabel required">Cuenta contable</label>
+                    </div>
+                    <div class="col-span-10 md:col-span-8">
+                        <input class="!w-full" type="text" pInputText name="ccuenta" required [(ngModel)]="registro.ccuenta" [readOnly]="true" />
+                    </div>
+                    <div class="col-span-2 md:col-span-1">
+                        <button pButton type="button" name="lovcuenta" (click)="mostrarLovCuentaContable()" *ngIf="editable" icon="pi pi-directions" class="p-button-rounded f-float-right"></button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="pagainteres" class="f-outputlabel">Paga Interes</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-9">
+                        <p-checkbox size="large" name="pagainteres" [(ngModel)]="registro.pagainteres" [binary]="true" [disabled]="tienePagoInteres"></p-checkbox>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="ordendepago" class="f-outputlabel">Orden de Pago</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-3">
+                        <input class="!w-full" type="text" pInputText name="ordendepago" [(ngModel)]="registro.ordendepago" numero [options]="{precision : 0}" maxlength="2"
+                            [required]="registro.pagainteres" />
+                    </div>
+                </div>
+
+            </div>
+
+            <footer>
+                <acciones-dialogo [formAcciones]="formDialogoProv" [componente]="componentehijo"></acciones-dialogo>
+            </footer>
+        </div>
+    </form>
+</p-dialog>

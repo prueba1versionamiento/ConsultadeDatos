@@ -1,0 +1,100 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+    </div>
+
+
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div class="col-span-12 md:col-span-2">
+                <label for="fccatalogo" class="f-outputlabel required">Catalogo Detalle</label>
+            </div>
+            <div class="col-span-2 md:col-span-1">
+                <input class="!w-full" id="fccatalogo" name="fccatalogo" type="text" pInputText [ngModel]="mfiltros.ccatalogo" [disabled]="true" />
+            </div>
+            <div class="col-span-10 md:col-span-1">
+                <input class="!w-full" id="fcdetalle" name="fcdetalle" type="text" pInputText [ngModel]="mfiltros.cdetalle" [disabled]="true" />
+            </div>
+            <div class="col-span-11 md:col-span-3">
+                <input class="!w-full" type="text" pInputText id="fncatalogodetalle" name="fncatalogodetalle" [(ngModel)]="mcampos.ncatalogodetalle" required [disabled]="true" />
+            </div>
+            <div class="col-span-1 md:col-span-1">
+                <button pButton type="button" id="lovcatalogosdetalle" name="lovcatalogosdetalle" (click)="mostrarLovCatalogosDetalle()" icon="pi pi-directions" class="p-button-rounded" autofoco>
+                </button>
+            </div>
+            <app-lov-catalogos-detalle (eventoCliente)="fijarLovCatalogosDetalleSelec($event)"></app-lov-catalogos-detalle>
+        </div>
+    </form>
+
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="col-span-12">
+            <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Resultados</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="200" class="!text-left">C&oacute;digo resultado</th>
+                        <th class="!text-left">Mensaje</th>
+                        <th width="100" class="!text-left">Acciones</th>
+                    </tr>
+                    <tr>
+                        <th><input class="!w-full" type="text" pInputText name="fcresultado" [(ngModel)]="mfiltros.pk" mayusculas maxlength="12" (keyup.enter)="ejecutarCons($event)" />
+                        </th>
+                        <th><input class="!w-full" type="text" pInputText name="fmensaje" [(ngModel)]="mfiltros.mensaje" mayusculas maxlength="100" (keyup.enter)="ejecutarCons($event)" /></th>
+                        <th></th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td width="200" class="!text-left">{{reg.pk}}</td>
+                        <td class="!text-left">{{reg.mensaje}}</td>
+                        <td width="100">
+                            <div class="f-table-actions">
+                                <acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="summary">
+                    <div class="f-acciones-footer" *ngIf="ins">
+                        <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+                    </div>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>
+
+
+
+<p-dialog appendTo="body" header="Resultado" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" styleClass="w-[90%] md:w-[40%]">
+    <form #formDialogoProv="ngForm" autocomplete="off">
+        <div class="f-dialogo">
+            <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="pk" class="f-outputlabel required">Código</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-3">
+                        <input class="!w-full" type="text" pInputText id="pk" name="pk" [(ngModel)]="registro.pk" required mayusculas maxlength="12" [disabled]="!editable" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="mensaje" class="f-outputlabel required">Mensaje:</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <textarea pTextarea variant="filled" class="!w-full" id="mensaje" name="mensaje" [(ngModel)]="registro.mensaje" required mayusculas maxlength="500" rows="5"
+                            [disabled]="!editable"></textarea>
+                    </div>
+                </div>
+            </div>
+            <footer>
+                <acciones-dialogo [formAcciones]="formDialogoProv" [componente]="componentehijo"></acciones-dialogo>
+            </footer>
+        </div>
+    </form>
+</p-dialog>

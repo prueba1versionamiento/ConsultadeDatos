@@ -1,0 +1,98 @@
+<p-dialog header="Cuestionario" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" [contentStyle]="{'overflow':'visible'}" appendTo="body">
+	<div class="dialog-responsive">
+		<div class="col-span-12 mb-1">
+			<app-alert-dialog></app-alert-dialog>
+		</div>
+		<form #formDialogo="ngForm" autocomplete="off">
+			<p-tabView>
+				@if(lconfiguracionpantalla.length > 0 ){
+				@for (conf of lconfiguracionpantalla; track conf.value) {
+				<p-tabPanel header={{conf.titulo}}>
+					<p-scrollPanel [style]="{'height': '350px'}">
+						@for (reg of lregistros; track reg.idreg; let i = $index) {
+						@if(conf.ctipopersona === reg.catalogodetalletiporelacion){
+
+						<div class="grid mt-3 p-2">
+							<div class="shadow-2 rounded w-full">
+								<div class="col-span-12 grid pt-3 pb-0">
+									<div class="col-span-12 px-2 md:px-4">
+										<label class="font-bold text-justify">
+											{{reg.mdatos.npersona}}
+										</label>
+									</div>
+									<div class="col-span-8 md:col-span-10 px-2 md:px-4">
+										<label class="text-justify">
+											{{ reg.mdatos.pregunta }}
+										</label>
+									</div>
+									<div class="col-span-4 md:col-span-2 text-center">
+										<div class="flex justify-center gap-6">
+											<p-selectButton name="respuesta{{i}}" [options]="lopcionesrespuesta" [(ngModel)]="reg.mdatos.respuesta" optionLabel="label" optionValue="value"
+												(onChange)="cambioEstado($event,reg)">
+											</p-selectButton>
+										</div>
+									</div>
+								</div>
+
+								<p-accordion class="w-full">
+									<p-accordionTab [disabled]="!reg.respuesta" [selected]="reg.respuesta" [tabStyle]="{'box-shadow': 'none'}">
+										<ng-template pTemplate="header">
+											<span class="font-bold">
+												Detalle:
+											</span>
+										</ng-template>
+
+										<div class="grid">
+											<div class="col-span-12 grid">
+												<div class="col-span-12 md:col-span-3">
+													<label for="enfermedad{{i}}" class="f-outputlabel">Enfermedad/es:</label>
+												</div>
+												<div class="col-span-12 md:col-span-9">
+													<textarea class="w-full" id="enfermedad{{i}}" rows="3" variant="filled" class="!w-full" pTextarea name="enfermedad{{i}}"
+														[(ngModel)]="reg.enfermedad" required maxlength="500" mayusculas [disabled]="!reg.respuesta"></textarea>
+												</div>
+											</div>
+										</div>
+
+										<div class="grid">
+											<div class="col-span-12 grid">
+												<div class="col-span-12 md:col-span-3">
+													<label for="medico{{i}}" class="f-outputlabel">Médico/s tratante/s:</label>
+												</div>
+												<div class="col-span-12 md:col-span-9">
+													<textarea class="w-full" id="medico{{i}}" rows="3" variant="filled" class="!w-full" pTextarea name="medico{{i}}" [(ngModel)]="reg.medicotratante"
+														required maxlength="500" mayusculas [disabled]="!reg.respuesta"></textarea>
+												</div>
+											</div>
+										</div>
+
+										<div class="grid">
+											<div class="col-span-12 grid">
+												<div class="col-span-12 md:col-span-3">
+													<label for="fechadiagnostico{{i}}" class="f-outputlabel">Fecha/s de diagnóstico:</label>
+												</div>
+												<div class="col-span-12 md:col-span-9">
+													<p-datepicker name="fechadiagnostico{{i}}" [(ngModel)]="reg.mdatos.fechadiagnostico" [showIcon]="true" [monthNavigator]="true"
+														[yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual" [dateFormat]="formatofecha" required showButtonBar="true" appendTo="body"
+														[disabled]="!reg.respuesta" [maxDate]="fechaactual"></p-datepicker>
+												</div>
+											</div>
+										</div>
+
+									</p-accordionTab>
+								</p-accordion>
+							</div>
+						</div>
+						}
+						}
+					</p-scrollPanel>
+				</p-tabPanel>
+				}
+				}
+			</p-tabView>
+			<footer>
+				<acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo"></acciones-dialogo>
+			</footer>
+		</form>
+	</div>
+</p-dialog>

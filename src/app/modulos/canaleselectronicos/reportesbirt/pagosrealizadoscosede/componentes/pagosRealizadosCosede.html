@@ -1,0 +1,43 @@
+<div class="f-contenedor-transaccion">
+  <div class="f-acciones-cabecera grid grid-cols-1">
+    <acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+  </div>
+  <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+    <div class="grid grid-cols-12 col-span-12 md:col-span-10 md:col-start-2 gap-1 mb-1">
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-2">
+          <label for="nentidad" class="f-outputlabel required">Entidad financiera</label>
+        </div>
+        <div class="col-span-12 md:col-span-4">
+          <p-select class="w-full" appendTo="body" name="nentidad" [options]="lEntidadFinanciera" [(ngModel)]="mcampos.nInstitucion" required [filter]="true" filterBy="label">
+          </p-select>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-2">
+          <label for="fdesde" class="f-outputlabel required">Fecha inicio</label>
+        </div>
+        <div class="col-span-12 md:col-span-2">
+          <p-datepicker appendTo="body" id="fdesde" name="fdesde" [(ngModel)]="mcampos.fdesde" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+            [yearRange]="anioactual-100+':'+anioactual" [dateFormat]="formatofecha" [maxDate]="fechaactual" required></p-datepicker>
+        </div>
+        <div class="col-span-1 md:col-span-1"> </div>
+        <div class="col-span-12 md:col-span-1">
+          <label for="fhasta" class="f-outputlabel required">Fecha fin</label>
+        </div>
+        <div class="col-span-12 md:col-span-2">
+          <p-datepicker appendTo="body" id="fhasta" name="fhasta" [(ngModel)]="mcampos.fhasta" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+            [yearRange]="anioactual-100+':'+anioactual" [dateFormat]="formatofecha" [minDate]="mcampos.fdesde" [maxDate]="fechaactual" required></p-datepicker>
+        </div>
+        <div class="col-span-1 md:col-span-1"> </div>
+      </div>
+    </div>
+  </form>
+
+  <div class="f-datacontent grid grid-cols-12 gap-1">
+    <div class="col-span-12 flex justify-center">
+      <app-jasper #reporte [componente]="componentehijo" [formulario]="formFiltros" metododescargar="reporteRegistros" clasealineacion="f-center"></app-jasper>
+    </div>
+  </div>
+</div>

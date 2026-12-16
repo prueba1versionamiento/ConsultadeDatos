@@ -1,0 +1,95 @@
+<div class="f-contenedor-transaccion grid grid-cols-12">
+    <div class="f-acciones-cabecera col-span-12 flex w-full justify-end">
+        <acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+    </div>
+    <div class="col-span-12 flex justify-center">
+        <div class="w-full md:w-10/12">
+            <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+                <div class="grid grid-cols-12 col-span-12 gap-1 my-2">
+                    <div class="col-span-12 md:col-span-10">
+                        <div class="grid grid-cols-12 col-span-12 gap-1 my-2">
+                            <div class="col-span-12 md:col-span-1">
+                                <label for="sucinicio" class="f-outputlabel required">Sucursal</label>
+                            </div>
+                            <div class="col-span-12 md:col-span-1">
+                                <input class="!w-full" type="text" pInputText id="sini" name="sini" [(ngModel)]="mcampos.sucinicio" [disabled]="true" />
+                            </div>
+                            <div class="col-span-12 md:col-span-5">
+                                <p-select class="w-full" appendTo="body" id="sucinicio" name="sucinicio" [options]="lsucursales" [(ngModel)]="mcampos.sucinicio" [filter]="true" filterBy="label"
+                                    (onChange)="fijarListaAgencias($event.value)" [disabled]="mcampos.issucursalall">
+                                </p-select>
+                            </div>
+
+                            <div class="col-span-12 md:col-span-3 flex items-center gap-2">
+                                <label for="alluser" class="text-base"> Todos</label>
+                                <p-checkbox size="large" inputId="binary" name="issucursalall" [binary]="true" [(ngModel)]="mcampos.issucursalall" (onChange)="selectAll($event)"></p-checkbox>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-12 col-span-12 gap-1 my-2">
+                            <div class="col-span-12 md:col-span-1">
+                                <label for="ageinicio" class="f-outputlabel required">Agencia</label>
+                            </div>
+                            <div class="col-span-12 md:col-span-1">
+                                <input class="!w-full" type="text" pInputText id="aini" name="aini" [(ngModel)]="mcampos.ageinicio" [disabled]="true" />
+                            </div>
+                            <div class="col-span-12 md:col-span-5">
+                                <p-select class="w-full" appendTo="body" id="ageinicio" name="ageinicio" [options]="lagencias" [(ngModel)]="mcampos.ageinicio" [filter]="true" filterBy="label"
+                                    [disabled]="mcampos.isagenciaall"></p-select>
+                            </div>
+
+                            <div class="col-span-12 md:col-span-3 flex items-center gap-2">
+                                <label for="alluser" class="text-base"> Todos</label>
+                                <p-checkbox size="large" inputId="binary" name="isagenciaall" [binary]="true" [(ngModel)]="mcampos.isagenciaall"></p-checkbox>
+                            </div>
+                            <div class="col-span-12 md:col-span-2"></div>
+                        </div>
+
+                        <div class="grid grid-cols-12 col-span-12 gap-1 my-2">
+                            <div class="col-span-12 md:col-span-1">
+                                <label for="pkcusuario" class="f-outputlabel required">Persona</label>
+                            </div>
+                            <div class="col-span-2 md:col-span-1">
+                                <input class="!w-full" name="pkcusuario" type="text" pInputText [(ngModel)]="mcampos.cpersona" [readOnly]="true" />
+                            </div>
+                            <div class="col-span-9 md:col-span-6">
+                                <input class="!w-full" type="text" pInputText id="fusr" name="fusr" [(ngModel)]="mcampos.npersona" [readOnly]="true" />
+                            </div>
+                            <div class="col-span-1 md:col-span-1">
+                                <button pButton type="button" name="lovusr" (click)="mostrarLovPersona()" icon="pi pi-directions" class="p-button-rounded" [disabled]="mcampos.issupersona"></button>
+                                <app-lov-personas (eventoCliente)="fijarLovPersonaSelec($event)"></app-lov-personas>
+                            </div>
+
+                            <div class="col-span-12 md:col-span-3 flex items-center gap-2">
+                                <label for="alluser" class="text-base"> Todos</label>
+                                <p-checkbox size="large" inputId="binary" name="issupersona" [binary]="true" [(ngModel)]="mcampos.issupersona"></p-checkbox>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-12 col-span-12 gap-1 my-2">
+                            <div class="col-span-12 md:col-span-2">
+                                <label for="pkcusuario" class="f-outputlabel required">Fecha Proceso</label>
+                            </div>
+                            <div class="col-span-2 md:col-span-6">
+                                <p-datepicker name="fproceso" [(ngModel)]="fproceso" [showIcon]="true" required appendTo="body"></p-datepicker>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="col-span-12 flex justify-center my-3">
+        <div class="w-full md:w-1/2">
+            <div class="flex justify-center">
+                <div class="col-span-2">
+                    <label class="f-outputlabel">Reporte Vigente</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <app-jasper #ReporteDpfVigente [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporteVigente"></app-jasper>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

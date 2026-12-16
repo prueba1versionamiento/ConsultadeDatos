@@ -1,0 +1,48 @@
+<div class="f-contenedor-transaccion grid grid-cols-12">
+	<div class="col-span-12 flex justify-center">
+		<div class="w-full md:w-10/12">
+			<div class="f-acciones-cabecera flex w-full justify-end">
+				<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+			</div>
+
+			<form #formFiltros="ngForm" class="f-filtros grid border border-1 md:justify-center">
+				<div class="col-span-12">
+					<app-lov-oper-plazo (eventoOperPlazo)="fijarLovOperacionPlazoSelec($event)" [componentePadre]="componentehijo"></app-lov-oper-plazo>
+				</div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="opcprec" class="f-outputlabel">Concepto de bloqueo</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<p-select class="w-full" appendTo="body" name="opcprec" [options]="lconcepto" [(ngModel)]="registro.cconcepto" required [filter]="true" filterBy="label"
+							(onChange)="consultar()"></p-select>
+					</div>
+					<div class="col-span-12">
+						<p-divider></p-divider>
+					</div>
+
+				</div>
+
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-2">
+						<label for="monto" class="f-outputlabel">Monto</label>
+					</div>
+					<div class="col-span-12 md:col-span-2">
+						<input class="!w-full" id="monto" name="monto" type="text" pInputText [(ngModel)]="registro.montooriginal" required numero maxlength="12" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-2">
+						<label for="comentario" class="f-outputlabel">Comentario</label>
+					</div>
+					<div class="col-span-12 md:col-span-10">
+						<textarea pTextarea variant="filled" class="!w-full" id="comentario" name="cometario" [(ngModel)]="registro.comentario" rows="3" required mayusculas maxlength="200"
+							[disabled]="!editable"></textarea>
+					</div>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>

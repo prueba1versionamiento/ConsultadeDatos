@@ -1,0 +1,85 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+		<div class="col-span-12 md:col-span-9">
+			<app-lov-oper-cartera (eventoOperCartera)="fijarLovOperacionCarteraSelec($event)" [componentePadre]="componentehijo">
+			</app-lov-oper-cartera>
+		</div>
+		<div class="col-span-12 md:col-span-2"> </div>
+
+	</form>
+
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Etapas legal</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="120" class="!text-left">Usuario ingreso</th>
+						<th width="150" class="!text-left">Fecha ingreso</th>
+						<th width="150" class="!text-left">Etapa</th>
+						<th class="!text-left">Descrición de la etapa</th>
+						<th width="100" class="!text-left">Acciones</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td width="120" class="!text-left">{{ reg.cusuarioing}}</td>
+						<td width="150" class="!text-left">{{ reg.fingreso | date: 'yyyy-MM-dd hh:mm:ss'}}</td>
+						<td width="150" class="!text-left">
+							<p-select class="w-full" appendTo="body" [options]="lestadosdemanda" [(ngModel)]="reg.pk.cetapacdetalle" [disabled]="true" [filter]="true" filterBy="label"></p-select>
+						</td>
+						<td class="!text-left">{{reg.comentario}}</td>
+						<td width="100">
+							<div class="f-table-actions">
+								<acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary">
+					<div class="f-acciones-footer">
+						<button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"
+							[disabled]="estaVacio(this.mcampos.coperacion)"></button>
+					</div>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>
+
+
+
+<p-dialog appendTo="body" header="Estado del proceso" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" [style]="{width: '800px'}">
+	<form #formDialogo="ngForm" autocomplete="off">
+		<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 col-nopad">
+				<div class="col-span-12 md:col-span-3">
+					<label for="cetapacdetalle" class="f-outputlabel required">Etapa:</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<p-select class="w-full" appendTo="body" name="cetapacdetalle" [options]="lestadosdemanda" [(ngModel)]="registro.pk.cetapacdetalle" required [disabled]="!editable" [filter]="true"
+						filterBy="label"></p-select>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="nombre" class="f-outputlabel required">Comentario:</label>
+				</div>
+				<div class="col-span-12 md:col-span-9">
+					<textarea pTextarea variant="filled" class="!w-full" name="comentario" [(ngModel)]="registro.comentario" required mayusculas autofoco maxlength="300" rows="3"></textarea>
+				</div>
+			</div>
+		</div>
+		<footer>
+			<acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo"></acciones-dialogo>
+		</footer>
+	</form>
+</p-dialog>

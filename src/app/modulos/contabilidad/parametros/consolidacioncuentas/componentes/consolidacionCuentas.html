@@ -1,0 +1,197 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="flex" dataKey="idreg">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Consolidación</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="60" class="!text-right">Código</th>
+						<th width="100" class="!text-left">Cuenta Origen</th>
+						<th class="!text-left">Nombre Cuenta Origen</th>
+						<th width="100" class="!text-left">Cuenta Consolidación</th>
+						<th class="!text-left">Nombre Cuenta Consolidación</th>
+						<th width="150" class="!text-left">Sucursal</th>
+						<th width="60" class="!text-center">Debito</th>
+						<th width="80" class="!text-center">Intersucursal</th>
+						<th width="80" class="!text-center">Procesar en lote</th>
+						<th width="80" class="!text-center">Procesar en Fin mes</th>
+						<th width="100" class="!text-left">Acciones</th>
+					</tr>
+					<tr>
+						<!-- <th class="!text-right"><input class="!w-full" pInputText name="fccuenta" [(ngModel)]="mfiltros.pk_ccuenta" maxlength="12" autofoco (keyup.enter)="ejecutarCons($event)" /></th>
+							<th class="!text-left"><input class="!w-full" pInputText name="fnombre" [(ngModel)]="mfiltros.nombre" mayusculas maxlength="80" (keyup.enter)="ejecutarCons($event)" /></th> -->
+						<th></th>
+						<th></th>
+						<th></th>
+						<th></th>
+						<th></th>
+						<th></th>
+						<th></th>
+						<th></th>
+						<th></th>
+						<th></th>
+						<th></th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td width="60" class="!text-right">{{reg.pk}}</td>
+						<td width="100" class="!text-left">{{reg.ccuentaorigen}}</td>
+						<td class="!text-left">{{reg.mdatos.ncuentaorigen}}</td>
+						<td width="100" class="!text-left">{{reg.ccuentaconsolidacion}}</td>
+						<td class="!text-left">{{reg.mdatos.ncuentaconsolidacion}}</td>
+						<td width="150" class="!text-left">{{reg.mdatos.nsucursal}}</td>
+						<td width="60">
+							<div class="flex justify-center">
+								<p-checkbox size="large" [ngModel]="reg.debitocuentaorigen" [binary]="true" [disabled]="true"></p-checkbox>
+							</div>
+						</td>
+						<td width="80">
+							<div class="flex justify-center">
+								<p-checkbox size="large" [ngModel]="reg.intersucactivocuentaorigen" [binary]="true" [disabled]="true"></p-checkbox>
+							</div>
+						</td>
+						<td width="80">
+							<div class="flex justify-center">
+								<p-checkbox size="large" [ngModel]="reg.procesarenlote" [binary]="true" [disabled]="true"></p-checkbox>
+							</div>
+						</td>
+						<td width="80">
+							<div class="flex justify-center">
+								<p-checkbox size="large" [ngModel]="reg.procesarenfinmes" [binary]="true" [disabled]="true"></p-checkbox>
+							</div>
+						</td>
+						<td width="100">
+							<div class="f-table-actions">
+								<acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary">
+					<div class="f-acciones-footer" *ngIf="ins">
+						<button type="button" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+					</div>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>
+
+
+
+<p-dialog header="Consolidación de cuentas" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center">
+	<app-alert-dialog></app-alert-dialog>
+	<form #formDialogo="ngForm" autocomplete="off">
+		<div class="f-dialogo" style="max-width: 700px">
+			<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="pk" class="f-outputlabel">Código</label>
+					</div>
+					<div class="col-span-12 md:col-span-4 lg:col-span-4">
+						<input class="!w-full" type="text" pInputText name="pk" [(ngModel)]="registro.pk" [disabled]="true" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="cconsolidacion" class="f-outputlabel">Cuenta contable Consolidación</label>
+					</div>
+					<div class="col-span-2 md:col-span-2">
+						<input class="!w-full" name="cconsolidacion" type="text" pInputText [(ngModel)]="registro.ccuentaconsolidacion" [required]="true" [readOnly]="true" class="w-full" />
+					</div>
+					<div class="col-span-6 md:col-span-6">
+						<input class="!w-full" name="nconsolidacion" type="text" pInputText [(ngModel)]="registro.mdatos.ncuentaconsolidacion" [readOnly]="true" class="w-full" />
+					</div>
+
+					<div class="col-span-1 text-right">
+						<button pButton type="button" name="lovcuentaconsolidacion" (click)="mostrarLovCtaConsolidacion()" icon="pi pi-directions" class="p-button-rounded"></button>
+						<app-lov-cuentas-contables #ctaConsolidacion (eventoCuentaContable)="fijarLovCtaConsolidacion($event)"></app-lov-cuentas-contables>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="corigen" class="f-outputlabel">Cuenta contable Origen</label>
+					</div>
+					<div class="col-span-2 md:col-span-2">
+						<input class="!w-full" name="corigen" type="text" pInputText [(ngModel)]="registro.ccuentaorigen" [required]="true" [readOnly]="true" class="w-full" />
+					</div>
+					<div class="col-span-6 md:col-span-6">
+						<input class="!w-full" name="norigen" type="text" pInputText [(ngModel)]="registro.mdatos.ncuentaorigen" [readOnly]="true" class="w-full" />
+					</div>
+
+					<div class="col-span-1 text-right">
+						<button pButton type="button" name="lovcuentaOrigen" (click)="mostrarLovCtaOrigen()" icon="pi pi-directions" class="p-button-rounded"></button>
+						<app-lov-cuentas-contables #ctaOrigen (eventoCuentaContable)="fijarLovCtaOrigen($event)"></app-lov-cuentas-contables>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="sucursal" class="f-outputlabel">Sucursal Consolidación</label>
+					</div>
+					<div class="col-span-12 md:col-span-6 lg:col-span-6">
+						<p-select class="w-full" appendTo="body" name="sucursal" [options]="lsucursales" [(ngModel)]="registro.csucursalconsolidacion" [disabled]="!editable" required
+							(onChange)="cambiarSucursal($event.value)" [filter]="true" filterBy="label" class="w-full">
+						</p-select>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="agencia" class="f-outputlabel">Agencia Consolidación</label>
+					</div>
+					<div class="col-span-12 md:col-span-6 lg:col-span-6">
+						<p-select class="w-full" appendTo="body" name="agencia" [options]="lagencias" [(ngModel)]="registro.cagenciaconsolidacion" [disabled]="!editable" required [filter]="true"
+							filterBy="label" class="w-full"></p-select>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="debitocuentaorigen" class="f-outputlabel">Es débito cuenta origen?</label>
+					</div>
+					<div class="col-span-12 md:col-span-6">
+						<p-checkbox size="large" name="debitocuentaorigen" [(ngModel)]="registro.debitocuentaorigen" [binary]="true"></p-checkbox>
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="intersucactivocuentaorigen" class="f-outputlabel">Es intersucursal activo cuenta origen?</label>
+					</div>
+					<div class="col-span-12 md:col-span-6">
+						<p-checkbox size="large" name="intersucactivocuentaorigen" [(ngModel)]="registro.intersucactivocuentaorigen" [binary]="true"></p-checkbox>
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="procesarenlote" class="f-outputlabel">Procesar en lote</label>
+					</div>
+					<div class="col-span-12 md:col-span-6">
+						<p-checkbox size="large" name="procesarenlote" [(ngModel)]="registro.procesarenlote" [binary]="true"></p-checkbox>
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="procesarenfinmes" class="f-outputlabel">Procesar en fin de mes</label>
+					</div>
+					<div class="col-span-12 md:col-span-6">
+						<p-checkbox size="large" name="procesarenfinmes" [(ngModel)]="registro.procesarenfinmes" [binary]="true"></p-checkbox>
+					</div>
+				</div>
+			</div>
+			<footer>
+				<acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo"></acciones-dialogo>
+			</footer>
+		</div>
+	</form>
+</p-dialog>

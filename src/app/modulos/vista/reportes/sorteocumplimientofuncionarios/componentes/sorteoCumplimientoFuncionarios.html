@@ -1,0 +1,74 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+    </div>
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 col-span-12 gap-1 mb-1 border border-1 justify-center">
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div class="col-span-12 md:col-span-1">
+                <label for="codsorteo" class="f-outputlabel required">Sorteo:</label>
+            </div>
+            <div class="col-span-12 md:col-span-1">
+                <input class="!w-full" type="text" pInputText id="sini" name="sini" [(ngModel)]="mcampos.sorteo" [disabled]="true" />
+            </div>
+            <div class="col-span-12 md:col-span-3">
+                <p-select class="w-full" appendTo="body" id="codsorteo" name="codsorteo" [options]="lcodsorteo" [(ngModel)]="mcampos.sorteo" [filter]="true" filterBy="label" required>
+                </p-select>
+            </div>
+
+            <div class="col-span-12 md:col-span-1">
+            </div>
+
+            <div class="col-span-12 md:col-span-1">
+                <label for="nventas" class="f-outputlabel required">Mes:</label>
+            </div>
+            <div class="col-span-12 md:col-span-4">
+                <p-datepicker name="fcorte" [(ngModel)]="mfiltros.messeleccionado" [showIcon]="true" view="month" dateFormat="mm/yy" required></p-datepicker>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div class="col-span-12 md:col-span-1">
+                <label class="f-outputlabel required" *ngIf="filtrarAgencia">Sucursal:</label>
+            </div>
+            <div class="col-span-12 md:col-span-4">
+                <p-select class="w-full" appendTo="body" name="fsuc" [options]="lsucursales" [(ngModel)]="mfiltros.csucursal" [filter]="true" filterBy="label" required
+                    *ngIf="filtrarAgencia"></p-select>
+            </div>
+
+            <div class="col-span-12 md:col-span-5">
+            </div>
+
+            <div class="col-span-12 md:col-span-2">
+                <button type="button" class="w-full" pButton icon="pi pi-search" (click)="consultar()" class="f-btn" label="Consultar" style="margin-left:10px; width: 250px;"></button>
+            </div>
+        </div>
+    </form>
+
+    <app-serv-gauge></app-serv-gauge>
+
+    <div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-7">
+            <div class="col-span-12">
+                <div class="title_separator_bg">
+                    <i class="material-icons">label_outline</i>
+                    <span>Indicador</span>
+                </div>
+                <hr />
+            </div>
+            <div [chart]="gauge.chart"></div>
+        </div>
+
+        <div class="col-span-12 md:col-span-5">
+            <div class="col-span-12">
+                <div class="title_separator_bg">
+                    <i class="material-icons">label_outline</i>
+                    <span>Reporte de Detalles</span>
+                </div>
+                <hr />
+            </div>
+            <div class="col-span-12">
+                <app-jasper #vista [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporte"></app-jasper>
+            </div>
+        </div>
+    </div>
+</div>

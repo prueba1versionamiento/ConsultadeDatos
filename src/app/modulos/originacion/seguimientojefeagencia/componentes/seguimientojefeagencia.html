@@ -1,0 +1,79 @@
+<div class="f-acciones-cabecera col-span-12" id="top">
+    <acciones-cabecera [mostrarGrabar]="false" [componente]="componentehijo"></acciones-cabecera>
+</div>
+
+<div class="mb-3">
+    <div class="grid border border-1 p-3 pb-2" style="width: 100%">
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6" *ngIf="ltiposprocesos.length > 0">
+            <div class="field col-span-2">
+                <label for="tipopoceso" class="f-outputlabel">Tipo</label>
+            </div>
+            <div class="field col-span-10">
+                <p-select class="w-full" appendTo="body" inputId="tipoproceso" [options]="ltiposprocesos" [(ngModel)]="seleccionadotipoproceso">
+                </p-select>
+            </div>
+        </div>
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6" *ngIf="lestadosprocesos.length > 0">
+            <div class="field col-span-2">
+                <label for="estadoproceso" class="f-outputlabel">Estado</label>
+            </div>
+            <div class="field col-span-10">
+                <p-select class="w-full" appendTo="body" inputId="estadoproceso" [options]="lestadosprocesos" [(ngModel)]="seleccionadoestadoproceso">
+                </p-select>
+            </div>
+        </div>
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+            <div class="col-span-12 md:col-span-2">
+                <label for="cusuario" class="f-outputlabel required">Agencia</label>
+            </div>
+            <div class="col-span-10 md:col-span-8">
+                <input class="!w-full" type="text" pInputText id="nagencia" name="nagencia" [(ngModel)]="mcampos.nsucursal" [disabled]="true" />
+            </div>
+            <div class="col-span-1 md:col-span-2">
+                <button pButton type="button" (click)="mostrarLovAgencias()" icon="pi pi-directions" class="p-button-rounded"></button>
+            </div>
+            <app-lov-agencias (eventoLov)="fijarLovAgenciasSelected($event)"></app-lov-agencias>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div class="grid grid-cols-12 col-span-6 gap-1">
+                <div class="field md:col-span-3 col-span-12">
+                    <label for="fdesde" class="f-outputlabel">Fecha ingreso desde</label>
+                </div>
+                <div class="field md:col-span-9 col-span-12">
+                    <p-datepicker name="fdesde" [(ngModel)]="mcampos.fdesde" [showIcon]="true" [monthNavigator]="false" [yearNavigator]="false" [yearRange]="anioactual+':'+anioactual"
+                        [dateFormat]="formatofecha" showButtonBar="true" appendTo="body" (onSelect)="dateChange('desde')" [showButtonBar]="false"></p-datepicker>
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-6 gap-1">
+                <div class="field md:col-span-3 col-span-12">
+                    <label for="fhasta" class="f-outputlabel">Fecha ingreso hasta</label>
+                </div>
+                <div class="field md:col-span-9 col-span-12">
+                    <p-datepicker name="fhasta" [(ngModel)]="mcampos.fhasta" [showIcon]="true" [monthNavigator]="false" [yearNavigator]="false" [yearRange]="anioactual+':'+anioactual"
+                        [dateFormat]="formatofecha" showButtonBar="true" appendTo="body" (onSelect)="dateChange('hasta')" [minDate]="mcampos.fdesde" [showButtonBar]="false"></p-datepicker>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<p-accordion [multiple]="false" value="0">
+    <p-accordion-panel value="0">
+        <app-indicadores></app-indicadores>
+    </p-accordion-panel>
+</p-accordion>
+
+<div class="col-span-12">
+    <app-jasper #reportegeneral [mostrarexcel]="true" [mostrarpdf]="true" [componente]="componentehijo" [formulario]="" metododescargar="generateJasperReportExcel" clasealineacion="f-float-right">
+    </app-jasper>
+</div>
+<div class="border border-1 p-3 mt-3">
+    <div class="title_separator_bg w-full text-center p-2 border-round mb-4">LISTA DE RESULTADOS</div>
+    <app-table-planificacion [key]="this.tran" [procesosAgrupados]="procesosAgrupados" [(rowsPagination)]="rowsPagination" [iconRow]="'pi pi-bars'" [(totalRegistros)]="totalRegistros"
+        [showFiltros]="true" (selectedProceso)="mostrarDialogoSegui($event)" (changePageEvent)="cargarProcesos($event)"></app-table-planificacion>
+</div>
+
+<p-dialog appendTo="body" [(visible)]="mostrarDialogoSeguimiento" [closable]="tran === 18" [modal]="true" position="center" [style]="{width: '95vw'}" [contentStyle]="{'overflow':'auto'}">
+    <app-informacion-planificacion></app-informacion-planificacion>
+</p-dialog>

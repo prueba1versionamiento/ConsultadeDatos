@@ -1,0 +1,174 @@
+<p-dialog [(visible)]="mostrarDialogoHttps" [modal]="true" [closable]="true" [draggable]="false" [resizable]="false" [style]="{ width: '32rem' }" [breakpoints]="{ '640px': '95vw' }"
+    styleClass="zima-dialog" (onHide)="cerrarDialogoHttps()">
+
+    <!-- Header -->
+    <ng-template pTemplate="header">
+        <div class="flex items-center gap-3">
+            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-amber-100 text-amber-600">
+                <i class="pi pi-lock text-xl"></i>
+            </div>
+            <div class="flex flex-col">
+                <span class="text-lg font-semibold text-slate-800">
+                    Conexión segura requerida
+                </span>
+                <span class="text-sm font-normal text-slate-500">
+                    Se requiere HTTPS para acceder a los servicios locales
+                </span>
+            </div>
+        </div>
+    </ng-template>
+
+    <!-- Contenido -->
+    <div class="flex flex-col gap-5">
+
+        <!-- Advertencia -->
+        <div class="flex gap-3 rounded-lg border border-amber-200 bg-amber-50 p-4">
+            <i class="pi pi-exclamation-triangle mt-0.5 shrink-0 text-amber-600"></i>
+            <p class="m-0 text-sm leading-6 text-slate-700">
+                Actualmente está accediendo a Zima mediante una conexión
+                no segura <strong>HTTP</strong>.
+                Los navegadores modernos requieren una conexión segura
+                <strong>HTTPS</strong> para permitir la comunicación con
+                servicios locales.
+            </p>
+        </div>
+
+        <!-- Descripción -->
+        <div class="flex flex-col gap-2">
+            <h4 class="m-0 text-sm font-semibold text-slate-800">
+                ¿Qué significa esto?
+            </h4>
+
+            <p class="m-0 text-sm leading-6 text-slate-600">
+                Zima necesita comunicarse con servicios locales instalados
+                en su computador para ofrecer algunas funcionalidades
+                del sistema.
+            </p>
+        </div>
+
+        <!-- Funcionalidades -->
+        <div class="flex flex-col gap-3">
+            <span class="text-sm font-semibold text-slate-800">
+                Esto puede afectar funcionalidades como:
+            </span>
+
+            <div class="flex flex-col gap-2">
+                <div class="flex items-center gap-3 rounded-lg bg-slate-50 px-3 py-2.5">
+                    <i class="pi pi-print text-slate-500"></i>
+                    <span class="text-sm text-slate-600">
+                        Impresión directa desde Zima
+                    </span>
+                </div>
+                <div class="flex items-center gap-3 rounded-lg bg-slate-50 px-3 py-2.5">
+                    <i class="pi pi-file-pdf text-slate-500"></i>
+                    <span class="text-sm text-slate-600">
+                        Compresión de archivos PDF mediante el servicio local
+                    </span>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Recomendación -->
+        <div class="flex gap-3 rounded-lg border border-blue-200 bg-blue-50 p-4">
+            <i class="pi pi-info-circle mt-0.5 shrink-0 text-blue-600"></i>
+            <div class="flex flex-col gap-1">
+                <span class="text-sm font-semibold text-blue-800">
+                    Recomendación
+                </span>
+                <p class="m-0 text-sm leading-6 text-blue-700">
+                    Acceda a Zima utilizando la dirección
+                    <strong>HTTPS</strong> proporcionada por su
+                    administrador del sistema.
+                </p>
+            </div>
+        </div>
+    </div>
+</p-dialog>
+
+<p-dialog [(visible)]="mostrarDialogoDenied" [modal]="true" [closable]="true" [draggable]="false" [resizable]="false" [style]="{ width: '32rem' }" [breakpoints]="{ '640px': '95vw' }"
+    styleClass="zima-dialog" (onHide)="cerrarDialogoDenied()">
+    <!-- Header -->
+    <ng-template pTemplate="header">
+        <div class="flex items-center gap-3">
+            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-red-100 text-red-600">
+                <i class="pi pi-shield text-xl"></i>
+            </div>
+
+            <div class="flex flex-col">
+                <span class="text-lg font-semibold text-slate-800">
+                    Permiso de servicios locales
+                </span>
+
+                <span class="text-sm font-normal text-slate-500">
+                    Se requiere autorización del navegador
+                </span>
+            </div>
+        </div>
+    </ng-template>
+
+    <!-- Contenido -->
+    <div class="flex flex-col gap-5">
+        <div class="flex gap-3 rounded-lg border border-red-200 bg-red-50 p-4">
+            <i class="pi pi-ban mt-0.5 shrink-0 text-red-600"></i>
+            <p class="m-0 text-sm leading-6 text-slate-700">
+                El navegador está bloqueando la comunicación de Zima
+                con los servicios locales instalados en su computador.
+            </p>
+        </div>
+
+        <!-- Funcionalidades -->
+        <div class="flex flex-col gap-3">
+            <span class="text-sm font-semibold text-slate-800">
+                Este acceso se utiliza para funcionalidades como:
+            </span>
+            <div class="flex flex-col gap-2">
+                <div class="flex items-center gap-3 rounded-lg bg-slate-50 px-3 py-2.5">
+                    <i class="pi pi-print text-slate-500"></i>
+                    <span class="text-sm text-slate-600">
+                        Impresión directa desde Zima
+                    </span>
+                </div>
+
+                <div class="flex items-center gap-3 rounded-lg bg-slate-50 px-3 py-2.5">
+                    <i class="pi pi-file-pdf text-slate-500"></i>
+                    <span class="text-sm text-slate-600">
+                        Compresión de archivos PDF
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Instrucción -->
+        <div class="flex flex-col gap-3">
+            <span class="text-sm font-semibold text-slate-800"> ¿Cómo solucionarlo? </span>
+            <p class="m-0 text-sm leading-6 text-slate-600"> Cuando su navegador solicite permiso para acceder a los servicios de su red local, seleccione <strong class="font-semibold text-slate-700">
+                    Permitir </strong>. </p>
+            <p class="m-0 text-sm leading-6 text-slate-600"> Si anteriormente rechazó el permiso, puede habilitarlo nuevamente desde la configuración del navegador. </p> <!-- Guías -->
+            <div class="mt-1 flex flex-col gap-2 rounded-lg border border-slate-200 bg-slate-50 p-3"> <span class="text-xs font-semibold uppercase tracking-wide text-slate-500"> Guía según su
+                    navegador </span>
+                <div class="flex flex-col gap-1.5"> <!-- Edge --> <a href="https://support.microsoft.com/es-es/edge/control-a-website-s-access-to-the-local-network-in-microsoft-edge" target="_blank"
+                        rel="noopener noreferrer" class="flex items-center justify-between rounded-md px-2.5 py-2 text-sm text-slate-600 transition-colors hover:bg-white hover:text-primary-600"> <span
+                            class="flex items-center gap-2"> <i class="pi pi-globe text-slate-400"></i> Microsoft Edge </span> <i class="pi pi-external-link text-xs text-slate-400"></i> </a>
+                    <!-- Chrome --> <a href="https://developer.chrome.com/blog/local-network-access?hl=es-419" target="_blank" rel="noopener noreferrer"
+                        class="flex items-center justify-between rounded-md px-2.5 py-2 text-sm text-slate-600 transition-colors hover:bg-white hover:text-primary-600"> <span
+                            class="flex items-center gap-2"> <i class="pi pi-globe text-slate-400"></i> Google Chrome </span> <i class="pi pi-external-link text-xs text-slate-400"></i> </a>
+                    <!-- Firefox --> <a href="https://support.mozilla.org/en-US/kb/control-personal-device-local-network-permissions-firefox" target="_blank" rel="noopener noreferrer"
+                        class="flex items-center justify-between rounded-md px-2.5 py-2 text-sm text-slate-600 transition-colors hover:bg-white hover:text-primary-600"> <span
+                            class="flex items-center gap-2"> <i class="pi pi-globe text-slate-400"></i> Mozilla Firefox </span> <i class="pi pi-external-link text-xs text-slate-400"></i> </a> </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <ng-template pTemplate="footer">
+        <div class="flex w-full justify-end gap-2">
+            <p-button label="Cerrar" severity="secondary" [outlined]="true" (onClick)="cerrarDialogoDenied()">
+            </p-button>
+
+            <p-button label="Reintentar" icon="pi pi-refresh" pTooltip="Una vez habilitado el permiso de red local, haga clic aquí para volver a intentar la conexión." tooltipPosition="top"
+                (onClick)="reintentarConexion()">
+            </p-button>
+        </div>
+    </ng-template>
+</p-dialog>

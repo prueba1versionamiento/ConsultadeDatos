@@ -1,0 +1,15 @@
+<div class="inline-flex items-center gap-2">
+
+    <ng-content></ng-content>
+
+    @if(mostrarVisualizar && ((!componente.editable && !componente.ins) || (!mostrarEditar && !mostrarEliminar))){
+    <button type="button" class="!w-auto" pButton (click)="componente.selectRegistro(reg)" icon="pi pi-search" class="p-button-rounded" title="Ver" [disabled]="desabilitarBotones"></button>
+    }
+    @if(componente.editable && mostrarEditar){
+    <button type="button" class="!w-auto" pButton (click)="componente.selectRegistro(reg)" icon="pi pi-pencil" class="p-button-rounded" title="Editar" [disabled]="desabilitarBotones"></button>
+    }
+    @if(componente.del && mostrarEliminar){
+    <button type="button" class="!w-auto" pButton icon="pi pi-trash" (click)="eliminarRegistro(reg)" class="p-button-danger p-button-rounded" title="Eliminar" [disabled]="desabilitarBotones">
+    </button>
+    }
+</div>

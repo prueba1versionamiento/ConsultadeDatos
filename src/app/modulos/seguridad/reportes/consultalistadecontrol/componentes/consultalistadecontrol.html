@@ -1,0 +1,78 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+    </div>
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+        <div class="col-span-12 md:col-span-10">
+            <div class="grid grid-cols-12 col-span-12 gap-1 my-2">
+                <div class="col-span-12 md:col-span-1">
+                    <label for="sucinicio" class="f-outputlabel required">Sucursal</label>
+                </div>
+                <div class="col-span-12 md:col-span-1">
+                    <input class="!w-full" type="text" pInputText id="sini" name="sini" [(ngModel)]="mcampos.sucinicio" [disabled]="true" />
+                </div>
+                <div class="col-span-12 md:col-span-5">
+                    <p-select class="w-full" appendTo="body" id="sucinicio" name="sucinicio" [options]="lsucursales" [(ngModel)]="mcampos.sucinicio" required [disabled]="todasLasSucursales"
+                        [filter]="true" filterBy="label" (onChange)="fijarListaAgencias($event.value)"></p-select>
+                </div>
+
+                <div class="col-span-12 md:col-span-2 flex items-center gap-2 mx-2">
+                    <p-checkbox size="large" inputId="ingredient1" name="alluser" [(ngModel)]="todasLasSucursales" [binary]="true" (onChange)="actualizarTodasSucursales()" />
+                    <label for="alluser" class="text-base"> Todos</label>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 my-2">
+                <div class="col-span-12 md:col-span-1">
+                    <label for="ageinicio" class="f-outputlabel required">Agencia</label>
+                </div>
+                <div class="col-span-12 md:col-span-1">
+                    <input class="!w-full" type="text" pInputText id="aini" name="aini" [(ngModel)]="mcampos.ageinicio" [disabled]="true" />
+                </div>
+                <div class="col-span-12 md:col-span-5">
+                    <p-select class="w-full" appendTo="body" id="ageinicio" name="ageinicio" [options]="lagencias" [(ngModel)]="mcampos.ageinicio" required [disabled]="todasLasSucursales"
+                        [filter]="true" filterBy="label"></p-select>
+                </div>
+                <div class="col-span-12 md:col-span-2"></div>
+            </div>
+        </div>
+
+        <div class="col-span-12 md:col-span-8">
+            <div class="col-span-12 my-2">
+                <div class="title_separator f-margin-0">
+                    <i class="material-icons">info</i>
+                    <span>Fecha de Autorización</span>
+                </div>
+                <hr />
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 my-2 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="fdesde" class="f-outputlabel required">Fecha desde:</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <p-datepicker appendTo="body" name="fdesde" [(ngModel)]="mfiltros.finicio" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+                        [yearRange]="anioactual-100+':'+anioactual" [dateFormat]="formatofecha" [maxDate]="fechaactual" required showButtonBar="true" (onSelect)="selectdate($event)"></p-datepicker>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 my-2 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="fnombre" class="f-outputlabel required">Fecha hasta:</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <p-datepicker appendTo="body" name="ffin" [(ngModel)]="mfiltros.ffin" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual"
+                        [dateFormat]="formatofecha" [minDate]="mfiltros.finicio" [maxDate]="mcampos.fmaxima" required showButtonBar="true"></p-datepicker>
+                </div>
+            </div>
+        </div>
+    </form>
+    <div class="col-span-12 flex justify-center my-3">
+        <div class="!text-right">
+            <label class="f-outputlabel">Listas de control</label>
+        </div>
+        <div class="!text-left">
+            <app-jasper #vista [componente]="componentehijo" metododescargar="consultalistasdecontrol">
+            </app-jasper>
+        </div>
+    </div>
+</div>

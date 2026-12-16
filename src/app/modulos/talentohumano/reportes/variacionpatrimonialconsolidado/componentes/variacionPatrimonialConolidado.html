@@ -1,0 +1,105 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+    </div>
+
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+        <div class="grid grid-cols-12 col-span-12 md:col-span-10 gap-1 mb-1">
+            <div class="col-span-12 md:col-span-2">
+                <label for="fpkcpersona" class="f-outputlabel required">Persona</label>
+            </div>
+            <div class="col-span-2 md:col-span-1">
+                <input class="!w-full" name="fpkcpersona" type="text" pInputText [(ngModel)]="mcampos.cpersona" [readOnly]="true" />
+            </div>
+            <div class="col-span-9 md:col-span-4">
+                <input class="!w-full" type="text" pInputText name="fnpersona" [(ngModel)]="mcampos.npersona" [readOnly]="true" />
+            </div>
+            <div class="col-span-1 md:col-span-3">
+                <button pButton type="button" name="lovpersonas" (click)="mostrarLovPersonas()" icon="pi pi-directions" class="p-button-rounded" autofoco>
+                </button>
+            </div>
+        </div>
+        <div class="grid grid-cols-12 col-span-12 md:col-span-10 gap-1 mb-1">
+            <div class="col-span-12 md:col-span-2">
+                <label for="fhasta" class="f-outputlabel required">Fecha corte</label>
+            </div>
+            <div class="col-span-12 md:col-span-2">
+                <p-datepicker id="fhasta" name="fhasta" [(ngModel)]="mcampos.fhasta" [showIcon]="true" view="year" [maxDate]="maxYear" dateFormat="yy" required
+                    [yearRange]="anioactual-100+':'+anioactual"> </p-datepicker>
+            </div>
+            <div class="col-span-1 md:col-span-1"> </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 md:col-span-10 gap-1 mb-1">
+            <div class="col-span-12 md:col-span-2">
+                <label for="sucursal" class="f-outputlabel required">Sucursal</label>
+            </div>
+            <div class="col-span-12 md:col-span-2">
+                <p-select class="w-full" appendTo="body" id="sucursal" name="sucursal" [options]="lsucursales" [(ngModel)]="mcampos.sucursal" [filter]="true" filterBy="label">
+                </p-select>
+            </div>
+        </div>
+
+
+        <div class="grid grid-cols-12 col-span-12 md:col-span-10 gap-1 mb-1">
+            <div class="col-span-12 md:col-span-2">
+                <label for="area" class="f-outputlabel required">Área</label>
+            </div>
+            <div class="col-span-12 md:col-span-2">
+                <p-select class="w-full" appendTo="body" id="area" name="area" [options]="larea" [(ngModel)]="mcampos.carea" [filter]="true" filterBy="label" (onChange)="onChangeCarea()">
+                </p-select>
+            </div>
+        </div>
+
+
+        <div class="grid grid-cols-12 col-span-12 md:col-span-10 gap-1 mb-1">
+            <div class="col-span-12 md:col-span-2">
+                <label for="cargo" class="f-outputlabel required">Cargo</label>
+            </div>
+            <div class="col-span-12 md:col-span-2">
+                <p-select class="w-full" appendTo="body" id="cargo" name="cargo" [options]="lcargo" [(ngModel)]="mcampos.ccargo" [filter]="true" filterBy="label" [disabled]="validarArea()">
+                </p-select>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 md:col-span-10 gap-1 mb-1">
+            <div class="col-span-12 md:col-span-2">
+                <label for="genero" class="f-outputlabel required">Genero</label>
+            </div>
+            <div class="col-span-12 md:col-span-2">
+                <p-select class="w-full" appendTo="body" id="genero" name="genero" [options]="lgenero" [(ngModel)]="mcampos.cgenero" [filter]="true" filterBy="label">
+                </p-select>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 md:col-span-10 gap-1 mb-1">
+            <div class="col-span-12 md:col-span-2">
+                <label for="fingreso" class="f-outputlabel">Fecha de ingreso:</label>
+            </div>
+            <div class="col-span-12 md:col-span-2">
+                <p-datepicker name="fingreso" [(ngModel)]="mcampos.fingreso" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual"
+                    [dateFormat]="formatofecha" showButtonBar="true"  appendTo="body"></p-datepicker>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 md:col-span-10 gap-1 mb-1">
+            <div class="col-span-12 md:col-span-2">
+                <label for="edad" class="f-outputlabel required">Edad</label>
+            </div>
+            <div class="col-span-12 md:col-span-1">
+                <input class="!w-full" type="text" pInputText name="edad" [(ngModel)]="mcampos.edad" maxlength="2" entero />
+            </div>
+        </div>
+
+        <app-lov-conocer-personas (eventoCliente)="fijarLovPersonasSelec($event)"></app-lov-conocer-personas>
+    </form>
+
+    <div class="col-span-12 flex justify-center my-3">
+        <div class="!text-right">
+            <label class="f-outputlabel">Descargue aquí su reporte</label>
+        </div>
+        <div class="!text-left">
+            <app-jasper #funcvinculados [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporte"></app-jasper>
+        </div>
+    </div>
+</div>

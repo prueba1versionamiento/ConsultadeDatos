@@ -1,0 +1,85 @@
+<div class="f-contenedor-transaccion">
+  <div class="f-acciones-cabecera grid grid-cols-1">
+    <acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+  </div>
+  <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+      <div class="col-span-12 md:col-span-10 md:col-start-2">
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+          <div class="col-span-12 md:col-span-2">
+            <label for="sucursal" class="f-outputlabel">Sucursal</label>
+          </div>
+          <div class="col-span-12 md:col-span-5">
+            <p-select class="w-full" appendTo="body" name="sucursal" [options]="lsucursales" [(ngModel)]="mcampos.sucursal" required [disabled]="todasLasSucursales" [filter]="true"
+              filterBy="label"></p-select>
+          </div>
+          <div class="col-span-12 md:col-span-2 flex items-center gap-2 mx-2">
+            <p-checkbox size="large" name="allsuc" [(ngModel)]="todasLasSucursales" [binary]="true" (onChange)="actualizarTodasSucursales($event)"></p-checkbox>
+            <label for="alluser" class="text-base"> Todos</label>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+          <div class="col-span-12 md:col-span-2">
+            <label for="fesnotacred" class="f-outputlabel required">Estado:</label>
+          </div>
+          <div class="col-span-12 md:col-span-5">
+            <p-select class="w-full" appendTo="body" name="fregimen" [options]="lestadoactualizacion" [(ngModel)]="mcampos.estado" [filter]="true" filterBy="label" appendTo="body">
+            </p-select>
+          </div>
+        </div>
+
+
+        <!-- love funcionario -->
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+          <div class="col-span-12 md:col-span-2">
+            <label for="fcpersona" class="f-outputlabel ">Funcionario</label>
+          </div>
+          <div class="col-span-2 md:col-span-1">
+            <input class="!w-full" name="fcpersona" type="text" pInputText [(ngModel)]="mcampos.cusuario" [readOnly]="true" />
+          </div>
+          <div class="col-span-9 md:col-span-4">
+            <input class="!w-full" type="text" pInputText name="fnpersona" [(ngModel)]="mcampos.nusuario" [readOnly]="true" />
+          </div>
+          <div class="col-span-2">
+            <button pButton type="button" name="lovpersonas" (click)="mostrarLovUsuarios()" icon="pi pi-directions" class="p-button-rounded" autofoco>
+            </button>
+            <button pButton type="button" name="encerausu" (click)="mcampos.cusuario=null; mcampos.nusuario=null;this.mcampos.cpersona=null;" icon="pi pi-replay"></button>
+          </div>
+          <app-lov-usuarios (eventoCliente)="fijarLovUsuario($event)"></app-lov-usuarios>
+        </div>
+
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+          <div class="col-span-12 md:col-span-2">
+            <label for="fdesde" class="f-outputlabel required">Fecha Desde</label>
+          </div>
+          <div class="col-span-12 md:col-span-2">
+            <p-datepicker id="fdesde" name="fdesde" [(ngModel)]="mcampos.fdesde" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual"
+              [dateFormat]="formatofecha" required  appendTo="body"></p-datepicker>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+          <div class="col-span-12 md:col-span-2">
+            <label for="fhasta" class="f-outputlabel required">Fecha Hasta</label>
+          </div>
+          <div class="col-span-12 md:col-span-2">
+            <p-datepicker id="fhasta" name="fhasta" [(ngModel)]="mcampos.fhasta" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual"
+              [dateFormat]="formatofecha" required [minDate]="mcampos.fdesde"  appendTo="body"></p-datepicker>
+          </div>
+          <div class="col-span-1 md:col-span-1"> </div>
+        </div>
+
+      </div>
+    </div>
+  </form>
+
+  <div class="f-datacontent grid grid-cols-12 gap-1">
+    <div class="col-span-12 flex justify-center">
+      <app-jasper #empleado [componente]="componentehijo" [formulario]="formFiltros" metododescargar="reporteEmpleados" clasealineacion="f-center"></app-jasper>
+    </div>
+  </div>
+</div>

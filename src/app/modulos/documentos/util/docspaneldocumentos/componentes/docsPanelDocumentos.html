@@ -1,0 +1,234 @@
+<div class="f-contenedor-transaccion" *ngIf="!mostrarDocsProceso">
+    <div class="f-datacontent col-span-12 mb-1">
+        <p-dataView [value]="lregistros" [rows]="5">
+            <p-header>
+                <div class="col-span-12">
+                    <div class="title_separator">
+                        <i class="material-icons">insert_drive_file</i>
+                        <span>Documentos solicitados</span>
+                    </div>
+                </div>
+            </p-header>
+            <ng-template let-items #list>
+                <div class="grid grid-cols-12 gap-1 mb-1" style="padding:10px;border-bottom:1px solid #D5D5D5;" *ngFor="let item of items; ; let first = first">
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="grid grid-cols-12 col-span-6 gap-1">
+                            <div class="col-span-6">
+                                <label class="f-outputlabel f-bold">Modelo de documento:</label>
+                            </div>
+                            <div class="col-span-6">
+                                <label class="f-outputtext">{{item.mdatos['nmodelo']}}</label>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-12 col-span-6 gap-1">
+                            <div class="col-span-6">
+                                <label class="f-outputlabel f-bold">Tipo de documento:</label>
+                            </div>
+                            <div class="col-span-6">
+                                <label class="f-outputtext f-bold">{{item.mdatos['ntipodocumento']}}</label>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-12 col-span-6 gap-1">
+                            <div class="col-span-6">
+                                <label class="f-outputlabel f-bold">Requerido:</label>
+                            </div>
+                            <div class="col-span-6">
+                                <p-checkbox size="large" [(ngModel)]="item.esobligatorio" [binary]="true" [disabled]="true"></p-checkbox>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-12 col-span-6 gap-1">
+                            <div class="col-span-6">
+                                <label class="f-outputlabel f-bold">Requiere verificación:</label>
+                            </div>
+                            <div class="col-span-6">
+                                <p-checkbox size="large" [(ngModel)]="item.requiereverificacion" [binary]="true" [disabled]="true"></p-checkbox>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p-fieldset class="grid grid-cols-12 col-span-12 gap-1 mb-1" legend="Acciones">
+                        <div class="grid grid-cols-12 col-span-6 gap-1 justify-end" *ngIf="item.requiereverificacion">
+                            <div class="col-span-4">
+                                <label class="f-outputlabel f-bold">Verificado:</label>
+                            </div>
+                            <div class="col-span-4 flex justify-center">
+                                <p-checkbox size="large" [(ngModel)]="item.estaverificado" [binary]="true" [disabled]="false"></p-checkbox>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-12 col-span-6 gap-1">
+                            <div class="col-span-12 md:col-span-6"></div>
+                            <div class="grid grid-cols-12 gap-1 mb-1 md:col-span-6 justify-end">
+                                <p-fileUpload [chooseLabel]="nombreArchivoGeneral || 'Escoger archivo'" [chooseIcon]="!estaVacio(nombreArchivoGeneral) ? 'pi pi-check' : 'pi pi-upload'" [auto]="true"
+                                    name="fotos[]" mode="basic" (onSelect)="listenerUpload($event, item)" class="upload-hidden" accept="image/*, application/pdf, .doc, .docx, .xls,  xslx"
+                                    [uploadLabel]="" [maxFileSize]="1000000">
+                                </p-fileUpload>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-12 col-span-6 gap-1 justify-end">
+                            <div class="col-span-12 text-right">
+                                <i class="material-icons pi pi-search f-docs-icons" (click)="abrirDialogoBusquedaGestor(item)" style="margin-left: 15px;" *ngIf="validadorPathEstaVacio(item)"></i>
+
+                                <i class="material-icons f-docs-icons" (click)="descargarDocumento(item)" style="margin-left: 15px;" *ngIf="presentarBotonVisor(item)">cloud_download</i>
+
+                                <i class="material-icons f-docs-icons" (click)="visualizarDocumento(item)" style="margin-left: 15px;" *ngIf="presentarBotonVisor(item)">remove_red_eye</i>
+                            </div>
+                        </div>
+                    </p-fieldset>
+                </div>
+            </ng-template>
+        </p-dataView>
+    </div>
+</div>
+
+<div class="f-contenedor-transaccion" *ngIf="mostrarDocsProceso">
+    <div class="col-span-12">
+        <p-dataView [value]="ldocTipoRegistroProceso" [rows]="5">
+            <p-header>
+                <div class="title_separator">
+                    <i class="material-icons">insert_drive_file</i>
+                    <span>Documentos del proceso</span>
+                </div>
+            </p-header>
+            <ng-template #list let-ldocTipoRegistroProceso>
+                <div class="grid grid-cols-12 gap-1 mb-1" style="padding:10px;border-bottom:1px solid #D5D5D5;" *ngFor="let item of ldocTipoRegistroProceso">
+                    <div class="col-span-12">
+                        <div class="col-span-9">
+                            <div class="col-span-12">
+                                <div class="col-span-8 lg:col-span-10">
+                                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                                        <div class="col-span-4">
+                                            <label class="f-outputlabel f-bold">Modelo de documento:</label>
+                                        </div>
+                                        <div class="col-span-8">
+                                            <label class="f-outputtext">{{item.mdatos['nmodelo']}}</label>
+                                        </div>
+                                    </div>
+
+                                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                                        <div class="col-span-4">
+                                            <label class="f-outputlabel f-bold">Tipo de documento:</label>
+                                        </div>
+                                        <div class="col-span-8">
+                                            <label class="f-outputtext">{{item.mdatos['ntipodocumento']}}</label>
+                                        </div>
+                                    </div>
+
+                                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                                        <div class="col-span-4">
+                                            <label class="f-outputlabel f-bold">Requerido:</label>
+                                        </div>
+                                        <div class="col-span-8">
+                                            <p-checkbox size="large" [(ngModel)]="item.esobligatorio" [binary]="true" [disabled]="true"></p-checkbox>
+                                        </div>
+                                    </div>
+
+                                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                                        <div class="col-span-4">
+                                            <label class="f-outputlabel f-bold">Requiere verificación:</label>
+                                        </div>
+                                        <div class="col-span-8">
+                                            <p-checkbox size="large" [(ngModel)]="item.requiereverificacion" [binary]="true" [disabled]="true"></p-checkbox>
+                                        </div>
+                                    </div>
+                                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="item.requiereverificacion">
+                                        <div class="col-span-4">
+                                            <label class="f-outputlabel f-bold">Verificado:</label>
+                                        </div>
+                                        <div class="col-span-8">
+                                            <p-checkbox size="large" [(ngModel)]="item.estaverificado" [binary]="true" [disabled]="true"></p-checkbox>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-span-3">
+                            <div class="col-span-4 lg:col-span-3 f-float-right" style="text-align: right;">
+                                <i class="material-icons f-docs-icons" (click)="descargarDocumentoProceso(item)" *ngIf="presentarBotonVisor(item)">cloud_download</i>
+                            </div>
+                            <div class="col-span-4 lg:col-span-3 f-float-right" style="text-align: right;">
+                                <i class="material-icons f-docs-icons" (click)="visualizarDocumentoProceso(item)" *ngIf="presentarBotonVisor(item)">remove_red_eye</i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </ng-template>
+        </p-dataView>
+    </div>
+</div>
+
+
+<p-dialog appendTo="body" header="Visor" [(visible)]="mostrarDialogoVisor" styleClass="f-dialog-viewer" [style]="{width: '100%', height: '100%'}" position="top" [maximizable]="true">
+    <div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12">
+            <i class="material-icons f-docs-icons-viewer" style="margin-right: 3px;" (click)="previous()">rotate_left</i>
+
+            <i class="material-icons f-docs-icons-viewer" style="margin-right: 3px;" (click)="next()">rotate_right</i>
+        </div>
+        <div class="col-span-12">
+            <pdf-viewer [src]="pdfSrc" [page]="page" [rotation]="rotacion" [original-size]="true" [show-all]="true" [render-text]="true" style="width: 100%; height: 80vh;">
+            </pdf-viewer>
+        </div>
+    </div>
+</p-dialog>
+
+
+<p-dialog appendTo="body" header="Búsqueda en gestor documental" [(visible)]="mostrarDialogoBusqueda" [modal]="esmodal" [draggable]="false" position="top">
+    <div class="f-dialogo" style="max-width: 700px">
+        <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+            <div class="col-span-12">
+                <p-dataView [value]="lCamposTipoDocumento" [rows]="5">
+                    <p-header>Filtros de búsqueda</p-header>
+                    <ng-template let-item #list let-lCamposTipoDocumento>
+                        <div class="grid" style="padding:10px;border-bottom:1px solid #D5D5D5;" *ngFor="let item of lCamposTipoDocumento">
+                            <div class="col-span-12">
+                                <div class="col-span-12">
+                                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                                        <div class="col-span-4">
+                                            <label class="f-outputlabel f-bold">{{item.nombre}}:</label>
+                                        </div>
+                                        <div class="col-span-8">
+                                            <input class="!w-full" type="text" pInputText [(ngModel)]="mfiltrosgestor[item.alfccampo]" maxlength="20" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </ng-template>
+                </p-dataView>
+            </div>
+            <div class="col-span-12">
+                <p-table [value]="lAlfrescoDocumentosEncontrados" [scrollable]="true" scrollHeight="475px" dataKey="idreg" (onRowSelect)="seleccionaDocumentoGestor($event)">
+                    <ng-template pTemplate="caption">
+                        <div class="text-lg font-bold">LISTA DE DOCUMENTOS ENCONTRADOS</div>
+                        <div style="display: inline-flex; float: right;margin: 0px 3px 0px 0px;">
+                            <button type="button" class="w-full" pButton icon="pi pi-search" (click)="findDocumentosGestor()" class="" style="margin-left:10px">
+                            </button>
+                        </div>
+                    </ng-template>
+                    <ng-template pTemplate="header">
+                        <tr>
+                            <th class="!text-left">Nombre</th>
+                            <th class="!text-left">Tipo</th>
+                            <th class="!text-left" width="100">Fecha creación</th>
+                            <th class="!text-left" width="100">Fecha modificación</th>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-reg>
+                        <tr [pSelectableRow]="reg">
+                            <td class="!text-left">{{reg.nombre}}</td>
+                            <td class="!text-left">{{reg.tipo}}</td>
+                            <td class="!text-left" width="100">{{reg.propiedades['cm:created']['value']}}</td>
+                            <td class="!text-left" width="100">{{reg.propiedades['cm:modified']['value']}}</td>
+                        </tr>
+                    </ng-template>
+                </p-table>
+            </div>
+
+        </div>
+    </div>
+</p-dialog>

@@ -1,0 +1,113 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 border border-1">
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-2">
+				<label for="fcpersona" class="f-outputlabel required">Persona</label>
+			</div>
+			<div class="col-span-12 md:col-span-1">
+				<input class="!w-full" name="fcpersona" type="text" pInputText [ngModel]="mfiltros.pk_cpersona" required [readOnly]="true" />
+			</div>
+			<div class="col-span-12 md:col-span-7">
+				<input class="!w-full" type="text" pInputText id="npersona" name="npersona" [(ngModel)]="mcampos.npersona" [readOnly]="true" />
+			</div>
+			<div class="col-span-1 md:col-span-1">
+				<button pButton type="button" id="lovpersona" name="lovpersona" (click)="mostrarLovPersona()" icon="pi pi-directions" class="p-button-rounded">
+				</button>
+			</div>
+			<app-lov-personas #lovpersona (eventoCliente)="fijarLovPersonaSelec($event)"></app-lov-personas>
+		</div>
+
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-2">
+				<label for="fdesde" class="f-outputlabel required">Fecha desde:</label>
+			</div>
+			<div class="col-span-12 md:col-span-3">
+				<p-datepicker name="fdesde" [(ngModel)]="mcampos.fdesde" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual"
+					[dateFormat]="formatofecha" [maxDate]="fechaactual" required showButtonBar="true"></p-datepicker>
+			</div>
+
+			<div class="col-span-12 md:col-span-2">
+				<label for="fnombre" class="f-outputlabel required">Fecha hasta:</label>
+			</div>
+			<div class="col-span-12 md:col-span-3">
+				<p-datepicker name="ffin" [(ngModel)]="mcampos.fhasta" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual"
+					[dateFormat]="formatofecha" [maxDate]="fechaactual" [minDate]="mcampos.fdesde" required showButtonBar="true"></p-datepicker>
+			</div>
+		</div>
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 items-center justify-around">
+			<div class="col-span-12 flex justify-end">
+				<button pButton type="button" (click)="consultar()" icon="pi pi-search" class="p-button-rounded" [label]="'Buscar'"></button>
+			</div>
+		</div>
+	</form>
+	<div class="col-span-12">
+		<app-docs-transaccion [componenteprincipal]="componentehijo"></app-docs-transaccion>
+	</div>
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-2">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="350px" dataKey="idreg">
+				<ng-template pTemplate="caption">
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="80" class="!text-left">N°. Licitud</th>
+						<th width="100" class="!text-left">F. Ingreso</th>
+						<th width="100" class="!text-left">N°. Cuenta</th>
+						<th width="100" class="!text-left">Monto</th>
+						<th width="150" class="!text-left">Sucursal</th>
+						<th width="200" class="!text-left">Origen fondos</th>
+						<th width="200" class="!text-left">Destino fondos</th>
+						<th width="30" class="!text-left">Usuario</th>
+						<th width="30" class="!text-left">Canal</th>
+						<th width="100" class="!text-left">ACCCIONES</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td class="!text-left">{{reg.numerosecuencia}}</td>
+						<td width="80" class="!text-left">{{integerToFormatoFechaISO(reg.fregistro)}}</td>
+						<td width="100" class="!text-left">{{reg.numerolicitud}}</td>
+						<td width="100" class="!text-left">{{reg.efectivo}}</td>
+						<td width="150" class="!text-left">{{reg.nsucursal}}</td>
+						<td width="200" class="!text-left">{{reg.origenfondos}}</td>
+						<td width="200" class="!text-left">{{reg.fondosdestino}}</td>
+						<td width="30" class="!text-left">{{reg.cusuario}}</td>
+						<td width="30" class="!text-left">{{reg.csistemaexterno}}</td>
+						<td width="100">
+							<div class="f-datacontent grid grid-cols-12 gap-1 mb-2">
+
+								@if(reg.csistemaexterno === 'DM'){
+								<div class="p-0" style="max-width: 90px;">
+									<button pButton type="button" (click)="selectRegistro(reg)" icon="f-pdf" class="f-btn mr-2"></button>
+								</div>
+								}@else{
+								@if(!reg.tieneDocumentoS3){
+								<div class="p-0 col-span-12" style="max-width: 90px;">
+									<button pButton type="button" (click)="selectRegistro(reg)" icon="f-pdf" class="f-btn mr-2"></button>
+								</div>
+								}
+								@if(reg.tieneDocumentoS3){
+								<div class="col-span-5 flex items-center">
+									<i class="material-icons cursor-pointer" (click)="descargarDocumento(reg)" style="margin-left: 15px;">cloud_download</i>
+
+									<i class="material-icons cursor-pointer" (click)="visualizarDocumento(reg)" style="margin-left: 15px;">remove_red_eye</i>
+								</div>
+								}
+								}
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>
+
+<p-dialog appendTo="body" [(visible)]="mostrarDialogoGenerico">
+	<app-jasper #reporte [componente]="componentehijo" [formulario]="formFiltros"></app-jasper>
+</p-dialog>

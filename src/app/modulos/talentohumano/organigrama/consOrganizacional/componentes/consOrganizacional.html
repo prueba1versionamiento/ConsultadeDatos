@@ -1,0 +1,20 @@
+<app-cargo-organizacional [componenteprincipal]="componentehijo"></app-cargo-organizacional>
+<div class="f-contenedor-transaccion p-0">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false">
+            <div class="flex">
+                <p-selectButton [unselectable]="true" styleClass="!w-full" style="width: 100% !important;" [options]="ltamaniohoja" [(ngModel)]="mcampos.ctamaniohoja" (onChange)="cambiarTamanioHoja()"
+                    class="mr-2"></p-selectButton>
+                <p-selectButton [unselectable]="true" styleClass="!w-full" style="width: 100% !important;" [options]="lorientacion" [(ngModel)]="mcampos.corientacion" (onChange)="cambiarTamanioHoja()"
+                    [disabled]="mcampos.ctamaniohoja!=2" class="mr-2"></p-selectButton>
+                <div class="w-1/3">
+                    <button pButton type="button" label="Exportar" class="mr-2 !py-3 f-btn" icon="pi pi-file-pdf" [disabled]="mcampos.ctamaniohoja!=2" (click)="downloadPdf()"></button>
+                </div>
+            </div>
+        </acciones-cabecera>
+    </div>
+
+    <div class="f-datacontent grid grid-cols-12 gap-1 p-0">
+        <div #chartContainer id="chartContainer" class="col-span-12 flex chart-container p-0" style="border: 3px solid #c3bfbf; border-radius: 15px;"></div>
+    </div>
+</div>

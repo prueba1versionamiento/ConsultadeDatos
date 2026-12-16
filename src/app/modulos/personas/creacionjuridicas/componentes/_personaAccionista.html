@@ -1,0 +1,131 @@
+<div class="f-contenedor-transaccion">
+
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Accionistas</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="100" class="!text-left">Secuencial</th>
+						<th width="100" class="!text-left">C&oacute;digo</th>
+						<th width="120" class="!text-left">Identificación</th>
+						<th class="!text-left">Nombre</th>
+						<th class="!text-left">Porcentaje de participación</th>
+						<th width="100" class="!text-left">Acciones</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td width="100" class="!text-left">{{reg.pk.secuencia}}</td>
+						<td width="100" class="!text-left">{{reg.cpersonaaccionista}}</td>
+						<td class="!text-left">{{reg.mdatos.identificacion}}</td>
+						<td class="!text-left">{{reg.mdatos.npersonaaccionista}}</td>
+						<td class="!text-left">{{reg.porcentajeparticipacion}}</td>
+						<td width="100">
+							<div class="f-table-actions">
+								<acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary">
+					<div class="f-acciones-footer" *ngIf="ins">
+						<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+							<div class="col-span-1">
+								<button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+							</div>
+							<!-- <div class="col-span-3">
+								<p-fileUpload [chooseLabel]="nombreArchivoGeneral || 'Escoger archivo'" [chooseIcon]="!estaVacio(nombreArchivoGeneral) ? 'pi pi-check' : 'pi pi-upload'"[auto]="true"  #fileUpload name="accionistas[]" mode="basic" auto="true" (onSelect)="onSelectArchivoAccionistas($event,fileUpload)" class="btnUpload" accept=".txt, txt"
+									[uploadLabel]="" [maxFileSize]="1000000" chooseLabel="Cargar Listado accionistas">
+								</p-fileUpload>
+							</div> -->
+						</div>
+					</div>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>
+
+
+<p-dialog appendTo="body" header="Accionista" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" [contentStyle]="{'overflow':'visible'}">
+	<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+		<app-alert-dialog></app-alert-dialog>
+	</div>
+	<form #formDialogoDir="ngForm" autocomplete="off">
+		<div class="f-dialogo" style="max-width: 700px">
+			<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="cpersonaadministrador" class="f-outputlabel required">Persona</label>
+					</div>
+					<div class="col-span-2 md:col-span-2">
+						<input class="!w-full" name="cpersonaadministrador" type="text" pInputText [(ngModel)]="registro.cpersonaaccionista" required [readOnly]=" true" />
+					</div>
+
+					<div class="col-span-9 md:col-span-6">
+						<input class="!w-full" type="text" pInputText name="npersonaadministrador" [(ngModel)]="registro.mdatos.npersonaaccionista" [readOnly]="true" />
+					</div>
+					<div class="col-span-1 md:col-span-1" *ngIf="editable && registro.esnuevo">
+						<button pButton type="button" name="lovpersonas" (click)="mostrarLovPersonas()" icon="pi pi-directions" class="p-button-rounded">
+						</button>
+					</div>
+					<app-lov-personas (eventoCliente)="fijarLovPersonasSelec($event)"></app-lov-personas>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="identifirmante" class="f-outputlabel">Identificación</label>
+					</div>
+					<div class="col-span-12 md:col-span-4">
+						<input class="!w-full" type="text" pInputText name="identifirmante" maxlength="13" [(ngModel)]="registro.mdatos.identificacion" [readOnly]="true" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="rnacionalidad" class="f-outputlabel">Nacionalidad</label>
+					</div>
+					<div class="col-span-2 md:col-span-1">
+						<input class="!w-full" name="rcnacionalidad" type="text" pInputText [(ngModel)]="registro.mdatos.cnacionalidad" required [readOnly]="true" />
+					</div>
+					<div class="col-span-12 md:col-span-3">
+						<input class="!w-full" type="text" pInputText name="rnacionalidad" maxlength="13" [(ngModel)]="registro.mdatos.nacionalidad" [readOnly]="true" />
+					</div>
+				</div>
+
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="rcelular" class="f-outputlabel">Celular</label>
+					</div>
+					<div class="col-span-12 md:col-span-4">
+						<input class="!w-full" type="text" pInputText name="rcelular" maxlength="13" [(ngModel)]="registro.mdatos.ncelular" required [readOnly]="true" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label class="f-outputlabel">Porcentaje de participación</label>
+					</div>
+					<div class="col-span-12 md:col-span-4">
+						<p-inputgroup>
+							<p-inputgroup-addon>
+								<i class="pi pi-percentage"></i>
+							</p-inputgroup-addon>
+							<input class="!w-full" type="text" pInputText name="rporcentajeparticipacion" maxlength="6" numero [(ngModel)]="registro.porcentajeparticipacion" [disabled]="!editable"
+								required />
+						</p-inputgroup>
+					</div>
+				</div>
+			</div>
+			<footer>
+				<acciones-dialogo [formAcciones]="formDialogoDir" [componente]="componentehijo"></acciones-dialogo>
+			</footer>
+		</div>
+	</form>
+</p-dialog>

@@ -1,0 +1,23 @@
+<p-tabView>
+    <p-tabPanel header="Datos generales" [selected]="true">
+        <app-solicitud-dpf></app-solicitud-dpf>
+        <app-datos-generales-plazo
+            [solicitudplazo]="solicitudComponent"
+        ></app-datos-generales-plazo>
+    </p-tabPanel>
+    <p-tabPanel header="Tabla de amortización">
+        <app-tabla-amortizacion-plazo></app-tabla-amortizacion-plazo>
+    </p-tabPanel>
+    <p-tabPanel header="Forma de pago">
+        <app-forma-pago-plazo></app-forma-pago-plazo>
+    </p-tabPanel>
+    <p-tabPanel header="Personas relacionadas">
+        <app-personas-relacionadas-plazo></app-personas-relacionadas-plazo>
+    </p-tabPanel>
+    <p-tabPanel header="Firmantes">
+        <app-firmantes-plazo></app-firmantes-plazo>
+    </p-tabPanel>
+    <p-tabPanel header="Operación anteriores">
+        <operacion-unificada-dpf></operacion-unificada-dpf>
+    </p-tabPanel>
+</p-tabView>

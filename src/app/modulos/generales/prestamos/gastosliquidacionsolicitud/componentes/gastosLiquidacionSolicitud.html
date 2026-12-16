@@ -1,0 +1,65 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-2">
+				<label for="fcpersona" class="f-outputlabel required">Persona:</label>
+			</div>
+			<div class="col-span-12 md:col-span-1">
+				<input class="!w-full" name="fcpersona" type="text" pInputText required [ngModel]="mcampos.cpersona" [readOnly]="true" />
+			</div>
+			<div class="col-span-12 md:col-span-6">
+				<input class="!w-full" type="text" pInputText name="npersona" [(ngModel)]="mcampos.nombre" [readOnly]="true" />
+			</div>
+			<div class="col-span-12 md:col-span-1">
+				<button pButton type="button" name="lovpersona" (click)="mostrarLovPersona()" icon="pi pi-directions" class="p-button-rounded"></button>
+			</div>
+			<app-lov-personas (eventoCliente)="fijarLovPersonaSelec($event)"></app-lov-personas>
+		</div>
+		<div class="col-span-12 md:col-span-4">
+			<div class="col-span-12 md:col-span-2">
+				<label for="solicitud" class="f-outputlabel required">Solicitud</label>
+			</div>
+			<div class="col-span-11 md:col-span-9">
+				<input class="!w-full" type="text" pInputText name="solicitud" maxlength="10" entero [(ngModel)]="mcampos.csolicitud" [readOnly]="true" />
+			</div>
+			<div class="col-span-1 md:col-span-1">
+				<button pButton type="button" name="lovpersona" (click)="mostrarLovSolicitud()" icon="pi pi-directions" class="p-button-rounded f-float-right"></button>
+			</div>
+			<app-lov-solicitudes (eventoCliente)="fijarLovSolicitudSelec($event)"></app-lov-solicitudes>
+		</div>
+	</form>
+
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Gastos Liquidación Operación</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th class="!text-right" width="60">Rubro</th>
+						<th class="!text-left">Monto</th>
+					</tr>
+					<tr>
+						<th class="!text-right" width="60"><input class="!w-full" type="text" pInputText name="fcsaldo" [(ngModel)]="mfiltros.pk_csaldo" entero maxlength="2" autofoco
+								(keyup.enter)="consultar()" />
+						</th>
+						<th class="!text-left"><input class="!w-full" type="text" pInputText name="fmonto" [(ngModel)]="mfiltros.monto" mayusculas maxlength="60" (keyup.enter)="consultar()" /></th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td class="!text-right" width="60">{{reg.pk.csaldo}}</td>
+						<td class="!text-left">{{reg.monto}}</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary"></ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>

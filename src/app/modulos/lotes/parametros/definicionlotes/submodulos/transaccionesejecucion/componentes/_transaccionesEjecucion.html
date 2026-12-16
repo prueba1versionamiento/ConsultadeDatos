@@ -1,0 +1,84 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Permisos transacciones</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="100" class="!text-right">Módulo</th>
+						<th width="100" class="!text-left">Transacción</th>
+						<th class="!text-left">Nombre transacción</th>
+						<th width="70" class="!text-center">Activo?</th>
+						<th width="100" class="!text-left">Acciones</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td width="100" class="!text-right">{{reg.pk.cmodulo}}</td>
+						<td width="100" class="!text-left">{{reg.pk.ctransaccion}}</td>
+						<td class="!text-left">{{reg.mdatos.ntransaccion}}</td>
+						<td class="!text-left">{{reg.ntarea}}</td>
+						<td width="70">
+							<div class="flex justify-center">
+								<p-checkbox size="large" [ngModel]="reg.activo" [binary]="true" [disabled]="true"></p-checkbox>
+							</div>
+						</td>
+						<td width="100">
+							<div class="f-table-actions">
+								<acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary">
+					<div class="f-acciones-footer" *ngIf="ins">
+						<button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+					</div>
+				</ng-template>
+			</p-table>
+
+		</div>
+	</div>
+</div>
+
+<p-dialog appendTo="body" header="Transacciones de ejecución" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" styleClass="w-[90%] md:w-[50%]">
+	<form #formDialogoProv="ngForm" autocomplete="off">
+		<div class="f-dialogo">
+			<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="pkcmodulo" class="f-outputlabel required">Transacción</label>
+					</div>
+					<div class="col-span-1 md:col-span-1">
+						<input class="!w-full" id="pkcmodulo" name="pkcmodulo" type="text" pInputText [(ngModel)]="cmodulo" required [readOnly]="true" />
+					</div>
+					<div class="col-span-1 md:col-span-1">
+						<input class="!w-full" type="text" pInputText id="pkctransaccion" name="pkctransaccion" [(ngModel)]="ctransaccion" [readOnly]="true" />
+					</div>
+					<div class="col-span-9 md:col-span-4">
+						<input class="!w-full" type="text" pInputText id="ntransaccion" name="ntransaccion" [(ngModel)]="registro.mdatos.ntransaccion" [readOnly]="true" />
+					</div>
+					<div class="col-span-1 md:col-span-1">
+						<button pButton type="button" name="lovtransacciones" (click)="mostrarLovTransacciones()" icon="pi pi-directions" class="p-button-rounded"
+							[disabled]="!editable || !registro.esnuevo"></button>
+					</div>
+					<app-lov-transacciones (eventoCliente)="fijarLovTransaccionesSelect($event)"></app-lov-transacciones>
+				</div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-2 ">
+						<label for="activo" class="f-outputlabel">Activo:</label>
+					</div>
+					<div class="col-span-12 md:col-span-3">
+						<p-checkbox size="large" id="activo" name="activo" [(ngModel)]="registro.activo" [binary]="true" [disabled]="!editable"></p-checkbox>
+					</div>
+				</div>
+			</div>
+			<footer>
+				<acciones-dialogo [formAcciones]="formDialogoProv" [componente]="componentehijo"></acciones-dialogo>
+			</footer>
+		</div>
+	</form>
+</p-dialog>

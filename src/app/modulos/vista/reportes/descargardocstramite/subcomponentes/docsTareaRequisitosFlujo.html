@@ -1,0 +1,39 @@
+<div class="f-datacontent grid grid-cols-12 gap-1">
+
+    <!-- TODO: LOGICA PARA LOS DOCUMENTOS DE POLITICAS DEL TRAMITE   -->
+    <div class="col-span-12">
+        <p-card styleClass="shadow-6">
+            <div class="title_separator text-center text-xl mb-1">
+                <i class="material-icons">insert_drive_file</i>
+                <span>Documentos del Tramite</span>
+            </div>
+            @if(lregistros.length > 0){
+            <p-tabView [(activeIndex)]="activeTabIndex" (onChange)="getOptions($event)">
+                <!--DIVISION DE DOCUMENTOS TIPO DE REQUISITO  -->
+                <p-tabPanel *ngFor="let tab of tabsTareaRequisitos; let tabindex = index" [header]="tab.title">
+
+                    <!-- SOLO SE MUESTRA SI LOS DOCUMENTOS NO PERTENECEN AL TITULAR DE LA SOLICITUD-->
+                    @if(tab.ccatalogodetalle != cdetalleprincipal){
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 my-1">
+                        <div class="col-span-12 md:col-span-4 lg:col-span-1">
+                            <label for="metodo" class="f-outputlabel required">Persona</label>
+                        </div>
+                        <div class="col-span-2 md:col-span-4 lg:col-span-2">
+                            <input class="!w-full" id="fpkcpersona" name="fpkcpersona" type="text" pInputText [(ngModel)]="cpersonaDinamica" [readOnly]="true" />
+                        </div>
+                        <div class="col-span-12 md:col-span-4 lg:col-span-4">
+                            <p-select class="w-full" appendTo="body" name="metodo" [options]="lopcionesDinamica" [(ngModel)]="cpersonaDinamica" [filter]="true" filterBy="label" appendTo="body"
+                                (onChange)="fijarCpersona($event,tab.ccatalogodetalle,tabindex)"></p-select>
+                        </div>
+                    </div>
+                    }
+                    <!-- ACORDION DOCUMENTOS -->
+                    <tabs-docs-requisitos [ccatalogodetalle]="tab.ccatalogodetalle" [cpersonaDinamica]="cpersonaDinamica" [indextabdocs]="tabindex" [cargarDatos]="false" [permiteVisualizar]="true"
+                        [mostrarDescargar]="mostrardescarga" [estadoAcordion]="true"></tabs-docs-requisitos>
+                </p-tabPanel>
+            </p-tabView>
+            }
+        </p-card>
+    </div>
+
+</div>

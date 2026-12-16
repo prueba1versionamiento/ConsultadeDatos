@@ -1,0 +1,35 @@
+<p-dialog appendTo="body" header="Lista de tablas del sistema" [(visible)]="displayLov" [style]="{width: '600px'}" [draggable]="false" position="top" appendTo="body" (onShow)="activarfocus()">
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="col-span-12 ">
+            <p-table [value]="lregistros" [scrollable]="true" selectionMode="single" (onRowSelect)="seleccionaRegistro($event)" dataKey="idreg">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Tablas</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th class="!text-left">Tabla</th>
+                        <th class="!text-center" width="90">Graba log?</th>
+                    </tr>
+                    <tr>
+                        <th class="!text-left">
+                            <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="fpk" placeholder="Filtro" [(ngModel)]="mfiltros.pk_tname"
+                                    mayusculas maxlength="35" [autofocus]="activefocus" (keyup.enter)="consultar()" autocomplete="off" /></p-floatlabel>
+                        </th>
+                        <th width="90"> </th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr [pSelectableRow]="reg">
+                        <td class="!text-left">{{reg.pk.tname}}</td>
+                        <td width="90">
+                            <div class="flex justify-center">
+                                <p-checkbox size="large" [ngModel]="reg.log=='1'? true:false" [binary]="true" [disabled]="true"></p-checkbox>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</p-dialog>

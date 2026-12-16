@@ -1,0 +1,47 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+		<div class="col-span-12 md:col-span-8">
+			@if(tran===1021){
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-4">
+					<label for="ventanilla" class="f-outputlabel">Ventanilla</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<p-select class="w-full" appendTo="body" name="ventanilla" [options]="lventanilla" [(ngModel)]="mcampos.cventanillaextension" required [filter]="true" filterBy="label"></p-select>
+				</div>
+			</div>
+			}
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-4">
+					<label for="fnombre" class="f-outputlabel required">Fecha fin:</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<!-- <p-datepicker  appendTo="body"  name="ffin" [(ngModel)]="mfiltros.ffin" (onSelect)="moveDate($event)" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual"
+					[dateFormat]="formatofecha" required  [minDate]="tran === 1021 ? fechatrabajoactual : null" [maxDate]="tran === 1021 ? fechatrabajoactual : null" showButtonBar="true"></p-datepicker> -->
+					<p-datepicker  appendTo="body" name="ffin" [(ngModel)]="mfiltros.ffin" (onSelect)="moveDate($event)" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+						[yearRange]="anioactual-100+':'+anioactual" [dateFormat]="formatofecha" required [minDate]="tran === 1021 ? fechatrabajoactual : null"
+						[maxDate]="tran === 1021 ? fechatrabajoactual : null" showButtonBar="true"></p-datepicker>
+				</div>
+			</div>
+		</div>
+	</form>
+
+	<div class="col-span-12 flex justify-center my-3">
+		<div class="grid grid-cols-12 gap-1">
+			<div class="col-span-12 md:col-span-6" [hidden]="esDocumentoS3">
+				<label class="f-outputlabel">Descargar reporte</label>
+			</div>
+			<div class="col-span-12 md:col-span-6" [hidden]="esDocumentoS3 || esConsulta">
+				<app-jasper #cierreboveda [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporte"></app-jasper>
+			</div>
+			<div class="col-span-12" [hidden]="!esDocumentoS3">
+				<app-docs-transaccion [componenteprincipal]="componentehijo"></app-docs-transaccion>
+			</div>
+		</div>
+	</div>
+
+</div>

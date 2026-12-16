@@ -1,0 +1,245 @@
+<br />
+<br />
+<br />
+<p-tabView [(activeIndex)]="activeIndex">
+    <p-tabPanel header="DATOS GENERALES" [selected]="true">
+        <br />
+        <br />
+        <br />
+        <div class="grid grid-cols-12 col-span-12">
+            <div class="grid grid-cols-12 col-span-12 md:col-span-4 gap-1 justify-center">
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12">
+                        <img id="user" src="{{imagen}}" height="220" width="220" alt="Foto de perfil" class="mx-auto" />
+                    </div>
+                    <div class="col-span-12 text-center">
+                        <h6>{{mcampos.nombre}} {{mcampos.apellido}}</h6>
+                        <span>Cod. 00{{mcampos.cusuario}}</span>
+                    </div>
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 md:col-span-5">
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-6">
+                        <label for="cedula" class="f-outputlabel"><strong>CÉDULA</strong></label>
+                    </div>
+                    <div class="col-span-6">
+                        <label class="f-outputtext">{{mcampos.cedula}}</label>
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-6">
+                        <label for="numlinea" class="f-outputlabel required"><strong>NOMBRES</strong></label>
+                    </div>
+                    <div class=" col-span-6">
+                        <label class="f-outputtext">{{mcampos.nombrescompleto}}</label>
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-6">
+                        <label for="lado" class="f-outputlabel"><strong>CARGO</strong></label>
+                    </div>
+                    <div class="col-span-6">
+                        <label class="f-outputtext">{{mcampos.cargo}}</label>
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-6">
+                        <label for="numlinea" class="f-outputlabel required"><strong>DEPARTAMENTO</strong></label>
+                    </div>
+                    <div class="col-span-6">
+                        <label class="f-outputtext">{{mcampos.departamento}}</label>
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-6">
+                        <label for="numlinea" class="f-outputlabel required"><strong>OFICINA</strong></label>
+                    </div>
+                    <div class="col-span-6">
+                        <label class="f-outputtext">{{mcampos.oficina}}</label>
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-6">
+                        <label for="numlinea" class="f-outputlabel required"><strong>TELÉFONO</strong></label>
+                    </div>
+                    <div class="col-span-6">
+                        <label class="f-outputtext">{{mcampos.telefono}}</label>
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class=" col-span-6">
+                        <label for="numlinea" class="f-outputlabel required"><strong>CORREO ELECTRÓNICO</strong></label>
+                    </div>
+                    <div class="col-span-6">
+                        <label class="f-outputtext">{{mcampos.correo}}</label>
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-6">
+                        <label for="numlinea" class="f-outputlabel required"><strong>F. INGRESO</strong></label>
+                    </div>
+                    <div class="col-span-6">
+                        <label class="f-outputtext">{{integerToFormatoFechaISO(mcampos.fingreso)}}</label>
+                    </div>
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-3 gap-1" style="justify-content: center; align-items: center;">
+                <span *ngIf="montoExcedente" style="font-size: 1.2rem;"> <strong>VALOR EXCEDENTE A EVACUAR:</strong> $ {{montoExcedente|number:'1.2-2'}}</span>
+                <div class="grid">
+                    <app-saldo-boveda></app-saldo-boveda>
+                    <div class="f-datacontent">
+                        <div class="grid w-full">
+                            <div [chart]="gauge.chart" style="width: 300px;height: 180px;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="title_separator_bg col-span-12 text-center border-round h-14">
+                <span style="font-size: 14px;">ÚLTIMO ACCESO: {{mcampos.ultimaconexion | date: 'yyyy-MM-dd hh:mm:ss'}}</span>
+                <span>
+                    <button pButton type="button" class="p-button-text" (click)="activeIndex = 1" style="color: #ffffff; font-size: 12px;"><u>Ver más</u></button>
+                </span>
+            </div>
+        </div>
+    </p-tabPanel>
+    <p-tabPanel header="ÚLTIMOS ACCESOS">
+        <br />
+        <br />
+        <br />
+        <div class="grid grid-cols-12 col-span-12">
+            <div class="grid grid-cols-12 col-span-12 md:col-span-5 gap-1">
+                <div class="col-span-12 flex items-center justify-center">
+                    <img id="user" src="{{imagen}}" height="220" width="220" alt="Foto de perfil" class="mx-auto" />
+                </div>
+                <div class="col-span-12"></div>
+                <div class="col-span-12 text-center">
+                    <h6>{{mcampos.nombre}} {{mcampos.apellido}}</h6>
+                    <span>Cod. 00{{mcampos.cusuario}}</span>
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-7 gap-1">
+                <div class="col-span-8 card height-100">
+                    <p-table [value]="ldirecciones" dataKey="idreg" [scrollable]="true" scrollHeight="475px">
+                        <ng-template pTemplate="header">
+                            <tr>
+                                <th width="10" class="!text-left">No.</th>
+                                <th width="80" class="!text-center">FECHA</th>
+                                <th width="80" class="!text-center">DIRECCIÓN IP</th>
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="body" let-reg>
+                            <tr>
+                                <td width="10" class="!text-left"><strong>{{reg.num}}</strong></td>
+                                <td width="80" class="!text-right"><strong>{{ reg.fcreacion | date: 'yyyy-MM-dd hh:mm:ss' }}</strong></td>
+                                <td width="80" class="!text-right">{{reg.cterminal}}</td>
+                            </tr>
+                        </ng-template>
+                    </p-table>
+                </div>
+            </div>
+            <div class="title_separator_bg col-span-12 text-center p-2 border-round mb-4" style="height: 25px;">
+            </div>
+        </div>
+    </p-tabPanel>
+    <p-tabPanel header="FIRMA DE CORREO">
+        <br />
+        <br />
+        <br />
+        <div id="firma" class="flex items-start gap-3" style="border: 2px solid #AC100A; padding: 15px; max-width: 850px; background: white; width: fit-content; ">
+            <div class="flex items-start">
+                <div class="col-span-12 md:col-span-6">
+                    <div style="display: flex;flex-direction: column;margin-right: .5rem;">
+                        <h6 style="font-weight: bold; margin-bottom: 0.3em; color: #AC100A;font-size: 1.2em;">COAC FERNANDO DAQUILEMA</h6>
+                        <div style="display: flex;">
+                            <h6 style="font-weight: lighter; margin: .1rem .1rem;font-size: 1em;"><i class="pi pi-map-marker" style="font-size: 1.1rem;"></i> {{mcampos.direccionAgencia}} /
+                                {{mcampos.cantonAgencia}} - ECUADOR</h6>
+                        </div>
+                        <div style="display: flex;">
+                            <i class="pi pi-phone" style="font-size: 1.1rem"></i>
+                            <h6 *ngIf="mcampos.telefonoAgencia" style="font-weight: lighter; margin: .1rem .5rem;font-size: 1em;">{{mcampos.telefonoAgencia}}</h6>
+                            <h6 *ngIf="mcampos.extensionAgencia" style="font-weight: lighter; margin: .1rem .5rem;font-size: 1em;"><b>Ext.: </b>{{mcampos.extensionAgencia}}</h6>
+                        </div>
+                        <div style="display: flex; ;margin-top: 1rem;">
+                            <i class="pi pi-users" style="font-size: 1.1rem"></i>
+                            <h6 style="font-weight: lighter; margin: .1rem .4rem;font-size: 1em;">{{mcampos.callCenterCompania}}</h6>
+                            <i class="pi pi-whatsapp" style="font-size: 1.1rem; margin-left: 1em;"></i>
+                            <h6 style="font-weight: lighter; margin: .1rem .4rem;font-size: 1em;">{{ mcampos.telefono === null || mcampos.telefono === undefined || mcampos.telefono === '' ?
+                                mcampos.whastappCompania : mcampos.telefono }}</h6>
+                        </div>
+                        <div style="display: flex; ">
+                            <i class="pi pi-globe" style="font-size: 1.1rem"></i>
+                            <h6 style="font-weight: lighter; margin: .1rem .5rem;">www.coopdaquilema.com</h6>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-span-12 md:col-span-6">
+                    <div style="display: flex; flex-direction: column; border-right: .3rem solid #AC100A;">
+                        <img class="" src="assets/zima/images/qr.jpeg" alt="imagen" style="margin-right: .5rem;" height="200" width="200">
+                    </div>
+                </div>
+            </div>
+            <div class="flex items-start">
+                <div class="col-span-5 mx-4">
+                    <div style="text-align: start;">
+                        <h2 style="margin: 0; color: #AC100A; font-weight: bold; font-size: 1.15em;">{{mcampos.nombre}} {{mcampos.apellido}}</h2>
+                        <h4 style="margin: .4rem 0; color: #2d2d2d; font-weight: bold;font-size: 1em;margin-top: 0.1em;">{{mcampos.cargo}}</h4>
+                    </div>
+                    <div style="display: flex; align-items: center;">
+                        <i class="pi pi-envelope" style="font-size: 1.1rem"></i>
+                        <h5 style="font-weight: lighter; margin: .2rem .5rem;font-size: 1em;">{{mcampos.correo}}</h5>
+                    </div>
+                    <div *ngIf="mcampos.telefono" style="display: flex; align-items: center; ">
+                        <i class="pi pi-mobile" style="font-size: 1.1rem"></i>
+                        <h5 style="font-weight: lighter; margin: .2rem .5rem;font-size: 1em;">{{mcampos.telefono}}</h5>
+                    </div>
+                    <div *ngIf="mcampos.extension" style="display: flex; align-items: center; ">
+                        <i class="pi pi-phone" style="font-size: 1.1rem"></i>
+                        <h5 style="font-weight: lighter; margin: .2rem .5rem;font-size: 1em;">Ext.: {{mcampos.extension}}</h5>
+                    </div>
+                    <div>
+                        <em>
+                            <p id="textoFrase" style="font-family:Georgia, 'Times New Roman', Times, serif; text-align: center;font-size: .95em;"></p>
+                        </em>
+                        <textarea name="frase" id="inputFrase" [(ngModel)]="mcampos.frase" placeholder="Ingrese una frase máximo 150 caracteres" maxlength="150"
+                            style="height: 49px; width: 240px;border-radius: 2px;margin-top: 0.5em; resize: none;"></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="grid" style="justify-content: center;">
+            <p-button icon="pi pi-download" label="Descargar" iconPos="right" [ngStyle]="{'padding': '1rem'}" (onClick)="descargarFirmaImagen()"></p-button>
+        </div>
+    </p-tabPanel>
+</p-tabView>
+
+@if(lregexcesoefectivo.length>0){
+<div class="f-datacontent grid grid-cols-12">
+    <div class="col-span-12">
+        <p-table [value]="lregexcesoefectivo" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+            <ng-template pTemplate="caption">
+                <div class="text-lg font-bold">Usuarios con exceso en caja</div>
+                <!-- <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta> -->
+            </ng-template>
+            <ng-template pTemplate="header">
+                <tr>
+                    <th class="!text-left">C&oacute;digo rol</th>
+                    <th class="!text-left">Rol</th>
+                    <th class="!text-left">Usuario</th>
+                    <th class="!text-left">Nombres</th>
+                    <th class="!text-right">Monto</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-reg>
+                <tr>
+                    <td class="!text-left">{{reg.crol}}</td>
+                    <td class="!text-left">{{reg.nrol}}</td>
+                    <td class="!text-left">{{reg.cusuario}}</td>
+                    <td class="!text-left">{{reg.nusuario}}</td>
+                    <td class="!text-right">{{reg.monto | number:'1.2-2'}}</td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </div>
+</div>
+}

@@ -1,0 +1,6 @@
+<div class="m-2">
+    @for(item of msgs; track item.id){
+    <p-message [severity]="item.severity" [text]="item.summary" closable></p-message>
+    }
+</div>
+<!-- <p-toast></p-toast> -->

@@ -1,0 +1,21 @@
+<div class="f-contenedor-transaccion">
+    <form #formularioSolicitud="ngForm" class="f-datacontent grid grid-cols-12 gap-1 mb-1" autocomplete="off">
+        <div class="col-span-12 md:col-span-6 lg:col-span-6">
+            <div class="col-span-12">
+                <div class="title_separator f-margin-0">
+                    <i class="material-icons pi pi-user-outline"></i>
+                    <span>Cambiar Obligación financiera</span>
+                </div>
+                <hr />
+            </div>
+            <div class="grid grid-cols-12 col-span-6 gap-1">
+                <div class="col-span-12 md:col-span-6">
+                    <label for="obligacionfinanciera" class="f-outputlabel required">Obligación Financiera</label>
+                </div>
+                <div class="col-span-12 md:col-span-2">
+                    <p-checkbox size="large" name="obligacionfinanciera" class="flex" [(ngModel)]="solicitud.registro.obligacionfinanciera" [binary]="true" [disabled]="false" required></p-checkbox>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>

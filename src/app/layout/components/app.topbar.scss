@@ -1,0 +1,167 @@
+.responsive-panel-topbar {
+    overflow-y: auto;
+    max-height: 550px;
+    min-width: 30rem !important; // Estilo predeterminado
+    font-size: 0.857rem;
+
+    @media screen and (max-width: 991px) {
+        min-width: 25rem !important; // Estilo para teléfonos
+        position: absolute;
+        top: 4.25rem;
+        right: 0;
+        padding: 0rem 0;
+        transform-origin: top;
+        background: var(--surface-overlay);
+        color: var(--text-color);
+        border-radius: var(--border-radius);
+        box-shadow: 0 5px 5px -3px rgba(0, 0, 0, 0.2), 0 8px 10px 1px rgba(0, 0, 0, 0.14), 0 3px 14px 2px rgba(0, 0, 0, 0.12);
+    }
+
+}
+
+.list-none li:hover {
+    background-color: var(--menuitem-hover-bg);
+    /* Cambia el color de fondo al hacer hover */
+    cursor: pointer;
+    /* Cambia el cursor al puntero al hacer hover */
+}
+
+.responsive-panel-topbar-rol {
+    overflow-y: auto !important;
+    max-height: 600px !important;
+    min-width: 60rem !important; // Estilo predeterminado
+    font-weight: 700;
+    font-size: 0.857rem;
+
+    @media screen and (max-width: 991px) {
+        min-width: 45rem !important; // Estilo para teléfonos
+        position: absolute;
+        top: 3.5rem;
+        right: 40px;
+        padding: 0rem 0;
+        transform-origin: top;
+        background: var(--surface-overlay);
+        color: var(--text-color);
+        border-radius: var(--border-radius);
+        box-shadow: 0 5px 5px -3px rgba(0, 0, 0, 0.2), 0 8px 10px 1px rgba(0, 0, 0, 0.14), 0 3px 14px 2px rgba(0, 0, 0, 0.12);
+    }
+
+    @media screen and (max-width: 400px) {
+        min-width: 27rem !important; // Estilo para teléfonos
+    }
+}
+
+@media(min-width: 992px) {
+    .f-button-container {
+        display: none;
+    }
+
+    .f-button-container-user {
+        display: none;
+    }
+}
+
+@media(max-width: 991px) {
+    .layout-topbar-right {
+        display: none;
+    }
+}
+
+#btn-plus,
+#btn-user {
+    display: none;
+}
+
+.btn-plus {
+    margin-bottom: 10px;
+}
+
+.f-button-container {
+    position: fixed;
+    right: 12px;
+    top: 10px;
+}
+
+.f-button-container-user {
+    position: fixed;
+    right: 50px;
+    top: 10px;
+}
+
+.role {
+    line-height: normal;
+    font-family: Roboto, "Helvetica Neue", sans-serif;
+    font-size: 1rem !important;
+}
+
+.user-info-container {
+    position: fixed;
+    right: 70px;
+    top: 55px;
+    background-color: white;
+    color: #212121;
+}
+
+.items-float li,
+.icon-plus,
+.icon-user {
+    display: block;
+    text-decoration: none;
+    background-color: #901717;
+    color: #FFF;
+    width: 35px;
+    height: 35px;
+    line-height: 35px;
+    text-align: center;
+    border-radius: 50%;
+    box-shadow: 0px 1px 10px rgba(0, 0, 0, 0.4);
+    transition: all 500ms ease;
+}
+
+.items-float li:hover {
+    background-color: #FFF;
+    color: #901717;
+}
+
+.items-float li {
+    margin-bottom: -15px;
+    opacity: 0;
+    visibility: hidden;
+}
+
+#btn-plus:checked~.items-float li {
+    margin-bottom: 10px;
+    opacity: 1;
+    visibility: visible;
+}
+
+.icon-plus {
+    cursor: pointer;
+    background-color: #901717;
+    font-size: 17px;
+}
+
+.icon-user {
+    cursor: pointer;
+    background-color: #4c555e;
+    font-size: 20px;
+}
+
+#btn-plus:checked~.btn-plus .icon-plus {
+    transform: rotate(137deg);
+    font-size: 19px;
+}
+
+.f-dash-selected {
+    background-color: var(--primary-color) !important;
+}
+
+.f-dash-selected a i,
+.f-dash-selected a span {
+    color: var(--primary-color-text) !important;
+}
+
+.hover-rol-element div:hover {
+    /* Cambia el color de fondo al hacer hover */
+    background-color: var(--menuitem-hover-bg);
+}

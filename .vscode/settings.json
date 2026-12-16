@@ -1,0 +1,8 @@
+{
+    "editor.insertSpaces": true,
+    "html.format.wrapLineLength": 200,
+    "editor.wordWrapColumn": 200,
+    "editor.formatOnSave": true,
+    "editor.fontSize": 12,
+    "angular.enable-strict-mode-prompt": false,
+}

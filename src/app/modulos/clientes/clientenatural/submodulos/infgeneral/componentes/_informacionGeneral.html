@@ -1,0 +1,281 @@
+<div class="f-contenedor-transaccion">
+    <form #formularioUsuario="ngForm" autocomplete="off">
+        <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+            <div class="col-span-12">
+                <acciones-editar [formAcciones]="formularioUsuario" [componentes]="[componentehijo,natural.componentehijo,detalle.componentehijo,cliente.componentehijo]"
+                    class="grid grid-cols-12 gap-1 mb-1">
+                </acciones-editar>
+            </div>
+
+            <div class="col-span-12">
+                <div class="title_separator_bg">
+                    <i class="material-icons">label_outline</i>
+                    <span>Datos del cliente</span>
+                </div>
+                <hr />
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="tipoidentificacdetalle" class="f-outputlabel required">Tipo de identificación</label>
+                </div>
+                <div class="col-span-12 md:col-span-6">
+                    <p-select class="w-full" appendTo="body" name="tipoidentificacdetalle" [options]="detalle.componentehijo.ltipoidentificacion" [(ngModel)]="detalle.registro.tipoidentificacdetalle"
+                        required [disabled]="!editable || !detalle.registro.esnuevo" [filter]="true" filterBy="label"></p-select>
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="identiinfgen" class="f-outputlabel required">Identificación</label>
+                </div>
+                <div class="col-span-12 md:col-span-4">
+                    <input class="!w-full" type="text" pInputText name="identiinfgen" [(ngModel)]="detalle.registro.identificacion" maxlength="13" required autofoco
+                        [disabled]="!editable || !natural.registro.esnuevo" />
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="apellidopaterno" class="f-outputlabel required">Apellido paterno</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <input class="!w-full" type="text" pInputText name="apellidopaterno" [(ngModel)]="natural.registro.apellidopaterno" maxlength="30" required mayusculas
+                        [disabled]="!editable || !detalle.registro.esnuevo" />
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="apellidomaterno" class="f-outputlabel">Apellido materno</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <input class="!w-full" type="text" pInputText name="apellidomaterno" [(ngModel)]="natural.registro.apellidomaterno" maxlength="30" mayusculas
+                        [disabled]="!editable || !detalle.registro.esnuevo" />
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="primernombre" class="f-outputlabel required">Primer nombre</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <input class="!w-full" type="text" pInputText name="primernombre" [(ngModel)]="natural.registro.primernombre" maxlength="30" required mayusculas
+                        [disabled]="!editable || !detalle.registro.esnuevo" />
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="segundonombre" class="f-outputlabel">Segundo nombre</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <input class="!w-full" type="text" pInputText name="segundonombre" [(ngModel)]="natural.registro.segundonombre" maxlength="30" mayusculas
+                        [disabled]="!editable || !detalle.registro.esnuevo" />
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="email" class="f-outputlabel">Email</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <input class="!w-full" type="text" pInputText name="email" [(ngModel)]="detalle.registro.email" maxlength="120" [disabled]="!editable || !cliente.editaremail" required />
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="celular" ngClass="f-outputlabel">Celular</label>
+                </div>
+
+                <div class="col-span-12 md:col-span-4">
+                    <input class="!w-full" type="text" pInputText name="celular" [(ngModel)]="detalle.registro.celular" maxlength="10" minlength="10" entero
+                        [disabled]="!editable || !cliente.editarcelular" />
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-5 md:col-span-4">
+                    <label for="activo" class="f-outputlabel">Está activo?</label>
+                </div>
+                <div class="col-span-7 md:col-span-8">
+                    <p-checkbox size="large" name="activo" [(ngModel)]="cliente.registro.activo" [binary]="true" [disabled]="!editable"></p-checkbox>
+                </div>
+            </div>
+
+            <div class="col-span-12">
+                <div class="title_separator_bg">
+                    <i class="material-icons">label_outline</i>
+                    <span>Información Tributaria</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 md:col-span-6 gap-1 items-start">
+                <div class="grid grid-cols-12 md:col-span-12 gap-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="nombrecomercial" class="f-outputlabel">Nombre comercial</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <input class="!w-full" type="text" pInputText name="nombrecomercial" [(ngModel)]="cliente.registro.nombrecomercial" maxlength="200" [disabled]="!editable" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 md:col-span-12 gap-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="actividadeconomica" class="f-outputlabel">Actividad económica</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <textarea variant="filled" class="!w-full" pTextarea name="actividadeconomica" [(ngModel)]="cliente.registro.actividadeconomica" rows="3" mayusculas maxlength="500"
+                            [disabled]="!editable"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 md:col-span-6 gap-1 items-start">
+                <div class="grid grid-cols-12 col-span-12 gap-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="ctacont" class="f-outputlabel required">Tipo de contribuyente:</label>
+                    </div>
+                    <div class="col-span-11 md:col-span-7">
+                        <input class="!w-full" type="text" pInputText name="ctacont" [(ngModel)]="cliente.registro.mdatos.ncontribuyente" [disabled]="!editable" required readonly />
+                    </div>
+                    <div class="col-span-1">
+                        <button pButton type="button" (click)="cliente.mostrarLovTipoContribuyente()" icon="pi pi-directions" class="p-button-rounded" *ngIf="editable"></button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="ftiporegimen" class="f-outputlabel">Tipo regimen</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <label class="f-outputtext">{{cliente.registro.mdatos.ntiporegimen}}</label>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1">
+                    <div class="col-span-5 md:col-span-4">
+                        <label for="obligadollevarcontab" class="f-outputtext">Obligado a llevar contabilidad</label>
+                    </div>
+                    <div class="col-span-7 md:col-span-2">
+                        <p-checkbox size="large" name="obligadollevarcontab" [(ngModel)]="cliente.registro.mdatos.obligadollevarcontab" [binary]="true" [disabled]="true"></p-checkbox>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1">
+                    <div class="col-span-5 md:col-span-4">
+                        <label for="escontribuyenteespecial" class="f-outputtext">Es contribuyente especial?</label>
+                    </div>
+                    <div class="col-span-7 md:col-span-2">
+                        <p-checkbox size="large" name="escontribuyenteespecial" [(ngModel)]="cliente.registro.mdatos.escontribuyenteespecial" [binary]="true" [disabled]="true"></p-checkbox>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1">
+                    <div class="col-span-5 md:col-span-4">
+                        <label for="esagenteretencion" class="f-outputlabel">Es agente de retención?</label>
+                    </div>
+                    <div class="col-span-7 md:col-span-2">
+                        <p-checkbox size="large" name="esagenteretencion" [(ngModel)]="cliente.registro.esagenteretencion" [binary]="true" [disabled]="!editable"></p-checkbox>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-span-12">
+                <app-persona-direccion [personadetalle]="detalle"></app-persona-direccion>
+            </div>
+
+            <div class="col-span-12 mt-3">
+                <div class="title_separator_bg">
+                    <i class="material-icons">label_outline</i>
+                    <span>Contabilidad</span>
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="ccuentacxc" class="f-outputlabel">Cuenta por cobrar</label>
+                </div>
+                <div class="col-span-3 md:col-span-2">
+                    <input class="!w-full" name="ccuentacxc" type="text" pInputText [(ngModel)]="cliente.registro.ccuentacxc" [readOnly]="true" />
+                </div>
+                <div class="col-span-7 md:col-span-4">
+                    <input class="!w-full" name="ncuentacxc" type="text" pInputText [(ngModel)]="cliente.registro.mdatos.ncuentacxc" [readOnly]="true" />
+                </div>
+                <div class="col-span-2 text-right">
+                    <button pButton type="button" name="lovctacxc" (click)="cliente.mostrarLovCxc()" icon="pi pi-directions" class="p-button-rounded" [disabled]="!editable"></button>
+                    <button pButton type="button" name="trashctacxc" (click)="cliente.encerarCxc()" icon="pi pi-trash" class="p-button-rounded ml-1" [disabled]="!editable"></button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1" *ngIf="!detalle.registro.esnuevo">
+                <div class="col-span-12">
+                    <div class="title_separator_bg">
+                        <i class="material-icons">label_outline</i>
+                        <span>Datos de registro como cliente</span>
+                    </div>
+                    <hr />
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="fingresoprov" class="f-outputlabel">Fecha Ingreso</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-4">{{cliente.registro.fingreso| date:'yyyy-MM-dd HH:mm:ss'}}</div>
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="cusuarioingprov" class="f-outputlabel">Usuario ingreso</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-4">
+                        <label class="f-outputtext">{{cliente.registro.cusuarioing}}</label>
+                    </div>
+                </div>
+
+                <div class="col-span-12">
+                    <div class="title_separator_bg">
+                        <i class="material-icons">label_outline</i>
+                        <span>Datos de registro persona</span>
+                    </div>
+                    <hr />
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="fingreso" class="f-outputlabel">Fecha Ingreso</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-4">
+                        {{detalle.registro.fingreso| date:'yyyy-MM-dd HH:mm:ss'}}
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="cusuarioing" class="f-outputlabel">Usuario ingreso</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-4">
+                        <label class="f-outputtext">{{detalle.registro.cusuarioing}}</label>
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="csucursaling" class="f-outputlabel">Sucursal</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-3">
+                        <label class="f-outputtext">{{detalle.registro.csucursaling}}</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-6">
+                        <label class="f-outputtext">{{detalle.registro.mdatos.nsucursal}}</label>
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="cagenciaing" class="f-outputlabel">Agencia</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-3">
+                        <label class="f-outputtext">{{detalle.registro.cagenciaing}}</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-6">
+                        <label class="f-outputtext">{{detalle.registro.mdatos.nagencia}}</label>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </form>
+</div>

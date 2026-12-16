@@ -1,0 +1,12 @@
+<div class="m-2">
+    @for(item of msgs; track item.id){
+    <p-message [severity]="item.severity" [text]="item.summary" closable></p-message>
+    }
+</div>
+<p-toast [life]="3000"></p-toast>
+
+<p-dialog appendTo="body" header="Mensaje" [(visible)]="muestraAlerta.mostrarmsg" [style]="{width: '300px'}">
+    <div class="grid">
+        <div class="col-span-12">{{muestraAlerta.msg}}</div>
+    </div>
+</p-dialog>

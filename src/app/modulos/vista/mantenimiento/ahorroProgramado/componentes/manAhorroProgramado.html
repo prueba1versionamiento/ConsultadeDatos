@@ -1,0 +1,75 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="true"></acciones-cabecera>
+    </div>
+
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+        <app-lov-oper-vista (eventoOperVista)="fijarLovOperacionVistaSelec($event)" [componentePadre]="componentehijo" [buscarporcuenta]="false" class="col-span-12 my-4"></app-lov-oper-vista>
+    </form>
+</div>
+
+<div class="f-datacontent grid grid-cols-12">
+    <div class="col-span-12">
+        <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px">
+            <ng-template pTemplate="caption">
+                <div class="text-lg font-bold">Ahorros programados</div>
+                <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+            </ng-template>
+            <ng-template pTemplate="header">
+                <tr>
+                    <th width="80">Cuenta Ahorro Programado</th>
+                    <th width="80">Fecha Apertura</th>
+                    <th width="80" class="text-right">Monto Pactado</th>
+                    <th width="80">Meses Pactados</th>
+                    <th width="80">Fecha Vencimiento</th>
+                    <th width="80">Cuenta Débito</th>
+                    <th width="80">Acciones</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-reg>
+                <tr>
+                    <td width="80">{{reg.pk}}</td>
+                    <td width="80">{{ integerToDate(reg.fapertura) | date: 'yyyy-MM-dd' }}</td>
+                    <td width="80" class="text-right">{{ reg.montopactado | number:'1.2-2'}}</td>
+                    <td width="80">{{ reg.mesespactados }}</td>
+                    <td width="80">{{ integerToDate(reg.fvencimeinto) | date: 'yyyy-MM-dd' }}</td>
+                    <td width="80">{{reg.coperaciondebitoopagao}}</td>
+                    <td width="100">
+                        <div class="f-table-actions">
+                            <acciones-reg [componente]="componentehijo" [reg]="reg" [mostrarEditar]="true"></acciones-reg>
+                        </div>
+                    </td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="summary">
+            </ng-template>
+        </p-table>
+    </div>
+</div>
+
+<p-dialog appendTo="body" header="Forma de pago" [(visible)]="mostrarDialogoGenerico" [style]="{width: '500px'}" [modal]="true" position="center">
+    <div class="col-span-12">
+        <app-alert-dialog></app-alert-dialog>
+    </div>
+    <form #formDialogoProv="ngForm" autocomplete="off">
+        <div class="f-dialogo">
+            <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="operacionvista" class="f-outputlabel required">Cuenta vista</label>
+                    </div>
+                    <div class="col-span-10 md:col-span-8">
+                        <input class="!w-full" type="text" pInputText name="operacionvista" required [(ngModel)]="registro.coperaciondebitoopagao" [readOnly]="true" />
+                    </div>
+                    <div class="col-span-2 md:col-span-1">
+                        <button pButton type="button" name="lovoperacionvista" (click)="showOperacionesVista()" icon="pi pi-directions" class="p-button-rounded f-float-right" autofoco></button>
+                    </div>
+                </div>
+            </div>
+
+            <footer>
+                <acciones-dialogo [formAcciones]="formDialogoProv" [componente]="componentehijo"></acciones-dialogo>
+            </footer>
+        </div>
+    </form>
+</p-dialog>

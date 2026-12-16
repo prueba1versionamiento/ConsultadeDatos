@@ -1,0 +1,69 @@
+<div class="f-contenedor-transaccion">
+
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+	<form #formFiltros="ngForm" class="f-filtros border border-1">
+		<app-lov-empleado-cargo (eventoCargo)="fijarLovCargoEmpleadoSelec($event)" [esCargoActivo]="true"></app-lov-empleado-cargo>
+	</form>
+
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Información</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="100" class="!text-left">Fecha inicio cargo</th>
+						<th width="100" class="!text-left">Area</th>
+						<th width="100" class="!text-left">Nivel</th>
+						<th width="100" class="!text-left">Acciones</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td width="100" class="!text-left">{{ integerToFormatoFechaISO(reg.finiciocargo)}}</td>
+						<td width="100" class="!text-left">{{reg.mdatos.nombrecargo}}</td>
+						<td width="100" class="!text-left">{{reg.mdatos.nombrenivel}}</td>
+
+						<td width="100">
+							<div class="f-table-actions">
+								<acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+
+</div>
+
+<p-dialog appendTo="body" header="Nivel" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" styleClass="w-[70%] md:w-[35%]">
+	<form #formDialogoProv="ngForm" autocomplete="off">
+		<div class="f-dialogo" style="max-width: 750px">
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				@for(item of msgs; track item.id){
+				<p-message [severity]="item.severity" [text]="item.summary" closable class="mb-2"></p-message>
+				}
+			</div>
+			<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="ccatalogo" class="f-outputlabel required">Tipo de nivel</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<p-select class="w-full" appendTo="body" id="ccatalogo" name="ccatalogo" [options]="lnivel" (onChange)="cambiarTipoVinculacion($event)" [(ngModel)]="registro.cdetallenivel"
+							required [disabled]="!editable" [filter]="true" filterBy="label"></p-select>
+					</div>
+				</div>
+			</div>
+			<footer>
+				<acciones-dialogo [formAcciones]="formDialogoProv" [componente]="componentehijo"></acciones-dialogo>
+			</footer>
+		</div>
+	</form>
+</p-dialog>

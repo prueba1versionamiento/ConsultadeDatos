@@ -1,0 +1,90 @@
+<div class="grid grid-cols-12 gap-1" *ngIf="mostrardatos">
+    <div class="col-span-12 md:col-span-2">
+        <p-floatlabel class="md-inputfield md-inputfield-fill">
+            <input class="!w-full" name="fcopercar" type="text" pInputText [(ngModel)]="mcampos.coperacioncartera" (keyup.enter)="consultarDatosOperacionCartera()" required autofoco
+                [disabled]="!buscarporcuenta || isDisableCoperacion" />
+            <label for="fcopercar">Operación cartera</label>
+        </p-floatlabel>
+    </div>
+    <div class="col-span-12 md:col-span-1">
+        <p-floatlabel class="md-inputfield md-inputfield-fill">
+            <input class="!w-full" type="text" pInputText name="fmoncar" [(ngModel)]="mcampos.cmoneda" disabled />
+            <label for="fmoncar">Moneda</label>
+        </p-floatlabel>
+    </div>
+    <div class="col-span-12 md:col-span-2 flex items-start gap-2">
+        <p-floatlabel class="md-inputfield md-inputfield-fill flex-1">
+            <input class="!w-full" type="text" pInputText name="fidenticar" [(ngModel)]="mcampos.identificacion" disabled />
+            <label for="fidenticar">Identificación</label>
+        </p-floatlabel>
+        <button pButton type="button" id="lovoperacioncar" name="lovoperacion" (click)="mostrarLovOperacionCartera()" icon="pi pi-search" *ngIf="!isDisableCoperacion"></button>
+    </div>
+    <div class="col-span-12 md:col-span-1">
+        <p-floatlabel class="md-inputfield md-inputfield-fill">
+            <input class="!w-full" type="text" pInputText name="fcodcar" [(ngModel)]="mcampos.cpersona" disabled />
+            <label for="fcodcar">Código</label>
+        </p-floatlabel>
+    </div>
+    <div class="col-span-12 md:col-span-6">
+        <p-floatlabel class="md-inputfield md-inputfield-fill">
+            <input class="!w-full" type="text" pInputText name="fnomcar" [(ngModel)]="mcampos.npersona" disabled />
+            <label for="fnomcar">Cliente</label>
+        </p-floatlabel>
+    </div>
+
+    <div class="col-span-12">
+    </div>
+</div>
+
+<app-lov-personas (eventoCliente)="fijarLovPersonasSelec($event)"></app-lov-personas>
+<p-dialog appendTo="body" header="Lista Operaciones" [(visible)]="displayLov" [style]="{width: '900px'}" [draggable]="false" position="top" (onShow)="activarfocus()">
+    <div class="f-datacontent">
+        <div class="col-span-12" style="max-height: 250px;">
+            <p-table [value]="lregistros" [scrollable]="true" selectionMode="single" (onRowSelect)="seleccionaRegistro($event)" dataKey="coperacion" scrollHeight="475px">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Operaciones de Cartera</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="120" class="!text-left">Número Operación</th>
+                        <th width="70" class="!text-left">Moneda</th>
+                        <th width="70" class="!text-left">Estado</th>
+                        <th class="!text-left">Producto</th>
+                        <th class="!text-left">Tipo de producto</th>
+                        <th width="80" class="!text-right">Monto</th>
+                        @if(this.mostrarestadocustodio) {
+                        <th width="200" class="!text-left">Estado custodio</th>
+                        }
+                        <th width="90" class="!text-left">Fecha Cancelación</th>
+
+                    </tr>
+                    <tr>
+                        <th width="120"><input class="!w-full" type="text" pInputText name="fpk" placeholder="Filtro" [(ngModel)]="mfiltros.pk" [autofocus]="activefocus" entero maxlength="15" />
+                        </th>
+                        <th width="70"></th>
+                        <th width="70"></th>
+                        <th></th>
+                        <th></th>
+                        <th width="80"></th>
+                        <th width="90"></th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr [pSelectableRow]="reg">
+                        <td width="120" class="!text-left">{{reg.coperacion}}</td>
+                        <td width="70" class="!text-left">{{reg.nmoneda}}</td>
+                        <td width="70" class="!text-left">{{reg.cestatus}}</td>
+                        <td class="!text-left">{{reg.nproducto}}</td>
+                        <td class="!text-left">{{reg.ntipoproducto}}</td>
+                        <td width="80" class="!text-right">{{reg.montooriginal | number:'1.2-2'}}</td>
+                        @if(this.mostrarestadocustodio) {
+                        <td width="200" class="!text-left">{{reg.estadocustodio}}</td>
+                        }
+                        <td width="90" class="!text-left">{{integerToFormatoFechaISO(reg.fcan)}}</td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</p-dialog>

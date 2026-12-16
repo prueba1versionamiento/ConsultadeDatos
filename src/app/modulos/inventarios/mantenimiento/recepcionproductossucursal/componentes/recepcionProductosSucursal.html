@@ -1,0 +1,68 @@
+<div class="f-contenedor-transaccion grid">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+    </div>
+
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 mb-1 border border-1 justify-center">
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-10">
+            <div class="col-span-12 md:col-span-2">
+                <label for="fcusuario" class="f-outputlabel">Transferencia</label>
+            </div>
+            <div class="col-span-2 md:col-span-2">
+                <input class="!w-full" id="fcusuario" name="fcusuario" type="text" pInputText [(ngModel)]="mcampos.nombreSucursalOrigen" [readOnly]="true" />
+            </div>
+            <div class="col-span-9 md:col-span-4">
+                <input class="!w-full" type="text" pInputText name="fnpersona" [(ngModel)]="mcampos.nombreAgenciaOrigen" [readOnly]="true" />
+            </div>
+            <div class="col-span-1 md:col-span-1">
+                <button pButton type="button" id="lovusuario" name="lovusuario" (click)="mostrarLovInventarioTransferencia()" icon="pi pi-directions" class="p-button-rounded" autofoco></button>
+            </div>
+            <app-lov-producto-transferencia (eventoCliente)="fijarLovInventarioTransferenciaSelec($event)"> </app-lov-producto-transferencia>
+        </div>
+        <!-- <div class="col-span-1 text-center">
+            <app-jasper *ngIf="!mostrargrabar" [componente]="componentehijo" [formulario]="formFiltros" [mostrarVisorDialogo]="true" [mostrarexcel]="false" metododescargar="descargarReporte">
+            </app-jasper>
+        </div> -->
+    </form>
+
+    <div class="f-datacontent grid grid-cols-12 gap-1">
+        <div class="col-span-12 md:col-span-10 md:col-start-2">
+            <p-table [value]="lregistros" [scrollable]="true" scrollHeight="500px">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Productos de Invenario que se receptan.</div>
+                </ng-template>
+
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="80" class="!text-left">Código</th>
+                        <th class="!text-left">Nombre Producto</th>
+                        <th width="120" class="!text-right">Precio unitario</th>
+                        <th width="80" class="!text-right">Cantidad</th>
+                        <th width="80" class="!text-right">Total</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td width="80" class="!text-left">{{reg.pk.coperacion}}</td>
+                        <td class="!text-left">{{reg.mdatos.nproducto}}</td>
+                        <td width="120" class="!text-right">{{reg.costounitario | number:'1.7-7'}}</td>
+                        <td width="80" class="!text-right">{{reg.cantidad}}</td>
+                        <td width="80" class="!text-right">{{reg.costototal | number:'1.2-2'}}</td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="footer">
+                    <tr>
+                        <td colspan="4" class="!text-right">Total: </td>
+                        <td class="!text-right">
+                            <p-inputgroup>
+                                <label for="pk" class="f-outputtext">{{ lregistros.length }}</label>
+                            </p-inputgroup>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="summary">
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>

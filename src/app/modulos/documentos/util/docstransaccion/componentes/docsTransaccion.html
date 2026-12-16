@@ -1,0 +1,122 @@
+@if(!mostrarDocsProceso){
+<div class="f-contenedor-transaccion">
+    <div class="col-span-12">
+        <p-dataView [value]="lregistros" [rows]="5" [emptyMessage]=mensajeNotFoundResults>
+            <p-header>Lista de Documentos</p-header>
+            <ng-template #list let-items>
+                <div class="grid grid-cols-12 gap-1 my-1" *ngFor="let item of items">
+                    <div class="grid grid-cols-12 col-span-9 gap-1">
+                        <div class="grid grid-cols-12 col-span-8 gap-1">
+                            <div class="grid grid-cols-12 col-span-12 gap-1">
+                                <div class="col-span-4">
+                                    <label class="p-outputlabel f-bold">Tipo de documento</label>
+                                </div>
+                                <div class="col-span-8">
+                                    <label class="p-outputtext f-bold">{{item?.mdatos?.ntipodocumento}}</label>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-12 col-span-12 gap-1">
+                                <div class="col-span-4">
+                                    <label class="p-outputlabel f-bold">Modelo de documento</label>
+                                </div>
+                                <div class="col-span-8">
+                                    <label class="p-outputtext">{{item?.mdatos?.nmodelo}}</label>
+                                </div>
+                            </div>
+
+                            @if(esRequerido){
+                            <div class="grid grid-cols-12 col-span-12 gap-1">
+                                <div class="col-span-4">
+                                    <label class="p-outputlabel f-bold">Archivo Requerido</label>
+                                </div>
+                                <div class="col-span-8">
+                                    <p-checkbox size="large" [(ngModel)]="item.esobligatorio" [binary]="true" [disabled]="true"></p-checkbox>
+                                </div>
+                            </div>
+                            }
+
+                            @if(item.requiereverificacion){
+                            <div class="grid grid-cols-12 col-span-12 gap-1">
+                                <div class="col-span-4">
+                                    <label class="p-outputlabel f-bold">Requiere verificación</label>
+                                </div>
+                                <div class="col-span-8">
+                                    <p-checkbox size="large" [(ngModel)]="item.requiereverificacion" [binary]="true" [disabled]="true"></p-checkbox>
+                                </div>
+                            </div>
+                            }
+                        </div>
+                        <div class="grid grid-cols-12 col-span-4 gap-1">
+                            @if(item.requiereverificacion){
+                            <div class="grid grid-cols-12 col-span-12 gap-1">
+                                <div class="col-span-10">
+                                    <label class="p-outputlabel">Verificar</label>
+                                </div>
+                                <div class="col-span-2">
+                                    <p-checkbox size="large" [(ngModel)]="item.estaverificado" [binary]="true" [disabled]="false"></p-checkbox>
+                                </div>
+                            </div>
+                            }
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-12 col-span-3 gap-1">
+                        <div class="col-span-12 f-float-right text-right">
+                            @if((componenteprincipal.docdown || mostrarDescargar) && presentarBotonVisor(item)){
+                            <i class="material-icons cursor-pointer" (click)="descargarDocumento(item)" style="margin-left: 15px;">cloud_download</i>
+                            }
+                            @if((componenteprincipal.docview || mostrarVer) && presentarBotonVisor(item)){
+                            <i class="material-icons cursor-pointer" (click)="visualizarDocumento(item)" style="margin-left: 15px;">remove_red_eye</i>
+                            }
+                        </div>
+
+                        @if(!generarReporte && (mostrarOcultarBotonPorLista ? !mostrarOcultarBotonSubirParam(item) : (componenteprincipal.docup || mostrarSubir))){
+                        <div class="col-span-12 flex flex-col text-right">
+                            <p-fileUpload [chooseLabel]="nombreArchivoGeneral || 'Subir Archivo'" [chooseIcon]="!estaVacio(nombreArchivoGeneral) ? 'pi pi-check' : 'pi pi-upload'" [auto]="true"
+                                name="fotos[]" mode="basic" (onSelect)="listenerUpload($event, item)" class="upload-hidden" accept="image/*, application/pdf, .doc, .docx, .xls, xslx" [uploadLabel]=""
+                                [maxFileSize]="sizeFileCustom != null ? sizeFileCustom : 1000000">
+                            </p-fileUpload>
+                        </div>
+                        }@else if(!presentarBotonVisor(item) && componenteprincipal.docup){
+                        @if(mod === 7 && tran === 655){
+                        <div class="grid grid-cols-12 col-span-12 gap-1 text-right">
+                            <div class="col-span-9 text-right">
+                                <label class="f-outputlabel">{{labelReporte}}</label>
+                            </div>
+                            <div class="col-span-3 text-center">
+                                <button pButton type="submit" name="generarReporte" icon="f-pdf" class="f-btn mr-2" (click)="crearReporteDigital(item)" [disabled]="disabledButtonPDF">
+                                </button>
+                            </div>
+                        </div>
+                        }@else{
+                        <div class="grid grid-cols-12 col-span-12 gap-1 text-right">
+                            <div class="col-span-9 text-right">
+                                <label class="f-outputlabel">{{labelReporte}}</label>
+                            </div>
+                            <div class="col-span-3 text-center">
+                                <button pButton type="submit" name="generarReporte" icon="f-pdf" class="f-btn mr-2" (click)="crearReporte()" [disabled]="disabledButtonPDF">
+                                </button>
+                            </div>
+                        </div>
+                        }
+                        }
+                    </div>
+                </div>
+            </ng-template>
+        </p-dataView>
+    </div>
+</div>
+}
+
+<p-dialog header="Visor" [(visible)]="mostrarDialogoVisor" styleClass="f-dialog-viewer" [style]="{width: '100%', height: '100%'}" position="top" [maximizable]="true">
+    <div class="f-datacontent grid grid-cols-12 gap-1">
+        <div class="col-span-12">
+            <i class="pi pi-replay cursor-pointer" style="margin-right: 3px;" (click)="previous()"></i>
+            <i class="pi pi-refresh" style="margin-right: 3px;" (click)="next()"></i>
+        </div>
+        <div class="col-span-12">
+            <pdf-viewer [src]="pdfSrc" [page]="page" [rotation]="rotacion" [original-size]="true" [show-all]="true" [render-text]="true" style="width: 100%; height: 80vh;">
+            </pdf-viewer>
+        </div>
+    </div>
+</p-dialog>

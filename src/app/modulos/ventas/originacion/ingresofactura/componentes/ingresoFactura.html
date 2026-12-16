@@ -1,0 +1,110 @@
+<form #formFiltros="ngForm" class="f-filtros grid border border-1" *ngIf="!estaVacio(componentehijo.mcampos.nproveedor)">
+    <div class="grid grid-cols-12 gap-1 my-4">
+        <div class="col-span-12 md:col-span-1">
+            <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" name="pk_coperacion" type="text" pInputText [(ngModel)]="mcampos.ccomprobante" disabled />
+                <label>Código</label></p-floatlabel>
+        </div>
+
+        <div class="col-span-12 md:col-span-2">
+            <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" name="numcomprobante" type="text" pInputText [(ngModel)]="mcampos.numcomprobante" disabled />
+                <label>No comprobante</label></p-floatlabel>
+        </div>
+
+        <div class="col-span-12 md:col-span-6">
+            <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" class="!w-full" type="text" pInputText name="nproveedor" [(ngModel)]="mcampos.nproveedor" disabled />
+                <label>Proveedor</label></p-floatlabel>
+        </div>
+
+        <div class="col-span-12 md:col-span-3">
+            <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" name="ntipocomprobante" type="text" pInputText [(ngModel)]="mcampos.ntipocomprobante" disabled />
+                <label>Tipo de comprobante</label></p-floatlabel>
+        </div>
+    </div>
+</form>
+
+<form #formDatos="ngForm" class="grid border border-1">
+    <app-persona-natural></app-persona-natural>
+    <app-persona-detalle></app-persona-detalle>
+    <app-persona-cliente></app-persona-cliente>
+
+    <app-informacion-general-cliente [personaDetalle]="personaDetalle" [personaCliente]="personaCliente" [comprobante]="comprobante"
+        [ingresofactura]="componentehijo"></app-informacion-general-cliente>
+
+    <app-comprobante [ingresoventa]="componentehijo"></app-comprobante>
+</form>
+
+
+<div class="col-span-12 mt-5">
+    <p-tabView styleClass="f-tabview">
+        <p-tabPanel header="Detalle del Comprobante">
+            <div class="col-span-12">
+                <app-comprobante-detalle [ingresoventa]="componentehijo"></app-comprobante-detalle>
+            </div>
+
+            <div class="grid grid-cols-12 gap-1 my-4">
+                <div class="col-span-12 md:col-span-7">
+                    <p-tabView>
+                        <p-tabPanel header="Formas de Pago">
+                            <div class="col-span-12">
+                                <app-fact-forma-pago [ingresoventa]="componentehijo"></app-fact-forma-pago>
+                            </div>
+                        </p-tabPanel>
+                    </p-tabView>
+                    <p-tabView>
+                        <p-tabPanel header="Comprobante de retención">
+                            <app-retencion></app-retencion>
+                            <app-retencion-consolidado [ingresoventa]="componentehijo"></app-retencion-consolidado>
+                            <app-retencion-detalle [ingresoventa]="componentehijo"></app-retencion-detalle>
+                        </p-tabPanel>
+                    </p-tabView>
+                </div>
+
+                <div class="mt-6">
+                    <p-divider layout="vertical" styleClass="hidden md:flex"></p-divider>
+                </div>
+
+                <div class="col-span-12 md:col-span-4">
+                    <p-tabView>
+                        <p-tabPanel header="Totales">
+                            <p-dataView #dv [value]="detalle.ltotalimpuestos" layout="grid" emptyMessage="">
+                                <ng-template #grid let-detalle>
+                                    <div class="grid grid-cols-12 gap-1 mb-2" *ngFor="let reg of detalle">
+                                        <div class="col-span-4 text-right font-bold">
+                                            {{reg.nombre}}
+                                        </div>
+                                        <div class="col-span-3 text-right">
+                                            {{reg.valorpresentacion | number:'1.2-2'}}
+                                        </div>
+                                    </div>
+                                </ng-template>
+                            </p-dataView>
+
+                            <div class="col-span-12">
+                                <p-divider></p-divider>
+                            </div>
+
+                            <div class="grid grid-cols-12 gap-1 mb-1">
+                                <div class="col-span-4 text-right font-bold">
+                                    TOTAL A COBRAR
+                                </div>
+                                <div class="col-span-3 text-right font-bold">
+                                    {{comprobante.registro.totalacobrar | number:'1.2-2'}}
+                                </div>
+                            </div>
+                        </p-tabPanel>
+                    </p-tabView>
+                </div>
+            </div>
+        </p-tabPanel>
+
+        <p-tabPanel header="Contabilidad" [disabled]="!['CON','PAG','ABN'].includes(comprobante.registro.cestatus)">
+            <div class="col-span-12 mb-6">
+                <app-movimientos-contables [ingresoventa]="componentehijo"></app-movimientos-contables>
+            </div>
+        </p-tabPanel>
+
+        <p-tabPanel header="Comprobante Electrónico" [disabled]="!['CON','PAG','ABN'].includes(comprobante.registro.cestatus)">
+            <app-comp-electronico [ingresoventa]="componentehijo"></app-comp-electronico>
+        </p-tabPanel>
+    </p-tabView>
+</div>

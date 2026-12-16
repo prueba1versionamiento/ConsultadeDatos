@@ -1,0 +1,91 @@
+<div class="f-contenedor-transaccion">
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12">
+            @for(item of msgserror; track item.id){
+            <p-message [severity]="item.severity" [text]="item.summary" closable class="mb-2"></p-message>
+            }
+        </div>
+    </div>
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+    </div>
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div class="col-span-12 md:col-span-1">
+                <label for="fdesde" class="f-outputlabel required">Desde</label>
+            </div>
+            <div class="col-span-12 md:col-span-2">
+                <p-datepicker id="fdesde" name="fdesde" [(ngModel)]="mcampos.fdesde" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual"
+                    [dateFormat]="formatofecha" required></p-datepicker>
+            </div>
+            <div class="col-span-12 md:col-span-1">
+                <label for="fhasta" class="f-outputlabel required">Hasta</label>
+            </div>
+            <div class="col-span-12 md:col-span-2">
+                <p-datepicker id="fhasta" name="fhasta" [(ngModel)]="mcampos.fhasta" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual"
+                    [dateFormat]="formatofecha" required [minDate]="mcampos.fdesde"></p-datepicker>
+            </div>
+            <div class="col-span-12 md:col-span-1">
+                <label for="tipo" class="f-outputlabel required">Tipo</label>
+            </div>
+            <div class="col-span-12 md:col-span-4">
+                <p-select class="w-full" appendTo="body" name="tipo" [options]="ltipos" [(ngModel)]="registro.ctipo" required></p-select>
+            </div>
+        </div>
+    </form>
+    <div *ngIf="mostrarDialogoReporte == true" class="col-span-12 md:col-span-8 shadow">
+        <app-jasper #precancelacion [componente]="componentehijo" [mostrarexcel]="true" metododescargar="descargarReporte"></app-jasper>
+    </div>
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="col-span-12">
+            <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold"></div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="100" class="!text-left">Identificacion</th>
+                        <th width="150" class="!text-center">Nombre</th>
+                        <th width="50" class="!text-left">Coperación</th>
+                        <th width="80" class="!text-center">Tipo gestion</th>
+                        <th width="100" class="!text-center">Compromiso de pago</th>
+                        <th width="50" class="!text-center">Ejecutivo usuario</th>
+                        <th width="150" class="!text-center">Ejecutivo nombre</th>
+                        <th width="50" class="!text-center">Sucursal</th>
+                        <th width="100" class="!text-left">Modo pago</th>
+                        <th width="150" class="!text-center">Fecha pago</th>
+                        <th width="50" class="!text-center">Monto acordado</th>
+                        <th width="50" class="!text-right">Cuota vencimiento</th>
+                        <th width="100" class="!text-center">Direccion</th>
+                        <th width="100" class="!text-center">Comentario</th>
+                        <th width="100" class="!text-center">Contacto</th>
+                    </tr>
+
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td class="!text-left">{{reg.identificacion}}</td>
+                        <td class="!text-left">{{reg.nombre_socio}}</td>
+                        <td class="!text-left">{{reg.coperacion}}</td>
+                        <td class="!text-left">{{reg.gestion_nombre}}</td>
+                        <td class="!text-left">{{reg.compromiso_pago}}</td>
+                        <td class="!text-center">{{reg.cpersona_ejecutivo}}</td>
+                        <td class="!text-left">{{reg.nombre_ejecutivo}}</td>
+                        <td class="!text-left">{{reg.sucursal_nombre}}</td>
+                        <td class="!text-left">{{reg.modo_pago_nombre}}</td>
+                        <td class="!text-center">{{integerToFormatoFechaISO(reg.fecha_pago)}} </td>
+                        <td class="!text-right">{{reg.monto_acordado | number:'1.2-2'}}</td>
+                        <td class="!text-right">{{reg.cuota_vencimiento}} </td>
+                        <td class="!text-left">{{reg.direccion_titular}}</td>
+                        <td class="!text-left">{{reg.comentario}}</td>
+                        <td class="!text-left">{{reg.contacto}}</td>
+
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+
+</div>

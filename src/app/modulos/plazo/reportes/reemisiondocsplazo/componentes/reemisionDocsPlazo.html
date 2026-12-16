@@ -1,0 +1,92 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+    </div>
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 border border-1">
+        <div class="col-span-12 md:col-span-11">
+            <app-lov-oper-plazo (eventoOperPlazo)="fijarLovOperacionPlazoSelec($event)" [componentePadre]="componentehijo" [digdocumentos]="true"></app-lov-oper-plazo>
+        </div>
+
+    </form>
+
+    @if(existePlazo) {
+    <div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1">
+
+        <div class="col-span-6">
+            <app-docs-tramites #tablapagos metododescargar="descargarNuevoReporteTablaPagos" [cdocumentotarea]="cdocumentotareaTablaP" [coperacion]="mcampos.coperacion"
+                [componenteprincipal]="componentehijo" [labelReporte]="'Tabla de pagos'" *ngIf="mcampos.coperacion" [esplazo]="esplazo" [reemision]="reemision"
+                [validacionAdional]="mcampos.firmadigital" [porcentajeCompresion]="porcentajeCompresion"></app-docs-tramites>
+        </div>
+
+        <div class="col-span-6" *ngIf="controlEspecies">
+            <app-docs-tramites #certdeposito metododescargarJasper="descargarNuevoReporteCertificado" [cdocumentotarea]="cdocumentotareaPoliza" [coperacion]="mcampos.coperacion"
+                [componenteprincipal]="componentehijo" [labelReporte]="'Certificado de depósito'" *ngIf="mcampos.coperacion" (genReporte)="validarLicitudFondos($event)" [esplazo]="esplazo"
+                [reemision]="reemision" [validacionAdional]="mcampos.firmadigital" [firma]="false" [porcentajeCompresion]="porcentajeCompresion"></app-docs-tramites>
+        </div>
+
+        <div class="col-span-6" *ngIf="mostrarLicitudFondos">
+            <app-docs-tramites #licitudComponente metododescargar="descargarNuevoReporteLicitudFondos" [cdocumentotarea]="cdocumentotareaLicitud" [coperacion]="mcampos.coperacion"
+                [componenteprincipal]="componentehijo" [labelReporte]="'Licitud de fondos'" *ngIf="mcampos.coperacion" (genReporte)="validarLicitudFondos($event)" [esplazo]="esplazo"
+                [reemision]="reemision" [validacionAdional]="mcampos.firmadigital" [porcentajeCompresion]="porcentajeCompresion"></app-docs-tramites>
+        </div>
+
+        <div class="col-span-6">
+            <app-docs-tramites #ordenPagoComponente metododescargarJasper="descargarNuevoOrdenPago" [cdocumentotarea]="cdocumentotareaOrdenPago" [coperacion]="mcampos.coperacion"
+                [componenteprincipal]="componentehijo" [labelReporte]="'Orden Pago'" [firma]="false" *ngIf="mcampos.coperacion" (genReporte)="validarLicitudFondos($event)" [esplazo]="esplazo"
+                [reemision]="reemision" [validacionAdional]="mcampos.firmadigital" [porcentajeCompresion]="porcentajeCompresion"></app-docs-tramites>
+        </div>
+
+        <div class="col-span-6">
+            <app-docs-tramites #especieFiscal metododescargar="descargarNuevoReporteEspecie" [cdocumentotarea]="cdocumentotareaEspecie" [coperacion]="mcampos.coperacion"
+                [componenteprincipal]="componentehijo" [labelReporte]="'Especie'" *ngIf="mcampos.coperacion" (genReporte)="validarLicitudFondos($event)" [esplazo]="esplazo" [reemision]="reemision"
+                [validacionAdional]="mcampos.firmadigital" [porcentajeCompresion]="porcentajeCompresion"></app-docs-tramites>
+        </div>
+
+        <div class="col-span-6">
+            <app-docs-tramites #reporteCRS metododescargar="descargarNuevoReporteCRS" [cdocumentotarea]="cdocumentotareaCRS" [coperacion]="mcampos.coperacion" [componenteprincipal]="componentehijo"
+                [labelReporte]="'Documento CRS'" *ngIf="mcampos.coperacion" [esplazo]="esplazo" [reemision]="reemision" [validacionAdional]="mcampos.firmadigital"
+                [porcentajeCompresion]="porcentajeCompresion"></app-docs-tramites>
+        </div>
+
+        <div class="col-span-6" *ngIf="tieneboletos">
+            <app-docs-tramites #boletosComponente metododescargarJasper="descargarNuevoReporteBoletos" [cdocumentotarea]="cdocumentotareaBoleto" [coperacion]="mcampos.coperacion"
+                [componenteprincipal]="componentehijo" [labelReporte]="'Cupón Boleto'" [firma]="false" *ngIf="mcampos.coperacion" [esplazo]="esplazo" [reemision]="reemision"
+                [validacionAdional]="mcampos.firmadigital" [porcentajeCompresion]="porcentajeCompresion"></app-docs-tramites>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-6 gap-1" *ngIf="controlSolicitudPerdida">
+            <div class="col-span-12 md:col-span-3">
+                <label class="f-outputlabel">Solicitud Perdida</label>
+            </div>
+            <div class="col-span-12 md:col-span-8">
+                <app-jasper #lavado [componente]="componentehijo" [mostrarexcel]="false" metododescargar="generarSolicitudPerdida">
+                </app-jasper>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-6 gap-1" *ngIf="operacionTienePremio">
+            <div class="col-span-12 md:col-span-3">
+                <label class="f-outputlabel">PREMIO</label>
+            </div>
+            <div class="col-span-12 md:col-span-8">
+                <app-jasper #lavado [componente]="componentehijo" [mostrarexcel]="false" metododescargar="descargarReportePremio">
+                </app-jasper>
+            </div>
+        </div>
+        <div class="grid grid-cols-12 col-span-6 gap-1" *ngIf="tieneboletos">
+            <div class="col-span-12 md:col-span-3">
+                <label for="activo" class="f-outputlabel">Transferencia Sorteo</label>
+            </div>
+            <div class="col-span-12 md:col-span-8">
+                <app-jasper #transferencia [componente]="componentehijo" [mostrarexcel]="false" [formulario]="formFiltros" metododescargar="descargarReporteTransferencia">
+                </app-jasper>
+            </div>
+        </div>
+
+    </div>
+    }
+
+</div>
+
+<app-lov-personas (eventoPostQuery)="fijarlovpersona($event)"></app-lov-personas>
+<app-validador-tramite-huella [componentePrincipal]="componentehijo"></app-validador-tramite-huella>

@@ -1,0 +1,17 @@
+<div class="f-contenedor-transaccion">
+    <form #formularioUsuario="ngForm" autocomplete="off">
+        <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+            <acciones-editar [formAcciones]="formularioUsuario" [componentes]="[componentehijo]" class="grid grid-cols-12 col-span-12 gap-1 mb-1"></acciones-editar>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-2">
+                    <label for="descripcion" class="f-outputlabel">Descripción Queja o Sugerencia</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <textarea variant="filled" class="!w-full" pTextarea name="descripcion" [(ngModel)]="registro.descripcion" required mayusculas maxlength="20000" rows="15"
+                        [disabled]="!editable"></textarea>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>

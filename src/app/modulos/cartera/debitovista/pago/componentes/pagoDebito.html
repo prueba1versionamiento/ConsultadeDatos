@@ -1,0 +1,104 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+		<div class="grid grid-cols-12 col-span-12 md:col-start-2 md:col-span-10">
+			<div class="col-span-12 mt-3">
+				<app-lov-oper-cartera (eventoOperCartera)="fijarLovOperacionCarteraSelec($event)" [componentePadre]="componentehijo">
+				</app-lov-oper-cartera>
+			</div>
+			<div class="col-span-12 mt-3">
+				<app-lov-oper-vista (eventoOperVista)="fijarLovOperacionVistaSelec($event)" [componentePadre]="componentehijo"></app-lov-oper-vista>
+			</div>
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+					<div class="col-span-12 md:col-span-5">
+						<label for="valor" class="f-outputlabel"> Valor adeudado:</label>
+					</div>
+					<div class="col-span-12 md:col-span-4">
+						<p-inputgroup>
+							<p-inputgroup-addon>
+								<i class="pi pi-dollar"></i>
+							</p-inputgroup-addon>
+							<input class="!w-full" id="valor" name="valor" type="text" pInputText [ngModel]="mcampos.valor" required numero [disabled]="true" />
+						</p-inputgroup>
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-3" *ngIf="esPagoPorRubro">
+					<div class="col-span-12 md:col-span-9">
+						<label for="valor" class="f-outputlabel required"> Incluye cuotas por vencer:</label>
+					</div>
+					<div class="col-span-12 md:col-span-3">
+						<p-checkbox size="large" name="cuotaencurso" (onChange)="consultaValoresVencidosPorRubro($event)" [(ngModel)]="mcampos.incluyepagoobligatorio" [binary]="true">
+						</p-checkbox>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-3" *ngIf="esPagoPorRubro">
+					<div class="col-span-12 md:col-span-9">
+						<label for="cuotaactual" class="f-outputlabel required"> Incluye cuota actual:</label>
+					</div>
+					<div class="col-span-12 md:col-span-3">
+						<p-checkbox size="large" name="cuotaactual" (onChange)="consultaValoresVencidosPorRubro($event)" [(ngModel)]="mcampos.incluyecuotaencurso" [binary]="true">
+						</p-checkbox>
+					</div>
+				</div>
+			</div>
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+					<div class="col-span-12 md:col-span-5">
+						<label for="valorpagar" class="f-outputlabel required"> Valor a pagar:</label>
+					</div>
+					<div class="col-span-12 md:col-span-4">
+						<p-inputgroup>
+							<p-inputgroup-addon>
+								<i class="pi pi-dollar"></i>
+							</p-inputgroup-addon>
+							<input class="!w-full" id="valorpagar" name="valorpagar" #valorpagar type="text" pInputText [(ngModel)]="rqMantenimiento.monto" required numero />
+						</p-inputgroup>
+					</div>
+				</div>
+			</div>
+
+			<div class="grid md:col-start-2 col-span-8 gap-1 mb-2" *ngIf="esPagoPorRubro">
+				<p-table [value]="lrubrosvencidos" [scrollable]="true">
+					<ng-template pTemplate="caption">
+						<div class="text-lg font-bold">Valores vencidos por rubro </div>
+					</ng-template>
+					<ng-template pTemplate="header">
+						<tr>
+							<th width="100" class="!text-left">Rubro</th>
+							<th class="!text-left">Nombre</th>
+							<th width="120" class="!text-right">Monto</th>
+							<th width="100" class="!text-center">Pagar?</th>
+						</tr>
+					</ng-template>
+					<ng-template pTemplate="body" let-reg>
+						<tr>
+							<td width="100" class="!text-left">{{reg.csaldo}}</td>
+							<td class="!text-left">{{reg.nsaldo}}</td>
+							<td width="120" class="!text-right">{{reg.monto | number:'1.2-2'}}</td>
+							<td width="100">
+								<div class="flex justify-center">
+									<p-checkbox size="large" name="pagar" (onChange)="actualizarRubrosPagados()" [(ngModel)]="reg.pagar" [binary]="true"></p-checkbox>
+								</div>
+							</td>
+						</tr>
+					</ng-template>
+					<ng-template pTemplate="footer">
+						<tr>
+							<td colspan="2">Total a pagar: </td>
+							<td class="!text-right">{{mcampos.totalapagarrubros | number:'1.2-2' }}</td>
+						</tr>
+					</ng-template>
+					<ng-template pTemplate="summary">
+					</ng-template>
+				</p-table>
+			</div>
+		</div>
+	</form>
+	<div class="col-span-12"></div>
+	<app-imprimir class="col-span-12"></app-imprimir>
+</div>

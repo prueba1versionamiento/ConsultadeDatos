@@ -1,0 +1,143 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-2">
+				<label for="fpkcpais" class="f-outputlabel required">País</label>
+			</div>
+			<div class="col-span-12 md:col-span-1">
+				<input class="!w-full" id="fpkcpais" name="fpkcpais" type="text" pInputText [(ngModel)]="mfiltros.pk_cpais" required [disabled]="true" />
+			</div>
+			<div class="col-span-12 md:col-span-4">
+				<input class="!w-full" type="text" pInputText id="fnpais" name="fnpais" [(ngModel)]="mcampos.npais" [disabled]="true" />
+			</div>
+			<div class="col-span-12 md:col-span-3">
+				<button pButton type="button" id="lovpaises" name="lovpaises" (click)="mostrarLovPaises()" icon="pi pi-directions" class="p-button-rounded">
+				</button>
+			</div>
+			<app-lov-paises (eventoCliente)="fijarLovPaisesSelec($event)"></app-lov-paises>
+		</div>
+
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-2">
+				<label for="fpkcprovincia" class="f-outputlabel required">Provincia</label>
+			</div>
+			<div class="col-span-12 md:col-span-1">
+				<input class="!w-full" id="fpkcprovincia" name="fpkcprovincia" type="text" pInputText [(ngModel)]="mfiltros.pk_cpprovincia" required [disabled]="true" />
+			</div>
+			<div class="col-span-12 md:col-span-4">
+				<input class="!w-full" type="text" pInputText id="fnprovincia" name="fnprovincia" [(ngModel)]="mcampos.nprovincia" [disabled]="true" />
+			</div>
+			<div class="col-span-12 md:col-span-3">
+				<button pButton type="button" id="lovprovincias" name="lovprovincias" (click)="mostrarLovProvincias()" icon="pi pi-directions" class="p-button-rounded">
+				</button>
+			</div>
+			<app-lov-provincias (eventoCliente)="fijarLovProvinciasSelec($event)"></app-lov-provincias>
+		</div>
+	</form>
+
+
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Cantones</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="100" class="!text-left">C&oacute;digo</th>
+						<th class="!text-left">Nombre</th>
+						<th width="100" class="!text-left">Acciones</th>
+					</tr>
+					<tr>
+						<th class="!text-right"><input class="!w-full" type="text" pInputText name="fcant" [(ngModel)]="mfiltros.pk_ccanton" entero maxlength="3"
+								(keyup.enter)="ejecutarCons($event)" />
+						</th>
+						<th class="!text-left"><input class="!w-full" type="text" pInputText name="fnombre" [(ngModel)]="mfiltros.nombre" mayusculas maxlength="60"
+								(keyup.enter)="ejecutarCons($event)" /></th>
+						<th></th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td width="100" class="!text-left">{{reg.pk.ccanton}}</td>
+						<td class="!text-left">{{reg.nombre}}</td>
+						<td width="100">
+							<div class="f-table-actions">
+								<acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary">
+					<div class="f-acciones-footer" *ngIf="ins">
+						<button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+					</div>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>
+
+
+
+<p-dialog appendTo="body" header="Cantón" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center">
+	<form #formDialogoProv="ngForm" autocomplete="off">
+		<div class="f-dialogo" style="max-width: 700px">
+			<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="pkcpais" class="f-outputlabel required">País</label>
+					</div>
+					<div class="col-span-12 md:col-span-1">
+						<input class="!w-full" type="text" pInputText id="pkcpais" name="pkcpais" [(ngModel)]="registro.pk.cpais" required maxlength="3" [disabled]="true" />
+					</div>
+					<div class="col-span-12 md:col-span-3">
+						<input class="!w-full" type="text" pInputText id="npais" name="npais" [(ngModel)]="mcampos.npais" required [disabled]="true" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="pkcpprovincia" class="f-outputlabel required">Provincia</label>
+					</div>
+					<div class="col-span-12 md:col-span-1">
+						<input class="!w-full" type="text" pInputText id="pkcpprovincia" name="pkcpprovincia" [(ngModel)]="registro.pk.cpprovincia" required maxlength="3" [disabled]="true" />
+					</div>
+					<div class="col-span-12 md:col-span-3">
+						<input class="!w-full" type="text" pInputText id="nprovincia" name="nprovincia" [(ngModel)]="mcampos.nprovincia" required [disabled]="true" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="pkccanton" class="f-outputlabel required">Código</label>
+					</div>
+					<div class="col-span-12 md:col-span-1">
+						<input class="!w-full" type="text" pInputText id="pkccanton" name="pkccanton" [(ngModel)]="registro.pk.ccanton" autofoco entero required maxlength="3"
+							[disabled]="!editable || !registro.esnuevo" />
+					</div>
+				</div>
+
+
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="nombre" class="f-outputlabel required">Nombre</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<input class="!w-full" type="text" pInputText id="nombre" name="nombre" [(ngModel)]="registro.nombre" required mayusculas maxlength="60" [disabled]="!editable" />
+					</div>
+				</div>
+			</div>
+			<footer>
+				<acciones-dialogo [formAcciones]="formDialogoProv" [componente]="componentehijo"></acciones-dialogo>
+			</footer>
+		</div>
+	</form>
+</p-dialog>

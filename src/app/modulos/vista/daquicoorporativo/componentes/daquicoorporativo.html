@@ -1,0 +1,186 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+    </div>
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 items-center">
+            <div class="col-span-12 md:col-span-2">
+                <label for="identificacion" class="f-outputlabel">Identificación/Código</label>
+            </div>
+            <div class="col-span-3 md:col-span-3">
+                <input class="!w-full" id="identificacion" name="identificacion" required type="text" pInputText [(ngModel)]="mfiltros.identificacion" (keyup.enter)="consultar()" />
+            </div>
+
+            <div class="col-span-12 md:col-span-1">
+                <label for="fecha" class="f-outputlabel">Fecha</label>
+            </div>
+            <div class="col-span-3 md:col-span-2">
+                <p-datepicker appendTo="body" name="fecha" [(ngModel)]="mfiltros.fechacorte" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+                    [yearRange]="anioactual-100+':'+anioactual" [dateFormat]="formatofecha" required showButtonBar="true"></p-datepicker>
+            </div>
+
+            <div class="col-span-12 md:col-span-2">
+                <div class="flex flex-col items-center leading-tight">
+                    <label for="ingredient1" class="-mt-2">Es Pago Parcial</label>
+                    <p-checkbox size="large" inputId="ingredient1" name="isPagoParcial" [(ngModel)]="ispagoparcial" [binary]="true" (onChange)="isPagoParcial()" />
+                </div>
+            </div>
+
+            <div class="col-span-1 md:col-span-1">
+                <button pButton type="button" id="btnconsultar" name="btnconsultar" (click)="consultar()" icon="pi pi-search" class="p-button-rounded"></button>
+            </div>
+        </div>
+    </form>
+</div>
+
+<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+    <div class="col-span-12">
+        <p-table #tabladeuda [value]="listadeudas" scrollable="true" dataKey="idreg">
+            <ng-template pTemplate="caption">
+                <div class="text-lg font-bold">Lista cuotas pendiente de pago.</div>
+                <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+            </ng-template>
+            <ng-template pTemplate="header">
+                <tr>
+                    <th class="!text-left" width="120">Identificación</th>
+                    <th class="!text-left" width="120">Fecha Pago</th>
+                    <th class="!text-left" width="150">Descripción</th>
+                    <th class="!text-left" width="80">Concepto</th>
+                    <th class="!text-left">Daquicorporativo</th>
+                    <th class="!text-left">Nombre Cuenta</th>
+                    <th class="!text-right" width="120" *ngIf="!ispagoparcial">Descuento</th>
+                    <th class="!text-right" width="120" *ngIf="!ispagoparcial">Valor Adicional</th>
+                    <th class="!text-right" width="120">Monto</th>
+                    <th width="120" class="!text-center" *ngIf="!ispagoparcial">
+                        Todos <p-checkbox size="large" *ngIf="listadeudas.length>0" [(ngModel)]="todos" [binary]="true" inputId="binary" (onChange)="actualizarTodo()"></p-checkbox>
+                    </th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-reg let-rowIndex="rowIndex">
+                <tr>
+                    <td class="!text-left" width="120">{{reg.IDENTIFICACION}}</td>
+                    <td class="!text-left" width="120">{{reg.FECHAPAGO}}</td>
+                    <td class="!text-left" width="150">{{reg.DESCRIPCION}}</td>
+                    <td class="!text-left" width="80">{{reg.CONCEPTO}}</td>
+                    <td class="!text-left">{{reg.NOMBREEMPRESA}}</td>
+                    <td class="!text-left">{{reg.NOMBRECUENTA}}</td>
+                    <td class="!text-right" width="120" *ngIf="!ispagoparcial">{{ reg.MONTODESCUENTO | number:'1.2-2'}}</td>
+                    <td class="!text-right" width="120" *ngIf="!ispagoparcial">{{ reg.VALORADICIONAL | number:'1.2-2'}}</td>
+                    <td class="!text-right" width="120">{{ reg.MONTOTOTAL | number:'1.2-2'}}</td>
+                    <td width="120" *ngIf="!ispagoparcial">
+                        <div class="flex justify-center">
+                            <p-checkbox size="large" [(ngModel)]="reg.PAGAR" [binary]="true" inputId="binary" (onChange)="montototalCobrar(reg)"></p-checkbox>
+                        </div>
+                    </td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="footer">
+                <tr>
+                    <td [attr.colspan]="ispagoparcial ? 5 : 7" class="!text-right">Total Monto</td>
+                    <td class="!text-right">{{totalCuentasAll | currency:'USD'}}</td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </div>
+</div>
+
+<div class="grid grid-cols-12 gap-1 mb-2" *ngIf="controaltadenominacion">
+    <div class="col-span-12 md:col-span-8 md:col-start-3">
+        <div class="col-span-12">
+            <div class="title_separator f-margin-0">
+                <i class="material-icons">info</i>
+                <span>Billetes de alta denominacion</span>
+            </div>
+            <hr />
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div class="col-span-7 md:col-span-5">
+                <label for="forigen" class="f-outputlabel required">Origen Denominación</label>
+            </div>
+            <div class="col-span-5 md:col-span-7">
+                <input class="!w-full" name="forigen" type="text" pInputText [(ngModel)]="rqMantenimiento.origendenominacion" mayusculas required [disabled]="rqMantenimiento.origen" />
+            </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div class="col-span-7 md:col-span-5">
+                <label for="fdestino" class="f-outputlabel required">Destino Denominación</label>
+            </div>
+            <div class="col-span-5 md:col-span-7">
+                <input class="!w-full" name="fdestino" type="text" pInputText [(ngModel)]="rqMantenimiento.destinodenominacion" mayusculas required [disabled]="rqMantenimiento.destino" />
+            </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 items-center">
+            <div class="col-span-7 md:col-span-5">
+                <label class="f-outputlabel required">Formulario lleno?</label>
+            </div>
+            <div class="col-span-3 md:col-span-4">
+                <p-checkbox size="large" name="chkfondos" label="" [(ngModel)]="isFrmAltaDenominacion" [binary]="true"
+                    [disabled]="!rqMantenimiento.origendenominacion || !rqMantenimiento.destinodenominacion"></p-checkbox>
+            </div>
+            <div class="col-span-2 md:col-span-3">
+                <app-jasper #altadenominacion [componente]="componentehijo" [formulario]="formFiltros" [mostrarexcel]="false" clasealineacion="f-float-right"
+                    metododescargar="descargarReporteAltaDenominacion">
+                </app-jasper>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="f-datacontent grid grid-cols-12 gap-1">
+    <div class="col-span-12 md:col-span-8 md:col-start-3">
+        <p-table [value]="lregistros" #tbldeposito>
+            <ng-template pTemplate="caption">
+                <div class="text-lg font-bold">Detalle del depósito</div>
+            </ng-template>
+
+            <ng-template pTemplate="header">
+                <tr>
+                    <th>Rubro</th>
+                    <th class="!text-right">Monto</th>
+                    <th width="80"></th>
+                </tr>
+            </ng-template>
+
+            <ng-template pTemplate="body" let-reg>
+                <tr>
+                    <td>{{reg.nombre}}</td>
+                    <td class="!text-right">
+                        <p-inputgroup>
+                            <p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+                            <input class="!w-full" [name]="reg.nombre" pInputText [(ngModel)]="montoTotal" numero [disabled]="!ispagoparcial" />
+                        </p-inputgroup>
+                    </td>
+                    <td class="!text-right" width="80">
+                        <div class="p-inputgroup" *ngIf="reg.rubro === 1">
+                            <label class="f-outputlabel" style="color: blue;" (click)="mostrarDetalleBilletes()">Detalle</label>
+                        </div>
+                    </td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="footer">
+                <tr style="font-size: 20px;font-weight: bold;" class="items-center">
+                    <td class="!text-right">TOTAL: </td>
+                    <td class="!text-right">
+                        <p-inputgroup>
+                            <p-inputgroup-addon>
+                                <i class="pi pi-dollar"></i>
+                            </p-inputgroup-addon>
+                            <div class="p-inputtext p-component text-right">
+                                {{montoTotal | number:'1.2-2' }}
+                            </div>
+                        </p-inputgroup>
+                    </td>
+                    <td width="80"></td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="summary">
+            </ng-template>
+        </p-table>
+        <app-imprimir class="col-span-12"></app-imprimir>
+    </div>
+    <app-billetes (eventoBilletes)="fijarValorBilletes($event)"></app-billetes>
+</div>
+<app-imprimir class="col-span-12"></app-imprimir>

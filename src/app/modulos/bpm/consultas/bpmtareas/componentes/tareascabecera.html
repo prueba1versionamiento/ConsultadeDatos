@@ -1,0 +1,116 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+	</div>
+
+
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+		<div class="grid grid-cols-12 col-span-12 gap-1 items-start">
+			<div class="grid grid-cols-12 col-span-12 md:col-span-6 gap-1 items-start">
+				<div class="grid grid-cols-12 col-span-12 gap-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="cproc" class="f-outputlabel">Módulo</label>
+					</div>
+					<div class="col-span-11 md:col-span-8">
+						<input class="!w-full" type="text" pInputText name="nmod" [(ngModel)]="mcampos.nmodulo" [readOnly]="editable" />
+					</div>
+					<div class="col-span-1">
+						<button pButton type="button" name="lovmod" (click)="mostrarLovModulo()" icon="pi pi-directions" class="p-button-rounded"></button>
+					</div>
+					<app-lov-modulos (eventoLov)=fijarLovModuloSelec($event)></app-lov-modulos>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1" *ngIf="this.mcampos.existecat">
+					<div class="col-span-12 md:col-span-3">
+						<label for="ncateg" class="f-outputlabel">Categoría</label>
+					</div>
+					<div class="col-span-11 md:col-span-8">
+						<input class="!w-full" type="text" pInputText name="ncateg" [(ngModel)]="mcampos.ncategoria" [readOnly]="true" />
+					</div>
+					<div class="col-span-1 md:col-span-1">
+						<button pButton type="button" name="lovcatprod" (click)="mostrarLovCatProd()" icon="pi pi-directions" class="p-button-rounded"></button>
+					</div>
+				</div>
+				<app-lov-cat-prod (eventoLov)=fijarLovCatProdSelec($event) (evPostQuery)="consultoCatProd($event)"></app-lov-cat-prod>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="nproducto" class="f-outputlabel">Producto</label>
+					</div>
+					<div class="col-span-11 md:col-span-8">
+						<input class="!w-full" type="text" pInputText name="nproducto" [(ngModel)]="mcampos.nproducto" [readOnly]="true" />
+					</div>
+					<div class="col-span-1 md:col-span-1">
+						<button pButton type="button" name="lovprod" (click)="mostrarLovProducto()" icon="pi pi-directions" class="p-button-rounded"></button>
+					</div>
+					<app-lov-producto (eventoCliente)=fijarLovProducto($event)></app-lov-producto>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="ntipoprod" class="f-outputlabel">Tipo Producto</label>
+					</div>
+					<div class="col-span-11 md:col-span-8">
+						<input class="!w-full" type="text" pInputText name="ntipoprod" [(ngModel)]="mcampos.ntipoproducto" [readOnly]="true" />
+					</div>
+					<div class="col-span-1 md:col-span-1">
+						<button pButton type="button" name="lovtipoprod" (click)="mostrarLovTipoProducto()" icon="pi pi-directions" class="p-button-rounded"></button>
+					</div>
+					<app-lov-tipo-producto (eventoCliente)=fijarLovTipoProducto($event)></app-lov-tipo-producto>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="pkcusuario" class="f-outputlabel">Usuario</label>
+					</div>
+					<div class="col-span-2 md:col-span-2">
+						<input class="!w-full" name="cusuario" type="text" pInputText [(ngModel)]="mfiltros.cusuario" [readOnly]="true" />
+					</div>
+					<div class="col-span-7 md:col-span-5">
+						<input class="!w-full" type="text" pInputText name="fusr" [(ngModel)]="mcampos.npersona" [readOnly]="true" />
+					</div>
+					<div class="col-span-2">
+						<button pButton type="button" name="lovusr" (click)="mostrarLovUsuarios()" icon="pi pi-directions" class="p-button-rounded">
+						</button>
+						<button pButton type="button" name="encerausu" (click)="mfiltros.cusuario=null;mcampos.npersona=null;" icon="pi pi-replay">
+						</button>
+					</div>
+					<app-lov-usuarios #lovusuario (eventoCliente)="fijarLovUsuariosSelec($event)"></app-lov-usuarios>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 md:col-span-6 gap-1 items-start">
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="ffvencimiento" class="f-outputlabel">Fecha de vencimiento</label>
+					</div>
+					<div class="col-span-12 md:col-span-4">
+						<p-datepicker name="ffvencimiento" [(ngModel)]="mfiltros.fmaximaejecucion" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+							[yearRange]="anioactual-100+':'+anioactual" [dateFormat]="formatofecha" showButtonBar="true"></p-datepicker>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="fcproceso" class="f-outputlabel">#Trámite-Proceso</label>
+					</div>
+					<div class="col-span-12 md:col-span-4">
+						<input class="!w-full" type="text" pInputText name="fcproceso" [(ngModel)]="mfiltros.cinstanciaproceso" entero maxlength="80" (keyup.enter)="consultar()" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="fidentificacion" class="f-outputlabel">Identificación</label>
+					</div>
+					<div class="col-span-12 md:col-span-4">
+						<input class="!w-full" type="text" pInputText name="fidentificacion" [(ngModel)]="mfiltros.identificacion" maxlength="15" autofoco (keyup.enter)="consultar()" />
+					</div>
+				</div>
+			</div>
+		</div>
+	</form>
+
+</div>
+
+<app-tramite-tareas-consulta [mfiltrosForm]="mfiltros"></app-tramite-tareas-consulta>

@@ -1,0 +1,100 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-2">
+				<label for="fcpersona" class="f-outputlabel required">Persona</label>
+			</div>
+			<div class="col-span-12 md:col-span-1">
+				<input class="!w-full" name="fcpersona" type="text" pInputText [ngModel]="mcampos.cpersona" required [readOnly]="true" />
+			</div>
+			<div class="col-span-12 md:col-span-3">
+				<input class="!w-full" type="text" pInputText id="npersona" name="npersona" [(ngModel)]="mcampos.npersona" [readOnly]="true" />
+			</div>
+			<div class="col-span-12 md:col-span-3">
+				<button pButton type="button" id="lovpersona" name="lovpersona" (click)="mostrarLovPersona()" icon="pi pi-directions" class="p-button-rounded" autofoco> </button>
+			</div>
+			<app-lov-personas (eventoCliente)="fijarLovPersonaSelec($event)"></app-lov-personas>
+		</div>
+	</form>
+
+
+	<form #formularioVinculacion="ngForm" autocomplete="off">
+		<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+			<acciones-editar [formAcciones]="formularioVinculacion" [componentes]="[componentehijo]" class="grid grid-cols-12 col-span-12 gap-1 mb-1"></acciones-editar>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-2">
+					<label for="ctipocausal" class="f-outputlabel required">Tipo causal</label>
+				</div>
+				<div class="col-span-12 md:col-span-1">
+					<input class="!w-full" type="text" pInputText id="ctipocausal" name="ctipocausal" [(ngModel)]="registro.ctipocausal" required [readOnly]="true" />
+				</div>
+				<div class="col-span-12 md:col-span-5">
+					<input class="!w-full" type="text" pInputText id="ntipocausal" name="ntipocausal" [(ngModel)]="registro.mdatos.ntipocausal" required [readOnly]="true" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-2">
+					<label for="fcpersona" class="f-outputlabel required">Causal</label>
+				</div>
+				<div class="col-span-12 md:col-span-1">
+					<input class="!w-full" id="ccausalvinculacion" name="ccausalvinculacion" type="text" pInputText [ngModel]="registro.ccausalvinculacion" required [readOnly]="true" />
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<input class="!w-full" type="text" pInputText id="ncausalvinculacion" name="ncausalvinculacion" [(ngModel)]="registro.mdatos.ncausal" [readOnly]="true" />
+				</div>
+				<div class="col-span-12 md:col-span-1">
+					<button pButton type="button" id="lovcausal" name="lovcausal" (click)="mostrarLovCausalVinculacion()" icon="pi pi-directions" class="p-button-rounded" [disabled]="!editable">
+					</button>
+				</div>
+				<app-lov-causales-vinculacion (eventoCliente)=fijarLovCausalVinculacionSelec($event)></app-lov-causales-vinculacion>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-4">
+					<label for="fvinculacion" class="f-outputlabel">Fecha de vinculación</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<p-datepicker name="fvinc" [(ngModel)]="registro.mdatos.fvinculacion" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" appendTo="body" [required]="true"
+						[yearRange]="(anioactual-20)+':'+(anioactual+1)" [disabled]="!editable" [dateFormat]="formatofecha" showButtonBar="true" [maxDate]="fechaactual">
+					</p-datepicker>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-4">
+					<label for="fvinculacion" class="f-outputlabel">Fecha de fin de vinculación</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<p-datepicker name="ffin" [(ngModel)]="registro.mdatos.fsalida" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="(anioactual-15)+':'+(anioactual)"
+						appendTo="body" [minDate]="registro.mdatos.fvinculacion" [maxDate]="fechaactual" [disabled]="!editable" [dateFormat]="formatofecha" showButtonBar="true">
+					</p-datepicker>
+				</div>
+			</div>
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-2">
+					<label for="obs" class="f-outputlabel required">Comentario</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<textarea variant="filled" class="!w-full" pTextarea name="obs" placeholder="COMENTARIO" [(ngModel)]="registro.comentario" rows="3" mayusculas maxlength="300"
+						[disabled]="!editable" required></textarea>
+				</div>
+			</div>
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-2">
+					<label for="estaactivo" class="f-outputlabel">Activo</label>
+				</div>
+				<div class="col-span-12 md:col-span-2">
+					<p-checkbox size="large" name="estaactivo" [(ngModel)]="registro.activo" [binary]="true" [disabled]="!editable"></p-checkbox>
+				</div>
+			</div>
+		</div>
+	</form>
+
+</div>

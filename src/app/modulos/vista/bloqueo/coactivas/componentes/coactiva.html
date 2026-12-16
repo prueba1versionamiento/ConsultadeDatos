@@ -1,0 +1,168 @@
+<div class="f-contenedor-transaccion grid grid-cols-12">
+	<div class="grid grid-cols-12 col-span-12 md:col-span-10 md:col-start-2 gap-1">
+		<div class="f-acciones-cabecera col-span-12">
+			<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+		</div>
+
+		<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 col-span-12 border border-1">
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-2">
+					<label for="fdesde" class="f-outputlabel required">Fecha</label>
+				</div>
+				<div class="col-span-9 md:col-span-5">
+					<p-datepicker appendTo="body" name="fdesde" [(ngModel)]="mfiltros.finicio" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+						[yearRange]="anioactual-100+':'+anioactual" [dateFormat]="formatofecha" [maxDate]="mfiltros.ffin" required showButtonBar="true" [disabled]="disabled"></p-datepicker>
+				</div>
+
+				<div class="col-span-1">
+					<button pButton type="button" id="lovconcepto" name="lovconcepto" (click)="consultar()" icon="pi pi-search" class="p-button-rounded">
+					</button>
+				</div>
+			</div>
+		</form>
+
+	</div>
+</div>
+<p-tabView>
+	<p-tabPanel header="Datos Personas a Bloquear">
+		<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+			<div class="col-span-12">
+				<p-table [value]="listaCoactivas" scrollable="true" dataKey="idreg">
+					<ng-template pTemplate="caption">
+						<div class="text-lg font-bold">Lista Personas con Juicios Coactivas</div>
+						<acciones-consulta [componente]="componentehijo" [anterior]="false" [siguiente]="false"></acciones-consulta>
+					</ng-template>
+					<ng-template pTemplate="header">
+						<tr>
+							<th class="!text-left" width="120">Identificación</th>
+							<th class="!text-left" width="120">Apellidos y Nombres</th>
+							<th class="!text-left" width="150">Comentario</th>
+							<th class="!text-left" width="50">Estado</th>
+							<th class="!text-right" width="80">Monto</th>
+						</tr>
+					</ng-template>
+					<ng-template pTemplate="body" let-reg>
+						<tr>
+							<td class="!text-left" width="120">{{reg.identificacion}}</td>
+							<td class="!text-left" width="120">{{reg.apellidosnombres}}</td>
+							<td class="!text-left" width="150">{{reg.comentario}}</td>
+							<td class="!text-left" width="50">{{reg.estadocdetalle}}</td>
+							<td class="!text-right" width="80">{{reg.monto}}</td>
+						</tr>
+					</ng-template>
+				</p-table>
+			</div>
+		</div>
+	</p-tabPanel>
+
+	<p-tabPanel header="Procesados Exito">
+		<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+			<div class="col-span-12">
+				<p-table [value]="listaExito" scrollable="true" dataKey="pk">
+					<ng-template pTemplate="caption">
+						<div class="text-lg font-bold">Lista Personas con Juicios Coactivas Procesadas</div>
+						<div class="f-datacontent grid grid-cols-12 gap-1" *ngIf="listaExito.length > 0">
+							<div class="grid">
+								<app-jasper #procesados [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporteCoactivaProcesado"></app-jasper>
+							</div>
+						</div>
+					</ng-template>
+					<ng-template pTemplate="header">
+						<tr>
+							<th style="width: 3rem"></th>
+							<th class="!text-left" width="120">Identificación</th>
+							<th class="!text-left" width="120">Apellidos y Nombres</th>
+							<th class="!text-left" width="150">Comentario</th>
+							<th class="!text-left" width="50">Estado</th>
+							<th class="!text-right" width="80">Monto</th>
+							<th class="!text-right" width="80">Monto Pend. Bloqueo</th>
+						</tr>
+					</ng-template>
+					<ng-template pTemplate="body" let-reg>
+						<tr>
+							<td style="width: 3rem">
+								<p-button type="button" pRipple [pRowToggler]="reg" [text]="true" [rounded]="true" [plain]="true" [icon]="expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'" />
+
+							</td>
+							<td class="!text-left" width="120">{{reg.identificacion}}</td>
+							<td class="!text-left" width="120">{{reg.apellidosnombres}}</td>
+							<td class="!text-left" width="150">{{reg.comentario}}</td>
+							<td class="!text-left" width="50">{{reg.estadocdetalle}}</td>
+							<td class="!text-right" width="80">{{reg.monto | number:'1.2-2' }}</td>
+							<td class="!text-right" width="80">{{reg.montopendiente | number:'1.2-2' }}</td>
+						</tr>
+					</ng-template>
+					<ng-template #expandedrow let-reg>
+						<tr>
+							<td colspan="6">
+								<div class="p-3">
+									<p-table [value]="reg.mdatos.detalles" dataKey="pk">
+										<ng-template pTemplate="header">
+						<tr>
+							<th pSortableColumn="coperacion" style="background: antiquewhite;">Cuenta <p-sortIcon field="coperacion"></p-sortIcon>
+							</th>
+							<th pSortableColumn="monto" style="background: antiquewhite;">Monto<p-sortIcon field="monto"></p-sortIcon>
+							</th>
+							<th pSortableColumn="pk.mensaje" style="background: antiquewhite;">Mensaje <p-sortIcon field="monto"></p-sortIcon>
+							</th>
+						</tr>
+					</ng-template>
+					<ng-template pTemplate="body" let-order>
+						<tr>
+							<td>{{order.pk.coperacion}}</td>
+							<td>{{order.monto | number:'1.2-2' }}</td>
+							<td>{{order.pk.mensaje}}</td>
+						</tr>
+					</ng-template>
+					<ng-template pTemplate="emptymessage">
+						<tr>
+							<td colspan="3">No hay detalle de bloqueo de fondos a las cuentas</td>
+						</tr>
+					</ng-template>
+				</p-table>
+			</div>
+			</td>
+			</tr>
+			</ng-template>
+			</p-table>
+		</div>
+		</div>
+	</p-tabPanel>
+	<p-tabPanel header="Registros Errores">
+		<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+			<div class="col-span-12">
+				<p-table [value]="listaError" scrollable="true" dataKey="idreg">
+					<ng-template pTemplate="caption">
+						<div class="text-lg font-bold">Lista Personas con Juicios Coactivas Errores</div>
+						<div class="f-datacontent grid grid-cols-12 gap-1" *ngIf="listaError.length > 0">
+							<div class="grid">
+								<app-jasper #fallidos [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporteCoactivaErrores"></app-jasper>
+							</div>
+						</div>
+					</ng-template>
+					<ng-template pTemplate="header">
+						<tr>
+							<th class="!text-left" width="120">Identificación</th>
+							<th class="!text-left" width="120">Apellidos y Nombres</th>
+							<th class="!text-left" width="150">Comentario</th>
+							<th class="!text-left" width="50">Estado</th>
+							<th class="!text-right" width="80">Monto</th>
+							<th class="!text-right" width="80">Observacion</th>
+						</tr>
+					</ng-template>
+					<ng-template pTemplate="body" let-reg>
+						<tr>
+							<td class="!text-left" width="120">{{reg.identificacion}}</td>
+							<td class="!text-left" width="120">{{reg.apellidosnombres}}</td>
+							<td class="!text-left" width="150">{{reg.comentario}}</td>
+							<td class="!text-left" width="50">{{reg.estadocdetalle}}</td>
+							<td class="!text-right" width="80">{{reg.monto}}</td>
+							<td class="!text-right" width="80">{{reg.observacion}}</td>
+						</tr>
+					</ng-template>
+				</p-table>
+			</div>
+		</div>
+	</p-tabPanel>
+
+</p-tabView>

@@ -1,0 +1,40 @@
+<p-dialog appendTo="body" header="Lista de módulos" [(visible)]="displayLov" [style]="{width: '75vw'}" [draggable]="false" position="top" appendTo="body" (onShow)="activarfocus()">
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="col-span-12">
+            <p-table [value]="lregistros" [scrollable]="true" selectionMode="single" (onRowSelect)="seleccionaRegistro($event)" dataKey="idreg" scrollHeight="350px">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Ventanillas de extensión</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th class="!text-right" width="60">Código</th>
+                        <th class="!text-left" width="150">Sucursal</th>
+                        <th class="!text-left" width="150">Agencia</th>
+                        <th class="!text-left" width="200">Nombre</th>
+                        <th class="!text-left" width="200">Responsable Agencia</th>
+                    </tr>
+                    <tr class="f-filtros-tbl">
+                        <th width="60" class="!text-right">
+                            <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="cventanillaextension" placeholder="Filtro"
+                                    [(ngModel)]="mfiltrosigual.pk_cventanillaextension" entero maxlength="4" [autofocus]="activefocus" (keyup.enter)="consultar()" /></p-floatlabel>
+                        </th>
+                        <th width="150"></th>
+                        <th width="150"></th>
+                        <th width="200"></th>
+                        <th width="200"></th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr [pSelectableRow]="reg">
+                        <td class="!text-right" width="60">{{reg.pk.cventanillaextension}}</td>
+                        <td class="!text-left" width="150">{{reg.mdatos.nsucursal}}</td>
+                        <td class="!text-left" width="150">{{reg.mdatos.nagencia}}</td>
+                        <td class="!text-left" width="200">{{reg.nombre}}</td>
+                        <td class="!text-left" width="200">{{reg.mdatos.nresponsable}} </td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</p-dialog>

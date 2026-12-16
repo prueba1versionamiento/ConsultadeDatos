@@ -1,0 +1,25 @@
+/* PrimeNG */
+@use '../../../tailwind.css';
+@use '../../sass/layout/layout.scss';
+@use 'primeicons/primeicons.css';
+
+/* PERSONALIZACION ZIMA */
+@use '../../sass/layout/topbar/themes/topbar_daquilema';
+
+@use '../../zima/css/plantilla';
+
+/* Quill Text Editor for p-editor */
+@import "../../../../node_modules/quill/dist/quill.core.css";
+@import "../../../../node_modules/quill/dist/quill.snow.css";
+
+/* Prisma */
+@import "../../../../node_modules/prismjs/themes/prism-coy.css";
+
+/* Material Icons */
+@import 'material-icons/iconfont/material-icons.css';
+
+/* Font Awesome Icons */
+@import "../../../../node_modules/font-awesome/css/font-awesome.css";
+
+/* Ngx Spinner */
+@import "../../../../node_modules/ngx-spinner/animations/ball-scale-multiple.css";

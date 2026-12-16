@@ -1,0 +1,111 @@
+<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+    <div class="grid grid-cols-12 col-span-12">
+        <div class="col-span-2 md:col-span-1">
+            <p-floatlabel class="md-inputfield md-inputfield-fill">
+                <input class="!w-full" name="fpkcpersona" type="text" pInputText [(ngModel)]="mcampos.cpersona" required disabled />
+                <label>Código</label>
+            </p-floatlabel>
+        </div>
+        <div class="col-span-9 md:col-span-4">
+            <p-floatlabel class="md-inputfield md-inputfield-fill">
+                <input class="!w-full" type="text" pInputText name="fnpersona" [(ngModel)]="mcampos.npersona" required disabled />
+                <label>Nombre de Persona</label>
+            </p-floatlabel>
+        </div>
+        <div class="col-span-1 md:col-span-3">
+            <button pButton type="button" name="lovpersonas" (click)="mostrarLovPersonas()" icon="pi pi-directions" class="p-button-rounded">
+            </button>
+        </div>
+        <app-lov-personas (eventoCliente)="fijarLovPersonasSelec($event)"></app-lov-personas>
+    </div>
+</form>
+
+
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera col-span-12">
+        <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+    </div>
+
+    <div class="f-datacontent grid col-span-12">
+        <div class="col-span-12">
+            <p-table [value]="lregistros" [scrollable]="true" scrollHeight="350px" dataKey="idreg">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Catálogo Materia Prima</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="80" class="!text-left">C&oacute;digo</th>
+                        <th class="!text-left">Nombre</th>
+                        <th width="100" class="!text-left">Acciones</th>
+                    </tr>
+                    <tr>
+                        <th class="!text-right"><input class="!w-full" pInputText type="text" name="fcategoria" [(ngModel)]="mfiltros.pk_itemmateriaprima" mayusculas maxlength="3" autofoco
+                                (keyup.enter)="ejecutarCons($event)" />
+                        </th>
+                        <th class="!text-left"><input class="!w-full" pInputText type="text" name="fnombre" [(ngModel)]="mfiltros.nombre" mayusculas maxlength="60"
+                                (keyup.enter)="ejecutarCons($event)" /></th>
+                        <th></th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td width="80" class="!text-left">{{reg.pk.itemmateriaprima}}</td>
+                        <td class="!text-left">{{reg.nombre}}</td>
+                        <td width="100">
+                            <div class="f-table-actions">
+                                <acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="summary">
+                    <div class="f-acciones-footer" *ngIf="ins">
+                        <button type="button" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+                    </div>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>
+
+
+
+<p-dialog header="Categoría de servicios" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center">
+    <form #formDialogoEstatus="ngForm" autocomplete="off">
+        <div class="f-dialogo" style="width: 800px">
+            <div class="f-datacontent grid">
+
+                <div class="grid grid-cols-12 col-span-12">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="regcpersona" class="f-outputlabel required">Código</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <input class="!w-full" type="text" pInputText name="regcpersona" [(ngModel)]="registro.pk.cpersona" required mayusculas maxlength="50" [disabled]="true" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="regnpersona" class="f-outputlabel required">Nombre de Persona</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <input class="!w-full" type="text" pInputText name="regnpersona" [(ngModel)]="registro.mdatos.npersona" required maxlength="2" [disabled]="true" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="regnombre" class="f-outputlabel required">Nombre</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <input class="!w-full" type="text" pInputText name="regnombre" [(ngModel)]="registro.nombre" required maxlength="40" mayusculas [disabled]="!editable" />
+                    </div>
+                </div>
+            </div>
+            <footer>
+                <acciones-dialogo [formAcciones]="formDialogoEstatus" [componente]="componentehijo"></acciones-dialogo>
+            </footer>
+        </div>
+    </form>
+</p-dialog>

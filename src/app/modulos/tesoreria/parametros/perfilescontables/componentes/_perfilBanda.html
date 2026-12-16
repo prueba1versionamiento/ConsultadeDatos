@@ -1,0 +1,84 @@
+<div class="f-contenedor-transaccion">
+
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Perfil banda</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="100" class="!text-right">Banda</th>
+						<th width="180" class="!text-right">Días desde</th>
+						<th width="180" class="!text-right">Días hasta</th>
+						<th width="200" class="!text-left">Código contable</th>
+						<th width="100" class="!text-left">Acciones</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td width="100" class="!text-right">{{reg.pk.cbanda}}</td>
+						<td width="180" class="!text-right">{{reg.diasdesde}}</td>
+						<td width="180" class="!text-right">{{reg.diashasta}}</td>
+						<td width="200" class="!text-left">{{reg.codigocontable}}</td>
+						<td width="100">
+							<div class="f-table-actions">
+								<acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary">
+					<div class="f-acciones-footer" *ngIf="ins">
+						<button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+					</div>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>
+
+<p-dialog appendTo="body" header="Perfil banda" [(visible)]="mostrarDialogoGenerico" styleClass="w-[90%] md:w-[30%]" [modal]="true" position="center" [contentStyle]="{'overflow':'visible'}">
+	<form #formDialogoProv="ngForm" autocomplete="off">
+		<div class="f-dialogo">
+			<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="cbanda" class="f-outputlabel required">Banda</label>
+					</div>
+					<div class="col-span-12 md:col-span-7">
+						<input class="!w-full" type="text" pInputText name="cbanda" [(ngModel)]="registro.pk.cbanda" required entero maxlength="2" [disabled]="!editable || !registro.esnuevo" />
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="diasdesde" class="f-outputlabel required">Días desde</label>
+					</div>
+					<div class="col-span-12 md:col-span-7">
+						<input class="!w-full" type="text" pInputText name="diasdesde" [(ngModel)]="registro.diasdesde" required entero maxlength="3" [disabled]="!editable" />
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="diashasta" class="f-outputlabel required">Días hasta</label>
+					</div>
+					<div class="col-span-12 md:col-span-7">
+						<input class="!w-full" type="text" pInputText name="diashasta" [(ngModel)]="registro.diashasta" required entero maxlength="3" [disabled]="!editable" />
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="codigocontable" class="f-outputlabel required">Código contable</label>
+					</div>
+					<div class="col-span-12 md:col-span-7">
+						<input class="!w-full" type="text" pInputText name="codigocontable" [(ngModel)]="registro.codigocontable" required entero [disabled]="!editable" />
+					</div>
+				</div>
+			</div>
+			<footer>
+				<acciones-dialogo [formAcciones]="formDialogoProv" [componente]="componentehijo"></acciones-dialogo>
+			</footer>
+		</div>
+	</form>
+</p-dialog>

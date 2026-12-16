@@ -1,0 +1,154 @@
+<div class="f-contenedor-transaccion">
+	<form #formularioSolicitud="ngForm" autocomplete="off">
+		<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-4">
+					<label for="fcproducto" class="f-outputlabel required">Producto</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<input class="!w-full" type="text" pInputText id="fcproducto" name="fcproducto" [(ngModel)]="solicitud.registro.n_producto" [readOnly]="true" [disabled]="true" />
+				</div>
+			</div>
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-4">
+					<label for="fctipoproducto" class="f-outputlabel required">Tipo Producto</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<input class="!w-full" type="text" pInputText id="fctipoproducto" name="fctipoproducto" [(ngModel)]="solicitud.registro.n_tipoproducto" [disabled]="true" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-4">
+					<label for="frecuenciainteres" class="f-outputlabel required">Frecuencia interés</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<input class="!w-full" type="text" pInputText id="frecuenciainteres" name="frecuenciainteres" [(ngModel)]="solicitud.registro.n_frecuencia" [disabled]="true" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-4">
+					<label for="periocidadcapital" class="f-outputlabel">Periocidad capital</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<input class="!w-full" type="text" pInputText id="periocidadcapital" name="periocidadcapital" entero [(ngModel)]="solicitud.registro.periodicidadcapital" [disabled]="true" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-4">
+					<label for="tablaamortizacion" class="f-outputlabel required">Tabla de amortización</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<input class="!w-full" type="text" pInputText id="tablaamortizacion" name="tablaamortizacion" [(ngModel)]="solicitud.registro.n_tabla" [disabled]="true" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-4">
+					<label for="basecalculo" class="f-outputlabel required">Base de cálculo</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<input class="!w-full" type="text" pInputText id="basecalculo" name="basecalculo" [(ngModel)]="solicitud.registro.n_basecalculo" [disabled]="true" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-4">
+					<label for="sucursal" class="f-outputlabel required">Sucursal</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<input class="!w-full" type="text" pInputText id="sucursal" name="sucursal" [(ngModel)]="solicitud.registro.n_sucursal" [disabled]="true" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-4">
+					<label for="agencia" class="f-outputlabel required">Agencia</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<input class="!w-full" type="text" pInputText id="agencia" name="agencia" [(ngModel)]="solicitud.registro.n_oficina" [disabled]="true" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-4">
+					<label for="estado" class="f-outputlabel required">Estatus</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<input class="!w-full" type="text" pInputText id="estado" name="estado" [(ngModel)]="solicitud.registro.n_estatus" [disabled]="true" />
+				</div>
+			</div>
+
+			<div class="col-span-12"></div>
+			<div class="col-span-12"></div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-4">
+				<div class="col-span-12 md:col-span-8">
+					<label for="monto" class="f-outputlabel required">Valor nominal</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<p-inputgroup>
+						<p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+						<input class="!w-full" type="text" pInputText id="monto" name="monto" maxlength="10" numero required [(ngModel)]="solicitud.registro.valornominal" [disabled]="true" />
+					</p-inputgroup>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-4">
+				<div class="col-span-12 md:col-span-8">
+					<label for="tasanominal" class="f-outputlabel">Tasa</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<p-inputgroup>
+						<p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+						<input class="!w-full" type="text" pInputText id="tasanominal" name="tasanominal" maxlength="5" numero [(ngModel)]="solicitud.registro.tasa" [disabled]="true" />
+					</p-inputgroup>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-4">
+				<div class="col-span-12 md:col-span-8">
+					<label for="plazo" class="f-outputlabel required-opc">Plazo</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<input class="!w-full" type="text" pInputText id="plazo" name="plazo" maxlength="3" entero [(ngModel)]="solicitud.registro.plazo" [disabled]="true" />
+				</div>
+			</div>
+
+
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-4">
+				<div class="col-span-12 md:col-span-8">
+					<label for="faprobacion" class="f-outputlabel">Fecha de aprobación</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<p-datepicker id="faprobacion" name="faprobacion" [(ngModel)]="solicitud.registro.mdatos.faprobacion" [disabled]="true" [dateFormat]="formatofecha" showButtonBar="true"
+						 appendTo="body"></p-datepicker>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-4">
+				<div class="col-span-12 md:col-span-8">
+					<label for="fapertura" class="f-outputlabel">Fecha de apertura</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<p-datepicker id="fapertura" name="fapertura" [(ngModel)]="solicitud.registro.mdatos.fapertura" [disabled]="true" [dateFormat]="formatofecha" showButtonBar="true"
+						 appendTo="body"></p-datepicker>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-4">
+				<div class="col-span-12 md:col-span-8">
+					<label for="fvencimiento" class="f-outputlabel">Fecha de vencimiento</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<p-datepicker id="fvencimiento" name="fvencimiento" [(ngModel)]="solicitud.registro.mdatos.fvencimiento" [disabled]="true" [dateFormat]="formatofecha" showButtonBar="true"
+						 appendTo="body"></p-datepicker>
+				</div>
+			</div>
+
+		</div>
+	</form>
+</div>

@@ -1,0 +1,32 @@
+<div class="f-contenedor-transaccion">
+    <form #formularioSolicitud="ngForm" autocomplete="off">
+        <div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div class="col-span-12 my-2">
+                <div class="title_separator f-margin-0">
+                    <i class="material-icons pi pi-user-outline"></i>
+                    <span>Cambiar cuenta forma de pago</span>
+                </div>
+                <hr />
+            </div>
+            <div class="grid grid-cols-12 gap-1 mb-1 col-span-12 md:col-span-10 md:col-start-2 mt-2">
+                <div class="col-span-12 md:col-span-2">
+                    <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" name="fcoperbancopago" type="text" pInputText [(ngModel)]="solicitud.registro.coperacionpago"
+                            (keyup.enter)="fijarValorBusquedaOperacion( solicitud.registro.coperacionpago, false )" required />
+                        <label>Operacion</label></p-floatlabel>
+                </div>
+                <div class="col-span-12 md:col-span-1">
+                    <p-floatlabel class=" md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="fmonbcopago" [(ngModel)]="mcampos.cmodenapago" readonly
+                            [disabled]="!editable" />
+                        <label>Moneda</label></p-floatlabel>
+                </div>
+                <div class="col-span-12 md:col-span-7 flex items-start gap-2">
+                    <p-floatlabel class="w-full md:w-1/2 md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="fidentipago" [(ngModel)]="mcampos.nombrepago" readonly
+                            [disabled]="!editable" />
+                        <label>Nombre</label></p-floatlabel>
+                    <button pButton type="button" name="lovoperbcopago" (click)="mostrarLovOperacionVistaPagos()" icon="pi pi-search"></button>
+                </div>
+            </div>
+            <app-lov-oper-vista (eventoOperVista)="fijarLovOperacionVistaSelec($event)" [componentePadre]="componentehijo" [mostrarD]="false"> </app-lov-oper-vista>
+        </div>
+    </form>
+</div>

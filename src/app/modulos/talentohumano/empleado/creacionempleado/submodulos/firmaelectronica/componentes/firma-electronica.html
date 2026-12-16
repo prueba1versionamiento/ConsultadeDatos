@@ -1,0 +1,54 @@
+<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+	<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+		<div class="col-span-12 md:col-span-4">
+			<label for="nproveedor" class="f-outputlabel">Proveedor</label>
+		</div>
+		<div class="col-span-12 md:col-span-8">
+			<input class="!w-full" type="text" pInputText id="nproveedor" name="nproveedor" [ngModel]="registro.mdatos.nproveedor ?? ''" maxlength="30" mayusculas [disabled]="true" />
+		</div>
+	</div>
+
+	<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+		<div class="col-span-12 md:col-span-4">
+			<label for="finiciofirma" class="f-outputlabel">Fecha inicio firma</label>
+		</div>
+		<div class="col-span-12 md:col-span-8">
+			<p-datepicker name="finiciofirma" [(ngModel)]="registro.finiciofirma" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="(anioactual-20)+':'+anioactual"
+				[maxDate]="fechaactual" [disabled]="true" [dateFormat]="formatofecha" showButtonBar="true"  appendTo="body">
+			</p-datepicker>
+		</div>
+	</div>
+
+	<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+		<div class="col-span-12 md:col-span-4">
+			<label for="ffinfirma" class="f-outputlabel">Fecha caducidad firma</label>
+		</div>
+		<div class="col-span-12 md:col-span-8">
+			<p-datepicker name="ffinfirma" [(ngModel)]="registro.ffinfirma" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="(anioactual-20)+':'+anioactual"
+				[disabled]="true" [dateFormat]="formatofecha" showButtonBar="true"  appendTo="body">
+			</p-datepicker>
+		</div>
+	</div>
+
+	<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+		<div class="col-span-12 md:col-span-4">
+			<label for="passwordfirma" class="f-outputlabel">Contraseña</label>
+		</div>
+		<div class="col-span-12 md:col-span-8">
+			<input class="!w-full" type="password" pInputText id="passwordfirma" name="passwordfirma" [(ngModel)]="registro.passwordfirma" maxlength="30" [disabled]="!readOnly" />
+		</div>
+	</div>
+</div>
+
+
+<div class="f-datacontent grid grid-cols-12 gap-1 mb-1" *ngIf="readOnly">
+	<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+		<div class="col-span-3"></div>
+		<div class="col-span-6">
+			<p-fileUpload [chooseLabel]="nombreArchivoGeneral || 'Escoger archivo'" [chooseIcon]="!estaVacio(nombreArchivoGeneral) ? 'pi pi-check' : 'pi pi-upload'" name="archivos[]"
+				(onSelect)="onSelectArchivo($event)" (onClear)="onCancelArchivo($event)" [multiple]="false" accept=".p12" [uploadLabel]="" maxFileSize="2000000" [showUploadButton]="false"
+				[disabled]="grabo" [showCancelButton]="!grabo">
+			</p-fileUpload>
+		</div>
+	</div>
+</div>

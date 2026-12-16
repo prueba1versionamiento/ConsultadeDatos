@@ -1,0 +1,118 @@
+<div class="f-acciones-cabecera grid grid-cols-1">
+    <acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="true"></acciones-cabecera>
+</div>
+
+<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+    <div class="col-span-12">
+        <app-lov-oper-plazo (eventoOperPlazo)="fijarLovOperacionPlazoSelec($event)" [componentePadre]="componentehijo"></app-lov-oper-plazo>
+    </div>
+
+</form>
+
+
+<div class="f-contenedor-transaccion">
+    <form #formularioSolicitud="ngForm" autocomplete="off">
+        <app-operacion></app-operacion>
+        <div class="f-datacontent grid grid-cols-12 gap-1 my-2">
+            <div class="col-span-12">
+                <div class="title_separator">
+                    <i class="material-icons">adjust</i>
+                    <span>CONDICIONES ESPECIALES</span>
+                </div>
+                <hr />
+            </div>
+            <ng-container *ngIf="deshabilitarCondicionesEspeciales then mostrarCondiciones else noMostrar"></ng-container>
+            <ng-template #mostrarCondiciones>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-2">
+                        <label for="frecrenova" class="f-outputlabel">Frecuencia interés</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-2">
+                        <p-select class="w-full" appendTo="body" id="frecrenova" name="frecrenova" [options]="lfrecuenciainteres" [(ngModel)]="registro.cfrecuecia" (onChange)="actualizaFrecuencia()"
+                            [filter]="true" filterBy="label"></p-select>
+                    </div>
+
+                    <div class="col-span-12 md:col-span-1">
+                        <label for="plazorenova" class="f-outputlabel ">Plazo</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-1">
+                        <input class="!w-full" type="text" pInputText id="plazorenova" name="plazorenova" maxlength="3" entero [(ngModel)]="registro.plazo" [disabled]="!pagoVencimiento" />
+                    </div>
+
+                    <div class="col-span-12 md:col-span-1">
+                        <label for="tasarenova" class="f-outputlabel ">Tasa</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-1">
+                        <p-inputgroup>
+                            <p-inputgroup-addon>$</p-inputgroup-addon>
+                            <input class="!w-full" type="text" pInputText id="tasarenova" name="tasarenova" maxlength="5" numero [(ngModel)]="registro.tasa" />
+                        </p-inputgroup>
+                    </div>
+
+                    <div class="col-span-12 md:col-span-2">
+                        <label for="numcuotasrenova" class="f-outputlabel required-opc">Número cuotas</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-1">
+                        <input class="!w-full" type="text" pInputText id="numcuotasrenova" name="numcuotasrenova" maxlength="3" entero [(ngModel)]="registro.numerocuotas"
+                            [disabled]="pagoVencimiento" />
+                    </div>
+
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-2">
+                        <label for="opervisincre" class="f-outputlabel">Operación Vista débito incremento</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-1">
+                        <input class="!w-full" type="text" pInputText id="opervisincre" name="opervisincre" [(ngModel)]="registro.copervistaincremento" [disabled]="true" />
+                    </div>
+                    <div class="col-span-1">
+                        <button pButton type="button" id="lovoperincre" name="lovoperincre" (click)="mostrarLovOperIncremento()" icon="pi pi-directions" class="p-button-rounded f-float-right">
+                        </button>
+                    </div>
+                    <div class="col-span-1">
+                        <button pButton type="button" id="enceroperinc" name="enceroperinc" (click)="registro.copervistaincremento=null" icon="pi pi-replay">
+                        </button>
+                    </div>
+                    <div class="col-span-12 md:col-span-2">
+                        <label for="incremento" class="f-outputlabel">Valor incremento</label>
+                    </div>
+                    <div class="col-span-11 md:col-span-1">
+                        <p-inputgroup>
+                            <p-inputgroup-addon>$</p-inputgroup-addon>
+                            <input class="!w-full" type="text" pInputText id="incremento" name="incremento" maxlength="15" numero [(ngModel)]="registro.incremento" [disabled]="!editable && !ins" />
+                        </p-inputgroup>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-2">
+                        <label for="opervisdis" class="f-outputlabel">Operación Vista crédito disminución</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-1">
+                        <input class="!w-full" type="text" pInputText id="opervisdis" name="opervisdis" [(ngModel)]="registro.copervistadisminucion" [disabled]="true" />
+                    </div>
+                    <div class="col-span-1">
+                        <button pButton type="button" id="lovoperdis" name="lovoperdis" (click)="mostrarLovOperDisminucion()" icon="pi pi-directions" class="p-button-rounded f-float-right">
+                        </button>
+                    </div>
+                    <div class="col-span-1">
+                        <button pButton type="button" id="enceroperdism" name="enceroperdism" (click)="registro.copervistadisminucion=null" icon="pi pi-replay">
+                        </button>
+                    </div>
+                    <div class="col-span-12 md:col-span-2">
+                        <label for="disminucion" class="f-outputlabel">Valor disminución</label>
+                    </div>
+                    <div class="col-span-11 md:col-span-1">
+                        <p-inputgroup>
+                            <p-inputgroup-addon>$</p-inputgroup-addon>
+                            <input class="!w-full" type="text" pInputText id="disminucion" name="disminucion" maxlength="15" numero [(ngModel)]="registro.disminucion" [disabled]="!editable && !ins" />
+                        </p-inputgroup>
+                    </div>
+                    <app-lov-operacion-vista (eventoOperVista)="fijarLovOperVistaSelec($event)"></app-lov-operacion-vista>
+                </div>
+            </ng-template>
+            <ng-template #noMostrar></ng-template>
+        </div>
+    </form>
+</div>

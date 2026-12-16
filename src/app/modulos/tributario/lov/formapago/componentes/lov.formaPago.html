@@ -1,0 +1,36 @@
+<p-dialog appendTo="body" header="Forma de Pago" [(visible)]="displayLov" [draggable]="false" position="top" [style]="{width: '600px'}">
+
+    <form #formFiltros="ngForm" class="f-filtros-lov grid border border-1">
+        <div class="col-span-12 md:col-span-8">
+            <div class="col-span-12 md:col-span-3">
+                <label for="fnombre" class="f-outputlabel">Nombre</label>
+            </div>
+            <div class="col-span-12 md:col-span-6">
+                <input class="!w-full" type="text" pInputText name="fnombre" [(ngModel)]="mfiltros.nombre" autofoco mayusculas maxlength="20" (keyup.enter)="consultar()" />
+            </div>
+        </div>
+    </form>
+
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="col-span-12 ">
+            <p-table [value]="lregistros" [scrollable]="true" selectionMode="single" (onRowSelect)="seleccionaRegistro($event)" scrollHeight="475px">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Productos</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="80">Código</th>
+                        <th>Nombre</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr [pSelectableRow]="reg">
+                        <td width="80">{{reg.pk}}</td>
+                        <td>{{reg.nombre}}</td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</p-dialog>

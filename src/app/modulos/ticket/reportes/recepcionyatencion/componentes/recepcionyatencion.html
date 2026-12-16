@@ -1,0 +1,146 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="tran === 602 || tran === 603">
+			<div class="grid grid-cols-12 col-span-8 gap-1">
+				<div class="col-span-12 md:col-span-2">
+					<label for="fsucursal" class="f-outputlabel">Sucursales:</label>
+				</div>
+				<div class="col-span-12 md:col-span-9">
+					<p-select class="w-full" appendTo="body" name="sucursal" [options]="lsucursales" [(ngModel)]="mfiltros.csucursal" [disabled]="true" required
+						(onChange)="cambiarSucursal($event.value)" [disabled]="todossucursales" [filter]="true" filterBy="label">
+					</p-select>
+				</div>
+			</div>
+			<div class="col-span-12 md:col-span-2 flex items-center gap-2">
+				<p-checkbox size="large" inputId="ingredient1" name="todossucursales" [(ngModel)]="todossucursales" [binary]="true" (onChange)="todosSucursal()" />
+				<label for="alluser" class="text-base"> Todos</label>
+			</div>
+		</div>
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="tran === 601 || tran === 602 || tran === 603">
+			<div class="grid grid-cols-12 col-span-8 gap-1">
+				<div class="col-span-12 md:col-span-2">
+					<label for="pkcusuario" class="f-outputlabel"> Usuario </label>
+				</div>
+				<div class="col-span-2 md:col-span-2">
+					<input class="!w-full" name="cusuario" type="text" pInputText [(ngModel)]="mfiltros.cusuario" [readOnly]="true" [disabled]="todosusuarios" />
+				</div>
+				<div class="col-span-6 md:col-span-6">
+					<input class="!w-full" type="text" pInputText name="fusr" [(ngModel)]="mcampos.npersona" [readOnly]="true" [disabled]="todosusuarios" />
+				</div>
+				<div class="col-span-2">
+					<button pButton type="button" name="lovusr" (click)="mostrarLovUsuarios()" icon="pi pi-directions" class="p-button-rounded" [disabled]="todosusuarios">
+					</button>
+					<button pButton type="button" name="encerausu" (click)="mfiltros.cusuario=null;mcampos.npersona=null;" icon="pi pi-replay" [disabled]="todosusuarios">
+					</button>
+				</div>
+			</div>
+
+			<div class="col-span-12 md:col-span-2 flex items-center gap-2">
+				<p-checkbox size="large" inputId="ingredient1" name="todosusuarios" [(ngModel)]="todosusuarios" [binary]="true" (onChange)="todosUsuarios()" />
+				<label for="alluser" class="text-base"> Todos</label>
+			</div>
+			<app-lov-usuarios (eventoCliente)="fijarLovUsuariosSelec($event)"></app-lov-usuarios>
+		</div>
+
+
+
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-1">
+				<label for="fcalculo" class="f-outputlabel">Fecha Inicio:</label>
+			</div>
+			<div class="col-span-12 md:col-span-2">
+				<p-datepicker name="fcalculo" [(ngModel)]="mcampos.fdesde" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual"
+					[dateFormat]="formatofecha" [maxDate]="fechaactual" showButtonBar="true" required></p-datepicker>
+			</div>
+			<div class="col-span-12 md:col-span-1">
+				<label for="fcalculo" class="f-outputlabel">Fecha Fin:</label>
+			</div>
+			<div class="col-span-12 md:col-span-2">
+				<p-datepicker name="fcalculo" [minDate]="mcampos.fdesde" [maxDate]="fechaactual" [(ngModel)]="mcampos.fhasta" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+					[yearRange]="anioactual-100+':'+anioactual" [dateFormat]="formatofecha" showButtonBar="true" required></p-datepicker>
+			</div>
+		</div>
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="tran !== 603">
+			<div class="col-span-12 md:col-span-1">
+				<label for="modulo" class="f-outputlabel">Modulo</label>
+			</div>
+			<div class="col-span-12 md:col-span-2">
+				<p-select class="w-full" appendTo="body" name="modulo" [options]="lmodulos" [(ngModel)]="mfiltros.cmodulo" [filter]="true" filterBy="label"
+					(onChange)="todosmodulos = false"></p-select>
+			</div>
+
+			<div class="col-span-12 md:col-span-2 flex items-center gap-2">
+				<p-checkbox size="large" inputId="ingredient3" name="todosmodulos" [(ngModel)]="todosmodulos" [binary]="true" (onChange)="todosModulo()" />
+				<label for="alluser" class="text-base"> Todos</label>
+			</div>
+		</div>
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 flex items-center">
+			<div class="col-span-12 md:col-span-1">
+				<label for="ccanalrecepcion" class="f-outputlabel">Canal Recepción</label>
+			</div>
+			<div class="col-span-12 md:col-span-2">
+				<p-select class="w-full" appendTo="body" name="ccanalrecepcion" [options]="lcanalrecepcion" [(ngModel)]="mfiltros.ccanalrecepcion" [filter]="true" filterBy="label"
+					(onChange)="todoscanales = false"></p-select>
+			</div>
+
+			<div class="col-span-12 md:col-span-2 flex items-center gap-2">
+				<p-checkbox size="large" inputId="ingredient10" name="todoscanales" [(ngModel)]="todoscanales" [binary]="true" (onChange)="todosCanal()" />
+				<label for="ingredient10" class="text-base"> Todos</label>
+			</div>
+		</div>
+
+	</form>
+
+	<ng-container *ngIf="tran === 603; else reportesquejasreclamos">
+		<div class="f-datacontent grid grid-cols-12 gap-1">
+			<div class="grid grid-cols-12 col-span-6 gap-1 md:col-span-4">
+				<div class="col-span-12 md:col-span-5">
+					<label class="f-outputlabel"> Reporte de quejas ambientales</label>
+				</div>
+				<div class="col-span-12 md:col-span-7">
+					<app-jasper #quejasambientales [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporteQuejasAmbientales">
+					</app-jasper>
+				</div>
+			</div>
+		</div>
+	</ng-container>
+
+	<ng-template #reportesquejasreclamos>
+		<div class="f-datacontent grid grid-cols-12 gap-1">
+			<div class="grid grid-cols-12 col-span-6 gap-1 md:col-span-4">
+				<div class="col-span-12 md:col-span-5">
+					<label class="f-outputlabel"> Reporte de Reclamos</label>
+				</div>
+				<div class="col-span-12 md:col-span-7">
+					<app-jasper #reclamos [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporteReclamos">
+					</app-jasper>
+				</div>
+			</div>
+			<div class="grid grid-cols-12 col-span-6 gap-1 md:col-span-4">
+				<div class="col-span-12 md:col-span-5">
+					<label class="f-outputlabel"> Reporte de Quejas</label>
+				</div>
+				<div class="col-span-12 md:col-span-7">
+					<app-jasper #quejas [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporteQuejas">
+					</app-jasper>
+				</div>
+			</div>
+			<div class="grid grid-cols-12 col-span-6 gap-1 md:col-span-4">
+				<div class="col-span-12 md:col-span-5">
+					<label class="f-outputlabel"> Reporte de Sugerencias</label>
+				</div>
+				<div class="col-span-12 md:col-span-7">
+					<app-jasper #sugerencias [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporteSugerencias">
+					</app-jasper>
+				</div>
+			</div>
+		</div>
+	</ng-template>
+
+
+
+</div>

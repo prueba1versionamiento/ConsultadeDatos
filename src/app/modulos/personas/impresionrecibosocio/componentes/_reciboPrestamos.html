@@ -1,0 +1,65 @@
+<div class="col-span-12"></div>
+<div class="col-span-12"></div>
+
+<div class="f-contenedor-transaccion">
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 border border-1" autocomplete="off">
+        <div class="col-span-12 gap-1 mb-2 mt-3">
+            <app-lov-oper-cartera (eventoOperCartera)="fijarLovOperacionCarteraSelec($event)" [componentePadre]="componentehijo"></app-lov-oper-cartera>
+        </div>
+
+        <div class="grid grid-cols-12 gap-1 mb-1 md:col-span-8 md:col-start-4">
+            <div class="col-span-12 md:col-span-2">
+                <label for="fdesde" class="f-outputlabel required">Fecha inicio</label>
+            </div>
+            <div class="col-span-12 md:col-span-2">
+                <p-datepicker appendTo="body" name="fdesde" [(ngModel)]="mcampos.camposfecha.finicio" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+                    [yearRange]="anioactual-5+':'+anioactual" [dateFormat]="formatofecha" required></p-datepicker>
+            </div>
+
+            <div class="col-span-12 md:col-span-2">
+                <label for="ffin" class="f-outputlabel required">Fecha fin</label>
+            </div>
+            <div class="col-span-12 md:col-span-2">
+                <p-datepicker appendTo="body" name="ffin" [(ngModel)]="mcampos.camposfecha.ffin" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+                    [yearRange]="anioactual+':'+anioactual" [dateFormat]="formatofecha" required></p-datepicker>
+            </div>
+        </div>
+    </form>
+</div>
+
+<div class="col-span-12">
+    <p-table [value]="lregistros" [scrollable]="true" scrollHeight="350px" dataKey="idreg" styleClass="f-tb-header-transparent">
+        <ng-template pTemplate="caption">
+            <div class="text-lg font-bold">Movimientos de la cuenta</div>
+            <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true">
+            </acciones-consulta>
+        </ng-template>
+        <ng-template pTemplate="header">
+            <tr>
+                <th width="120" class="!text-left">Operación</th>
+                <th width="80" class="!text-right">Módulo</th>
+                <th width="80" class="!text-right">Transacción</th>
+                <th class="!text-left">Nombre</th>
+                <th width="150" class="!text-left">Fecha</th>
+                <th width="120" class="!text-right">Monto</th>
+                <th width="100" class="!text-left">Acciones</th>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-reg>
+            <tr>
+                <td width="120" class="!text-left">{{reg.pk.coperacion}}</td>
+                <td width="80" class="!text-right">{{reg.cmodulo}}</td>
+                <td width="80" class="!text-right">{{reg.ctransaccion}}</td>
+                <td class="!text-left">{{reg.mdatos.ntransaccion}}</td>
+                <td width="150" class="!text-left">{{ reg.freal | fechaentero}}</td>
+                <td width="120" class="!text-right">{{ reg.monto | number:'1.2-2'}}</td>
+                <td width="100" class="!text-center">
+                    <button type="button" class="w-full" pButton (click)="imprimirReciboCaja(reg)" title="descargar" icon="pi pi-fw pi-print" class="" *ngIf="muestrarImpRecibo(reg)">
+                    </button>
+                </td>
+            </tr>
+        </ng-template>
+    </p-table>
+</div>
+
+<app-imprimir class="col-span-12"></app-imprimir>

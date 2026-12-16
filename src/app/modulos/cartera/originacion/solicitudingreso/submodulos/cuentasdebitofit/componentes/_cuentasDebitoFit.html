@@ -1,0 +1,61 @@
+<div class="f-contenedor-transaccion">
+
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Cuentas débito</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="100" class="!text-left">Operación vista</th>
+
+						<th width="100" class="!text-left">Acciones</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td width="100" class="!text-left">{{reg.coperacionvista}}</td>
+						<td width="100">
+							<div class="f-table-actions">
+								<acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary">
+					<div class="f-acciones-footer" *ngIf="ins">
+						<button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+					</div>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>
+
+
+<app-lov-cuentas-fit (eventoCuentas)="fijarLovOperacionVistaSelec($event)"></app-lov-cuentas-fit>
+<p-dialog appendTo="body" header="Cuenta débito" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" [style]="{width: '40vw'}">
+	<form #formDialogo="ngForm" autocomplete="off">
+		<div class="f-dialogo" style="max-width: 700px">
+			<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="coperacionvista" class="f-outputlabel required">Operación</label>
+					</div>
+					<div class="col-span-9 md:col-span-6">
+						<input class="!w-full" id="coperacionvista" name="coperacionvista" type="text" pInputText [(ngModel)]="registro.coperacionvista" [readOnly]="true" required />
+					</div>
+					<div class="col-span-1">
+						<button pButton type="button" id="lovoperacion" name="lovoperacion" (click)="mostrarLovOperacionVista()" icon="pi pi-directions" class="p-button-rounded">
+						</button>
+					</div>
+				</div>
+			</div>
+			<footer>
+				<acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo"></acciones-dialogo>
+			</footer>
+		</div>
+	</form>
+</p-dialog>

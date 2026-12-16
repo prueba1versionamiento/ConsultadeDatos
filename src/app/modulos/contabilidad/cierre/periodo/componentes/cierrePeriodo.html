@@ -1,0 +1,87 @@
+<div class="f-contenedor-transaccion">
+  <div class="f-acciones-cabecera grid grid-cols-1">
+    <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+  </div>
+
+  <div class="f-datacontent">
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+      <div class="col-span-4 p-offset-4">
+        <div class="grid">
+          <div class="col-span-5">
+            <label for="fanio" class="f-outputlabel">Año de cierre</label>
+          </div>
+          <div class="col-span-4">
+            <input class="!w-full" type="text" pInputText id="fanio" name="fanio" [(ngModel)]="mfiltros.pk_anio" entero autofoco maxlength="4" />
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+    <div class="col-span-6 md:col-start-3">
+
+      <p-table [value]="lregistros" [scrollable]="true">
+        <ng-template pTemplate="caption">
+          <div class="text-lg font-bold">Periodos</div>
+          <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+        </ng-template>
+        <ng-template pTemplate="header">
+          <tr>
+            <th>Mes</th>
+            <th width="70" class="!text-center">Cerrado?</th>
+            <th width="100"></th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-reg>
+          <tr>
+            <td>{{reg.mdatos.nmes}}</td>
+            <td width="70">
+              <div class="flex justify-center">
+                <p-checkbox size="large" [ngModel]="reg.estado" [binary]="true" [disabled]="true"></p-checkbox>
+              </div>
+            </td>
+            <td width="100">
+              <div class="f-table-actions">
+                <acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+              </div>
+            </td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="summary">
+          <div class="f-acciones-footer" *ngIf="ins">
+            <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+          </div>
+        </ng-template>
+      </p-table>
+    </div>
+  </div>
+</div>
+
+
+
+<p-dialog appendTo="body" header="Mes a cerrar periodo" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" [style]="{width: '400px'}">
+  <form #formDialogo="ngForm" autocomplete="off">
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+      <div class="col-span-12 md:col-span-4">
+        <label for="pkcmes" class="f-outputlabel">Mes</label>
+      </div>
+      <div class="col-span-12 md:col-span-8">
+        <p-select class="w-full" appendTo="body" name="pkcmes" [options]="lmeses" [(ngModel)]="registro.pk.cmesdetalle" [disabled]="!editable || !registro.esnuevo" [filter]="true" filterBy="label"
+          (onChange)="registrarEtiqueta(registro, lmeses, 'pk.cmesdetalle', 'nmes')" appendTo="body" required> </p-select>
+      </div>
+
+      <div class="col-span-12 md:col-span-4">
+        <label for="activo" class="f-outputlabel">Cerrar mes?</label>
+      </div>
+      <div class="col-span-12 md:col-span-8">
+        <p-checkbox size="large" name="activo" [(ngModel)]="registro.estado" [binary]="true" [disabled]="!editable"></p-checkbox>
+      </div>
+
+    </div>
+    <footer>
+      <acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo"></acciones-dialogo>
+    </footer>
+  </form>
+</p-dialog>

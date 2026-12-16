@@ -1,0 +1,26 @@
+<p-fieldset legend="Acciones">
+    <div class="flex flex-wrap gap-2 items-center">
+        @if(position=='left' || position=='right'){
+        <ng-content></ng-content>
+        }
+
+        <!-- Permite editar o solo crear registros -->
+        @if((componente.editable || componente.registro.esnuevo) && mostrarConfirmar){
+        <div class="flex-shrink-0">
+            <button type="button" name="acc_conf" pButton icon="pi pi-check-circle" (click)="actualizar()" [label]="etiquetaActualizar" class="!w-auto"
+                [disabled]="formAcciones!=null && !formAcciones.valid">
+            </button>
+        </div>
+        }
+
+        <!-- @if(position=='right'){
+        <ng-content></ng-content>
+        } -->
+
+        @if(mostrarCerrar){
+        <div class="flex-shrink-0">
+            <p-button name="acc_cerr" icon="pi pi-times-circle" (click)="cancelar()" [label]="etiquetaCancelar" class="!w-auto" severity="warn" />
+        </div>
+        }
+    </div>
+</p-fieldset>

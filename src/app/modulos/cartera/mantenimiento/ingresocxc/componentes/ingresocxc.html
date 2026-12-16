@@ -1,0 +1,134 @@
+<div class="f-contenedor-transaccion">
+  <div class="f-acciones-cabecera grid grid-cols-1">
+    <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+  </div>
+
+
+  <form #formFiltros="ngForm" class="grid grid-cols-12 gap-1">
+    <div class="f-datacontent f-filtros grid grid-cols-12 col-span-12 border border-1">
+      <app-lov-oper-cartera (eventoOperCartera)="fijarLovOperacionCarteraSelec($event)" [componentePadre]="componentehijo" class="col-span-12"></app-lov-oper-cartera>
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="grid grid-cols-12 col-span-12 gap-1 mt-2" *ngIf="tran === 141">
+          <div class="col-span-12 md:col-span-1">
+            <p-floatlabel class="md-inputfield md-inputfield-fill">
+              <input class="!w-full" name="pkcsaldo" type="text" pInputText [(ngModel)]="mcampos.csaldo" required [readOnly]="true" />
+              <label>Tarifa</label>
+            </p-floatlabel>
+          </div>
+          <div class="col-span-12 md:col-span-5">
+            <p-floatlabel class="md-inputfield md-inputfield-fill">
+              <input class="!w-full" type="text" pInputText id="nombre" name="nombre" [(ngModel)]="mcampos.nsaldo" [readOnly]="true" />
+              <label>Nombre</label>
+            </p-floatlabel>
+          </div>
+          <div class="col-span-1 md:col-span-1" *ngIf="tran === 141">
+            <button pButton type="button" name="lovcobext" (click)="mostrarLovSFM()" icon="pi pi-directions" class="p-button-rounded"></button>
+          </div>
+          <app-lov-saldo (eventoTmonsaldo)="fijarLovSaldoSelec($event)"></app-lov-saldo>
+        </div>
+        <div class="grid grid-cols-12 col-span-10 gap-1 mt-2" *ngIf="tran !== 141">
+          <div class="col-span-12">
+            <p-floatlabel class="md-inputfield md-inputfield-fill">
+              <p-select class="w-full" appendTo="body" name="conceptocxc" [options]="lconceptocxc" [(ngModel)]="mcampos.cconceptocxc" required [filter]="true" filterBy="label" />
+              <label>Concepto</label>
+            </p-floatlabel>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="tran !== 141">
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-2">
+          <p-floatlabel class="md-inputfield md-inputfield-fill">
+            <input class="!w-full" type="text" pInputText name="montocj" [(ngModel)]="mcampos.monto" required numero maxlength="10" />
+            <label>Valor cobranza</label>
+          </p-floatlabel>
+        </div>
+        <div class="col-span-12 md:col-span-2" *ngIf="tran === 142">
+          <p-floatlabel class="md-inputfield md-inputfield-fill">
+            <input class="!w-full" type="text" pInputText name="numcuotas" [(ngModel)]="mcampos.numcuotascxc" entero maxlength="3" />
+            <label>Número de cuotas</label>
+          </p-floatlabel>
+        </div>
+      </div>
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-6">
+          <p-floatlabel class="md-inputfield md-inputfield-fill">
+            <textarea variant="filled" class="!w-full" pTextarea name="comentariocj" placeholder="COMENTARIO" [(ngModel)]="rqMantenimiento.comentario" rows="5" required mayusculas
+              maxlength="500"></textarea>
+          </p-floatlabel>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="tran === 141">
+      <div class="col-span-12 md:col-span-2">
+        <p-floatlabel class="md-inputfield md-inputfield-fill">
+          <input class="!w-full" type="text" pInputText name="diasmora" [ngModel]="diasvencido" readonly="true" />
+          <label>Días morosidad</label>
+        </p-floatlabel>
+      </div>
+
+      <div class="col-span-12 md:col-span-1">
+        <p-floatlabel class="md-inputfield md-inputfield-fill">
+          <input class="!w-full" type="text" pInputText name="tarifario" [(ngModel)]="mcampos.tarifa" numero maxlength="10" readonly="true" />
+          <label>Tarifa</label>
+        </p-floatlabel>
+      </div>
+
+      <div class="col-span-12 md:col-span-2">
+        <p-floatlabel class="md-inputfield md-inputfield-fill">
+          <input class="!w-full" type="text" pInputText name="tarifa" [(ngModel)]="mcampos.ingresado" numero maxlength="10" readonly="true" />
+          <label>Monto ingresado</label>
+        </p-floatlabel>
+      </div>
+
+      <div class="col-span-12 md:col-span-2">
+        <p-floatlabel class="md-inputfield md-inputfield-fill">
+          <input class="!w-full" type="text" pInputText name="monto" [(ngModel)]="mcampos.monto" required numero maxlength="10" />
+          <label>Valor cobranza</label>
+        </p-floatlabel>
+      </div>
+
+      <div class="col-span-12">
+        <p-floatlabel class="md-inputfield md-inputfield-fill">
+          <textarea variant="filled" class="!w-full" pTextarea name="comentario" placeholder="COMENTARIO" [(ngModel)]="rqMantenimiento.comentario" rows="3" required mayusculas
+            maxlength="500"></textarea>
+        </p-floatlabel>
+      </div>
+
+    </div>
+
+  </form>
+</div>
+
+
+<p-dialog appendTo="body" header="Tarifa cobranza extrajudicial" [(visible)]="displayCobExtra" [style]="{width: '800px'}" [draggable]="false" position="top">
+
+
+  <div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1">
+    <div class="col-span-12" style="max-height: 250px;">
+      <p-table [value]="lregcobextrajud" [scrollable]="true" selectionMode="single" (onRowSelect)="seleccionaRegistroCobExt($event)" dataKey="idreg" scrollHeight="475px">
+        <ng-template pTemplate="caption">
+          <div class="text-lg font-bold">Tarifario</div>
+        </ng-template>
+        <ng-template pTemplate="header">
+          <tr>
+            <th width="100" class="!text-left">Código</th>
+            <th class="!text-left">Nombre</th>
+            <th width="60" class="!text-left">Tarifa</th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-reg>
+          <tr [pSelectableRow]="reg">
+            <td width="100" class="!text-left">{{reg.pk}}</td>
+            <td class="!text-left">{{reg.nombre}}</td>
+            <td width="60" class="!text-left">{{reg.tarifa | number:'1.2-2'}}</td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </div>
+  </div>
+</p-dialog>

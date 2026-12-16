@@ -1,0 +1,51 @@
+<div class="f-contenedor-transaccion grid grid-cols-12">
+	<div class="col-span-12 flex justify-center">
+		<div class="w-full md:w-10/12">
+			<div class="f-acciones-cabecera flex w-full justify-end">
+				<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+			</div>
+
+
+			<form #formFiltros="ngForm" class="f-filtros grid border border-1 md:justify-center">
+				<div class="col-span-12 md:col-span-9 my-2">
+					<app-lov-oper-plazo (eventoOperPlazo)="fijarLovOperacionPlazoSelec($event)" [componentePadre]="componentehijo"></app-lov-oper-plazo>
+				</div>
+				<div class="col-span-12 md:col-span-9 my-2">
+					<app-lov-oper-vista (eventoOperVista)="fijarLovOperacionVistaSelec($event)" [componentePadre]="componentehijo"></app-lov-oper-vista>
+				</div>
+			</form>
+		</div>
+	</div>
+
+	<div class="col-span-12">
+		<div class="f-datacontent grid grid-cols-12 gap-1 mb-2">
+			<div class="w-full md:w-1/2 col-span-12 mx-auto">
+				<p-table [value]="lregistros" [scrollable]="true" scrollHeight="350px">
+					<ng-template pTemplate="caption">
+						<div class="text-lg font-bold">Saldos cuenta por pagar</div>
+					</ng-template>
+					<ng-template pTemplate="header">
+						<tr>
+							<th>Número Cuota</th>
+							<th>Secuencia</th>
+							<th class="!text-right">Monto</th>
+							<th width="70">Pagar</th>
+						</tr>
+					</ng-template>
+					<ng-template pTemplate="body" let-reg>
+						<tr>
+							<td>{{reg.pk.numcuota}}</td>
+							<td>{{reg.pk.secuencia}}</td>
+							<td class="!text-right">{{ reg.valor | number:'1.2-2'}} </td>
+							<td width="70" class="!text-center">
+								<div class="flex justify-center">
+									<p-checkbox size="large" [(ngModel)]="reg.mdatos.seleccionado" [binary]="true"></p-checkbox>
+								</div>
+							</td>
+						</tr>
+					</ng-template>
+				</p-table>
+			</div>
+		</div>
+	</div>
+</div>

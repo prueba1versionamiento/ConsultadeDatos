@@ -1,0 +1,449 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="col-span-12">
+            <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Contratos</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th class="!text-left" width="60">Código</th>
+                        <th class="!text-left">Tipo de contrato</th>
+                        <th class="!text-left">Tipo Regimen</th>
+                        <th class="!text-left">Fecha de inicio</th>
+                        <th class="!text-left">Fecha fin</th>
+                        <th class="!text-right">Sueldo</th>
+                        <th width="100" class="!text-center">Contrato actual?</th>
+                        <th width="180" class="!text-center">Acciones</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td class="!text-left" width="60">{{reg.pk.ccontrato}}</td>
+                        <td class="!text-left">{{reg.mdatos.ntipocontrato}}</td>
+                        <td class="!text-left">{{estaVacio(reg.mdatos.ntiporegimen) ? reg.mdatos.nregimen : reg.mdatos.ntiporegimen}}</td>
+                        <td class="!text-left">{{ integerToFormatoFechaISO(reg.finiciocontrato) }}</td>
+                        <td class="!text-left">{{ integerToFormatoFechaISO(reg.ffincontrato) }}</td>
+                        <td class="!text-right">{{reg.sueldo}}</td>
+                        <td width="100">
+                            <div class="flex justify-center">
+                                <p-checkbox size="large" [ngModel]="reg.activo" [binary]="true" [disabled]="true"></p-checkbox>
+                            </div>
+                        </td>
+
+                        <td width="180" class="text-right flex">
+                            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 justify-around">
+                                <div class="col-span-9">
+                                    <acciones-reg [componente]="componentehijo" [reg]="reg">
+                                        <button type="button" class="w-full" pButton icon="pi pi-list" (click)="mostrarListaCargos(reg)" class="p-button-rounded" title="Mostrar cargos"
+                                            *ngIf="!reg.esnuevo">
+                                        </button>
+                                    </acciones-reg>
+                                </div>
+                                <div class="col-span-3">
+                                    <app-jasper title="Cambio de Funciones" #cambiofunciones [mostrarexcel]="false" [componente]="componentehijo" metododescargar="descargarReporte"></app-jasper>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="summary">
+                    <div class="f-acciones-footer" *ngIf="ins">
+                        <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+                    </div>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>
+
+
+
+<p-dialog appendTo="body" header="Contrato" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" [contentStyle]="{'overflow':'visible'}">
+    <form #formDialogoProv="ngForm">
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <app-alert-dialog></app-alert-dialog>
+        </div>
+        <div class="f-dialogo" style="max-width: 800px">
+            <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="tipocontrato" class="f-outputlabel required">Tipo de contrato:</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-5">
+                        <p-select class="w-full" appendTo="body" name="tipocontrato" [options]="ltiposcontrato" [(ngModel)]="registro.ctipocontrato" required [disabled]="!editable" [filter]="true"
+                            filterBy="label" (onChange)="registrarEtiqueta(registro, ltiposcontrato, 'ctipocontrato', 'ntipocontrato')"></p-select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="ctiporegimen" class="f-outputlabel required">Tipo Regimen:</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-5">
+                        <p-select class="w-full" appendTo="body" name="ctiporegimen" [options]="ltiporegimen" [(ngModel)]="registro.ctiporegimen" required [disabled]="!editable" [filter]="true"
+                            filterBy="label" (onChange)="registrarEtiqueta(registro, ltiporegimen, 'ctiporegimen', 'ntiporegimen')"></p-select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="cjornada" class="f-outputlabel required">Jornada:</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-5">
+                        <p-select class="w-full" appendTo="body" name="cjornada" [options]="ljornada" [(ngModel)]="registro.cjornada" required [disabled]="!editable" [filter]="true" filterBy="label"
+                            (onChange)="registrarEtiqueta(registro, ljornada, 'cjorna', 'nombre')"></p-select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="freclutamiento" class="f-outputlabel required">Fecha de reclutamiento</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-3">
+                        <p-datepicker name="freclutamiento" [(ngModel)]="registro.mdatos.freclutamiento" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+                            [yearRange]="anioactual-100+':'+anioactual" [disabled]="!editable" [dateFormat]="formatofecha" showButtonBar="true" required></p-datepicker>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="fseleccion" class="f-outputlabel required">Fecha de selección</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-3">
+                        <p-datepicker name="fseleccion" [(ngModel)]="registro.mdatos.fseleccion" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+                            [yearRange]="anioactual-100+':'+anioactual" [disabled]="!editable" [dateFormat]="formatofecha" showButtonBar="true" required></p-datepicker>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="finiciocontrato" class="f-outputlabel required">Fecha de inicio</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-3">
+                        <p-datepicker name="finiciocontrato" [(ngModel)]="registro.mdatos.finiciocontrato" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+                            [yearRange]="anioactual-100+':'+anioactual" [disabled]="!editable" [dateFormat]="formatofecha" showButtonBar="true" required></p-datepicker>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="activo" class="f-outputlabel">Contrato actual?</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <p-checkbox size="large" name="activo" [(ngModel)]="registro.activo" [binary]="true" [disabled]="!editable"></p-checkbox>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="sueldo" class="f-outputlabel required">Sueldo</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-5">
+                        <p-inputgroup>
+                            <p-inputgroup-addon><i class="pi">$</i></p-inputgroup-addon>
+                            <input class="!w-full" type="text" pInputText name="sueldo" [(ngModel)]="registro.sueldo" required numero maxlength="22" [disabled]="!editable" />
+                        </p-inputgroup>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="activo" class="f-outputlabel">Decimos en otra cuenta?</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <p-checkbox size="large" name="decimosenotraoperacion" [(ngModel)]="registro.decimosenotraoperacion" [binary]="true" [disabled]="!editable"
+                            (onChange)="cambiarvalor($event)"></p-checkbox>
+                    </div>
+                </div>
+
+                <div class="col-span-12" *ngIf="!estaVacio(registro.mdatos.ffincontrato)">
+                    <div class="title_separator">
+                        <i class="material-icons">adjust</i>
+                        <span>Fin de contrato</span>
+                    </div>
+                    <hr />
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="ffincontrato" class="f-outputlabel">Fecha de finalización</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-3">
+                        <p-datepicker name="ffincontrato" [(ngModel)]="registro.mdatos.ffincontrato" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+                            [yearRange]="anioactual-100+':'+anioactual" [disabled]="!editable" [dateFormat]="formatofecha" showButtonBar="true"
+                            (change)="registro.motivofincontrato=null"></p-datepicker>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="!estaVacio(registro.mdatos.ffincontrato)">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="motivofincontrato" class="f-outputlabel">Motivo fin de contrato:</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <textarea variant="filled" class="!w-full" pTextarea name="motivofincontrato" [(ngModel)]="registro.motivofincontrato" rows="3" mayusculas maxlength="150" required
+                            [disabled]="!editable"></textarea>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12">
+                        <div class="title_separator">
+                            <i class="material-icons">adjust</i>
+                            <span>Operación crédito</span>
+                        </div>
+                        <hr />
+                    </div>
+                    <div class="grid grid-cols-12  col-span-12 md:col-start-2 gap-2 my-3">
+                        <div class="col-span-12 md:col-span-3">
+                            <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" name="fcopercredito" type="text" pInputText [(ngModel)]="registro.coperacioncredito"
+                                    (keyup.enter)="fijarValorBusquedaOperacion( registro.coperacioncredito, false )" required />
+                                <label>Operación</label></p-floatlabel>
+                        </div>
+                        <div class="col-span-12 md:col-span-2">
+                            <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="fmoncredito" [(ngModel)]="mcampos.cmodenacredito" readonly
+                                    [disabled]="!editable" />
+                                <label>Moneda</label></p-floatlabel>
+                        </div>
+                        <div class="col-span-12 md:col-span-6 flex gap-2">
+                            <p-floatlabel class="w-full md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="fidenticredito" [(ngModel)]="mcampos.nombrecredito"
+                                    readonly [disabled]="!editable" />
+                                <label>Nombre</label></p-floatlabel>
+                            <button pButton type="button" name="lovopercredito" (click)="mostrarLovOperacionVistaCredito()" icon="pi pi-search"></button>
+                        </div>
+                    </div>
+                    <app-lov-oper-vista (eventoOperVista)="fijarLovOperacionVistaSelec($event)" [componentePadre]="componentehijo" [mostrarD]="false"> </app-lov-oper-vista>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12">
+                        <div class="title_separator">
+                            <i class="material-icons">adjust</i>
+                            <span>Operación crédito décimo</span>
+                        </div>
+                        <hr />
+                    </div>
+                    <div class="grid grid-cols-12 col-span-12 md:col-start-2 gap-2 my-3" *ngIf="registro.decimosenotraoperacion === true">
+                        <div class="col-span-12 md:col-span-3">
+                            <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" name="fcopercreditodecimo" type="text" pInputText
+                                    [(ngModel)]="registro.coperacioncreditodecimos" (keyup.enter)="fijarValorBusquedaOperacion( registro.coperacioncreditodecimos, false )" required />
+                                <label>Operación</label></p-floatlabel>
+                        </div>
+                        <div class="col-span-12 md:col-span-2">
+                            <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="fmoncreditodecimo" [(ngModel)]="mcampos.cmodenacreditodecimo"
+                                    readonly [disabled]="!editable" />
+                                <label>Moneda</label></p-floatlabel>
+                        </div>
+                        <div class="col-span-12 md:col-span-6 flex gap-2">
+                            <p-floatlabel class="w-full md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="fidenticreditodecimo"
+                                    [(ngModel)]="mcampos.nombrecreditodecimo" readonly [disabled]="!editable" />
+                                <label>Nombre</label></p-floatlabel>
+                            <button pButton type="button" name="lovopercreditodecimo" (click)="mostrarLovOperacionVistaCreditoDecimos()" icon="pi pi-search"></button>
+                        </div>
+                    </div>
+                    <app-lov-oper-vista (eventoOperVista)="fijarLovOperacionVistaSelec($event)" [componentePadre]="componentehijo" [mostrarD]="false"> </app-lov-oper-vista>
+                </div>
+
+            </div>
+            <footer>
+                <p-fieldset legend="Acciones">
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-6 md:col-span-2">
+                            <button type="button" name="acc_conf" pButton icon="pi pi-check-circle" (click)="validarDatosFinalizacionContrato()" label="Confirmar" class="f-btn mr-5"
+                                [disabled]="formDialogoProv!=null && !formDialogoProv.valid">
+                            </button>
+                        </div>
+                        <div class="col-span-6 md:col-span-2">
+                            <button type="button" name="acc_cerr" pButton icon="pi pi-times-circle" (click)="cancelar()" label="Cerrar" class="f-btn p-button-warn">
+                            </button>
+                        </div>
+                    </div>
+                </p-fieldset>
+            </footer>
+        </div>
+    </form>
+</p-dialog>
+
+
+<app-empleado-cargo [contrato]="componentehijo"></app-empleado-cargo>
+
+<p-dialog appendTo="body" header="Lista de cargos" [(visible)]="cargos.mostrarDialogoLista" [modal]="true" position="center" [style]="{width: '60vw'}">
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="col-span-12">
+            <p-table [value]="cargos.obtenerRegistrosCargos()" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Cargos</div>
+                    <acciones-consulta [componente]="cargos.componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th class="!text-left" width="60">Código</th>
+                        <th class="!text-left">Nombre del cargo</th>
+                        <th class="!text-left">Fecha de inicio</th>
+                        <th class="!text-left">Fecha de fin</th>
+                        <th width="70">Cargo actual?</th>
+                        <th width="100" class="!text-left">Acciones</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td class="!text-left" width="60">{{reg.ccargo}}</td>
+                        <td class="!text-left">{{reg.mdatos.ncargo}}</td>
+                        <td class="!text-left">{{ integerToFormatoFechaISO(reg.finiciocargo) }}</td>
+                        <td class="!text-left">{{ integerToFormatoFechaISO(reg.ffincargo) }}</td>
+                        <td width="70">
+                            <div class="flex justify-center">
+                                <p-checkbox size="large" [ngModel]="reg.activo" [binary]="true" [disabled]="true"></p-checkbox>
+                            </div>
+                        </td>
+                        <td width="100">
+                            <div class="f-table-actions">
+                                <acciones-reg [componente]="cargos.componentehijo" [reg]="reg"></acciones-reg>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="summary">
+                    <div class="f-acciones-footer" *ngIf="ins">
+                        <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="cargos.crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+                    </div>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</p-dialog>
+
+
+
+<p-dialog appendTo="body" header="Cargo" [(visible)]="cargos.mostrarDialogoGenerico" [modal]="true" position="center" [style]="{width: '700px'}" [contentStyle]="{'overflow':'visible'}">
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <app-alert-dialog></app-alert-dialog>
+    </div>
+
+    <form #formDialogoCargo="ngForm" autocomplete="off">
+        <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="carea" class="f-outputlabel required">Área</label>
+                </div>
+                <div class="col-span-12 md:col-span-1">
+                    <input class="!w-full" name="carea" type="text" pInputText [(ngModel)]="cargos.registro.carea" required [readOnly]="true" />
+                </div>
+                <div class="col-span-12 md:col-span-5">
+                    <input class="!w-full" type="text" pInputText name="narea" [(ngModel)]="cargos.registro.mdatos.narea" [disabled]="true" />
+                </div>
+                <div class="col-span-12 md:col-span-3">
+                    <button pButton type="button" name="lovarea" (click)="cargos.mostrarLovAreas()" icon="pi pi-directions" class="p-button-rounded">
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="cdepartamento" class="f-outputlabel required">Departamento</label>
+                </div>
+                <div class="col-span-12 md:col-span-1">
+                    <input class="!w-full" name="cdepartamento" type="text" pInputText [(ngModel)]="cargos.registro.cdepartamento" required [readOnly]="true" />
+                </div>
+                <div class="col-span-12 md:col-span-5">
+                    <input class="!w-full" type="text" pInputText name="ndepartamento" [(ngModel)]="cargos.registro.mdatos.ndepartamento" [disabled]="true" />
+                </div>
+                <div class="col-span-12 md:col-span-3">
+                    <button pButton type="button" name="lovdepartamento" (click)="cargos.mostrarLovDepartamentos()" icon="pi pi-directions" class="p-button-rounded">
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="ccargo" class="f-outputlabel required">Cargo</label>
+                </div>
+                <div class="col-span-12 md:col-span-1">
+                    <input class="!w-full" name="ccargo" type="text" pInputText [(ngModel)]="cargos.registro.ccargo" required [readOnly]="true" />
+                </div>
+                <div class="col-span-12 md:col-span-5">
+                    <input class="!w-full" type="text" pInputText name="ncargo" [(ngModel)]="cargos.registro.mdatos.ncargo" [disabled]="true" />
+                </div>
+                <div class="col-span-12 md:col-span-3">
+                    <button pButton type="button" name="lovcargo" (click)="cargos.mostrarLovCargos()" icon="pi pi-directions" class="p-button-rounded">
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="finiciocargo" class="f-outputlabel required">Fecha de inicio</label>
+                </div>
+                <div class="col-span-12 md:col-span-3">
+                    <p-datepicker name="finiciocargo" [(ngModel)]="cargos.registro.mdatos.finiciocargo" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+                        [yearRange]="(anioactual-100)+':'+anioactual" [maxDate]="fechaactual" [disabled]="!editable" [dateFormat]="formatofecha" showButtonBar="true"  appendTo="body" required>
+                    </p-datepicker>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="funciones" class="f-outputlabel">Funciones:</label>
+                </div>
+                <div class="col-span-12 md:col-span-9">
+                    <textarea variant="filled" class="!w-full" pTextarea name="funciones" [(ngModel)]="cargos.registro.funciones" rows="3" mayusculas maxlength="4000"
+                        [disabled]="!editable"></textarea>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="activo" class="f-outputlabel">Cargo actual?</label>
+                </div>
+                <div class="col-span-12 md:col-span-9">
+                    <p-checkbox size="large" name="activo" [(ngModel)]="cargos.registro.activo" [binary]="true" [disabled]="!editable"></p-checkbox>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="esvinculante" class="f-outputlabel flex">Es cargo vinculante?
+                        <i class="material-icons f-tooltip" pTooltip="Indica si es un cargo en el que el empleado deba estar registrado en vinculaciones legales">info</i>
+                    </label>
+                </div>
+                <div class="col-span-12 md:col-span-9">
+                    <p-checkbox size="large" name="esvinculante" [(ngModel)]="cargos.registro.esvinculante" [binary]="true" [disabled]="!editable"></p-checkbox>
+                </div>
+            </div>
+
+
+
+            <div class="col-span-12" *ngIf="!estaVacio(cargos.registro.mdatos.ffincargo)">
+                <div class="title_separator">
+                    <i class="material-icons">adjust</i>
+                    <span>Fin de cargo</span>
+                </div>
+                <hr />
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="ffincargo" class="f-outputlabel">Fecha de fin</label>
+                </div>
+                <div class="col-span-12 md:col-span-3">
+                    <p-datepicker name="ffincargo" [(ngModel)]="cargos.registro.mdatos.ffincargo" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+                        [yearRange]="(anioactual-100)+':'+anioactual" [maxDate]="fechaactual" [disabled]="!editable" [dateFormat]="formatofecha" showButtonBar="true"
+                        (change)="cargos.registro.motivofincargo=null"  appendTo="body"></p-datepicker>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="!estaVacio(cargos.registro.mdatos.ffincargo)">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="motivofin" class="f-outputlabel">Motivo fin de cargo:</label>
+                </div>
+                <div class="col-span-12 md:col-span-9">
+                    <textarea variant="filled" class="!w-full" pTextarea name="motivofin" [(ngModel)]="cargos.registro.motivofincargo" rows="3" mayusculas maxlength="150" required
+                        [disabled]="!editable"></textarea>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <acciones-dialogo [formAcciones]="formDialogoCargo" [componente]="cargos.componentehijo"></acciones-dialogo>
+        </footer>
+    </form>
+</p-dialog>

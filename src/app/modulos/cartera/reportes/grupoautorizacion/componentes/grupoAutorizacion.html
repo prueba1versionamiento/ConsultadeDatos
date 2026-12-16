@@ -1,0 +1,38 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+    </div>
+
+
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div class="col-span-12 md:col-span-2">
+                <label for="fsuc" class="f-outputlabel">Sucursal</label>
+            </div>
+            <div class="col-span-12 md:col-span-3">
+                <p-select class="w-full" appendTo="body" name="fsuc" [options]="lsucursales" [(ngModel)]="mfiltros.csucursalreporte" [filter]="true" filterBy="label"></p-select>
+            </div>
+        </div>
+
+
+    </form>
+
+
+    <div class="f-datacontent grid grid-cols-12 gap-1">
+        <div class="col-span-3">
+            <label class="f-outputlabel">Reporte con montos</label>
+        </div>
+        <div class="col-span-4">
+            <app-jasper #grupocreditos [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporte" clasealineacion="!text-center"></app-jasper>
+        </div>
+    </div>
+
+    <div class="f-datacontent grid grid-cols-12 gap-1">
+        <div class="col-span-3">
+            <label class="f-outputlabel">Reporte sin montos</label>
+        </div>
+        <div class="col-span-4">
+            <app-jasper #grupcredsinmonto [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporteSinMonto" clasealineacion="!text-center"></app-jasper>
+        </div>
+    </div>
+</div>

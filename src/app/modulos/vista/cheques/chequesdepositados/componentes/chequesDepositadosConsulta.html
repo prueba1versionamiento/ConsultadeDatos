@@ -1,0 +1,188 @@
+<div class="f-contenedor-transaccion">
+	<p-tabView>
+		<p-tabPanel header="Carga de archivos CCC1" [selected]="true">
+			<app-carga-archivos-ccc1></app-carga-archivos-ccc1>
+		</p-tabPanel>
+
+
+		<p-tabPanel header="Cheques depositados">
+			<div class="f-acciones-cabecera grid grid-cols-1">
+				<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+			</div>
+			<div class="f-contenedor-transaccion">
+
+				<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 col-span-12 gap-1 mb-1 border border-1 justify-center">
+
+					<div class="grid grid-cols-12 col-span-12 gap-1">
+						<div class="grid grid-cols-12  md:col-span-6 col-span-6">
+							<div class="col-span-3 md:col-span-3">
+								<label for="ffinicio" class="f-outputlabel">Fecha incio:</label>
+							</div>
+							<div class="col-span-9 md:col-span-6">
+								<p-datepicker name="ffinicio" [(ngModel)]="mcampos.finicio" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual"
+									[dateFormat]="formatofecha" required showButtonBar="true"></p-datepicker>
+							</div>
+						</div>
+
+						<div class="grid grid-cols-12  md:col-span-6 col-span-6">
+							<div class="col-span-3 md:col-span-3">
+								<label for="fnombre" class="f-outputlabel">Fecha fin:</label>
+							</div>
+							<div class="col-span-9 md:col-span-6">
+								<p-datepicker name="ffin" [(ngModel)]="mcampos.ffin" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual"
+									[dateFormat]="formatofecha" [minDate]="mcampos.finicio" required showButtonBar="true"></p-datepicker>
+							</div>
+						</div>
+					</div>
+
+					<div class="grid grid-cols-12 col-span-12 gap-1">
+						<div class="grid grid-cols-12 col-span-6 gap-1 md:col-span-3">
+							<div class="col-span-12 md:col-span-6">
+								<label for="fconfirmados" class="f-outputlabel ">Confirmados:</label>
+							</div>
+							<div class="col-span-12 md:col-span-6">
+								<p-checkbox size="large" id="fconfirmados" name="fconfirmados" [(ngModel)]="mcampos.confirmados" [binary]="true" [disabled]="false"
+									(onChange)="manejaConfirmados($event)">
+								</p-checkbox>
+							</div>
+						</div>
+						<div class="grid grid-cols-12 col-span-6 gap-1 md:col-span-3">
+							<div class="col-span-12 md:col-span-6">
+								<label for="fdevueltos" class="f-outputlabel ">Devueltos:</label>
+							</div>
+							<div class="col-span-12 md:col-span-6">
+								<p-checkbox size="large" id="fdevueltos" name="fdevueltos" [(ngModel)]="mcampos.devueltos" [binary]="true" [disabled]="false" (onChange)="manejaDevueltos($event)">
+								</p-checkbox>
+							</div>
+						</div>
+						<div class="grid grid-cols-12 col-span-6 gap-1 md:col-span-3">
+							<div class="col-span-12 md:col-span-8">
+								<label for="fpendientes" class="f-outputlabel ">Pendientes de conciliación:</label>
+							</div>
+							<div class="col-span-12 md:col-span-4">
+								<p-checkbox size="large" id="fpendientes" name="fpendientes" [(ngModel)]="mcampos.pendientes" [binary]="true" [disabled]="false" (onChange)="manejaPendientes($event)">
+								</p-checkbox>
+							</div>
+						</div>
+						<div class="grid grid-cols-12 col-span-6 gap-1 md:col-span-3">
+							<div class="col-span-12 md:col-span-6">
+								<label for="ftodos" class="f-outputlabel ">Todos:</label>
+							</div>
+							<div class="col-span-12 md:col-span-6">
+								<p-checkbox size="large" id="ftodos" name="ftodos" [(ngModel)]="mcampos.todos" [binary]="true" (onChange)="manejaTodos($event)"></p-checkbox>
+							</div>
+						</div>
+					</div>
+					<div class="grid grid-cols-12 col-span-12 gap-1">
+						<div class="grid md:col-span-6 col-span-6">
+							<div class="col-span-3 md:col-span-3">
+								<label for="fconciliacion" class="f-outputlabel">Estatus conciliación</label>
+							</div>
+							<div class="col-span-12 md:col-span-4">
+								<p-select class="w-full" appendTo="body" id="fconciliacion" name="fconciliacion" [options]="lcoincidencias" [(ngModel)]="mcampos.sconciliacion" [filter]="true"
+									filterBy="label" [disabled]="editaoendientes">
+								</p-select>
+							</div>
+							<div class="col-span-12 md:col-span-3"></div>
+						</div>
+					</div>
+				</form>
+
+				<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+					<div class="col-span-12">
+						<p-table [value]="lregistros" [scrollable]="true" scrollHeight="350px" dataKey="idreg">
+							<ng-template pTemplate="caption">
+								<div class="text-lg font-bold">Cheques</div>
+								<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+							</ng-template>
+							<ng-template pTemplate="header">
+								<tr>
+									<th width="50" class="!text-center">Fecha contable</th>
+									<th width="130" class="!text-left">Banco</th>
+									<th width="80" class="!text-left">Cuenta dueña cheque</th>
+									<th width="60" class="!text-right">Número cheque</th>
+									<th width="80" class="!text-right">Valor</th>
+									<th width="90" class="!text-right">Cuenta depositada</th>
+									<th width="110" class="!text-right">Motivo devolución</th>
+									<th width="100" class="!text-left">Estatus conciliación</th>
+									<th *ngIf="activaeditarpendientes" width="50" class="!text-center">Acciones</th>
+								</tr>
+								<tr>
+									<th> </th>
+									<th class="!text-left">
+										<p-select class="w-full" appendTo="body" name="cbancos" [options]="lbancos" [(ngModel)]="mcampos.cbanco" [filter]="true" filterBy="label"
+											(onChange)="filtrarBanco()" appendTo="body">
+										</p-select>
+									</th>
+									<th class="!text-left"><input class="!w-full" type="text" pInputText name="fcuentaduena" [(ngModel)]="mfiltros.cuentaduenacheque" mayusculas maxlength="20" autofoco
+											(keyup.enter)="ejecutarCons($event)" /></th>
+									<th class="!text-right"><input class="!w-full" type="text" pInputText name="fnumcheque" [(ngModel)]="mfiltros.numerocheque" entero maxlength="10"
+											(keyup.enter)="ejecutarCons($event)" /></th>
+									<th></th>
+									<th></th>
+									<th></th>
+									<th></th>
+									<th *ngIf="activaeditarpendientes"></th>
+								</tr>
+							</ng-template>
+							<ng-template pTemplate="body" let-reg>
+								<tr>
+									<td width="50" class="!text-center">{{reg.fcontable}}</td>
+									<td width="130" class="!text-left">{{reg.mdatos.nbanco}}</td>
+									<td width="80" class="!text-left">{{reg.cuentaduenacheque}}</td>
+									<td width="60" class="!text-right">{{reg.numerocheque}}</td>
+									<td width="80" class="!text-right">{{reg.valorcheque}}</td>
+									<td width="90" class="!text-right">{{reg.pk.coperacion}}</td>
+									<td width="110" class="!text-right">{{reg.mdatos.ncausaldevolucion}}</td>
+									<td width="100" class="!text-left">{{reg.mdatos.ncodigocoincidencia}}</td>
+									<td class="!text-center" *ngIf="activaeditarpendientes" width="50">
+										<div class="f-table-actions">
+											<acciones-reg [componente]="componentehijo" [reg]="reg" [mostrarEliminar]="false"></acciones-reg>
+										</div>
+									</td>
+								</tr>
+							</ng-template>
+
+						</p-table>
+					</div>
+				</div>
+
+
+				<p-dialog appendTo="body" header="Cheques depositados pendientes" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" styleClass="w-[90%] md:w-[40%]">
+					<div class="col-span-12">
+						<app-alert-dialog></app-alert-dialog>
+					</div>
+					<form #formDialogo="ngForm" autocomplete="off">
+						<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+							<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+								<div class="col-span-12 md:col-span-4">
+									<label for="cuentacheq" class="f-outputlabel required">Cuenta dueña cheque</label>
+								</div>
+								<div class="col-span-12 md:col-span-8">
+									<input class="!w-full" type="text" pInputText name="cuentacheq" [(ngModel)]="registro.cuentaduenacheque" mayusculas maxlength="20" [disabled]="!editable" />
+								</div>
+							</div>
+
+							<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+								<div class="col-span-12 md:col-span-4">
+									<label for="numcheq" class="f-outputlabel required">Número cheque</label>
+								</div>
+								<div class="col-span-12 md:col-span-8">
+									<input class="!w-full" type="text" pInputText name="numcheq" [(ngModel)]="registro.numerocheque" entero maxlength="10" [disabled]="!editable" />
+								</div>
+							</div>
+						</div>
+						<footer>
+							<acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo"></acciones-dialogo>
+						</footer>
+					</form>
+				</p-dialog>
+			</div>
+
+		</p-tabPanel>
+
+		<p-tabPanel header="Cheques depositados financoop">
+			<app-cheques-financoop></app-cheques-financoop>
+		</p-tabPanel>
+	</p-tabView>
+</div>

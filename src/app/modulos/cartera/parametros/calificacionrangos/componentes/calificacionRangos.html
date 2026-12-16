@@ -1,0 +1,135 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-2">
+				<label for="fctipocredito" class="f-outputlabel required">Segmento</label>
+			</div>
+			<div class="col-span-12 md:col-span-1">
+				<input class="!w-full" type="text" pInputText id="fctipocredito" name="fctipocredito" [(ngModel)]="mfiltrosigual.pk_ctipocredito" />
+			</div>
+			<div class="col-span-12 md:col-span-4">
+				<p-select class="w-full" appendTo="body" id="fctipocredito" name="fctipocredito" [options]="ltipocredito" [(ngModel)]="mfiltrosigual.pk_ctipocredito" autofoco
+					(onChange)="cambiarTipoCredito($event)" required [filter]="true" filterBy="label"></p-select>
+			</div>
+		</div>
+	</form>
+
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Rangos de Calificación</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="100" class="!text-left">Calificación</th>
+						<th class="!text-left">Nombre</th>
+						<th class="!text-right">Días desde</th>
+						<th class="!text-right">Días hasta</th>
+						<th class="!text-right">Días desde cal. interna</th>
+						<th class="!text-right">Días hasta cal. interna</th>
+						<th width="100" class="!text-left">Acciones</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td width="100" class="!text-left">{{reg.pk.ccalificacion}}</td>
+						<td class="!text-left">{{reg.mdatos.ncalificacion}}</td>
+						<td class="!text-right">{{reg.diasdesde}}</td>
+						<td class="!text-right">{{reg.diashasta}}</td>
+						<td class="!text-right">{{reg.diasdesdecalinterna}}</td>
+						<td class="!text-right">{{reg.diashastacalinterna}}</td>
+						<td width="100">
+							<div class="f-table-actions">
+								<acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary">
+					<div class="f-acciones-footer" *ngIf="ins">
+						<button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+					</div>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>
+
+
+
+<p-dialog appendTo="body" header="Calificación" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center">
+	<form #formDialogo="ngForm" autocomplete="off">
+		<div class="f-dialogo" style="max-width: 700px">
+			<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="ntipocredito" class="f-outputlabel required">Segmento</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<input class="!w-full" type="text" pInputText id="ntipocredito" name="ntipocredito" [(ngModel)]="registro.mdatos.ntipocredito" required mayusculas maxlength="80"
+							[disabled]="true" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="pkccalificacion" class="f-outputlabel required">Calificación</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<p-select class="w-full" appendTo="body" id="pkccalificacion" name="pkccalificacion" [options]="lcalificacion" [(ngModel)]="registro.pk.ccalificacion"
+							[disabled]="!editable || !registro.esnuevo" (onChange)="registrarEtiqueta(registro, lcalificacion, 'pk.ccalificacion', 'ncalificacion')" required [filter]="true"
+							filterBy="label"></p-select>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="diasdesde" class="f-outputlabel required">Días desde</label>
+					</div>
+					<div class="col-span-12 md:col-span-3">
+						<input class="!w-full" type="text" pInputText id="diasdesde" name="diasdesde" [(ngModel)]="registro.diasdesde" required entero maxlength="3" [disabled]="!editable" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="diashasta" class="f-outputlabel required">Días hasta</label>
+					</div>
+					<div class="col-span-12 md:col-span-3">
+						<input class="!w-full" type="text" pInputText id="diashasta" name="diashasta" [(ngModel)]="registro.diashasta" required entero maxlength="4" [disabled]="!editable" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="diasdcalint" class="f-outputlabel required">Días desde cal. interna </label>
+					</div>
+					<div class="col-span-12 md:col-span-3">
+						<input class="!w-full" type="text" pInputText id="diasdcalint" name="diasdcalint" [(ngModel)]="registro.diasdesdecalinterna" required entero maxlength="3"
+							[disabled]="!editable" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="diashcalint" class="f-outputlabel required">Días hasta cal. interna</label>
+					</div>
+					<div class="col-span-12 md:col-span-3">
+						<input class="!w-full" type="text" pInputText id="diashcalint" name="diashcalint" [(ngModel)]="registro.diashastacalinterna" required entero maxlength="4"
+							[disabled]="!editable" />
+					</div>
+				</div>
+
+			</div>
+			<footer>
+				<acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo"></acciones-dialogo>
+			</footer>
+		</div>
+	</form>
+</p-dialog>

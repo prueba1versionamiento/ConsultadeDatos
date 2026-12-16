@@ -1,0 +1,228 @@
+<div class="f-contenedor-transaccion">
+  <div class="f-acciones-cabecera grid grid-cols-1">
+    <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+  </div>
+
+  <div class="f-datacontent grid grid-cols-12">
+    <div class="col-span-12">
+      <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px">
+        <ng-template pTemplate="caption">
+          <div class="text-lg font-bold">Productos</div>
+          <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+        </ng-template>
+        <ng-template pTemplate="header">
+          <tr>
+            <th width="60" class="!text-left">Código</th>
+            <th width="300" class="!text-left">Nombre</th>
+            <th width="200" class="!text-left">Categoría</th>
+            <th width="100" class="!text-right">Precio Unitario</th>
+            <th width="70" class="!text-center">Activo?</th>
+            <th width="80" class="!text-center">Es Servicio?</th>
+            <th width="100"></th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-reg>
+          <tr>
+            <td width="60" class="!text-left">{{reg.pk}}</td>
+            <td width="300" class="!text-left">{{reg.nombre}}</td>
+            <td width="200" class="!text-left">{{reg.mdatos.ncategoria}}</td>
+            <td width="100" class="!text-right">{{reg.preciounitario | number:'1.2-2'}}</td>
+            <td width="70">
+              <div class="flex justify-center">
+                <p-checkbox size="large" [ngModel]="reg.activo" [binary]="true" [disabled]="true"></p-checkbox>
+              </div>
+            </td>
+            <td width="80">
+              <div class="flex justify-center">
+                <p-checkbox size="large" [ngModel]="reg.esservicio" [binary]="true" [disabled]="true"></p-checkbox>
+              </div>
+            </td>
+            <td width="100">
+              <div class="f-table-actions">
+                <acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+              </div>
+            </td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="summary">
+          <div class="f-acciones-footer" *ngIf="ins">
+            <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+          </div>
+        </ng-template>
+      </p-table>
+    </div>
+  </div>
+</div>
+
+<app-lov-categorias (eventoLov)="fijarLovCategoria($event)"></app-lov-categorias>
+<app-lov-impuesto #iva (eventoLov)="fijarLovIva($event)"></app-lov-impuesto>
+<app-lov-impuesto #ice (eventoLov)="fijarLovIce($event)"></app-lov-impuesto>
+<app-lov-impuesto #irbpnr (eventoLov)="fijarLovIrbpnr($event)"></app-lov-impuesto>
+
+<app-lov-cuentas-contables (eventoCuentaContable)="fijarLovCuentasContablesSelec($event)"></app-lov-cuentas-contables>
+
+<p-dialog appendTo="body" header="Productos" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" [style]="{width: '600px'}">
+  <form #formDialogo="ngForm" autocomplete="off">
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-3">
+          <label for="pk" class="f-outputlabel required">Código</label>
+        </div>
+        <div class="col-span-12 md:col-span-2">
+          <input class="!w-full" type="text" pInputText name="pk" [(ngModel)]="registro.pk" required mayusculas maxlength="2" [disabled]="true" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-3">
+          <label for="nombre" class="f-outputlabel required">Nombre</label>
+        </div>
+        <div class="col-span-12 md:col-span-9">
+          <input class="!w-full" type="text" pInputText name="nombre" [(ngModel)]="registro.nombre" required mayusculas maxlength="80" [disabled]="!editable" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-3">
+          <label for="activo" class="f-outputlabel">Activo?</label>
+        </div>
+        <div class="col-span-1">
+          <p-checkbox size="large" name="activo" [(ngModel)]="registro.activo" [binary]="true" [disabled]="!editable"></p-checkbox>
+        </div>
+
+        <div class="col-span-12 md:col-span-3">
+          <label for="modificable" class="f-outputlabel">Modificable?</label>
+        </div>
+        <div class="col-span-1">
+          <p-checkbox size="large" name="modificable" [(ngModel)]="registro.modificable" [binary]="true" [disabled]="!editable"></p-checkbox>
+        </div>
+
+        <div class="col-span-12 md:col-span-3">
+          <label for="esservicio" class="f-outputlabel">Es Servicio?</label>
+        </div>
+        <div class="col-span-1">
+          <p-checkbox size="large" name="esservicio" [(ngModel)]="registro.esservicio" [binary]="true" [disabled]="!editable"></p-checkbox>
+        </div>
+      </div>
+
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-3">
+          <label for="preciov" class="f-outputlabel required">Precio Unitario</label>
+        </div>
+        <div class="col-span-12 md:col-span-3">
+          <input class="!w-full" type="text" pInputText name="preciov" [(ngModel)]="registro.preciounitario" required numero [options]="{precision : 4}" maxlength="13" [disabled]="!editable" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-3">
+          <label for="stockmin" class="f-outputlabel required">Stock Mínimo</label>
+        </div>
+        <div class="col-span-12 md:col-span-3">
+          <input class="!w-full" type="text" pInputText name="stockmin" [(ngModel)]="registro.stockminimo" required entero maxlength="9" [disabled]="!editable" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-3">
+          <label for="porcdesc" class="f-outputlabel required">% Descuento</label>
+        </div>
+        <div class="col-span-12 md:col-span-3">
+          <input class="!w-full" type="text" pInputText name="porcdesc" [(ngModel)]="registro.porcentajedescuento" required entero max="100" [disabled]="!editable" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-3">
+          <label for="ccategoria" class="f-outputlabel required">Categoría</label>
+        </div>
+        <div class="col-span-1">
+          <input class="!w-full" name="ccategoria" type="text" pInputText [(ngModel)]="registro.ccategoria" [readOnly]="true" required class="!text-right" />
+        </div>
+        <div class="col-span-7">
+          <input class="!w-full" type="text" pInputText name="ncategoria" [(ngModel)]="registro.mdatos.ncategoria" [readOnly]="true" />
+        </div>
+        <div class="col-span-1">
+          <button pButton type="button" name="lovcat" (click)="mostrarLovCategoria()" icon="pi pi-directions" class="p-button-rounded f-float-right"></button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-3">
+          <label for="civa" class="f-outputlabel required">IVA</label>
+        </div>
+        <div class="col-span-1">
+          <input class="!w-full" name="civa" type="text" pInputText [(ngModel)]="registro.cimpuestoiva" [readOnly]="true" required class="!text-right" />
+        </div>
+        <div class="col-span-3">
+          <input class="!w-full" type="text" pInputText name="niva" [(ngModel)]="registro.mdatos.niva" [readOnly]="true" />
+        </div>
+        <div class="col-span-1">
+          <button pButton type="button" name="loviva" (click)="mostrarLovIva()" icon="pi pi-directions" class="p-button-rounded f-float-right"></button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-3">
+          <label for="cice" class="f-outputlabel">ICE</label>
+        </div>
+        <div class="col-span-1">
+          <input class="!w-full" name="cice" type="text" pInputText [(ngModel)]="registro.cimpuestoice" [readOnly]="true" class="!text-right" />
+        </div>
+        <div class="col-span-3">
+          <input class="!w-full" type="text" pInputText name="nice" [(ngModel)]="registro.mdatos.nice" [readOnly]="true" />
+        </div>
+        <div class="col-span-1">
+          <button pButton type="button" name="lovice" (click)="mostrarLovIce()" icon="pi pi-directions" class="p-button-rounded f-float-right"></button>
+        </div>
+        <div class="col-span-3">
+          <input class="!w-full" type="text" pInputText name="ice" [(ngModel)]="registro.ice" numero maxlength="11" [disabled]="!editable" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-3">
+          <label for="cirbpnr" class="f-outputlabel">IRBPNR</label>
+        </div>
+        <div class="col-span-1">
+          <input class="!w-full" name="cirbpnr" type="text" pInputText [(ngModel)]="registro.cimpuestoirbpnr" [readOnly]="true" class="!text-right" />
+        </div>
+        <div class="col-span-3">
+          <input class="!w-full" type="text" pInputText name="nirbpnr" [(ngModel)]="registro.mdatos.nirbpnr" [readOnly]="true" />
+        </div>
+        <div class="col-span-1">
+          <button pButton type="button" name="lovirbpnr" (click)="mostrarLovIrbpnr()" icon="pi pi-directions" class="p-button-rounded f-float-right"></button>
+        </div>
+      </div>
+
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-3">
+          <label for="ccuenta" class="f-outputlabel">Cuenta Contable</label>
+        </div>
+        <div class="col-span-2">
+          <input class="!w-full" name="ccuenta" type="text" pInputText [(ngModel)]="registro.codigocontable" [readOnly]="true" class="!text-right" />
+        </div>
+        <div class="col-span-6">
+          <input class="!w-full" type="text" pInputText name="ncuenta" [(ngModel)]="registro.mdatos.ncuenta" [readOnly]="true" />
+        </div>
+        <div class="col-span-1">
+          <button pButton type="button" name="lovcuentasContables" (click)="mostrarlovcuentasContables()" icon="pi pi-directions" class="p-button-rounded f-float-right"></button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-3">
+          <label for="desc" class="f-outputlabel required">Descripción</label>
+        </div>
+        <div class="col-span-12 md:col-span-9">
+          <textarea variant="filled" class="!w-full" pTextarea name="desc" [(ngModel)]="registro.descripcion" required mayusculas maxlength="200" rows="4" [disabled]="!editable"></textarea>
+        </div>
+      </div>
+    </div>
+    <footer>
+      <acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo"></acciones-dialogo>
+    </footer>
+  </form>
+</p-dialog>

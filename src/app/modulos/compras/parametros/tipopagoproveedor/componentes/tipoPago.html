@@ -1,0 +1,76 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+    </div>
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="col-span-12">
+            <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Tipo de pago Proveedores</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="70" class="!text-left">Código</th>
+                        <th width="160" class="!text-left">Nombre</th>
+                        <th width="160" class="!text-left">Tipo pago</th>
+                        <th width="80" class="!text-center"> Acciones</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td width="70" class="!text-left">{{reg.pk}}</td>
+                        <td width="160" class="!text-left">{{reg.nombre}}</td>
+                        <td width="160" class="!text-left">{{reg.mdatos.nformapago}}</td>
+                        <td width="80" class="!text-center">
+                            <div class="f-table-actions">
+                                <acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="summary">
+                    <div class="f-acciones-footer" *ngIf="ins">
+                        <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+                    </div>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>
+
+<p-dialog appendTo="body" header="Tipo de Pago" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" [style]="{width: '600px'}">
+    <form #formDialogo="ngForm" autocomplete="off">
+        <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="pk" class="f-outputlabel">Código</label>
+                </div>
+                <div class="col-span-12 md:col-span-2">
+                    <input class="!w-full" type="text" pInputText name="pk" [(ngModel)]="registro.pk" required mayusculas maxlength="2" [disabled]="true" />
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="nombre" class="f-outputlabel required">Nombre:</label>
+                </div>
+                <div class="col-span-12 md:col-span-9">
+                    <input class="!w-full" type="text" pInputText name="nombre" [(ngModel)]="registro.nombre" required mayusculas maxlength="80" [disabled]="!editable" />
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="estado" class="f-outputlabel required">Forma pago</label>
+                </div>
+                <div class="col-span-12 md:col-span-9">
+                    <p-select class="w-full" appendTo="body" name="estado" [options]="lformapago" [(ngModel)]="registro.cformapago" [disabled]="!editable" [filter]="true" filterBy="label"
+                        appendTo="body" required (onChange)="fijarFormaPago($event)">
+                    </p-select>
+                </div>
+            </div>
+        </div>
+        <footer>
+            <acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo"></acciones-dialogo>
+        </footer>
+    </form>
+</p-dialog>

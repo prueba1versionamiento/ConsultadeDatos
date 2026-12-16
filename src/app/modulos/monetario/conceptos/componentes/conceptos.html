@@ -1,0 +1,82 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 col-span-12gap-1 border border-1">
+		<div class="grid grid-cols-12 col-span-12 md:col-span-8 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-2">
+				<label for="fcconcepto" class="f-outputlabel required">Concepto</label>
+			</div>
+			<div class="col-span-9 md:col-span-1">
+				<input class="!w-full" id="fcconcepto" name="fcconcepto" type="text" pInputText [(ngModel)]="mfiltros.pk_cconcepto" [readOnly]="true" />
+			</div>
+			<div class="col-span-2 md:col-span-8">
+				<input class="!w-full" type="text" pInputText id="fnconcepto" name="fnconcepto" [(ngModel)]="mcampos.nconcepto" [readOnly]="true" />
+			</div>
+			<div class="col-span-1">
+				<button pButton type="button" id="lovconcepto" name="lovconcepto" (click)="mostrarLovConcepto()" icon="pi pi-directions" class="p-button-rounded">
+				</button>
+			</div>
+			<app-lov-concepto-reg (eventoRetornoLov)="fijarLovConceptoSelec($event)"></app-lov-concepto-reg>
+		</div>
+	</form>
+
+
+	<form #formularioConcepto="ngForm" autocomplete="off">
+		<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+			<div class="col-span-12">
+				<div class="title_separator">
+					<i class="material-icons">adjust</i>
+					<span>Datos de concepto</span>
+				</div>
+				<hr />
+			</div>
+
+			<acciones-editar [formAcciones]="formularioConcepto" [componentes]="[componentehijo]" class="grid grid-cols-12 col-span-12 gap-1 mb-1"></acciones-editar>
+
+			<div class="grid grid-cols-12 col-span-12 md:col-span-10 gap-1">
+				<div class="grid grid-cols-12 col-span-6 gap-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="cusuario" class="f-outputlabel required">Código</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<input class="!w-full" type="text" pInputText name="pkcconcepto" [(ngModel)]="registro.pk.cconcepto" [disabled]="!editable || !registro.esnuevo" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-6 gap-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="nombre" class="f-outputlabel required">Nombre</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<input class="!w-full" type="text" pInputText id="nombre" name="nombre" mayusculas [(ngModel)]="registro.nombre" maxlength="30" [disabled]="!editable" required />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-6 gap-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="pkcmodulo" class="f-outputlabel required">Módulo</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<p-select class="w-full" appendTo="body" id="fpkcmodulo" name="fpkcmodulo" [options]="lmodulos" [(ngModel)]="registro.pk.cmodulo" required
+							[disabled]="!editable || !registro.esnuevo" [filter]="true" filterBy="label">
+						</p-select>
+					</div>
+				</div>
+			</div>
+		</div>
+	</form>
+
+	<div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<div class="title_separator">
+				<i class="material-icons">adjust</i>
+				<span>Rubros</span>
+			</div>
+			<hr />
+		</div>
+		<app-rubroconcepto class="col-span-12"></app-rubroconcepto>
+	</div>
+</div>

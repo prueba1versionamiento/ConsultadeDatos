@@ -1,0 +1,48 @@
+<p-dialog appendTo="body" header="Detalle de billetes alta denominación" [(visible)]="mostrarBilletes" styleClass="w-[90%] md:w-[50%]" [modal]="true" [closable]="false" [closeOnEscape]="false">
+  <div class="col-span-12 mb-1">
+    <app-alert-dialog></app-alert-dialog>
+  </div>
+
+  <div class="f-datacontent grid grid-cols-12">
+    <div class="col-span-12">
+      <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" #tblcheques>
+        <ng-template pTemplate="caption">
+          <div class="text-lg font-bold">Billetes de alta denominación</div>
+        </ng-template>
+        <ng-template pTemplate="header">
+          <tr>
+            <th width="80">Denominación billete</th>
+            <th width="120">Serie</th>
+            <th width="20"></th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-reg>
+          <tr>
+
+            <td width="80" class="!text-left">
+              <p-select class="w-full" appendTo="body" name="billete" [options]="lbilletes" [(ngModel)]="reg.cdenominacion" required [filter]="true" filterBy="label" appendTo="body"></p-select>
+            </td>
+
+            <td width="120" class="!text-right">
+              <p-inputgroup>
+                <input class="!w-full" #serieInput [name]="'serie' + i" pInputText [(ngModel)]="reg.serie" mayusculas maxlength="15" (blur)="validarSerieBilletes(i)" />
+              </p-inputgroup>
+            </td>
+            <td width="20" class="!text-right">
+              <div class="f-table-actions">
+                <acciones-reg [componente]="componentehijo" [reg]="reg" [mostrarEditar]="false"></acciones-reg>
+              </div>
+            </td>
+          </tr>
+        </ng-template>
+
+        <ng-template pTemplate="summary">
+          <div class="f-acciones-footer" *ngIf="ins">
+            <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+            <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="cancelar()" label="Confirmar" class="f-btn f-float-left"></button>
+          </div>
+        </ng-template>
+      </p-table>
+    </div>
+  </div>
+</p-dialog>

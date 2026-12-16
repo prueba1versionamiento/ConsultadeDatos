@@ -1,0 +1,168 @@
+<div class="f-contenedor-transaccion">
+    @if (permiteBusquedaPorPersona) {
+    <div class="f-acciones-cabecera col-span-12">
+        <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+    </div>
+
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+        <div class="col-span-12 md:col-span-2">
+            <label for="fpkcpersona" class="f-outputlabel required">Persona</label>
+        </div>
+        <div class="col-span-2 md:col-span-1">
+            <input class="!w-full" name="fpkcpersona" type="text" pInputText [(ngModel)]="mcampos.cpersona" required [readOnly]="true" />
+        </div>
+        <div class="col-span-9 md:col-span-4">
+            <input class="!w-full" type="text" pInputText name="fnpersona" [(ngModel)]="mcampos.npersona" [readOnly]="true" />
+        </div>
+        <div class="col-span-1 md:col-span-3">
+            <button pButton type="button" name="lovpersonas" (click)="mostrarLovPersonas()" icon="pi pi-directions" class="p-button-rounded" autofoco>
+            </button>
+        </div>
+
+        <app-lov-personas (eventoCliente)="fijarLovPersonasSelec($event)"></app-lov-personas>
+
+    </form>
+    }
+
+    <div class="f-datacontent grid col-span-12">
+        <div class="col-span-12">
+            <p-table [value]="lregistros" [scrollable]="true" scrollHeight="350px" dataKey="idreg">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">REGISTRO AUXILIAR DE INVENTARIOS (M/MP/PP)</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="200" class="!text-left">Tipo de Producto</th>
+                        <th>Descripción</th>
+                        <th width="100" class="!text-right">Cantidad</th>
+                        <th width="100" class="!text-right">Precio de Costo Unit.</th>
+                        <th width="100" class="!text-right">Valor Total</th>
+                        <th width="100" class="!text-right">Precio de Venta Unit.</th>
+                        <th width="100" class="!text-right">Valor Total</th>
+                        <th width="100" class="!text-center">Acciones</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td width="200" class="!text-left">{{reg.mdatos.ntipoproducto}}</td>
+                        <td>{{reg.mdatos.nproducto}}</td>
+                        <td width="100" class="!text-right">{{reg.cantidad}}</td>
+                        <td width="100" class="!text-right">$ {{reg.costounitario | number: '1.2-2'}}</td>
+                        <td width="100" class="!text-right">$ {{reg.cantidad * reg.costounitario | number: '1.2-2'}}</td>
+                        <td width="100" class="!text-right">$ {{reg.precioventaunitario | number: '1.2-2'}}</td>
+                        <td width="100" class="!text-right">$ {{reg.cantidad * reg.precioventaunitario | number: '1.2-2'}}</td>
+                        <td width="100">
+                            <div class="f-table-actions">
+                                <acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="footer">
+                    <tr>
+                        <td colspan="4" class="!text-right">VALOR TOTAL DE INVENTARIO</td>
+                        <td class="!text-right">$ {{totalCosto | number: '1.2-2' }}</td>
+                        <td colspan="1" class="!text-right"></td>
+                        <td class="!text-right">$ {{totalVentas | number: '1.2-2' }}</td>
+                        <td width="50"></td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="summary">
+                    <div class="f-acciones-footer" *ngIf="ins">
+                        <button type="button" pButton icon="pi pi-plus-circle" (click)="agregarNuevoRegistro()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+                    </div>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+
+</div>
+
+<app-lov-catalogo-productos (eventoCliente)="fijarLovCatalogoInventarios($event)"></app-lov-catalogo-productos>
+
+<p-dialog header="REGISTRO AUXILIAR DE INVENTARIOS" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center">
+    <form #formDialogoEstatus="ngForm" autocomplete="off">
+        <div class="f-dialogo" style="width: 700px">
+            <div class="f-datacontent grid grid-cols-12 gap-1">
+
+                <div class="grid grid-cols-12 col-span-12">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="regcpersona" class="f-outputlabel required">Código</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <input class="!w-full" type="text" pInputText name="regcpersona" [(ngModel)]="registro.pk.cpersona" required mayusculas [disabled]="true" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="regnpersona" class="f-outputlabel required">Nombre de Persona</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <input class="!w-full" type="text" pInputText name="regnpersona" [(ngModel)]="registro.mdatos.npersona" required [disabled]="true" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="regTipoProducto" class="f-outputlabel required">Tipo de producto</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <input class="!w-full" type="text" pInputText name="regTipoProducto" [(ngModel)]="registro.mdatos.ntipoproducto" required mayusculas [disabled]="true" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="regDescripcion" class="f-outputlabel required">Tipo de producto</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <input class="!w-full" type="text" pInputText name="regDescripcion" [(ngModel)]="registro.mdatos.nproducto" required mayusculas [disabled]="true" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="regCantidad" class="f-outputlabel required">Cantidad</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <input class="!w-full" type="text" pInputText name="regCantidad" [(ngModel)]="registro.cantidad" (keypress)="validarNumero($event)" min="0" [maxlength]="12" required
+                            [disabled]="!editable" class="!text-right" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="regCostoUnit" class="f-outputlabel required">Precio de Costo Unit.</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8 !text-right">
+                        <p-inputgroup>
+                            <p-inputgroup-addon>
+                                <i class="pi pi-dollar"></i>
+                            </p-inputgroup-addon>
+                            <input class="!w-full" name="regCostoUnit" type="text" pInputText [(ngModel)]="registro.costounitario" numero [maxlength]="12" required [disabled]="!editable" />
+                        </p-inputgroup>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="regVentaUnit" class="f-outputlabel required">Precio de Venta Unit.</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8 !text-right">
+                        <p-inputgroup>
+                            <p-inputgroup-addon>
+                                <i class="pi pi-dollar"></i>
+                            </p-inputgroup-addon>
+                            <input class="!w-full" name="regVentaUnit" type="text" pInputText [(ngModel)]="registro.precioventaunitario" numero [maxlength]="12" required [disabled]="!editable" />
+                        </p-inputgroup>
+                    </div>
+                </div>
+            </div>
+            <footer>
+                <acciones-dialogo [formAcciones]="formDialogoEstatus" [componente]="componentehijo"></acciones-dialogo>
+            </footer>
+        </div>
+    </form>
+</p-dialog>

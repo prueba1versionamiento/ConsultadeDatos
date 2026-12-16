@@ -1,0 +1,87 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="tran === 502">
+			<div class="grid grid-cols-12 col-span-8 gap-1">
+				<div class="col-span-12 md:col-span-2">
+					<label for="fsucursal" class="f-outputlabel">Sucursales:</label>
+				</div>
+				<div class="col-span-12 md:col-span-9">
+					<p-select class="w-full" appendTo="body" name="sucursal" [options]="lsucursales" [(ngModel)]="mfiltros.csucursal" [disabled]="true" required
+						(onChange)="cambiarSucursal($event.value)" [disabled]="todossucursales" [filter]="true" filterBy="label">
+					</p-select>
+				</div>
+			</div>
+			<div class="col-span-3 md:col-span-4 flex justify-start">
+				<div class="flex flex-col items-center leading-tight">
+					<label for="ingredient1" class="-mt-2">Todos</label>
+					<p-checkbox size="large" inputId="ingredient1" name="todossucursales" [(ngModel)]="todossucursales" [binary]="true" (onChange)="todosSucursal()" />
+				</div>
+			</div>
+		</div>
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="tran === 501 || tran === 502">
+			<div class="grid grid-cols-12 col-span-9 md:col-span-8 gap-1">
+				<div class="col-span-12 md:col-span-2">
+					<label for="pkcusuario" class="f-outputlabel"> Usuario </label>
+				</div>
+				<div class="col-span-2 md:col-span-2">
+					<input class="!w-full" name="cusuario" type="text" pInputText [(ngModel)]="mfiltros.cusuario" [readOnly]="true" [disabled]="todosusuarios" />
+				</div>
+				<div class="col-span-6 md:col-span-6">
+					<input class="!w-full" type="text" pInputText name="fusr" [(ngModel)]="mcampos.npersona" [readOnly]="true" [disabled]="todosusuarios" />
+				</div>
+				<div class="col-span-4 md:col-span-2">
+					<button pButton type="button" name="lovusr" (click)="mostrarLovUsuarios()" icon="pi pi-directions" class="p-button-rounded" [disabled]="todosusuarios">
+					</button>
+					<button pButton type="button" name="encerausu" (click)="mfiltros.cusuario=null;mcampos.npersona=null;" icon="pi pi-replay" [disabled]="todosusuarios">
+					</button>
+				</div>
+			</div>
+			<div class="col-span-3 md:col-span-4 flex justify-start">
+				<div class="flex flex-col items-center leading-tight">
+					<label for="ingredient1" class="-mt-2">Todos</label>
+					<p-checkbox size="large" inputId="ingredient1" name="todosusuarios" [(ngModel)]="todosusuarios" [binary]="true" (onChange)="todosUsuarios()" />
+				</div>
+			</div>
+			<app-lov-usuarios (eventoCliente)="fijarLovUsuariosSelec($event)"></app-lov-usuarios>
+		</div>
+
+
+
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="grid grid-cols-12 col-span-12 md:col-span-8 gap-1">
+				<div class="col-span-12 md:col-span-2">
+					<label for="fcalculo" class="f-outputlabel">Fecha Inicio:</label>
+				</div>
+				<div class="col-span-10 md:col-span-3">
+					<p-datepicker fluid appendTo="body" name="fcalculo" [(ngModel)]="mcampos.fdesde" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+						[yearRange]="anioactual-100+':'+anioactual" [dateFormat]="formatofecha" [maxDate]="fechaactual" showButtonBar="true"></p-datepicker>
+				</div>
+				<div class="col-span-12 md:col-span-2">
+					<label for="fcalculo" class="f-outputlabel">Fecha Fin:</label>
+				</div>
+				<div class="col-span-10 md:col-span-3">
+					<p-datepicker fluid appendTo="body" name="fcalculo" [minDate]="mcampos.fdesde" [maxDate]="fechaactual" [(ngModel)]="mcampos.fhasta" [showIcon]="true" [monthNavigator]="true"
+						[yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual" [dateFormat]="formatofecha" showButtonBar="true"></p-datepicker>
+				</div>
+			</div>
+		</div>
+
+	</form>
+
+	<div class="f-datacontent grid grid-cols-12 gap-1">
+		<div class="grid grid-cols-12 col-span-6 gap-1">
+			<div class="col-span-12 md:col-span-5">
+				<label class="f-outputlabel"> Huellas registradas</label>
+			</div>
+			<div class="col-span-12 md:col-span-7">
+				<app-jasper #apertura [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporte">
+				</app-jasper>
+			</div>
+		</div>
+	</div>
+
+</div>

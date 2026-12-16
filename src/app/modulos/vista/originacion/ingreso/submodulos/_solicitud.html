@@ -1,0 +1,464 @@
+<div class="f-contenedor-transaccion">
+    <form #formularioSolicitud="ngForm" autocomplete="off">
+        <div class="f-datacontent">
+            <acciones-editar [formAcciones]="formularioSolicitud" [componentes]="[componentehijo, condicionGiro, acumulacion, datos]"
+                class="grid grid-cols-12 col-span-12 gap-1 mb-1"></acciones-editar>
+            <div class="grid grid-cols-12 gap-1 mb-2">
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="ncuenta" class="f-outputlabel required">Nombre cuenta:</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <input class="!w-full" type="text" pInputText id="ncuenta" name="ncuenta" [(ngModel)]="registro.nombre" [disabled]="!editable" required (blur)="quitarEspacios()" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 gap-1 mb-2">
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="fcproducto" class="f-outputlabel required">Producto:</label>
+                    </div>
+                    <div class="col-span-2 md:col-span-1">
+                        <input class="!w-full" type="text" pInputText name="fcproducto" [(ngModel)]="registro.cproducto" [disabled]="true" />
+                    </div>
+                    <div class="col-span-10 md:col-span-7">
+                        <p-select class="w-full" appendTo="body" name="flcproducto" [options]="lproducto" [(ngModel)]="registro.cproducto" (onChange)="filtrarTipoProducto($event.value)" required
+                            [disabled]="!editable" [filter]="true" filterBy="label"></p-select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="fctipoproducto" class="f-outputlabel required">Tipo Producto:</label>
+                    </div>
+                    <div class="col-span-2 md:col-span-1">
+                        <input class="!w-full" type="text" pInputText name="fctipoproducto" [(ngModel)]="registro.ctipoproducto" [disabled]="true" />
+                    </div>
+                    <div class="col-span-10 md:col-span-7">
+                        <p-select class="w-full" appendTo="body" id="fctipoproducto" name="fctipoproducto" [options]="ltipoproducto" [(ngModel)]="registro.ctipoproducto"
+                            (onChange)="cambiarTipoProducto($event.value)" required [disabled]="!editable" [filter]="true" filterBy="label"></p-select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 gap-1 mb-2">
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="depinicial" class="f-outputlabel required">Depósito inicial:</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <p-inputgroup>
+                            <p-inputgroup-addon>
+                                <i class="pi pi-dollar"></i>
+                            </p-inputgroup-addon>
+                            <input class="!w-full" type="text" pInputText id="depinicial" name="depinicial" [(ngModel)]="registro.montodepositoinicial" numero [disabled]="true" />
+                        </p-inputgroup>
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-6 gap-1 md:col-span-3" *ngIf="false">
+                    <div class="col-span-12 md:col-span-8">
+                        <label for="retestcta" class="f-outputlabel required">Retener estado cuenta?:</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-4">
+                        <p-checkbox size="large" id="retestcta" name="retestcta" [(ngModel)]="registro.retieneestadocuenta" [binary]="true" [disabled]="!editable"
+                            (onChange)="manejaRetieneEstadoCuenta($event)">
+                        </p-checkbox>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 gap-1 mb-2" *ngIf="false">
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="sucret" class="f-outputlabel">Sucursal retención:</label>
+                    </div>
+                    <div class="col-span-2 md:col-span-1">
+                        <input class="!w-full" type="text" pInputText id="csuc" name="csuc" [(ngModel)]="registro.csucursalretencion" entero [disabled]="true" />
+                    </div>
+                    <div class="col-span-10 md:col-span-7">
+                        <p-select class="w-full" appendTo="body" id="sucret" name="sucret" [options]="lsucursales" [(ngModel)]="registro.csucursalretencion" (onChange)="cambiarSucursal($event)"
+                            [disabled]="!editable || !registro.retieneestadocuenta" required [filter]="true" filterBy="label">
+                        </p-select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="ageret" class="f-outputlabel ">Agencia retención:</label>
+                    </div>
+                    <div class="col-span-2 md:col-span-1">
+                        <input class="!w-full" type="text" pInputText id="cage" name="cage" [(ngModel)]="registro.cagenciaretencion" entero [disabled]="true" />
+                    </div>
+                    <div class="col-span-10 md:col-span-7">
+                        <p-select class="w-full" appendTo="body" id="ageret" name="ageret" [options]="lagencias" [(ngModel)]="registro.cagenciaretencion"
+                            [disabled]="!editable || !registro.retieneestadocuenta" [filter]="true" filterBy="label">
+                        </p-select>
+                    </div>
+                </div>
+            </div>
+            <div class="grid grid-cols-12 gap-1 mb-2">
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="pkcusuarioejec" class="f-outputlabel">Usuario ejecutivo:</label>
+                    </div>
+                    <div class="col-span-3 md:col-span-2">
+                        <input class="!w-full" name="pkcusuarioejec" type="text" pInputText [(ngModel)]="registro.cusuarioejecutivo" [readOnly]="true" required />
+                    </div>
+                    <div class="col-span-8 md:col-span-5">
+                        <input class="!w-full" type="text" pInputText name="ncusuarioejec" [(ngModel)]="nombreUsuarioEjecutivoSeleccionado" [readOnly]="true" />
+                    </div>
+                    <div class="col-span-1 md:col-span-1">
+                        <button pButton type="button" id="lovusr" name="lovusr" (click)="mostrarLovUsuarios()" icon="pi pi-directions" class="p-button-rounded f-float-right" autofoco
+                            [disabled]="!editable"></button>
+                        <app-lov-usuarios (eventoCliente)="fijarLovUsuariosSelec($event)"></app-lov-usuarios>
+                    </div>
+                </div>
+            </div>
+            <div class="grid grid-cols-12 gap-1 mb-2">
+                <div class="grid grid-cols-12 col-span-6 gap-1 md:col-span-3">
+                    <div class="col-span-12 md:col-span-8">
+                        <label for="manejalibreta" class="f-outputlabel required">Maneja libreta?:</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-4">
+                        <p-checkbox size="large" name="manejalibreta" [(ngModel)]="registro.manejalibreta" [binary]="true" [disabled]="!editable"></p-checkbox>
+                    </div>
+                </div>
+                <ng-container *ngIf="controlEdad then controlaedad else nocontrolaedad"></ng-container>
+                <ng-template #controlaedad>
+                    <div *ngIf="tipopersona === 'N' else juridico" class="grid grid-cols-12 col-span-6 gap-1 md:col-span-3">
+                        <div class="col-span-12 md:col-span-8">
+                            <label for="manejahuella" class="f-outputlabel required">Maneja huella digital?:</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-4">
+                            <p-checkbox size="large" name="manejahuella" [(ngModel)]="registro.manejahuella" [binary]="true" [disabled]="!esmayoredad"></p-checkbox>
+                        </div>
+                    </div>
+                    <ng-template #juridico>
+                        <div class="grid grid-cols-12 col-span-6 gap-1 md:col-span-3">
+                            <div class="col-span-12 md:col-span-8">
+                                <label for="manejahuella" class="f-outputlabel required">Maneja huella digital?:</label>
+                            </div>
+                            <div class="col-span-12 md:col-span-4">
+                                <p-checkbox size="large" name="manejahuella" [(ngModel)]="registro.manejahuella" [binary]="true" [disabled]="!editable"></p-checkbox>
+                            </div>
+                        </div>
+                    </ng-template>
+                </ng-template>
+                <ng-template #nocontrolaedad>
+                    <div class="grid grid-cols-12 col-span-6 gap-1 md:col-span-3">
+                        <div class="col-span-12 md:col-span-8">
+                            <label for="manejahuella" class="f-outputlabel required">Maneja huella digital?:</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-4">
+                            <p-checkbox size="large" name="manejahuella" [(ngModel)]="registro.manejahuella" [binary]="true" [disabled]="!editable"></p-checkbox>
+                        </div>
+                    </div>
+                </ng-template>
+
+                @if(tipopersona === 'N' && esmayoredad){
+                <div class="grid grid-cols-12 col-span-6 gap-1 md:col-span-3">
+                    <div class="col-span-12 md:col-span-8">
+                        <label for="firmadigital" class="f-outputlabel required">Digitalizar documentos?</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-4">
+                        <p-checkbox size="large" name="firmadigital" [(ngModel)]="registro.firmadigital" [binary]="true" [disabled]="!editable || !digitalizarDocumentos"
+                            (onChange)="cambioEstadoFirma($event)"></p-checkbox>
+                    </div>
+                </div>
+                }
+            </div>
+
+
+            <div class="grid grid-cols-12 gap-1 mb-2" *ngIf="(esmayoredad || tipopersona !== 'N') && !tienecertaportacion && validarcertificadoAportacion">
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="retestcta" class="f-outputlabel required">Desea ser socio:</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <p-checkbox size="large" id="retestcta" name="retestcta" [(ngModel)]="registro.deseasersocio" [binary]="true" [disabled]="!editable" (onChange)="manejaQuiereSersocio($event)">
+                        </p-checkbox>
+                    </div>
+                </div>
+            </div>
+
+            <div class=" grid grid-cols-12 gap-1 mb-2" *ngIf="tienetasapreferencial">
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="tasapref" class="f-outputlabel required">Tasa Preferencial:</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-1">
+                        <input class="!w-full" type="text" pInputText id="tasapref" name="tasapref" [(ngModel)]="registro.tasapreferencial" numero max="10" required />
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-span-12" *ngIf="escuentaacumulacion">
+                <div class="title_separator">
+                    <i class="material-icons">adjust</i>
+                    <span>Cuenta de acumulación</span>
+                </div>
+                <hr />
+
+                <div class="grid grid-cols-12 gap-1 mb-2">
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="montoacu" class="f-outputlabel required">Monto pactado:</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <p-inputgroup>
+                                <p-inputgroup-addon>
+                                    <i class="pi pi-dollar"></i>
+                                </p-inputgroup-addon>
+                                <input class="!w-full" type="text" pInputText id="montoacu" name="montoacu" [(ngModel)]="acumulacion.registro.montopactado" numero maxlength="8" required
+                                    [disabled]="!editable" />
+                            </p-inputgroup>
+                        </div>
+
+                    </div>
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="numcuoacu" class="f-outputlabel required">Número de cuotas mensuales:</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <input class="!w-full" type="text" pInputText name="numcuoacu" [(ngModel)]="acumulacion.registro.mesespactados" entero maxlength="3" required [disabled]="!editable" />
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                            <div class="col-span-12 md:col-span-4">
+                                <label for="renovable" class="f-outputlabel">Renovable:</label>
+                            </div>
+                            <div class="col-span-12 md:col-span-8">
+                                <p-checkbox size="large" id="renovable" name="renovable" [(ngModel)]="acumulacion.registro.renovable" [binary]="true" [disabled]="!editable"
+                                    (onChange)="manejarRenovable($event)">
+                                </p-checkbox>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                            <div class="col-span-12 md:col-span-4">
+                                <label for="debitoaut" class="f-outputlabel">Debito Automatico:</label>
+                            </div>
+                            <div class="col-span-12 md:col-span-8">
+                                <p-checkbox size="large" id="debitoaut" name="debitoaut" [(ngModel)]="acumulacion.registro.debitoautomatico" [binary]="true" [disabled]="esobligatoriodebitoautomatico"
+                                    (onChange)="debitoAutomatico($event)">
+                                </p-checkbox>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                            <div class="col-span-12 md:col-span-4">
+                                <label for="cancelacionencuenta" class="f-outputlabel">Cancela con crédito o cuenta:</label>
+                            </div>
+                            <div class="col-span-12 md:col-span-8">
+                                <p-checkbox size="large" id="cancelacionencuenta" name="cancelacionencuenta" [(ngModel)]="acumulacion.registro.cancelacionencuenta" [binary]="true"
+                                    [disabled]="!editable" (onChange)="cancelacionCredito($event)">
+                                </p-checkbox>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                            <div class="col-span-12 md:col-span-4">
+                                <label for="finiciopago" class="f-outputlabel">Fecha inicio de pagos
+                                    <i class="material-icons f-tooltip" pTooltip="Fecha inicio de tabla acumulada">info</i>
+                                </label>
+                            </div>
+                            <div class="col-span-12 md:col-span-4">
+                                <p-datepicker name="finiciopago" [(ngModel)]="acumulacion.registro.mdatos.fapertura" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+                                    [yearRange]="anioactual+':'+(anioactual+1)" [dateFormat]="formatofecha" showButtonBar="true" [minDate]="acumulacion.minDateValue"
+                                    [maxDate]="acumulacion.maxDateValue"></p-datepicker>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                            <div class="col-span-12 md:col-span-4">
+                                <label for="motinv" class="f-outputlabel">Motivo de la inversion</label>
+                            </div>
+                            <div class="col-span-12 md:col-span-8">
+                                <p-select class="w-full" appendTo="body" id="motinv" name="motinv" [options]="acumulacion.lmotivoinversion" [(ngModel)]="acumulacion.registro.cmotivoinversion"
+                                    [disabled]="!editable" required [filter]="true" filterBy="label"></p-select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+
+                        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                            <div class="col-span-12 md:col-span-4">
+                                <label for="lovopervista" class="f-outputlabel required">Operación debito y/o pago:</label>
+                            </div>
+                            <div class="col-span-10 md:col-span-7">
+                                <input class="!w-full" type="text" pInputText name="lovopervista" maxlength="15" [(ngModel)]="acumulacion.registro.coperaciondebitoopagao" [readOnly]="true" />
+                            </div>
+                            <div class="col-span-2 md:col-span-1 text-right">
+                                <button pButton type="button" name="lovoperacionvista" (click)="mostrarLovOperacionVista()" *ngIf="editable" icon="pi pi-directions" class="p-button-rounded"
+                                    autofoco></button>
+                            </div>
+                            <app-lov-operacion-vista (eventoOperVista)="fijarLovOperacionSelec($event)"></app-lov-operacion-vista>
+                        </div>
+
+                    </div>
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-12 gap-1 mb-1 md:col-span-6">
+                            <button pButton type="button" name="simular" label="Simular" class="w-auto" icon="pi pi-refresh" (click)="cabecera.simular()">
+                            </button>
+
+                        </div>
+
+                        <div class="col-span-12 gap-1 mb-1 md:col-span-6" *ngIf="vertabla">
+                            <button type="button" class="w-full" pButton icon="pi pi-plus-circle" class="w-auto" (click)="mostrarAcumulacionCuotas()" label="Ver Tabla"></button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!--  -->
+            <div class="col-span-12" *ngIf="informacionadicional">
+                <div class="title_separator">
+                    <i class="material-icons">adjust</i>
+                    <span>Información adicional</span>
+                </div>
+                <hr />
+
+                <div class="grid grid-cols-12 gap-1 mb-2">
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="tarjetadebito" class="f-outputlabel required">Tarjeta de debito:</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <p-checkbox size="large" id="tarjetadebito" name="tarjetadebito" [(ngModel)]="datos.registro.tarjetadebito" [binary]="true" [disabled]="!editable">
+                            </p-checkbox>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="bancaweb" class="f-outputlabel required">Banca web:</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <p-checkbox size="large" id="bancaweb" name="bancaweb" [(ngModel)]="datos.registro.bancaweb" [binary]="true" [disabled]="!editable">
+                            </p-checkbox>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 gap-1 mb-2">
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="bancamovil" class="f-outputlabel required">Banca móvil:</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <p-checkbox size="large" id="bancamovil" name="bancamovil" [(ngModel)]="datos.registro.bancamovil" [binary]="true" [disabled]="!editable">
+                            </p-checkbox>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="seguros" class="f-outputlabel required">Seguro:</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <p-checkbox size="large" id="seguros" name="seguros" [(ngModel)]="datos.registro.seguros" [binary]="true" [disabled]="!editable">
+                            </p-checkbox>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-span-12">
+                <div class="title_separator">
+                    <i class="material-icons">adjust</i>
+                    <span>Condiciones de Firma</span>
+                </div>
+                <hr />
+            </div>
+            <div class="grid grid-cols-12 gap-1 mb-2">
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="ctipofirma" class="f-outputlabel required">Normales:</label>
+                    </div>
+                    <div class="col-span-2 md:col-span-1">
+                        <input class="!w-full" type="text" pInputText id="ctipofirma" name="ctipofirma" [(ngModel)]="condicionGiro.registro.ctipoinstruccion" [disabled]="true" />
+                    </div>
+                    <div class="col-span-10 md:col-span-7">
+                        <p-select class="w-full" appendTo="body" id="tipofirma" name="tipofirma" [options]="ltipocondiciongiro" [(ngModel)]="condicionGiro.registro.ctipoinstruccion" required
+                            [disabled]="!editable || habilitarCondicionesFirma()" [filter]="true" filterBy="label" (onChange)="actualizarTipoRelacionFirma($event.value)"></p-select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 gap-1 mb-2">
+                <div class="col-span-12 md:col-span-2">
+                    <label for="condgiro" class="f-outputlabel">Especiales:</label>
+                </div>
+                <div class="col-span-12 md:col-span-10">
+                    <textarea class="!w-full" variant="filled" type="text" pTextarea id="condgiro" name="condgiro" [(ngModel)]="condicionGiro.registro.comentario" mayusculas maxlength="200" rows="2"
+                        [disabled]="!editable"></textarea>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+
+<p-dialog appendTo="body" header="Detalle Cuenta" [(visible)]="mostrarTabla" [style]="{width: '70vw'}">
+    <div class="f-contenedor-transaccion">
+        <div class="f-datacontent">
+            <div class="col-span-12" style="max-height: 475px;">
+                <p-table [value]="lcotasacumaux" [scrollable]="true" scrollHeight="475px">
+                    <ng-template pTemplate="caption">
+                        <div class="text-lg font-bold">Tabla de acumulación</div>
+                        <app-jasper #simulacion [componente]="componentehijo" [mostrarexcel]="false" metododescargar="descargarReporte"></app-jasper>
+                    </ng-template>
+                    <ng-template pTemplate="header">
+
+                        <tr>
+                            <th class="!text-right">Cuota</th>
+                            <!-- <th class="!text-left">FInicio</th>-->
+                            <th class="!text-left">FVencimiento</th>
+                            <th class="!text-right">Valor pactado</th>
+                            <th class="!text-right">Capital calculo interes</th>
+                            <th class="!text-right">Interes</th>
+                            <th class="!text-right"></th>
+                            <!--<th class="!text-right">Dias</th>-->
+                            <th class="!text-right">Total</th>
+                        </tr>
+                    </ng-template>
+
+                    <ng-template pTemplate="body" let-reg>
+                        <tr>
+                            <td class="!text-right">{{reg.numcuota}}</td>
+                            <!-- <td class="!text-left">{{integerToDate(reg.finicio) | date:"yyyy-MM-dd"}}</td>-->
+                            <td class="!text-left">{{integerToDate(reg.fvencimiento) | date:"yyyy-MM-dd"}}</td>
+                            <td class="!text-right">{{reg.valorpactado | number:'1.2-2'}}</td>
+                            <!-- <td class="!text-right">{{reg.dias}}</td>-->
+                            <td class="!text-right">{{reg.motoparainteres | number:'1.2-2'}}</td>
+                            <td class="!text-right">{{reg.interes | number:'1.2-2'}}</td>
+                            <td class="!text-right"></td>
+                            <td class="!text-right">{{reg.motoparainteres + reg.interes | number:'1.2-2'}}</td>
+                        </tr>
+                    </ng-template>
+
+                    <ng-template pTemplate="footer">
+                        <tr>
+                            <td class="!text-right"></td>
+                            <td class="!text-left"></td>
+                            <!-- <td class="!text-right"></td>-->
+                            <!-- <td width="85"></td>
+						<td width="85"></td> -->
+                            <td class="!text-right">{{ registro.mdatos.sumavalorpac | number:'1.2-2' }}</td>
+                            <td class="!text-right"></td>
+                            <td class="!text-right">{{ registro.mdatos.motoparainteres | number:'1.2-2' }}</td>
+                            <td class="!text-right"></td>
+                            <td class="!text-right">{{ registro.mdatos.sumavalorpac + registro.mdatos.motoparainteres | number:'1.2-2' }}</td>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="summary"></ng-template>
+                </p-table>
+            </div>
+        </div>
+
+    </div>
+
+</p-dialog>

@@ -1,0 +1,110 @@
+<div class="f-contenedor-transaccion">
+  <div class="f-acciones-cabecera grid grid-cols-1">
+    <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+  </div>
+
+  <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 col-span-12 gap-1 mb-1 border border-1">
+    <div class="grid grid-cols-12 gap-1 mb-1 md:col-span-12 lg:col-span-12">
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-8">
+        <div class="col-span-12 md:col-span-3">
+          <label for="fini" class="f-outputlabel required">Tipo Consulta</label>
+        </div>
+        <div class="col-span-12 md:col-span-4">
+          <p-select class="w-full" appendTo="body" name="area" [options]="listatipoconsulta" [(ngModel)]="mcampos.tipoconsulta" (onChange)="cambiosconsulta()">
+          </p-select>
+        </div>
+      </div>
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="tran==145">
+        <div class="col-span-12 md:col-span-1">
+          <label for="csucursal" class="f-outputlabel required">Sucursal</label>
+        </div>
+        <div class="col-span-12 md:col-span-1">
+          <input class="!w-full" type="text" pInputText id="sini" name="sini" [(ngModel)]="mcampos.csucursal" [disabled]="true" />
+        </div>
+        <div class="col-span-12 md:col-span-4">
+          <p-select class="w-full" appendTo="body" id="csucursal" name="csucursal" [options]="lsucursales" [(ngModel)]="mcampos.csucursal" required [disabled]="todasLasSucursales" [filter]="true"
+            filterBy="label" (onChange)="fijarListaAgencias($event.value)" (onClick)="estadoTodas()"></p-select>
+        </div>
+
+        <div class="col-span-12 md:col-span-1">
+          <p-checkbox size="large" name="allsuc" [(ngModel)]="todasLasSucursales" [binary]="true" (onChange)="actualizarTodasSucursales()"></p-checkbox>
+        </div>
+      </div>
+      <div class="col-span-12" *ngIf=" mcampos.tipoconsulta==1">
+        <br>
+        <app-lov-oper-cartera (eventoOperCartera)="fijarLovOperacionCarteraSelec($event)" [componentePadre]="componentehijo"></app-lov-oper-cartera>
+      </div>
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf=" mcampos.tipoconsulta==2">
+        <div class="col-span-12 md:col-span-2">
+          <label for="fini" class="f-outputlabel required">Fecha inicio</label>
+        </div>
+        <div class="col-span-12 md:col-span-2">
+          <p-datepicker appendTo="body" name="fini" [(ngModel)]="fini" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-2+':'+anioactual+2"
+            [dateFormat]="formatofecha" required showButtonBar="true" (onBlur)="cambioFechaIniFin('fini', 'ffin', true)"></p-datepicker>
+        </div>
+        <div class="col-span-12 md:col-span-2">
+          <label for="ffin" class="f-outputlabel required">Fecha fin</label>
+        </div>
+        <div class="col-span-12 md:col-span-2">
+          <p-datepicker appendTo="body" name="ffin" [(ngModel)]="ffin" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-2+':'+anioactual+2"
+            [dateFormat]="formatofecha" required showButtonBar="true" (onBlur)="cambioFechaIniFin('fini', 'ffin', false)"></p-datepicker>
+        </div>
+      </div>
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-2">
+          <label for="constanciafisica" class="f-outputlabel required">Constancia Fisica</label>
+        </div>
+        <div class="col-span-2 md:col-span-2">
+          <p-selectButton [unselectable]="true" styleClass="!w-full" style="width: 100% !important;" name="constanciafisica" [options]="lopciones" [(ngModel)]="constantacionfisica" optionLabel="label"
+            optionValue="value"></p-selectButton>
+
+        </div>
+        <div class="col-span-1">
+          <button type="button" class="w-full" pButton icon="pi pi-directions" class="p-button-rounded" (click)="cambiosconsulta()"></button>
+        </div>
+
+      </div>
+    </div>
+  </form>
+
+  <div class="f-datacontent grid grid-cols-12">
+    <div class="col-span-12">
+      <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px">
+        <ng-template pTemplate="caption">
+          <div class="text-lg font-bold">Lista de operaciones con garantia hipotecaria
+            <app-jasper [componente]="componentehijo" [mostrarVisorDialogo]="true" metododescargar="descargarReporte" [mostrarpdf]="false"></app-jasper>
+          </div>
+          <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+        </ng-template>
+        <ng-template pTemplate="header">
+          <tr>
+            <th class="!text-left" width="100">Operación Crédito</th>
+            <th class="!text-left" width="100">Operación Garantia</th>
+            <th class="!text-left" width="80">Identificación</th>
+            <th class="!text-left">Nombre</th>
+            <th class="!text-right" width="120">Monto Operación</th>
+            <th class="!text-left" width="90">Fecha Aprertura</th>
+            <th class="!text-left" width="150">Tipo garantía</th>
+            <th class="!text-left" width="100">Const. Física</th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-reg>
+          <tr>
+            <td class="!text-left" width="100">{{reg.coperacioncredito}}</td>
+            <td class="!text-left" width="100">{{reg.coperaciongarantia}}</td>
+            <td class="!text-left" width="80">{{reg.identificacion}}</td>
+            <td class="!text-left">{{reg.nombre}}</td>
+            <td class="!text-right" width="120">{{reg.monto | number:'1.2-2'}}</td>
+            <td class="!text-left" width="90">{{ integerToDate(reg.fapertura) | date: 'yyyy-MM-dd' }}</td>
+            <td class="!text-left" width="150">{{reg.tipogarantia}}</td>
+            <td width="100" class="!text-center">
+              <p-selectButton [unselectable]="true" styleClass="!w-full" style="width: 100% !important;" [options]="lopciones" [(ngModel)]="reg.constanciafisica" optionLabel="label"
+                optionValue="value" (onChange)="obtenercambios(reg)"></p-selectButton>
+            </td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="summary"></ng-template>
+      </p-table>
+    </div>
+  </div>
+</div>

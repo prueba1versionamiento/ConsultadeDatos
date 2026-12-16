@@ -1,0 +1,78 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false">
+		</acciones-cabecera>
+	</div>
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+		<div class="col-span-12 md:col-span-10">
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="mostrarSucursal">
+				<div class="col-span-12 md:col-span-2">
+					<label for="sucinicio" class="f-outputlabel">Sucursal</label>
+				</div>
+				<div class="col-span-12 md:col-span-1">
+					<input class="!w-full" type="text" pInputText id="sini" name="sini" [(ngModel)]="mcampos.sucinicio" [disabled]="true" />
+				</div>
+				<div class="col-span-12 md:col-span-3">
+					<p-select class="w-full" appendTo="body" id="sucinicio" name="sucinicio" [options]="lsucursales" [(ngModel)]="mcampos.sucinicio" [filter]="true"
+						(onChange)="fijarListaAgencias($event.value)">
+					</p-select>
+				</div>
+				<div class="col-span-12 md:col-span-2">
+					<p-checkbox size="large" name="allsuc" label="Todos" [binary]="true" [(ngModel)]="todasLasSucursales" (onChange)="actualizarTodasSucursales()"></p-checkbox>
+				</div>
+			</div>
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="mostrarSucursal">
+				<div class="col-span-12 md:col-span-2">
+					<label for="ageinicio" class="f-outputlabel">Agencia</label>
+				</div>
+				<div class="col-span-12 md:col-span-1">
+					<input class="!w-full" type="text" pInputText id="aini" name="aini" [(ngModel)]="mcampos.ageinicio" [disabled]="true" />
+				</div>
+				<div class="col-span-12 md:col-span-3">
+					<p-select class="w-full" appendTo="body" id="ageinicio" name="ageinicio" [options]="lagencias" [(ngModel)]="mcampos.ageinicio" [filter]="true" [disabled]="true"></p-select>
+				</div>
+			</div>
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-2">
+					<label for="fdesde" class="f-outputlabel required">Fecha desde</label>
+				</div>
+				<div class="col-span-12 md:col-span-3">
+					<p-datepicker id="fdesde" name="fdesde" [(ngModel)]="mcampos.fdesde" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+						[yearRange]="anioactual - 100 + ':' + anioactual" [dateFormat]="formatofecha" required>
+					</p-datepicker>
+				</div>
+			</div>
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-2">
+					<label for="fhasta" class="f-outputlabel required">Fecha hasta</label>
+				</div>
+				<div class="col-span-12 md:col-span-3">
+					<p-datepicker id="fhasta" name="fhasta" [(ngModel)]="mcampos.fhasta" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+						[yearRange]="anioactual - 100 + ':' + anioactual" [dateFormat]="formatofecha" required [minDate]="mcampos.fdesde">
+					</p-datepicker>
+				</div>
+			</div>
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-2">
+					<label for="estado" class="f-outputlabel">Estado</label>
+				</div>
+				<div class="col-span-12 md:col-span-3">
+					<p-select class="w-full" appendTo="body" name="estado" [options]="lestado" [(ngModel)]="mcampos.estado" [disabled]="false" [filter]="true" filterBy="label"></p-select>
+				</div>
+			</div>
+		</div>
+	</form>
+	<<div class="f-datacontent grid grid-cols-12 gap-1">
+		<div class="grid grid-cols-12 col-span-12 md:col-span-6 md:col-start-4 gap-1">
+			<div class="col-span-8">
+				<label class="f-outputlabel font-bold">
+					Reporte seguimiento de créditos preaprobados
+				</label>
+			</div>
+			<div class="col-span-4 text-center">
+				<app-jasper [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporte" clasealineacion="!text-center">
+				</app-jasper>
+			</div>
+		</div>
+</div>
+</div>

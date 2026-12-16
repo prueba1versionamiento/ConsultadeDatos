@@ -1,0 +1,51 @@
+<div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1">
+    <div class="grid grid-cols-12 col-span-12 md:col-span-6 md:col-start-4 gap-1">
+        <div class="col-span-12 md:col-span-6 p-lg-3">
+            <label for="fconfirmarecepcion" class="f-outputlabel required">Fecha de confirmación de recepción física</label>
+        </div>
+        <div class="col-span-12 md:col-span-4 p-lg-4">
+            <p-datepicker  appendTo="body" name="fconfirmarecepcion" [(ngModel)]="mcampos.fconfirmarecepcion" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+                [yearRange]="anioactual-100+':'+anioactual" [disabled]="false" [dateFormat]="formatofecha" showButtonBar="true" required></p-datepicker>
+        </div>
+    </div>
+    <div class="col-span-12"> </div>
+    <div class="col-span-12"> </div>
+    <br>
+    <div class="grid grid-cols-12 col-span-12 md:col-span-6 md:col-start-4 gap-1">
+        <div class="col-span-12">
+            <p-table [value]="lregistros" [scrollable]="true" scrollHeight="500px" sortField="pk.cdenominacion">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Tarjetas receptadas de la sucursal: {{nsucursal}}</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                </ng-template>
+
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="150" class="p-text-left">Código</th>
+                        <th width="150" class="p-text-left">Nombre tarjeta</th>
+                        <th class="p-text-right">Número Tarjeta</th>
+                        <th width="100" class="p-text-center">
+                            <div class="flex justify-center flex-row">
+                                Para enviar <p-checkbox size="large" (onChange)="seleccionarTodos()" [(ngModel)]="todos" [binary]="true" class="ml-2"></p-checkbox>
+                            </div>
+                        </th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td width="150" class="p-text-left">{{reg.pk}}</td>
+                        <td width="150" class="p-text-left">{{reg.nombretarjeta}}</td>
+                        <td class="p-text-right">{{reg.numerotarjeta | ofuscarTarjeta: '4-11'}}</td>
+                        <td width="100" class="!text-center">
+                            <div class="flex justify-center">
+                                <p-checkbox size="large" [(ngModel)]="reg.enviasucursal" [binary]="true" (onChange)="enviarRegistro(reg)"></p-checkbox>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="summary">
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>

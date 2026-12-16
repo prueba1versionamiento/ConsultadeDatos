@@ -1,0 +1,210 @@
+<div class="f-contenedor-transaccion">
+
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Flujos</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="200" class="!text-left">C&oacute;digo</th>
+						<th class="!text-left">Nombre</th>
+						<th width="70" class="!text-center">Activo?</th>
+						<th width="90" class="!text-center">Es subproceso?</th>
+						<th width="70" class="!text-left">Flujo</th>
+						<th width="70" class="!text-left">Imagen</th>
+						<th width="100" class="!text-left">Acciones</th>
+					</tr>
+					<tr>
+						<th class="!text-right"><input class="!w-full" type="text" pInputText name="fcflujo" [(ngModel)]="mfiltros.pk_cproceso" maxlength="50" (keyup.enter)="ejecutarCons($event)" />
+						</th>
+						<th class="!text-left"><input class="!w-full" type="text" pInputText name="fnombre" [(ngModel)]="mfiltros.nombre" mayusculas maxlength="80"
+								(keyup.enter)="ejecutarCons($event)" /></th>
+						<th></th>
+						<th></th>
+						<th></th>
+						<th></th>
+						<th></th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td width="200" class="!text-left">{{reg.pk.cproceso}}</td>
+						<td class="!text-left">{{reg.nombre}}</td>
+						<td width="70">
+							<div class="flex justify-center">
+								<p-checkbox size="large" [ngModel]="reg.activo" [binary]="true" [disabled]="true"></p-checkbox>
+							</div>
+						</td>
+						<td width="90">
+							<div class="flex justify-center">
+								<p-checkbox size="large" [ngModel]="reg.essubproceso" [binary]="true" [disabled]="true"></p-checkbox>
+							</div>
+						</td>
+						<td width="70" class="!text-center">
+							<div class="f-table-actions" [hidden]="reg.contenido===null">
+								<button pButton type="button" class="" icon="pi pi-download" (click)="descargarFlujo(reg)"></button>
+							</div>
+						</td>
+						<td width="70" class="!text-center">
+							<div class="f-table-actions" [hidden]="reg.imagen===null">
+								<button pButton type="button" class="" icon="pi pi-download" (click)="descargarImagen(reg)"></button>
+							</div>
+						</td>
+						<td width="100" class="!text-center">
+							<div class="f-table-actions">
+								<acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary">
+					<div class="f-acciones-footer" *ngIf="ins">
+						<button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+					</div>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>
+
+
+
+<p-dialog appendTo="body" header="Flujo" [(visible)]="mostrarDialogoGenerico" [modal]="true" [style]="{width: '900px'}">
+	<form #formDialogoProv="ngForm" autocomplete="off">
+		<div class="f-dialogo" style="max-height: 700px; overflow: auto;">
+			<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="pkcproceso" class="f-outputlabel required">Código</label>
+					</div>
+					<div class="col-span-12 md:col-span-4">
+						<input class="!w-full" type="text" pInputText id="pkcproceso" name="pkcproceso" [(ngModel)]="registro.pk.cproceso" autofoco required maxlength="50"
+							[disabled]="!editable || !registro.esnuevo" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="nomb" class="f-outputlabel required">Nombre</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<input class="!w-full" type="text" pInputText id="nomb" name="nomb" [(ngModel)]="registro.nombre" required mayusculas maxlength="120" [disabled]="!editable" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="activo" class="f-outputlabel">Activo?</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<p-checkbox size="large" id="activo" name="activo" [(ngModel)]="registro.activo" [binary]="true" [disabled]="!editable"></p-checkbox>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="subproceso" class="f-outputlabel">Subproceso?</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<p-checkbox size="large" id="subproceso" name="subproceso" [(ngModel)]="registro.essubproceso" [binary]="true" [disabled]="!editable">
+						</p-checkbox>
+					</div>
+				</div>
+
+				<div class="col-span-12">
+					<div class="title_separator">
+						<i class="material-icons">adjust</i>
+						<span>Identificador del registro a capturar de la página</span>
+					</div>
+					<hr />
+				</div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="nombrecampobeanid" class="f-outputlabel required">Nombre campo pagina</label>
+					</div>
+					<div class="col-span-12 md:col-span-4">
+						<input class="!w-full" type="text" pInputText id="nombrecampobeanid" name="nombrecampobeanid" [(ngModel)]="registro.nombrecampobeanid" required mayusculas maxlength="80"
+							[disabled]="!editable" />
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="ccampobeanidentificacion" class="f-outputlabel required">Campo entidad (Página)</label>
+					</div>
+					<div class="col-span-12 md:col-span-4">
+						<input class="!w-full" type="text" pInputText id="ccampobeanid" name="ccampobeanid" [(ngModel)]="registro.ccampobeanid" required maxlength="80" [disabled]="!editable" />
+					</div>
+				</div>
+
+
+				<div class="col-span-12">
+					<div class="title_separator">
+						<i class="material-icons">adjust</i>
+						<span>Num. Identificación de la persona a capturar de la página</span>
+					</div>
+					<hr />
+				</div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="ccampobeanidentificacion" class="f-outputlabel required">Campo entidad (Página)</label>
+					</div>
+					<div class="col-span-12 md:col-span-4">
+						<input class="!w-full" type="text" pInputText id="ccampobeanidentificacion" name="ccampobeanidentificacion" [(ngModel)]="registro.ccampobeanidentificacion" required
+							maxlength="80" [disabled]="!editable" />
+					</div>
+				</div>
+
+
+				<div class="col-span-12">
+					<div class="title_separator">
+						<i class="material-icons">adjust</i>
+						<span>Parametros a capturar de la página</span>
+					</div>
+					<hr />
+				</div>
+				<app-bpm-flujos-campos class="col-span-12"></app-bpm-flujos-campos>
+
+
+				<div class="col-span-12">
+					<div class="title_separator">
+						<i class="material-icons">adjust</i>
+						<span>Imagen del proceso</span>
+					</div>
+					<hr />
+				</div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-2">
+						<p-fileUpload [chooseLabel]="nombreArchivoGeneral || 'Escoger archivo'" [chooseIcon]="!estaVacio(nombreArchivoGeneral) ? 'pi pi-check' : 'pi pi-upload'" [auto]="true"
+							name="archivoimagen[]" (onSelect)="onSelectArchivoImagen($event)" mode="basic" accept="image/*" [uploadLabel]="" maxFileSize="1000000">
+						</p-fileUpload>
+					</div>
+					<div class="col-span-12" *ngIf="registro.imagen != undefined">
+						<img id="archivoimagen" name="archivoimagen" [src]="'data:image/jpg;base64,'+registro.imagen" height="250" />
+					</div>
+				</div>
+
+				<div class="col-span-12">
+					<div class="title_separator">
+						<i class="material-icons">adjust</i>
+						<span>Archivo BPMN2</span>
+					</div>
+					<hr />
+				</div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-2">
+						<p-fileUpload [chooseLabel]="nombreArchivoBpmn || 'Escoger archivo'" [chooseIcon]="!estaVacio(nombreArchivoBpmn) ? 'pi pi-check' : 'pi pi-upload'" [auto]="true"
+							name="archivobpm[]" (onSelect)="onSelectArchivoBpm($event)" mode="basic" accept=".bpmn, .bpmn2" [uploadLabel]="" maxFileSize="1000000">
+						</p-fileUpload>
+					</div>
+				</div>
+
+			</div>
+			<footer>
+				<acciones-dialogo [formAcciones]="formDialogoProv" [componente]="componentehijo"></acciones-dialogo>
+			</footer>
+		</div>
+	</form>
+</p-dialog>

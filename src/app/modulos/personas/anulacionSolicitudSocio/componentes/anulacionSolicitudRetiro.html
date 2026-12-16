@@ -1,0 +1,109 @@
+<div class="f-acciones-cabecera p-col-span-12">
+    <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+</div>
+
+<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1 ">
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-2">
+            <label for="finicio" class="f-outputlabel font-semibold text-lg">Fecha Inicio:</label>
+        </div>
+        <div class="col-span-12 md:col-span-3">
+            <p-datepicker name="finicio" [(ngModel)]="mcampos.finicio" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual"
+                [dateFormat]="formatofecha" [maxDate]="fechaactual" showButtonBar="true" required></p-datepicker>
+        </div>
+        <div class="col-span-12 md:col-span-2">
+            <label for="ffin" class="f-outputlabel font-semibold text-lg">Fecha Fin:</label>
+        </div>
+        <div class="col-span-12 md:col-span-3">
+            <p-datepicker name="ffin" [minDate]="mcampos.finicio" [maxDate]="fechaactual" [(ngModel)]="mcampos.ffin" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+                [yearRange]="anioactual-100+':'+anioactual" [dateFormat]="formatofecha" showButtonBar="true" required></p-datepicker>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-2 lg:col-span-2">
+            <label for="fpkcpersona" class="f-outputlabel font-semibold text-lg">Socio</label>
+        </div>
+        <div class="col-span-1 md:col-span-1 lg:col-span-1">
+            <input class="!w-full" name="fpkcpersona" type="text" pInputText [(ngModel)]="mcampos.cpersona" [readOnly]="true" />
+        </div>
+        <div class="col-span-6 md:col-span-7 lg:col-span-7">
+            <input class="!w-full" type="text" pInputText name="fnpersona" [(ngModel)]="mcampos.npersona" [readOnly]="true" />
+        </div>
+        <div class="col-span-1 md:col-span-1  lg:col-span-1">
+            <button pButton type="button" name="lovpersonas" (click)="mostrarLovPersonas()" icon="pi pi-directions" class="p-button-rounded" autofoco>
+            </button>
+        </div>
+    </div>
+    <app-lov-personas (eventoCliente)="fijarLovPersonasSelec($event)"></app-lov-personas>
+
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-2">
+            <label for="nagencia" class="f-outputlabel font-semibold text-lg">Agencia:</label>
+        </div>
+        <div class="col-span-12 flex md:col-span-3">
+            <input class="!w-full" type="text" pInputText id="nagencia" name="nagencia" [(ngModel)]="mcampos.nsucursal" [readOnly]="true" />
+            <button pButton type="button" (click)="mostrarLovAgencias()" icon="pi pi-directions" class="p-button-rounded"></button>
+        </div>
+        <div class="col-span-12 md:col-span-2">
+            <label for="motivos" class="f-outputlabel required font-semibold text-lg">Tipo Retiro:</label>
+        </div>
+        <div class="col-span-12 md:col-span-3">
+            <p-select class="w-full" appendTo="body" id="motivos" name="motivos" [options]="ltiporetiro" [(ngModel)]="mcampos.tretiro" [filter]="true">
+            </p-select>
+        </div>
+    </div>
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 items-center justify-around">
+        <div class="col-span-12 md:col-span-2">
+            <button pButton type="button" (click)="consultar()" icon="pi pi-search" class="p-button-rounded" [label]="'Buscar'"></button>
+        </div>
+    </div>
+    <app-lov-agencias (eventoLov)="fijarLovAgenciasSelected($event)"></app-lov-agencias>
+</form>
+
+<br />
+<br />
+<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px">
+    <ng-template pTemplate="caption">
+        <div class="text-lg font-bold"> SOLICITUDES</div>
+        <acciones-consulta [componente]="componentehijo" [anterior]="false" [siguiente]="false"></acciones-consulta>
+    </ng-template>
+    <ng-template pTemplate="header">
+        <tr>
+            <th class="!text-center"># Solicitud</th>
+            <th class="!text-center">Fecha solicitud</th>
+            <th>Identificacion</th>
+            <th>Nombre</th>
+            <th>Número cuenta</th>
+            <th class="!text-center">Comentario</th>
+            <th class="!text-center">Anular</th>
+        </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-registro>
+        <tr>
+            <td class="!text-center">{{ registro.pk.csolicitud }}</td>
+            <td class="!text-center">{{ integerToDate(registro.fsolicitud) | date: 'yyyy-MM-dd' }}</td>
+            <td>{{ registro.mdatos.peridentificacion }}</td>
+            <td>{{ registro.mdatos.nombre }}</td>
+            <td>{{ registro.operacion }}</td>
+            <td class="!text-center">{{ registro.comentario }}</td>
+            <td class="!text-center">
+                <div class="flex justify-center">
+                    <p-checkbox size="large" name="activo" [(ngModel)]="registro.mdatos.isEnviar" (onChange)="cambiarEstadoRegistro(registro, registro.mdatos.isEnviar)" [binary]="true"
+                        [disabled]="false"></p-checkbox>
+                </div>
+            </td>
+        </tr>
+    </ng-template>
+    <ng-template pTemplate="summary">
+        <div class="flex justify-between">
+            <span class="flex col-span-6 items-center" style="color: #8b8888;" *ngIf="totalregistro > 0">Total {{totalregistro}} registros.</span>
+            <div class="flex col-span-6 justify-end items-center">
+                <button type="button" class="w-full" pButton icon="pi pi-angle-left" (click)="queryLeft()" class="p-button-rounded" title="Anterior">
+                </button>
+                <button type="button" class="w-full" pButton icon="pi pi-angle-right" (click)="queryRight()" class="p-button-rounded" title="Siguiente">
+                </button>
+            </div>
+        </div>
+    </ng-template>
+</p-table>

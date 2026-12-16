@@ -1,0 +1,30 @@
+<div class="f-acciones-cabecera grid grid-cols-1">
+    <acciones-cabecera [componente]="componentehijo" [mostrarRecargar]="false" [esTramite]="true"></acciones-cabecera>
+</div>
+
+<!-- <app-bpm-datos class="f-bpm-data" (eventoFin)="grabarEjecutarBpm($event)"></app-bpm-datos> -->
+<app-tramite-datos class="f-bpm-data" (eventoConsulta)="consultar()" (eventoFin)="grabarEjecutarBpm($event)" [esDigitalizacionDeDocumentos]="esDigitalizacionDeDocumentos"></app-tramite-datos>
+
+<p-tabView>
+    <p-tabPanel header="Datos generales" [selected]="true">
+        <app-acumulacion></app-acumulacion>
+        <app-condiciongiro></app-condiciongiro>
+        <app-solicituddatos></app-solicituddatos>
+        <app-solicitud [condicionGiro]="condicionGiroComponent" [acumulacion]="acumulacionComponent" [cabecera]="componentehijo" [datos]="datos"
+            (eventoDigitalizacion)="obtenerDigitalizacion($event)"></app-solicitud>
+
+        <app-firmantes></app-firmantes>
+        <app-personas-relacion></app-personas-relacion>
+    </p-tabPanel>
+    <p-tabPanel header="Perfil Transaccional" [disabled]="mostrarTabPerfil">
+        <app-perfil-transaccional-vista [datos]="datos"></app-perfil-transaccional-vista>
+    </p-tabPanel>
+
+    <p-tabPanel header="Beneficiario Final" [disabled]="mostrarTabBeneficiario">
+        <app-beneficiario-final-vista [datos]="datos"></app-beneficiario-final-vista>
+    </p-tabPanel>
+    <p-tabPanel header="Origen de los fondos" [disabled]="mostrarTabOrigenFondos">
+        <app-origen-fondos-vista [datos]="datos"></app-origen-fondos-vista>
+    </p-tabPanel>
+
+</p-tabView>

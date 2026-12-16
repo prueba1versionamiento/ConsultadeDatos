@@ -1,0 +1,77 @@
+<div class="f-contenedor-transaccion">
+
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Perfil banda</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th class="!text-left">Código de saldo</th>
+						<th class="!text-left" width="150">Perfil contable</th>
+						<th class="!text-left" width="150">Código contable</th>
+						<th width="100" class="!text-left">Acciones</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td class="!text-left">{{reg.mdatos.nsaldo}}</td>
+						<td class="!text-left" width="150">{{reg.mdatos.ccontableperfil}}</td>
+						<td class="!text-left" width="150">{{reg.codigocontable}}</td>
+						<td width="100">
+							<div class="f-table-actions">
+								<acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary">
+					<div class="f-acciones-footer" *ngIf="ins">
+						<button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+					</div>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>
+
+
+
+<p-dialog appendTo="body" header="Perfil banda" [(visible)]="mostrarDialogoGenerico" [modal]="true" [style]="{width: '600px'}" position="center" [contentStyle]="{'overflow':'visible'}">
+	<form #formDialogoProv="ngForm" autocomplete="off">
+		<div class="f-dialogo">
+			<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="cestatus" class="f-outputlabel required">Saldo</label>
+					</div>
+					<div class="col-span-12 md:col-span-7">
+						<input class="!w-full" type="text" pInputText name="csaldo" [(ngModel)]="registro.mdatos.nsaldo" [readOnly]="true" />
+					</div>
+					<div class="col-span-1 md:col-span-1 text-right">
+						<button pButton type="button" name="lovsaldo" (click)="mostrarlovsaldo()" icon="pi pi-directions" class="p-button-rounded"></button>
+					</div>
+					<app-lov-saldo (eventoTmonsaldo)="fijarLovSaldoSelec($event)"></app-lov-saldo>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="codigocontable" class="f-outputlabel required">Código contable</label>
+					</div>
+					<div class="col-span-12 md:col-span-3">
+						<input class="!w-full" type="text" pInputText name="ccontableperfil" [(ngModel)]="registro.mdatos.ccontableperfil" required [readOnly]="true" />
+					</div>
+					<div class="col-span-12 md:col-span-3">
+						<input class="!w-full" type="text" pInputText name="codigocontable" [(ngModel)]="registro.codigocontable" required entero [disabled]="!editable" />
+					</div>
+				</div>
+			</div>
+			<footer>
+				<acciones-dialogo [formAcciones]="formDialogoProv" [componente]="componentehijo"></acciones-dialogo>
+			</footer>
+		</div>
+	</form>
+</p-dialog>

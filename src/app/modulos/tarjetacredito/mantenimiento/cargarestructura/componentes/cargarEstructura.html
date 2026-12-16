@@ -1,0 +1,34 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+	<form #formularioPersona="ngForm" autocomplete="off">
+		<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+			<div class="col-span-12">
+				<div class="title_separator">
+					<i class="material-icons">adjust</i>
+					<span>Carga de archivo</span>
+				</div>
+
+				<div>
+
+					<span>Cargar archivo de las estructura C06 Y C07 en excel</span>
+				</div>
+				<hr />
+			</div>
+			<div class="col-span-12 flex justify-center my-3">
+				<p-fileUpload [chooseLabel]="nombreArchivoGeneral || 'Escoger archivo'" [chooseIcon]="!estaVacio(nombreArchivoGeneral) ? 'pi pi-check' : 'pi pi-upload'" [auto]="true" name="creditos[]"
+					mode="basic" (onSelect)="convertExcelToBase64($event)" class="upload-hidden" accept=".xlsx, xls" [uploadLabel]="" [maxFileSize]="1000000">
+				</p-fileUpload>
+			</div>
+		</div>
+	</form>
+
+	<div class="f-datacontent grid grid-cols-12 gap-1">
+		<div *ngIf="archivoErrores; else elseBlock"><span style="background-color: #d9534f;"> {{migrado}}</span></div>
+		<ng-template #elseBlock><span style="background-color: #5cb85c;"> {{migrado}}</span></ng-template>
+	</div>
+	<br>
+
+</div>

@@ -1,0 +1,106 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-2">
+				<label for="fpkcgrupo" class="f-outputlabel">Grupo</label>
+			</div>
+			<div class="col-span-2 md:col-span-2">
+				<input class="!w-full" id="fpkcgrupo" name="fpkcgrupo" type="text" pInputText [(ngModel)]="mfiltros.pk_cgrupo" [readOnly]="true" />
+			</div>
+			<div class="col-span-9 md:col-span-4">
+				<input class="!w-full" type="text" pInputText id="fngrupo" name="fngrupo" [(ngModel)]="mcampos.ngrupo" [readOnly]="true" />
+			</div>
+			<div class="col-span-1 md:col-span-3">
+				<button pButton type="button" id="lovgrupos" name="lovgrupos" (click)="mostrarLovGrupos()" icon="pi pi-directions" class="p-button-rounded" autofoco>
+				</button>
+			</div>
+			<app-lov-bpm-grupos (eventoCliente)="fijarLovGruposSelec($event)"></app-lov-bpm-grupos>
+		</div>
+	</form>
+
+
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Usuarios</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="200" class="!text-left">Grupo</th>
+						<th class="!text-left">Usuario</th>
+						<th width="100" class="!text-left">Acciones</th>
+					</tr>
+					<tr>
+						<th></th>
+						<th class="!text-left"><input class="!w-full" type="text" pInputText name="fnombre" [(ngModel)]="mfiltros.pk_cusuario" mayusculas maxlength="20"
+								(keyup.enter)="ejecutarCons($event)" /></th>
+						<th></th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td width="200" class="!text-left">{{reg.pk.cgrupo}}</td>
+						<td class="!text-left">{{reg.pk.cusuario}}</td>
+						<td width="100">
+							<div class="f-table-actions">
+								<acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary">
+					<div class="f-acciones-footer" *ngIf="ins">
+						<button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+					</div>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>
+
+<app-lov-usuarios (eventoCliente)="fijarLovUsuariosSelec($event)"></app-lov-usuarios>
+
+<p-dialog appendTo="body" header="Usuario" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center">
+	<form #formDialogoUsu="ngForm" autocomplete="off">
+		<div class="f-dialogo" style="max-width: 700px">
+			<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-2">
+						<label for="pkcgrupo" class="f-outputlabel required">Grupo</label>
+					</div>
+					<div class="col-span-12 md:col-span-4">
+						<input class="!w-full" type="text" pInputText id="pkcgrupo" name="pkcgrupo" [(ngModel)]="registro.pk.cgrupo" required mayusculas maxlength="80"
+							[disabled]="!editable || !registro.esnuevo" />
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-2">
+						<label for="pkcusuario" class="f-outputlabel">Usuario</label>
+					</div>
+					<div class="col-span-2 md:col-span-2">
+						<input class="!w-full" id="pkcusuario" name="pkcusuario" type="text" pInputText [(ngModel)]="registro.pk.cusuario" [readOnly]="true"
+							[disabled]="!editable || !registro.esnuevo" />
+					</div>
+					<div class="col-span-9 md:col-span-7">
+						<input class="!w-full" type="text" pInputText id="fusr" name="fusr" [(ngModel)]="registro.mdatos.npersona" [readOnly]="true" [disabled]="!editable || !registro.esnuevo" />
+					</div>
+					<div class="col-span-1 md:col-span-1">
+						<button pButton type="button" id="lovusr" name="lovusr" (click)="mostrarLovUsuarios()" icon="pi pi-directions" class="p-button-rounded"
+							[disabled]="!editable || !registro.esnuevo">
+						</button>
+					</div>
+				</div>
+			</div>
+			<footer>
+				<acciones-dialogo [formAcciones]="formDialogoUsu" [componente]="componentehijo"></acciones-dialogo>
+			</footer>
+		</div>
+	</form>
+</p-dialog>

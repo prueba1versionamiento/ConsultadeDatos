@@ -1,0 +1,9 @@
+<div class="f-contenedor-transaccion col-span-12 md:col-span-10 mx-auto">
+    <div class="f-acciones-cabecera col-span-12">
+        <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+    </div>
+
+    <form #formFiltros="ngForm" class="f-filtros grid border border-1" autocomplete="off">
+        <app-lov-tarjeta-operacion (eventoOperTarjeta)="fijarLovOperacion($event)" [componentePadre]="componentehijo" class="f-w-100-per"></app-lov-tarjeta-operacion>
+    </form>
+</div>

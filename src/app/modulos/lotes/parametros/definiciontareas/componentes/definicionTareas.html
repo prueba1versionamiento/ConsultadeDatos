@@ -1,0 +1,112 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-2">
+				<label for="fpkcmodulo" class="f-outputlabel required">Modulo</label>
+			</div>
+			<div class="col-span-12 md:col-span-6">
+				<p-select class="w-full" appendTo="body" id="fpkcmodulo" name="fpkcmodulo" [options]="lmodulo" [(ngModel)]="mfiltros.pk_cmodulo" required [filter]="true" filterBy="label"
+					(onChange)="consultar()"></p-select>
+			</div>
+		</div>
+	</form>
+
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Tareas</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="250" class="!text-left">C&oacute;digo</th>
+						<th class="!text-left">Nombre</th>
+						<th width="100" class="!text-left">Acciones</th>
+					</tr>
+					<tr>
+						<th class="!text-right"><input class="!w-full" type="text" pInputText name="fcmodulo" [(ngModel)]="mfiltros.pk_ctarea" mayusculas maxlength="30" autofoco
+								(keyup.enter)="ejecutarCons($event)" /></th>
+						<th class="!text-left"><input class="!w-full" type="text" pInputText name="fnombre" [(ngModel)]="mfiltros.nombre" mayusculas maxlength="60"
+								(keyup.enter)="ejecutarCons($event)" /></th>
+						<th></th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td width="250" class="!text-left">{{reg.pk.ctarea}}</td>
+						<td class="!text-left">{{reg.nombre}}</td>
+						<td width="100">
+							<div class="f-table-actions">
+								<acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary">
+					<div class="f-acciones-footer" *ngIf="ins">
+						<button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+					</div>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>
+
+<p-dialog appendTo="body" header="Tareas" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" styleClass="w-[90%] md:w-[50%]">
+	<form #formDialogoLote="ngForm" autocomplete="off">
+		<div class="f-dialogo">
+			<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="pkctarea" class="f-outputlabel required">Código</label>
+					</div>
+					<div class="col-span-12 md:col-span-4">
+						<input class="!w-full" type="text" pInputText id="pkctarea" name="pkctarea" [(ngModel)]="registro.pk.ctarea" required mayusculas maxlength="30"
+							[disabled]="!editable || !registro.esnuevo" />
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="nombre" class="f-outputlabel required">Nombre</label>
+					</div>
+					<div class="col-span-12 md:col-span-9">
+						<input class="!w-full" type="text" pInputText id="nombre" name="nombre" [(ngModel)]="registro.nombre" required mayusculas maxlength="60" [disabled]="!editable" />
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="ccomponenteprevio" class="f-outputlabel">Componente previo</label>
+					</div>
+					<div class="col-span-12 md:col-span-9">
+						<input class="!w-full" type="text" pInputText id="ccomponenteprevio" name="ccomponenteprevio" [(ngModel)]="registro.ccomponenteprevio" maxlength="150" [disabled]="!editable" />
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="ccomponenteoperacion" class="f-outputlabel">Componente por operación</label>
+					</div>
+					<div class="col-span-12 md:col-span-9">
+						<input class="!w-full" type="text" pInputText id="ccomponenteoperacion" name="ccomponenteoperacion" [(ngModel)]="registro.ccomponenteoperacion" maxlength="150"
+							[disabled]="!editable" />
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="ccomponentefin" class="f-outputlabel">Componente finalización</label>
+					</div>
+					<div class="col-span-12 md:col-span-9">
+						<input class="!w-full" type="text" pInputText id="ccomponentefin" name="ccomponentefin" [(ngModel)]="registro.ccomponentefin" maxlength="150" [disabled]="!editable" />
+					</div>
+				</div>
+			</div>
+			<footer>
+				<acciones-dialogo [formAcciones]="formDialogoLote" [componente]="componentehijo"></acciones-dialogo>
+			</footer>
+		</div>
+	</form>
+</p-dialog>

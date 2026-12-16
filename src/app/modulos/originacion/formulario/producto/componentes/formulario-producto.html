@@ -1,0 +1,49 @@
+<div class="grid grid-cols-12 gap-1">
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+        <div class="col-span-4">
+            <label for="fcproducto" class="f-outputlabel required">Producto</label>
+        </div>
+        <div class="col-span-8">
+            <div class="grid grid-cols-12 col-span-12 gap-1">
+                <div class="col-span-12 md:col-span-3">
+                    <!-- [(ngModel)]="solicitud.registro.cproducto"  -->
+                    <input class="!w-full" type="text" pInputText id="fcproducto" name="fcproducto" entero required autofoco maxlength="5" [disabled]="!editable"
+                        [value]="regproducto.cproducto == undefined ?null: regproducto.cproducto" />
+                </div>
+                <div class="col-span-12 md:col-span-9">
+                    <!-- [(ngModel)]="solicitud.registro.cproducto" 
+                                (onChange)="solicitud.cambiarTipoProducto($event)" 
+                                [options]="solicitud.lproducto"  -->
+                    <p-select class="w-full" appendTo="body" id="fcproducto" name="fcproducto" [ngModel]="regproducto.cproducto == undefined ? null: regproducto.cproducto"
+                        (ngModelChange)="regproducto.cproducto == undefined ? null : regproducto.cproducto = $event" [options]="lproducto" required (onChange)="cambiarTipoProducto($event)"
+                        [disabled]="!editable" [filter]="true" filterBy="label">
+                    </p-select>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+        <div class="col-span-4">
+            <label for="fctipoproducto" class="f-outputlabel required">Tipo Producto</label>
+        </div>
+        <div class="col-span-8">
+            <div class="grid grid-cols-12 col-span-12 gap-1">
+                <div class="col-span-12 md:col-span-3">
+                    <!-- [(ngModel)]="solicitud.registro.ctipoproducto"  -->
+                    <input class="!w-full" type="text" pInputText id="fctipoproducto" name="fctipoproducto" entero required maxlength="5" [disabled]="!editable"
+                        [value]="regproducto.ctipoproducto == undefined ?null: regproducto.ctipoproducto" />
+                </div>
+                <div class="col-span-12 md:col-span-9">
+                    <!-- [options]="solicitud.ltipoproducto" 
+                    [(ngModel)]="solicitud.registro.ctipoproducto" 
+                    (onChange)="solicitud.mostrar($event)" -->
+                    <p-select class="w-full" appendTo="body" id="fctipoproducto" name="fctipoproducto" [options]="ltipoproducto"
+                        [ngModel]="regproducto.ctipoproducto == undefined ? null: regproducto.ctipoproducto"
+                        (ngModelChange)="regproducto.ctipoproducto == undefined ? null : regproducto.ctipoproducto = $event" required [disabled]="!editable" [filter]="true" filterBy="label"
+                        (onChange)="mostrar($event)">
+                    </p-select>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

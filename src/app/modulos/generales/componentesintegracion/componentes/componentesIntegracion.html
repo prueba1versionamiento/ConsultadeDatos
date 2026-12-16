@@ -1,0 +1,213 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-2">
+				<label for="fccanal" class="f-outputlabel required">Canal</label>
+			</div>
+			<div class="col-span-12 md:col-span-3">
+				<p-select class="w-full" appendTo="body" id="fccanal" name="fccanal" [options]="lcanales" [(ngModel)]="mfiltros.pk_ccanal" required [filter]="true" filterBy="label"
+					(onChange)="consultaCombo()"></p-select>
+			</div>
+		</div>
+
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-2">
+				<label for="fpkcmodulo" class="f-outputlabel required">Transacción</label>
+			</div>
+			<div class="col-span-2 md:col-span-1">
+				<input class="!w-full" id="fpkcmodulo" name="fpkcmodulo" type="text" pInputText [(ngModel)]="mfiltros.pk_cmodulo" required [readOnly]="true" />
+			</div>
+			<div class="col-span-2 md:col-span-1">
+				<input class="!w-full" id="fpkctransaccion" name="fpkctransaccion" type="text" pInputText [(ngModel)]="mfiltros.pk_ctransaccion" [readOnly]="true" />
+			</div>
+			<div class="col-span-7 md:col-span-4">
+				<input class="!w-full" type="text" pInputText id="fntransaccion" name="fntransaccion" [(ngModel)]="mcampos.ntransaccion" [readOnly]="true" />
+			</div>
+			<div class="col-span-1 md:col-span-3">
+				<button pButton type="button" id="lovtransacciones" name="lovtransacciones" (click)="mostrarLovTransacciones()" icon="pi pi-directions" class="p-button-rounded"></button>
+			</div>
+			<app-lov-transacciones (eventoTransaccion)="fijarLovTransaccionesSelec($event)"></app-lov-transacciones>
+		</div>
+
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-2">
+				<label class="f-outputlabel required">Acción</label>
+			</div>
+			<div class="col-span-12 md:col-span-3">
+				<p-select class="w-full" appendTo="body" name="caccion" [options]="lacciones" [(ngModel)]="mfiltros.pk_caccion" required [filter]="true" filterBy="label"
+					(onChange)="consultaCombo()"></p-select>
+			</div>
+		</div>
+	</form>
+
+
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Componentes de integración</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th class="!text-right" width="60">Canal</th>
+						<th class="!text-right" width="50">Mod</th>
+						<th class="!text-right" width="50">Tran</th>
+						<th class="!text-right" width="50">Orden</th>
+						<th class="!text-left">Componente</th>
+						<th class="!text-left" width="70">Secuencia</th>
+						<th class="!text-center" width="50">Activo?</th>
+						<th class="!text-center" width="50">Reverso?</th>
+						<th class="!text-center" width="100">Acciones</th>
+					</tr>
+					<tr>
+						<th class="!text-right" width="60"><input class="!w-full" type="text" pInputText name="fcmodulo" [(ngModel)]="mfiltros.pk_ccanal" entero maxlength="2" autofoco
+								(keyup.enter)="consultar()" />
+						</th>
+						<th class="!text-right" width="50"></th>
+						<th class="!text-right" width="50"></th>
+						<th class="!text-right" width="50"></th>
+						<th class="!text-left"></th>
+						<th class="!text-left" width="70"></th>
+						<th class="!text-center" width="50"></th>
+						<th class="!text-center" width="50"></th>
+						<th class="!text-center" width="100"></th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td class="!text-right" width="60">{{reg.pk.ccanal}}</td>
+						<td class="!text-right" width="50">{{reg.pk.cmodulo}}</td>
+						<td class="!text-right" width="50">{{reg.pk.ctransaccion}}</td>
+						<td class="!text-right" width="50">{{reg.orden}}</td>
+						<td class="!text-left">{{reg.ccomponente}}</td>
+						<td class="!text-left" width="70">{{reg.pk.secuencia}}</td>
+						<td width="50">
+							<div class="flex justify-center">
+								<p-checkbox size="large" [ngModel]="reg.activo" [binary]="true" [disabled]="true"></p-checkbox>
+							</div>
+						</td>
+						<td width="50">
+							<div class="flex justify-center">
+								<p-checkbox size="large" [ngModel]="reg.reverso" [binary]="true" [disabled]="true"></p-checkbox>
+							</div>
+						</td>
+						<td class="!text-center" width="100">
+							<div class="f-table-actions">
+								<acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary">
+					<div class="f-acciones-footer" *ngIf="ins">
+						<button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+					</div>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>
+
+
+
+<p-dialog appendTo="body" header="Componente de integración" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center">
+	<form #formDialogoProv="ngForm" autocomplete="off">
+		<div class="f-dialogo" style="max-width: 700px">
+			<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="pkccanal" class="f-outputlabel required">Canal</label>
+					</div>
+					<div class="col-span-12 md:col-span-3">
+						<p-select class="w-full" appendTo="body" id="pkccanal" name="pkccanal" [options]="lcanales" [(ngModel)]="registro.pk.ccanal" required [disabled]="true" [filter]="true"
+							filterBy="label"></p-select>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="pkcmodulo" class="f-outputlabel required">Módulo</label>
+					</div>
+					<div class="col-span-12 md:col-span-9">
+						<input class="!w-full" type="text" pInputText name="nmodulo" [(ngModel)]="registro.mdatos.nmodulo" [disabled]="true" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="pkctransaccion" class="f-outputlabel required">Transacción</label>
+					</div>
+					<div class="col-span-12 md:col-span-9">
+						<input class="!w-full" type="text" pInputText name="ntransaccion" [(ngModel)]="registro.mdatos.ntransaccion" [disabled]="true" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label class="f-outputlabel required">Código componente</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<input class="!w-full" name="ccomponente" type="text" pInputText required [ngModel]="registro.ccomponente" [readOnly]="true" />
+					</div>
+					<div class="col-span-12 md:col-span-1">
+						<button pButton type="button" name="lovcomponente" (click)="mostrarLovCompNegocio()" icon="pi pi-directions" class="p-button-rounded" [disabled]="!editable">
+						</button>
+					</div>
+
+					<div class="col-span-12 md:col-span-3">
+						<label class="f-outputlabel required">Descripción componente</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<textarea name="ncomponente" type="text" pInputText [ngModel]="registro.mdatos.desccomponente" [readOnly]="true"></textarea>
+					</div>
+					<app-lov-comp-negocio (eventoCliente)=fijarLovCompNegocioSelec($event)></app-lov-comp-negocio>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="orden" class="f-outputlabel required">Orden</label>
+					</div>
+					<div class="col-span-12 md:col-span-3">
+						<input class="!w-full" type="text" pInputText id="orden" name="orden" [(ngModel)]="registro.orden" required entero maxlength="2" [disabled]="!editable" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="activo" class="f-outputlabel">Activo</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<p-checkbox size="large" id="activo" name="activo" [(ngModel)]="registro.activo" [binary]="true" [disabled]="!editable"></p-checkbox>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="reverso" class="f-outputlabel">Reverso</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<p-checkbox size="large" id="reverso" name="reverso" [(ngModel)]="registro.reverso" [binary]="true" [disabled]="!editable"></p-checkbox>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="reverso" class="f-outputlabel">Store and Forward?</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<p-checkbox size="large" name="store" [(ngModel)]="registro.storeandforward" [binary]="true" [disabled]="!editable"></p-checkbox>
+					</div>
+				</div>
+			</div>
+			<footer>
+				<acciones-dialogo [formAcciones]="formDialogoProv" [componente]="componentehijo"></acciones-dialogo>
+			</footer>
+		</div>
+	</form>
+</p-dialog>

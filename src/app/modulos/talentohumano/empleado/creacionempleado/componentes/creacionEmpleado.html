@@ -1,0 +1,64 @@
+<div class="f-acciones-cabecera grid grid-cols-1">
+    <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+</div>
+
+<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-2">
+            <label for="fpkcpersona" class="f-outputlabel required">Persona</label>
+        </div>
+        <div class="col-span-2 md:col-span-1">
+            <input class="!w-full" name="fpkcpersona" type="text" pInputText [(ngModel)]="mcampos.cpersona" required [readOnly]="true" />
+        </div>
+        <div class="col-span-9 md:col-span-4">
+            <input class="!w-full" type="text" pInputText name="fnpersona" [(ngModel)]="mcampos.npersona" [readOnly]="true" />
+        </div>
+        <div class="col-span-1 md:col-span-3">
+            <button pButton type="button" name="lovpersonas" (click)="mostrarLovPersonas()" icon="pi pi-directions" class="p-button-rounded" autofoco>
+            </button>
+        </div>
+        <app-lov-personas (eventoCliente)="fijarLovPersonasSelec($event)"></app-lov-personas>
+    </div>
+</form>
+
+<p-tabView [scrollable]="true">
+    <p-tabPanel header="Información general" [selected]="true">
+        <app-persona-natural></app-persona-natural>
+        <app-persona-detalle></app-persona-detalle>
+        <app-persona-empleado></app-persona-empleado>
+        <app-informacion-general [readOnly]="editable" [natural]="personaNaturalComponent" [detalle]="personaDetalleComponent" [empleado]="personaEmpleadoComponent"></app-informacion-general>
+    </p-tabPanel>
+    <p-tabPanel header="Comentarios" [disabled]="!personaDetalleComponent.formvalidado">
+        <app-persona-comentario></app-persona-comentario>
+    </p-tabPanel>
+    <p-tabPanel header="Dirección" [disabled]="!personaDetalleComponent.formvalidado">
+        <app-persona-direccion></app-persona-direccion>
+    </p-tabPanel>
+    <p-tabPanel header="Referencia personal" [disabled]="!personaDetalleComponent.formvalidado">
+        <app-persona-ref-personal></app-persona-ref-personal>
+    </p-tabPanel>
+    <p-tabPanel header="Vinculación familiar" [disabled]="!personaDetalleComponent.formvalidado">
+        <app-persona-vin-familiar></app-persona-vin-familiar>
+    </p-tabPanel>
+    <p-tabPanel header="Experiencia laboral" [disabled]="!personaDetalleComponent.formvalidado">
+        <app-persona-exp-laboral></app-persona-exp-laboral>
+    </p-tabPanel>
+    <p-tabPanel header="Formación académica" [disabled]="!personaDetalleComponent.formvalidado">
+        <app-persona-formacion-academica></app-persona-formacion-academica>
+    </p-tabPanel>
+    <p-tabPanel header="Capacitación" [disabled]="!personaDetalleComponent.formvalidado">
+        <app-persona-capacitacion></app-persona-capacitacion>
+    </p-tabPanel>
+    <p-tabPanel header="Contrato / Cargos" [disabled]="!personaDetalleComponent.formvalidado">
+        <app-empleado-contrato></app-empleado-contrato>
+    </p-tabPanel>
+    <p-tabPanel header="Vacaciones" [disabled]="!personaDetalleComponent.formvalidado">
+        <app-persona-vacaciones></app-persona-vacaciones>
+    </p-tabPanel>
+    <p-tabPanel header="Entrada Salida" [disabled]="!personaDetalleComponent.formvalidado">
+        <app-entrada-salida></app-entrada-salida>
+    </p-tabPanel>
+    <p-tabPanel header="Informacion adicional" [disabled]="!personaDetalleComponent.formvalidado">
+        <app-informacion-adicional></app-informacion-adicional>
+    </p-tabPanel>
+</p-tabView>

@@ -1,0 +1,157 @@
+<div class="f-acciones-cabecera grid grid-cols-1">
+  <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+</div>
+
+<div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1">
+  <div class="col-span-12">
+    <p-table [value]="lregistros" [scrollable]="true" scrollHeight="350px" dataKey="idreg">
+      <ng-template pTemplate="caption">
+        <div class="text-lg font-bold">TARIFARIO COBRANZA EXTRA JUDICIAL</div>
+        <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+      </ng-template>
+      <ng-template pTemplate="header">
+        <tr>
+          <th class="!text-left" width="70">Código tarifa</th>
+          <th class="!text-left" width="150">Nombre tarifa</th>
+          <th class="!text-left">Nombre</th>
+          <th class="!text-right" width="110">Valor cuota</th>
+          <th class="!text-right" width="95">Días vencido</th>
+          <th class="!text-right" width="70">Tarifa con iva</th>
+          <th class="!text-right" width="70">Código impuesto</th>
+          <th class="!text-left" width="80">Nombre impuesto</th>
+          <th width="100" class="!text-left">Acciones</th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-reg>
+        <tr>
+          <td class="!text-left" width="70">{{reg.pk}}</td>
+          <td class="!text-left">{{reg.mdatos.nsaldo}}</td>
+          <td class="!text-left">{{reg.nombre}}</td>
+          <td class="!text-right" width="110">{{reg.valorcuotadesde | number:'1.2-2'}} -
+            {{reg.valorcuotahasta | number:'1.2-2'}}</td>
+          <td class="!text-right" width="95">{{reg.diasvencidodesde}} - {{reg.diasvencidohasta}} </td>
+          <td class="!text-right" width="70">{{reg.tarifa | number:'1.2-2'}}</td>
+          <td class="!text-right" width="70">{{reg.cimpuestoiva}}</td>
+          <td class="!text-left" width="80">{{reg.mdatos.niva}}</td>
+          <td width="100">
+            <div class="f-table-actions">
+              <acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="summary">
+        <div class="f-acciones-footer" *ngIf="ins">
+          <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+        </div>
+      </ng-template>
+    </p-table>
+  </div>
+</div>
+
+<p-dialog appendTo="body" header="Tarifario cobranza extra judicial" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center">
+  <form #formDialogo="ngForm" autocomplete="off">
+    <div class="f-dialogo" style="max-width: 800px">
+      <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+          <div class="col-span-12 md:col-span-3">
+            <label for="csaldo" class="f-outputlabel required">Código de tarifa</label>
+          </div>
+          <div class="col-span-2 md:col-span-2">
+            <input class="!w-full" name="csaldo" type="text" pInputText [(ngModel)]="registro.pk" required [readOnly]="true" />
+          </div>
+          <div class="col-span-9 md:col-span-6">
+            <input class="!w-full" type="text" pInputText id="nombre" name="nombre" [(ngModel)]="registro.mdatos.nsaldo" [readOnly]="true" />
+          </div>
+          <div class="col-span-1 md:col-span-1">
+            <button pButton type="button" name="lovsaldo" (click)="mostrarlovsaldo()" icon="pi pi-directions" class="p-button-rounded"></button>
+          </div>
+          <app-lov-saldo (eventoTmonsaldo)="fijarLovSaldoSelec($event)"></app-lov-saldo>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+          <div class="col-span-12 md:col-span-3">
+            <label for="civa" class="f-outputlabel required">Código impuesto iva</label>
+          </div>
+          <div class="col-span-2 md:col-span-2">
+            <input class="!w-full" name="civa" type="text" pInputText [(ngModel)]="registro.cimpuestoiva" [readOnly]="true" required class="!text-right" />
+          </div>
+          <div class="col-span-6 md:col-span-6">
+            <input class="!w-full" type="text" pInputText name="niva" [(ngModel)]="registro.mdatos.niva" [readOnly]="true" />
+          </div>
+          <div class="col-span-1 md:col-span-1">
+            <button pButton type="button" name="loviva" (click)="mostrarLovIva()" icon="pi pi-directions" class="p-button-rounded"></button>
+          </div>
+          <app-lov-impuesto (eventoLovImpuesto)="fijarLovIva($event)"></app-lov-impuesto>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+          <div class="col-span-12 md:col-span-3">
+            <label for="nombredef" class="f-outputlabel required">Nombre:</label>
+          </div>
+          <div class="col-span-12 md:col-span-8">
+            <input class="!w-full" type="text" pInputText name="nombredef" [(ngModel)]="registro.nombre" required mayusculas [disabled]="!editable" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+          <div class="col-span-12 md:col-span-3">
+            <label for="vcuodesde" class="f-outputlabel required">Valor cuota desde</label>
+          </div>
+          <div class="col-span-12 md:col-span-2">
+            <p-inputgroup>
+              <p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+              <input class="!w-full" type="text" pInputText name="vcuodesde" [(ngModel)]="registro.valorcuotadesde" required numero [disabled]="!editable" />
+            </p-inputgroup>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+          <div class="col-span-12 md:col-span-3">
+            <label for="vcuohasta" class="f-outputlabel required">Valor cuota hasta</label>
+          </div>
+          <div class="col-span-12 md:col-span-2">
+            <p-inputgroup>
+              <p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+              <input class="!w-full" type="text" pInputText name="vcuohasta" [(ngModel)]="registro.valorcuotahasta" required numero [disabled]="!editable" />
+            </p-inputgroup>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+          <div class="col-span-12 md:col-span-3">
+            <label for="diasvendesde" class="f-outputlabel required">Días vencido desde</label>
+          </div>
+          <div class="col-span-12 md:col-span-2">
+            <input class="!w-full" type="text" pInputText name="diasvendesde" [(ngModel)]="registro.diasvencidodesde" required entero [disabled]="!editable" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+          <div class="col-span-12 md:col-span-3">
+            <label for="diasvenhasta" class="f-outputlabel required">Días vencido hasta</label>
+          </div>
+          <div class="col-span-12 md:col-span-2">
+            <input class="!w-full" type="text" pInputText name="diasvenhasta" [(ngModel)]="registro.diasvencidohasta" required entero [disabled]="!editable" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+          <div class="col-span-12 md:col-span-3">
+            <label for="tarifa" class="f-outputlabel required">Tarifa con iva</label>
+          </div>
+          <div class="col-span-12 md:col-span-2">
+            <p-inputgroup>
+              <p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+              <input class="!w-full" type="text" pInputText name="tarifa" [(ngModel)]="registro.tarifa" required numero [disabled]="!editable" />
+            </p-inputgroup>
+          </div>
+        </div>
+
+      </div>
+      <footer>
+        <acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo"></acciones-dialogo>
+      </footer>
+    </div>
+  </form>
+</p-dialog>

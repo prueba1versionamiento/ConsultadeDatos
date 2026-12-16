@@ -1,0 +1,81 @@
+<div *ngIf="verPlazo" class="f-contenedor-transaccion">
+    <div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 gap-1 mb-2">
+            <div class="title_separator_bg">
+                <i class="material-icons">adjust</i>
+                <span>DEPÓSITOS A PLAZO FIJO</span>
+            </div>
+            <hr />
+        </div>
+        <div class="col-span-12">
+            <p-table [value]="lregistros" [scrollable]="true" scrollHeight="350px" dataKey="idreg">
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="100" class="!text-left">Operación</th>
+                        <th width="120" class="!text-left">Nombre</th>
+                        <th width="100" class="!text-left">Estado</th>
+                        <th width="70" class="!text-right">Usuario ejecutivo</th>
+                        <th width="70" class="!text-center">Acciones</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td width="100" class="!text-left">{{reg.pk}}</td>
+                        <td width="120" class="!text-left">{{reg.mdatos.nproducto}}</td>
+                        <td width="100" class="!text-left">{{reg.cestatus=='VIG'?'VIGENTE':reg.cestatus}}</td>
+                        <td width="70" class="!text-right">{{reg.cusuarioejecutivo}}</td>
+                        <td width="70" class="!text-center">
+                            <div class="f-table-actions">
+                                <acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>
+
+<p-dialog appendTo="body" header="Datos Depósitos a plazo fijo" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" [style]="{width: '600px'}">
+    <form #formDialogoPlazo="ngForm" autocomplete="off">
+        <div class="f-dialogo">
+            <div class="f-datacontent grid grid-cols-12 gap-1">
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="coperacion" class="f-outputlabel required">Operación</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-7">
+                        <input class="!w-full" name="coperacion" type="text" id="coperacion" pInputText [ngModel]="registro.pk" [disabled]="true">
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="cestatus" class="f-outputlabel required">Estado</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-7">
+                        <input class="!w-full" name="cestatus" type="text" id="cestatus" pInputText [ngModel]="registro.cestatus" [disabled]="true">
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="cusuario" class="f-outputlabel">Usuario Ejecutivo</label>
+                    </div>
+                    <div class="col-span-2 md:col-span-2">
+                        <input class="!w-full" name="cusuario" type="text" pInputText [(ngModel)]="registro.cusuarioejecutivo" required [readOnly]="true" />
+                    </div>
+                    <div class="col-span-7 md:col-span-5">
+                        <input class="!w-full" type="text" pInputText name="nusuario" [(ngModel)]="registro.mdatos.npersona" [readOnly]="true" />
+                    </div>
+                    <div class="col-span-1 text-right">
+                        <button pButton type="button" name="lovusr" (click)="mostrarLovUsuarios()" icon="pi pi-directions" class="p-button-rounded">
+                        </button>
+                    </div>
+                    <app-lov-usuarios (eventoCliente)="fijarLovUsuariosSelec($event)"></app-lov-usuarios>
+                </div>
+            </div>
+            <footer>
+                <acciones-dialogo [formAcciones]="formDialogoPlazo" [componente]="componentehijo"></acciones-dialogo>
+            </footer>
+        </div>
+    </form>
+</p-dialog>

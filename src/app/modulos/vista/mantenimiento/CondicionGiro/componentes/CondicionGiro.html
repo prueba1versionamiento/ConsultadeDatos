@@ -1,0 +1,40 @@
+<div class="f-contenedor-transaccion">
+	<form #formularioUsuario="ngForm">
+		<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+			<acciones-editar [formAcciones]="formularioUsuario" [componentes]="[componentehijo]" class="col-span-12 gap-1 mb-2"></acciones-editar>
+			<div class="col-span-12">
+				<div class="title_separator">
+					<i class="material-icons">adjust</i>
+					<span>Condiciones de Firma</span>
+				</div>
+				<hr />
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+					<div class="col-span-12 md:col-span-4">
+						<label for="ctipoinstruccion" class="f-outputlabel required">Normales:</label>
+					</div>
+					<div class="col-span-12 md:col-span-1">
+						<input class="!w-full" type="text" pInputText id="ctipoinstruccion" name="ctipoinstruccion" [(ngModel)]="registro.ctipoinstruccion" [disabled]="true" />
+					</div>
+					<div class="col-span-12 md:col-span-7">
+						<!-- <input class="!w-full" type="text" pInputText  id="ninstrucciongiro" name="ninstrucciongiro" [(ngModel)]="condicionGiro.registro.mdatos.nninstrucciongiro" [disabled]="true" /> -->
+						<p-select class="w-full" appendTo="body" id="tipofirma" name="tipofirma" [options]="ltipocondiciongiro" [(ngModel)]="registro.ctipoinstruccion" [disabled]="!editable"
+							[filter]="true" filterBy="label" (onChange)="actualizarTipoRelacionFirma($event.value)"></p-select>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-2">
+						<label for="condgiro" class="f-outputlabel">Especiales:</label>
+					</div>
+					<div class="col-span-12 md:col-span-10">
+						<textarea pTextarea variant="filled" class="!w-full" id="condgiro" name="condgiro" [(ngModel)]="registro.comentario" mayusculas maxlength="200" rows="2"
+							[disabled]="!editable"></textarea>
+					</div>
+				</div>
+			</div>
+		</div>
+	</form>
+</div>

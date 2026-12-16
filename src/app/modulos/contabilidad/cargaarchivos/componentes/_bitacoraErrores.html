@@ -1,0 +1,32 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Errores</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th class="!text-left" width="50">Num. registro</th>
+						<th class="!text-left" width="100">Campo</th>
+						<th class="!text-left" width="80">Código de error</th>
+						<th class="!text-left" width="200">Mensaje</th>
+						<th class="!text-left" width="90">Fecha</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td class="!text-left" width="50">{{reg.pk.cregistro}}</td>
+						<td class="!text-left" width="100">{{reg.pk.ccampo}}</td>
+						<td class="!text-left" width="80">{{reg.pk.cresultado}}</td>
+						<td class="!text-left" width="200">{{reg.mensaje}}</td>
+						<td class="!text-left" width="90">{{reg.freal | fechaentero}}</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary">
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>

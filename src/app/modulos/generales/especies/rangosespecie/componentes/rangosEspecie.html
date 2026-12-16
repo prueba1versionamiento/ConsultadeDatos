@@ -1,0 +1,133 @@
+<div class="f-acciones-cabecera grid grid-cols-1">
+    <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+</div>
+
+<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-4">
+        <div class="col-span-12 md:col-span-4">
+            <label for="csuc" class="f-outputlabel">Sucursal</label>
+        </div>
+        <div class="col-span-12 md:col-span-8">
+            <p-select class="w-full" appendTo="body" id="sucursal" name="sucursal" [options]="lsucursales" [(ngModel)]="mfiltrosigual.pk_csucursal" required [filter]="true" filterBy="label"
+                (onChange)="fijarListaAgencias($event.value)" [disabled]="!editable">
+            </p-select>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-4">
+        <div class="col-span-12 md:col-span-4">
+            <label for="csuc" class="f-outputlabel">Agencia</label>
+        </div>
+        <div class="col-span-12 md:col-span-8">
+            <p-select class="w-full" appendTo="body" id="agencia" name="agencia" [options]="lagencias" [(ngModel)]="mfiltrosigual.pk_cagencia" required [filter]="true" filterBy="label"
+                [disabled]="!editable">
+            </p-select>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-8">
+        <div class="col-span-12 md:col-span-2">
+            <label for="fcmodulo" class="f-outputlabel required">Módulo</label>
+        </div>
+        <div class="col-span-2 md:col-span-1">
+            <input class="!w-full" name="fcmod" type="text" pInputText [(ngModel)]="mcampos.cmodulo" required [readOnly]="true" />
+        </div>
+        <div class="col-span-9 md:col-span-8">
+            <input class="!w-full" type="text" pInputText name="fnmod" [(ngModel)]="mcampos.nmodulo" [readOnly]="true" />
+        </div>
+        <div class="col-span-1 text-right">
+            <button pButton type="button" name="lovmod" (click)="mostrarLovModulo()" icon="pi pi-directions" class="p-button-rounded" autofoco>
+            </button>
+        </div>
+        <app-lov-modulos (eventoLov)=fijarLovModulo($event)></app-lov-modulos>
+    </div>
+
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1"></div>
+
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-8">
+        <div class="col-span-12 md:col-span-2">
+            <label for="fctipoespecie" class="f-outputlabel">Tipo de especie</label>
+        </div>
+        <div class="col-span-12 md:col-span-10 md:col-start-2">
+            <p-select class="w-full" appendTo="body" name="fctipoespecie" [options]="ltipoespecie" [(ngModel)]="mfiltrosigual.pk_ctipoespecie" required [filter]="true" filterBy="label"
+                [disabled]="!editable" (onChange)="consultar()">
+            </p-select>
+        </div>
+    </div>
+</form>
+
+<div class="f-datacontent grid grid-cols-12">
+    <div class="col-span-12">
+        <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+            <ng-template pTemplate="caption">
+                <div class="text-lg font-bold">Rango de especies por sucursal</div>
+                <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+            </ng-template>
+            <ng-template pTemplate="header">
+                <tr>
+                    <th class="!text-left">Especie</th>
+                    <th class="!text-right">Valor inicial</th>
+                    <th class="!text-right">Valor final</th>
+                    <th width="100" class="!text-center">Acciones</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-reg>
+                <tr>
+                    <td class="!text-left">{{reg.mdatos.ntipoespecie}}</td>
+                    <td class="!text-right">{{reg.valorinicial}}</td>
+                    <td class="!text-right">{{reg.valorfinal}}</td>
+                    <td width="100">
+                        <div class="f-table-actions">
+                            <acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+                        </div>
+                    </td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="summary">
+                <div class="f-acciones-footer" *ngIf="ins">
+                    <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+                </div>
+            </ng-template>
+        </p-table>
+    </div>
+</div>
+
+<p-dialog appendTo="body" header="Rango" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" [style]="{width: '600px'}">
+    <div class="col-span-12">
+        <app-alert-dialog></app-alert-dialog>
+    </div>
+
+    <form #formDialogo="ngForm" autocomplete="off">
+        <div class="grid">
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="nespecie" class="f-outputlabel">Tipo especie</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <label for="nespecie" class="f-outputlabeltext">{{registro.mdatos.ntipoespecie}}</label>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="valorinicial" class="f-outputlabel required">Valor inicial</label>
+                </div>
+                <div class="col-span-12 md:col-span-4">
+                    <input class="!w-full" type="text" pInputText name="valorinicial" [(ngModel)]="registro.valorinicial" required entero [disabled]="!editable" autofoco />
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="valorfinal" class="f-outputlabel required">Valor final</label>
+                </div>
+                <div class="col-span-12 md:col-span-4">
+                    <input class="!w-full" type="text" pInputText name="valorfinal" [(ngModel)]="registro.valorfinal" required entero [disabled]="!editable" />
+                </div>
+            </div>
+        </div>
+        <footer>
+            <acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo"></acciones-dialogo>
+        </footer>
+    </form>
+</p-dialog>

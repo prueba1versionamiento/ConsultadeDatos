@@ -1,0 +1,86 @@
+<div class="f-acciones-cabecera grid grid-cols-1">
+	<acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+</div>
+
+<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+	<div class="grid grid-cols-12 col-span-12">
+		<div class="col-span-12 md:col-span-2">
+			<label for="fccanal" class="f-outputlabel required">Tipo licencias</label>
+		</div>
+		<div class="col-span-12 md:col-span-3">
+			<p-select class="w-full" appendTo="body" id="fccanal" name="fccanal" [options]="lfacetelicencias" [(ngModel)]="mcampos.tipolicencia" required [filter]="true" filterBy="label"
+				autofoco></p-select>
+		</div>
+	</div>
+	<div class="col-span-12 flex inline-flex items-center">
+		<div class="flex items-center justify-center">
+			<button type="button" pButton icon="pi pi-search" (click)="consultarFacetec()" class="f-btn" label="Consultar" style="margin-left:10px">
+			</button>
+		</div>
+		<div class="flex items-center justify-center">
+			<button type="button" pButton icon="pi pi-search" (click)="consultarFacetec(true)" class="f-btn" label="Verificar credenciales" style="margin-left:10px">
+			</button>
+		</div>
+		<div class="flex items-center justify-center">
+			<button type="button" pButton icon="pi pi-refresh" (click)="limpiarCacheFacetec()" class="f-btn" label="Limpiar caché" style="margin-left:10px">
+			</button>
+		</div>
+	</div>
+</form>
+
+
+<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+	<ng-template pTemplate="header">
+		<tr>
+			<th width="25" class="!text-right">Id</th>
+			<th class="!text-left">Código</th>
+			<th class="!text-left">Descripción</th>
+			<th class="!text-left">Fecha vencimiento</th>
+			<th class="!text-left">Fecha ingreso</th>
+			<th class="!text-left">Usuario ingreso</th>
+			<th class="!text-center">Activo</th>
+			<th width="80" class="!text-center">Acciones</th>
+		</tr>
+	</ng-template>
+	<ng-template pTemplate="body" let-reg>
+		<tr>
+			<td class="!text-left">{{reg.pk}}</td>
+			<td class="!text-left">{{reg.codigo}}</td>
+			<td class="!text-left">{{reg.descripcion}}</td>
+			<td class="!text-left">{{integerToFormatoFechaISO(reg.fvencimiento)}}</td>
+			<td class="!text-left">{{integerToFormatoFechaISO(reg.fingreso)}}</td>
+			<td class="!text-left">{{reg.cusuario}}</td>
+			<td>
+				<div class="flex justify-center">
+					<p-checkbox size="large" [ngModel]="reg.activo" [binary]="true" [disabled]="true"></p-checkbox>
+				</div>
+			</td>
+			<td width="100">
+				<div class="f-table-actions">
+					<acciones-reg [componente]="componentehijo" [reg]="reg" [mostrarEliminar]="false" [mostrarEditar]="false" [mostrarVisualizar]="true"></acciones-reg>
+				</div>
+			</td>
+		</tr>
+	</ng-template>
+</p-table>
+
+
+<p-dialog appendTo="body" header="Registro" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center">
+	<form #formDialogoRol="ngForm" autocomplete="off">
+		<div class="f-dialogo" style="width: 75vw">
+			<div class="f-datacontent grid grid-cols-12 mb-1">
+				<div class="grid grid-cols-12 col-span-12 gap-1">
+					<div class="col-span-12 md:col-span-2">
+						<label for="activodet" class="f-outputlabel">Licencia SDK Facetec</label>
+					</div>
+					<div class="col-span-12 md:col-span-10 md:col-start-2">
+						<textarea variant="filled" class="!w-full" pTextarea name="obs" [(ngModel)]="registro.licenciasdk" rows="10" mayusculas maxlength="200" [disabled]="true"></textarea>
+					</div>
+				</div>
+			</div>
+			<footer>
+				<acciones-dialogo [formAcciones]="formDialogoRol" [componente]="componentehijo"></acciones-dialogo>
+			</footer>
+		</div>
+	</form>
+</p-dialog>

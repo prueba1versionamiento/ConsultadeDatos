@@ -1,0 +1,45 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="true"></acciones-cabecera>
+    </div>
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+        <div class="col-span-12 md:col-span-8">
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="fdesde" class="f-outputlabel required">Fecha programada para envio:</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <p-datepicker name="fdesde" [(ngModel)]="mfiltros.finicio" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="false" [yearRange]="anioactual+':'+anioactual"
+                        [dateFormat]="formatofecha" [minDate]="minDateValue" [maxDate]="maxDateValue" required showButtonBar="true"></p-datepicker>
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="fnombre" class="f-outputlabel required">Tipo de notificación:</label>
+                </div>
+                <div class="col-span-12 md:col-span-2">
+                    <input class="!w-full" type="text" pInputText id="itipogestionccatalogo" name="itipogestionccatalogo" [(ngModel)]="tipogestionccatalogo" [disabled]="true" />
+                </div>
+                <div class="col-span-12 md:col-span-1">
+                    <input class="!w-full" type="text" pInputText id="itipogestioncdetalle" name="itipogestioncdetalle" [(ngModel)]="mcampos.tipogestioncdetalle" [disabled]="true" />
+                </div>
+                <div class="col-span-12 md:col-span-5">
+                    <p-select class="w-full" appendTo="body" id="dtipogestioncdetalle" name="dtipogestioncdetalle" [options]="lgestioncob" [(ngModel)]="mcampos.tipogestioncdetalle" [filter]="true"
+                        filterBy="label">
+                    </p-select>
+                </div>
+            </div>
+        </div>
+    </form>
+
+    <div class="f-datacontent grid grid-cols-12 gap-1">
+        <div class="grid grid-cols-12 col-span-12 md:col-span-6 md:col-start-4 gap-1">
+            <div class="col-span-12 md:col-span-3">
+                <label class="f-outputlabel">Descarga Reporte</label>
+            </div>
+            <div class="col-span-12 md:col-span-8">
+                <app-jasper #jasper [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporte"></app-jasper>
+            </div>
+        </div>
+    </div>
+</div>

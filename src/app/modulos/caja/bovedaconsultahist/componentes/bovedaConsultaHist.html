@@ -1,0 +1,126 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+    </div>
+
+
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+        <div class="grid grid-cols-12 col-span-8 gap-1">
+            <div class="col-span-12 md:col-span-3">
+                <label for="sucursal" class="f-outputlabel required">Sucursal</label>
+            </div>
+            <div class="col-span-12 md:col-span-4">
+                <p-select class="w-full" appendTo="body" id="sucursal" name="sucursal" [options]="lsucursales" [(ngModel)]="mcampos.csucursal" (onChange)="cambiarSucursal($event)" required
+                    [filter]="true" filterBy="label"></p-select>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-8 gap-1">
+            <div class="col-span-12 md:col-span-3">
+                <label for="agencia" class="f-outputlabel required">Agencia</label>
+            </div>
+            <div class="col-span-12 md:col-span-4">
+                <p-select class="w-full" appendTo="body" id="agencia" name="agencia" [options]="lagencias" [(ngModel)]="mcampos.cagencia" (onChange)="cambiarAgencia($event)" required [filter]="true"
+                    filterBy="label"></p-select>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-8 gap-1">
+            <div class="col-span-12 md:col-span-3">
+                <label for="fpkcmoneda" class="f-outputlabel required">Moneda</label>
+            </div>
+            <div class="col-span-12 md:col-span-4">
+                <p-select class="w-full" appendTo="body" id="fpkcmoneda" name="fpkcmoneda" [options]="lmoneda" [(ngModel)]="mfiltros.pk_cmoneda" [filter]="true" filterBy="label" required></p-select>
+            </div>
+        </div>
+        <div class="grid grid-cols-12 col-span-8 gap-1">
+            <div class="col-span-12 md:col-span-3">
+                <label for="ventanilla" class="f-outputlabel required">Ventanilla</label>
+            </div>
+            <div class="col-span-12 md:col-span-4">
+                <p-select class="w-full" appendTo="body" name="ventanilla" [options]="lventanilla" [(ngModel)]="mcampos.ncventanilla" required [filter]="true" filterBy="label"
+                    (onChange)="cambiarVentanilla($event)"></p-select>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-8 gap-1">
+            <div class="col-span-12 md:col-span-3">
+                <label for="ffinicio" class="f-outputlabel required">Fecha contable</label>
+            </div>
+            <div class="col-span-12 md:col-span-4">
+                <p-datepicker  appendTo="body" name="ffinicio" [(ngModel)]="mcampos.finicio" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+                    [yearRange]="anioactual-100+':'+anioactual" [dateFormat]="formatofecha" [maxDate]="fechaactual" showButtonBar="true" required></p-datepicker>
+            </div>
+        </div>
+    </form>
+
+
+    . <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="col-span-2"> </div>
+        <div class="col-span-8" style="max-height: 370px;">
+            <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" #tbldenomina sortField="pk.cdenominacion">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Denominaciones por bóveda.</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                    <div class="f-acciones-cab-tabla col-span-3">
+                        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                            <app-jasper #repboveda [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporte"></app-jasper>
+                        </div>
+                    </div>
+                </ng-template>
+
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="60">Código</th>
+                        <th>Tipo</th>
+                        <th width="100" class="!text-right">Denominacion</th>
+                        <th width="100" class="!text-right">Cantidad</th>
+                        <th width="150" class="!text-right">Total</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td width="60">{{reg.pk.cdenominacion}}</td>
+                        <td>{{reg.mdatos.ndenominacion}}</td>
+                        <td width="100" class="!text-right">{{reg.valordenominacion}}</td>
+                        <td width="100" class="!text-right">
+                            <input class="!w-full" type="text" pInputText [name]="reg.pk.cdenominacion" [(ngModel)]="reg.cantidad" entero maxlength="8" (ngModelChange)="subTotal(reg)"
+                                [disabled]="!ins || !espromeringreso" />
+                        </td>
+                        <td width="150" class="!text-right">
+                            <p-inputgroup styleClass="px-3">
+                                <p-inputgroup-addon>
+                                    <i class="pi pi-dollar"></i>
+                                </p-inputgroup-addon>
+                                <div class="p-inputtext p-component text-right">
+                                    {{reg.total | number:'1.2-2'}}
+                                </div>
+                            </p-inputgroup>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="footer">
+                    <tr>
+                        <td width="60"></td>
+                        <td></td>
+                        <td width="100"></td>
+                        <td width="100" class="!text-right">Total: </td>
+                        <td width="150" class="!text-right">
+                            <p-inputgroup>
+                                <p-inputgroup-addon>
+                                    <i class="pi pi-dollar"></i>
+                                </p-inputgroup-addon>
+                                <div class="p-inputtext p-component text-right">
+                                    {{ totalN | number:'1.2-2' }}
+                                </div>
+                            </p-inputgroup>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="summary">
+                </ng-template>
+            </p-table>
+
+        </div>
+    </div>
+</div>

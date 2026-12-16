@@ -1,0 +1,301 @@
+<div class="f-contenedor-transaccion">
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12">
+            @for(item of msgserror; track item.id){
+            <p-message [severity]="item.severity" [text]="item.summary" closable class="mb-2"></p-message>
+            }
+        </div>
+    </div>
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+    </div>
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-8" *ngIf="muestracobranza">
+            <div class="col-span-12 md:col-span-2">
+                <label for="pkcusuario" class="f-outputlabel">Usuario</label>
+            </div>
+            <div class="col-span-3 md:col-span-2">
+                <input class="!w-full" name="pkcusuario" type="text" pInputText [(ngModel)]="mfiltros.cpersona" [readOnly]="true" />
+            </div>
+            <div class="col-span-8 md:col-span-7">
+                <input class="!w-full" type="text" pInputText id="fusr" name="fusr" [(ngModel)]="mcampos.npersona" [readOnly]="true" />
+            </div>
+            <div class="col-span-1 md:col-span-1">
+                <button pButton type="button" id="lovusr" name="lovusr" (click)="mostrarLovUsuarios()" icon="pi pi-directions" class="p-button-rounded f-float-right" autofoco></button>
+                <app-lov-usuarios [mostrarSucursal]="false" (eventoCliente)="fijarLovUsuariosSelec($event)"></app-lov-usuarios>
+            </div>
+        </div>
+    </form>
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="col-span-12">
+            <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Créditos vencidos con 31 a 60 dias de mora</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="270" class="!text-left">Titular</th>
+                        <th width="130" class="!text-left">Identificación</th>
+                        <th width="130" class="!text-left">Coperación</th>
+                        <th (click)="cambiarOrden('monto')" width="80" class="!text-right">Monto <i
+                                [class]="columnaParaOrdenar !='monto' ? 'pi pi-sort' : ordenAscendente? 'pi pi-sort-up' : 'pi pi-sort-down' "></i></th>
+                        <th (click)="cambiarOrden('diasmorosidad')" width="100" class="!text-center">Dias de Mora <i
+                                [class]="columnaParaOrdenar !='diasmorosidad' ? 'pi pi-sort' : ordenAscendente? 'pi pi-sort-up' : 'pi pi-sort-down' "></i></th>
+                        <th (click)="cambiarOrden('montocuota')" width="100" class="!text-right">Valor mora <i
+                                [class]="columnaParaOrdenar !='montocuota' ? 'pi pi-sort' : ordenAscendente? 'pi pi-sort-up' : 'pi pi-sort-down' "></i></th>
+                        <th width="100" class="!text-right">Fecha promesa pago</th>
+                        <th width="100" class="!text-left">Última gestión</th>
+                        <th width="110" class="!text-left">Gestión de Cobro</th>
+                        <th class="!text-left">Estado</th>
+                    </tr>
+                    <tr>
+                        <th class="!text-left"><input class="!w-full" type="text" pInputText placeholder="Buscar con 'enter'" [(ngModel)]="filterNombre" maxlength="40"
+                                (keyup.enter)="filterTableClear()" /></th>
+                        <th class="!text-left"><input class="!w-full" type="text" pInputText placeholder="Buscar con 'enter'" [(ngModel)]="filterIdentificacion" maxlength="13"
+                                (keyup.enter)="filterTableClear()" /></th>
+                        <th class="!text-left"><input class="!w-full" type="text" pInputText placeholder="Buscar con 'enter'" [(ngModel)]="filterOperacion" maxlength="13"
+                                (keyup.enter)="filterTableClear()" /></th>
+                        <th></th>
+                        <th></th>
+                        <th></th>
+                        <th></th>
+                        <th></th>
+                        <th></th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td width="270" class="!text-left">{{reg.npersona}}</td>
+                        <td width="130" class="!text-left">{{reg.nidentificacion}}</td>
+                        <td width="130" class="!text-left">{{reg.coperacion}}</td>
+                        <td width="80" class="!text-right">{{reg.monto | number:'1.2-2'}}</td>
+                        <td width="80" class="!text-right">{{reg.diasmorosidad}} <i *ngIf="reg.diasmorosidad > rangoMaximoDias3Notificacion " class="pi pi-question-circle"
+                                pTooltip="Solamente se permite cargar el archivo"></i> </td>
+                        <td width="100" class="!text-right">{{reg.montocuota | number:'1.2-2' }}</td>
+                        <td width="100" class="!text-right">{{integerToFormatoFechaISO(reg.fpromesapagoactual)}} </td>
+                        <td width="100" class="!text-right">{{reg.nnotificacionactual}}</td>
+                        <td width="110" class="text-right flex">
+                            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                                <div class="col-span-6">
+                                    <acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+                                </div>
+                                <div class="col-span-6" *ngIf="reg.diasmorosidad <= rangoMaximoDias3Notificacion && !estaNotificado(reg)">
+                                    <button type="button" class="w-full" pButton icon="pi pi-download" (click)="mostrarGenerarReporte(reg)" class="p-button-rounded"
+                                        title="Generar Documento 3era Notificación">
+                                    </button>
+                                </div>
+                            </div>
+                        </td>
+                        <td width="80" class="text-right flex">
+                            <p-chip *ngIf="estaNotificado(reg)" label="Notificado" icon="pi pi-check"></p-chip>
+                        </td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+
+</div>
+
+
+
+
+<p-dialog appendTo="body" header="Ingreso de gestión de cobro - 3ERA NOTIFICACIÓN" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" [contentStyle]="{'overflow':'visible'}"
+    styleClass="w-[90%] md:w-[50%]">
+    <form #formDialogoProv="ngForm" autocomplete="off">
+        <div class="f-dialogo">
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-12">
+                    <div class="col-span-3 md:col-span-3"><b>Titular: </b> </div>
+                    <div class="col-span-9 md:col-span-9"><span>{{registro.npersona}}</span></div>
+                    <div class="col-span-3 md:col-span-3"><b>Identificación: </b> </div>
+                    <div class="col-span-9 md:col-span-9"><span>{{registro.nidentificacion}}</span></div>
+                    <div class="col-span-3 md:col-span-3"><b>C. Operación: </b> </div>
+                    <div class="col-span-9 md:col-span-9"><span>{{registro.coperacion}}</span></div>
+                    <div class="col-span-3 md:col-span-3"><b>Monto total: </b> </div>
+                    <div class="col-span-9 md:col-span-9"><span>{{registro.monto | number:'1.2-2' }}</span></div>
+                    <div class="col-span-3 md:col-span-3"><b>Última gestíon: </b> </div>
+                    <div class="col-span-9 md:col-span-9"><span>{{registro.nnotificacionactual }}</span></div>
+                    <div class="col-span-3 md:col-span-3"><b>Dias de mora: </b> </div>
+                    <div class="col-span-3 md:col-span-3"><span>{{registro.diasmorosidad}}</span></div>
+                    <div class="col-span-3 md:col-span-3"><b>Valor de mora: </b> </div>
+                    <div class="col-span-3 md:col-span-3"><span>{{registro.montocuota | number:'1.2-2'}}</span></div>
+                    <div class="col-span-3 md:col-span-3"><b>Valor 3era Notifcación: </b> </div>
+                    <div class="col-span-3 md:col-span-3"><p-chip label="{{registro.costoNotificacion | number:'1.2-2'}}" icon="pi pi-dollar"></p-chip></div>
+                    <div class="col-span-7 md:col-span-6">
+                        <button type="button" class="w-full" pButton (click)="consultaOpeCartera(registro)" icon="pi pi-list" class="p-button-rounded f-float-right"
+                            title="Ver detalles del crédito"></button>
+                        <button type="button" class="w-full" pButton (click)="consultaOpeVista(registro)" icon="pi pi-dollar" class="p-button-rounded mx-2 f-float-right"
+                            title="Ver detalles cuentas"></button>
+                    </div>
+                </div>
+                <div class="f-acciones-cabecera col-span-12" *ngIf="habilitarCrearNotificacion(registro) ">
+                    <acciones-cabecera [componente]="componentehijo" [mostrarRecargar]="false"></acciones-cabecera>
+                </div>
+            </div>
+            <br />
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12">
+                    @for(item of msgserror; track item.id){
+                    <p-message [severity]="item.severity" [text]="item.summary" closable class="mb-2"></p-message>
+                    }
+                </div>
+            </div>
+            <div class="col-span-12" *ngIf="habilitarCrearNotificacion(registro)  ">
+                <div class="title_separator_bg">
+                    <i class="material-icons">edit</i>
+                    <span>Resultados de la visita</span>
+                </div>
+                <hr />
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="habilitarCrearNotificacion(registro) ">
+                <div class="col-span-12 md:col-span-6">
+                    <label for="compromiso" class="f-outputlabel required">Compromiso Pago:</label>
+                </div>
+                <div class="col-span-12 md:col-span-6">
+                    <p-select class="w-full" appendTo="body" name="compromiso" [options]="lresultadocobranza" [(ngModel)]="registro.cdetalleresultado" [required]="true" [filter]="true"
+                        filterBy="label" (onChange)="habilitarCampos($event.value)"></p-select>
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="visibleCampos">
+                <div class="col-span-12 md:col-span-6">
+                    <label for="metodo" class="f-outputlabel required">Modo o tipo de pago:</label>
+                </div>
+                <div class="col-span-12 md:col-span-6">
+                    <p-select class="w-full" appendTo="body" name="metodo" [options]="lmodosdepago" [(ngModel)]="registro.cdetalleopcionpago" [required]="true" [filter]="true"
+                        filterBy="label"></p-select>
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="visibleCampos">
+                <div class="col-span-12 md:col-span-6">
+                    <label for="fpago" class="f-outputlabel">Fecha de compromiso de pago:
+                    </label>
+                </div>
+                <div class="col-span-12 md:col-span-6">
+                    <p-datepicker name="fpago" [required]="true" [(ngModel)]="registro.fpago" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+                        [yearRange]="anioactual+':'+(anioactual+2)" [dateFormat]="formatofecha" showButtonBar="true" [minDate]="minDate" [maxDate]="maxDate"></p-datepicker>
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 p-nogutte" *ngIf="visibleCampos">
+                <div class="col-span-12 md:col-span-6">
+                    <label for="montopago" class="f-outputlabel"> Monto de pago:</label>
+                </div>
+                <div class="col-span-12 md:col-span-6">
+                    <p-inputgroup>
+                        <p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+                        <input class="!w-full" id="montopago" name="montopago" type="text" [required]="true" pInputText [(ngModel)]="registro.montopago" numero />
+                    </p-inputgroup>
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="habilitarCrearNotificacion(registro)">
+                <div class="col-span-12 md:col-span-6">
+                    <label for="observaciones" class="f-outputlabel">Observaciones (de 15 hasta 45 caracteres)</label>
+                </div>
+                <div class="col-span-2 md:col-span-6">
+                    <textarea variant="filled" class="!w-full" pTextarea name="observaciones" [(ngModel)]="registro.observaciones" rows="3" mayusculas minlength="15" maxlength="45"
+                        (keydown)="observacionKeyPres($event)"></textarea>
+                </div>
+            </div>
+            <br />
+            <div class="col-span-12" *ngIf="habilitarCrearNotificacion(registro) ">
+                <div class="title_separator_bg">
+                    <i class="material-icons">upload_file</i>
+                    <span>Cargar PDF</span>
+                </div>
+                <hr />
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="habilitarCrearNotificacion(registro)  ">
+                <div class="col-span-12 md:col-span-6">
+                    <label for="observaciones" class="f-outputlabel">Despues de haber realizado la visita ingrese el código del archivo y luego cargue el pdf firmado por el deudor:</label>
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                    <div class="col-span-6 md:col-span-10">
+                        <input class="!w-full" entero pInputText id="llamada_telefono" name="llamada_telefono" [(ngModel)]="registro.mdatos.secuencia_archivo" required maxlength="10"
+                            placeholder="# Secuencia" />
+                    </div>
+                    <div class="col-span-6 md:col-span-2">
+                        <button pButton type="button" (click)="validarSecuencia()" icon="pi pi-check" class="p-button-rounded"> </button>
+                    </div>
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-8">
+                    <app-docs-transaccion [componenteprincipal]="componentehijo" [mostrarSubir]="registro.mdatos.secuencia_valida"></app-docs-transaccion>
+                </div>
+            </div>
+            <br />
+        </div>
+    </form>
+</p-dialog>
+
+
+<p-dialog appendTo="body" header="Descargar Reporte 3era Notificación" [(visible)]="mostrarDialogoReporte" [modal]="true" position="center" [contentStyle]="{'overflow':'visible'}"
+    styleClass="w-[90%] md:w-[50%]">
+    <form #formDialogoProv="ngForm" autocomplete="off">
+        <div class="f-dialogo">
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-12">
+                    <div class="col-span-3 md:col-span-3"><b>Titular: </b> </div>
+                    <div class="col-span-9 md:col-span-9"><span>{{registro.npersona}}</span></div>
+                    <div class="col-span-3 md:col-span-3"><b>Identificación: </b> </div>
+                    <div class="col-span-9 md:col-span-9"><span>{{registro.nidentificacion}}</span></div>
+                    <div class="col-span-3 md:col-span-3"><b>C. Operación: </b> </div>
+                    <div class="col-span-9 md:col-span-9"><span>{{registro.coperacion}}</span></div>
+                    <div class="col-span-3 md:col-span-3"><b>Monto total: </b> </div>
+                    <div class="col-span-9 md:col-span-9"><span>{{registro.monto | number:'1.2-2' }}</span></div>
+                    <div class="col-span-3 md:col-span-3"><b>Última gestíon: </b> </div>
+                    <div class="col-span-9 md:col-span-9"><span>{{registro.nnotificacionactual }}</span></div>
+                    <div class="col-span-3 md:col-span-3"><b>Dias de mora: </b> </div>
+                    <div class="col-span-3 md:col-span-3"><span>{{registro.diasmorosidad}}</span></div>
+                    <div class="col-span-3 md:col-span-3"><b>Valor de mora: </b> </div>
+                    <div class="col-span-3 md:col-span-3"><span>{{registro.montocuota | number:'1.2-2'}}</span></div>
+                    <div class="col-span-3 md:col-span-3"><b>Valor 2da Notifcación: </b> </div>
+                    <div class="col-span-3 md:col-span-3"><p-chip label="{{registro.costoNotificacion | number:'1.2-2'}}" icon="pi pi-dollar"></p-chip></div>
+                    <div class="col-span-7 md:col-span-6">
+                        <button type="button" class="w-full" pButton (click)="consultaOpeCartera(registro)" icon="pi pi-list" class="p-button-rounded f-float-right"
+                            title="Ver detalles del crédito"></button>
+                        <button type="button" class="w-full" pButton (click)="consultaOpeVista(registro)" icon="pi pi-dollar" class="p-button-rounded mx-2 f-float-right"
+                            title="Ver detalles cuentas"></button>
+                    </div>
+                </div>
+            </div>
+            <br />
+            <div class="col-span-12">
+                <div class="title_separator_bg">
+                    <i class="material-icons">download</i>
+                    <span>Descargar PDF</span>
+                </div>
+                <hr />
+            </div>
+            <br />
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-6">
+                    <label class="f-outputlabel">Descargue la 3era notificación antes de la visita:</label>
+                </div>
+                <div class="col-span-12 md:col-span-6">
+                    <app-jasper #1_notificacion_repo [componente]="componentehijo" metododescargar="consultarDatosReporte" [mostrarexcel]="false"></app-jasper>
+                </div>
+            </div>
+            <br />
+        </div>
+    </form>
+</p-dialog>
+
+
+
+<p-dialog appendTo="body" header="Operación de Crédito" [(visible)]="opeCar.mostrarDialogoGenerico" [modal]="true" [contentStyle]="{'width': '80vw'}">
+    <div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12">
+            <app-consulta-operacion></app-consulta-operacion>
+        </div>
+    </div>
+</p-dialog>
+<p-dialog appendTo="body" header="Operaciónes Ahorros" [(visible)]="opeVis.mostrarDialogoGenerico" [modal]="true" [contentStyle]="{'width': '80vw'}">
+    <div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12">
+            <app-consolidado></app-consolidado>
+        </div>
+    </div>
+</p-dialog>

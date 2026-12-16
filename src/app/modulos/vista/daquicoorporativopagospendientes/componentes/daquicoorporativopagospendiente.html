@@ -1,0 +1,94 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+    </div>
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 items-center">
+            <div class="col-span-12 md:col-span-2">
+                <label for="identificacion" class="f-outputlabel">Identificación</label>
+            </div>
+            <div class="col-span-3 md:col-span-3">
+                <input class="!w-full" id="identificacion" name="identificacion" required type="text" pInputText [(ngModel)]="mfiltros.identificacion" (keyup.enter)="consultar()" />
+            </div>
+
+            <div class="col-span-12 md:col-span-1">
+                <label for="fecha" class="f-outputlabel">Empresa</label>
+            </div>
+
+            <div class="col-span-3 md:col-span-2">
+                <p-select class="w-full" appendTo="body" name="fcmodulo" [options]="lEmpresas" [(ngModel)]="mfiltros.idempresa" required [filter]="true" filterBy="label">
+                </p-select>
+            </div>
+
+            <div class="col-span-1 md:col-span-1">
+                <button pButton type="button" id="btnconsultar" name="btnconsultar" (click)="consultar()" icon="pi pi-search" class="p-button-rounded"></button>
+            </div>
+        </div>
+    </form>
+</div>
+
+
+<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+    <div class="col-span-12">
+        <p-table #tablaDeudas [value]="listadeudas" scrollable="true" dataKey="idreg">
+            <ng-template pTemplate="caption">
+                <div class="text-lg font-bold"></div>
+                <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                <div class="f-acciones-cab-tabla">
+                    <app-jasper #habiente [componente]="componentehijo" [formulario]="formFiltros" metododescargar="mostrarReporte" etiqueta="Tabla pagos pendiente:" *ngIf="mostrarTablaPagos"
+                        [mostrarexcel]="false"></app-jasper>
+                </div>
+            </ng-template>
+            <ng-template pTemplate="header">
+                <tr>
+                    <th class="!text-left" width="120">Identificación</th>
+                    <th class="!text-left" width="120">Fecha Pago</th>
+                    <th class="!text-left" width="150">Descripción</th>
+                    <th class="!text-right" width="80">Concepto</th>
+                    <th class="!text-left">Nombre Empresa</th>
+                    <th class="!text-left">Es Parcial?</th>
+                    <th class="!text-right" width="120">Monto</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-reg>
+                <tr>
+                    <td class="!text-left" width="120">{{reg.IDENTIFICACION}}</td>
+                    <td class="!text-left" width="120">{{reg.FECHAPAGO}}</td>
+                    <td class="!text-left" width="150">{{reg.DESCRIPCION}}</td>
+                    <td class="!text-right" width="80">{{reg.CONCEPTO}}</td>
+                    <td class="!text-left">{{reg.NOMBREEMPRESA}}</td>
+                    <td class="!text-left"><span *ngIf="reg.ESPARCIAL == 1">PARCIAL</span>
+                        <span *ngIf="reg.ESPARCIAL != 1">NO PARCIAL</span>
+                    </td>
+                    <td class="!text-right" width="120">{{ reg.MONTOTOTAL | number:'1.2-2'}}</td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </div>
+</div>
+
+
+<div class="f-datacontent grid grid-cols-12 gap-1">
+    <div class="col-span-12 md:col-span-8 md:col-start-3">
+        <p-table [value]="lregistros" #tbldeposito>
+            <ng-template pTemplate="footer">
+                <tr style="font-size: 20px;font-weight: bold;">
+                    <td class="!text-right">TOTAL: </td>
+                    <td class="!text-right">
+                        <p-inputgroup>
+                            <p-inputgroup-addon>
+                                <i class="pi pi-dollar"></i>
+                            </p-inputgroup-addon>
+                            <div class="p-inputtext p-component text-right">
+                                {{montoTotal | number:'1.2-2' }}
+                            </div>
+                        </p-inputgroup>
+                    </td>
+                    <td width="80"></td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="summary">
+            </ng-template>
+        </p-table>
+    </div>
+</div>

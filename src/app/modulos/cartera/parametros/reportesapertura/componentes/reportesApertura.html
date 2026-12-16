@@ -1,0 +1,164 @@
+<div class="f-contenedor-transaccion">
+  <div class="f-acciones-cabecera grid grid-cols-1">
+    <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+  </div>
+
+  <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+      <div class="col-span-12 md:col-span-6 lg:col-span-3">
+        <label for="fctran" class="f-outputlabel">Transacción</label>
+      </div>
+      <div class="col-span-12 md:col-span-9">
+        <p-select class="w-full" appendTo="body" name="fctran" [options]="ltransaccion" [(ngModel)]="mfiltros.pk_ctransaccion" [disabled]="!editable" required [filter]="true" filterBy="label"
+          (onChange)="consultar()"></p-select>
+      </div>
+    </div>
+  </form>
+
+
+  <div class="f-datacontent grid grid-cols-12">
+    <div class="col-span-12">
+      <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+        <ng-template pTemplate="caption">
+          <div class="text-lg font-bold">Estatus operaciones de cartera</div>
+          <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+        </ng-template>
+        <ng-template pTemplate="header">
+          <tr>
+            <th width="100" class="!text-left">C&oacute;digo</th>
+            <th class="!text-left">Nombre</th>
+            <th width="100" class="!text-center">Activo</th>
+            <th width="100" class="!text-left">Acciones</th>
+          </tr>
+          <tr>
+            <th class="!text-right"><input class="!w-full" type="text" pInputText name="fcestado" [(ngModel)]="mfiltros.pk_secuencia" mayusculas maxlength="3" autofoco
+                (keyup.enter)="ejecutarCons($event)" /></th>
+            <th class="!text-left"><input class="!w-full" type="text" pInputText name="fnombre" [(ngModel)]="mfiltros.nombrereporte" mayusculas maxlength="60" (keyup.enter)="ejecutarCons($event)" />
+            </th>
+            <th></th>
+            <th></th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-reg>
+          <tr>
+            <td width="100" class="!text-left">{{reg.pk.secuencia}}</td>
+            <td class="!text-left">{{reg.nombrereporte}}</td>
+            <td width="100">
+              <div class="flex justify-center">
+                <p-checkbox size="large" [ngModel]="reg.activo" [binary]="true" [disabled]="true"></p-checkbox>
+              </div>
+            </td>
+            <td width="100">
+              <div class="f-table-actions">
+                <acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+              </div>
+            </td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="summary">
+          <div class="f-acciones-footer" *ngIf="ins">
+            <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+          </div>
+        </ng-template>
+      </p-table>
+    </div>
+  </div>
+</div>
+
+
+
+<p-dialog appendTo="body" header="Estatus" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center">
+  <form #formDialogo="ngForm" autocomplete="off">
+    <div class="f-dialogo" style="max-width: 700px">
+      <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+          <div class="col-span-12 md:col-span-4">
+            <label for="regsecuencia" class="f-outputlabel required">Código</label>
+          </div>
+          <div class="col-span-12 md:col-span-3">
+            <input class="!w-full" type="text" pInputText name="regsecuencia" [(ngModel)]="registro.pk.secuencia" autofoco required mayusculas maxlength="3" [disabled]="true" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+          <div class="col-span-12 md:col-span-4">
+            <label for="regctran" class="f-outputlabel">Transacción</label>
+          </div>
+          <div class="col-span-12 md:col-span-8">
+            <p-select class="w-full" appendTo="body" name="regctran" [options]="ltransaccion" [(ngModel)]="registro.pk.ctransaccion" [disabled]="true" required [filter]="true"
+              filterBy="label"></p-select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+          <div class="col-span-12 md:col-span-4">
+            <label for="regnombre" class="f-outputlabel required">Nombre:</label>
+          </div>
+          <div class="col-span-12 md:col-span-8">
+            <input class="!w-full" type="text" pInputText id="regnombre" name="nombre" [(ngModel)]="registro.nombrereporte" required mayusculas maxlength="60" [disabled]="!editable" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+          <div class="col-span-12 md:col-span-4">
+            <label for="creporte" class="f-outputlabel required">Cod. reporte:</label>
+          </div>
+          <div class="col-span-12 md:col-span-8">
+            <input class="!w-full" type="text" pInputText name="creporte" [(ngModel)]="registro.creporte" mayusculas maxlength="60" [disabled]="!editable" />
+          </div>
+        </div>
+
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+          <div class="col-span-12 md:col-span-4">
+            <label for="regtipopersona" class="f-outputlabel">Tipo persona</label>
+          </div>
+          <div class="col-span-12 md:col-span-8">
+            <p-select class="w-full" appendTo="body" name="regtipopersona" [options]="ltipopersona" [(ngModel)]="registro.tipopersona" [disabled]="!editable" [filter]="true"
+              filterBy="label"></p-select>
+          </div>
+        </div>
+
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+          <div class="col-span-12 md:col-span-4">
+            <label for="regposx" class="f-outputlabel">Pos. X firma</label>
+          </div>
+          <div class="col-span-12 md:col-span-2">
+            <input class="!w-full" type="text" pInputText name="regposx" [(ngModel)]="registro.posx" entero maxlength="5" [disabled]="!editable" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+          <div class="col-span-12 md:col-span-4">
+            <label for="regposy" class="f-outputlabel">Pos. Y firma</label>
+          </div>
+          <div class="col-span-12 md:col-span-2">
+            <input class="!w-full" type="text" pInputText name="regposy" [(ngModel)]="registro.posy" entero maxlength="5" [disabled]="!editable" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+          <div class="col-span-12 md:col-span-4">
+            <label for="regpag" class="f-outputlabel">Pag. firma</label>
+          </div>
+          <div class="col-span-12 md:col-span-2">
+            <input class="!w-full" type="text" pInputText name="regpag" [(ngModel)]="registro.pagina" entero maxlength="5" [disabled]="!editable" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+          <div class="col-span-12 md:col-span-4">
+            <label for="escontable" class="f-outputlabel">Activo:</label>
+          </div>
+          <div class="col-span-12 md:col-span-7">
+            <p-checkbox size="large" name="escontable" [(ngModel)]="registro.activo" [binary]="true"></p-checkbox>
+          </div>
+        </div>
+      </div>
+      <footer>
+        <acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo"></acciones-dialogo>
+      </footer>
+    </div>
+  </form>
+</p-dialog>

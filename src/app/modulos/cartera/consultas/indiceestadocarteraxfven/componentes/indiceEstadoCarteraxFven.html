@@ -1,0 +1,246 @@
+<div class="f-acciones-cabecera grid grid-cols-1">
+	<acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+</div>
+
+<div class="f-datacontent grid grid-cols-12 gap-1">
+	<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<app-jasper #reporte [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporte" clasealineacion="f-float-right"></app-jasper>
+		</div>
+	</div>
+</div>
+
+<div class="col-span-12">
+	<div class="title_separator">
+		<i class="material-icons">adjust</i>
+		<span>ESTADO DE CARTERA POR SUCURSAL</span>
+	</div>
+	<hr />
+</div>
+
+
+<div class="f-datacontent mb-1">
+	<div class="col-span-12">
+		<p-table [value]="lcarterasuctotaldatos" [scrollable]="true" scrollHeight="300px" sortField="nsucursal">
+			<ng-template pTemplate="header">
+				<tr>
+					<th colspan="6" class="!text-center">CARTERA TOTAL</th>
+
+					<th colspan="1" class="!text-center" style="width: 0.50px;"></th>
+
+					<th colspan="4" class="!text-center">CARTERA VIGENTE</th>
+
+					<th colspan="1" class="!text-center" style="width: 0.50px;"></th>
+
+					<th colspan="4" class="!text-center">CARTERA VENCIDA</th>
+				</tr>
+				<tr>
+					<th rowspan="2">Sucursal</th>
+					<th colspan="2">Socios</th>
+					<th colspan="2">Cartera</th>
+					<th rowspan="2">Cartera Promedio por Socio</th>
+
+					<th colspan="1" style="width: 0.50px;"></th>
+
+					<th colspan="2">Socios</th>
+					<th colspan="2">Cartera</th>
+
+					<th colspan="1" style="width: 0.50px;"></th>
+
+					<th colspan="2">Socios</th>
+					<th colspan="2">Cartera</th>
+
+
+				</tr>
+				<tr>
+					<th class="!text-right">Número</th>
+					<th class="!text-right">%</th>
+					<th class="!text-right">Valor</th>
+					<th class="!text-right">%</th>
+
+					<th style="width: 0.50px;"></th>
+
+					<th class="!text-right">Número</th>
+					<th class="!text-right">%</th>
+					<th class="!text-right">Valor</th>
+					<th class="!text-right">%</th>
+
+					<th style="width: 0.50px;"></th>
+
+					<th class="!text-right">Número</th>
+					<th class="!text-right">%</th>
+					<th class="!text-right">Valor</th>
+					<th class="!text-right">%</th>
+				</tr>
+			</ng-template>
+			<ng-template pTemplate="body" let-reg>
+				<tr>
+					<td class="!text-right">{{ reg.nsucursal}}</td>
+					<td class="!text-right">{{ reg.numsocios}}</td>
+					<td class="!text-right">{{ reg.porcsocios}}</td>
+					<td class="!text-right">{{ reg.monto | number:'1.2-2'}}</td>
+					<td class="!text-right">{{ reg.porcmonto}}</td>
+					<td class="!text-right">{{ reg.promediosocio | number:'1.2-2'}}</td>
+
+					<td style="width: 0.50px;"></td>
+
+					<td class="!text-right">{{ reg.sucvigente.numsocios}}</td>
+					<td class="!text-right">{{ reg.sucvigente.porcsocios}}</td>
+					<td class="!text-right">{{ reg.sucvigente.monto | number:'1.2-2'}}</td>
+					<td class="!text-right">{{ reg.sucvigente.porcmonto}}</td>
+
+					<td style="width: 0.50px;"></td>
+
+					<td class="!text-right">{{ reg.sucvencida.numsocios}}</td>
+					<td class="!text-right">{{ reg.sucvencida.porcsocios}}</td>
+					<td class="!text-right">{{ reg.sucvencida.monto | number:'1.2-2'}}</td>
+					<td class="!text-right">{{ reg.sucvencida.porcmonto}}</td>
+				</tr>
+			</ng-template>
+			<ng-template pTemplate="footer">
+				<tr>
+					<td class="!text-right">Total:</td>
+					<td class="!text-right">{{msumtotalsuc.totnumsocios}}</td>
+					<td class="!text-right">{{msumtotalsuc.totporcsocios}}</td>
+					<td class="!text-right">{{msumtotalsuc.totmonto | number:'1.2-2'}}</td>
+					<td class="!text-right">{{msumtotalsuc.totporcmonto | number:'1.2-2'}}</td>
+					<td class="!text-right">{{msumtotalsuc.totpromsocios | number:'1.2-2'}}</td>
+
+					<td style="width: 0.50px;"></td>
+
+
+					<td class="!text-right">{{msumvigentesuc.totnumsocios}}</td>
+					<td class="!text-right">{{msumvigentesuc.totporcsocios}}</td>
+					<td class="!text-right">{{msumvigentesuc.totmonto | number:'1.2-2'}}</td>
+					<td class="!text-right">{{msumvigentesuc.totporcmonto | number:'1.2-2'}}</td>
+
+					<td style="width: 0.50px;"></td>
+
+
+					<td class="!text-right">{{msumvencidosuc.totnumsocios}}</td>
+					<td class="!text-right">{{msumvencidosuc.totporcsocios}}</td>
+					<td class="!text-right">{{msumvencidosuc.totmonto | number:'1.2-2'}}</td>
+					<td class="!text-right">{{msumvencidosuc.totporcmonto | number:'1.2-2'}}</td>
+				</tr>
+			</ng-template>
+		</p-table>
+	</div>
+</div>
+
+<p-divider layout="horizontal" />
+
+<div class="col-span-12">
+	<div class="title_separator">
+		<i class="material-icons">adjust</i>
+		<span>ESTADO DE CARTERA POR ASESOR</span>
+	</div>
+	<hr />
+</div>
+
+<div class="f-datacontent mb-1">
+	<div class="col-span-12">
+		<p-table [value]="lcarterasuctotaldatosejecutivo" [scrollable]="true" scrollHeight="700px" sortField="nejecutivo">
+			<ng-template pTemplate="header">
+				<tr>
+					<th colspan="6" class="!text-center">CARTERA TOTAL</th>
+
+					<th colspan="1" class="!text-center" style="width: 0.50px;"></th>
+
+					<th colspan="4" class="!text-center">CARTERA VIGENTE</th>
+
+					<th colspan="1" class="!text-center" style="width: 0.50px;"></th>
+
+					<th colspan="4" class="!text-center">CARTERA VENCIDA</th>
+				</tr>
+				<tr>
+					<th rowspan="2" width="270">Asesor</th>
+					<th colspan="2">Socios</th>
+					<th colspan="2">Cartera</th>
+					<th rowspan="2">Cartera Promedio por Socio</th>
+
+					<th colspan="1" style="width: 0.50px;"></th>
+
+					<th colspan="2">Socios</th>
+					<th colspan="2">Cartera</th>
+
+					<th colspan="1" style="width: 0.50px;"></th>
+
+					<th colspan="2">Socios</th>
+					<th colspan="2">Cartera</th>
+
+				</tr>
+				<tr>
+					<th class="!text-right">Número</th>
+					<th class="!text-right">%</th>
+					<th class="!text-right">Valor</th>
+					<th class="!text-right">%</th>
+
+					<th style="width: 0.50px;"></th>
+
+					<th class="!text-right">Número</th>
+					<th class="!text-right">%</th>
+					<th class="!text-right">Valor</th>
+					<th class="!text-right">%</th>
+
+					<th style="width: 0.50px;"></th>
+
+					<th class="!text-right">Número</th>
+					<th class="!text-right">%</th>
+					<th class="!text-right">Valor</th>
+					<th class="!text-right">%</th>
+
+				</tr>
+			</ng-template>
+			<ng-template pTemplate="body" let-reg>
+				<tr>
+					<td class="!text-left" width="270">{{ reg.nejecutivo}} </td>
+					<td class="!text-right">{{ reg.numsocios}}</td>
+					<td class="!text-right">{{ reg.porcsocios}}</td>
+					<td class="!text-right">{{ reg.monto | number:'1.2-2'}}</td>
+					<td class="!text-right">{{ reg.porcmonto}}</td>
+					<td class="!text-right">{{ reg.promediosocio | number:'1.2-2'}}</td>
+
+					<td style="background-color: #727176;width: 0.50px;"></td>
+
+					<td class="!text-right">{{ reg.sucvigente.numsocios}}</td>
+					<td class="!text-right">{{ reg.sucvigente.porcsocios}}</td>
+					<td class="!text-right">{{ reg.sucvigente.monto | number:'1.2-2'}}</td>
+					<td class="!text-right">{{ reg.sucvigente.porcmonto}}</td>
+
+					<td style="background-color: #727176;width: 0.50px;"></td>
+
+					<td class="!text-right">{{ reg.sucvencida.numsocios}}</td>
+					<td class="!text-right">{{ reg.sucvencida.porcsocios}}</td>
+					<td class="!text-right">{{ reg.sucvencida.monto | number:'1.2-2'}}</td>
+					<td class="!text-right">{{ reg.sucvencida.porcmonto}}</td>
+
+				</tr>
+			</ng-template>
+			<ng-template pTemplate="footer">
+				<tr>
+					<td class="!text-right" width="270">Total:</td>
+					<td class="!text-right">{{msumtotaleje.totnumsocios}}</td>
+					<td class="!text-right">{{msumtotaleje.totporcsocios}}</td>
+					<td class="!text-right">{{msumtotaleje.totmonto | number:'1.2-2'}}</td>
+					<td class="!text-right">{{msumtotaleje.totporcmonto | number:'1.2-2'}}</td>
+					<td class="!text-right">{{msumtotaleje.totpromsocios | number:'1.2-2'}}</td>
+
+					<td style="width: 0.50px;"></td>
+
+					<td class="!text-right">{{msumvigenteeje.totnumsocios}}</td>
+					<td class="!text-right">{{msumvigenteeje.totporcsocios}}</td>
+					<td class="!text-right">{{msumvigenteeje.totmonto | number:'1.2-2'}}</td>
+					<td class="!text-right">{{msumvigenteeje.totporcmonto | number:'1.2-2'}}</td>
+
+					<td style="width: 0.50px;"></td>
+
+					<td class="!text-right">{{msumvencidoeje.totnumsocios}}</td>
+					<td class="!text-right">{{msumvencidoeje.totporcsocios}}</td>
+					<td class="!text-right">{{msumvencidoeje.totmonto | number:'1.2-2'}}</td>
+					<td class="!text-right">{{msumvencidoeje.totporcmonto | number:'1.2-2'}}</td>
+				</tr>
+			</ng-template>
+		</p-table>
+	</div>
+
+</div>

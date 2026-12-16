@@ -1,0 +1,127 @@
+<div class="f-contenedor-transaccion">
+
+    <div class="f-datacontent grid grid-cols-12 gap-1">
+        <div class="col-span-12 md:col-span-10 md:col-start-2">
+            <p-table [value]="obtenerBeneficiarios()" [scrollable]="true" scrollHeight="350px" dataKey="idreg">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Beneficiarios</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th class="!text-left">Persona</th>
+                        <th class="!text-left">Relación</th>
+                        <th class="!text-left">Porcentaje</th>
+                        <th width="100" class="!text-left">Acciones</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td class="text-left text-sm-left">
+                            Persona
+                            {{reg.mdatos.npersona}}
+                        </td>
+                        <td class="text-left text-sm-left">
+                            Relacion
+                            {{reg.mdatos.nrelacion}}
+                        </td>
+                        <td class="text-left text-sm-left">
+                            Porcentaje
+                            {{reg.porcentaje}}
+                        </td>
+                        <td width="100">
+                            <div class="f-table-actions">
+                                <acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="summary">
+                    <div class="f-acciones-footer" *ngIf="ins">
+                        <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevoBeneficiario()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+                    </div>
+                </ng-template>
+            </p-table>
+        </div>
+
+        <div class="col-span-12"></div>
+        <div class="col-span-12"></div>
+        <div class="col-span-12"></div>
+
+        <div class="col-span-12 md:col-span-10 md:col-start-2">
+            <p-table [value]="obtenerCotitulares()" [scrollable]="true" scrollHeight="350px" dataKey="idreg">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Cotitulares</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th class="!text-left">Persona</th>
+                        <th class="!text-left">Relación</th>
+                        <th width="100" class="!text-left">Acciones</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td class="text-left text-sm-left">
+                            Persona
+                            {{reg.mdatos.npersona}}
+                        </td>
+                        <td class="text-left text-sm-left">
+                            Relacion
+                            {{reg.mdatos.nrelacion}}
+                        </td>
+                        <td width="100">
+                            <div class="f-table-actions">
+                                <acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="summary">
+                    <div class="f-acciones-footer" *ngIf="ins">
+                        <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevoCotitular()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+                    </div>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>
+
+<app-lov-personas (eventoCliente)="fijarLovPersonaSelec($event)"></app-lov-personas>
+
+<p-dialog appendTo="body" header="{{registro.crelacion==1 ? 'Beneficiario': 'Cotitular' }}" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center"
+    [contentStyle]="{'overflow':'visible'}" [style]="{width: '600px'}">
+    <form #formDialogoBeneficiario="ngForm" autocomplete="off">
+        <div class="f-dialogo" style="max-width: 700px">
+            <div class="f-datacontent">
+                <div class="grid grid-cols-12 gap-1 mb-2">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="fcpersona" class="f-outputlabel required">Persona</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-2">
+                        <input class="!w-full" name="fcpersona" type="text" pInputText [ngModel]="registro.pk.cpersona" required [readOnly]="true" />
+                    </div>
+                    <div class="col-span-12 md:col-span-6">
+                        <input class="!w-full" type="text" pInputText id="npersona" name="npersona" [(ngModel)]="registro.mdatos.npersona" [readOnly]="true" />
+                    </div>
+                    <div class="col-span-12 md:col-span-1">
+                        <button pButton type="button" id="lovpersona" name="lovpersona" (click)="mostrarLovPersona()" icon="pi pi-directions" class="p-button-rounded"></button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 gap-1 mb-2" *ngIf="registro.crelacion==1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="porcentaje" class="f-outputlabel required">Porcentaje</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-2">
+                        <input class="!w-full" type="text" pInputText name="porcentaje" [(ngModel)]="registro.porcentaje" maxlength="20" numero [disabled]="!editable" required />
+                    </div>
+                </div>
+            </div>
+            <footer>
+                <acciones-dialogo [formAcciones]="formDialogoBeneficiario" [componente]="componentehijo"></acciones-dialogo>
+            </footer>
+        </div>
+    </form>
+</p-dialog>

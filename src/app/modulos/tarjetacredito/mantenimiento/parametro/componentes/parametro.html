@@ -1,0 +1,117 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+    </div>
+
+    <div class="f-datacontent col-span-12">
+        <p-table #dt1 [value]="lregistros" [scrollable]="true" scrollHeight="350px">
+            <ng-template pTemplate="caption">
+                <div class="text-lg font-bold">Lista parametro</div>
+                <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+            </ng-template>
+            <ng-template pTemplate="header">
+                <tr>
+                    <th width="30" class="p-text-left">Cod. Parametro</th>
+                    <th width="50" class="p-text-left">Nombre</th>
+                    <th width="30" class="p-text-left">Texto</th>
+                    <th width="10" class="p-text-left">Delimitador</th>
+                    <th width="30" class="p-text-left">Numero</th>
+                    <th width="50" class="p-text-left" pSortableColumn="descripcion">
+                        Observacion
+                        <p-sortIcon field="descripcion"></p-sortIcon>
+                    </th>
+                    <!--<th width="50" class="p-text-left">Estado</th>
+                    <th width="50" class="p-text-left">F. Creacion</th>-->
+                    <th width="60" class="p-text-left">Acciones</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-reg>
+                <tr>
+                    <td width="30" class="p-text-left">{{reg.pk}}</td>
+                    <td width="50" class="p-text-left">{{reg.nombre}}</td>
+                    <td width="30" class="p-text-left">{{reg.texto}}</td>
+                    <td width="10" class="p-text-left">{{reg.delimitador}}</td>
+                    <td width="30" class="p-text-left">{{reg.numero}}</td>
+                    <td width="50" class="p-text-left">{{reg.observacion}}</td>
+                    <!--   <td width="50" class="p-text-left">
+                        {{reg.estado? 'Activo':'Inactivo'}}
+                    </td>
+                    <td width="50" class="p-text-left">
+                        {{reg.fcreacion | date:'yyyy-MM-dd HH:mm:ss'}}
+                    </td>-->
+                    <td width="60">
+                        <div class="f-table-actions">
+                            <acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+                        </div>
+                    </td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="summary">
+                <div class="f-acciones-footer" *ngIf="ins">
+                    <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+                </div>
+            </ng-template>
+        </p-table>
+    </div>
+</div>
+
+<p-dialog appendTo="body" header="Parametros" [(visible)]="mostrarDialogoGenerico" [style]="{width: '800px'}" [draggable]="false" position="top">
+    <form #formDialogoParametro="ngForm" autocomplete="off">
+        <div class="f-dialogo" style="max-width: 800px">
+            <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-2">
+                        <label for="parametropk" class="f-outputlabel" required>Cod. Parametro</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-3">
+                        <input class="!w-full" type="text" pInputText id="parametropk" required name="pk" [(ngModel)]="registro.pk" [disabled]="habilitar" maxlength="64" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-2">
+                        <label for="parametronombre" class="f-outputlabel" required>Nombre</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-3">
+                        <input class="!w-full" type="text" pInputText id="parametronombre" required name="nombre" maxlength="128" [(ngModel)]="registro.nombre" [disabled]="!editable" />
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-2">
+                        <label for="parametrotexto" class="f-outputlabel">Texto</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-3">
+                        <input class="!w-full" type="text" pInputText id="parametrotexto" name="texto" maxlength="100" [(ngModel)]="registro.texto" [disabled]="!editable" />
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-2">
+                        <label for="parametrodelimitador" class="f-outputlabel">Delimitador</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-3">
+                        <input class="!w-full" type="text" pInputText id="parametrodelimitador" name="delimitador" [(ngModel)]="registro.delimitador" [disabled]="!editable" />
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-2">
+                        <label for="parametronumero" class="f-outputlabel" required>Número</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-3">
+                        <input class="!w-full" type="text" pInputText id="parametronumero" name="numero" [(ngModel)]="registro.numero" [disabled]="!editable" />
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-2">
+                        <label for="parametroobservacion" class="f-outputlabel">Observacion</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-3">
+                        <input class="!w-full" type="text" pInputText id="parametroobservacion" name="observacion" [(ngModel)]="registro.observacion" [disabled]="!editable" />
+                    </div>
+                </div>
+            </div>
+            <footer>
+                <acciones-dialogo [formAcciones]="formDialogoParametro" [componente]="componentehijo"></acciones-dialogo>
+            </footer>
+        </div>
+    </form>
+</p-dialog>

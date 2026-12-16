@@ -1,0 +1,56 @@
+{
+  "/zima-core-api/**": {
+    "target": "http://127.0.0.1:8083",
+    "pathRewrite": {
+      "^/zima-core-api": "/zima-core/api"
+    },
+    "secure": false,
+    "changeOrigin": false
+  },
+  "/zima-procesos-api/**": {
+    "target": "http://127.0.0.1:8084",
+    "pathRewrite": {
+      "^/zima-procesos-api": "/zima-procesos/api"
+    },
+    "secure": false,
+    "changeOrigin": false
+  },
+  "/zima-biometria-api/**": {
+    "target": "http://127.0.0.1:8083",
+    "pathRewrite": {
+      "^/zima-biometria-api": "/zima-biometria/api"
+    },
+    "secure": false,
+    "changeOrigin": false
+  },
+  "/zima-tramites-api/**": {
+    "target": "http://127.0.0.1:8083",
+    "pathRewrite": {
+      "^/zima-tramites-api": "/zima-tramites/api"
+    },
+    "secure": false,
+    "changeOrigin": false
+  },
+  "/zima-reporte-api/**": {
+    "target": "http://127.0.0.1:8084",
+    "pathRewrite": {
+      "^/zima-reporte-api": "/zima-reporte/api"
+    },
+    "secure": false,
+    "changeOrigin": false
+  },
+  "/zima-normativa-api/**": {
+    "target": "http://127.0.0.1:8083",
+    "pathRewrite": {
+      "^/zima-normativa-api": "/zima-normativa-api/api/ofi"
+    },
+    "secure": false,
+    "changeOrigin": false
+  },
+  "/zima-digital-api/**": {
+    "target": "http://127.0.0.1:8096",
+    "pathRewrite": {
+      "^/zima-digital-api": "/zima-digital/api"
+    }
+  }
+}

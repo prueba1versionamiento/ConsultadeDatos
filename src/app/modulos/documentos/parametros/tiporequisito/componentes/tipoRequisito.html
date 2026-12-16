@@ -1,0 +1,97 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+    </div>
+
+
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 sm:col-span-8">
+            <div class="col-span-12 md:col-span-2">
+                <label for="fcmodulo" class="f-outputlabel required">Módulo</label>
+            </div>
+            <div class="col-span-2 md:col-span-1">
+                <input class="!w-full" name="fcmod" type="text" pInputText [(ngModel)]="mfiltrosigual.cmodulo" [readOnly]="true" />
+            </div>
+            <div class="col-span-9 md:col-span-4">
+                <input class="!w-full" type="text" pInputText name="fnmod" [(ngModel)]="mcampos.nmodulo" [readOnly]="true" />
+            </div>
+            <div class="col-span-1 text-right">
+                <button pButton type="button" name="lovmod" (click)="mostrarLovModulo()" icon="pi pi-directions" class="p-button-rounded" autofoco>
+                </button>
+            </div>
+            <app-lov-modulos (eventoLov)=fijarLovModulo($event)></app-lov-modulos>
+        </div>
+
+        <!-- <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 sm:col-span-8">
+            <div class="col-span-12 md:col-span-2">
+                <label for="fnombre" class="f-outputlabel">Nombre</label>
+            </div>
+            <div class="col-span-12 md:col-span-5">
+                <input class="!w-full" type="text" pInputText  name="fnombre" [(ngModel)]="mfiltros.nombre" mayusculas maxlength="40" />
+            </div>
+        </div> -->
+    </form>
+
+
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="col-span-12">
+            <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Tipos de requisito</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th class="!text-right" width="100">Módulo</th>
+                        <th class="!text-left">Nombre</th>
+                        <th width="100"></th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td class="!text-right" width="100">{{mcampos.cmodulo}}</td>
+                        <td class="!text-left" class="!text-left">{{reg.nombre}}</td>
+                        <td width="100">
+                            <div class="f-table-actions">
+                                <acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="summary">
+                    <div class="f-acciones-footer" *ngIf="ins">
+                        <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+                    </div>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>
+
+
+
+<p-dialog appendTo="body" header="Tipo de requisito" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" [style]="{width: '600px'}">
+    <form #formDialogo="ngForm" autocomplete="off">
+        <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="pk" class="f-outputlabel">Módulo</label>
+                </div>
+                <div class="col-span-12 md:col-span-3">
+                    <label for="nespecie" class="f-outputtext">{{mcampos.cmodulo}}</label>
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="nombre" class="f-outputlabel required">Nombre</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <input class="!w-full" type="text" pInputText name="nombre" [(ngModel)]="registro.nombre" required mayusculas maxlength="80" [disabled]="!editable" />
+                </div>
+            </div>
+        </div>
+    </form>
+    <footer>
+        <acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo"></acciones-dialogo>
+    </footer>
+</p-dialog>

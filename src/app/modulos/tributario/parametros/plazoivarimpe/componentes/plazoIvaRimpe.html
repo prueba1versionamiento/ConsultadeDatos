@@ -1,0 +1,93 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+    </div>
+
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="col-span-12">
+            <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Plazos declaraciones iva rimpe</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="50" class="!text-right">Dígito identicficación</th>
+                        <th width="50" class="!text-right">Año</th>
+                        <th width="80" class="!text-center">Fecha inicio</th>
+                        <th width="80" class="!text-center">Fecha fin</th>
+                        <th width="70" class="!text-center"> Acciones</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td width="50" class="!text-right">{{reg.pk.digitoidentificacion}}</td>
+                        <td width="50" class="!text-right">{{reg.pk.anio}}</td>
+                        <td width="80" class="!text-center">{{reg.mdatos.fprimersemestre| date:"yyyy-MM-dd"}}</td>
+                        <td width="80" class="!text-center">{{reg.mdatos.fsegundosemestre| date:"yyyy-MM-dd"}}</td>
+                        <td width="70" class="!text-center">
+                            <div class="flex justify-center">
+                                <acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="summary">
+                    <div class="f-acciones-footer" *ngIf="ins">
+                        <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+                    </div>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>
+
+<p-dialog appendTo="body" header="Plazo declaración iva rimpe" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" [style]="{width: '650px'}">
+    <form #formDialogo="ngForm" autocomplete="off">
+        <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="pkident" class="f-outputlabel required">Dígito identificación:</label>
+                </div>
+                <div class="col-span-12 md:col-span-2">
+                    <input class="!w-full" type="text" pInputText id="pkident" name="pkident" [(ngModel)]="registro.pk.digitoidentificacion" maxlength="1" [disabled]="!editable || !registro.esnuevo"
+                        entero required maxlength="2" />
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="fpkanio" class="f-outputlabel required">Año:</label>
+                </div>
+                <div class="col-span-12 md:col-span-2">
+                    <input class="!w-full" type="text" pInputText id="fpkanio" name="fpkanio" [(ngModel)]="registro.pk.anio" [disabled]="!editable || !registro.esnuevo" required entero maxlength="4">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="finicio" class="f-outputlabel required">Fecha primer semestre:</label>
+                </div>
+                <div class="col-span-9 md:col-span-7">
+                    <p-datepicker name="finicio" [(ngModel)]="registro.mdatos.fprimersemestre" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+                        [yearRange]="anioactual-22+':'+(anioactual+10)" [dateFormat]="formatofecha" showButtonBar="true" appendTo="body"></p-datepicker>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="ffin" class="f-outputlabel required">Fecha segundo semestre:</label>
+                </div>
+                <div class="col-span-9 md:col-span-7">
+                    <p-datepicker name="ffin" [(ngModel)]="registro.mdatos.fsegundosemestre" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+                        [yearRange]="anioactual-7+':'+(anioactual+10)" [dateFormat]="formatofecha" showButtonBar="true" appendTo="body"></p-datepicker>
+                </div>
+            </div>
+
+        </div>
+        <footer>
+            <acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo"></acciones-dialogo>
+        </footer>
+    </form>
+</p-dialog>

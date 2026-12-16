@@ -1,0 +1,91 @@
+<div class="f-contenedor-transaccion">
+	<form #formularioUsuario="ngForm" autocomplete="off">
+		<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+			<acciones-editar [formAcciones]="formularioUsuario" [componentes]="[componentehijo]" class="col-span-12"></acciones-editar>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 my-1">
+				<div class="col-span-12 md:col-span-2">
+					<label for="nombre" class="f-outputlabel">Nombre</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<input class="!w-full" type="text" pInputText id="nombre" name="nombre" maxlength="100" mayusculas [(ngModel)]="registro.nombre" [disabled]="!editable" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-6 gap-1 my-1 ">
+				<div class="col-span-12 md:col-span-4">
+					<label for="basecalculo" class="f-outputlabel required">Base de cálculo</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<p-select class="w-full" appendTo="body" id="basecalculo" name="basecalculo" [options]="lbasecalculo" [(ngModel)]="registro.cbasecalculo" required [disabled]="!editable"
+						[filter]="true" filterBy="label"></p-select>
+				</div>
+			</div>
+			<div class="grid grid-cols-12 col-span-6 gap-1 my-1 ">
+				<div class="col-span-12 md:col-span-4">
+					<label for="frec" class="f-outputlabel required">Frecuencia</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<p-select class="w-full" appendTo="body" id="frec" name="frecuenciainteres" [options]="lfrecuenciainteres" [(ngModel)]="registro.cfrecuecia" required [disabled]="!editable"
+						[filter]="true" filterBy="label"></p-select>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-6 gap-1 my-1 ">
+				<div class="col-span-12 md:col-span-4">
+					<label for="plazomin" class="f-outputlabel">Plazo mínimo</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<input class="!w-full" type="text" pInputText id="plazomin" name="plazomin" maxlength="4" entero [(ngModel)]="registro.plazominimo" [disabled]="!editable" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-6 gap-1 my-1 ">
+				<div class="col-span-12 md:col-span-4">
+					<label for="plazomax" class="f-outputlabel">Plazo máximo</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<input class="!w-full" type="text" pInputText id="plazomax" name="plazomax" maxlength="4" entero [(ngModel)]="registro.plazomaximo" [disabled]="!editable" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-6 gap-1 my-1 ">
+				<div class="col-span-12 md:col-span-4">
+					<label for="tasamaxima" class="f-outputlabel">Tasa maxima</label>
+				</div>
+				<div class="col-span-12 md:col-span-8 p-inputgroup">
+					<p-inputgroup>
+						<p-inputgroup-addon>
+							%
+						</p-inputgroup-addon>
+						<input class="!w-full" type="text" pInputText name="tasamaxima" [(ngModel)]="registro.tasamaxima" required numero [options]="{ precision: '4 ' }" maxlength="7"
+							[disabled]="!editable" />
+					</p-inputgroup>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-6 gap-1 my-1 ">
+				<div class="col-span-12 md:col-span-4">
+					<label for="calificacionminimaemisor" class="f-outputlabel required">Calificacion minima del emisor</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<p-select class="w-full" appendTo="body" name="calificacionminimaemisor" [options]="lcalificacionriesgo" [(ngModel)]="registro.calificacionminimaemisor" required
+						[disabled]="!editable" [filter]="true" filterBy="label">
+					</p-select>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-6 gap-1 my-1 ">
+				<div class="col-span-12 md:col-span-4">
+					<label for="plazomax" class="f-outputlabel">Permite solicitud:</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<p-checkbox size="large" id="permitesoli" name="permitesoli" [(ngModel)]="registro.permitesolicitud" [binary]="true" [disabled]="!editable">
+					</p-checkbox>
+				</div>
+			</div>
+
+		</div>
+	</form>
+
+</div>

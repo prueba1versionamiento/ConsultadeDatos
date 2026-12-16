@@ -1,0 +1,40 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-2">
+        <div class="col-span-12">
+            <p-table [value]="lregistros" [scrollable]="true" scrollHeight="350px" dataKey="idreg">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Gastos de liquidación</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th class="!text-left">Rubro</th>
+                        <th class="!text-center">Financiar?</th>
+                        <th class="!text-center">Pagado en caja?</th>
+                        <th class="!text-left">Fecha de pago</th>
+                        <th class="!text-right">Calculado</th>
+                        <th class="!text-right">Monto</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td class="!text-left">{{reg.pk.csaldo}}</td>
+                        <td>
+                            <div class="flex justify-center">
+                                <p-checkbox size="large" [ngModel]="reg.financiar" [binary]="true" [disabled]="true"></p-checkbox>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="flex justify-center">
+                                <p-checkbox size="large" [ngModel]="reg.pagadocaja" [binary]="true" [disabled]="true"></p-checkbox>
+                            </div>
+                        </td>
+                        <td class="!text-left">{{reg.fpago}}</td>
+                        <td class="!text-right">{{reg.calculado | number:'1.2-2'}}</td>
+                        <td class="!text-right">{{reg.monto | number:'1.2-2'}}</td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>

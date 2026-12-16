@@ -1,0 +1,117 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+    </div>
+    <div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 my-3">
+        <div class="col-span-12">
+            Subir un archivo delimitador por ; COPERACION;CUSUARIOEJECUTIVODESTINO
+        </div>
+    </div>
+    <form #formularioPersona="ngForm" autocomplete="off">
+        <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+            <div class="col-span-12">
+                <div class="title_separator">
+                    <i class="material-icons">adjust</i>
+                    <span>Carga de archivo</span>
+                </div>
+                <hr />
+            </div>
+            <div class="col-span-6">
+                <div class="flex justify-start">
+                    <p-fileUpload [chooseLabel]="nombreArchivoGeneral || 'Escoger archivo'" [chooseIcon]="!estaVacio(nombreArchivoGeneral) ? 'pi pi-check' : 'pi pi-upload'" [auto]="true"
+                        name="creditos[]" mode="basic" (onSelect)="onSelectArchivoRegla($event)" class="upload-hidden" accept=".txt, txt" [uploadLabel]="" [maxFileSize]="1000000">
+                    </p-fileUpload>
+                </div>
+            </div>
+        </div>
+    </form>
+
+    <div class="f-datacontent grid grid-cols-12 gap-1">
+
+
+        <div *ngIf="archivoErrores; else elseBlock"><span style="background-color: #d9534f;"> {{migrado}}</span></div>
+        <ng-template #elseBlock><span style="background-color: #5cb85c;"> {{migrado}}</span></ng-template>
+    </div>
+    <br>
+
+    <div class="col-span-12">
+        <p-table [value]="listaRegistrosMigrados" [scrollable]="true" scrollHeight="350px" dataKey="idreg" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[5,10,15,20]"
+            totalRecords="totalRecords" pageLinks="3">
+            <ng-template pTemplate="caption">
+                <div class="text-lg font-bold">Lista registros Procesados</div>
+            </ng-template>
+            <ng-template pTemplate="header">
+                <tr>
+                    <th width="50" class="!text-right">N.-</th>
+                    <th width="150" class="!text-right">coperación</th>
+                    <th width="100" class="!text-left">cejecutivoorigen</th>
+                    <th width="100" class="!text-left">cejecutivodestino</th>
+                    <th width="100" class="!text-left">estado</th>
+                    <th class="!text-left">observación</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-reg let-i="rowIndex">
+                <tr>
+                    <td width="50" class="!text-right">{{i+1}}</td>
+                    <td width="150" class="!text-right">{{reg.coperacion}}</td>
+                    <td width="100" class="!text-left">{{reg.cusuarioejecutivoOrigen}}</td>
+                    <td width="100" class="!text-left">{{reg.cusuarioejecutivoDestino}}</td>
+
+                    <td width="100" class="!text-left"><span style="background-color: #5cb85c;
+                        border-radius: 5px;
+                        position: absolute;
+                        width: 50px;
+                        text-align: center;">{{reg.estado}}</span></td>
+
+                    <ng-template #loggedOut>
+                        <td width="100" class="!text-left"><span style="background-color: #d9534f;
+                        border-radius: 5px;
+                        position: absolute;
+                        width: 50px;
+                        text-align: center;">{{reg.estado}}</span></td>
+                    </ng-template>
+                    <td class="!text-left">{{reg.observacion}}</td>
+                </tr>
+
+            </ng-template>
+        </p-table>
+    </div>
+
+    <div class="col-span-12">
+        <p-table [value]="listaRegistrosErrores" [scrollable]="true" scrollHeight="350px" dataKey="idreg" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[5,10,15,20]" totalRecords="totalRecords"
+            pageLinks="3">
+            <ng-template pTemplate="caption">
+                <div class="text-lg font-bold">Lista registros con errores</div>
+            </ng-template>
+            <ng-template pTemplate="header">
+                <tr>
+                    <th width="50" class="!text-right">N.-</th>
+                    <th width="150" class="!text-right">coperación</th>
+                    <th width="100" class="!text-left">cejecutivoorigen</th>
+                    <th width="100" class="!text-left">cejecutivodestino</th>
+                    <th width="100" class="!text-left">estado</th>
+                    <th class="!text-left">observación</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-reg let-i="rowIndex">
+                <tr>
+                    <td width="50" class="!text-right">{{i+1}}</td>
+                    <td width="150" class="!text-right">{{reg.coperacion}}</td>
+                    <td width="100" class="!text-left">{{reg.cusuarioejecutivoOrigen}}</td>
+                    <td width="100" class="!text-left">{{reg.cusuarioejecutivoDestino}}</td>
+
+                    <td width="100" class="!text-left"><span style="background-color: #d9534f;
+                        border-radius: 5px;
+                        position: absolute;
+                        width: 50px;
+                        text-align: center;">{{reg.estado}}</span></td>
+
+
+                    <td class="!text-left">{{reg.observacion}}</td>
+                </tr>
+
+            </ng-template>
+        </p-table>
+    </div>
+
+</div>

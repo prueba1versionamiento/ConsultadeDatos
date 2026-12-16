@@ -1,0 +1,29 @@
+<p-dialog appendTo="body" header="Bloqueos por operación" [(visible)]="displayLov" [style]="{width: '1000px'}" [draggable]="false" position="top">
+
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12 ">
+			<p-table [value]="lregistros" [scrollable]="true" selectionMode="single" (onRowSelect)="seleccionaRegistro($event)" dataKey="idreg" scrollHeight="475px">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Bloqueos</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="90" class="!text-right">Número</th>
+						<th width="150" class="!text-left">Fecha ingreso</th>
+						<th class="!text-right">Monto original</th>
+						<th class="!text-right">Monto bloqueado</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr [pSelectableRow]="reg">
+						<td width="90" class="!text-right">{{reg.pk.secuencia}}</td>
+						<td width="150" class="!text-left">{{integerToFormatoFecha(reg.fcontableing)}}</td>
+						<td class="!text-right">{{ reg.montooriginal | number:'1.2-2'}}</td>
+						<td class="!text-right">{{ reg.montopendiente | number:'1.2-2'}}</td>
+					</tr>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</p-dialog>

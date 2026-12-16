@@ -1,0 +1,21 @@
+<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 f-acciones-editar">
+    <div class="col-span-6">
+        <div *ngIf="mostrarEditar && (!componentes[0].editable && componentes[0].formeditable && (componentes[0].editarorg || (componentes[0].ins && componentes[indregprincipal].registro.esnuevo)))">
+            <button pButton type="button" icon="pi pi-pencil" (click)="habilitarEdicion()" [label]="labelAccion" class="f-btn">
+            </button>
+        </div>
+
+        <div *ngIf="componentes[0].editable && componentes[0].formeditable">
+            <button type="button" class="w-full" pButton icon="pi pi-check-circle" (click)="actualizar()" label="Validar" class="f-btn mr-2" [disabled]="!formAcciones.valid">
+            </button>
+            <button type="button" class="w-full" pButton icon="pi pi-times-circle" (click)="cancelar()" label="Cancelar" class="f-btn p-button-warn">
+            </button>
+        </div>
+    </div>
+
+    <div class="col-span-6 f-float-right">
+        <div style="display: inline-flex; float: {{float}};margin: 0px 3px 0px 0px;">
+            <ng-content> </ng-content>
+        </div>
+    </div>
+</div>

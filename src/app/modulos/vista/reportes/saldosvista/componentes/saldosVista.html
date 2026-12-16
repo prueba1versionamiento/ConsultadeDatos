@@ -1,0 +1,76 @@
+<div class="col-span-12 lg:col-span-2"></div>
+<div class="f-acciones-cabecera grid grid-cols-1">
+	<acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+</div>
+
+<div class="f-contenedor-transaccion col-span-12 lg:col-span-8">
+	<form #formulario="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-2">
+				<label for="fsucursal" class="f-outputlabel">Sucursales:</label>
+			</div>
+			<div class="col-span-9 md:col-span-8">
+				<p-multiSelect appendTo="body" class="!w-full" #fsucursal name="fsucursal" [showToggleAll]="true" optionLabel="label" [options]="lsucursales" [(ngModel)]="csucursalseleccionados"
+					display="chip" required (onChange)="filtrarAgneciasPorSucursales($event)">
+				</p-multiSelect>
+			</div>
+		</div>
+
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="!todossucursales && lagencias.length>0">
+			<div class="col-span-12 md:col-span-2">
+				<label for="fagencia" class="f-outputlabel">Agencias:</label>
+			</div>
+
+			<!-- <div class="col-span-3 md:col-span-2">
+				<p-checkbox size="large" name="todosagencias" [(ngModel)]="todosagencias" [binary]="true" (onChange)="todosAgencia()" label="TODOS"></p-checkbox>
+			</div> -->
+			<div class="col-span-9 md:col-span-8">
+				<p-multiSelect appendTo="body" class="!w-full" #fagencia name="fagencia" [showToggleAll]="true" optionLabel="label" [options]="lagencias" [(ngModel)]="cagenciaseleccionados"
+					display="chip" (onChange)="seleccionaAgencia($event)" [required]="!todosagencias">
+				</p-multiSelect>
+			</div>
+		</div>
+
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-2">
+				<label for="fproductos" class="f-outputlabel">Productos:</label>
+			</div>
+
+			<div class="col-span-9 md:col-span-8">
+				<p-multiSelect appendTo="body" class="!w-full" #fproductos name="fproductos" [options]="lproductos" [(ngModel)]="cproductoseleccionados" display="chip"
+					(onChange)="seleccionaProducto()" [maxSelectedLabels]="1" [selectedItemsLabel]="'{0} items selected'" required>
+				</p-multiSelect>
+			</div>
+		</div>
+
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="!todosproductos && ltiposproducto.length>0">
+			<div class="col-span-12 md:col-span-2">
+				<label for="ftiposproductos" class="f-outputlabel">Tipo de Productos:</label>
+			</div>
+
+			<div class="col-span-9 md:col-span-8">
+				<p-multiSelect appendTo="body" class="!w-full" #ftiposproductos name="ftiposproductos" [options]="ltiposproducto" [(ngModel)]="ctipoproductoseleccionados" display="chip"
+					(onChange)="seleccionaTipoProducto()" [required]="!todostiposproductos">
+				</p-multiSelect>
+			</div>
+		</div>
+
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-2">
+				<label for="festados" class="f-outputlabel">Estados:</label>
+			</div>
+
+			<div class="col-span-9 md:col-span-8">
+				<p-multiSelect appendTo="body" class="!w-full" #festados name="festados" [options]="lestados" [(ngModel)]="cestadosseleccionados" display="chip" (onChange)="seleccionaEstado()"
+					required>
+				</p-multiSelect>
+			</div>
+		</div>
+	</form>
+
+	<div class="f-datacontent grid grid-cols-12 gap-1">
+		<div class="col-span-4">
+			<app-jasper [componente]="componentehijo" [formulario]="formulario" clasealineacion="!text-center"></app-jasper>
+		</div>
+	</div>
+</div>

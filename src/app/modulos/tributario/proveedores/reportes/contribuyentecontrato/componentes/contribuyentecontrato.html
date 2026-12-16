@@ -1,0 +1,87 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera col-span-12">
+		<acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+	</div>
+
+
+	<form #formFiltros="ngForm" class="f-filtros grid border border-1">
+		<div class="grid grid-cols-12 col-span-12 gap-1">
+			<div class="col-span-12 md:col-span-10 offset-md-1">
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-4">
+					<div class="col-span-12 flex items-center">
+						<p-checkbox size="large" name="allsuc" [(ngModel)]="todosContratos" [binary]="true" (onChange)="actualizarTodasSucursales()" inputId="chk-todas-sucursales">
+						</p-checkbox>
+						<label for="chk-todas-sucursales" class="ml-2 mb-0 f-outputlabel font-bold">
+							Mostrar todos
+						</label>
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-4" [class.opacity-50]="todosContratos" [class.pointer-events-none]="todosContratos">
+					<div class="col-span-9">
+						<p-floatlabel class="md-inputfield md-inputfield-fill">
+							<input class="!w-full" name="nadministrador" type="text" pInputText [(ngModel)]="mcampos.npersonaadministrador" [readOnly]="true" id="proveedor-input" />
+							<label for="proveedor-input">Nombre del Administrador contrato</label>
+						</p-floatlabel>
+					</div>
+					<div class="col-span-2">
+						<button pButton type="button" name="lovFuncionarios" (click)="mostrarLovFuncionario()" icon="pi pi-directions" class="p-button-rounded">
+						</button>
+					</div>
+					<div class="col-span-1">
+						<button pButton type="button" name="encerfiltroadmin" (click)="limpiarFiltroAdministrador()" icon="pi pi-replay">
+						</button>
+					</div>
+					<app-lov-empleado #lovFuncionarios (eventoLov)="fijarLovFuncionarioSelec($event)"></app-lov-empleado>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-4" [class.opacity-50]="todosContratos" [class.pointer-events-none]="todosContratos">
+					<div class="col-span-12 mb-2">
+						<label class="f-outputlabel">Fecha Inicio Contrato</label>
+					</div>
+					<div class="col-span-12 md:col-span-6">
+						<label for="finicioDesde" class="f-outputlabel-left block mb-1">DESDE</label>
+						<p-datepicker appendTo="body" id="finicioDesde" name="finicioDesde" [(ngModel)]="mcampos.finicioDesde" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+							[yearRange]="anioactual-100+':'+anioactual" [dateFormat]="formatofecha"> </p-datepicker>
+					</div>
+					<div class="col-span-12 md:col-span-6">
+						<label for="finicioHasta" class="f-outputlabel-left block mb-1">HASTA</label>
+						<p-datepicker appendTo="body" id="finicioHasta" name="finicioHasta" [(ngModel)]="mcampos.finicioHasta" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+							[yearRange]="anioactual-100+':'+anioactual" [dateFormat]="formatofecha" [minDate]="mcampos.finicioDesde"> </p-datepicker>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-4" [class.opacity-50]="todosContratos" [class.pointer-events-none]="todosContratos">
+					<div class="col-span-12 mb-2">
+						<label class="f-outputlabel">Fecha Fin Contrato</label>
+					</div>
+					<div class="col-span-12 md:col-span-6">
+						<label for="ffinDesde" class="f-outputlabel-left block mb-1">DESDE</label>
+						<p-datepicker appendTo="body" id="ffinDesde" name="ffinDesde" [(ngModel)]="mcampos.ffinDesde" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+							[yearRange]="anioactual-100+':'+anioactual" [dateFormat]="formatofecha"> </p-datepicker>
+					</div>
+					<div class="col-span-12 md:col-span-6">
+						<label for="ffinHasta" class="f-outputlabel-left block mb-1">HASTA</label>
+						<p-datepicker appendTo="body" id="ffinHasta" name="ffinHasta" [(ngModel)]="mcampos.ffinHasta" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+							[yearRange]="anioactual-100+':'+anioactual" [dateFormat]="formatofecha" [minDate]="mcampos.ffinDesde"> </p-datepicker>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-3" [class.opacity-50]="todosContratos" [class.pointer-events-none]="todosContratos">
+					<div class="col-span-12 flex items-center">
+						<p-checkbox size="large" name="contratoIndefinido" [(ngModel)]="mcampos.contratoIndefinido" [binary]="true" inputId="chk-contrato-indefinido">
+						</p-checkbox>
+						<label for="chk-contrato-indefinido" class="ml-2 mb-0 f-outputlabel">Contrato Indefinido</label>
+					</div>
+				</div>
+
+			</div>
+		</div>
+	</form>
+
+	<div class="f-datacontent grid col-span-12 justify-center">
+		<div class="col-span-4">
+			<app-jasper [componente]="componentehijo" [formulario]="formFiltros" clasealineacion="!text-center"></app-jasper>
+		</div>
+	</div>
+</div>

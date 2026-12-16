@@ -1,0 +1,121 @@
+import { Component, OnInit, AfterViewInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
+import { NgForm } from '@angular/forms';
+import { AppService } from '@cima/libreria/servicios/cima-lib-app.service';
+import { BaseComponent } from '@cima/libreria/util/componentes/base.component';
+import { SelectItem } from 'primeng/api';
+import { JasperComponent } from '@cima/util/componentes/jasper/componentes/jasper.component';
+import { SharedModule } from '@cima/util/shared/shared.module';
+import { JasperModule } from '@cima/util/componentes/jasper/jasper.module';
+
+@Component({
+    selector: 'app-cons-activofijo-estado',
+    templateUrl: 'activoFijoEstado.html',
+    standalone: true,
+    imports: [SharedModule, JasperModule],
+})
+export class ActivoFijoEstadoComponent extends BaseComponent implements OnInit, AfterViewInit {
+
+    @ViewChild('formFiltros', { static: true }) formFiltros: NgForm;
+
+    @ViewChild(JasperComponent, { static: false })
+    public jasper: JasperComponent;
+
+    public lsucursales: SelectItem[] = [{ label: 'TODOS', value: 0 }];
+
+    constructor(router: Router, appService: AppService) {
+        super(router, appService, 'TacfOperacion', 'ACTIVOSFIJOSESTADO', false, false);
+        this.componentehijo = this;
+    }
+
+    ngOnInit() {
+        super.init(this.formFiltros);
+    }
+
+    ngAfterViewInit() {
+        this.consultarCatalogos();
+    }
+
+    crearNuevo() {
+
+    }
+
+    actualizar() {
+
+    }
+
+    eliminar() {
+
+    }
+
+    cancelar() {
+        super.cancelar();
+    }
+
+    public selectRegistro(registro: any) {
+        super.selectRegistro(registro);
+    }
+
+    consultar() {
+        super.consultar();
+    }
+
+    public crearDtoConsulta() {
+        this.fijarFiltrosConsulta();
+    }
+
+    private fijarFiltrosConsulta() {
+
+    }
+
+    validaFiltrosConsulta(): boolean {
+        if (this.estaVacio(this.mfiltros.finicio) && this.estaVacio(this.mfiltros.ffin)) {
+            this.mostrarMensajeError('FILTROS DE CONSULTA REQUERIDOS');
+            return false;
+        }
+        return true;
+    }
+
+    public postQuery(resp: any) {
+        super.postQueryEntityBean(resp);
+
+    }
+
+    grabar(): void {
+        this.lmantenimiento = []; // Encerar Mantenimiento
+        this.crearDtoMantenimiento();
+        super.grabar();
+    }
+
+    public crearDtoMantenimiento() {
+        const mantenimiento = super.getMantenimiento(1);
+        super.addMantenimientoPorAlias(this.alias, mantenimiento);
+    }
+
+    public postCommit(resp: any) {
+        super.postCommitEntityBean(resp);
+    }
+
+    consultarCatalogos(): any {
+        this.encerarConsultaCatalogos();
+
+        const consultaSucursal = super.crearConsulta('TgenSucursal', 'Y', 't.nombre', {}, {});
+        consultaSucursal.cantidad = 1000;
+        this.addConsultaCatalogos('SUCURSAL', consultaSucursal, this.lsucursales, super.llenaListaCatalogo, 'pk.csucursal');
+
+        this.ejecutarConsultaCatalogos();
+    }
+
+    descargarReporte(): void {
+        if (this.estaVacio(this.mfiltros.finicio) || this.estaVacio(this.mfiltros.ffin)) {
+            return;
+        }
+        this.jasper.nombreReporteJasper = '13/activosfijosestado.jasper';
+        this.jasper.nombreArchivo = 'ESTADO_ACTIVOS_FIJOS';
+        this.jasper.parametros.fcomprainicio = this.fechaToInteger(this.mfiltros.finicio);
+        this.jasper.parametros.fcomprafin = this.fechaToInteger(this.mfiltros.ffin);
+        this.jasper.parametros.codsucursal = this.mcampos.csucursalactivo;
+        this.jasper.parametros.clasificacion = 'BODEGA ACTIVOS';
+        this.jasper.generaReporteCore();
+    }
+}

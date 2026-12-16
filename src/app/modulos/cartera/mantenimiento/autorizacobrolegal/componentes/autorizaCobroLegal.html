@@ -1,0 +1,136 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+		<div class="col-span-12 md:col-span-9 col-nopad">
+			<app-lov-oper-cartera (eventoOperCartera)="fijarLovOperacionCarteraSelec($event)" [componentePadre]="componentehijo">
+			</app-lov-oper-cartera>
+		</div>
+		<div class="col-span-12 md:col-span-2 col-nopad"> </div>
+
+	</form>
+
+	<div class="f-datacontent">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Listado de autorizaciones cobranza judicial</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="100" class="!text-left">Operación</th>
+						<th width="100" class="!text-left">Usuario ingreso</th>
+						<th width="150" class="!text-left">Fecha ingreso</th>
+						<th width="90" class="!text-left">Monto</th>
+						<th class=" !text-left">Concepto</th>
+						<th width="100" class="!text-left">Usuario autoriza</th>
+						<th width="150" class="!text-left">Fecha autoriza</th>
+						<th width="100" class="!text-left">Usuario niega</th>
+						<th width="150" class="!text-left">Fecha niega</th>
+						<th width="100" class="!text-left">Acciones</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td width="100" class="!text-left">{{ reg.pk.coperacion}}</td>
+						<td width="100" class="!text-left">{{ reg.cusuarioing}}</td>
+						<td width="150" class="!text-left">{{ reg.fingreso | date: 'yyyy-MM-dd hh:mm:ss' }}</td>
+						<td width="90" class="!text-left">{{reg.monto}}</td>
+						<td class="!text-left">{{reg.mdatos.nconceptocxc}}</td>
+						<td width="100" class="!text-left">{{ reg.cusuarioautoriza}}</td>
+						<td width="150" class="!text-left">{{ reg.fautoriza | date: 'yyyy-MM-dd hh:mm:ss' }}</td>
+						<td width="100" class="!text-left">{{ reg.cusuarioniega}}</td>
+						<td width="150" class="!text-left">{{ reg.fniega | date: 'yyyy-MM-dd hh:mm:ss' }}</td>
+						<td width="100">
+							<div class="f-table-actions">
+								<acciones-reg [componente]="componentehijo" [reg]="reg" [mostrarEliminar]="false"></acciones-reg>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>
+
+
+
+<p-dialog [draggable]="false" header="Operación en legal" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" [style]="{width: '800px'}">
+	<form #formDialogo="ngForm" autocomplete="off">
+		<div class="f-datacontent">
+			<div class="grid grid-cols-12 gap-1 mb-2 col-nopad">
+				<div class="col-span-12 md:col-span-3">
+					<label class="f-outputlabel">Operación</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<input class="!w-full" type="text" pInputText name="coperacion" [(ngModel)]="registro.pk.coperacion" required mayusculas maxlength="60" [disabled]="true" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 gap-1 mb-2 col-nopad">
+				<div class="col-span-12 md:col-span-3">
+					<label class="f-outputlabel">Usuario ingreso</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<label class="f-outputtext">{{ registro.cusuarioing }}</label>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 gap-1 mb-2 col-nopad">
+				<div class="col-span-12 md:col-span-3">
+					<label class="f-outputlabel">Fecha ingreso</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<label class="f-outputtext">{{ registro.fingreso | date: 'yyyy-MM-dd hh:mm:ss' }}</label>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 gap-1 mb-2 col-nopad">
+				<div class="col-span-12 md:col-span-3">
+					<label class="f-outputlabel">Saldo</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<label class="f-outputtext">{{ registro.csaldo }}</label>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 gap-1 mb-2 col-nopad">
+				<div class="col-span-12 md:col-span-3">
+					<label class="f-outputlabel">Monto</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<label class="f-outputtext">{{ registro.monto }}</label>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 gap-1 mb-2 col-nopad">
+				<div class="col-span-12 md:col-span-3">
+					<label class="f-outputlabel">Concepto</label>
+				</div>
+				<div class="col-span-12 md:col-span-9">
+					<label class="f-outputtext">{{ registro.mdatos.nconceptocxc }}</label>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 gap-1 mb-2 col-nopad">
+				<div class="col-span-12 md:col-span-3">
+					<label class="f-outputlabel">Comentario</label>
+				</div>
+				<div class="col-span-12 md:col-span-9">
+					<label class="f-outputtext">{{ registro.comentario }}</label>
+				</div>
+			</div>
+		</div>
+		<footer>
+			<acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo" [mostrarConfirmar]="false" [position]="'right'">
+				<button type=" button" pButton icon="fa fa-check-circle" (click)="autorizar()" class="f-btn green-btn" label="Autorizar y ejecutar cobro" title="Autorizar y ejecutar cobro"
+					*ngIf="(estaVacio(registro.fautoriza) && estaVacio(registro.fniega))"></button>
+				<button type="button" class="w-full" pButton icon="fa fa-ban" (click)="negar()" class="f-btn red-btn" label="Negar" title="Negar"
+					*ngIf="(estaVacio(registro.fautoriza) && estaVacio(registro.fniega))"></button>
+			</acciones-dialogo>
+		</footer>
+	</form>
+</p-dialog>

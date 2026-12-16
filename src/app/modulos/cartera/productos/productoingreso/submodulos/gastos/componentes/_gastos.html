@@ -1,0 +1,242 @@
+<div class="f-contenedor-transaccion">
+
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Gastos de liquidación</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="40">Moneda</th>
+						<th pSortableColumn="pk.csaldo">Rubro <p-sortIcon field="pk.csaldo"></p-sortIcon>
+						</th>
+						<th width="60" class="!text-right">Monto Desde</th>
+						<th width="65" class="!text-right">Monto Hasta</th>
+						<th width="55" class="!text-right">Porcentaje</th>
+						<th width="45" class="!text-right">Valor mínimo</th>
+						<th width="45" class="!text-right">Valor máximo</th>
+						<th width="35">Activo</th>
+						<th width="45">Permite pago</th>
+						<th width="50">Solicitudes nuevas</th>
+						<th width="60">Arreglo de pagos</th>
+						<th width="60">Alivio financiero</th>
+						<th width="100"></th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td width="40">{{reg.pk.cmoneda}}</td>
+						<td>{{reg.pk.csaldo}}</td>
+						<td width="60" class="!text-right">{{ reg.montodesde | number:'1.2-2'}} </td>
+						<td width="65" class="!text-right">{{ reg.montohasta | number:'1.2-2'}} </td>
+						<td width="55" class="!text-right">{{ reg.porcentaje | number:'1.2-2'}} </td>
+						<td width="45" class="!text-right">{{ reg.valorminimo | number:'1.2-2'}} </td>
+						<td width="45" class="!text-right">{{ reg.valormaximo | number:'1.2-2'}} </td>
+						<td width="35">
+							<div class="flex justify-center">
+								<p-checkbox size="large" [ngModel]="reg.activo" [binary]="true" [disabled]="true"></p-checkbox>
+							</div>
+						</td>
+						<td width="45">
+							<div class="flex justify-center">
+								<p-checkbox size="large" [ngModel]="reg.permitepago" [binary]="true" [disabled]="true"></p-checkbox>
+							</div>
+						</td>
+						<td width="50">
+							<div class="flex justify-center">
+								<p-checkbox size="large" [ngModel]="reg.aplicanuevassolicitudes" [binary]="true" [disabled]="true"></p-checkbox>
+							</div>
+						</td>
+						<td width="60">
+							<div class="flex justify-center">
+								<p-checkbox size="large" [ngModel]="reg.aplicaarreglopagos" [binary]="true" [disabled]="true"></p-checkbox>
+							</div>
+						</td>
+						<td width="60">
+							<div class="flex justify-center">
+								<p-checkbox size="large" [ngModel]="reg.aplicaaliviofinanciero" [binary]="true" [disabled]="true"></p-checkbox>
+							</div>
+						</td>
+						<td width="100">
+							<div class="f-table-actions">
+								<acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary">
+					<div class="f-acciones-footer" *ngIf="ins">
+						<button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+					</div>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+
+
+
+
+	<p-dialog appendTo="body" header="Gastos de liquidación" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center">
+		<form #formDialogoProv="ngForm" autocomplete="off">
+			<div class="f-dialogo" style="max-width: 700px">
+				<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+					<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+						<div class="col-span-12 md:col-span-4">
+							<label for="cmoneda" class="f-outputlabel required">Moneda</label>
+						</div>
+						<div class="col-span-12 md:col-span-6">
+							<p-select class="w-full" appendTo="body" name="cmoneda" [options]="lmoneda" [(ngModel)]="registro.pk.cmoneda" required [filter]="true" filterBy="label"></p-select>
+						</div>
+					</div>
+					<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+						<div class="col-span-12 md:col-span-4">
+							<label for="csaldo" class="f-outputlabel required">Rubro</label>
+						</div>
+						<div class="col-span-12 md:col-span-6">
+							<p-select class="w-full" appendTo="body" name="csaldo" [options]="lsaldo" [(ngModel)]="registro.pk.csaldo" required [filter]="true" filterBy="label"></p-select>
+						</div>
+					</div>
+					<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+						<div class="col-span-12 md:col-span-4">
+							<label for="montodesdegas" class="f-outputlabel">Monto desde</label>
+						</div>
+						<div class="col-span-12 md:col-span-4">
+							<p-inputgroup>
+								<p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+								<input class="!w-full" type="text" pInputText name="montodesdegas" [(ngModel)]="registro.montodesde" numero maxlength="19"
+									[disabled]="!editable && !registro.esnuevo" />
+							</p-inputgroup>
+						</div>
+					</div>
+					<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+						<div class="col-span-12 md:col-span-4">
+							<label for="montohastagas" class="f-outputlabel">Monto hasta</label>
+						</div>
+						<div class="col-span-12 md:col-span-4">
+							<p-inputgroup>
+								<p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+								<input class="!w-full" type="text" pInputText name="montohastagas" [(ngModel)]="registro.montohasta" numero maxlength="19"
+									[disabled]="!editable && !registro.esnuevo" />
+							</p-inputgroup>
+						</div>
+					</div>
+					<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+						<div class="col-span-12 md:col-span-4">
+							<label for="clasegasto" class="f-outputlabel">Clase</label>
+						</div>
+						<div class="col-span-12 md:col-span-8">
+							<p-inputgroup>
+								<input class="!w-full" type="text" pInputText name="clasegasto" [(ngModel)]="registro.clase" maxlength="140" [disabled]="!editable && !registro.esnuevo" />
+							</p-inputgroup>
+						</div>
+					</div>
+					<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+						<div class="col-span-12 md:col-span-4">
+							<label for="porcentajegas" class="f-outputlabel">Porcentaje</label>
+						</div>
+						<div class="col-span-12 md:col-span-4">
+							<p-inputgroup>
+								<p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+								<input class="!w-full" type="text" pInputText name="porcentajegas" [(ngModel)]="registro.porcentaje" numero maxlength="19"
+									[disabled]="!editable && !registro.esnuevo" />
+							</p-inputgroup>
+						</div>
+					</div>
+					<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+						<div class="col-span-12 md:col-span-4">
+							<label for="valorminimogas" class="f-outputlabel">Valor Mínimo</label>
+						</div>
+						<div class="col-span-12 md:col-span-4">
+							<p-inputgroup>
+								<p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+								<input class="!w-full" type="text" pInputText name="valorminimogas" [(ngModel)]="registro.valorminimo" numero maxlength="19"
+									[disabled]="!editable && !registro.esnuevo" />
+							</p-inputgroup>
+						</div>
+					</div>
+					<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+						<div class="col-span-12 md:col-span-4">
+							<label for="valormaximogas" class="f-outputlabel">Valor Máximo</label>
+						</div>
+						<div class="col-span-12 md:col-span-4">
+							<p-inputgroup>
+								<p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+								<input class="!w-full" type="text" pInputText name="valormaximogas" [(ngModel)]="registro.valormaximo" numero maxlength="19"
+									[disabled]="!editable && !registro.esnuevo" />
+							</p-inputgroup>
+						</div>
+					</div>
+					<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+						<div class="col-span-12 md:col-span-4">
+							<label for="activogas" class="f-outputlabel">Activo</label>
+						</div>
+						<div class="col-span-12 md:col-span-2">
+							<p-checkbox size="large" name="activogas" [(ngModel)]="registro.activo" [binary]="true"></p-checkbox>
+						</div>
+					</div>
+					<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+						<div class="col-span-12 md:col-span-4">
+							<label for="automaticogas" class="f-outputlabel">Automático</label>
+						</div>
+						<div class="col-span-12 md:col-span-2">
+							<p-checkbox size="large" name="automaticogas" [(ngModel)]="registro.automatico" [binary]="true"></p-checkbox>
+						</div>
+					</div>
+					<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+						<div class="col-span-12 md:col-span-4">
+							<label for="encaje" class="f-outputlabel">Es encaje</label>
+						</div>
+						<div class="col-span-12 md:col-span-2">
+							<p-checkbox size="large" name="encaje" [(ngModel)]="registro.esencaje" [binary]="true"></p-checkbox>
+						</div>
+					</div>
+					<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+						<div class="col-span-12 md:col-span-4">
+							<label for="ceraport" class="f-outputlabel">Es certificado de aportación</label>
+						</div>
+						<div class="col-span-12 md:col-span-2">
+							<p-checkbox size="large" name="ceraport" [(ngModel)]="registro.escertificadoaportacion" [binary]="true"></p-checkbox>
+						</div>
+					</div>
+					<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+						<div class="col-span-12 md:col-span-4">
+							<label for="permitepago" class="f-outputlabel">Permite pago previo al desembolso</label>
+						</div>
+						<div class="col-span-12 md:col-span-2">
+							<p-checkbox size="large" name="permitepago" [(ngModel)]="registro.permitepago" [binary]="true"></p-checkbox>
+						</div>
+					</div>
+					<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+						<div class="col-span-12 md:col-span-4">
+							<label for="aplicanuevasol" class="f-outputlabel">Aplica en solicitudes nuevas</label>
+						</div>
+						<div class="col-span-12 md:col-span-2">
+							<p-checkbox size="large" name="aplicanuevasol" [(ngModel)]="registro.aplicanuevassolicitudes" [binary]="true"></p-checkbox>
+						</div>
+					</div>
+					<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+						<div class="col-span-12 md:col-span-4">
+							<label for="apliarreglopago" class="f-outputlabel">Aplica en arreglo de pagos</label>
+						</div>
+						<div class="col-span-12 md:col-span-2">
+							<p-checkbox size="large" name="apliarreglopago" [(ngModel)]="registro.aplicaarreglopagos" [binary]="true"></p-checkbox>
+						</div>
+					</div>
+					<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+						<div class="col-span-12 md:col-span-4">
+							<label for="apliarreglopago" class="f-outputlabel">Aplica en alivio financiero</label>
+						</div>
+						<div class="col-span-12 md:col-span-2">
+							<p-checkbox size="large" name="apliarreglopago" [(ngModel)]="registro.aplicaaliviofinanciero" [binary]="true"></p-checkbox>
+						</div>
+					</div>
+
+				</div>
+				<footer>
+					<acciones-dialogo [formAcciones]="formDialogoProv" [componente]="componentehijo"></acciones-dialogo>
+				</footer>
+			</div>
+		</form>
+	</p-dialog>

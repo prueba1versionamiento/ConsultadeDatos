@@ -1,0 +1,38 @@
+<div class="f-acciones-cabecera grid grid-cols-1">
+    <acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="!grabo"></acciones-cabecera>
+</div>
+
+<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+    <div class="grid grid-cols-12 col-span-12 gap-1 my-4">
+        <div class="col-span-12 md:col-span-1">
+            <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" name="pk_coperacion" type="text" pInputText [(ngModel)]="mcampos.ccomprobante" required disabled />
+                <label>Código</label></p-floatlabel>
+        </div>
+
+        <div class="col-span-12 md:col-span-2">
+            <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" name="numcomprobante" type="text" pInputText [(ngModel)]="mcampos.numcomprobante" required disabled />
+                <label>No comprobante</label></p-floatlabel>
+        </div>
+
+        <div class="col-span-12 md:col-span-5">
+            <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="nproveedor" [(ngModel)]="mcampos.nproveedor" disabled />
+                <label>Proveedor</label></p-floatlabel>
+        </div>
+
+        <div class="col-span-12 md:col-span-3">
+            <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" name="ntipocomprobante" type="text" pInputText [(ngModel)]="mcampos.ntipocomprobante" required disabled />
+                <label>Tipo de comprobante</label></p-floatlabel>
+        </div>
+
+        <div class="col-span-12 md:col-span-1">
+            <button pButton type="button" name="lovactivo" (click)="mostrarLovComprobante()" icon="pi pi-directions" class="p-button-rounded" autofoco></button>
+        </div>
+        <app-lov-comprobante-compra (eventoLov)="fijarLovComprobante($event)"></app-lov-comprobante-compra>
+        <app-lov-comprobante-detalle-compra (eventoLov)="fijarLovComprobanteDetalle($event)"></app-lov-comprobante-detalle-compra>
+    </div>
+</form>
+
+<div class="f-contenedor-transaccion">
+    <app-factura-compra-gastos-diferidos></app-factura-compra-gastos-diferidos>
+    <app-factura-detalle-compra-gastos-diferidos [comprobante]="facturaCompraComponent"></app-factura-detalle-compra-gastos-diferidos>
+</div>

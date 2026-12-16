@@ -1,0 +1,44 @@
+<div class="f-contenedor-transaccion grid grid-cols-12">
+  <div class="col-span-12 flex justify-center">
+    <div class="w-full md:w-10/12">
+      <div class="f-acciones-cabecera flex w-full justify-end">
+        <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+      </div>
+
+      <form #formFiltros="ngForm" class="f-filtros grid border border-1 md: justify-center">
+        <div class="col-span-12 md:col-span-9 my-2">
+          <app-lov-oper-plazo (eventoOperPlazo)="fijarLovOperacionPlazoSelec($event)" [componentePadre]="componentehijo"></app-lov-oper-plazo>
+        </div>
+
+        <div class="col-span-12">
+          <div class="title_separator">
+            <i class="material-icons">adjust</i>
+            <span>Cheque a entregar</span>
+          </div>
+          <hr />
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+          <div class="col-span-12 md:col-span-3">
+            <label for="fctachq" class="f-outputlabel required">Cuenta / Número cheque / Valor</label>
+          </div>
+          <div class="col-span-9 md:col-span-3">
+            <input class="!w-full" name="fctachq" type="text" pInputText [(ngModel)]="mcampos.cuentaduenacheque" [readOnly]="true" />
+          </div>
+          <div class="col-span-2 md:col-span-2">
+            <input class="!w-full" type="text" pInputText name="fnumchq" [(ngModel)]="mcampos.numerocheque" [readOnly]="true" />
+          </div>
+          <div class="col-span-2 md:col-span-3">
+            <input class="!w-full" type="text" pInputText name="fnumchq" [(ngModel)]="mcampos.valorcheque" numero [readOnly]="true" />
+          </div>
+          <div class="col-span-1">
+            <button pButton type="button" name="lovcheque" (click)="mostrarLovCheques()" icon="pi pi-directions" class="p-button-rounded" *ngIf="!grabo">
+            </button>
+          </div>
+          <app-lov-cheques (eventoCheque)="fijarLovChequesSelec($event)"></app-lov-cheques>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>

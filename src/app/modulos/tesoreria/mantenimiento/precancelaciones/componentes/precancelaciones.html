@@ -1,0 +1,37 @@
+<div class="f-acciones-cabecera grid grid-cols-1">
+	<acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+</div>
+
+<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 col-span-12 gap-1 mb-1 border border-1" autocomplete="off">
+	<div class="col-span-12 md:col-span-9">
+		<app-lov-operacion-tesoreria (eventoOperTesoreria)="fijarLovOperacionSelec($event)" [componentePadre]="componentehijo"></app-lov-operacion-tesoreria>
+	</div>
+	<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+		<div class="col-span-12 md:col-span-4">
+			<label for="coperacion" class="f-outputlabel">Titulo Seleccionado</label>
+		</div>
+		<div class="col-span-12 md:col-span-8">
+			<input class="!w-full" type="text" pInputText id="coperacion" name="coperacion" [(ngModel)]="mcampos.coperacion" [readOnly]="true" />
+		</div>
+	</div>
+
+	<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+		<div class="col-span-12 md:col-span-6 lg:col-span-3">
+			<label for="obs" class="f-outputlabel">Observación precancelación</label>
+		</div>
+		<div class="col-span-12 md:col-span-6 lg:col-span-9">
+			<textarea variant="filled" class="!w-full" pTextarea name="obs" [(ngModel)]="mcampos.observacion" rows="3" mayusculas maxlength="250"></textarea>
+		</div>
+	</div>
+
+	<div class="grid grid-cols-12 col-span-12 gap-1 mb-2 justify-center">
+		<div class="col-span-12 flex justify-center my-3">
+			<div class="w-full md:w-1/2">
+				<div class="flex justify-center">
+					<button type="button" class="w-full" pButton (click)="grabar()" label="Precancelar" class="" [disabled]="grabo"></button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+</form>

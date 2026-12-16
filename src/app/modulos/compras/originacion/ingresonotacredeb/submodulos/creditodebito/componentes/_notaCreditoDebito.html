@@ -1,0 +1,185 @@
+<div class="grid grid-cols-12">
+    <div class="col-span-12 gap-1 mb-1">
+        <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true" *ngIf="tran===15">
+            <button type="button" class="w-full" pButton icon="pi pi-plus" (click)="crearNuevo(true)" class="mr-1 p-button-rounded" label="Agregar nota crédito"
+                [disabled]="estaVacio(ingresoNota.mcampos.cpersona)">
+            </button>
+
+            <button type="button" class="w-full" pButton icon="pi pi-plus" (click)="crearNuevo(false)" class="mr-1 p-button-rounded" label="Agregar nota débito"
+                [disabled]="estaVacio(ingresoNota.mcampos.cpersona)">
+            </button>
+
+            <p-fileUpload [chooseLabel]="archivoNota?.nombre || 'Cargar comprobante electrónico'" [auto]="true" #fileuploadNota name="archivocert[]" customUpload="true"
+                (uploadHandler)="onSelectArchivoNota($event)" mode="basic" [uploadLabel]="" maxFileSize="1000000" [auto]="true" [disabled]="estaVacio(ingresoNota.mcampos.cpersona)"
+                class="f-float-left">
+            </p-fileUpload>
+            <label class="f-outputtext f-float-left" style="width: initial;">{{archivoNota.nombre}}</label>
+        </acciones-consulta>
+    </div>
+    <div class="col-span-12">
+        <p-table [value]="lregistros" [scrollable]="true" scrollHeight="400px">
+            <ng-template pTemplate="header">
+                <tr>
+                    <th width="80" class="!text-left">Motivo</th>
+                    <th width="80" class="!text-left">Sucursal</th>
+                    <th width="30" class="!text-center">Fecha nota</th>
+                    <th width="60" class="!text-center">Fecha real</th>
+                    <th width="40" class="!text-right">Código usiario</th>
+                    <th width="80" class="!text-left">Tipo nota</th>
+                    <th width="40" class="!text-center"> Acciones</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-reg>
+                <tr>
+                    <td width="80" class="!text-left">{{reg.mdatos.nmotivo}}</td>
+                    <td width="80" class="!text-left">{{reg.mdatos.nsucursal}}</td>
+                    <td width="30" class="!text-center">{{reg.mdatos.fcomprobante | date:"yyyy-MM-dd"}}</td>
+                    <td width="60" class="!text-center">{{reg.freal | date:"yyyy-MM-dd HH:mm:ss"}}</td>
+                    <td width="40" class="!text-right">{{reg.cusuario}}</td>
+                    <td width="80" class="!text-left">{{reg.mdatos.tiponota}} </td>
+                    <td width="40" class="!text-center">
+                        <div class="f-table-actions">
+                            <acciones-reg [componente]="componentehijo" [reg]="reg" [mostrarEliminar]="!reg.esnuevo"></acciones-reg>
+                        </div>
+                    </td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="footer">
+            </ng-template>
+        </p-table>
+    </div>
+</div>
+
+<p-dialog appendTo="body" header="Motivo nota crédito débito" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" [style]="{width: '60vw'}">
+    <div class="sticky top-0 left-0 w-full z-50 p-2">
+        <app-alert-dialog></app-alert-dialog>
+    </div>
+    <form #formDialogo="ngForm" autocomplete="off">
+        <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-2">
+                    <label for="fesnotacred" class="f-outputlabel required">Motivo nota:</label>
+                </div>
+                <div class="col-span-12 md:col-span-7">
+                    <p-select class="w-full" appendTo="body" name="fregimen" [options]="lmotivonota" [(ngModel)]="registro.cmotivonotacredeb" [disabled]="!editable" required [filter]="true"
+                        filterBy="label" appendTo="body" (onChange)="verificaModificacionItem($event)">
+                    </p-select>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-2">
+                    <label for="fsucursal" class="f-outputlabel required">Sucursal</label>
+                </div>
+                <div class="col-span-12 md:col-span-7">
+                    <label class="f-outputtext">{{registro.mdatos.nsucursal}}</label>
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-2">
+                    <label for="fagencia" class="f-outputlabel required">Agencia</label>
+                </div>
+                <div class="col-span-12 md:col-span-7">
+                    <label class="f-outputtext">{{registro.mdatos.nagencia}}</label>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-2">
+                    <label for="fnota" class="f-outputlabel required">Fecha nota {{mcampos.tiponota}}</label>
+                </div>
+                <div class="col-span-12 md:col-span-4">
+                    <p-datepicker name="fnota" [(ngModel)]="registro.mdatos.fcomprobante" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual"
+                        [dateFormat]="formatofecha" required showButtonBar="true" [disabled]="!editable ||!registro.esnuevo" appendTo="body"></p-datepicker>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-2">
+                    <label for="csri" class="f-outputlabel required">Número autorización SRI</label>
+                </div>
+                <div class="col-span-12 md:col-span-5">
+                    <input class="!w-full" type="text" pInputText name="numsri" [(ngModel)]="registro.numautorizacionsri" maxlength="49" required [disabled]="!editable ||!registro.esnuevo" />
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-2">
+                    <label for="numfact" class="f-outputlabel required">Número de comprobante</label>
+                </div>
+                <div class="col-span-12 md:col-span-5">
+                    <input class="!w-full" type="text" pInputText name="numfact" [(ngModel)]="registro.numcomprobante" maxlength="15" entero required [disabled]="!editable ||!registro.esnuevo" />
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-2">
+                    <label for="felectronico" class="f-outputlabel required">Es electrónico:</label>
+                </div>
+                <div class="col-span-12 md:col-span-3">
+                    <p-checkbox size="large" name="felectronico" [(ngModel)]="registro.eslectronico" [binary]="true" [disabled]="!editable ||!registro.esnuevo"></p-checkbox>
+                </div>
+            </div>
+        </div>
+    </form>
+    <div class="col-span-12">
+        <!-- DETALLE -->
+        <p-table [value]="notaDetallle.obtenerNotaPorDetalle(registro.pk.cnotacredeb)" [scrollable]="true" scrollHeight="400px">
+            <ng-template pTemplate="caption">
+                <div class="text-lg font-bold">Tipos de contribuyentes</div>
+            </ng-template>
+            <ng-template pTemplate="header">
+                <tr>
+                    <th width="70" class="!text-left">Nombre</th>
+                    <th width="100" class="!text-left">Producto</th>
+                    <th width="40" class="!text-right">Cantidad</th>
+                    <th width="50" class="!text-right">Precio unitario</th>
+                    <th width="50" class="!text-right">Descuento</th>
+                    <th width="50" class="!text-right">Subtotal</th>
+                    <th width="50" class="!text-right">Total</th>
+                    <th width="50" class="!text-center"> Acciones</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-reg>
+                <tr>
+                    <td width="70" class="!text-left">{{reg.mdatos.ncategoria}}</td>
+                    <td width="100" class="!text-left">{{reg.mdatos.nproducto}}</td>
+                    <td width="30" class="!text-right" pEditableColumn>
+                        <p-cellEditor>
+                            <ng-template pTemplate="input">
+                                <input class="!w-full" type="text" pInputText [(ngModel)]="reg.cantidad" required entero maxlength="5" [min]="cantidadminima" [max]="reg.mdatos.cantidadmaxima"
+                                    onfocus="select()" (ngModelChange)="calcularTotalItem(reg)" />
+                            </ng-template>
+                            <ng-template pTemplate="output">
+                                {{reg.cantidad}}
+                            </ng-template>
+                        </p-cellEditor>
+                    </td>
+                    <td width="60" class="!text-right">{{reg.preciounitario}}</td>
+                    <td width="50" class="!text-right">{{reg.descuento}}</td>
+                    <td width="50" class="!text-right">{{reg.subtotal}}</td>
+                    <td width="50" class="!text-right">{{reg.total}}</td>
+                    <td width="50" class="!text-center">
+                        <div class="f-table-actions" *ngIf="tran === 15">
+                            <acciones-reg [componente]="componentehijo.notaDetallle" [reg]="reg" [mostrarEditar]="false"></acciones-reg>
+                        </div>
+                    </td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="summary">
+                <div class="f-acciones-footer" *ngIf="ins">
+                    <button type="button" class="!w-auto" pButton icon="pi pi-plus" (click)="mostrarLovProductosDetalle()" class="f-btn f-float-left p-button-rounded" label="Agregar ítem"
+                        [disabled]="registro.mdatos.esmodificacionitems !== true"> </button>
+                </div>
+            </ng-template>
+        </p-table>
+    </div>
+    <app-lov-factura-detalle (eventoLov)="fijarLovProductoSelec($event)"></app-lov-factura-detalle>
+    <footer>
+        <acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo"></acciones-dialogo>
+    </footer>
+
+</p-dialog>
+
+<app-nota-detalle></app-nota-detalle>

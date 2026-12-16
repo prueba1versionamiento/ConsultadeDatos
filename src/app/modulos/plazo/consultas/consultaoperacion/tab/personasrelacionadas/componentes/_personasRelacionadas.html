@@ -1,0 +1,59 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-datacontent grid grid-cols-12 gap-1">
+
+		<div class="col-span-12 md:col-span-10 md:col-start-2">
+			<p-table [value]="lbeneficiarios" [scrollable]="true" scrollHeight="350px">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Beneficiarios</div>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th>Persona</th>
+						<th width="200">Relación</th>
+						<th width="80" class="!text-right">Porcentaje</th>
+						<th width="10"></th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td>{{reg.mdatos.npersona}}</td>
+						<ng-container *ngIf="!estaVacio(reg.mdatos.nfcesion); else relacion">
+							<td width="200">{{beneficiarioEndoso}}</td>
+						</ng-container>
+						<ng-template #relacion>
+							<td width="200">{{reg.mdatos.nrelacion}}</td>
+						</ng-template>
+						<td width="80" class="!text-right">{{reg.porcentaje}} </td>
+						<td width="10"></td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary"></ng-template>
+			</p-table>
+		</div>
+
+		<div class="col-span-12"></div>
+		<div class="col-span-12"></div>
+		<div class="col-span-12"></div>
+
+		<div class="col-span-12 md:col-span-10 md:col-start-2">
+			<p-table [value]="lcotitulares" [scrollable]="true" scrollHeight="350px">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Cotitulares</div>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th>Persona</th>
+						<th>Relación</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td>{{reg.mdatos.npersona}}</td>
+						<td>{{reg.mdatos.nrelacion}}</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary"></ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>

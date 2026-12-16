@@ -1,0 +1,166 @@
+<div class="f-contenedor-transaccion">
+	<form #formularioSolicitud="ngForm" autocomplete="off">
+		<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-4">
+					<label for="fcproducto" class="f-outputlabel required">Producto</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<input class="!w-full" type="text" pInputText id="fcproducto" name="fcproducto" [(ngModel)]="registro.mdatos.nproducto" [readOnly]="true" />
+				</div>
+			</div>
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-4">
+					<label for="fctipoproducto" class="f-outputlabel required">Tipo Producto</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<input class="!w-full" type="text" pInputText id="fctipoproducto" name="fctipoproducto" [(ngModel)]="registro.mdatos.ntipoproducto" [disabled]="true" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-4">
+					<label for="frecuenciainteres" class="f-outputlabel required">Frecuencia interés</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<input class="!w-full" type="text" pInputText id="frecuenciainteres" name="frecuenciainteres" [(ngModel)]="registro.mdatos.nfrecuencia" [disabled]="true" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-4">
+					<label for="sucursal" class="f-outputlabel required">Sucursal</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<input class="!w-full" type="text" pInputText id="sucursal" name="sucursal" [(ngModel)]="registro.mdatos.nsucursal" [disabled]="true" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-4">
+					<label for="agencia" class="f-outputlabel required">Agencia</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<input class="!w-full" type="text" pInputText id="agencia" name="agencia" [(ngModel)]="registro.mdatos.nagencia" [disabled]="true" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-4">
+					<label for="estado" class="f-outputlabel required">Estatus</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<input class="!w-full" type="text" pInputText id="estado" name="estado" [(ngModel)]="registro.mdatos.nestatus" [disabled]="true" />
+				</div>
+			</div>
+
+			<div class="col-span-12"></div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-4">
+				<div class="col-span-12 md:col-span-8">
+					<label for="monto" class="f-outputlabel required">Monto</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<p-inputgroup>
+						<p-inputgroup-addon>$</p-inputgroup-addon>
+						<input class="!w-full" type="text" pInputText id="monto" name="monto" maxlength="10" numero required [(ngModel)]="registro.monto" [disabled]="true" />
+					</p-inputgroup>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-4">
+				<div class="col-span-12 md:col-span-8">
+					<label for="tasanominal" class="f-outputlabel">Tasa nominal</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<p-inputgroup>
+						<p-inputgroup-addon>$</p-inputgroup-addon>
+						<input class="!w-full" type="text" pInputText id="tasanominal" name="tasanominal" maxlength="5" numero [(ngModel)]="registro.tasa" [disabled]="true" />
+					</p-inputgroup>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-4">
+				<div class="col-span-12 md:col-span-8">
+					<label for="plazo" class="f-outputlabel required-opc">Plazo</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<input class="!w-full" type="text" pInputText id="plazo" name="plazo" maxlength="3" entero [(ngModel)]="registro.plazo" [disabled]="true" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-4">
+				<div class="col-span-12 md:col-span-8">
+					<label for="numerocuotas" class="f-outputlabel required-opc">Número cuotas</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<input class="!w-full" type="text" pInputText id="numerocuotas" name="numerocuotas" entero [(ngModel)]="registro.numerocuotas" [disabled]="true" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-4">
+				<div class="col-span-12 md:col-span-8">
+					<label for="diapago" class="f-outputlabel">Día de pago</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<input class="!w-full" type="text" pInputText id="diapago" name="diapago" entero [(ngModel)]="registro.diapago" [disabled]="true" />
+				</div>
+			</div>
+
+			<div class="col-span-12 md:col-span-4"> </div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-4">
+				<div class="col-span-12 md:col-span-8">
+					<label for="faprobacion" class="f-outputlabel">Fecha de aprobación</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<p-datepicker id="faprobacion" name="faprobacion" [(ngModel)]="registro.mdatos.faprobacion" [disabled]="true" [dateFormat]="formatofecha" showButtonBar="true" appendTo="body">
+					</p-datepicker>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-4">
+				<div class="col-span-12 md:col-span-8">
+					<label for="fapertura" class="f-outputlabel">Fecha de apertura</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<p-datepicker id="fapertura" name="fapertura" [(ngModel)]="registro.mdatos.fapertura" [disabled]="true" [dateFormat]="formatofecha" showButtonBar="true" appendTo="body">
+					</p-datepicker>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-4">
+				<div class="col-span-12 md:col-span-8">
+					<label for="fvencimiento" class="f-outputlabel">Fecha de vencimiento</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<p-datepicker id="fvencimiento" name="fvencimiento" [(ngModel)]="registro.mdatos.fvencimiento" [disabled]="true" [dateFormat]="formatofecha" showButtonBar="true"
+						appendTo="body"></p-datepicker>
+				</div>
+			</div>
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-4">
+				<div class="col-span-12 md:col-span-8">
+					<label for="renovaaut" class="f-outputlabel">Renovación automática</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<p-checkbox size="large" id="renovaaut" name="renovaaut" [(ngModel)]="registro.renovable" [binary]="true" (onChange)="actualizaRenovacion()"
+						[readonly]="isCancelado || operacioncartera"></p-checkbox>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-4">
+				<div class="col-span-12 md:col-span-8">
+					<label for="capitalizaint" class="f-outputlabel">Capitaliza interés en renovación</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<p-checkbox size="large" id="capitalizaint" name="capitalizaint" [(ngModel)]="registro.capitalizaintereses" [binary]="true"
+						[disabled]="registro.interesanticipado || !registro.renovable" [readonly]="isCancelado">
+					</p-checkbox>
+				</div>
+			</div>
+
+			<div class="col-span-12 md:col-span-4"> </div>
+
+		</div>
+	</form>
+</div>

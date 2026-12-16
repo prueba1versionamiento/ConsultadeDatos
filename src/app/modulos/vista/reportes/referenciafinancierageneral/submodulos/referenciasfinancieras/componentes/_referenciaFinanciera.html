@@ -1,0 +1,332 @@
+<div class="f-contenedor-transaccion">
+	<app-lov-personas #LovPersonasComponent (eventoCliente)="fijarLovPersonasSelec($event)"></app-lov-personas>
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 border border-1" *ngIf="tran==ctransaccionReimpresion || tran==ctransaccionImpresion">
+		<div class="grid grid-cols-12 col-span-12 gap-1 my-4">
+			<div class="col-span-2 md:col-span-1">
+				<p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" name="fpkcpersona" type="text" pInputText [(ngModel)]="rqMantenimiento.cpersona" required disabled />
+					<label>Código</label></p-floatlabel>
+			</div>
+			<div class="col-span-9 md:col-span-4">
+				<p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="fnpersona" [(ngModel)]="mcampos.npersona" required disabled />
+					<label>Nombre de Persona</label></p-floatlabel>
+			</div>
+			<div class="col-span-1 md:col-span-3">
+				<button pButton type="button" name="lovpersonas" (click)="mostrarLovPersonas()" icon="pi pi-directions" class="p-button-rounded">
+				</button>
+			</div>
+			<app-lov-personas (eventoCliente)="fijarLovPersonasSelec($event)"></app-lov-personas>
+		</div>
+	</form>
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 border border-1 ">
+		<div class="col-span-12 gap-1 my-4" *ngIf="tran === 609">
+			<app-lov-oper-vista #LovOperVistaComponent (eventoOperVista)="fijarLovOperacionVistaSelec($event)" [componentePadre]="componentehijo"></app-lov-oper-vista>
+		</div>
+		<!--<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-2">
+				<label for="tipocertificado" class="f-outputlabel">Tipo producto </label>
+			</div>
+			<div class="col-span-12 md:col-span-2">
+				<p-select class="w-full" appendTo="body"id="tipocertificado" name="tipocertificado" [options]="ltipoCertificado" [(ngModel)]="registro.tipoproductocertificado" [disabled]="!editable" [filter]="true" filterBy="label" 
+					[required]="true">
+				</p-select>
+			</div>
+		</div>-->
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-2">
+			<div class="col-span-12 md:col-span-2">
+				<label for="tipocertificado" class="f-outputlabel">Estado </label>
+			</div>
+			<div class="col-span-12 md:col-span-2">
+				<p-select class="w-full" appendTo="body" id="tipocertificado" name="tipocertificado" [options]="lestadoCertificado" [(ngModel)]="rqMantenimiento.cestatus" [disabled]="!editable"
+					[filter]="true" filterBy="label" [required]="true">
+				</p-select>
+			</div>
+		</div>
+
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="grid grid-cols-12 col-span-6 gap-1 md:col-span-3">
+				<div class="col-span-12 md:col-span-8">
+					<label for="todos" class="f-outputlabel">Todos:</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<p-checkbox size="large" id="todos" name="todos" [(ngModel)]="mcampos.todos" [binary]="true" [disabled]="!editable" (onChange)="manejaTodos($event)">
+					</p-checkbox>
+				</div>
+			</div>
+			<div class="grid grid-cols-12 col-span-6 gap-1 md:col-span-3">
+				<div class="col-span-12 md:col-span-6">
+					<label for="vista" class="f-outputlabel">Vista:</label>
+				</div>
+				<div class="col-span-12 md:col-span-6">
+					<p-checkbox size="large" id="vista" name="vista" [(ngModel)]="rqMantenimiento.vista" [binary]="true" [disabled]="!editable" (onChange)="manejaEditaVista($event)">
+					</p-checkbox>
+				</div>
+			</div>
+			<div class="grid grid-cols-12 col-span-6 gap-1 md:col-span-3">
+				<div class="col-span-12 md:col-span-6">
+					<label for="plazo" class="f-outputlabel">Plazo:</label>
+				</div>
+				<div class="col-span-12 md:col-span-6">
+					<p-checkbox size="large" id="plazo" name="plazo" [(ngModel)]="rqMantenimiento.plazo" [binary]="true" [disabled]="!editable" (onChange)="manejaEditaPlazo($event)">
+					</p-checkbox>
+				</div>
+			</div>
+			<div class="grid grid-cols-12 col-span-6 gap-1 md:col-span-3">
+				<div class="col-span-12 md:col-span-6">
+					<label for="cartera" class="f-outputlabel">Cartera:</label>
+				</div>
+				<div class="col-span-12 md:col-span-6">
+					<p-checkbox size="large" id="cartera" name="cartera" [(ngModel)]="rqMantenimiento.cartera" [binary]="true" [disabled]="!editable" (onChange)="manejaEditaCartera($event)">
+					</p-checkbox>
+				</div>
+			</div>
+		</div>
+
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="grid grid-cols-12 col-span-6 gap-1 md:col-span-3">
+
+			</div>
+			<!--<div class="grid grid-cols-12 col-span-6 gap-1 md:col-span-3">
+				<div class="col-span-12 md:col-span-4">
+					<label for="cestatus" class="f-outputlabel">Estado:</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<p-select class="w-full" appendTo="body"id="cestatus" name="cestatus" [options]="lestadoCertificado" [(ngModel)]="rqMantenimiento.cestatus" required [disabled]="!editable" [filter]="true" filterBy="label" ></p-select>
+				</div>
+			</div>-->
+			<div class="grid grid-cols-12 col-span-6 gap-1 md:col-span-3">
+				<div class="col-span-12 md:col-span-6">
+					<label for="todosvista" class="f-outputlabel">Todos:</label>
+				</div>
+				<div class="col-span-12 md:col-span-6">
+					<p-checkbox size="large" id="todosvista" name="todosvista" [(ngModel)]="mcampos.todosvista" [binary]="true" [disabled]="!editable" (onChange)="manejaTodosVista($event)">
+					</p-checkbox>
+				</div>
+			</div>
+			<div class="grid grid-cols-12 col-span-6 gap-1 md:col-span-3">
+				<div class="col-span-12 md:col-span-6">
+					<label for="todosplazo" class="f-outputlabel">Todos:</label>
+				</div>
+				<div class="col-span-12 md:col-span-6">
+					<p-checkbox size="large" id="todosplazo" name="todosplazo" [(ngModel)]="mcampos.todosplazo" [binary]="true" [disabled]="!editable" (onChange)="manejaTodosPlazo($event)">
+					</p-checkbox>
+				</div>
+			</div>
+			<div class="grid grid-cols-12 col-span-6 gap-1 md:col-span-3">
+				<div class="col-span-12 md:col-span-6">
+					<label for="todoscartera" class="f-outputlabel">Todos:</label>
+				</div>
+				<div class="col-span-12 md:col-span-6">
+					<p-checkbox size="large" id="todoscartera" name="todoscartera" [(ngModel)]="mcampos.todoscartera" [binary]="true" [disabled]="!editable" (onChange)="manejaTodosCartera($event)">
+					</p-checkbox>
+				</div>
+			</div>
+		</div>
+
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="grid grid-cols-12 col-span-6 gap-1 md:col-span-3">
+			</div>
+			<div class="grid grid-cols-12 col-span-6 gap-1 md:col-span-3">
+				<div class="col-span-12 md:col-span-6">
+					<label for="titvista" class="f-outputlabel">Titular:</label>
+				</div>
+				<div class="col-span-12 md:col-span-6">
+					<p-checkbox size="large" id="titvista" name="titvista" [(ngModel)]="rqMantenimiento.vistatitular" [binary]="true" [disabled]="!editavista">
+					</p-checkbox>
+				</div>
+			</div>
+			<div class="grid grid-cols-12 col-span-6 gap-1 md:col-span-3">
+				<div class="col-span-12 md:col-span-6">
+					<label for="titplazo" class="f-outputlabel">Titular:</label>
+				</div>
+				<div class="col-span-12 md:col-span-6">
+					<p-checkbox size="large" id="titplazo" name="titplazo" [(ngModel)]="rqMantenimiento.plazotitular" [binary]="true" [disabled]="!editaplazo">
+					</p-checkbox>
+				</div>
+			</div>
+			<div class="grid grid-cols-12 col-span-6 gap-1 md:col-span-3">
+				<div class="col-span-12 md:col-span-6">
+					<label for="deudoscart" class="f-outputlabel">Deudor:</label>
+				</div>
+				<div class="col-span-12 md:col-span-6">
+					<p-checkbox size="large" id="deudoscart" name="deudoscart" [(ngModel)]="rqMantenimiento.carteradeudor" [binary]="true" [disabled]="!editacartera">
+					</p-checkbox>
+				</div>
+			</div>
+		</div>
+
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="grid grid-cols-12 col-span-6 gap-1 md:col-span-3">
+			</div>
+			<div class="grid grid-cols-12 col-span-6 gap-1 md:col-span-3">
+				<div class="col-span-12 md:col-span-6">
+					<label for="tutorvista" class="f-outputlabel">Tutor:</label>
+				</div>
+				<div class="col-span-12 md:col-span-6">
+					<p-checkbox size="large" id="tutorvista" name="tutorvista" [(ngModel)]="rqMantenimiento.vistatutor" [binary]="true" [disabled]="!editavista">
+					</p-checkbox>
+				</div>
+			</div>
+			<div class="grid grid-cols-12 col-span-6 gap-1 md:col-span-3">
+				<div class="col-span-12 md:col-span-6">
+					<label for="beneficiarioplazo" class="f-outputlabel">Beneficiario:</label>
+				</div>
+				<div class="col-span-12 md:col-span-6">
+					<p-checkbox size="large" id="beneficiarioplazo" name="beneficiarioplazo" [(ngModel)]="rqMantenimiento.plazobeneficiario" [binary]="true" [disabled]="!editaplazo">
+					</p-checkbox>
+				</div>
+			</div>
+			<div class="grid grid-cols-12 col-span-6 gap-1 md:col-span-3">
+				<div class="col-span-12 md:col-span-6">
+					<label for="codeudorcart" class="f-outputlabel">Codeudor:</label>
+				</div>
+				<div class="col-span-12 md:col-span-6">
+					<p-checkbox size="large" id="codeudorcart" name="codeudorcart" [(ngModel)]="rqMantenimiento.carteracodeudor" [binary]="true" [disabled]="!editacartera">
+					</p-checkbox>
+				</div>
+			</div>
+		</div>
+
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="grid grid-cols-12 col-span-6 gap-1 md:col-span-3">
+			</div>
+			<div class="grid grid-cols-12 col-span-6 gap-1 md:col-span-3">
+				<div class="col-span-12 md:col-span-6">
+					<label for="cotvista" class="f-outputlabel">Cotitular:</label>
+				</div>
+				<div class="col-span-12 md:col-span-6">
+					<p-checkbox size="large" id="cotvista" name="cotvista" [(ngModel)]="rqMantenimiento.vistacotitular" [binary]="true" [disabled]="!editavista">
+					</p-checkbox>
+				</div>
+			</div>
+			<div class="grid grid-cols-12 col-span-6 gap-1 md:col-span-3">
+				<div class="col-span-12 md:col-span-6">
+					<label for="cotplazo" class="f-outputlabel">Cotitular:</label>
+				</div>
+				<div class="col-span-12 md:col-span-6">
+					<p-checkbox size="large" id="cotplazo" name="cotplazo" [(ngModel)]="rqMantenimiento.plazocotitular" [binary]="true" [disabled]="!editaplazo">
+					</p-checkbox>
+				</div>
+			</div>
+			<div class="grid grid-cols-12 col-span-6 gap-1 md:col-span-3">
+				<div class="col-span-12 md:col-span-6">
+					<label for="garantecart" class="f-outputlabel">Garante:</label>
+				</div>
+				<div class="col-span-12 md:col-span-6">
+					<p-checkbox size="large" id="garantecart" name="garantecart" [(ngModel)]="rqMantenimiento.carteragarante" [binary]="true" [disabled]="!editacartera">
+					</p-checkbox>
+				</div>
+			</div>
+		</div>
+
+		<!--<div class="grid grid-cols-12 col-span-12 gap-1" *ngIf="tran === 21">
+			<div class="col-span-12 md:col-span-2"><label for="fpkcpersona" class="f-outputlabel required">Persona</label>
+			</div>
+			<div class="col-span-2 md:col-span-1">
+				<input class="!w-full" name="fpkcpersona" type="text" pInputText [(ngModel)]="rqMantenimiento.cpersona" required [readOnly]="true" />
+			</div>
+			<div class="col-span-9 md:col-span-6">
+				<input class="!w-full" type="text" pInputText name="fnpersona" [(ngModel)]="mcampos.npersona" [readOnly]="true" />
+			</div>
+			<div class="col-span-1 md:col-span-3">
+				<button pButton type="button" name="lovpersonas" (click)="mostrarLovPersonas()" icon="pi pi-directions" class="p-button-rounded" autofoco>
+				</button>
+			</div>
+		</div>
+		<app-lov-personas #LovPersonasComponent (eventoCliente)="fijarLovPersonasSelec($event)"></app-lov-personas>-->
+	</form>
+
+	<form #formulario="ngForm" autocomplete="off">
+		<ng-container *ngIf="(tran==ctransaccionReimpresion || tran==ctransaccionImpresion); else elseTemplate">
+			<p-table [value]="listaCertificado" [scrollable]="true" selectionMode="single" dataKey="reg" scrollHeight="475px">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Lista Certificados</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="false" [siguiente]="false"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="150" class="!text-center">Num. Certificado</th>
+						<th width="50" class="!text-center">Posee Costo</th>
+						<th width="120" class="!text-center">Sucursal Emisión</th>
+						<th width="70" class="!text-center">Seleccione</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td width="150" class="!text-center">{{reg.pk.numerocertificado}}</td>
+						<td width="50" class="!text-center"> <i *ngIf="reg.tienecosto" class="pi pi-check"></i></td>
+						<td width="120" class="!text-center">{{reg.mdatos.nsucursal}}</td>
+						<td width="70" class="!text-center">
+							<p-radiobutton size="large" [inputId]="reg.pk.numerocertificado" name="certificado" [value]="reg" [(ngModel)]="certificadoSeleccionado" (click)="SeleccioneRegistro()"
+								[disabled]="grabo">
+							</p-radiobutton>
+						</td>
+
+					</tr>
+				</ng-template>
+			</p-table>
+		</ng-container>
+		<ng-template #elseTemplate>
+			<div class="f-datacontent grid grid-cols-12 gap-1">
+				<div class="col-span-12 md:col-span-7 md:col-start-3">
+					<p-table [value]="lregistros" [scrollable]="true">
+						<ng-template pTemplate="caption">
+							<div class="text-lg font-bold">Rubros</div>
+						</ng-template>
+						<ng-template pTemplate="header">
+							<tr>
+								<th>Rubro</th>
+								<th class="!text-right">Monto</th>
+							</tr>
+						</ng-template>
+						<ng-template pTemplate="body" let-reg>
+							<tr>
+								<td>{{reg.nombre}}</td>
+								<td>
+									<p-inputgroup>
+										<p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+										<input class="!w-full" [name]="reg.nombre" pInputText [(ngModel)]="reg.monto" numero maxlength="10" style="text-align:right" [disabled]="reg.desabilitar"
+											(ngModelChange)="sumaTotal()" (keydown.enter)="calculaComision(reg.monto)" />
+									</p-inputgroup>
+								</td>
+							</tr>
+						</ng-template>
+						<ng-template pTemplate="footer">
+							<tr>
+								<td class="!text-right">TOTAL: </td>
+								<td class="!text-right">{{total | number:'1.2-2' }}</td>
+							</tr>
+						</ng-template>
+						<ng-template pTemplate="summary">
+						</ng-template>
+					</p-table>
+
+					<app-imprimir class="col-span-12"></app-imprimir>
+				</div>
+			</div>
+		</ng-template>
+		<div class="grid grid-cols-12" *ngIf="tran !== ctransaccionReimpresion">
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-4 lg:col-span-3 text-lg font-bold">
+					<label for="comentariocertificado" class="f-outputlabel">Comentario</label>
+				</div>
+				<div class="col-span-12 md:col-span-6 lg:col-span-9">
+					<textarea variant="filled" class="!w-full" pTextarea name="comentariocertificado" [(ngModel)]="rqMantenimiento.comentariocertificado" rows="4" mayusculas
+						maxlength="300"></textarea>
+				</div>
+			</div>
+		</div>
+	</form>
+	<br /><br /><br /><br />
+	<div class="f-datacontent grid grid-cols-12" [style.display]="grabo ? 'block' : 'none'">
+		<div class="grid grid-cols-12 col-span-8 gap-1">
+			<div class="col-span-6 md:col-span-3"> </div>
+			<div class="col-span-6 md:col-span-3">
+				<label class="f-outputlabel-left">Certificado Referencia Financiera:</label>
+			</div>
+			<div class="col-span-6 md:col-span-4 flex justify-end">
+				<app-jasper #fiscal [componente]="componentehijo" [mostrarexcel]="false" metododescargar="descargarReporte">
+				</app-jasper>
+			</div>
+		</div>
+	</div>
+</div>

@@ -1,0 +1,48 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+
+		<div class="col-span-12 md:col-span-2"> </div>
+
+		<div class="col-span-12 md:col-span-8">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="350px">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Forma de pago</div>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th>Orden</th>
+						<th>Efectivo</th>
+						<th>Cheques</th>
+						<th>Crédito cuenta</th>
+						<th>Operación vista</th>
+						<th class="!text-right">Monto</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td>{{reg.pk.secuencia}}</td>
+						<td class="!text-center">
+							<div class="flex justify-center">
+								<p-checkbox size="large" [(ngModel)]="reg.efectivo" [binary]="true" [disabled]="true"></p-checkbox>
+							</div>
+						</td>
+						<td class="!text-center">
+							<div class="flex justify-center">
+								<p-checkbox size="large" [(ngModel)]="reg.cheques" [binary]="true" [disabled]="true"></p-checkbox>
+							</div>
+						</td>
+						<td class="!text-center">
+							<div class="flex justify-center">
+								<p-checkbox size="large" [(ngModel)]="reg.credito" [binary]="true" [disabled]="true"></p-checkbox>
+							</div>
+						</td>
+						<td>{{reg.coperacionvista}}</td>
+						<td>{{ reg.valor | number:'1.2-2'}} </td>
+
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary"></ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>

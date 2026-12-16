@@ -1,0 +1,130 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+	<div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<p-treeTable [value]="root" selectionMode="single" [(selection)]="nodoSeleccionado">
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="150">Nivel</th>
+						<th width="90" class="!text-left">Código</th>
+						<th width="70" class="!text-left">Activo</th>
+						<th class="!text-left">Nombre</th>
+						<th class="!text-right" width="150">Acciones</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-rowNode let-data="rowData">
+					<tr [ttSelectableRow]="rowNode">
+						<td width="150">
+							<p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
+							{{data.reg.nivel}}
+						</td>
+						<td width="90" class="!text-left">{{data.reg.pk}}</td>
+						<td width="70" class="!text-left">
+							<p-checkbox size="large" [(ngModel)]="data.reg.activo" [binary]="true" [disabled]="true" [hidden]="data.nombre=='ROOT'"></p-checkbox>
+						</td>
+						<td class="!text-left">
+							<span [hidden]="data.nombre=='ROOT'">{{data.nombre}} ({{data.reg.pk}})</span>
+							<span [hidden]="data.nombre!='ROOT'">{{data.nombre}}</span>
+						</td>
+						<td width="150" class="!text-right">
+							<div class="f-table-actions">
+								<app-acciones-arbol [componente]="componentehijo" [nodo]="rowNode"></app-acciones-arbol>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+			</p-treeTable>
+		</div>
+
+	</div>
+</div>
+
+<p-dialog appendTo="body" header="Actividad económica" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" [style]="{width: '700px'}">
+	<form #formDialogoProv="ngForm" autocomplete="off">
+		<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="tipoitem" class="f-outputlabel required">Tipo de nodo</label>
+				</div>
+				<div class="col-span-12 md:col-span-9">
+					<p-selectButton [unselectable]="true" styleClass="!w-full" style="width: 100% !important;" name="tipoitem" [options]="tiposmenu" [(ngModel)]="registro.mdatos.eshoja" required
+						[disabled]="!editable || !registro.esnuevo"></p-selectButton>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="codigopadre" class="f-outputlabel">Código padre</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<input class="!w-full" type="text" pInputText name="codigopadre" [(ngModel)]="registro.codigopadre" [disabled]="true" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="nivel" class="f-outputlabel">Nivel</label>
+				</div>
+				<div class="col-span-12 md:col-span-1">
+					<input class="!w-full" type="text" pInputText name="nivel" [(ngModel)]="registro.nivel" [disabled]="true" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="pk" class="f-outputlabel required">Código de actividad ecnonómica</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<input class="!w-full" type="text" pInputText name="pk" [(ngModel)]="registro.pk" maxlength="10" required [disabled]="!editable" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="nombre" class="f-outputlabel required">Nombre</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<input class="!w-full" type="text" pInputText name="nombre" [(ngModel)]="registro.nombre" required mayusculas maxlength="1200" [disabled]="!editable" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="activo" class="f-outputlabel">Activo?</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<p-checkbox size="large" name="activo" [(ngModel)]="registro.activo" [binary]="true" [disabled]="!editable"></p-checkbox>
+				</div>
+			</div>
+
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="cnivelriesgo" class="f-outputlabel required">Nivel de riesgo</label>
+				</div>
+				<div class="col-span-12 md:col-span-9">
+					<p-selectButton [unselectable]="true" styleClass="!w-full" style="width: 100% !important;" name="cnivelriesgo" [options]="lnivelriesgo" [(ngModel)]="registro.cnivelriesgo" required
+						[disabled]="!editable"></p-selectButton>
+				</div>
+			</div>
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="nivelriesgo" class="f-outputlabel">Nivel de riesgo SARAS
+						<i class="material-icons f-tooltip" pTooltip=" Nivel de Sistema de
+						Administración de Riesgos Ambientales y Sociales ">info</i>
+					</label>
+				</div>
+				<div class="col-span-12 md:col-span-2 lg:col-span-3">
+					<p-select class="w-full" appendTo="body" name="nivelriesgo" [options]="lriesgoambiental" [(ngModel)]="registro.cnivelriesgosaras" required [disabled]="!editable" [filter]="true"
+						filterBy="label" appendTo="body"></p-select>
+				</div>
+			</div>
+		</div>
+		<footer>
+			<acciones-dialogo [formAcciones]="formDialogoProv" [componente]="componentehijo"></acciones-dialogo>
+		</footer>
+	</form>
+</p-dialog>

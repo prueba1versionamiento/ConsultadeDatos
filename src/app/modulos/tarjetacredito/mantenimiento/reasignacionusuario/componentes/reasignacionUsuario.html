@@ -1,0 +1,104 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+    </div>
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 col-span-12 gap-1 mb-1 border border-1 justify-center">
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-10" *ngIf="mod===37 && tran===26">
+            <div class="col-span-12 md:col-span-2">
+                <label for="cusuarioasignado" class="f-outputlabel required">Usuario Asignado</label>
+            </div>
+            <div class="col-span-2 md:col-span-1">
+                <input class="!w-full" name="cusuarioasignado" type="text" pInputText [(ngModel)]="usuario.cusuarioAsignado" [readOnly]="true" />
+            </div>
+            <div class="col-span-9 md:col-span-5">
+                <input class="!w-full" type="text" pInputText name="usuasignadonombre" [(ngModel)]="usuario.nombreUsuarioAsignado" [readOnly]="true" />
+            </div>
+            <div class="col-span-1 md:col-span-1">
+                <button pButton type="button" id="lovusuarioasignado" name="lovusuarioasignado" (click)="mostrarLovUsuariosAsignados()" icon="pi pi-directions" class="p-button-rounded">
+                </button>
+            </div>
+            <app-lov-usuarios #usuarioasignado (eventoCliente)="fijarLovUsuariosAsignadosSelec($event)"></app-lov-usuarios>
+        </div>
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-10">
+            <div class="col-span-12 md:col-span-2">
+                <label for="fcusuario" class="f-outputlabel">Transferencia</label>
+            </div>
+            <div class="col-span-2 md:col-span-2">
+                <input class="!w-full" id="fcusuario" name="fcusuario" type="text" pInputText [(ngModel)]="mcampos.nombreSucursalOrigen" [readOnly]="true" />
+            </div>
+            <div class="col-span-9 md:col-span-4">
+                <input class="!w-full" type="text" pInputText name="fnpersona" [(ngModel)]="mcampos.nombreAgenciaOrigen" [readOnly]="true" />
+            </div>
+            <div class="col-span-1 md:col-span-1">
+                <button pButton type="button" id="lovdocumento" name="lovdocumento" (click)="mostrarLovCajaTransferencia()" icon="pi pi-directions" class="p-button-rounded" autofoco></button>
+            </div>
+            <app-lov-tarketa-transaccion (eventoCliente)="fijarLovCajaTransferenciaSelec($event)">
+            </app-lov-tarketa-transaccion>
+        </div>
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-10">
+            <div class="col-span-12 md:col-span-2">
+                <label for="pkcusuarioanterior" class="f-outputlabel">Usuario Anterior</label>
+            </div>
+            <div class="col-span-2 md:col-span-1">
+                <input class="!w-full" name="pkcusuarioanterior" type="text" pInputText [(ngModel)]="mcampos.cusuariodestino" [readOnly]="true" />
+            </div>
+            <div class="col-span-9 md:col-span-5">
+                <input class="!w-full" type="text" pInputText name="fusranterior" [(ngModel)]="mcampos.npersonadestino" [readOnly]="true" />
+            </div>
+        </div>
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-10">
+            <div class="col-span-12 md:col-span-2">
+                <label for="cusuario" class="f-outputlabel required">Usuario al que reasigna</label>
+            </div>
+            <div class="col-span-2 md:col-span-1">
+                <input class="!w-full" name="cusuario" type="text" pInputText [(ngModel)]="usuario.cusuario" [readOnly]="true" />
+            </div>
+            <div class="col-span-9 md:col-span-5">
+                <input class="!w-full" type="text" pInputText name="usunombre" [(ngModel)]="usuario.npersona" [readOnly]="true" />
+            </div>
+            <div class="col-span-1 md:col-span-1">
+                <button pButton type="button" id="lovusuario" name="lovusuario" (click)="mostrarLovUsuarios()" icon="pi pi-directions" class="p-button-rounded">
+                </button>
+            </div>
+            <app-lov-usuarios #usuarioareasignar (eventoCliente)="fijarLovUsuariosSelec($event)"></app-lov-usuarios>
+        </div>
+    </form>
+    <div class="col-span-12">
+    </div>
+
+    <div class="f-datacontent grid grid-cols-12 gap-1">
+        <div class="col-span-12" style="max-height: 500px;">
+            <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" sortField="mdatos.csocio">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Tarjetas que serán reasignadas</div>
+                </ng-template>
+
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="100" class="!text-left">Código Operación</th>
+                        <th width="100" class="!text-left">Número Tarjeta</th>
+                        <th width="150" class="!text-left">Nombre Tarjeta</th>
+                        <th width="150" class="!text-left">Identificación</th>
+                        <th width="150" class="!text-left">Cupo Autorizado</th>
+                        <th width="150" class="!text-left">Sucursal Origen</th>
+                        <th width="150" class="!text-left">Estado</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td width="100" class="!text-left">{{reg.pk?.coperacion}}</td>
+                        <td width="100" class="!text-left">{{reg.mdatos.numerotarjeta}}</td>
+                        <td width="150" class="!text-left">{{reg.mdatos.nombretarjeta}}</td>
+                        <td width="150" class="!text-left">{{reg.mdatos.identificacion}}</td>
+                        <td width="150" class="!text-left">{{reg.mdatos.cupoautorizado | currency: USD}}</td>
+                        <td width="150" class="!text-left">{{reg.mdatos.nsucursal}}</td>
+                        <td width="150" class="!text-left">{{muestraEstatusOperacion(reg.mdatos.estatus)}}</td>
+
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="summary">
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>

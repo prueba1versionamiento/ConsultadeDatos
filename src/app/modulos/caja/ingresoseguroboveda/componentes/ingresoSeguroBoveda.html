@@ -1,0 +1,97 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Seguro de bóveda por Sucursal</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+
+				<ng-template pTemplate="header">
+					<tr>
+						<th colspan="1">Moneda</th>
+						<th colspan="2">Sucursal</th>
+						<th colspan="2">Agencia</th>
+						<th colspan="2">Ventanilla</th>
+						<th colspan="1">Seguro</th>
+						<th colspan="1" width="100">Acciones</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td>{{reg.pk.cmoneda}}</td>
+						<td>{{reg.csucursal}}</td>
+						<td>{{reg.mdatos.nombreSucursal}}</td>
+						<td>{{reg.cagencia}}</td>
+						<td>{{reg.mdatos.nombreAgencia}}</td>
+						<td>{{reg.pk.cventanillaextension}}</td>
+						<td>{{reg.mdatos.nombreVentanilla}}</td>
+						<td>{{reg.seguroboveda | number:'1.2-2'}}</td>
+						<td width="100">
+							<div class="f-table-actions">
+								<acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary">
+					<div class="f-acciones-footer" *ngIf="ins">
+						<button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+					</div>
+				</ng-template>
+
+			</p-table>
+		</div>
+	</div>
+</div>
+
+<p-dialog appendTo="body" header="Datos Seguro Bóveda" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" styleClass="w-[90%] md:w-[35%]">
+	<form #formDialogoProv="ngForm" autocomplete="off">
+		<div class="f-dialogo">
+			<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="sucursal" class="f-outputlabel required">Sucursal</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<p-select class="w-full" appendTo="body" id="sucursal" name="sucursal" [options]="lsucursales" [(ngModel)]="registro.csucursal" (onChange)="cambiarSucursal($event)"
+							[disabled]="!registro.esnuevo" required [filter]="true" filterBy="label" appendTo="body"></p-select>
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="agencia" class="f-outputlabel required">Agencia</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<p-select class="w-full" appendTo="body" id="agencia" name="agencia" [options]="lagencias" [(ngModel)]="registro.cagencia" (onChange)="cambiarAgencia($event)"
+							[disabled]="!registro.esnuevo" required [filter]="true" filterBy="label" appendTo="body"></p-select>
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4 ">
+						<label for="ventanilla" class="f-outputlabel">Ventanilla</label>
+					</div>
+					<div class="col-span-12 md:col-span-8 ">
+						<p-select class="w-full" appendTo="body" name="ventanilla" [options]="lventanilla" [(ngModel)]="registro.pk.cventanillaextension" (onChange)="cambiarVentanilla($event)"
+							[disabled]="!registro.esnuevo" required [filter]="true" filterBy="label"></p-select>
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="seguroboveda" class="f-outputlabel required">Seguro Bóveda</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<input class="!w-full" type="text" pInputText name="seguroboveda" [(ngModel)]="registro.seguroboveda" maxlength="10" numero [disabled]="!editable" required />
+					</div>
+				</div>
+			</div>
+			<footer>
+				<acciones-dialogo [formAcciones]="formDialogoProv" [componente]="componentehijo"></acciones-dialogo>
+			</footer>
+		</div>
+	</form>
+</p-dialog>

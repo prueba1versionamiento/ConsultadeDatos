@@ -1,0 +1,85 @@
+<div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1">
+    <div class="col-span-12">
+        <p-table [value]="lregistros" [scrollable]="true" scrollHeight="500px" *ngIf="tran === 61">
+            <ng-template pTemplate="caption">
+                <div class="text-lg font-bold">Documentos al custodio: {{nusuario}}</div>
+            </ng-template>
+            <ng-template pTemplate="header">
+                <tr>
+                    <th width="150" class="!text-left">Identificación</th>
+                    <th class="!text-left">Nombre Socio</th>
+                    <th width="100" class="!text-right" *ngIf="tran == 61">Monto</th>
+                    <th width="100" class="!text-right">Clase Garantia</th>
+                    <th width="100" class="!text-left">Estatus</th>
+                    <th width="100" class="!text-left">Número Socio</th>
+                    <th width="100" class="!text-left">Número Operación</th>
+                    <th width="100" class="!text-left">Fecha</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-reg>
+                <tr>
+                    <td width="150" class="!text-left">{{reg.mdatos.identificacion}}</td>
+                    <td class="!text-left">{{reg.mdatos.npersona}}</td>
+                    <td width="100" class="!text-right" *ngIf="tran == 61">{{reg.mdatos.monto | number:'1.2-2'}}</td>
+                    <td width="100" class="!text-right">{{reg.mdatos.lblClaseGarantia}}</td>
+                    <td width="100" class="!text-left">{{reg.mdatos.lblEstatus}}</td>
+                    <td width="100" class="!text-left">{{reg.mdatos.csocio}}</td>
+                    <td width="100" class="!text-left">{{reg.pk.coperacion}}</td>
+                    <td width="100" class="!text-left">{{ tran == 61 ? integerToFormatoFechaISO(reg.mdatos.faprobacion) : integerToFormatoFechaISO(reg.mdatos.freceptafunc)}}</td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="footer">
+                <tr>
+                    <td colspan="2" class="!text-right">Monto Total: </td>
+                    <td class="!text-right">{{totalmonto | number:'1.2-2'}}</td>
+                    <td colspan="4" class="!text-right">Total Documentos Seleccionados: </td>
+                    <td class="!text-right">
+                        <p-inputgroup>
+                            <label for="pk" class="f-outputtext">{{ lregistros.length }}</label>
+                        </p-inputgroup>
+                    </td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="summary">
+            </ng-template>
+        </p-table>
+        <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" *ngIf="tran === 173">
+            <ng-template pTemplate="caption">
+                <div class="text-lg font-bold">Documentos al custodio: {{nusuario}}</div>
+            </ng-template>
+            <ng-template pTemplate="header">
+                <tr>
+                    <th width="150" class="!text-left">Número Operación</th>
+                    <th width="100" class="!text-left">Número Socio</th>
+                    <th width="150" class="!text-left">Identificación</th>
+                    <th width="250" class="!text-left">Nombre Socio</th>
+                    <th width="100" class="!text-left">Fecha</th>
+                    <th width="200" class="!text-left">Estado</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-reg>
+                <tr>
+                    <td width="150" class="!text-left">{{reg.pk.coperacion}}</td>
+                    <td width="100" class="!text-left">{{reg.mdatos.csocio}}</td>
+                    <td width="150" class="!text-left">{{reg.mdatos.identificacion}}</td>
+                    <td width="250" class="!text-left">{{reg.mdatos.npersona}}</td>
+                    <td width="100" class="!text-left">{{ tran == 61 ? integerToFormatoFechaISO(reg.mdatos.faprobacion) : integerToFormatoFechaISO(reg.mdatos.freceptafunc)}}</td>
+                    <td width="200" class="!text-left">{{ reg.mdatos.nestado }}</td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="footer">
+                <tr>
+                    <td colspan="4" class="!text-right"> Total: </td>
+                    <td class="!text-right">
+                        <p-inputgroup>
+                            <label for="pk" class="f-outputtext">{{ lregistros.length }}</label>
+                        </p-inputgroup>
+                    </td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="summary">
+            </ng-template>
+        </p-table>
+
+    </div>
+</div>

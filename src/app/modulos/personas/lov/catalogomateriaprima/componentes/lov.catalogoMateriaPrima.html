@@ -1,0 +1,37 @@
+<p-dialog header="Lista de Catálogo Materia Prima" [(visible)]="displayLov" [style]="{width: '600px'}" [draggable]="false" position="top">
+    <div class="f-datacontent grid">
+        <div class="col-span-12 p-fluid">
+            <p-table [value]="lregistros" [scrollable]="true" selectionMode="single" (onRowSelect)="seleccionaRegistro($event)" dataKey="idreg" scrollHeight="flex">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Catálogo Materia Prima</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="80" class="!text-left">C&oacute;digo</th>
+                        <th class="!text-left">Nombre</th>
+                    </tr>
+                    <tr>
+                        <th class="!text-left" width="80">
+                            <p-floatlabel class="md-inputfield md-inputfield-fill">
+                                <input class="!w-full" pInputText type="text" name="fcategoria" [(ngModel)]="mfiltros.pk_itemmateriaprima" mayusculas maxlength="3" autofoco
+                                    (keyup.enter)="consultar()" />
+                            </p-floatlabel>
+                        </th>
+                        <th class="!text-left">
+                            <p-floatlabel class="md-inputfield md-inputfield-fill">
+                                <input class="!w-full" pInputText type="text" name="fnombre" [(ngModel)]="mfiltros.nombre" mayusculas maxlength="60" (keyup.enter)="consultar()" />
+                            </p-floatlabel>
+                        </th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr [pSelectableRow]="reg">
+                        <td width="80" class="!text-left">{{reg?.pk?.itemmateriaprima}}</td>
+                        <td class="!text-left">{{reg.nombre}}</td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</p-dialog>

@@ -1,0 +1,178 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12" style="max-height: 500px;">
+            <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Vehículos</div>
+                    <ng-container *ngIf="tran != 1021">
+                        <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                    </ng-container>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th class="!text-left">N.</th>
+                        <th class="!text-left">Marca</th>
+                        <th class="!text-left">Modelo</th>
+                        <th class="!text-left">Tipo de vehiculo</th>
+                        <th class="!text-left">Placa</th>
+                        <th class="!text-left">País</th>
+                        <th class="!text-left">Fecha adquisición</th>
+                        <th class="text-text">Año fabricación</th>
+                        <th class="text-text" width="150">Valor estimado</th>
+                        <th width="100" class="!text-left">Acciones</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg let-index="rowIndex">
+                    <tr>
+                        <td class="!text-left">{{index}}</td>
+                        <td class="!text-left">{{reg.marca}}</td>
+                        <td class="!text-left">{{reg.modelo}}</td>
+                        <td class="!text-left">{{reg.mdatos.mtipovehiculocdetalle}}</td>
+                        <td class="!text-left">{{reg.placa}}</td>
+                        <td class="!text-left">{{reg.mdatos.npais}}</td>
+                        <td class="!text-left">{{integerToFormatoFechaISO(reg.fadquisicion)}}</td>
+                        <td class="!text-left">{{reg.aniofabricacion}}</td>
+                        <td class="!text-right">{{reg.valorestimado | number:'1.2-2'}}</td>
+                        <td width="100">
+                            <div class="f-table-actions">
+                                <acciones-reg [componente]="componentehijo" [reg]="reg" [mostrarVisualizar]="true"></acciones-reg>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="footer">
+                    <tr>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td style="text-align: right">Total:</td>
+                        <td>
+                            <p-inputgroup>
+                                <p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+                                <input class="!w-full" type="text" pInputText [(ngModel)]="totalevehiculos" numero [readOnly]="true" />
+                            </p-inputgroup>
+                        </td>
+                        <td width="100"></td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="summary">
+                    <div class="f-acciones-footer" *ngIf="ins">
+                        <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+                    </div>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>
+
+
+<p-dialog appendTo="body" header="Vehiculo" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="centcol-span-12 md:col-span-8er">
+    <form #formDialogoRefPersonal="ngForm" autocomplete="off">
+        <div class="f-dialogo" style="max-width: 500px; min-height: 300px;">
+            <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="marca" class="f-outputlabel required">Marca</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <input class="!w-full" type="text" pInputText name="marca" [(ngModel)]="registro.marca" maxlength="50" mayusculas required [disabled]="!editable" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="modelo" class="f-outputlabel required">Modelo</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <input class="!w-full" type="text" pInputText name="modelo" [(ngModel)]="registro.modelo" maxlength="50" mayusculas required [disabled]="!editable" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="placa" class="f-outputlabel required">Placa</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <input class="!w-full" type="text" pInputText name="placa" [(ngModel)]="registro.placa" maxlength="8" mayusculas [disabled]="!editable" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="tipovehiculo" class="f-outputlabel required">Tipo de vehiculo</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <p-select class="w-full" appendTo="body" id="ctipovinculacion" name="tipovehiculo" [options]="ltipovehiculo" [(ngModel)]="registro.tipovehiculocdetalle" required
+                            [disabled]="!editable" (onChange)="actualizarRegistro($event,registro)">
+                        </p-select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="cpais" class="f-outputlabel required">Pais
+                        </label>
+                    </div>
+                    <div class="col-span-2">
+                        <input class="!w-full" name="cpais" type="text" pInputText [(ngModel)]="registro.cpais" required [disabled]="!editable" [readOnly]="editable" />
+                    </div>
+                    <div class="col-span-9 md:col-span-5">
+                        <input class="!w-full" type="text" pInputText name="npais" [(ngModel)]="registro.mdatos.npais" [disabled]="true" />
+                    </div>
+                    <div class="col-span-1">
+                        <button pButton type="button" name="lovpais" (click)="mostrarLovPais()" *ngIf="editable" icon="pi pi-directions" class="p-button-rounded f-float-right">
+                        </button>
+                    </div>
+                </div>
+
+                <app-lov-paises (eventoCliente)="fijarLovPais($event)"></app-lov-paises>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="fadquisicion" class="f-outputlabel">Fecha adquisición</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <p-datepicker name="fadquisicion" [(ngModel)]="registro.mdatos.fadquisicion" [showIcon]="true" [yearRange]="(anioactual-20)+':'+anioactual" [maxDate]="fechaactual"
+                            [disabled]="!editable" [dateFormat]="formatofecha" showButtonBar="true" appendTo="body" required></p-datepicker>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="anio" class="f-outputlabel required">Año fabricación</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <input class="!w-full" type="text" pInputText name="anio" [(ngModel)]="registro.aniofabricacion" maxlength="4" entero required [disabled]="!editable" />
+                    </div>
+                </div>
+
+
+                <div class="grid grid-cols-12 col-span-12 gap-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="prendado" class="f-outputlabel required">Prendado</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <p-checkbox size="large" name="prendado" [(ngModel)]="registro.prendado" [binary]="true" [disabled]="!editable"></p-checkbox>
+                    </div>
+                </div>
+
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-2">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="valor" class="f-outputlabel required">Valor estimado</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <input class="!w-full" type="text" pInputText name="valor" [(ngModel)]="registro.valorestimado" maxlength="12" numero required [disabled]="!editable" />
+                    </div>
+                </div>
+            </div>
+            <footer>
+                <acciones-dialogo [formAcciones]="formDialogoRefPersonal" [componente]="componentehijo"></acciones-dialogo>
+            </footer>
+        </div>
+    </form>
+</p-dialog>

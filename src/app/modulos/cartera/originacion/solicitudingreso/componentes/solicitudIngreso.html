@@ -1,0 +1,60 @@
+<div class="f-acciones-cabecera grid grid-cols-1">
+	<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+</div>
+
+<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+	<div class="col-span-12 md:col-span-8">
+		<div class="col-span-12 md:col-span-2">
+			<label for="fcpersonasi" class="f-outputlabel required">Persona</label>
+		</div>
+		<div class="col-span-1">
+			<input class="!w-full" id="fcpersonasi" name="fcpersonasi" type="text" pInputText [ngModel]="mcampos.cpersona" required [readOnly]="true" />
+		</div>
+		<div class="col-span-10 md:col-span-8">
+			<input class="!w-full" type="text" pInputText id="npersona" name="npersona" [(ngModel)]="mcampos.nombre" [readOnly]="true" />
+		</div>
+		<div class="col-span-1">
+			<button pButton type="button" id="lovpersonasoli" name="lovpersonasoli" (click)="mostrarLovPersona()" icon="pi pi-directions" class="p-button-rounded f-float-right"></button>
+		</div>
+		<app-lov-personas (eventoCliente)="fijarLovPersonaSelec($event)"></app-lov-personas>
+	</div>
+	<div class="col-span-12 md:col-span-4">
+		<div class="col-span-12 md:col-span-2">
+			<label for="solicitud" class="f-outputlabel">Solicitud</label>
+		</div>
+		<div class="col-span-11 md:col-span-9">
+			<input class="!w-full" type="text" pInputText id="solicitud" name="solicitud" maxlength="10" entero [(ngModel)]="mcampos.csolicitud" [readOnly]="true" />
+		</div>
+		<div class="col-span-1 md:col-span-1">
+			<button pButton type="button" id="lovpersona" name="lovpersona" (click)="mostrarLovSolicitud()" icon="pi pi-directions" class="p-button-rounded f-float-right"></button>
+		</div>
+		<app-lov-solicitudes (eventoCliente)=fijarLovSolicitudSelec($event)></app-lov-solicitudes>
+
+	</div>
+</form>
+
+<p-tabView>
+	<p-tabPanel header="Datos generales" [selected]="true">
+		<app-solicitud></app-solicitud>
+		<app-datos></app-datos>
+		<app-datos-generales [solicitud]="solicitudComponent" [datos]="datosComponent"></app-datos-generales>
+	</p-tabPanel>
+	<p-tabPanel header="Cuentas débito">
+		<app-cuentas-debito></app-cuentas-debito>
+	</p-tabPanel>
+	<p-tabPanel header="Tabla de amortización">
+		<app-tabla-amortizacion></app-tabla-amortizacion>
+	</p-tabPanel>
+	<p-tabPanel header="Personas relación">
+		<app-personas-relacion></app-personas-relacion>
+	</p-tabPanel>
+	<p-tabPanel header="Garantías reales / financieras">
+		<app-garantias-relacion [solicitud]="solicitudComponent" [datos]="datosComponent"></app-garantias-relacion>
+	</p-tabPanel>
+	<p-tabPanel header="Gastos de liquidación">
+		<app-gastos-liq></app-gastos-liq>
+	</p-tabPanel>
+	<p-tabPanel header="Seguro">
+		<app-seguros></app-seguros>
+	</p-tabPanel>
+</p-tabView>

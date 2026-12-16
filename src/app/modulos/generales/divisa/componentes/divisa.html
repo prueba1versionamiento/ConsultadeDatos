@@ -1,0 +1,109 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+    </div>
+
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="col-span-12">
+            <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Salida de Divisa</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="100" class="!text-left">C&oacute;digo</th>
+                        <th class="!text-left">Fecha Inicio</th>
+                        <th class="!text-left">Fecha Hasta</th>
+                        <th class="!text-left">Monto ISD ($)</th>
+                        <th class="!text-left">Porcentaje ISD (%)</th>
+                        <th width="100" class="!text-left">Acciones</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr *ngIf="validarRegistro(reg);else elsetados" style="background-color: #da2a2aa1;font-size: 14px;font-weight: bold;" pTooltip="DIVISA ACTUAL" tooltipPosition="top">
+                        <td width="100" class="!text-left">{{reg.pk}}</td>
+                        <td class="!text-left">{{reg.finicio | date: 'yyyy-MM-dd'}}</td>
+                        <td class="!text-left">{{reg.ffin | date: 'yyyy-MM-dd'}}</td>
+                        <td class="!text-left">{{reg.montoisd}}</td>
+                        <td class="!text-left">{{reg.porcentajeisd}}</td>
+                        <td width="100">
+                            <div class="f-table-actions">
+                                <acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+                            </div>
+                        </td>
+                    </tr>
+                    <ng-template #elsetados>
+                        <tr>
+                            <td width="100" class="!text-left">{{reg.pk}}</td>
+                            <td class="!text-left">{{reg.finicio | date: 'yyyy-MM-dd'}}</td>
+                            <td class="!text-left">{{reg.ffin | date: 'yyyy-MM-dd'}}</td>
+                            <td class="!text-left">{{reg.montoisd}}</td>
+                            <td class="!text-left">{{reg.porcentajeisd}}</td>
+                            <td width="100">
+                                <div class="f-table-actions">
+                                    <acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+                                </div>
+                            </td>
+                        </tr>
+                    </ng-template>
+                </ng-template>
+                <ng-template pTemplate="summary">
+                    <div class="f-acciones-footer" *ngIf="ins">
+                        <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+                    </div>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>
+
+
+
+<p-dialog appendTo="body" header="DIVISA" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" [draggable]="false">
+    <form #formDialogoProv="ngForm" autocomplete="off">
+        <div class="f-dialogo" style="height: 320px;">
+            <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="finicio" class="f-outputlabel required">Fecha Inicio</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <p-datepicker appendTo="body" name="finicio" [(ngModel)]="registro.finicio" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+                            [yearRange]="anioactual-1+':'+(anioactual+1)" [dateFormat]="formatofecha" showButtonBar="true" required> </p-datepicker>
+
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="ffin" class="f-outputlabel required">Fecha Fin</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <p-datepicker appendTo="body" name="ffin" [(ngModel)]="registro.ffin" [showIcon]="true" [minDate]="registro.finicio" [monthNavigator]="true" [yearNavigator]="true"
+                            [yearRange]="(anioactual-1)+':'+(anioactual+1)" [dateFormat]="formatofecha" showButtonBar="true" required> </p-datepicker>
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="montoisd" class="f-outputlabel required">Monto Salida</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <input class="!w-full" type="text" pInputText id="montoisd" name="montoisd" [(ngModel)]="registro.montoisd" numero required />
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="porcentajeisd" class="f-outputlabel required">Porcentaje Cobro (%)</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <input class="!w-full" type="text" pInputText id="porcentajeisd" name="porcentajeisd" maxlength="5" [(ngModel)]="registro.porcentajeisd" numero required />
+                    </div>
+                </div>
+            </div>
+            <footer>
+                <acciones-dialogo [formAcciones]="formDialogoProv" [componente]="componentehijo"></acciones-dialogo>
+            </footer>
+        </div>
+    </form>
+</p-dialog>

@@ -1,0 +1,47 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-datacontent">
+        <div class="col-span-12">
+            <p-table [value]="lregistros" [scrollable]="true" scrollHeight="350px" dataKey="idreg">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Gestión de cobranza</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="false" [siguiente]="false"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="100" class="!text-left">Código</th>
+                        <th class="!text-left">Nombre Gestor</th>
+                        <th width="150" class="!text-left">Fecha gestión</th>
+                        <th width="150" class="!text-left">Fecha compromiso</th>
+                        <th width="150" class="!text-left">Tipo gestión</th>
+                        <th width="100" class="!text-right">Total deuda</th>
+                        <th width="100" class="!text-right">Días mora</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td width="100" class="!text-left"> {{ reg.pk.cgestion }}</td>
+                        <td class="!text-left">{{ reg.mdatos.npersonagestion }}</td>
+                        <td width="150" class="!text-left"> {{ integerToDate(reg.fecha) | date:"yyyy-MM-dd" }}</td>
+                        <td width="150" class="!text-left"> {{ integerToDate(reg.mdatos.fpromesa) | date:"yyyy-MM-dd" }}</td>
+                        <td width="150" class="!text-left"> {{ reg.mdatos.ntipogestion }}</td>
+                        <td width="100" class="!text-right">{{ reg.totaldeuda | number:'1.2-2' }}</td>
+                        <td width="100" class="!text-right">{{ reg.diasmora }}</td>
+                        <td width="100">
+                            <button type="button" class="w-full" pButton icon="pi pi-directions" (click)="informacionGestion(reg)" title="Información Gestión"></button>
+                        </td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>
+
+<p-dialog appendTo="body" header="Gestion Cobranza Detalles" [(visible)]="detalleGestion.mostrarDialogoGenerico" [modal]="true" [contentStyle]="{'width': '80vw'}">
+    <form #formDialogoDir="ngForm" autocomplete="off">
+        <div class="f-datacontent">
+            <div class="col-span-12">
+                <app-det-gestion></app-det-gestion>
+            </div>
+        </div>
+    </form>
+</p-dialog>

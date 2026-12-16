@@ -1,0 +1,33 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+	<form #formFiltros="ngForm" class="f-filtros border border-1">
+		<div class="grid grid-cols-12 gap-1 mb-2">
+			<div class="col-span-12 md:col-span-2">
+				<label for="fpkclote" class="f-outputlabel required">Lote</label>
+			</div>
+			<div class="col-span-12 md:col-span-6">
+				<p-select class="w-full" appendTo="body" id="fpkclote" name="fpkclote" [options]="llote" [(ngModel)]="filtroLote" required [filter]="true" filterBy="label"
+					(onChange)="consultar()"></p-select>
+			</div>
+		</div>
+	</form>
+
+	<div class="col-span-12">
+		<acciones-consulta [componente]="componentehijo" [anterior]="false" [siguiente]="false"></acciones-consulta>
+	</div>
+
+	<p-tabView>
+		<p-tabPanel header="Módulos" [selected]="true">
+			<app-lote-modulo></app-lote-modulo>
+		</p-tabPanel>
+		<p-tabPanel header="Tareas">
+			<app-tareas-modulo-lote></app-tareas-modulo-lote>
+		</p-tabPanel>
+		<p-tabPanel header="Permisos transacciones">
+			<app-transacciones-ejecucion></app-transacciones-ejecucion>
+		</p-tabPanel>
+	</p-tabView>
+</div>

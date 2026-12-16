@@ -1,0 +1,55 @@
+<div class="f-acciones-cabecera p-col-span-12">
+	<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+</div>
+
+<form #formFiltros="ngForm" class="f-filtros grid border border-1 ">
+	<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+		<div class="col-span-12 md:col-span-2">
+			<label for="fpkcpersona" class="f-outputlabel required">Persona</label>
+		</div>
+		<div class="col-span-2 md:col-span-1">
+			<input class="!w-full" name="fpkcpersona" type="text" pInputText [(ngModel)]="mcampos.cpersona" required [readOnly]="true" />
+		</div>
+		<div class="col-span-9 md:col-span-4">
+			<input class="!w-full" type="text" pInputText name="fnpersona" [(ngModel)]="mcampos.npersona" [readOnly]="true" />
+		</div>
+		<div class="col-span-1 md:col-span-3">
+			<button pButton type="button" name="lovpersonas" icon="pi pi-directions" class="p-button-rounded" autofoco (click)="mostrarLovPersonas()">
+			</button>
+		</div>
+		<app-lov-personas (eventoCliente)="fijarLovPersonasSelec($event)"></app-lov-personas>
+	</div>
+</form>
+
+<p-tabView [scrollable]="true">
+	<p-tabPanel header="Información general " [selected]="true">
+		<app-directivo-pernatural></app-directivo-pernatural>
+		<app-directivo-perdetalle></app-directivo-perdetalle>
+		<app-directivo-info></app-directivo-info>
+		<app-directivo-info-general [natural]="perNaturalInfoComponent" [detalle]="perDetalleInfoComponent" [directivo]="directivoInfoComponent"></app-directivo-info-general>
+	</p-tabPanel>
+	<p-tabPanel header="Direccion">
+		<app-directivo-direccion></app-directivo-direccion>
+	</p-tabPanel>
+	<p-tabPanel header="Detalle Financiero">
+		<app-directivo-detfinaciero></app-directivo-detfinaciero>
+	</p-tabPanel>
+	<p-tabPanel header="Inversion y Fondos Complementarios de Pensión o Cesantía">
+		<app-directivo-inversion-fondo></app-directivo-inversion-fondo>
+	</p-tabPanel>
+	<p-tabPanel header="Acciones y Participaciones">
+		<app-directivo-participacion></app-directivo-participacion>
+	</p-tabPanel>
+	<p-tabPanel header="Derechos">
+		<app-directivo-derecho></app-directivo-derecho>
+	</p-tabPanel>
+	<p-tabPanel header="Cuenta por Cobrar">
+		<app-directivo-cuentaxcobrar></app-directivo-cuentaxcobrar>
+	</p-tabPanel>
+	<p-tabPanel header="Vehiculo">
+		<app-directivo-vehiculo></app-directivo-vehiculo>
+	</p-tabPanel>
+	<p-tabPanel header="Bienes">
+		<app-directivo-bienes></app-directivo-bienes>
+	</p-tabPanel>
+</p-tabView>

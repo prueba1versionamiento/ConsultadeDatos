@@ -1,0 +1,155 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+    </div>
+
+    <div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12">
+            <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Forma de Pago</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="200" class="!text-left">Tipo de identificación</th>
+                        <th width="120" class="!text-left">Identificación</th>
+                        <th class="!text-left">Razón Social</th>
+                        <th width="150" class="!text-left">Email</th>
+                        <th width="120" class="!text-left">Celular</th>
+                        <th width="100"></th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td width="200" class="!text-left">{{reg.mdatos.ntipoidentificacion}}</td>
+                        <td width="120" class="!text-left">{{reg.identificacion}}</td>
+                        <td class="!text-left">{{reg.razonsocial}}</td>
+                        <td width="150" class="!text-left">{{reg.email}}</td>
+                        <td width="120" class="!text-left">{{reg.celular}}</td>
+                        <td width="100">
+                            <div class="f-table-actions">
+                                <acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="summary">
+                    <div class="f-acciones-footer" *ngIf="ins">
+                        <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+                    </div>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>
+
+
+<p-dialog appendTo="body" header="Cliente" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" [style]="{width: '700px'}">
+    <form #formDialogo="ngForm" autocomplete="off">
+        <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="tipoident" class="f-outputlabel required">Tipo de Identificación</label>
+                </div>
+                <div class="col-span-12 md:col-span-9">
+                    <p-select class="w-full" appendTo="body" name="tipoident" [options]="ltipoidentificacion" [(ngModel)]="registro.tipoidentificacdetalle" required
+                        (onChange)="registrarEtiqueta(registro, ltipoidentificacion, 'tipoidentificacdetalle', 'ntipoidentificacion')" [disabled]="!editable" [filter]="true"
+                        filterBy="label"></p-select>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="ident" class="f-outputlabel required">Identificación</label>
+                </div>
+                <div class="col-span-12 md:col-span-3">
+                    <input class="!w-full" type="text" pInputText name="ident" [(ngModel)]="registro.identificacion" required entero maxlength="15" [disabled]="!editable" />
+                </div>
+            </div>
+
+            <!-- <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="registro.tipoidentificacdetalle == 'C'">
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="pnombre" class="f-outputlabel required">Primer Nombre</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-3">
+                        <input class="!w-full" type="text" pInputText name="pnombre" [(ngModel)]="registro.primernombre" required mayusculas maxlength="20" [disabled]="!editable" />
+                    </div>
+
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="snombre" class="f-outputlabel required">Segundo Nombre</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-3">
+                        <input class="!w-full" type="text" pInputText name="snombre" [(ngModel)]="registro.segundonombre" required mayusculas maxlength="20" [disabled]="!editable" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="papellido" class="f-outputlabel required">Apellido Paterno</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-3">
+                        <input class="!w-full" type="text" pInputText name="papellido" [(ngModel)]="registro.apellidopaterno" required mayusculas maxlength="20" [disabled]="!editable" />
+                    </div>
+
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="sapellido" class="f-outputlabel required">Segundo Materno</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-3">
+                        <input class="!w-full" type="text" pInputText name="sapellido" [(ngModel)]="registro.apellidomaterno" required mayusculas maxlength="20" [disabled]="!editable" />
+                    </div>
+                </div>
+            </div> -->
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="razon" class="f-outputlabel required">Razón Social</label>
+                </div>
+                <div class="col-span-12 md:col-span-9">
+                    <input class="!w-full" type="text" pInputText name="razon" [(ngModel)]="registro.razonsocial" required mayusculas maxlength="100" [disabled]="!editable" />
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="email" class="f-outputlabel required">Email</label>
+                </div>
+                <div class="col-span-12 md:col-span-9">
+                    <input class="!w-full" type="text" pInputText name="email" [(ngModel)]="registro.email" required maxlength="80" [disabled]="!editable" />
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="celular" class="f-outputlabel">Celular</label>
+                </div>
+                <div class="col-span-12 md:col-span-3">
+                    <input class="!w-full" type="text" pInputText name="celular" [(ngModel)]="registro.celular" entero maxlength="20" [disabled]="!editable" />
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="telefono" class="f-outputlabel">Teléfono Convencional</label>
+                </div>
+                <div class="col-span-12 md:col-span-3">
+                    <input class="!w-full" type="text" pInputText name="telefono" [(ngModel)]="registro.telefono" entero maxlength="20" [disabled]="!editable" />
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="direccion" class="f-outputlabel required">Dirección</label>
+                </div>
+                <div class="col-span-12 md:col-span-9">
+                    <textarea variant="filled" class="!w-full" pTextarea name="direccion" [(ngModel)]="registro.direccion" required mayusculas maxlength="100" rows="4"
+                        [disabled]="!editable"></textarea>
+                </div>
+            </div>
+        </div>
+        <footer>
+            <acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo"></acciones-dialogo>
+        </footer>
+    </form>
+</p-dialog>

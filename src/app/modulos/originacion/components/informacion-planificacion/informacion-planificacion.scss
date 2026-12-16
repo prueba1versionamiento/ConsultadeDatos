@@ -1,0 +1,191 @@
+:host ::ng-deep .pi-trash::before,
+:host ::ng-deep .pi-undo::before {
+    font-weight: bold;
+    font-size: 2rem;
+}
+
+.custom-marker {
+    display: flex;
+    width: 1rem;
+    height: 1rem;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    border-radius: 50%;
+}
+
+.active-status {
+    color: white;
+    padding: 6px;
+    border-radius: 6px;
+}
+
+.chip-tab {
+    box-shadow: 0 0 5px -1px rgba(0, 0, 0, 0.6);
+    border-radius: 20px;
+    border: 1px solid rgb(52, 49, 49);
+    padding: .5em;
+}
+
+.text-bold {
+    font-weight: bold;
+}
+
+.grid {
+    margin: 0 !important;
+}
+
+.container {
+    position: relative;
+    display: grid;
+    grid-template-rows: 4fr 1fr;
+}
+
+.item-float-rigth {
+    position: absolute;
+    padding: 5px;
+    top: 0;
+    right: 0;
+}
+
+.item-float-left {
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.section-card {
+    padding: .5em;
+    font-weight: bold;
+    color: black;
+    border-radius: 6px 6px 0 0;
+    border: 1px solid rgb(22, 21, 21);
+    border-bottom: none;
+}
+
+.tactividad-card {
+    padding: 1em;
+    font-weight: bold;
+    color: rgb(238, 235, 235);
+    border-radius: 0px 0px 6px 6px;
+    border: 1px solid rgb(22, 21, 21);
+    border-top: none;
+}
+
+.card-item-detail {
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.card-item-detail span:first-of-type {
+    font-weight: bold;
+}
+
+.header-total {
+    padding: .5em;
+    font-size: 3.5rem;
+    font-weight: bold;
+    color: rgb(238, 235, 235);
+    background: linear-gradient(90deg, #0976b4 0%, #272768 100%);
+    border-radius: 6px 6px 0 0;
+    margin: 0 !important;
+}
+
+.header-item {
+    font-size: 2.25rem;
+}
+
+.section-card-sim {
+    padding: .5em;
+    font-size: 2rem;
+    font-weight: bold;
+    color: rgb(238, 235, 235);
+    background: linear-gradient(90deg, #2785bb 0%, #545496 100%);
+    border-radius: 6px 6px 6px 6px;
+}
+
+.section-card-white-sim {
+    flex-basis: 50%;
+    padding: .75em;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 6px 6px 6px 6px;
+}
+
+.section-card-green-sim {
+    padding: .5em;
+    font-size: 2rem;
+    font-weight: bold;
+    color: rgb(238, 235, 235);
+    background: linear-gradient(90deg, #0c864f 0%, #15966d 100%);
+    border-radius: 6px 6px 6px 6px;
+}
+
+.product-badge {
+    border-radius: 2px;
+    padding: .25em .5rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: .3px;
+}
+
+.resumen-productos {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.product-badge.status-instock {
+    background: #C8E6C9;
+    color: #256029;
+}
+
+.wrapper {
+    display: flex;
+    gap: 6px;
+    margin-bottom: .5em !important;
+    padding: 0 !important;
+    flex-wrap: nowrap;
+    width: 90%;
+}
+
+.wrapper-grid,
+.wrapper-grid-first {
+    display: grid;
+    gap: 6px;
+    width: 100%;
+}
+
+.wrapper-grid {
+    grid-template-rows: 1fr 1fr;
+}
+
+.btn-simulador {
+    background-color: transparent;
+    border: none;
+}
+
+.btn-simulador:hover {
+    border-radius: 50%;
+    background-color: rgb(182, 180, 180, .4);
+}
+
+.btn-trash {
+    background-color: transparent;
+    border: none;
+    color: rgb(171, 21, 21);
+}
+
+@media screen and (min-width: 1025px) {
+    .producto-imagen {
+        width: 100px !important;
+    }
+
+    .wrapper-grid {
+        grid-template-rows: none !important;
+        grid-template-columns: 1fr 1fr;
+    }
+}

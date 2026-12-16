@@ -1,0 +1,104 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 border border-1">
+		<div class="grid grid-cols-12 col-span-12 gap-1">
+			<div class="col-span-12 md:col-span-2">
+				<label for="fcpersona" class="f-outputlabel required">Persona</label>
+			</div>
+			<div class="col-span-12 md:col-span-2">
+				<input class="!w-full" name="fcpersona" type="text" pInputText [ngModel]="mfiltros.pk_cpersona" required [readOnly]="true" />
+			</div>
+			<div class="col-span-12 md:col-span-3">
+				<input class="!w-full" type="text" pInputText id="npersona" name="npersona" [(ngModel)]="mcampos.npersona" [readOnly]="true" />
+			</div>
+			<div class="col-span-12 md:col-span-3">
+				<button pButton type="button" id="lovpersona" name="lovpersona" (click)="mostrarLovPersona()" icon="pi pi-directions" class="p-button-rounded">
+				</button>
+			</div>
+			<app-lov-personas #lovpersona (eventoCliente)="fijarLovPersonaSelec($event)"></app-lov-personas>
+		</div>
+	</form>
+
+	<div class="col-span-12">
+		<p-table [value]="lregistros" [scrollable]="true" scrollHeight="350px" dataKey="idreg">
+			<ng-template pTemplate="caption">
+				<div class="text-lg font-bold">Vinculaciones familiares</div>
+				<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+			</ng-template>
+			<ng-template pTemplate="header">
+				<tr>
+					<th class="!text-left">Persona vinculada</th>
+					<th width="200" class="!text-left">Tipo vinculación</th>
+					<th width="100" class="!text-left">Acciones</th>
+				</tr>
+			</ng-template>
+			<ng-template pTemplate="body" let-reg>
+				<tr>
+					<td class="!text-left">{{reg.mdatos.npersonavinculada}}</td>
+					<td width="200" class="!text-left">{{reg.mdatos.ntipovinculacion}}</td>
+					<td width="100">
+						<div class="f-table-actions">
+							<acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+						</div>
+					</td>
+				</tr>
+			</ng-template>
+			<ng-template pTemplate="summary">
+				<div class="f-acciones-footer" *ngIf="ins">
+					<button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+				</div>
+			</ng-template>
+		</p-table>
+	</div>
+</div>
+
+
+
+<p-dialog appendTo="body" header="Vinculación familiar" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" [contentStyle]="{'overflow':'visible'}">
+	<form #formDialogoProv="ngForm" autocomplete="off">
+		<div class="f-dialogo" style="max-width: 750px">
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1  w-full">
+				@for(item of msgs; track item.id){
+				<div class="col-span-12 w-full mb-4">
+					<p-message [severity]="item.severity" [text]="item.summary" closable class="w-full mb-2"></p-message>
+				</div>
+				}
+			</div>
+			<div class="f-datacontent grid grid-cols-12 gap-1">
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="cpersonavinculada" class="f-outputlabel required">Persona vinculada</label>
+					</div>
+					<div class="col-span-12 md:col-span-2">
+						<input class="!w-full" id="cpersonavinculada" name="cpersonavinculada" type="text" pInputText [ngModel]="registro.pk.cpersonavinculada" required [readOnly]="true" />
+					</div>
+					<div class="col-span-12 md:col-span-6">
+						<input class="!w-full" type="text" pInputText id="npersonavinculada" name="npersonavinculada" [(ngModel)]="registro.mdatos.npersonavinculada" [readOnly]="true" />
+					</div>
+					<div class="col-span-12 md:col-span-1">
+						<button pButton type="button" id="lovpersonavinculada" name="lovpersonavinculada" (click)="mostrarLovPersonaVinculada()" icon="pi pi-directions" class="p-button-rounded">
+						</button>
+					</div>
+					<app-lov-personas #lovpersonavinculada (eventoCliente)="fijarLovPersonaVinculadaSelec($event)"></app-lov-personas>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="ctipovinculacion" class="f-outputlabel required">Tipo de vinculación</label>
+					</div>
+					<div class="col-span-12 md:col-span-4">
+						<p-select class="w-full" appendTo="body" id="ctipovinculacion" name="ctipovinculacion" [options]="ltipovinculacion" (onChange)="cambiarTipoVinculacion($event)"
+							[(ngModel)]="registro.ctipovinculacion" required [disabled]="!editable" [filter]="true" filterBy="label"></p-select>
+					</div>
+				</div>
+			</div>
+			<footer>
+				<acciones-dialogo [formAcciones]="formDialogoProv" [componente]="componentehijo"></acciones-dialogo>
+			</footer>
+		</div>
+	</form>
+</p-dialog>

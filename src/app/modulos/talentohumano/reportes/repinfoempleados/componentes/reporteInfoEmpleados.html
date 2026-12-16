@@ -1,0 +1,581 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+    </div>
+
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+
+    </form>
+
+    <div class="f-datacontent grid grid-cols-12 col-span-12 gap-2">
+        <div class="col-span-6 md:col-span-4">
+            <p-fieldset legend="Datos Personales">
+                <form #formDat="ngForm">
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-4">
+                            <label for="fcontabiliza" class="f-outputlabel-normal-center">Fecha corte</label>
+                        </div>
+
+                        <div class="col-span-4 text-center">
+                            <p-datepicker name="fcorte" [(ngModel)]="mcampos.ffinmov" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-5+':'+anioactual"
+                                [dateFormat]="formatofecha" showButtonBar="true" required>
+                            </p-datepicker>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="csucursal" class="f-outputlabel">Sucursal</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <p-select class="w-full" appendTo="body" name="csucursal" [options]="lsucursales" [(ngModel)]="mcampos.csucursal" [filter]="true" filterBy="label" appendTo="body">
+                            </p-select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="idfunc" class="f-outputlabel">Identificacion Funcionario</label>
+                        </div>
+
+                        <div class="col-span-12 md:col-span-4">
+                            <input class="!w-full" type="text" pInputText name="idfunc" id="idfunc" [(ngModel)]="mcampos.idfunc" entero maxlength="10">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-10 md:col-span-4">
+                            <label for="estado" class="f-outputlabel">Estado:</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+
+                            <div class="flex">
+                                <div class="mx-1">
+                                    <p-radiobutton size="large" name="estado" value="1" [(ngModel)]="estadoVinculacion"></p-radiobutton>
+                                    <label [for]="'1'" class="ml-2">Activos</label>
+                                </div>
+                                <div class="mx-1">
+                                    <p-radiobutton size="large" name="estado" value="0" [(ngModel)]="estadoVinculacion"></p-radiobutton>
+                                    <label [for]="'0'" class="ml-2">Inactivos</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-span-12"></div>
+
+                    <div class="col-span-12 text-center">
+                        <app-jasper #reporte [componente]="componentehijo" [formulario]="formDat" metododescargar="descargarReporte"> </app-jasper>
+                    </div>
+                </form>
+            </p-fieldset>
+        </div>
+
+
+        <div class="col-span-6 md:col-span-4">
+            <p-fieldset legend="Informacion Academica">
+                <form #formAcad="ngForm">
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-4">
+                            <label for="fcontabilizaacad" class="f-outputlabel-normal-center">Fecha corte</label>
+                        </div>
+
+                        <div class="col-span-4 text-center">
+                            <p-datepicker name="finiacad" [(ngModel)]="mcampos.finiacad" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-5+':'+anioactual"
+                                [dateFormat]="formatofecha" showButtonBar="true" required>
+                            </p-datepicker>
+                        </div>
+
+                    </div>
+
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="csucursalacad" class="f-outputlabel">Sucursal</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <p-select class="w-full" appendTo="body" name="csucursalacad" [options]="lsucursales" [(ngModel)]="mcampos.csucursalacad" [filter]="true" filterBy="label" appendTo="body">
+                            </p-select>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="idfunacad" class="f-outputlabel">Identificacion Funcionario</label>
+                        </div>
+
+                        <div class="col-span-12 md:col-span-4">
+                            <input class="!w-full" type="text" pInputText name="idfunacad" id="idfuncacad" [(ngModel)]="mcampos.idfunacad" entero maxlength="10">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-10 md:col-span-4">
+                            <label for="estadoacad" class="f-outputlabel">Estado:</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <div class="flex">
+                                <div class="mx-1">
+                                    <p-radiobutton size="large" name="estadoacad" value="1" [(ngModel)]="estadoVinculaciona"></p-radiobutton>
+                                    <label [for]="'1'" class="ml-2">Activos</label>
+                                </div>
+                                <div class="mx-1">
+                                    <p-radiobutton size="large" name="estadoacad" value="0" [(ngModel)]="estadoVinculaciona"></p-radiobutton>
+                                    <label [for]="'0'" class="ml-2">Inactivos</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-span-12"></div>
+
+                    <div class="col-span-12 text-center">
+                        <app-jasper #reporteacad [componente]="componentehijo" [formulario]="formAcad" metododescargar="descargarReporteAcademico"> </app-jasper>
+                    </div>
+                </form>
+            </p-fieldset>
+        </div>
+
+        <div class="col-span-6 md:col-span-4">
+            <p-fieldset legend="Experiencia Laboral">
+                <form #formExpl="ngForm">
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-4">
+                            <label for="fcontabilizaexpl" class="f-outputlabel-normal-center">Fecha corte</label>
+                        </div>
+
+                        <div class="col-span-4 text-center">
+                            <p-datepicker name="finiexpl" [(ngModel)]="mcampos.finiexpl" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-5+':'+anioactual"
+                                [dateFormat]="formatofecha" showButtonBar="true" required>
+                            </p-datepicker>
+                        </div>
+
+                    </div>
+
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="csucursalexpl" class="f-outputlabel">Sucursal</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <p-select class="w-full" appendTo="body" name="csucursalexpl" [options]="lsucursales" [(ngModel)]="mcampos.csucursalexpl" [filter]="true" filterBy="label" appendTo="body">
+                            </p-select>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="idfuncexpl" class="f-outputlabel">Identificacion Funcionario</label>
+                        </div>
+
+                        <div class="col-span-12 md:col-span-4">
+                            <input class="!w-full" type="text" pInputText name="idfuncexpl" id="idfuncexpl" [(ngModel)]="mcampos.idfuncexpl" entero maxlength="10">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-10 md:col-span-4">
+                            <label for="estadoexpl" class="f-outputlabel">Estado:</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+
+                            <div class="flex">
+                                <div class="mx-1">
+                                    <p-radiobutton size="large" name="estadoexpl" value="1" [(ngModel)]="estadoVinculacione"></p-radiobutton>
+                                    <label [for]="'1'" class="ml-2">Activos</label>
+                                </div>
+                                <div class="mx-1">
+                                    <p-radiobutton size="large" name="estadoexpl" value="0" [(ngModel)]="estadoVinculacione"></p-radiobutton>
+                                    <label [for]="'0'" class="ml-2">Inactivos</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-span-12"></div>
+
+                    <div class="col-span-12 text-center">
+                        <app-jasper #reporteexpl [componente]="componentehijo" [formulario]="formExpl" metododescargar="descargarReporteExperiencial"> </app-jasper>
+                    </div>
+                </form>
+            </p-fieldset>
+        </div>
+
+        <div class="col-span-6 md:col-span-4">
+            <p-fieldset legend="Referencias">
+                <form #formRef="ngForm">
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-4">
+                            <label for="fcontabilizaref" class="f-outputlabel-normal-center">Fecha corte</label>
+                        </div>
+
+                        <div class="col-span-4 text-center">
+                            <p-datepicker name="finiref" [(ngModel)]="mcampos.finiref" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-5+':'+anioactual"
+                                [dateFormat]="formatofecha" showButtonBar="true" required>
+                            </p-datepicker>
+                        </div>
+
+                    </div>
+
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="csucursalref" class="f-outputlabel">Sucursal</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <p-select class="w-full" appendTo="body" name="csucursalref" [options]="lsucursales" [(ngModel)]="mcampos.csucursalref" [filter]="true" filterBy="label" appendTo="body">
+                            </p-select>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="idfuncref" class="f-outputlabel">Identificacion Funcionario</label>
+                        </div>
+
+                        <div class="col-span-12 md:col-span-4">
+                            <input class="!w-full" type="text" pInputText name="idfuncref" id="idfuncref" [(ngModel)]="mcampos.idfuncref" entero maxlength="10">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-10 md:col-span-4">
+                            <label for="estadoref" class="f-outputlabel">Estado:</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <div class="flex">
+                                <div class="mx-1">
+                                    <p-radiobutton size="large" name="estadoref" value="1" [(ngModel)]="estadoVinculacionr"></p-radiobutton>
+                                    <label [for]="'1'" class="ml-2">Activos</label>
+                                </div>
+                                <div class="mx-1">
+                                    <p-radiobutton size="large" name="estadoref" value="0" [(ngModel)]="estadoVinculacionr"></p-radiobutton>
+                                    <label [for]="'0'" class="ml-2">Inactivos</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-span-12"></div>
+
+                    <div class="col-span-12 text-center">
+                        <app-jasper #reporteref [componente]="componentehijo" [formulario]="formRef" metododescargar="descargarReporteReferencias"> </app-jasper>
+                    </div>
+                </form>
+            </p-fieldset>
+        </div>
+
+
+        <div class="col-span-6 md:col-span-4">
+            <p-fieldset legend="Cargos Empleados">
+                <form #formcar="ngForm">
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-4">
+                            <label for="fcontabilizac" class="f-outputlabel-normal-center">Fecha corte</label>
+                        </div>
+
+                        <div class="col-span-4 text-center">
+                            <p-datepicker name="finicar" [(ngModel)]="mcampos.finicar" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-5+':'+anioactual"
+                                [dateFormat]="formatofecha" showButtonBar="true" required>
+                            </p-datepicker>
+                        </div>
+
+                    </div>
+
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="csucursalcar" class="f-outputlabel">Sucursal</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <p-select class="w-full" appendTo="body" name="csucursalcar" [options]="lsucursales" [(ngModel)]="mcampos.csucursalcar" [filter]="true" filterBy="label" appendTo="body">
+                            </p-select>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="idfunccar" class="f-outputlabel">Identificacion Funcionario</label>
+                        </div>
+
+                        <div class="col-span-12 md:col-span-4">
+                            <input class="!w-full" type="text" pInputText name="idfunccar" id="idfunccarg" [(ngModel)]="mcampos.idfunccar" entero maxlength="10">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-10 md:col-span-4">
+                            <label for="estadocar" class="f-outputlabel">Estado:</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <div class="flex">
+                                <div class="mx-1">
+                                    <p-radiobutton size="large" name="estadocar" value="1" [(ngModel)]="estadoVinculacionc"></p-radiobutton>
+                                    <label [for]="'1'" class="ml-2">Activos</label>
+                                </div>
+                                <div class="mx-1">
+                                    <p-radiobutton size="large" name="estadocar" value="0" [(ngModel)]="estadoVinculacionc"></p-radiobutton>
+                                    <label [for]="'0'" class="ml-2">Inactivos</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-span-12"></div>
+
+                    <div class="col-span-12 text-center">
+                        <app-jasper #reportecar [componente]="componentehijo" [formulario]="formcar" metododescargar="descargarReporteCargos"> </app-jasper>
+                    </div>
+                </form>
+            </p-fieldset>
+        </div>
+
+        <div class="col-span-6 md:col-span-4">
+            <p-fieldset legend="Contratos Empleado">
+                <form #formCon="ngForm">
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-4">
+                            <label for="fcontabilizacon" class="f-outputlabel-normal-center">Fecha corte</label>
+                        </div>
+
+                        <div class="col-span-4 text-center">
+                            <p-datepicker name="finicon" [(ngModel)]="mcampos.finicon" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-5+':'+anioactual"
+                                [dateFormat]="formatofecha" showButtonBar="true" required>
+                            </p-datepicker>
+                        </div>
+
+                    </div>
+
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="csucursalcon" class="f-outputlabel">Sucursal</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <p-select class="w-full" appendTo="body" name="csucursalcon" [options]="lsucursales" [(ngModel)]="mcampos.csucursalcon" [filter]="true" filterBy="label" appendTo="body">
+                            </p-select>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="idfunccon" class="f-outputlabel">Identificacion Funcionario</label>
+                        </div>
+
+                        <div class="col-span-12 md:col-span-4">
+                            <input class="!w-full" type="text" pInputText name="idfunccon" id="idfunccon" [(ngModel)]="mcampos.idfunccon" entero maxlength="10">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-10 md:col-span-4">
+                            <label for="estadocon" class="f-outputlabel">Estado:</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <div class="flex">
+                                <div class="mx-1">
+
+                                    <p-radiobutton size="large" name="estadocon" value="1" [(ngModel)]="estadoVinculacionco"></p-radiobutton>
+                                    <label [for]="'1'" class="ml-2">Activos</label>
+                                </div>
+                                <div class="mx-1">
+                                    <p-radiobutton size="large" name="estadocon" value="0" [(ngModel)]="estadoVinculacionco"></p-radiobutton>
+                                    <label [for]="'0'" class="ml-2">Inactivos</label>
+                                </div>
+                            </div>
+
+
+
+                        </div>
+                    </div>
+
+                    <div class="col-span-12"></div>
+
+                    <div class="col-span-12 text-center">
+                        <app-jasper #reportecon [componente]="componentehijo" [formulario]="formCon" metododescargar="descargarReporteContratos"> </app-jasper>
+                    </div>
+                </form>
+            </p-fieldset>
+        </div>
+
+        <div class="col-span-6 md:col-span-4">
+            <p-fieldset legend="Capacitaciones">
+                <form #formCap="ngForm">
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-4">
+                            <label for="fcontabilizarcap" class="f-outputlabel-normal-center">Fecha corte</label>
+                        </div>
+
+                        <div class="col-span-4 text-center">
+                            <p-datepicker name="finicap" [(ngModel)]="mcampos.finicap" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-5+':'+anioactual"
+                                [dateFormat]="formatofecha" showButtonBar="true" required>
+                            </p-datepicker>
+                        </div>
+
+                    </div>
+
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="csucursalcap" class="f-outputlabel">Sucursal</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <p-select class="w-full" appendTo="body" name="csucursalcap" [options]="lsucursales" [(ngModel)]="mcampos.csucursalcap" [filter]="true" filterBy="label" appendTo="body">
+                            </p-select>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="idfunccap" class="f-outputlabel">Identificacion Funcionario</label>
+                        </div>
+
+                        <div class="col-span-12 md:col-span-4">
+                            <input class="!w-full" type="text" pInputText name="idfunccap" id="idfunccap" [(ngModel)]="mcampos.idfunccap" entero maxlength="10">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-10 md:col-span-4">
+                            <label for="estadocap" class="f-outputlabel">Estado:</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <div class="flex">
+                                <div class="mx-1">
+                                    <p-radiobutton size="large" name="estadocap" value="1" [(ngModel)]="estadoVinculacionca"></p-radiobutton>
+                                    <label [for]="'1'" class="ml-2">Activos</label>
+                                </div>
+                                <div class="mx-1">
+                                    <p-radiobutton size="large" name="estadocap" value="0" [(ngModel)]="estadoVinculacionca"></p-radiobutton>
+                                    <label [for]="'0'" class="ml-2">Inactivos</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-span-12"></div>
+
+                    <div class="col-span-12 text-center">
+                        <app-jasper #reportecap [componente]="componentehijo" [formulario]="formCap" metododescargar="descargarReporteCapacitaciones"> </app-jasper>
+                    </div>
+                </form>
+            </p-fieldset>
+        </div>
+
+        <div class="col-span-6 md:col-span-4">
+            <p-fieldset legend="Vacaciones Empleados">
+                <form #formvac="ngForm">
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-4">
+                            <label for="fcontabilizavac" class="f-outputlabel-normal-center">Fecha corte</label>
+                        </div>
+
+                        <div class="col-span-4 text-center">
+                            <p-datepicker name="finivac" [(ngModel)]="mcampos.finivac" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-5+':'+anioactual"
+                                [dateFormat]="formatofecha" showButtonBar="true" required>
+                            </p-datepicker>
+                        </div>
+
+                    </div>
+
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="csucursalvac" class="f-outputlabel">Sucursal</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <p-select class="w-full" appendTo="body" name="csucursalvac" [options]="lsucursales" [(ngModel)]="mcampos.csucursalvac" [filter]="true" filterBy="label" appendTo="body">
+                            </p-select>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="idfuncvac" class="f-outputlabel">Identificacion Funcionario</label>
+                        </div>
+
+                        <div class="col-span-12 md:col-span-4">
+                            <input class="!w-full" type="text" pInputText name="idfuncvac" id="idfunccarg" [(ngModel)]="mcampos.idfuncvac" entero maxlength="10">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-10 md:col-span-4">
+                            <label for="estadovac" class="f-outputlabel">Estado:</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <div class="flex">
+                                <div class="mx-1">
+                                    <p-radiobutton size="large" name="estadovac" value="1" [(ngModel)]="estadoVinculacionva"></p-radiobutton>
+                                    <label [for]="'1'" class="ml-2">Activos</label>
+                                </div>
+                                <div class="mx-1">
+                                    <p-radiobutton size="large" name="estadovac" value="0" [(ngModel)]="estadoVinculacionva"></p-radiobutton>
+                                    <label [for]="'0'" class="ml-2">Inactivos</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-span-12"></div>
+
+                    <div class="col-span-12 text-center">
+                        <app-jasper #reportevac [componente]="componentehijo" [formulario]="formvac" metododescargar="descargarReporteVacaciones"> </app-jasper>
+                    </div>
+                </form>
+            </p-fieldset>
+        </div>
+
+        <div class="col-span-6 md:col-span-4">
+            <p-fieldset legend="Multas y Sanciones Empleado">
+                <form #formSan="ngForm">
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-4">
+                            <label for="fcontabilizasan" class="f-outputlabel-normal-center">Fecha corte</label>
+                        </div>
+
+                        <div class="col-span-4 text-center">
+                            <p-datepicker name="finisan" [(ngModel)]="mcampos.finisan" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-5+':'+anioactual"
+                                [dateFormat]="formatofecha" showButtonBar="true" required>
+                            </p-datepicker>
+                        </div>
+
+                    </div>
+
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="csucursalsan" class="f-outputlabel">Sucursal</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <p-select class="w-full" appendTo="body" name="csucursalsan" [options]="lsucursales" [(ngModel)]="mcampos.csucursalsan" [filter]="true" filterBy="label" appendTo="body">
+                            </p-select>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="idfuncsan" class="f-outputlabel">Identificacion Funcionario</label>
+                        </div>
+
+                        <div class="col-span-12 md:col-span-4">
+                            <input class="!w-full" type="text" pInputText name="idfuncsan" id="idfunccon" [(ngModel)]="mcampos.idfuncsan" entero maxlength="10">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-10 md:col-span-4">
+                            <label for="estadosan" class="f-outputlabel">Estado:</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <div class="flex">
+                                <div class="mx-1">
+                                    <p-radiobutton size="large" name="estadosan" value="1" [(ngModel)]="estadoVinculacionsa"></p-radiobutton>
+                                    <label [for]="'1'" class="ml-2">Activos</label>
+                                </div>
+                                <div class="mx-1">
+                                    <p-radiobutton size="large" name="estadosan" value="0" [(ngModel)]="estadoVinculacionsa"></p-radiobutton>
+                                    <label [for]="'0'" class="ml-2">Inactivos</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-span-12"></div>
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-10 md:col-span-4">
+                            <label for="reportesan" class="f-outputlabel">Sanciones:</label>
+                        </div>
+                        <div class="col-span-12 text-center">
+                            <app-jasper #reportesan [componente]="componentehijo" [formulario]="formSan" metododescargar="descargarReporteSanciones"> </app-jasper>
+                        </div>
+                    </div>
+                    <div class="col-span-12"></div>
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-10 md:col-span-4">
+                            <label for="reportemul" class="f-outputlabel">Multas:</label>
+                        </div>
+                        <div class="col-span-12 text-center">
+                            <app-jasper #reportemul [componente]="componentehijo" [formulario]="formSan" metododescargar="descargarReporteMultas"> </app-jasper>
+                        </div>
+                    </div>
+
+                </form>
+            </p-fieldset>
+        </div>
+
+    </div>
+</div>

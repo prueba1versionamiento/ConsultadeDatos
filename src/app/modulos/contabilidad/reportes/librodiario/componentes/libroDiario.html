@@ -1,0 +1,144 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+	</div>
+
+
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-1 md:col-span-1 "></div>
+
+			<div class="grid grid-cols-12 col-span-10 gap-1">
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-1"></div>
+					<div class="col-span-12 md:col-span-5">
+						<label for="sucursal" class="f-outputlabel-left">DESDE</label>
+					</div>
+					<div class="col-span-12 md:col-span-5">
+						<label for="sucursal" class="f-outputlabel-left">HASTA</label>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-1">
+						<label for="sucinicio" class="f-outputlabel required">Sucursal</label>
+					</div>
+					<div class="col-span-12 md:col-span-1">
+						<input class="!w-full" type="text" pInputText id="sini" name="sini" [(ngModel)]="mcampos.sucinicio" [disabled]="true" />
+					</div>
+					<div class="col-span-12 md:col-span-4">
+						<p-select class="w-full" appendTo="body" id="sucinicio" name="sucinicio" [options]="lsucursales" [(ngModel)]="mcampos.sucinicio" required [disabled]="todasLasSucursales"
+							[filter]="true" filterBy="label" (onChange)="fijarListaAgencias($event.value)"></p-select>
+					</div>
+					<div class="col-span-12 md:col-span-1">
+						<input class="!w-full" type="text" pInputText id="sfin" name="sfin" [(ngModel)]="mcampos.sucfin" [disabled]="true" />
+					</div>
+					<div class="col-span-12 md:col-span-4">
+						<p-select class="w-full" appendTo="body" id="sucfin" name="sucfin" [options]="lsucursales" [(ngModel)]="mcampos.sucfin" required [disabled]="todasLasSucursales" [filter]="true"
+							filterBy="label" (onChange)="fijarListaAgencias($event.value)"></p-select>
+					</div>
+					<div class="col-span-12 md:col-span-1 flex items-center gap-2">
+						<p-checkbox size="large" name="allsuc" [(ngModel)]="todasLasSucursales" [binary]="true" (onChange)="actualizarTodasSucursales()"></p-checkbox>
+						<label for="todosestados" class="text-base"> Todos</label>
+					</div>
+
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="isMismaSucursal()">
+					<div class="col-span-12 md:col-span-1">
+						<label for="ageinicio" class="f-outputlabel required">Agencia</label>
+					</div>
+					<div class="col-span-12 md:col-span-1">
+						<input class="!w-full" type="text" pInputText id="aini" name="aini" [(ngModel)]="mcampos.ageinicio" [disabled]="true" />
+					</div>
+					<div class="col-span-12 md:col-span-4">
+						<p-select class="w-full" appendTo="body" id="ageinicio" name="ageinicio" [options]="lagencias" [(ngModel)]="mcampos.ageinicio" required [filter]="true"
+							filterBy="label"></p-select>
+					</div>
+					<div class="col-span-12 md:col-span-1">
+						<input class="!w-full" type="text" pInputText id="afin" name="afin" [(ngModel)]="mcampos.agefin" [disabled]="true" />
+					</div>
+					<div class="col-span-12 md:col-span-4">
+						<p-select class="w-full" appendTo="body" id="agefin" name="agefin" [options]="lagencias" [(ngModel)]="mcampos.agefin" required [filter]="true" filterBy="label"></p-select>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-1">
+						<label for="cuentainicio" class="f-outputlabel required">Cuenta</label>
+					</div>
+					<div class="col-span-12 md:col-span-1">
+						<input class="!w-full" type="text" pInputText id="ctaini" name="ctaini" [(ngModel)]="mcampos.cuentainicio" [disabled]="true" />
+					</div>
+					<div class="col-span-1 md:col-span-4">
+						<button pButton type="button" name="lovcuentasContables" [disabled]="todasLasCuentas" (click)="mostrarlovcuentasContablesIni()" icon="pi pi-directions"
+							class="p-button-rounded"></button>
+					</div>
+					<app-lov-cuentas-contables (eventoCuentaContable)=fijarLovCuentasContableSelec($event)></app-lov-cuentas-contables>
+					<div class="col-span-12 md:col-span-1">
+						<input class="!w-full" type="text" pInputText id="ctafin" name="ctafin" [(ngModel)]="mcampos.cuentafin" [disabled]="true" />
+					</div>
+					<div class="col-span-1 md:col-span-3">
+						<button pButton type="button" name="lovcuentasContables" [disabled]="todasLasCuentas" (click)="mostrarlovcuentasContablesFin()" icon="pi pi-directions"
+							class="p-button-rounded"></button>
+					</div>
+
+					<div class="col-span-12 md:col-span-1 flex items-center gap-2">
+						<p-checkbox size="large" name="allcuenta" [(ngModel)]="todasLasCuentas" [binary]="true" (onChange)="actualizarTodasCuentas()"></p-checkbox>
+						<label for="todosestados" class="text-base"> Todos</label>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-1">
+						<label for="fdesde" class="f-outputlabel required">Fecha</label>
+					</div>
+					<div class="col-span-1 md:col-span-2">
+						<p-datepicker id="fdesde" name="fdesde" [(ngModel)]="mcampos.fdesde" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+							[yearRange]="anioactual-100+':'+anioactual" [dateFormat]="formatofecha" required></p-datepicker>
+					</div>
+					<div class="col-span-1 md:col-span-3"> </div>
+					<div class="col-span-1 md:col-span-2">
+						<p-datepicker id="fhasta" name="fhasta" [(ngModel)]="mcampos.fhasta" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+							[yearRange]="anioactual-100+':'+anioactual" [dateFormat]="formatofecha" required [minDate]="mcampos.fdesde"></p-datepicker>
+					</div>
+					<div class="col-span-1 md:col-span-3"> </div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-2">
+						<label for="tipocomprobante" class="f-outputlabel">Tipo de comprobante</label>
+					</div>
+					<div class="col-span-1 md:col-span-3">
+						<p-select class="w-full" appendTo="body" id="tipocomprobante" name="tipocomprobante" [options]="ltipocomprobante" [(ngModel)]="mcampos.tipocomprobante" [filter]="true"
+							filterBy="label"></p-select>
+					</div>
+					<div class="col-span-12 md:col-span-1"></div>
+					<div class="col-span-12 md:col-span-1">
+						<label for="fcmodulo" class="f-outputlabel">Módulo</label>
+					</div>
+					<div class="col-span-1 md:col-span-2">
+						<p-select class="w-full" appendTo="body" name="fcmodulo" [options]="lmodulos" [(ngModel)]="mcampos.cmodulo" [disabled]="grabo" [filter]="true" filterBy="label"></p-select>
+					</div>
+					<div class="col-span-1 md:col-span-3"> </div>
+				</div>
+
+			</div>
+		</div>
+
+
+
+	</form>
+	<div class="col-span-12 flex justify-center my-3">
+		<div class="w-full md:w-1/2">
+			<div class="flex justify-center">
+				<div class="col-span-2">
+					<label class="f-outputlabel">Descargar reporte</label>
+				</div>
+				<div class="col-span-10">
+					<app-jasper [componente]="componentehijo" [formulario]="formFiltros" clasealineacion="!text-center"></app-jasper>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

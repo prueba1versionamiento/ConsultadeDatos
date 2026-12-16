@@ -1,0 +1,103 @@
+.grid {
+    margin: 0 !important;
+}
+
+.date-text {
+    font-size: 2rem;
+    color: #505f5f;
+}
+
+.name-text {
+    font-size: 1.5rem;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.text-bold {
+    font-weight: bold;
+}
+
+.section-card {
+    padding: .5em;
+    font-weight: bold;
+    color: black;
+    border-radius: 6px 6px 0 0;
+    border: 1px solid rgb(22, 21, 21);
+    border-bottom: none;
+    min-height: 40px;
+}
+
+.tactividad-card {
+    padding: 1em;
+    font-weight: bold;
+    color: rgb(238, 235, 235);
+    border-radius: 0px 0px 6px 6px;
+    border: 1px solid rgb(22, 21, 21);
+    border-top: none;
+}
+
+.container {
+    position: relative;
+}
+
+.item-float-rigth {
+    position: absolute;
+    padding: 5px;
+    top: 0;
+    right: 0;
+}
+
+.status {
+    display: inline-block;
+    position: relative;
+    width: 10px;
+    height: 10px;
+    background-color: red;
+    border-radius: 50%;
+    margin: 6px;
+}
+
+.status::before {
+    content: '';
+    position: absolute;
+    left: -5px;
+    top: -5px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    animation: pulse 2s infinite ease-in;
+}
+
+.status.fallido,
+.status.fallido::before {
+    background-color: #FF4242;
+}
+
+.obs-text {
+    text-align: start;
+    padding: .5em;
+}
+
+@media screen and (max-width: 426px) {
+    .date-text {
+        font-size: 1.5rem;
+    }
+
+    .name-text {
+        font-size: 1rem;
+    }
+}
+
+.card-item-detail {
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.card-item-detail span:first-of-type {
+    font-weight: bold;
+}

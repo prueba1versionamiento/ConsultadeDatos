@@ -1,0 +1,335 @@
+<div class="f-contenedor-transaccion">
+
+    <div class="flex">
+        <div class="flex-1">
+            <p-card class="w-full">
+                <ng-template pTemplate="body">
+                    <div class="container-card">
+                        <div class="flex flex-1 justify-center">
+                            <div class="text-lg font-bold">
+                                Balance General
+                            </div>
+                        </div>
+                        <div class="z-savings-account-border"></div>
+                        <p-dataView #dv [value]="lBalance" styleClass="p-0">
+                            <ng-template #list let-reg>
+                                <div class="grid grid-nogutter">
+                                    <div class="col-span-12" *ngFor="let item of reg">
+                                        <div class="flex flex-col sm:flex-row sm:items-center p-1 gap-3 border-b-2 border-gray-400">
+                                            <div class="flex flex-row justify-between md:items-center flex-1 gap-4">
+                                                <div class="flex flex-row justify-between w-full gap-2">
+                                                    <div>
+                                                        <span class="font-medium text-base">{{ item.label }}</span>
+                                                    </div>
+                                                    @if(item.totalCabecera){
+                                                    <div class="font-medium text-base text-right">
+                                                        <span>$ {{item.valor | number: '1.2-2'}}</span>
+                                                    </div>
+                                                    }
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-span-12" *ngFor="let itemDatos of item.datos; let first = first" class="col-span-12">
+                                            <div class="flex flex-col sm:flex-row sm:items-center gap-3 border-b-2 border-gray-400">
+                                                <div class="flex flex-col md:flex-row justify-between md:items-center flex-1 gap-4">
+                                                    <div class="flex w-full">
+                                                        @if (!estaVacio(itemDatos.subgrupo) && itemDatos.subgrupo.length > 0) {
+                                                        <div class="flex-1 ml-2">
+                                                            <span class="font-medium text-base">{{ itemDatos.label }}</span>
+                                                        </div>
+                                                        <div class="flex-1 text-right">
+                                                            <span class="font-medium text-base">$ {{itemDatos.valor | number: '1.2-2'}}</span>
+                                                        </div>
+                                                        } @else {
+                                                        <div class="flex-1 ml-2">
+                                                            <span>{{ itemDatos.label }}</span>
+                                                        </div>
+                                                        <p-divider layout="vertical" styleClass="p-0" />
+                                                        <div class="flex-1 text-right">
+                                                            <span>$ {{itemDatos.valor | number: '1.2-2'}}</span>
+                                                        </div>
+                                                        }
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-span-12" *ngFor="let subgrupo of itemDatos.subgrupo; let first = first" class="col-span-12">
+                                                <div class="flex flex-col sm:flex-row sm:items-center gap-3 border-b-2 border-gray-400">
+                                                    <div class="flex flex-col md:flex-row justify-between md:items-center flex-1 gap-4">
+                                                        <div class="flex w-full">
+                                                            <div class="flex-1 ml-5">
+                                                                <span>{{ subgrupo.label }}</span>
+                                                            </div>
+                                                            <p-divider layout="vertical" styleClass="p-0" />
+                                                            <div class="flex-1 text-right">
+                                                                <span>$ {{subgrupo.valor | number: '1.2-2'}}</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </ng-template>
+                        </p-dataView>
+                    </div>
+
+                </ng-template>
+            </p-card>
+        </div>
+
+        <p-divider layout="vertical" />
+
+        <div class="flex-1">
+            <p-card class="w-full">
+                <ng-template pTemplate="body">
+                    <div class="container-card">
+                        <div class="flex flex-1 justify-center">
+                            <div class="text-lg font-bold">
+                                Flujo ideal
+                            </div>
+                        </div>
+                        <div class="z-savings-account-border"></div>
+                        <p-dataView #dv1 [value]="lflujoideal" styleClass="p-0">
+                            <ng-template #list let-reg>
+                                <div class="grid grid-nogutter">
+                                    <div class="col-span-12" *ngFor="let item of reg" class="col-span-12">
+                                        <div class="flex flex-col sm:flex-row sm:items-center p-1 gap-3 border-b-2 border-gray-400">
+                                            <div class="flex flex-row justify-between md:items-center flex-1 gap-4">
+                                                <div class="flex flex-row justify-between w-full gap-2">
+                                                    <div>
+                                                        <span class="font-medium text-base">{{ item.label }}</span>
+                                                    </div>
+                                                    @if(item.totalCabecera){
+                                                    <div class="font-medium text-base text-right">
+                                                        <span>$ {{item.valor | number: '1.2-2'}}</span>
+                                                    </div>
+                                                    }
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-span-12" *ngFor="let itemDatos of item.datos; let first = first" class="col-span-12">
+                                            <div class="flex flex-col sm:flex-row sm:items-center gap-3 border-b-2 border-gray-400">
+                                                <div class="flex flex-col md:flex-row justify-between md:items-center flex-1 gap-4">
+                                                    <div class="flex w-full">
+                                                        @if (!estaVacio(itemDatos.subgrupo) && itemDatos.subgrupo.length > 0) {
+                                                        <div class="flex-1 ml-2">
+                                                            <span class="font-medium text-base">{{ itemDatos.label }}</span>
+                                                        </div>
+                                                        <div class="flex-1 text-right">
+                                                            <span class="font-medium text-base">$ {{itemDatos.valor | number: '1.2-2'}}</span>
+                                                        </div>
+                                                        } @else {
+                                                        <div class="flex-1 ml-2">
+                                                            <span>{{ itemDatos.label }}</span>
+                                                        </div>
+                                                        <p-divider layout="vertical" styleClass="p-0" />
+                                                        <div class="flex-1 text-right">
+                                                            <span>$ {{itemDatos.valor | number: '1.2-2'}}</span>
+                                                        </div>
+                                                        }
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-span-12" *ngFor="let subgrupo of itemDatos.subgrupo; let first = first" class="col-span-12">
+                                                <div class="flex flex-col sm:flex-row sm:items-center gap-3 border-b-2 border-gray-400">
+                                                    <div class="flex flex-col md:flex-row justify-between md:items-center flex-1 gap-4">
+                                                        <div class="flex w-full">
+                                                            <div class="flex-1 ml-5">
+                                                                <span>{{ subgrupo.label }}</span>
+                                                            </div>
+                                                            <p-divider layout="vertical" styleClass="p-0" />
+                                                            <div class="flex-1 text-right">
+                                                                <span>$ {{subgrupo.valor | number: '1.2-2'}}</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </ng-template>
+                        </p-dataView>
+                    </div>
+                </ng-template>
+            </p-card>
+        </div>
+
+        <!-- <div class="flex-1">
+            <p-card class="w-full">
+                <ng-template pTemplate="body">
+                    <div class="container-card">
+                        <div class="flex flex-1 justify-center">
+                            <div class="text-lg font-bold">
+                                Estado de Resultados
+                            </div>
+                        </div>
+                        <div class="z-savings-account-border"></div>
+                        <p-dataView #dv1 [value]="lResumen" styleClass="p-0">
+                            <ng-template #list let-reg>
+                                <div class="grid grid-nogutter">
+                                    <div class="col-span-12" *ngFor="let item of reg" class="col-span-12">
+                                        <div class="flex flex-col sm:flex-row sm:items-center p-1 gap-3 border-b-2 border-gray-400">
+                                            <div class="flex flex-row justify-between md:items-center flex-1 gap-4">
+                                                <div class="flex flex-row justify-between w-full gap-2">
+                                                    <div>
+                                                        <span class="font-medium text-base">{{ item.label }}</span>
+                                                    </div>
+                                                    @if(item.totalCabecera){
+                                                    <div class="font-medium text-base text-right">
+                                                        <span>$ {{item.valor | number: '1.2-2'}}</span>
+                                                    </div>
+                                                    }
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-span-12" *ngFor="let itemDatos of item.datos; let first = first" class="col-span-12">
+                                            <div class="flex flex-col sm:flex-row sm:items-center gap-3 border-b-2 border-gray-400">
+                                                <div class="flex flex-col md:flex-row justify-between md:items-center flex-1 gap-4">
+                                                    <div class="flex w-full">
+                                                        <div class="flex-1 ml-2">
+                                                            <span>{{ itemDatos.label }}</span>
+                                                        </div>
+                                                        <p-divider layout="vertical" styleClass="p-0" />
+                                                        <div class="flex-1 text-right">
+                                                            <span>$ {{itemDatos.valor | number: '1.2-2'}}</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </ng-template>
+                        </p-dataView>
+                    </div>
+                </ng-template>
+            </p-card>
+        </div> -->
+    </div>
+
+    <p-divider />
+
+    <div class="flex-1">
+        <p-card class="w-full">
+            <ng-template pTemplate="body">
+                <div class="container-card">
+                    <div class="flex flex-1 justify-center">
+                        <div class="text-lg font-bold">
+                            Negocios
+                        </div>
+                    </div>
+                    <div class="z-savings-account-border"></div>
+                    <p-dataView #dv1 [value]="lresumennegocio" styleClass="p-0">
+                        <ng-template #list let-reg>
+                            <div class="grid grid-nogutter">
+                                <div class="col-span-12" *ngFor="let item of reg; let first = first">
+                                    <span class="flex items-center gap-2 w-full">
+                                        <p-chip label="{{item.nombrenegocio}}" styleClass="text-lg" />
+                                    </span>
+                                    <div class="flex flex-col sm:flex-row sm:items-center p-4 gap-3" [ngClass]="{ 'border-top-1 surface-border': !first }">
+                                        <div class="flex flex-col md:flex-row justify-between md:items-center flex-1 gap-4">
+                                            <div class="flex flex-row md:flex-col justify-between align-items-start gap-2">
+                                                <div>
+                                                    <span class="font-medium text-secondary text-sm">Ventas</span>
+                                                    <div class="text-lg font-medium text-900 mt-2">$ {{item.ventas | number: '1.2-2'}}</div>
+                                                </div>
+                                            </div>
+                                            <div class="flex flex-row md:flex-col justify-between align-items-start gap-2">
+                                                <div>
+                                                    <span class="font-medium text-secondary text-sm">Compras</span>
+                                                    <div class="text-lg font-medium text-900 mt-2">$ {{item.compras | number: '1.2-2'}}</div>
+                                                </div>
+                                            </div>
+                                            <div class="flex flex-row md:flex-col justify-between align-items-start gap-2">
+                                                <div>
+                                                    <span class="font-medium text-secondary text-sm">Utilidad Bruta</span>
+                                                    <div class="text-lg font-medium text-900 mt-2">$ {{item.ventas - item.compras | number: '1.2-2'}}</div>
+                                                </div>
+                                            </div>
+                                            <div class="flex flex-row md:flex-col justify-between align-items-start gap-2">
+                                                <div>
+                                                    <span class="font-medium text-secondary text-sm">Gastos Generales</span>
+                                                    <div class="text-lg font-medium text-900 mt-2">$ {{item.gastosgenerales | number: '1.2-2'}}</div>
+                                                </div>
+                                            </div>
+                                            <div class="flex flex-row md:flex-col justify-between align-items-start gap-2">
+                                                <div>
+                                                    <span class="font-medium text-secondary text-sm">Utilidad Neta</span>
+                                                    <div class="text-lg font-medium text-900 mt-2">$ {{item.ventas - item.compras - item.gastosgenerales | number: '1.2-2'}}</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </ng-template>
+                    </p-dataView>
+                </div>
+            </ng-template>
+        </p-card>
+    </div>
+
+    <p-divider />
+
+    <div class="flex">
+        <p-card class="w-full">
+            <ng-template pTemplate="body">
+                <div class="container-card">
+                    <div class="flex flex-1 justify-center">
+                        <div class="text-lg font-bold">
+                            Indicadores Claves
+                        </div>
+                    </div>
+                    <div class="z-savings-account-border"></div>
+                    <p-dataView #dv2 [value]="lIndicadores" styleClass="p-0">
+                        <ng-template #list let-reg>
+                            <div class="grid grid-nogutter">
+                                <div class="col-span-12" *ngFor="let item of reg">
+                                    <div class="flex flex-col sm:flex-row sm:items-center p-1 gap-3 border-b-2 border-gray-400">
+                                        <div class="flex flex-row justify-between md:items-center flex-1 gap-4">
+                                            <div class="flex flex-row justify-between w-full gap-2">
+                                                <div>
+                                                    <span class="font-medium text-base">{{ item.label }}</span>
+                                                </div>
+                                                @switch (item.tipoPresentacion) {
+                                                @case('error') {
+                                                <div class="font-medium text-base text-right">
+                                                    <span class="text-red-600">ERROR DE CÁLCULO</span>
+                                                </div>
+                                                }
+                                                @case('$') {
+                                                <div class="font-medium text-base text-right">
+                                                    <span>$ {{item.valor | number: '1.2-2'}}</span>
+                                                </div>
+                                                }
+                                                @case('%'){
+                                                <div class="font-medium text-base text-right">
+                                                    <span>{{item.valor | number: '1.2-2'}}%</span>
+                                                </div>
+                                                }
+                                                @case('veces'){
+                                                <div class="font-medium text-base text-right">
+                                                    <span>{{item.valor | number: '1.2-2'}} veces</span>
+                                                </div>
+                                                }
+                                                @case('dias'){
+                                                <div class="font-medium text-base text-right">
+                                                    <span>{{item.valor | number: '1.2-2'}} días</span>
+                                                </div>
+                                                }
+                                                }
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </ng-template>
+                    </p-dataView>
+                </div>
+            </ng-template>
+        </p-card>
+    </div>
+</div>

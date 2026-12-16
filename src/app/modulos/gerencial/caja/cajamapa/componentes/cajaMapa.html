@@ -1,0 +1,111 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+    </div>
+
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+        <div class="col-span-4">
+            <div class="col-span-12 md:col-span-6">
+                <label for="fanio" class="f-outputlabel">Año</label>
+            </div>
+            <div class="col-span-12 md:col-span-6">
+                <input class="!w-full" type="text" pInputText name="fanio" [(ngModel)]="mfiltrosigual.anio" entero maxlength="4" (keyup.enter)="consultar()" />
+            </div>
+        </div>
+
+        <div class="col-span-3">
+            <div class="col-span-12 md:col-span-6">
+                <label for="ffini" class="f-outputlabel">Fecha inicial</label>
+            </div>
+            <div class="col-span-12 md:col-span-6">
+                <p-datepicker name="ffini" [(ngModel)]="mfiltrosigual.fini" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual"
+                    [dateFormat]="formatofecha" showButtonBar="true" (keyup.enter)="consultar()"></p-datepicker>
+            </div>
+        </div>
+
+        <div class="col-span-3">
+            <div class="col-span-12 md:col-span-6">
+                <label for="fffin" class="f-outputlabel">Fecha Fin</label>
+            </div>
+            <div class="col-span-12 md:col-span-6">
+                <p-datepicker name="fffin" [(ngModel)]="mfiltrosigual.ffin" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual"
+                    [dateFormat]="formatofecha" showButtonBar="true" (keyup.enter)="consultar()"></p-datepicker>
+            </div>
+        </div>
+        <div class="col-span-1">
+            <button type="button" class="w-full" pButton icon="pi pi-search" (click)="consultar()" class="" title="Consultar">
+            </button>
+        </div>
+    </form>
+
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="grid grid-cols-12 col-span-6 gap-1">
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="title_separator">
+                    <i class="material-icons">label_outline</i>
+                    <span>Ingreso de caja</span>
+                </div>
+                <hr />
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <app-mapa #mapaingreso sridSource="EPSG:4326" (evPostQuery)="postQueryMapa($event, 1)" (evOnLoadMapa)="agregaMapasIngreso($event)"></app-mapa>
+            </div>
+        </div>
+
+        <div class="col-span-6">
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="title_separator">
+                    <i class="material-icons">label_outline</i>
+                    <span>Egreso de caja</span>
+                </div>
+                <hr />
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <app-mapa #mapaegreso sridSource="EPSG:4326" (evPostQuery)="postQueryMapa($event, 0)" (evOnLoadMapa)="agregaMapasEgreso($event)"></app-mapa>
+            </div>
+        </div>
+    </div>
+</div>
+
+<app-lov-agencias (eventoLov)="fijarLovAgencias($event)"></app-lov-agencias>
+
+<p-dialog appendTo="body" header="Indicador de Agencia" [(visible)]="mostrarDialogoGenerico" [modal]="true" [style]="{width: '800px'}" [contentStyle]="{'max-height':'500px'}" [maximizable]="true">
+    <form #formDialogo="ngForm" autocomplete="off">
+        <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <highcharts-chart [constructorType]="chartConstructor" [options]="chartOptions" style="width: 100%; height: 300px; display: block;"></highcharts-chart>
+            </div>
+            <div class="col-span-12" style="max-height: 300px;">
+                <p-table [value]="ldetalleagencia" [scrollable]="true" scrollHeight="475px">
+                    <ng-template pTemplate="caption">
+                        <div class="text-lg font-bold">Consolidado de Transacciones - Fecha: {{integerToFormatoFechaISO(mfiltrosigual.fcontable)}}</div>
+                    </ng-template>
+                    <ng-template pTemplate="header">
+                        <tr>
+                            <th class="!text-left">Transacción</th>
+                            <th width="90" class="!text-right">Monto</th>
+                            <th width="80" class="!text-right">Cantidad</th>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-reg>
+                        <tr>
+                            <td>{{reg.ntran}}</td>
+                            <td width="90" class="!text-right">{{reg.monto | number:'1.2-2'}}</td>
+                            <td width="80" class="!text-right">{{reg.cant}}</td>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="summary">
+                    </ng-template>
+                </p-table>
+            </div>
+        </div>
+    </form>
+    <footer>
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div>
+                <button type="button" class="w-full" pButton icon="pi pi-check-circle" (click)="mostrarDialogoGenerico=false" label="Cerrar" class="f-btn p-button-warn">
+                </button>
+            </div>
+        </div>
+    </footer>
+</p-dialog>

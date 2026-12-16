@@ -1,0 +1,183 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="true"></acciones-cabecera>
+	</div>
+
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-2">
+				<label for="fcmoneda" class="f-outputlabel required">Moneda</label>
+			</div>
+			<div class="col-span-12 md:col-span-3">
+				<p-select class="w-full" appendTo="body" id="fcmoneda" name="fcmoneda" [options]="lmonedas" [(ngModel)]="mfiltros.cmoneda" required [filter]="true" filterBy="label"></p-select>
+			</div>
+			<div class="col-span-12 md:col-span-7 flex justify-end" *ngIf="controlReporte">
+				<app-jasper #altadenominacion [componente]="componentehijo" [formulario]="formFiltros" [mostrarexcel]="false" clasealineacion="f-float-right"
+					metododescargar="descargarReporteAltaDenominacion">
+				</app-jasper>
+			</div>
+		</div>
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-2">
+				<label for="ftrabajo" class="f-outputlabel required">Fecha Contable</label>
+			</div>
+			<div class="col-span-12 md:col-span-3">
+				<p-datepicker name="ftrabajo" [(ngModel)]="mfiltros.ftrabajo" required [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="(anioactual)+':'+(anioactual)"
+					[minDate]="minDateValue" [maxDate]="maxDateValue" [disabled]="!editable" [dateFormat]="formatofecha" showButtonBar="true"></p-datepicker>
+			</div>
+		</div>
+
+	</form>
+
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-2">
+		<div class="col-span-12">
+			<label style="color: darkred">*Se presenta solo movimientos de depósito sin libreta (5-1) realizados por DaquiMovil (EXT-DM) mayores o iguales a 50</label>
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="350px" sortField="monto">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Movimientos</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="50" class="!text-center" pSortableColumn="freal">Fecha Real<p-sortIcon field="freal"></p-sortIcon>
+						</th>
+						<th width="50" class="!text-center">Operación</th>
+						<th width="50" class="!text-center" pSortableColumn="monto">Monto <p-sortIcon field="monto"></p-sortIcon>
+						</th>
+						<th width="70" class="!text-center">Documento</th>
+						<th width="70" class="!text-center">Comentario</th>
+						<th width="60" class="!text-center">Identificación Per. Tran.</th>
+						<th width="100" class="!text-center">Nombre Per. Tran.</th>
+						<th width="60" class="!text-center">Registrar Billetes</th>
+						<th width="50" class="!text-center">Nro. Denominaciones</th>
+					</tr>
+					<tr>
+						<th></th>
+						<th>
+							<p-columnFilter type="text" field="coperacion" matchMode="contains" [showMenu]="false"></p-columnFilter>
+						</th>
+						<th>
+							<p-columnFilter type="text" field="monto" matchMode="contains" [showMenu]="false"></p-columnFilter>
+						</th>
+						<th>
+							<p-columnFilter type="text" field="documento" matchMode="contains" [showMenu]="false"></p-columnFilter>
+						</th>
+						<th>
+							<p-columnFilter type="text" field="comentario" matchMode="contains" [showMenu]="false"></p-columnFilter>
+						</th>
+						<th>
+							<p-columnFilter type="text" field="identipersonatran" matchMode="contains" [showMenu]="false"></p-columnFilter>
+						</th>
+						<th>
+							<p-columnFilter type="text" field="nombrepersonatran" matchMode="contains" [showMenu]="false"></p-columnFilter>
+						</th>
+						<th></th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td width="50" class="!text-center">{{reg.freal | date:'dd-MM-yyyy hh:mm:ss'}}</td>
+						<td width="50" class="!text-center">{{reg.coperacion}}</td>
+						<td width="50" class="!text-right">{{reg.monto | number:'1.2-2'}} </td>
+						<td width="70" class="!text-center">{{reg.documento}}</td>
+						<td width="70" class="!text-center">{{reg.comentario}}</td>
+						<td width="60" class="!text-center">{{reg.identipersonatran}}</td>
+						<td width="100" class="!text-left">{{reg.nombrepersonatran}}</td>
+						<td width="60">
+							<div class="flex justify-center">
+								<p-checkbox size="large" [ngModel]="reg.esaltadenominacion" [binary]="true" [disabled]="true"></p-checkbox>
+							</div>
+						</td>
+						<td width="50" class="!text-center">
+							<label *ngIf="reg.esaltadenominacion" class="f-outputlabel" style="color: blue;" (click)="mostrarDetalleBilletes(reg)">Registrar</label>
+							<label *ngIf="reg.regdenominacion>0 && !reg.esaltadenominacion">{{reg.regdenominacion}}</label>
+						</td>
+					</tr>
+				</ng-template>
+			</p-table>
+			<app-billetes (eventoBilletes)="fijarValorBilletes($event)"></app-billetes>
+		</div>
+	</div>
+</div>
+<br>
+<br>
+<br>
+<div class="grid grid-cols-12 gap-1 mb-2 justify-center" *ngIf="controaltadenominacion">
+	<div class="col-span-12 md:col-span-8 md:col-start-3">
+		<div class="title_separator f-margin-0">
+			<i class="material-icons">info</i>
+			<span>Datos del depositante</span>
+		</div>
+		<hr />
+	</div>
+	<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-8 md:col-start-3">
+		<div class="col-span-4">
+		</div>
+		<div class="col-span-4" *ngIf="mcampos.tipoidentificacion !== 'R'">
+			<p-checkbox size="large" name="chkdatos" label=" Mismo dueño" [(ngModel)]="mcampos.mismodepositante" [binary]="true" (onChange)="verificaDatos()">
+			</p-checkbox>
+		</div>
+	</div>
+	<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-8 md:col-start-3">
+		<div class="col-span-4">
+			<label class="f-outputlabel required">Identificación</label>
+		</div>
+		<div class="col-span-4">
+			<p-select class="w-full" appendTo="body" name="tipoidentipersonatran" [options]="ltipoidentificacion" [(ngModel)]="rqMantenimiento.tipoidentipersonatran" required [filter]="true"
+				filterBy="label"></p-select>
+		</div>
+		<div class="col-span-4">
+			<input class="!w-full" name="identipersonatran" type="text" (keypress)="controlEspacio($event)" pInputText [(ngModel)]="rqMantenimiento.identipersonatran" required />
+		</div>
+	</div>
+	<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-8 md:col-start-3">
+		<div class="col-span-4">
+			<label for="numpap" class="f-outputlabel required">Nombre</label>
+		</div>
+		<div class="col-span-8 md:col-span-8">
+			<input class="!w-full" name="nombrepersonatran" type="text" pInputText [(ngModel)]="rqMantenimiento.nombrepersonatran" (ngModelChange)="verificarEspaciosNombre($event)" mayusculas
+				required />
+		</div>
+	</div>
+</div>
+
+<div class="grid grid-cols-12 gap-1 mb-2 justify-center" *ngIf="controaltadenominacion">
+	<div class="col-span-12 md:col-span-8 md:col-start-3">
+		<div class="col-span-12">
+			<div class="title_separator f-margin-0">
+				<i class="material-icons">info</i>
+				<span>Billetes de alta denominacion</span>
+			</div>
+			<hr />
+		</div>
+
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-7 md:col-span-5">
+				<label for="forigen" class="f-outputlabel required">Origen Denominación</label>
+			</div>
+			<div class="col-span-5 md:col-span-7">
+				<input class="!w-full" name="forigen" type="text" pInputText [(ngModel)]="rqMantenimiento.origendenominacion" mayusculas required [disabled]="rqMantenimiento.origen" />
+			</div>
+		</div>
+
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-7 md:col-span-5">
+				<label for="fdestino" class="f-outputlabel required">Destino Denominación</label>
+			</div>
+			<div class="col-span-5 md:col-span-7">
+				<input class="!w-full" name="fdestino" type="text" pInputText [(ngModel)]="rqMantenimiento.destinodenominacion" mayusculas required [disabled]="rqMantenimiento.destino" />
+			</div>
+		</div>
+
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-7 md:col-span-5">
+				<label class="f-outputlabel required">Formulario lleno?</label>
+			</div>
+			<div class="col-span-3 md:col-span-4">
+				<p-checkbox size="large" name="chkfondos" label="" [(ngModel)]="isFrmAltaDenominacion" [binary]="true"
+					[disabled]="!rqMantenimiento.origendenominacion || !rqMantenimiento.destinodenominacion"></p-checkbox>
+			</div>
+		</div>
+	</div>
+</div>

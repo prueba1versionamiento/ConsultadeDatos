@@ -1,0 +1,38 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+		<div class="col-span-3"></div>
+		<div class="col-span-6">
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="fcmodulo" class="f-outputlabel required">Archivo</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<p-select class="w-full" appendTo="body" name="fcmodulo" [options]="lArchivo" [(ngModel)]="rqMantenimiento.subproceso" required [disabled]="grabo" [filter]="true" filterBy="label">
+					</p-select>
+				</div>
+			</div>
+		</div>
+
+		<div class="col-span-12"></div>
+	</form>
+
+
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-3"></div>
+			<div class="col-span-6">
+				<p-fileUpload [chooseLabel]="nombreArchivoGeneral || 'Escoger archivo'" [chooseIcon]="!estaVacio(nombreArchivoGeneral) ? 'pi pi-check' : 'pi pi-upload'" [auto]="true" name="archivos[]"
+					(onSelect)="onSelectArchivo($event)" (onClear)="onCancelArchivo($event)" [multiple]="false" accept=".csv,.txt" [uploadLabel]="" maxFileSize="10000000" [showUploadButton]="!grabo"
+					[disabled]="grabo" [showCancelButton]="!grabo">
+				</p-fileUpload>
+			</div>
+		</div>
+
+
+	</div>
+</div>

@@ -1,0 +1,131 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Cargas familiares empleados</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th class="!text-right" width="100">Código</th>
+						<th class="!text-left">Nombre</th>
+						<th class="!text-left">Canasta básica </th>
+						<th class="!text-right" width="150">Gasto deducible</th>
+						<th class="!text-right" width="150">Rebaja gasto personal</th>
+						<th class="!text-right" width="150">Es carga familiar</th>
+						<th class="!text-center" width="100">Acciones</th>
+					</tr>
+					<tr class="f-filtros-tbl">
+						<th class="!text-right" width="100">
+							<p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="fcmodulo" placeholder="Filtro" [(ngModel)]="mfiltros.pk"
+									mayusculas maxlength="3" autofoco (keyup.enter)="consultar()" /></p-floatlabel>
+						</th>
+						<th class="!text-left">
+							<p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="fnombre" placeholder="Filtro" [(ngModel)]="mfiltros.nombre"
+									mayusculas maxlength="60" (keyup.enter)="consultar()" /></p-floatlabel>
+						</th>
+						<th></th>
+						<th width="150"></th>
+						<th width="150"></th>
+						<th width="150"></th>
+						<th width="100"></th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td class="!text-right" width="100">{{reg.pk}}</td>
+						<td class="!text-left">{{reg.nombrecarga}}</td>
+						<td class="!text-left">{{reg.canastabasica}}</td>
+						<td class="!text-right" width="150">{{reg.gastodeduciblemax}}</td>
+						<td class="!text-right" width="150">{{reg.rebajagastopersonalmax}}</td>
+						<td class="!text-right" width="150">
+							<p-checkbox size="large" [(ngModel)]="reg.escargafamiliar" [binary]="true" [disabled]="true"></p-checkbox>
+						</td>
+						<td class="!text-center" width="100">
+							<div class="f-table-actions">
+								<acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary">
+					<div class="f-acciones-footer" *ngIf="ins">
+						<button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+					</div>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>
+
+
+<p-dialog appendTo="body" header="Cargas familiares empleados" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" [style]="{width: '600px'}">
+	<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+		<app-alert-dialog></app-alert-dialog>
+	</div>
+	<form #formDialogo="ngForm" autocomplete="off">
+		<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-4">
+					<label for="pk" class="f-outputlabel required">Código:</label>
+				</div>
+				<div class="col-span-12 md:col-span-3">
+					<input class="!w-full" type="text" pInputText name="pk" [(ngModel)]="registro.pk" required mayusculas maxlength="3" [disabled]="!editable" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-4">
+					<label for="nombre" class="f-outputlabel required">Nombre:</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<input class="!w-full" type="text" pInputText name="nombre" [(ngModel)]="registro.nombrecarga" required mayusculas maxlength="51" [disabled]="!editable" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-4">
+					<label for="canasta" class="f-outputlabel required">Canasta básica:</label>
+				</div>
+				<div class="col-span-12 md:col-span-3">
+					<input class="!w-full" type="text" pInputText name="canasta" [(ngModel)]="registro.canastabasica" required entero maxlength="3" [disabled]="!editable">
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-4">
+					<label for="gastodeducible" class="f-outputlabel required">Gasto deducible:</label>
+				</div>
+				<div class="col-span-12 md:col-span-3">
+					<input class="!w-full" type="text" pInputText name="gastodeducible" [(ngModel)]="registro.gastodeduciblemax" numero maxlength="20" required [disabled]="!editable" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-4">
+					<label for="gastopersonal" class="f-outputlabel">Rebaja gasto personal</label>
+				</div>
+				<div class="col-span-12 md:col-span-3">
+					<input class="!w-full" type="text" pInputText name="gastopersonal" [(ngModel)]="registro.rebajagastopersonalmax" numero maxlength="22" required [disabled]="!editable" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-4">
+					<label for="horafin" class="f-outputlabel">Es carga familiar</label>
+				</div>
+				<div class="col-span-12 md:col-span-3">
+					<p-checkbox size="large" name="activo" [(ngModel)]="registro.escargafamiliar" [binary]="true" [disabled]="!editable"></p-checkbox>
+				</div>
+			</div>
+		</div>
+		<footer>
+			<acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo"></acciones-dialogo>
+		</footer>
+	</form>
+</p-dialog>

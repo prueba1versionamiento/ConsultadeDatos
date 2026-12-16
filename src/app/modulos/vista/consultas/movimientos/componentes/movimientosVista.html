@@ -1,0 +1,78 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+    </div>
+
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+        <app-lov-oper-vista (eventoOperVista)="fijarLovOperacionVistaSelec($event)" [componentePadre]="componentehijo" class="col-span-12 my-4"></app-lov-oper-vista>
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div class="col-span-12 md:col-span-2">
+                <label for="fdesde" class="f-outputlabel required">Fecha inicio</label>
+            </div>
+            <div class="col-span-12 md:col-span-2">
+                <p-datepicker appendTo="body" name="fdesde" [(ngModel)]="mcampos.camposfecha.finicio" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+                    [yearRange]="anioactual-100+':'+anioactual" [dateFormat]="formatofecha" required></p-datepicker>
+            </div>
+            <div class="col-span-12 md:col-span-2">
+                <label for="fhasta" class="f-outputlabel required">Fecha hasta</label>
+            </div>
+            <div class="col-span-12 md:col-span-2">
+                <p-datepicker appendTo="body" name="fhasta" [(ngModel)]="mcampos.camposfecha.ffin" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+                    [yearRange]="anioactual-100+':'+anioactual" [dateFormat]="formatofecha"></p-datepicker>
+            </div>
+        </div>
+
+    </form>
+</div>
+
+<app-jasper #repmov [componente]="componentehijo" [formulario]="formFiltros" [mostrarpdf]="false" [mostrarexcel]="false"></app-jasper>
+<app-imprimir class="col-span-12"></app-imprimir>
+
+<div class="f-datacontent grid grid-cols-12">
+    <div class="col-span-12">
+        <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px">
+            <ng-template pTemplate="caption">
+                <div class="text-lg font-bold">Movimientos de la cuenta</div>
+                <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+            </ng-template>
+            <ng-template pTemplate="header">
+                <tr>
+                    <th width="80">Fecha</th>
+                    <th width="60">Hora</th>
+                    <th>Transacción</th>
+                    <th width="60">Usuario</th>
+                    <th>Comentario</th>
+                    <th width="50">Rubro</th>
+                    <th width="60">Siglas</th>
+                    <th width="110">Documento</th>
+                    <th width="60">Reverso</th>
+                    <th width="90" class="!text-right">Débitos</th>
+                    <th width="90" class="!text-right">Créditos</th>
+                    <th width="90" class="!text-right">Saldo</th>
+                    <th width="120" class="!text-center" *ngIf="permisos.impmov"></th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-reg>
+                <tr>
+                    <td width="80">{{reg.f}}</td>
+                    <td width="60">{{reg.h}}</td>
+                    <td>{{reg.n_t}}</td>
+                    <td width="60">{{reg.u}}</td>
+                    <td>{{reg.com}}</td>
+                    <td width="50">{{reg.r}}</td>
+                    <td width="60">{{reg.sig}}</td>
+                    <td width="110">{{reg.doc}}</td>
+                    <td width="60">{{reg.rev}}</td>
+                    <td width="90" class="!text-right">{{ reg.d | number:'1.2-2'}}</td>
+                    <td width="90" class="!text-right">{{ reg.c | number:'1.2-2'}}</td>
+                    <td width="90" class="!text-right">{{ reg.s | number:'1.2-2'}}</td>
+                    <td width="120" class="!text-center" *ngIf="permisos.impmov">
+                        <button type="button" class="w-full" pButton (click)="descargarReporte(reg)" title="descargar" icon="f-pdf" class="" *ngIf="muestraReporte(reg)"> </button>
+                    </td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="summary">
+            </ng-template>
+        </p-table>
+    </div>
+</div>

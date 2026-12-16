@@ -1,0 +1,313 @@
+<div class="f-contenedor-transaccion">
+  <div class="f-acciones-cabecera grid grid-cols-1">
+    <acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false">
+      <button *ngIf="!activohuella" pButton type="button" name="acthuella" label="Activar huellas ingresadas" class="mr-2 teal-btn f-btn" icon="pi pi-check-circle"
+        (click)="activarHuella(registro.pk.cpersona)"> </button>
+      <p-button *ngIf="irActivacionCuentas" class="f-btn" label="Ir Activar Huella Operación vista" icon="pi pi-check-circle" (click)="appService.cargarPagina('5-93', null);" severity="secondary" />
+    </acciones-cabecera>
+  </div>
+
+
+  <form #formFiltros="ngForm" class="f-filtros gap-1 mb-2 border border-1">
+    <div class="grid grid-cols-12 gap-1 mb-2">
+      <div class="col-span-12 md:col-span-2 text-right pr-6">
+        <label for="fcpersona" class="f-outputlabel required">Persona</label>
+      </div>
+      <div class="col-span-3 md:col-span-1">
+        <input class="!w-full" name="fcpersona" type="text" pInputText [ngModel]="mfiltrosigual.pk_cpersona" required [readOnly]="true" />
+      </div>
+      <div class="col-span-8 md:col-span-3">
+        <input class="!w-full" type="text" pInputText name="npersona" [(ngModel)]="mcampos.npersona" [readOnly]="true" />
+      </div>
+      <div class="col-span-1 md:col-span-1">
+        <button pButton type="button" name="lovpersona" (click)="mostrarLovPersona()" icon="pi pi-directions" class="p-button-rounded" autofoco>
+        </button>
+      </div>
+      <app-lov-personas (eventoCliente)="fijarLovPersonaSelec($event)"></app-lov-personas>
+    </div>
+  </form>
+
+
+  <form #formularioPersona="ngForm" autocomplete="off">
+    <div class="f-datacontent grid grid-cols-12 gap-1">
+      <!-- <acciones-editar [formAcciones]="formularioPersona" [componentes]="[componentehijo]" ></acciones-editar> -->
+      <div class="col-span-12">
+        <div class="title_separator">
+          <i class="material-icons">adjust</i>
+          <span>Información de la persona</span>
+        </div>
+        <hr />
+      </div>
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-2 col-start-4">
+        <div class="col-span-12 md:col-span-2">
+          <label for="identificacion" class="f-outputlabel required">Identificación</label>
+        </div>
+        <div class="col-span-12 md:col-span-4">
+          <input class="!w-full" type="text" pInputText name="identificacion" [(ngModel)]="mcampos.identificacion" required [readOnly]="true" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-2 col-start-4">
+        <div class="col-span-12 md:col-span-2">
+          <label for="cusuarioenrola" class="f-outputlabel required">Usuario ingreso</label>
+        </div>
+        <div class="col-span-12 md:col-span-4">
+          {{registro.cusuarioing}}
+        </div>
+      </div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-2 col-start-4">
+        <div class="col-span-12 md:col-span-2">
+          <label for="fenrola" class="f-outputlabel required">Fecha de ingreso</label>
+        </div>
+        <div class="col-span-12 md:col-span-4">
+          {{registro.fingreso| date:'yyyy-MM-dd HH:mm:ss'}}
+        </div>
+      </div>
+
+      <div class="grid grid-cols-12 col-span-12 md:col-span-6 gap-1 justify-center text-center mt-5">
+        <div class="grid grid-cols-12 col-span-2 gap-1 items-center">
+          <div class="col-span-12 flex justify-center text-center">
+            <label for="calidad" class="required font-semibold">Meñique</label>
+          </div>
+          <div class="col-span-12 flex justify-center">
+            <p-checkbox size="large" name="z1" [ngModel]="!estaVacio(registro.z1)" [binary]="true" [disabled]="true" [readonly]="true"></p-checkbox>
+          </div>
+          <div class="col-span-12">
+            <button pButton type="button" class="f-btn p-button-secondary" (click)="abrirDialogoEnrolamiento('z1')" [disabled]="estaVacio(mfiltrosigual.pk_cpersona)">
+              <i class="material-icons">fingerprint</i>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-2 gap-1 items-center">
+          <div class="col-span-12 flex justify-center">
+            <label for="calidad" class="required font-semibold">Anular</label>
+          </div>
+          <div class="col-span-12 flex justify-center">
+            <p-checkbox size="large" name="z2" [ngModel]="!estaVacio(registro.z2)" [binary]="true" [disabled]="true" [readonly]="true"></p-checkbox>
+          </div>
+          <div class="col-span-12">
+            <button pButton type="button" class="f-btn p-button-secondary" (click)="abrirDialogoEnrolamiento('z2')" [disabled]="estaVacio(mfiltrosigual.pk_cpersona)">
+              <i class="material-icons">fingerprint</i>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-2 gap-1 items-center">
+          <div class="col-span-12 flex justify-center">
+            <label for="calidad" class="required font-semibold">Medio</label>
+          </div>
+          <div class="col-span-12 flex justify-center">
+            <p-checkbox size="large" name="z3" [ngModel]="!estaVacio(registro.z3)" [binary]="true" [disabled]="true" [readonly]="true"></p-checkbox>
+          </div>
+          <div class="col-span-12">
+            <button pButton type="button" class="f-btn p-button-secondary" (click)="abrirDialogoEnrolamiento('z3')" [disabled]="estaVacio(mfiltrosigual.pk_cpersona)">
+              <i class="material-icons">fingerprint</i>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-2 gap-1 items-center">
+          <div class="col-span-12 flex justify-center">
+            <label for="calidad" class="required font-semibold">Indice</label>
+          </div>
+          <div class="col-span-12 flex justify-center">
+            <p-checkbox size="large" name="z4" [ngModel]="!estaVacio(registro.z4)" [binary]="true" [disabled]="true" [readonly]="true"></p-checkbox>
+          </div>
+          <div class="col-span-12">
+            <button pButton type="button" class="f-btn p-button-secondary" (click)="abrirDialogoEnrolamiento('z4')" [disabled]="estaVacio(mfiltrosigual.pk_cpersona)">
+              <i class="material-icons">fingerprint</i>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-2 gap-1 items-center">
+          <div class="col-span-12 flex justify-center">
+            <label for="calidad" class="required font-semibold">Pulgar</label>
+          </div>
+          <div class="col-span-12 flex justify-center">
+            <p-checkbox size="large" name="z5" [ngModel]="!estaVacio(registro.z5)" [binary]="true" [disabled]="true" [readonly]="true"></p-checkbox>
+          </div>
+          <div class="col-span-12">
+            <button pButton type="button" class="f-btn p-button-secondary" (click)="abrirDialogoEnrolamiento('z5')" [disabled]="estaVacio(mfiltrosigual.pk_cpersona)">
+              <i class="material-icons">fingerprint</i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-12 col-span-12 md:col-span-6 gap-1 justify-center text-center mt-5">
+        <div class="grid grid-cols-12 col-span-2 gap-1 items-center">
+          <div class="col-span-12 flex justify-center">
+            <label for="calidad" class="required font-semibold">Pulgar</label>
+          </div>
+          <div class="col-span-12 flex justify-center">
+            <p-checkbox size="large" name="d5" [ngModel]="!estaVacio(registro.d1)" [binary]="true" [disabled]="true" [readonly]="true"></p-checkbox>
+          </div>
+          <div class="col-span-12">
+            <button pButton type="button" class="f-btn p-button-secondary" (click)="abrirDialogoEnrolamiento('d1')" [disabled]="estaVacio(mfiltrosigual.pk_cpersona)">
+              <i class="material-icons">fingerprint</i>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-2 gap-1 items-center">
+          <div class="col-span-12 flex justify-center">
+            <label for="calidad" class="required font-semibold">Indice</label>
+          </div>
+          <div class="col-span-12 flex justify-center">
+            <p-checkbox size="large" name="d4" [ngModel]="!estaVacio(registro.d2)" [binary]="true" [disabled]="true" [readonly]="true"></p-checkbox>
+          </div>
+          <div class="col-span-12">
+            <button pButton type="button" class="f-btn p-button-secondary" (click)="abrirDialogoEnrolamiento('d2')" [disabled]="estaVacio(mfiltrosigual.pk_cpersona)">
+              <i class="material-icons">fingerprint</i>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-2 gap-1 items-center">
+          <div class="col-span-12 flex justify-center">
+            <label for="calidad" class="required font-semibold">Medio</label>
+          </div>
+          <div class="col-span-12 flex justify-center">
+            <p-checkbox size="large" name="d3" [ngModel]="!estaVacio(registro.d3)" [binary]="true" [disabled]="true" [readonly]="true"></p-checkbox>
+          </div>
+          <div class="col-span-12">
+            <button pButton type="button" class="f-btn p-button-secondary" (click)="abrirDialogoEnrolamiento('d3')" [disabled]="estaVacio(mfiltrosigual.pk_cpersona)">
+              <i class="material-icons">fingerprint</i>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-2 gap-1 items-center">
+          <div class="col-span-12 flex justify-center">
+            <label for="calidad" class="required font-semibold">Anular</label>
+          </div>
+          <div class="col-span-12 flex justify-center">
+            <p-checkbox size="large" name="d2" [ngModel]="!estaVacio(registro.d4)" [binary]="true" [disabled]="true" [readonly]="true"></p-checkbox>
+          </div>
+          <div class="col-span-12">
+            <button pButton type="button" class="f-btn p-button-secondary" (click)="abrirDialogoEnrolamiento('d4')" [disabled]="estaVacio(mfiltrosigual.pk_cpersona)">
+              <i class="material-icons">fingerprint</i>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-2 gap-1 items-center">
+          <div class="col-span-12 flex justify-center">
+            <label for="calidad" class="required font-semibold">Meñique</label>
+          </div>
+          <div class="col-span-12 flex justify-center">
+            <p-checkbox size="large" name="d1" [ngModel]="!estaVacio(registro.d5)" [binary]="true" [disabled]="true" [readonly]="true"></p-checkbox>
+          </div>
+          <div class="col-span-12">
+            <button pButton type="button" class="f-btn p-button-secondary" (click)="abrirDialogoEnrolamiento('d5')" [disabled]="estaVacio(mfiltrosigual.pk_cpersona)">
+              <i class="material-icons">fingerprint</i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-12 col-span-12 md:col-span-6 gap-1 justify-center text-center mt-5">
+        <div class="col-span-12 flex justify-center">
+          <img id="mano-izquierda" src="assets/zima/images/mano_izquierda.png" alt="ultima-layout" style="height: 9rem" />
+        </div>
+        <span class="col-span-12 text-2xl font-bold">Mano izquierda del socio</span>
+      </div>
+      <div class="grid grid-cols-12 col-span-12 md:col-span-6 gap-1 justify-center text-center mt-5">
+        <div class="col-span-12 flex justify-center">
+          <img id="mano-derecha" src="assets/zima/images/mano_derecha.png" alt="ultima-layout" style="height: 9rem" />
+        </div>
+        <span class="col-span-12 text-2xl font-bold">Mano derecha del socio</span>
+      </div>
+
+      <div class="col-span-12 gap-1 mb-2 flex justify-center text-center mt-5">
+        <p-button class="f-btn w-auto" label="Comprobar" (click)="abrirDialogoVerificar()" [disabled]="estaVacio(mfiltrosigual.pk_cpersona)" severity="secondary">
+          <i class="material-icons">fingerprint</i>
+        </p-button>
+      </div>
+    </div>
+  </form>
+</div>
+
+
+
+<p-dialog [draggable]="false" header="Registro de huella digital" [visible]="mostrarDialogoGenerico" [modal]="true" position="center" [closable]="false" [style]="{width: '60vw', height: '65vh'}"
+  appendTo="body">
+  <div class="col-span-12">
+    <app-alert-dialog></app-alert-dialog>
+  </div>
+  <form #formDialogo="ngForm" autocomplete="off">
+    <div class="f-datacontent grid grid-cols-12 gap-2">
+
+      <div class="col-span-3 col-start-6 gap-1 mb-2">
+        <img name="cfotoduenio" src="data:image/jpg;base64,{{huellaEnrolamientoUtil.imagenCapturada}}" height="210" width="160" />
+      </div>
+      <div class="col-span-4"></div>
+
+      <div class="col-span-4 col-start-7 gap-1 mb-2">
+        <p-button label="Capturar" class="f-btn mr-5" (click)="capturarHuellaEnrolamiento()" icon="pi pi-person" *ngIf="!habilitarGrabar" [disabled]="enEsperaCaptura" severity="secondary" />
+      </div>
+
+      <div class="grid grid-cols-12 col-span-4 col-start-5">
+        <div class="col-span-12 md:col-span-4">
+          <label for="calidad" class="f-outputlabel required">Calidad</label>
+        </div>
+        <div class="col-span-12 md:col-span-8">
+          <input class="!w-full" type="text" pInputText name="calidad" [(ngModel)]="registro['calidad'+cdedoenrola]" required [disabled]="true" />
+        </div>
+      </div>
+
+    </div>
+  </form>
+
+  <ng-template pTemplate="footer">
+    <button pButton type="button" label="Guardar" class="f-btn mr-5" (click)="grabar()" icon="pi pi-save" [disabled]="!habilitarGrabar"></button>
+    <p-button label="Cancelar" class="f-btn" (click)="cancelar()" icon="pi pi-times-circle" severity="warn" />
+  </ng-template>
+</p-dialog>
+
+
+<p-dialog [draggable]="false" header="Verificar huella digital" [visible]="mostrarDialogoVerificar" [modal]="true" position="center" [closable]="false" [style]="{width: '60vw', height: '65vh'}"
+  appendTo="body">
+  <div class="col-span-12">
+    <app-alert-dialog></app-alert-dialog>
+  </div>
+  <form #formDialogo="ngForm" autocomplete="off">
+    <div class="f-datacontent grid grid-cols-12 gap-2">
+      <div class="grid grid-cols-12 col-span-12 gap-1">
+        <div class="col-span-12 flex justify-center mb-2">
+          <img name="cimagen" src="data:image/jpg;base64,{{imagenCapturadaVerifica}}" height="210" width="160" />
+        </div>
+
+        <div class="col-span-12 mb-2 flex justify-center">
+          <p-button label="Verificar" class="!w-auto" (click)="capturarHuellaVerificar()" [disabled]="enEsperaCaptura" icon="pi pi-person" *ngIf="habilitarGrabar" severity="secondary" />
+        </div>
+
+      </div>
+      <div class="grid grid-cols-12 col-span-12 md:col-span-4 md:col-start-3">
+        <div class="col-span-12 md:col-span-4">
+          <label for="nombre" class="f-outputlabel required">Nombre</label>
+        </div>
+        <div class="col-span-12 md:col-span-8">
+          <input class="!w-full" type="text" pInputText name="nombre" [(ngModel)]="mcampos.nombre" required [disabled]="true" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-12 col-span-12 md:col-span-4">
+        <div class="col-span-12 md:col-span-4">
+          <label for="dedo" class="f-outputlabel required">Dedo</label>
+        </div>
+        <div class="col-span-12 md:col-span-8">
+          <p-select class="w-full" appendTo="body" name="ldedos" [options]="ldedos" [(ngModel)]="mcampos.cdedo" [filter]="true" filterBy="label" [readonly]="true" />
+        </div>
+      </div>
+
+    </div>
+  </form>
+
+  <ng-template pTemplate="footer">
+    <p-button label="Cerrar" class="f-btn" (click)="cancelarVerificar()" icon="pi pi-times-circle" severity="warn" />
+  </ng-template>
+</p-dialog>

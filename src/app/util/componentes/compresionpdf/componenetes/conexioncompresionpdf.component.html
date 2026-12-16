@@ -1,0 +1,18 @@
+<button pButton type="button" name="pdfcompr" id="pdfcompr" [ngClass]="getBotonClases()" icon="pi pi-file-pdf !text-3xl" (click)="mostrarDialogo()">
+</button>
+
+<p-dialog appendTo="body" header="Servidor de Compresión PDF" [(visible)]="display" [style]="{width: '40vw'}" [modal]="true">
+    <div [hidden]="servidorconectado">
+        <button pButton type="button" name="conectar" id="conectar" label="Conectar" style="margin-bottom:10px" class="p-button-rounded" icon="pi pi-file-pdf" (click)="conectarServidorPdf()">
+        </button>
+    </div>
+
+    <div class="grid grid-cols-12 gap-1">
+        <div class="col-span-12 md:col-span-4">Estado servidor:</div>
+        <div class="col-span-12 md:col-span-8">{{servidorconectado === true ? 'CONECTADO' : 'SIN CONEXIÓN'}}</div>
+    </div>
+    <div class="grid grid-cols-12 gap-1">
+        <div class="col-span-12 md:col-span-4">Ultimo mensaje:</div>
+        <div class="col-span-12 md:col-span-8">{{ultimomsgservidor}}</div>
+    </div>
+</p-dialog>

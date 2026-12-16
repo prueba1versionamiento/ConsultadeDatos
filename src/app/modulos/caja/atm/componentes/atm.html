@@ -1,0 +1,71 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+	<div class="grid grid-cols-12">
+		<div class="col-span-12 md:col-span-8 md:col-start-3">
+			<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 col-span-12 gap-1 border border-1">
+
+				<div class="col-span-12 md:col-span-3">
+					<label for="comentario" class="f-outputlabel ">Comentario:</label>
+				</div>
+				<div class="col-span-12 md:col-span-9">
+					<textarea pTextarea variant="filled" class="!w-full" name="comentario" [(ngModel)]="rqMantenimiento.comentario" mayusculas autofoco maxlength="150" rows="3"></textarea>
+				</div>
+			</form>
+		</div>
+	</div>
+
+	<form #formulario="ngForm" autocomplete="off">
+		<div class="f-datacontent grid grid-cols-12 gap-1">
+			<div class="col-span-12 md:col-span-6 md:col-start-4">
+				<p-table [value]="lregistros" [scrollable]="true" #tabla>
+					<ng-template pTemplate="caption">
+						<div class="text-lg font-bold">Registro sobrante ATM</div>
+					</ng-template>
+					<ng-template pTemplate="header">
+						<tr>
+							<th>Rubro</th>
+							<th class="!text-right">Monto</th>
+						</tr>
+					</ng-template>
+					<ng-template pTemplate="body" let-reg>
+						<tr>
+							<td>{{reg.nombre}}</td>
+							<td class="!text-right">
+								<p-inputgroup>
+									<p-inputgroup-addon>
+										<i class="pi pi-dollar"></i>
+									</p-inputgroup-addon>
+									<input class="!w-full" #efectivo [name]="reg.nombre" pInputText [(ngModel)]="reg.monto" numero maxlength="10" (ngModelChange)="sumaTotal()" />
+								</p-inputgroup>
+							</td>
+
+						</tr>
+					</ng-template>
+					<ng-template pTemplate="footer">
+						<tr>
+							<td class="!text-right">TOTAL: </td>
+							<td class="!text-right !px-0">
+								<p-inputgroup>
+									<p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+									<div class="p-inputtext p-component text-right">
+										{{total | number:'1.2-2' }}
+									</div>
+								</p-inputgroup>
+							</td>
+						</tr>
+					</ng-template>
+					<ng-template pTemplate="summary">
+					</ng-template>
+				</p-table>
+			</div>
+
+		</div>
+	</form>
+
+	<div class="col-span-12"></div>
+
+
+</div>

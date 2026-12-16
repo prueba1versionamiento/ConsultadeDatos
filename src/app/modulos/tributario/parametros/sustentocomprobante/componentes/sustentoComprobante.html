@@ -1,0 +1,105 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+    </div>
+
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="col-span-12">
+            <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Sustento comprobante</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="50" class="!text-right">Código sustento</th>
+                        <th width="200" class="!text-left">Nombre</th>
+                        <th width="50" class="!text-left">Código legal</th>
+                        <th width="70" class="!text-center">Fecha inicio</th>
+                        <th width="70" class="!text-center">Fecha fin</th>
+                        <th width="100" class="!text-center"> Acciones</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td width="50" class="!text-right">{{reg.pk}}</td>
+                        <td width="200" class="!text-left">{{reg.nombre}}</td>
+                        <td width="50" class="!text-left">{{reg.clegal}}</td>
+                        <td width="70" class="!text-center">{{reg.mdatos.finicio| date:"yyyy-MM-dd"}}</td>
+                        <td width="70" class="!text-center">{{reg.mdatos.ffin| date:"yyyy-MM-dd"}}</td>
+                        <td width="100" class="!text-center">
+                            <div class="flex justify-center">
+                                <acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="summary">
+                    <div class="f-acciones-footer" *ngIf="ins">
+                        <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+                    </div>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>
+
+
+
+<p-dialog appendTo="body" header="Sustento comprobante" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" [style]="{width: '650px'}">
+    <form #formDialogo="ngForm" autocomplete="off">
+        <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-5">
+                    <label for="pkcdetalle" class="f-outputlabel required">Código sustento:</label>
+                </div>
+                <div class="col-span-12 md:col-span-2">
+                    <input class="!w-full" type="text" pInputText id="pkcdetalle" name="pkcdetalle" [(ngModel)]="registro.pk" [disabled]="true" entero />
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-5">
+                    <label for="fnombre" class="f-outputlabel required">Nombre:</label>
+                </div>
+                <div class="col-span-12 md:col-span-7">
+                    <input class="!w-full" type="text" pInputText id="fnombre" name="fnombre" [(ngModel)]="registro.nombre" mayusculas required [disabled]="!editable" maxlength="200">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-5">
+                    <label for="clegal" class="f-outputlabel required">Código legal:</label>
+                </div>
+                <div class="col-span-12 md:col-span-2">
+                    <input class="!w-full" type="text" pInputText id="clegal" name="clegal" [(ngModel)]="registro.clegal" [disabled]="!editable" required entero maxlength="2">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-5">
+                    <label for="finicio" class="f-outputlabel required">Fecha inicio:</label>
+                </div>
+                <div class="col-span-9 md:col-span-7">
+                    <p-datepicker name="finicio" [(ngModel)]="registro.mdatos.finicio" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-22+':'+(anioactual+10)"
+                        [dateFormat]="formatofecha" required showButtonBar="true" appendTo="body"></p-datepicker>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-5">
+                    <label for="ffin" class="f-outputlabel">Fecha fin:</label>
+                </div>
+                <div class="col-span-9 md:col-span-7">
+                    <p-datepicker name="ffin" [(ngModel)]="registro.mdatos.ffin" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-7+':'+(anioactual+10)"
+                        [dateFormat]="formatofecha" showButtonBar="true" appendTo="body"></p-datepicker>
+                </div>
+            </div>
+
+        </div>
+        <footer>
+            <acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo"></acciones-dialogo>
+        </footer>
+    </form>
+</p-dialog>

@@ -1,0 +1,18 @@
+<button pButton type="button" name="impresora" id="impresora" [ngClass]="getBotonClases()" icon="pi pi-print !text-3xl" (click)="mostrarDialogo()">
+</button>
+
+<p-dialog appendTo="body" header="Servidor de Impresión" [(visible)]="display" [style]="{width: '400px'}">
+    <div [hidden]="servidorconectado">
+        <button pButton type="button" name="conectar" id="conectar" label="Conectar" class="p-button-rounded" icon="pi pi-print" (click)="conectarServidorImpresion()">
+        </button>
+    </div>
+
+    <div class="grid grid-cols-12 gap-1">
+        <div class="col-span-12 md:col-span-4">Estado servidor:</div>
+        <div class="col-span-12 md:col-span-8">{{servidorconectado ? 'SI' : 'NO'}}</div>
+    </div>
+    <div class="grid grid-cols-12 gap-1">
+        <div class="col-span-12 md:col-span-4">Ultimo mensaje:</div>
+        <div class="col-span-12 md:col-span-8">{{ultimomsgservidor}}</div>
+    </div>
+</p-dialog>

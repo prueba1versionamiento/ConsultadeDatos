@@ -1,0 +1,104 @@
+<p-dialog appendTo="body" header="" [(visible)]="mostrarDialogoRegistros" [modal]="true" position="center" appendTo="body">
+    <div class="col-span-12">
+        <p-treeTable [value]="root" selectionMode="single" [(selection)]="nodoSeleccionado" dataKey="reg.pk.carea" styleClass="p-treetable-gridlines">
+            <ng-template pTemplate="caption">
+                <div class="text-lg font-bold">Cargos del Area: {{this.mcampos.narea}}</div>
+            </ng-template>
+            <ng-template pTemplate="header">
+                <tr>
+                    <th width="150" class="text-500">Orden</th>
+                    <th class="text-left text-500">Nombre</th>
+                    <th width="100" class="text-center text-500">Activo</th>
+                    <th width="100" class="text-center text-500">Por Aprobar</th>
+                    <th width="150" class="text-500">Acciones</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-rowNode let-data="rowData">
+                <tr [ttRow]="rowNode" [ttSelectableRow]="rowNode">
+                    <td>
+                        <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
+                        {{data.reg.orden}}
+                    </td>
+                    <td class="!text-left">{{data.nombre}}</td>
+                    <td width="100">
+                        <div class="flex justify-center">
+                            <p-checkbox size="large" [ngModel]="data.reg.activo" [binary]="true" [disabled]="true"></p-checkbox>
+                        </div>
+                    </td>
+                    <td width="100">
+                        <div class="flex justify-center">
+                            <p-checkbox size="large" [ngModel]="data.reg.aprobadoth" [binary]="true" [disabled]="true"></p-checkbox>
+                        </div>
+                    </td>
+                    <td class="!text-right">
+                        <div class="f-table-actions">
+                            <app-acciones-arbol [componente]="componentehijo" [nodo]="rowNode" [mostrarEditar]="data.reg.pk.ccargo>=0"></app-acciones-arbol>
+                        </div>
+                    </td>
+                </tr>
+            </ng-template>
+        </p-treeTable>
+    </div>
+</p-dialog>
+
+<p-dialog appendTo="body" header="" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" appendTo="body">
+    <form #formDialogoProv="ngForm" autocomplete="off">
+        <div class="f-dialogo " style="max-width: 650px">
+            <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="ccargo" class="f-outputlabel required">Código</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-4">
+                        <input class="!w-full" type="text" pInputText name="ccargo" [(ngModel)]="registro.pk.ccargo" required entero maxlength="4" [disabled]="true" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="nombre" class="f-outputlabel required">Nombre</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-9">
+                        <input class="!w-full" type="text" pInputText name="nombre" [(ngModel)]="registro.nombre" required mayusculas maxlength="60" [disabled]="!editable || tran == 18" required />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="orden" class="f-outputlabel required">Orden</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-3">
+                        <input class="!w-full" type="text" pInputText name="orden" [(ngModel)]="registro.orden" required entero maxlength="3" [disabled]="!editable || tran == 18" required />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="aprobadoth" class="f-outputlabel">Aprobar?</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <p-checkbox size="large" name="aprobadoth" [(ngModel)]="registro.aprobadoth" [binary]="true" [disabled]="!editable"></p-checkbox>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="registro.pk.ccargo!=-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="ccargopadre" class="f-outputlabel required">Cargo padre</label>
+                    </div>
+                    <div class="col-span-2 md:col-span-1">
+                        <input class="!w-full" type="text" pInputText name="ccargopadre" [(ngModel)]="registro.ccargopadre" [readOnly]="true" [disabled]="!editable || tran == 18" />
+                    </div>
+                    <div class="col-span-8 md:col-span-6">
+                        <input class="!w-full" type="text" pInputText name="ncargopadre" [(ngModel)]="registro.mdatos.ncargopadre" [readOnly]="true" [disabled]="!editable || tran == 18" />
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+    </form>
+    <footer>
+        <acciones-dialogo [formAcciones]="formDialogoProv" [componente]="componentehijo"></acciones-dialogo>
+    </footer>
+</p-dialog>

@@ -1,0 +1,33 @@
+<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+	<div class="col-span-12">
+		<div [hidden]="showVideo"><button pButton type="button" label="Capturar" style="" class="f-btn blue-btn" icon="fa fa-photo" (click)="capture()"></button></div>
+		<div [hidden]="!showVideo"><button pButton type="button" label="Ver Camara" style="" class="f-btn blue-btn" icon="fa fa-photo" (click)="mostrarVideo()"></button></div>
+	</div>
+
+
+	<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+		<div class="col-span-6">
+			<div class="col-span-4">
+				<label class="f-outputlabel">Ancho</label>
+			</div>
+			<div class="col-span-2">
+				<input class="!w-full" type="text" pInputText [(ngModel)]="width" />
+			</div>
+		</div>
+		<div class="col-span-6">
+			<div class="col-span-4">
+				<label class="f-outputlabel">Alto</label>
+			</div>
+			<div class="col-span-2">
+				<input class="!w-full" type="text" pInputText [(ngModel)]="height" />
+			</div>
+		</div>
+
+		<div [hidden]="showVideo">
+			<video #videoplayer [width]="width" [height]="height" autoplay></video>
+		</div>
+		<div [hidden]="!showVideo">
+			<canvas #canvas [width]="width" [height]="height"></canvas>
+		</div>
+	</div>
+</div>

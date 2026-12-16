@@ -1,0 +1,153 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+    </div>
+
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+        <div class="grid grid-cols-12 col-span-10 gap-1">
+            <div class="col-span-12 md:col-span-3">
+                <label for="fnproveedor" class="f-outputlabel required">Nombre contribuyente (compra)</label>
+            </div>
+            <div class="col-span-12 md:col-span-5"> {{mcampos.nproveedor}}</div>
+        </div>
+        <div class="grid grid-cols-12 col-span-10 gap-1">
+            <div class="col-span-12 md:col-span-3">
+                <label for="fncontribuyente" class="f-outputlabel required">Tipo de contribuyente (compra)</label>
+            </div>
+            <div class="col-span-12 md:col-span-5"> {{mcampos.ncontrobuyente}}</div>
+        </div>
+    </form>
+
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="col-span-12">
+            <p-table [value]="lregistros" dataKey="idreg" [scrollable]="true" scrollHeight="575px">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Retención impuestos contribuyente</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true">
+                        <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+                    </acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="140" class="!text-left">Tipo contribuyente vende</th>
+                        <th width="80" class="!text-left">Módulo</th>
+                        <th width="80" class="!text-left">Producto</th>
+                        <th width="100" class="!text-left">Tipo impuesto</th>
+                        <th width="150" class="!text-left">Impuesto</th>
+                        <th width="70" class="!text-center">Acciones</th>
+                    </tr>
+                    <tr>
+                        <th width="140">
+                            <p-select class="w-full" appendTo="body" name="ctipocontrib" [options]="ltipoContribuyenteVende" [(ngModel)]="mfiltros.ctipocontribuyentevende" [filter]="true"
+                                filterBy="label" (onChange)="consultar()" appendTo="body">
+                            </p-select>
+                        </th>
+                        <th width="80">
+                            <p-select class="w-full" appendTo="body" name="cmodulo" [options]="lmodulosfiltros" [(ngModel)]="mfiltros.cmodulo" [filter]="true" filterBy="label" (onChange)="consultar()"
+                                appendTo="body"></p-select>
+                        </th>
+                        <th width="80"></th>
+                        <th width="100"></th>
+                        <th width="150"></th>
+                        <th width="70"></th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td width="140" class="!text-left">{{reg.mdatos.nvende}}</td>
+                        <td width="80" class="!text-left">{{reg.mdatos.nmodulo}}</td>
+                        <td width="80" class="!text-left">{{reg.mdatos.nproducto}}</td>
+                        <td width="100" class="!text-left">{{reg.mdatos.ntipoimpuesto}}</td>
+                        <td width="150" class="!text-left">{{reg.mdatos.nimpuesto}}</td>
+                        <td width="70" class="!text-center">
+                            <div class="flex justify-center">
+                                <acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="summary">
+                    <div class="f-acciones-footer" *ngIf="ins">
+                        <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+                    </div>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>
+
+<p-dialog appendTo="body" header="Retención impuesto contribuyente" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" [style]="{width: '720px'}">
+    <form #formDialogo="ngForm" autocomplete="off">
+        <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-6 lg:col-span-3">
+                    <label for="cvende" class="f-outputlabel required">Tipo contribuyente vende</label>
+                </div>
+                <div class="col-span-12 md:col-span-9">
+                    <p-select class="w-full" appendTo="body" name="cvende" [options]="ltipoContribuyenteVende" [(ngModel)]="registro.ctipocontribuyentevende" [disabled]="!editable" required
+                        [filter]="true" filterBy="label" (onChange)="registrarEtiqueta(registro, ltipoContribuyenteVende, 'ctipocontribuyentevende', 'nvende')" appendTo="body"></p-select>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="fcmodulo" class="f-outputlabel required">Módulo</label>
+                </div>
+                <div class="col-span-2 md:col-span-1">
+                    <input class="!w-full" name="fcmod" type="text" pInputText [(ngModel)]="registro.cmodulo" [readOnly]="true" required />
+                </div>
+                <div class="col-span-9 md:col-span-7">
+                    <input class="!w-full" type="text" pInputText name="fnmod" [(ngModel)]="registro.mdatos.nmodulo" [readOnly]="true" />
+                </div>
+                <div class="col-span-1 text-right">
+                    <button pButton type="button" name="lovmod" (click)="mostrarLovModulo()" icon="pi pi-directions" class="p-button-rounded" autofoco>
+                    </button>
+                </div>
+                <app-lov-modulos (eventoLov)=fijarLovModulo($event)></app-lov-modulos>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-6 lg:col-span-3">
+                    <label for="fcproducto" class="f-outputlabel required">Tipo producto</label>
+                </div>
+                <div class="col-span-12 md:col-span-9">
+                    <p-select class="w-full" appendTo="body" name="fcproducto" [options]="lproductos" [(ngModel)]="registro.cproducto" [disabled]="!editable" required [filter]="true" filterBy="label"
+                        appendTo="body" (onChange)="registrarEtiqueta(registro, lproductos, 'cproducto', 'nproducto')"></p-select>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="ftimp" class="f-outputlabel ">Tipo impuesto</label>
+                </div>
+                <div class="col-span-12 md:col-span-7">
+                    <label class="f-outputtext">{{registro.mdatos.ntipoimpuesto}}</label>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="fimpuesto" class="f-outputlabel required">Impuesto</label>
+                </div>
+                <div class="col-span-2 md:col-span-1">
+                    <input class="!w-full" name="fcimpuesto" type="text" pInputText [(ngModel)]="registro.cimpuesto" [readOnly]="true" required />
+                </div>
+                <div class="col-span-9 md:col-span-7">
+                    <input class="!w-full" type="text" pInputText name="fnimpuesto" [(ngModel)]="registro.mdatos.nimpuesto" [readOnly]="true" />
+                </div>
+                <div class="col-span-1 text-right">
+                    <button pButton type="button" name="lovimp" (click)="mostrarLovImpuesto()" icon="pi pi-directions" class="p-button-rounded">
+                    </button>
+                </div>
+                <app-lov-impuestos (eventoLov)=fijarLovImpuestoSelec($event)></app-lov-impuestos>
+            </div>
+
+        </div>
+        <br>
+        <br>
+        <footer>
+            <acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo"></acciones-dialogo>
+        </footer>
+    </form>
+</p-dialog>

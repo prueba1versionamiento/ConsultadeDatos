@@ -1,0 +1,232 @@
+<app-persona-items-produccion></app-persona-items-produccion>
+
+<app-lov-catalogo-productos (eventoCliente)="fijarLovCatalogoProduccion($event)"></app-lov-catalogo-productos>
+@for (item of lnegocios; track item.pk.cnegocio) {
+<p-accordionTab>
+    <ng-template pTemplate="header">
+        <span class="flex items-center gap-2 w-full">
+            <p-chip label="{{item.nombrenegocio + ' - ' + item.descripcionnegocio}}" styleClass="text-lg" />
+        </span>
+    </ng-template>
+    <div class="flex">
+        <div class="w-full cursor-pointer shadow-3 hover:shadow-8 border border-1">
+            <p-card>
+                <ng-template pTemplate="body">
+                    <div class="flex">
+                        <div class="flex-1" (click)="onTap(item)">
+                            <div class="flex flex-1 justify-center">
+                                <div class="text-lg font-bold">
+                                    VENTAS
+                                </div>
+                            </div>
+                            <div class="z-savings-account-border"></div>
+                            <div class="flex justify-between mb-2">
+                                <span>Total:</span>
+                                <span>$ {{totalesVentaPorNegocio[item.pk.cnegocio] | number: '1.2-2'}}</span>
+                            </div>
+                        </div>
+
+                        <p-divider layout="vertical" />
+
+                        <div class="flex-1" (click)="onTap(item)">
+                            <div class="flex flex-1 justify-center">
+                                <div class="text-lg font-bold">
+                                    COSTOS
+                                </div>
+                            </div>
+                            <div class="z-savings-account-border"></div>
+                            <div class="flex justify-between mb-2">
+                                <span>Total:</span>
+                                <span>$ {{totalesCostosPorNegocio[item.pk.cnegocio] | number: '1.2-2'}}</span>
+                            </div>
+                        </div>
+
+                        <p-divider layout="vertical" />
+
+                        <div class="flex-1" (click)="onTap(item)">
+                            <div class="flex flex-1 justify-center">
+                                <div class="text-lg font-bold">
+                                    UTILIDAD BRUTA
+                                </div>
+                            </div>
+                            <div class="z-savings-account-border"></div>
+                            <div class="flex justify-between mb-2">
+                                <span>Total:</span>
+                                <span>$ {{totalesUtilidadPorNegocio[item.pk.cnegocio] | number: '1.2-2'}}</span>
+                            </div>
+                        </div>
+
+                        <p-divider layout="vertical" />
+
+                        <div class="flex-1" (click)="onTapGasto(item)">
+                            <div class="flex flex-1 justify-center">
+                                <div class="text-lg font-bold">
+                                    Gastos Generales
+                                </div>
+                            </div>
+                            <div class="z-savings-account-border"></div>
+                            <div class="flex justify-between mb-2">
+                                <span>Total:</span>
+                                <span>$ {{gastos.totalesGastosPorNegocio[item.pk.cnegocio] | number: '1.2-2'}}</span>
+                            </div>
+                        </div>
+
+                        <p-divider layout="vertical" />
+
+                        <div class="flex-1">
+                            <div class="flex flex-1 justify-center">
+                                <div class="text-lg font-bold">
+                                    Utilidad Neta
+                                </div>
+                            </div>
+                            <div class="z-savings-account-border"></div>
+                            <div class="flex justify-between mb-2">
+                                <span>Total:</span>
+                                <span>$ {{totalesUtilidadPorNegocio[item.pk.cnegocio] - gastos.totalesGastosPorNegocio[item.pk.cnegocio] | number: '1.2-2'}}</span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </ng-template>
+            </p-card>
+        </div>
+    </div>
+</p-accordionTab>
+}
+
+<p-dialog header="PRODUCCIÓN - VENTAS/COSTOS/UTILIDAD" [modal]="true" [(visible)]="mostrarProduccion" [style]="{ width: '80vw' }" [closable]="false">
+    <div class="col-span-12">
+        <app-alert-dialog></app-alert-dialog>
+    </div>
+
+    <p-table [value]="lregistrosFiltrados" [scrollable]="true" scrollHeight="flex" dataKey="idreg">
+        <ng-template pTemplate="caption">
+            <div class="text-lg font-bold">VENTAS/COSTOS/UTILIDAD</div>
+            <acciones-consulta [componente]="componentehijo" [consulta]="false"></acciones-consulta>
+        </ng-template>
+        <ng-template pTemplate="header">
+            <tr>
+                <th style="width: 3rem"></th>
+                <th>Producto</th>
+                <th class="!text-right" width="125">Cantidad a producir</th>
+                <th class="!text-right" width="150">Valor Unitario</th>
+                <th class="!text-right" width="150">Total de Venta</th>
+                <th class="!text-right" width="150">Costo Unitario</th>
+                <th class="!text-right" width="150">Costo Produccion</th>
+                <th class="!text-right" width="150">Utilidad Bruta</th>
+                <th width="50"></th>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-reg let-expanded="expanded">
+            <tr>
+                <td class="pt-5">
+                    <p-button type="button" pRipple [pRowToggler]="reg" [text]="true" [rounded]="true" [plain]="true" [icon]="expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'" />
+                </td>
+                <td class="pt-5">{{reg?.mdatos?.nombreProducto}}</td>
+                <td class="pt-5" width="125">
+                    <p-floatLabel variant="in">
+                        <input class="!w-full" type="text" pInputText id="{{reg?.mdatos?.nombreProducto}}" [(ngModel)]="reg.cantidad" (keypress)="validarNumero($event)" class="!text-right"
+                            (ngModelChange)="procesoSumatoria()" min="0" [maxlength]="12" required />
+                        <label for="{{reg?.mdatos?.nombreProducto}}">{{reg?.mdatos?.unidad}}</label>
+                    </p-floatLabel>
+                </td>
+                <td class="pt-5 !text-right" width="150">
+                    <p-inputgroup>
+                        <p-inputgroup-addon>
+                            <i class="pi pi-dollar"></i>
+                        </p-inputgroup-addon>
+                        <input class="!w-full" type="text" pInputText [(ngModel)]="reg.valor" (ngModelChange)="procesoSumatoria()" numero [maxlength]="12" required />
+                    </p-inputgroup>
+                </td>
+                <td class="pt-5 !text-right" width="150">
+                    $ {{reg.cantidad * reg.valor | number: '1.2-2'}}
+                </td>
+                <td class="pt-5 !text-right" width="150">
+                    $ {{reg.costounitario | number: '1.2-2'}}
+                </td>
+                <td class="pt-5 !text-right" width="150">
+                    $ {{reg.mdatos.costoProduccion | number: '1.2-2'}}
+                </td>
+                <td class="pt-5 !text-right" width="150">
+                    $ {{reg.mdatos.utilidad | number: '1.2-2'}}
+                </td>
+                <td class="pt-5" width="50">
+                    <div class="f-table-actions">
+                        <acciones-reg [componente]="componentehijo" [reg]="reg" [mostrarEditar]="false"></acciones-reg>
+                    </div>
+                </td>
+            </tr>
+        </ng-template>
+        <ng-template #expandedrow let-regItemDetalle>
+            <tr>
+                <td colspan="9">
+                    <div class="p-5">
+                        <p-table [value]="listaItemsProduccion(regItemDetalle)" [scrollable]="true" scrollHeight="flex">
+                            <ng-template pTemplate="caption">
+                                <div class="text-lg font-bold">DETALLE DEL PRODUCTO</div>
+                                <acciones-consulta [componente]="personaItemsProduccionComponent.componentehijo" [consulta]="false"></acciones-consulta>
+                            </ng-template>
+                            <ng-template pTemplate="header">
+            <tr>
+                <th>Insumos</th>
+                <th class="!text-right" width="125">Cantidad</th>
+                <th class="!text-right" width="175">Costo Unitario</th>
+                <th class="!text-right" width="175">Costo Total</th>
+                <th width="50"></th>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-regItem>
+            <tr>
+                <td class="pt-5">{{regItem?.mdatos?.nombreMateriaPrima}}</td>
+                <td class="pt-5" width="125">
+                    <p-floatLabel>
+                        <input class="!w-full" type="text" pInputText id="{{reg?.mdatos?.nombreProducto}}" [(ngModel)]="regItem.cantidad" (keypress)="validarNumero($event)" class="!text-right"
+                            (ngModelChange)="procesoSumatoriaItems(regItemDetalle, mcampos.cnegocio)" min="0" [maxlength]="12" required />
+                        <label for="{{reg?.mdatos?.nombreProducto}}">{{reg?.mdatos?.unidad}}</label>
+                    </p-floatLabel>
+                </td>
+                <td class="pt-5 !text-right" width="175">
+                    <p-inputgroup>
+                        <p-inputgroup-addon>
+                            <i class="pi pi-dollar"></i>
+                        </p-inputgroup-addon>
+                        <input class="!w-full" type="text" pInputText [(ngModel)]="regItem.costounitario" (ngModelChange)="procesoSumatoriaItems(regItemDetalle, mcampos.cnegocio)" numero
+                            [maxlength]="12" required />
+                    </p-inputgroup>
+                </td>
+                <td class="pt-5 !text-right" width="175">
+                    $ {{regItem.valor | number: '1.2-2'}}
+                </td>
+                <td class="pt-5" width="50">
+                    <div class="f-table-actions">
+                        <acciones-reg [componente]="personaItemsProduccionComponent.componentehijo" [reg]="regItem" [mostrarEditar]="false"></acciones-reg>
+                    </div>
+                </td>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="summary">
+            <div class="f-acciones-footer">
+                @if(ins){
+                <button type="button" pButton icon="pi pi-plus-circle" (click)="agregarNuevItemProduccion(regItemDetalle)" label="Agregar" class="f-btn f-float-left p-button-warn"></button>
+                }
+            </div>
+        </ng-template>
+    </p-table>
+    </div>
+    </td>
+    </tr>
+    </ng-template>
+    <ng-template pTemplate="summary">
+        <div class="f-acciones-footer">
+            @if(ins){
+            <button type="button" pButton icon="pi pi-plus-circle" (click)="agregarNuevaProduccion()" label="Agregar" class="f-btn f-float-left p-button-warn"></button>
+            }
+        </div>
+    </ng-template>
+    </p-table>
+    <ng-template pTemplate="footer">
+        <button type="button" pButton icon="pi pi-check-circle" (click)="cerrarDialogo()" label="Aceptar" class="f-btn">
+        </button>
+    </ng-template>
+</p-dialog>

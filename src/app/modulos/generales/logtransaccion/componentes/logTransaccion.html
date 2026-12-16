@@ -1,0 +1,197 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-2">
+				<label for="fcmodulo" class="f-outputlabel">Módulo</label>
+			</div>
+			<div class="col-span-1 md:col-span-1">
+				<input class="!w-full" type="text" pInputText id="fcmodulo" name="fcmodulo" [(ngModel)]="mfiltros.cmodulo" entero autofoco maxlength="2" />
+			</div>
+			<div class="col-span-11 md:col-span-4">
+				<p-select class="w-full" appendTo="body" id="fcmodulo" name="fcmodulo" [options]="lmodulos" [(ngModel)]="mfiltros.cmodulo" [filter]="true" filterBy="label"></p-select>
+			</div>
+		</div>
+	</form>
+
+
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Log de transacciones</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="140" class="!text-left">Fecha</th>
+						<th width="120" class="!text-left">Usuario</th>
+						<th width="60" class="f-rigth">C.mod</th>
+						<th width="60" class="f-rigth">C.tran</th>
+						<th class="!text-left">Transacción</th>
+						<th width="50" class="!text-left">Tipo</th>
+						<th width="60" class="f-rigth">Tiempo</th>
+						<th class="!text-left">Mensaje</th>
+						<th width="70" class="!text-left">Acciones</th>
+					</tr>
+					<tr>
+						<th></th>
+						<th class="!text-right"><input class="!w-full" type="text" pInputText name="fcusu" [(ngModel)]="mfiltros.cusuario" mayusculas maxlength="20" autofoco
+								(keyup.enter)="ejecutarCons($event)" /></th>
+						<th></th>
+						<th class="!text-left"><input class="!w-full" type="text" pInputText name="fctrans" [(ngModel)]="mfiltros.ctransaccion" entero maxlength="4"
+								(keyup.enter)="ejecutarCons($event)" /></th>
+						<th></th>
+						<th></th>
+						<th></th>
+						<th></th>
+						<th></th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td width="140" class="!text-left">{{reg.freal | date: 'yyyy-MM-dd hh:mm:ss'}}</td>
+						<td width="120" class="!text-left">{{reg.cusuario}}</td>
+						<td width="60" class="f-rigth">{{reg.cmodulo}}</td>
+						<td width="60" class="f-rigth">{{reg.ctransaccion}}</td>
+						<td class="!text-left">{{reg.mdatos.ntransaccion}}</td>
+						<td width="50" class="!text-left">{{reg.tipo}}</td>
+						<td width="60" class="f-rigth">{{reg.tiempo}}</td>
+						<td class="!text-left">{{reg.mensusuario}}</td>
+						<td width="70">
+							<div class="f-table-actions">
+								<acciones-reg [componente]="componentehijo" [reg]="reg" [mostrarEliminar]="false"></acciones-reg>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+			</p-table>
+
+		</div>
+	</div>
+</div>
+
+
+
+<p-dialog appendTo="body" header="Log de Transacciones" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center">
+	<form #formDialogoProv="ngForm" autocomplete="off">
+		<div class="f-dialogo" style="max-width: 700px">
+			<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+				<div class="grid grid-cols-12 col-span-4 gap-1">
+					<div class="col-span-12 md:col-span-5">
+						<label for="ccompania" class="f-outputlabel required">Compañía</label>
+					</div>
+					<div class="col-span-12 md:col-span-3">
+						<input class="!w-full" type="text" pInputText id="ccompania" name="ccompania" [(ngModel)]="registro.ccompania" [disabled]="true" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-4 gap-1">
+					<div class="col-span-12 md:col-span-5">
+						<label for="cagencia" class="f-outputlabel required">Agencia</label>
+					</div>
+					<div class="col-span-12 md:col-span-3">
+						<input class="!w-full" type="text" pInputText id="cagencia" name="cagencia" [(ngModel)]="registro.cagencia" [disabled]="true" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-4 gap-1">
+					<div class="col-span-12 md:col-span-5">
+						<label for="csucursal" class="f-outputlabel required">Sucursal</label>
+					</div>
+					<div class="col-span-12 md:col-span-3">
+						<input class="!w-full" type="text" pInputText id="csucursal" name="csucursal" [(ngModel)]="registro.csucursal" [disabled]="true" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="pk" class="f-outputlabel required">Código</label>
+					</div>
+					<div class="col-span-12 md:col-span-6">
+						<input class="!w-full" type="text" pInputText id="pk" name="pk" [(ngModel)]="registro.pk" autofoco required maxlength="3" [disabled]="true" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="freal" class="f-outputlabel required">Fecha</label>
+					</div>
+					<div class="col-span-12 md:col-span-3">
+						<input class="!w-full" type="text" pInputText id="freal" name="freal" [value]="registro.freal | date: 'yyyy-MM-dd hh:mm:ss'" [disabled]="true" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="cusuario" class="f-outputlabel required">Usuario</label>
+					</div>
+					<div class="col-span-12 md:col-span-3">
+						<input class="!w-full" type="text" pInputText id="cusuario" name="cusuario" [(ngModel)]="registro.cusuario" [disabled]="true" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="cmodulo" class="f-outputlabel required">Módulo</label>
+					</div>
+					<div class="col-span-12 md:col-span-2">
+						<input class="!w-full" type="text" pInputText id="cmodulo" name="cmodulo" [(ngModel)]="registro.cmodulo" [disabled]="true" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="ctransaccion" class="f-outputlabel required">Transacción</label>
+					</div>
+					<div class="col-span-12 md:col-span-2">
+						<input class="!w-full" type="text" pInputText id="ctransaccion" name="ctransaccion" [(ngModel)]="registro.ctransaccion" [disabled]="true" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="tipo" class="f-outputlabel required">Tipo</label>
+					</div>
+					<div class="col-span-12 md:col-span-2">
+						<input class="!w-full" type="text" pInputText id="tipo" name="tipo" [(ngModel)]="registro.tipo" [disabled]="true" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="crespuesta" class="f-outputlabel required">Código respuesta</label>
+					</div>
+					<div class="col-span-12 md:col-span-2">
+						<input class="!w-full" type="text" pInputText id="crespuesta" name="crespuesta" [(ngModel)]="registro.crespuesta" [disabled]="true" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="cterminal" class="f-outputlabel required">IP</label>
+					</div>
+					<div class="col-span-12 md:col-span-2">
+						<input class="!w-full" type="text" pInputText id="cterminal" name="cterminal" [(ngModel)]="registro.cterminal" [disabled]="true" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="mensusuario" class="f-outputlabel required">Mensaje</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<textarea pTextarea variant="filled" class="!w-full" id="mensusuario" name="mensusuario" [(ngModel)]="registro.mensusuario" [disabled]="true" rows="5"></textarea>
+					</div>
+				</div>
+			</div>
+			<footer>
+				<acciones-dialogo [formAcciones]="formDialogoProv" [componente]="componentehijo"></acciones-dialogo>
+			</footer>
+		</div>
+	</form>
+</p-dialog>

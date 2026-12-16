@@ -1,0 +1,63 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+    </div>
+
+
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 border border-1 gap-3">
+        <div class="grid grid-cols-12 col-span-4 gap-1">
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-11">
+                    <p-floatLabel>
+                        <input class="!w-full" type="text" pInputText name="cproc" [(ngModel)]="mcampos.nmodulo" [readOnly]="true" required />
+                        <label for="cproc" class="f-outputlabel">Módulo</label>
+                    </p-floatLabel>
+                </div>
+                <div class="col-span-1">
+                    <button pButton type="button" name="lovmod" (click)="mostrarLovModulo()" icon="pi pi-directions" class="p-button-rounded"></button>
+                </div>
+                <app-lov-modulos (eventoLov)=fijarLovModuloSelec($event)></app-lov-modulos>
+            </div>
+
+        </div>
+    </form>
+
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 text-right">
+            <button type="button" class="w-full" pButton icon="pi pi-search" (click)="consultar()" class="f-btn" label="Consultar" style="margin-left:10px"></button>
+        </div>
+    </div>
+
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="col-span-12">
+            <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">TAREAS EN PROCESO</div>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="80" class="!text-left">Zona</th>
+                        <th width="50" class="!text-left">Producto</th>
+                        <th width="120" class="!text-left">Tipo Producto</th>
+                        <th width="200" class="!text-left">Sucursal</th>
+                        <th width="200" class="!text-left">Trámite</th>
+                        <th width="200" class="!text-left">Tarea</th>
+                        <th width="100" class="!text-left">Total</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td width="80" class="!text-left">{{reg.ZONA}}</td>
+                        <td width="50" class="!text-left">{{reg.PRODUCTO}}</td>
+                        <td width="120" class="!text-left">{{reg.TIPO_PRODUCTO}}</td>
+                        <td width="200" class="!text-left">{{reg.SUCURSAL}}</td>
+                        <td width="200" class="!text-left">{{reg.TRAMITE}}</td>
+                        <td width="200" class="!text-left">{{reg.TAREA}}</td>
+                        <td width="200" class="!text-center">{{reg.CANTIDAD_TAREAS}}</td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+
+    </div>
+</div>

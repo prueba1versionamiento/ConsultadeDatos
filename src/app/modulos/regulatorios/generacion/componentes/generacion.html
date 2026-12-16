@@ -1,0 +1,81 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-2">
+				<label for="fpkentidad" class="f-outputlabel required">Entidad</label>
+			</div>
+			<div class="col-span-12 md:col-span-4">
+				<p-select class="w-full" appendTo="body" id="fpkentidad" name="fpkentidad" [options]="lRegEntidad" [(ngModel)]="mfiltrosigual.pk_centidad" required [filter]="true"
+					filterBy="label"></p-select>
+			</div>
+		</div>
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-2">
+				<label for="frecuencia" class="f-outputlabel required">Frecuencia</label>
+			</div>
+			<div class="col-span-12 md:col-span-4">
+				<p-select class="w-full" appendTo="body" name="frecuencia" [options]="lfrecuencia" [(ngModel)]="mfiltros.cfrecuencia" (onChange)="consultar()" [filter]="true" filterBy="label"
+					required></p-select>
+			</div>
+		</div>
+
+		<div class="col-span-12">
+			<div class="title_separator">
+				<i class="material-icons">adjust</i>
+				<span>Datos de generacion</span>
+			</div>
+			<hr />
+		</div>
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-2">
+				<label for="ftrabajo" class="f-outputlabel required">Fecha de corte</label>
+			</div>
+			<div class="col-span-12 md:col-span-2">
+				<p-datepicker appendTo="body" name="ftrabajo" [(ngModel)]="mcampos.fproceso" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+					[yearRange]="anioactual-100+':'+anioactual" [dateFormat]="formatofecha" showButtonBar="true"></p-datepicker>
+			</div>
+		</div>
+	</form>
+
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Comprobantes</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="100" class="!text-left">Entidad</th>
+						<th width="100" class="!text-left">Código</th>
+						<th class="!text-left">Nombre</th>
+						<th width="150" class="!text-left">Frecuencia</th>
+						<th width="80" class="!text-right">Días de plazo</th>
+						<th class="!text-left">Dependencia</th>
+						<th width="100" class="!text-center">Seleccionar</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td width="100" class="!text-left">{{reg.pk.centidad}}</td>
+						<td width="100" class="!text-left">{{reg.pk.cestructura}}</td>
+						<td class="!text-left">{{reg.nombre}}</td>
+						<td width="150" class="!text-left">{{reg.mdatos.nombreFrecuencia}}</td>
+						<td width="80" class="!text-right">{{reg.diasplazo}}</td>
+						<td class="!text-left">{{reg.cestructurapadre}}</td>
+						<td width="100" class="!text-center">
+							<div class="flex justify-center">
+								<p-checkbox size="large" [(ngModel)]="reg.seleccionado" [binary]="true"></p-checkbox>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary"></ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>

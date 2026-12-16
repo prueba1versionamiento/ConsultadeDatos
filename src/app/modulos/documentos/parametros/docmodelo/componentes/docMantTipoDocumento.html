@@ -1,0 +1,270 @@
+<div class="f-contenedor-transaccion">
+
+    <div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12">
+            <div class="title_separator">
+                <i class="material-icons">adjust</i>
+                <span>Tipos de documento</span>
+            </div>
+            <hr />
+        </div>
+        <div class="col-span-12">
+            <p-table [value]="docTipoDocumento.lregistros" [scrollable]="true" scrollHeight="350px" dataKey="idreg">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Tipos de documento</div>
+                    <acciones-consulta [componente]="docTipoDocumento.componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th class="!text-right" width="60">Código</th>
+                        <th class="!text-left">Nombre tipo de documento</th>
+                        <th class="!text-left" width="80">Siglas</th>
+                        <th class="!text-left">Alfresco - Código tipo de documento</th>
+                        <th class="!text-left">Alfresco - Código de carpeta</th>
+                        <th class="!text-left">AWS - Almacenar en S3</th>
+                        <th class="!text-left">AWS - Ruta S3</th>
+                        <th class="!text-center" width="100">Acciones</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td class="!text-right" width="60">{{reg.pk.ctipodocumento}}</td>
+                        <td class="!text-left">{{reg.nombre}}</td>
+                        <td class="!text-left" width="80">{{reg.siglas}}</td>
+                        <td class="!text-left">{{reg.alfctipodocumento}}</td>
+                        <td class="!text-left">{{reg.carpeta}}</td>
+                        <td class="!text-left">
+                            <p-checkbox size="large" name="almacenars3" [(ngModel)]="reg.almacenars3" [binary]="true" [disabled]="true"></p-checkbox>
+                        </td>
+                        <td class="!text-left">{{reg.carpetas3}}</td>
+
+                        <td class="!text-center" width="100">
+                            <div class="f-table-actions">
+                                <acciones-reg [componente]="docTipoDocumento.componentehijo" [reg]="reg"></acciones-reg>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="summary">
+                    <div class="f-acciones-footer" *ngIf="ins">
+                        <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="docTipoDocumento.crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+                    </div>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>
+
+
+
+<p-dialog appendTo="body" header="Tipo de documento" [(visible)]="docTipoDocumento.mostrarDialogoGenerico" [modal]="true" position="center" [style]="{width: '900px'}">
+    <div class="f-dialogo">
+        <form #formDialogoTipodoc="ngForm" autocomplete="off">
+            <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="pkctipodocumento" class="f-outputlabel required">Código</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-3">
+                        <input class="!w-full" type="text" pInputText id="pkctipodocumento" name="pkctipodocumento" [(ngModel)]="docTipoDocumento.registro.pk.ctipodocumento" [disabled]="true" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="nombre" class="f-outputlabel required">Nombre:</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <input class="!w-full" type="text" pInputText id="nombre" name="nombre" [(ngModel)]="docTipoDocumento.registro.nombre" required mayusculas maxlength="300"
+                            [disabled]="!docTipoDocumento.editable" />
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="siglas" class="f-outputlabel required">Siglas:</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <input class="!w-full" type="text" pInputText id="siglas" name="siglas" [(ngModel)]="docTipoDocumento.registro.siglas" required mayusculas maxlength="10"
+                            [disabled]="!editable" />
+                    </div>
+                </div>
+
+                <div class="col-span-12">
+                    <div class="title_separator">
+                        <i class="material-icons">adjust</i>
+                        <span>AWS</span>
+                    </div>
+                    <hr />
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="almacenars3" class="f-outputlabel required">Almacenar en S3: </label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <p-checkbox size="large" name="almacenars3" [(ngModel)]="docTipoDocumento.registro.almacenars3" [binary]="true" [disabled]="!editable"></p-checkbox>
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="carpetas3" class="f-outputlabel">Ruta S3:</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <input class="!w-full" type="text" pInputText id="carpetas3" name="carpetas3" [(ngModel)]="docTipoDocumento.registro.carpetas3" maxlength="100" [disabled]="!editable"
+                            placeholder="<Empresa>/<Modelo>/<Campo>/<Campos adicionales ${sucursal}, etc>" />
+                    </div>
+                </div>
+
+                <div class="col-span-12">
+                    <div class="title_separator">
+                        <i class="material-icons">adjust</i>
+                        <span>Alfresco</span>
+                    </div>
+                    <hr />
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="alfctipodocumento" class="f-outputlabel required">Alfresco - Código tipo de documento</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <input class="!w-full" type="text" pInputText id="alfctipodocumento" name="alfctipodocumento" [(ngModel)]="docTipoDocumento.registro.alfctipodocumento" required maxlength="50"
+                            [disabled]="!editable" placeholder="{{componenteprincipal.registro.alfcmodelo}}:[ código de tipo documento sin espacios, sin caracteres especiales ]" />
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="carpeta" class="f-outputlabel">Alfresco - Código de carpeta</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <input class="!w-full" type="text" pInputText id="carpeta" name="carpeta" [(ngModel)]="docTipoDocumento.registro.carpeta" maxlength="100" [disabled]="!editable"
+                            placeholder="cm:[ código de carpeta, reemplazar espacios por: _x0020_ ]" />
+                    </div>
+                </div>
+                <!-- <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+          <div class="col-span-12 md:col-span-4">
+            <label for="ccampobeansubcarpeta" class="f-outputlabel">Nombre subcarpeta(Campo entidad):</label>
+          </div>
+          <div class="col-span-12 md:col-span-8">
+            <input class="!w-full" type="text" pInputText id="ccampobeansubcarpeta" name="ccampobeansubcarpeta" [(ngModel)]="docTipoDocumento.registro.ccampobeansubcarpeta" maxlength="80" [disabled]="!editable" />
+          </div>
+        </div> -->
+            </div>
+        </form>
+
+        <div class="f-datacontent grid grid-cols-12 gap-1 mb-1" *ngIf="docTipoDocumento.registro.pk.ctipodocumento!=null">
+            <div class="col-span-12">
+                <div class="title_separator">
+                    <i class="material-icons">adjust</i>
+                    <span>Campos del tipo de documento</span>
+                </div>
+                <hr />
+            </div>
+            <div class="col-span-12" style="max-height: 250px;">
+                <p-table [value]="obtenerlCamposPorTipoDocumento()" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+                    <ng-template pTemplate="caption">
+                        <div class="text-lg font-bold"></div>
+                    </ng-template>
+                    <ng-template pTemplate="header">
+                        <tr>
+                            <th class="!text-right" width="60">Código</th>
+                            <th class="!text-left">Nombre de campo</th>
+                            <th class="!text-left">Alfresco - Código de campo</th>
+                            <th class="!text-left" width="120">Tipo de dato</th>
+                            <th class="!text-center" width="70">Es filtro?</th>
+                            <th class="!text-center" width="100">Acciones</th>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-reg>
+                        <tr>
+                            <td class="!text-right" width="60">{{reg.pk.ccampo}}</td>
+                            <td class="!text-left">{{reg.nombre}}</td>
+                            <td class="!text-left">{{reg.alfccampo}}</td>
+                            <td class="!text-center" width="120">
+                                <p-select class="w-full" appendTo="body" [options]="docTipoDocumentoCampo['ltipodato']" [(ngModel)]="reg.ctipodato" [disabled]="true" [filter]="true"
+                                    filterBy="label"></p-select>
+                            </td>
+                            <td width="70">
+                                <div class="flex justify-center">
+                                    <p-checkbox size="large" [(ngModel)]="reg.esfiltro" [binary]="true" [disabled]="true"></p-checkbox>
+                                </div>
+                            </td>
+
+                            <td class="!text-center" width="100">
+                                <div class="f-table-actions">
+                                    <acciones-reg [componente]="docTipoDocumentoCampo.componentehijo" [reg]="reg"></acciones-reg>
+                                </div>
+                            </td>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="summary">
+                        <div class="f-acciones-footer" *ngIf="ins">
+                            <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="docTipoDocumentoCampo.crearNuevo()" label="Agregar campo"
+                                class="f-btn f-float-left p-button-warn"></button>
+                        </div>
+                    </ng-template>
+                </p-table>
+            </div>
+        </div>
+
+        <footer>
+            <acciones-dialogo [formAcciones]="formDialogoTipodoc" [componente]="docTipoDocumento.componentehijo"></acciones-dialogo>
+        </footer>
+    </div>
+</p-dialog>
+
+
+
+<p-dialog appendTo="body" header="Campo" [(visible)]="docTipoDocumentoCampo.mostrarDialogoGenerico" [modal]="true" position="center" [contentStyle]="{'overflow':'visible'}">
+    <form #formDialogoCampo="ngForm" autocomplete="off">
+        <div class="f-dialogo" style="max-width: 700px">
+            <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="pkccampo" class="f-outputlabel required">Código</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-3">
+                        <input class="!w-full" type="text" pInputText id="pkccampo" name="pkccampo" [(ngModel)]="docTipoDocumentoCampo.registro.pk.ccampo" [disabled]="true" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="nombre" class="f-outputlabel required">Nombre campo:</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <input class="!w-full" type="text" pInputText id="nombre" name="nombre" [(ngModel)]="docTipoDocumentoCampo.registro.nombre" required maxlength="80" [disabled]="!editable" />
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="alfccampo" class="f-outputlabel required">Código campo alfresco:</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <input class="!w-full" type="text" pInputText id="alfccampo" name="alfccampo" [(ngModel)]="docTipoDocumentoCampo.registro.alfccampo" required maxlength="50"
+                            [disabled]="!editable" />
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="ctipodato" class="f-outputlabel required">Tipo de dato:</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <p-select class="w-full" appendTo="body" id="ctipodato" name="ctipodato" [options]="docTipoDocumentoCampo['ltipodato']" required
+                            [(ngModel)]="docTipoDocumentoCampo.registro.ctipodato" [disabled]="!editable" [filter]="true" filterBy="label"></p-select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="esfiltro" class="f-outputlabel required">Es filtro?:</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <p-checkbox size="large" id="esfiltro" name="esfiltro" [(ngModel)]="docTipoDocumentoCampo.registro.esfiltro" [binary]="true" [disabled]="!editable"></p-checkbox>
+                    </div>
+                </div>
+            </div>
+            <footer>
+                <acciones-dialogo [formAcciones]="formDialogoCampo" [componente]="docTipoDocumentoCampo.componentehijo"></acciones-dialogo>
+            </footer>
+        </div>
+    </form>
+</p-dialog>

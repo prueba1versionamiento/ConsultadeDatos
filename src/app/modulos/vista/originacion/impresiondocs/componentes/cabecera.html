@@ -1,0 +1,21 @@
+<div class="f-acciones-cabecera grid grid-cols-1">
+	<acciones-cabecera [componente]="componentehijo" [mostrarRecargar]="false" [esTramite]="true"></acciones-cabecera>
+</div>
+
+<!-- <app-bpm-datos class="f-bpm-data" (eventoFin)="grabarEjecutarBpm($event)"></app-bpm-datos> -->
+<app-tramite-datos class="f-bpm-data" (eventoConsulta)="consultar()" (eventoFin)="grabarEjecutarBpm($event)"></app-tramite-datos>
+
+<p-tabView>
+	<p-tabPanel header="Datos generales" [selected]="true">
+		<app-acumulacion></app-acumulacion>
+		<app-condiciongiro></app-condiciongiro>
+		<app-solicituddatos></app-solicituddatos>
+		<app-solicitud [condicionGiro]="condicionGiroComponent" [acumulacion]="acumulacionComponent" [cabecera]="componentehijo" [datos]="datos"></app-solicitud>
+	</p-tabPanel>
+	<p-tabPanel header="Firmantes">
+		<app-firmantes></app-firmantes>
+	</p-tabPanel>
+	<p-tabPanel header="Personas Relación">
+		<app-personas-relacion></app-personas-relacion>
+	</p-tabPanel>
+</p-tabView>

@@ -1,0 +1,58 @@
+<app-lov-catalogos-detalle (eventoCliente)=fijarLovCatalogosSelec($event)></app-lov-catalogos-detalle>
+
+<p-dialog header="GASTOS GENERALES" [visible]="mostrarGastos" [modal]="true" position="center" [style]="{ width: '80vw' }" [closable]="false">
+    <div class="col-span-12 mb-2">
+        @for(item of msgserror; track item.id){
+        <p-message [severity]="item.severity" [text]="item.summary" closable></p-message>
+        }
+    </div>
+    <p-table [value]="lregistrosFiltrados" [scrollable]="true" scrollHeight="flex" #tblactivos>
+        <ng-template pTemplate="caption">
+            <div class="text-lg font-bold">Gastos Generales</div>
+            <acciones-consulta [componente]="componentehijo" [consulta]="false"></acciones-consulta>
+        </ng-template>
+        <ng-template pTemplate="header">
+            <tr>
+                <th class="!text-right" width="150">Gasto</th>
+                <th class="!text-right" width="150">Valor (USD)</th>
+                <th width="50"></th>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-reg>
+            <tr>
+                <td>{{reg?.mdatos?.nombreProducto}}</td>
+                <td width="150">
+                    <p-inputgroup>
+                        <p-inputgroup-addon>
+                            <i class="pi pi-dollar"></i>
+                        </p-inputgroup-addon>
+                        <input class="!w-full" type="text" pInputText [(ngModel)]="reg.valor" (ngModelChange)="procesoSumatoria()" numero [maxlength]="12" required />
+                    </p-inputgroup>
+                </td>
+                <td width="50">
+                    <div class="f-table-actions">
+                        <acciones-reg [componente]="componentehijo" [reg]="reg" [mostrarEditar]="false"></acciones-reg>
+                    </div>
+                </td>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="footer">
+            <tr>
+                <td class="!text-right">Gastos Totales (USD)</td>
+                <td class="!text-right">$ {{totalesGastosPorNegocio[mcampos.cnegocio] | number: '1.2-2'}}</td>
+                <td width="50"></td>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="summary">
+            <div class="f-acciones-footer">
+                @if(ins){
+                <button type="button" pButton icon="pi pi-plus-circle" (click)="mostrarLovCatalogos()" label="Agregar" class="f-btn f-float-left p-button-warn"></button>
+                }
+            </div>
+        </ng-template>
+    </p-table>
+    <ng-template pTemplate="footer">
+        <button type="button" pButton icon="pi pi-check-circle" (click)="cerrarDialogo()" label="Aceptar" class="f-btn">
+        </button>
+    </ng-template>
+</p-dialog>

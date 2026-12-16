@@ -1,0 +1,205 @@
+<div class="f-contenedor-transaccion">
+	<form #formularioDirectivo="ngForm" autocomplete="off">
+		<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+			<acciones-editar [formAcciones]="formularioDirectivo" [componentes]="[componentehijo, 
+							 				natural.componentehijo, 
+											detalle.componentehijo,
+											directivo.componentehijo]" class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div *ngIf="!editable" class="col-span-12">
+					<button type="button" class="w-full" pButton icon="pi pi-file-pdf" (click)="mostrarDialogoReportes()" label="" [disabled]="estaVacio(detalle.componentehijo.registro.pk.cpersona)">
+					</button>
+				</div>
+			</acciones-editar>
+			<div class="col-span-12">
+				<div class="title_separator_bg">
+					<i class="material-icons">label_outline</i>
+					<span>Datos de la persona</span>
+				</div>
+				<hr />
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-3">
+					<label for="apellidopaterno" class="f-outputlabel required">Apellido paterno
+					</label>
+				</div>
+				<div class="col-span-12 md:col-span-7">
+					<input class="!w-full" type="text" pInputText id="apellidopaterno" name="apellidopaterno" [(ngModel)]="natural.registro.apellidopaterno" maxlength="30" required mayusculas
+						[disabled]="!editable || tran === 4" autofoco />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-3">
+					<label for="apellidomaterno" class="f-outputlabel required">Apellido materno
+					</label>
+				</div>
+				<div class="col-span-12 md:col-span-7">
+					<input class="!w-full" type="text" pInputText id="apellidomaterno" name="apellidomaterno" [(ngModel)]="natural.registro.apellidomaterno" maxlength="30" mayusculas
+						[disabled]="!editable || tran === 4" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-3">
+					<label for="primernombre" class="f-outputlabel required">Primer nombre
+					</label>
+				</div>
+				<div class="col-span-12 md:col-span-7">
+					<input class="!w-full" type="text" pInputText id="primernombre" name="primernombre" [(ngModel)]="natural.registro.primernombre" maxlength="30" required mayusculas
+						[disabled]="!editable || tran === 4" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-3">
+					<label for="segundonombre" class="f-outputlabel required">Segundo nombre
+					</label>
+				</div>
+				<div class="col-span-12 md:col-span-7">
+					<input class="!w-full" type="text" pInputText id="segundonombre" name="segundonombre" [(ngModel)]="natural.registro.segundonombre" maxlength="30" mayusculas
+						[disabled]="!editable || tran === 4" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-3">
+					<label for="tipoidentificacdetalle" class="f-outputlabel required">Tipo de identificación
+					</label>
+				</div>
+				<div class="col-span-12 md:col-span-7">
+					<p-select class="w-full" appendTo="body" id="tipoidentificacdetalle" name="tipoidentificacdetalle" [options]="detalle.componentehijo.ltipoidentificacion"
+						[(ngModel)]="detalle.registro.tipoidentificacdetalle" required [disabled]="!editable || tran === 4" [filter]="true" filterBy="label"></p-select>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-3">
+					<label for="identiinfgen" class="f-outputlabel required">Identificación
+					</label>
+				</div>
+				<div class="col-span-12 md:col-span-7">
+					<input class="!w-full" type="text" pInputText id="identiinfgen" name="identiinfgen" [(ngModel)]="detalle.registro.identificacion" maxlength="13" required
+						[disabled]="!editable || tran === 4" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-3">
+					<label for="cnacionalidad" class="f-outputlabel required">Nacionalidad
+					</label>
+				</div>
+				<div class="col-span-2 md:col-span-2">
+					<input class="!w-full" name="cnacionalidad" type="text" pInputText [(ngModel)]="natural.registro.cnacionalidad" required [disabled]="!editable || tran === 4"
+						[readOnly]="editable" />
+				</div>
+				<div class="col-span-9 md:col-span-5">
+					<input class="!w-full" type="text" pInputText name="nnacionalidad" [(ngModel)]="natural.registro.mdatos.nnacionalidad" [disabled]="true" />
+				</div>
+				<div class="col-span-1 md:col-span-1" *ngIf="tran != 4">
+					<button pButton type="button" name="lovnacionalidades" (click)="natural.componentehijo.mostrarLovNacionalidades()" *ngIf="editable" icon="pi pi-directions"
+						class="p-button-rounded f-float-right">
+					</button>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-3">
+					<label for="ccargo" class="f-outputlabel required">Cargo:
+					</label>
+				</div>
+				<div class="col-span-2 md:col-span-1">
+					<input class="!w-full" name="ccargo" type="text" pInputText [(ngModel)]="directivo.registro.ccargo" required [disabled]="!editable || tran === 4" [readOnly]="editable" />
+				</div>
+				<div class="col-span-2 md:col-span-2">
+					<input class="!w-full" name="ccargo_area" type="text" pInputText [(ngModel)]="directivo.registro.carea" required [disabled]="!editable || tran === 4" [readOnly]="editable" />
+				</div>
+
+				<div class="col-span-2 md:col-span-5">
+					<input class="!w-full" name="ncargo" type="text" pInputText [(ngModel)]="directivo.registro.mdatos.ncargo" [disabled]="!editable || tran === 4" [readOnly]="editable" />
+				</div>
+
+				<div class="col-span-1 md:col-span-1" *ngIf="tran != 4">
+					<button pButton type="button" name="lovcargo" (click)="directivo.componentehijo.mostrarLovCargo()" *ngIf="editable" icon="pi pi-directions" class="p-button-rounded f-float-right">
+					</button>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-3">
+					<label for="fregistroseps" class="f-outputlabel required">Fecha de Registro SEPS:
+					</label>
+				</div>
+				<div class="col-span-12 md:col-span-7">
+					<p-datepicker name="fregistroseps" [(ngModel)]="directivo.componentehijo.fregistroseps" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+						[yearRange]="anioactual-100+':'+anioactual" [dateFormat]="formatofecha" showButtonBar="true" (onSelect)="directivo.componentehijo.changeFregistroSeps($event)"
+						[disabled]="!editable || tran === 4"></p-datepicker>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-3">
+					<label for="emailcorp" class="f-outputlabel">Email corporativo</label>
+				</div>
+				<div class="col-span-12 md:col-span-7">
+					<input class="!w-full" type="text" pInputText name="emailcorp" [(ngModel)]="directivo.registro.emailcorporativo" maxlength="120" [disabled]="!editable" />
+				</div>
+			</div>
+
+			<div class="col-span-12">
+				<div class="title_separator_bg">
+					<i class="material-icons">label_outline</i>
+					<span>Firma electrónica</span>
+				</div>
+				<hr />
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6 items-center">
+				<div class="col-span-12 md:col-span-4 items-center">
+					<label for="passwordfirma" class="f-outputlabel">Contraseña
+						<i class="material-icons f-tooltip" pTooltip="La contraseña no se almacenara en ningun momento. Es para validar la autenticidad de la firma">info</i>
+					</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<input class="!w-full" type="password" pInputText id="passwordfirma" name="passwordfirma" [(ngModel)]="directivo.registro.mdatos.passwordfirma" maxlength="30"
+						[disabled]="tran != 4" />
+				</div>
+			</div>
+
+			<div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="tran === 4">
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-3"></div>
+					<div class="col-span-6">
+						<p-fileUpload [chooseLabel]="directivo.nombreArchivoGeneral || 'Escoger archivo'" [chooseIcon]="!estaVacio(directivo.nombreArchivoGeneral) ? 'pi pi-check' : 'pi pi-upload'"
+							[auto]="true" name="archivos[]" (onSelect)="directivo.onSelectArchivo($event)" (onClear)="directivo.onCancelArchivo($event)" [multiple]="false" accept=".p12"
+							[uploadLabel]="" maxFileSize="2000000" [showUploadButton]="false" [disabled]="grabo" [showCancelButton]="!grabo">
+						</p-fileUpload>
+					</div>
+				</div>
+			</div>
+
+		</div>
+	</form>
+</div>
+
+<p-dialog appendTo="body" header="Reportes Directivo" [(visible)]="mostrarDialogoReporte" [modal]="true" position="center" [style]="{width: '1000px'}">
+	<div class="col-span-12 mb-1">
+		<app-alert-dialog></app-alert-dialog>
+	</div>
+	<form #formDialogo="ngForm" autocomplete="off">
+		<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-10">
+					<label class="f-outputtext">Informacion Consolidada</label>
+				</div>
+				<div class="col-span-12 md:col-span-2">
+					<app-jasper #jasperdirinfogeneral [componente]="componentehijo" [mostrarexcel]="false" metododescargar="descargarReporteDirectivoInfoGeneral" class="!text-right">
+					</app-jasper>
+				</div>
+			</div>
+		</div>
+		<footer>
+			<acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo" [mostrarConfirmar]="false" metodoCancelar="cerrarDialogoReportes"></acciones-dialogo>
+		</footer>
+	</form>
+</p-dialog>

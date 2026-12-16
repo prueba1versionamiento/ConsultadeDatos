@@ -1,0 +1,145 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Secuencias</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="150" class="!text-left">Código</th>
+						<th class="!text-left">Descripcion</th>
+						<th width="80" class="!text-right">Val.Inicial</th>
+						<th width="100" class="!text-right">Val.Final</th>
+						<th width="100" class="!text-right">Val.Incremento</th>
+						<th width="100" class="!text-right">Val.Actual</th>
+						<th width="60" class="!text-center">Cíclica</th>
+						<th width="100" class="!text-left">Acciones</th>
+					</tr>
+					<tr>
+						<th class="!text-left"><input class="!w-full" type="text" pInputText name="fcod" [(ngModel)]="mfiltros.pk" mayusculas maxlength="12" autofoco
+								(keyup.enter)="ejecutarCons($event)" /></th>
+						<th class="!text-left"><input class="!w-full" type="text" pInputText name="fdesc" [(ngModel)]="mfiltros.descripcion" mayusculas maxlength="100"
+								(keyup.enter)="ejecutarCons($event)" /></th>
+						<th></th>
+						<th></th>
+						<th></th>
+						<th></th>
+						<th></th>
+						<th></th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td width="150" class="!text-left">{{reg.pk.csecuencia}}</td>
+						<td class="!text-left">{{reg.descripcion}}</td>
+						<td width="80" class="!text-right">{{reg.valorinicial}}</td>
+						<td width="100" class="!text-right">{{reg.valorfinal}}</td>
+						<td width="100" class="!text-right">{{reg.valorincremento}}</td>
+						<td width="100" class="!text-right">{{reg.valoractual}}</td>
+						<td width="60">
+							<div class="flex justify-center">
+								<p-checkbox size="large" [ngModel]="reg.ciclica" [binary]="true" [disabled]="true"></p-checkbox>
+							</div>
+						</td>
+						<td width="100">
+							<div class="f-table-actions">
+								<acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary">
+					<div class="f-acciones-footer" *ngIf="ins">
+						<button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+					</div>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>
+
+
+
+<p-dialog appendTo="body" header="Secuencia" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center">
+	<form #formDialogoProv="ngForm" autocomplete="off">
+		<div class="f-dialogo" style="max-width: 700px">
+			<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="pk" class="f-outputlabel required">Código</label>
+					</div>
+					<div class="col-span-12 md:col-span-3">
+						<input class="!w-full" type="text" pInputText id="pk" name="pk" [(ngModel)]="registro.pk.csecuencia" autofoco required maxlength="12"
+							[disabled]="!editable || !registro.esnuevo" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="descripcion" class="f-outputlabel required">Descripción</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<input class="!w-full" type="text" pInputText id="descripcion" name="descripcion" [(ngModel)]="registro.descripcion" required mayusculas maxlength="80"
+							[disabled]="!editable" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="valorinicial" class="f-outputlabel required">Valor inicial</label>
+					</div>
+					<div class="col-span-12 md:col-span-3">
+						<input class="!w-full" type="text" pInputText id="valorinicial" name="valorinicial" [(ngModel)]="registro.valorinicial" required entero maxlength="15" [disabled]="!editable" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="valorfinal" class="f-outputlabel required">Valor final</label>
+					</div>
+					<div class="col-span-12 md:col-span-3">
+						<input class="!w-full" type="text" pInputText id="valorfinal" name="valorfinal" [(ngModel)]="registro.valorfinal" required entero maxlength="15" [disabled]="!editable" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="valorincremento" class="f-outputlabel required">Valor incremento</label>
+					</div>
+					<div class="col-span-12 md:col-span-3">
+						<input class="!w-full" type="text" pInputText id="valorincremento" name="valorincremento" [(ngModel)]="registro.valorincremento" required entero maxlength="15"
+							[disabled]="!editable" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="valoractual" class="f-outputlabel required">Valor actual</label>
+					</div>
+					<div class="col-span-12 md:col-span-3">
+						<input class="!w-full" type="text" pInputText id="valoractual" name="valoractual" [(ngModel)]="registro.valoractual" required entero maxlength="15" [disabled]="!editable" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="ciclica" class="f-outputlabel">Cíclica</label>
+					</div>
+					<div class="col-span-12 md:col-span-3">
+						<p-checkbox size="large" name="ciclica" [(ngModel)]="registro.ciclica" [binary]="true"></p-checkbox>
+					</div>
+				</div>
+
+			</div>
+			<footer>
+				<acciones-dialogo [formAcciones]="formDialogoProv" [componente]="componentehijo"></acciones-dialogo>
+			</footer>
+		</div>
+	</form>
+</p-dialog>

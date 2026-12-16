@@ -1,0 +1,120 @@
+<div class="f-contenedor-transaccion grid">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+    </div>
+
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 mb-1 border border-1">
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-10 md:col-start-2">
+            <div class="col-span-12 md:col-span-2">
+                <label for="fcusuario" class="f-outputlabel">Transferencia</label>
+            </div>
+            <div class="col-span-2 md:col-span-2">
+                <input class="!w-full" id="fcusuario" name="fcusuario" type="text" pInputText [(ngModel)]="mcampos.nombreSucursalOrigen" [readOnly]="true" />
+            </div>
+            <div class="col-span-9 md:col-span-4">
+                <input class="!w-full" type="text" pInputText name="fnpersona" [(ngModel)]="mcampos.nombreAgenciaOrigen" [readOnly]="true" />
+            </div>
+            <div class="col-span-1 md:col-span-1">
+                <button pButton type="button" id="lovdocumento" name="lovdocumento" (click)="mostrarLovDocumentoTransferencia()" icon="pi pi-directions" class="p-button-rounded" autofoco></button>
+            </div>
+            <app-lov-doc-transferencia (eventoCliente)="fijarLovDocumentoTransferenciaSelec($event)"></app-lov-doc-transferencia>
+        </div>
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-10 md:col-start-2">
+            <div class="col-span-12 md:col-span-2">
+                <label class="f-outputlabel">Reportes {{esPagare?'pagarés':'hipotecas'}}</label>
+            </div>
+            <div class="col-span-12 md:col-span-4">
+                <app-jasper #reporteRecepcionDocCus [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporte"></app-jasper>
+            </div>
+        </div>
+    </form>
+
+    <div class="f-datacontent grid grid-cols-12 gap-1">
+        <div class="col-span-12">
+            <p-table [value]="lregistros" [scrollable]="true" scrollHeight="500px" [paginator]="true" [rows]="500" [rowsPerPageOptions]="[100, 300, 500]" sortField="mdatos.csocio">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Documentos que se reciben.</div>
+                </ng-template>
+
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="100" class="!text-left">Identificación</th>
+                        <th class="!text-left">Nombre Socio</th>
+                        <th width="100" class="!text-right">Monto Original</th>
+                        <th width="150" class="!text-left">Clase Garantia</th>
+                        <th width="150" class="!text-left" *ngIf="!esPagare">Nombre Documento</th>
+                        <th width="150" class="!text-left">Estatus</th>
+                        <th width="100" class="!text-left">Número Socio</th>
+                        <th width="100" class="!text-left">Código Operación</th>
+                        <!-- <th width="150" class="!text-left">Sucursal Origen</th> -->
+                        <th width="100" class="!text-left">
+                            Recibe Documento <p-checkbox size="large" (onChange)="seleccionarTodos()" [(ngModel)]="todos" [binary]="true"></p-checkbox>
+                        </th>
+                        <th class="!text-left">Observación Rechazo</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td width="100" class="!text-left">{{reg.mdatos.identificacion}}</td>
+                        <td class="!text-left">{{reg.mdatos.npersona}}</td>
+
+                        <!-- campo monto -->
+                        @if(esContrato){
+                        <td width="100" class="!text-right">{{reg.mdatos.montocontrato | number:'1.2-2'}}</td>
+                        }@else{
+                        <td width="100" class="!text-right" *ngIf="esPagare">{{reg.mdatos.montooriginal | number:'1.2-2'}}</td>
+                        <td width="100" class="!text-right" *ngIf="!esPagare">{{reg.mdatos.montooriginalgarantia | number:'1.2-2'}}</td>
+                        }
+
+                        <td width="150" class="!text-left" *ngIf="esPagare">{{mostrarLabelTabla(reg.mdatos.clasegarantiacdetalle, lclasegarantia)}}</td>
+                        <td width="150" class="!text-left" *ngIf="!esPagare">{{mostrarLabelTabla(reg.mdatos.clasegarantiacdetallegarantia, lclasegarantia)}}</td>
+                        <td width="150" class="!text-left" *ngIf="!esPagare">{{reg.mdatos.ndocumento}}</td>
+
+                        <!-- campo estatus -->
+                        @if(esContrato){
+                        <td width="150" class="!text-left">{{muestraEstatusOperacion(reg.mdatos.cestatuscontrato)}}</td>
+                        }@else{
+                        <td width="150" class="!text-left" *ngIf="esPagare">{{mostrarLabelTabla(reg.mdatos.cestatus, lestatus)}}</td>
+                        <td width="150" class="!text-left" *ngIf="!esPagare">{{mostrarLabelTabla(reg.mdatos.cestatusgarantia, lestatus)}}</td>
+                        }
+
+                        <td width="100" class="!text-left">{{reg.mdatos.csocio}}</td>
+
+                        <!-- campo estatus -->
+                        @if(esContrato){
+                        <td width="100" class="!text-left">{{reg.mdatos.numerocuentacontrato}}</td>
+                        }@else{
+                        <td width="100" class="!text-left">{{reg.pk?.coperacion}}</td>
+                        }
+
+                        <!-- <td width="150" class="!text-left">{{reg.mdatos.nsucursal}}</td> -->
+                        <td width="100" class="!text-center">
+                            <div class="flex justify-center">
+                                <p-checkbox size="large" [(ngModel)]="reg.mdatos.recibedocumento" [binary]="true" (onChange)="enviarRegistro(reg)"></p-checkbox>
+                            </div>
+                        </td>
+                        <td>
+                            <textarea variant="filled" class="!w-full" pTextarea [(ngModel)]="reg.observacionrechazo" mayusculas maxlength="300" cols="5" [autoResize]="true" rows="2"
+                                [disabled]="reg.mdatos.recibedocumento"></textarea>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="footer">
+                    <tr>
+                        <td colspan="2" class="!text-right">Total: </td>
+                        <td class="!text-right">{{totalmonto | number:'1.2-2'}}</td>
+                        <td colspan="4" class="!text-right">Total Documentos Seleccionados: </td>
+                        <td class="!text-right">
+                            <p-inputgroup>
+                                <label for="pk" class="f-outputtext">{{ lregistrosleght }}</label>
+                            </p-inputgroup>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="summary">
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>
+<app-custodio-documento></app-custodio-documento>

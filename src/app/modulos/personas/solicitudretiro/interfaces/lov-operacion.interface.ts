@@ -1,0 +1,62 @@
+export interface LovOperacionI {
+    idreg: null;
+    actualizar: boolean;
+    mdatos: MdatosLovOperacionI;
+    esnuevo: boolean;
+    pk: string;
+    cusuarioejecutivo: string;
+    esacumulacioncartera: null;
+    cusuariocondicionoper: null;
+    fcondicionoperativa: null;
+    ccanalapertura: null;
+    escuentadigital: null;
+    ipcreacuentadigital: null;
+    manejahuella: null;
+    manejalibreta: boolean;
+    finactivalibreta: null;
+    cestatus: string;
+    ccondicionoperativa: string;
+    tipooperacion: string;
+    coperacionsolidaria: null;
+    fapertura: number;
+    fcierre: null;
+    retieneestadocuenta: boolean;
+    csolicitud: null;
+    mensaje: string;
+    mensajeanterior: null;
+    tasapreferencial: null;
+    ccausalcierre: null;
+    cprovincia: string;
+    ccanton: string;
+    cparroquia: string;
+    fdepositorestringido: null;
+    cusuarioinalibreta: null;
+    fvigencia: number;
+    nombre: string;
+    cpersona: number;
+    cmodulo: number;
+    cproducto: number;
+    ctipoproducto: number;
+    ccompania: number;
+    cmoneda: string;
+    cagencia: number;
+    csucursal: number;
+    cagenciaapertura: number;
+    csucursalapertura: number;
+    ccompaniaapertura: number;
+    ctipocredito: string;
+    cfrecueciacorte: number;
+    diacorte: number;
+    cfrecueciacapitalizacion: number;
+    cusuarioapertura: string;
+    cusuariocierre: null;
+    cagenciaretencion: number;
+    csucursalretencion: null;
+    isseleccionado?: boolean;
+}
+
+export interface MdatosLovOperacionI {
+    ntipoproducto: string;
+    nmoneda: string;
+    nproducto: string;
+}

@@ -1,0 +1,42 @@
+<div class="f-contenedor-transaccion">
+	<form #formularioUsuario="ngForm" autocomplete="off">
+		<div class="f-datacontent grid grid-cols-12 gap-2 mb-1">
+			<div class="col-span-12">
+				<div class="title_separator">
+					<i class="material-icons">adjust</i>
+					<span>Catálogo padre</span>
+				</div>
+				<hr />
+			</div>
+
+			<acciones-editar [formAcciones]="formularioUsuario" [componentes]="[componentehijo]" class="grid grid-cols-12 col-span-12 gap-1 mb-1"></acciones-editar>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1">
+				<div class="col-span-12 md:col-span-2">
+					<label for="pk" class="f-outputlabel required">Código</label>
+				</div>
+				<div class="col-span-12 md:col-span-1">
+					<input class="!w-full" type="text" pInputText id="pk" name="pk" [(ngModel)]="registro.pk" autofoco required entero maxlength="4" [disabled]="true" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1">
+				<div class="col-span-12 md:col-span-2">
+					<label for="nombre" class="f-outputlabel required">Nombre</label>
+				</div>
+				<div class="col-span-12 md:col-span-5">
+					<input class="!w-full" type="text" pInputText id="npadre" name="npadre" [(ngModel)]="registro.nombre" maxlength="60" mayusculas [disabled]="!editable" autofoco required />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1">
+				<div class="col-span-12 md:col-span-2">
+					<label for="activocat" class="f-outputlabel">Activo?</label>
+				</div>
+				<div class="col-span-12 md:col-span-5">
+					<p-checkbox size="large" name="activocat" [(ngModel)]="registro.activo" [binary]="true" [disabled]="!editable"></p-checkbox>
+				</div>
+			</div>
+		</div>
+	</form>
+</div>

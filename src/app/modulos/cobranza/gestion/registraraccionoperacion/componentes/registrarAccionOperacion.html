@@ -1,0 +1,34 @@
+<div class="f-acciones-cabecera grid grid-cols-1">
+    <acciones-cabecera [componente]="componentehijo" [mostrarRecargar]="false"></acciones-cabecera>
+</div>
+
+<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+    <div class="col-span-12 md:col-span-9">
+        <app-lov-oper-cartera [componentePadre]="componentehijo"></app-lov-oper-cartera>
+    </div>
+</form>
+
+<p-tabView>
+    <p-tabPanel header="Acciones" [selected]="true">
+        <app-acciones-ope></app-acciones-ope>
+    </p-tabPanel>
+    <p-tabPanel header="Datos generales">
+        <app-solicitud></app-solicitud>
+        <app-datos-generales [solicitud]="solicitudComponent"></app-datos-generales>
+    </p-tabPanel>
+    <p-tabPanel header="Tabla de amortización">
+        <app-tabla-amortizacion></app-tabla-amortizacion>
+    </p-tabPanel>
+    <p-tabPanel header="Valores vencidos">
+        <app-val-vencidos></app-val-vencidos>
+    </p-tabPanel>
+    <p-tabPanel header="Cuentas Débito">
+        <app-cuentas-debito></app-cuentas-debito>
+    </p-tabPanel>
+    <p-tabPanel header="Personas relacionadas">
+        <app-personas-rel></app-personas-rel>
+    </p-tabPanel>
+    <p-tabPanel header="Pagos">
+        <app-car-pagos></app-car-pagos>
+    </p-tabPanel>
+</p-tabView>

@@ -1,0 +1,125 @@
+<div class="f-contenedor-transaccion" *ngIf="mostrar">
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<p-table [value]="obtnerListaPorTipo()" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+				<ng-template pTemplate="header">
+					<tr>
+						<th class="!text-left" width="200">Nombre</th>
+						<th class="!text-left">Tipo de dato</th>
+						<th class="!text-right">Longitud</th>
+						<th width="100" class="!text-center">Requerido?</th>
+						<th class="!text-right">Orden</th>
+						<th width="100" class="!text-left">Acciones</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td class="!text-left" width="200">{{reg.nombre}}</td>
+						<td class="!text-left">{{reg.mdatos.ntipodato}}</td>
+						<td class="!text-right">{{reg.longitud}}</td>
+						<td width="100">
+							<div class="flex justify-center">
+								<p-checkbox size="large" [ngModel]="reg.requerido" [binary]="true" [disabled]="true"></p-checkbox>
+							</div>
+						</td>
+						<td class="!text-right">{{reg.orden}}</td>
+						<td width="100">
+							<div class="f-table-actions">
+								<acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary">
+					<div class="f-acciones-footer" *ngIf="ins">
+						<button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Agregar campo" class="f-btn f-float-left p-button-warn"></button>
+					</div>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>
+
+<app-lov-catalogos (eventoCliente)="fijarLovCatalogosSelec($event)"></app-lov-catalogos>
+<app-lov-catalogos-detalle (eventoCliente)="fijarLovTipodatoSelec($event)"></app-lov-catalogos-detalle>
+
+<p-dialog appendTo="body" header="Campo tipo de activo" [(visible)]="mostrarDialogoGenerico" [modal]="true" [style]="{width: '600px'}" position="center">
+	<form #formDialogo="ngForm" autocomplete="off">
+		<div class="f-dialogo">
+			<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="nombre" class="f-outputlabel required">Nombre</label>
+					</div>
+					<div class="col-span-12 md:col-span-9">
+						<input class="!w-full" type="text" pInputText id="nombre" name="nombre" [(ngModel)]="registro.nombre" autofoco required mayusculas maxlength="60" [disabled]="!editable" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="ctipodato" class="f-outputlabel required">Tipo de dato</label>
+					</div>
+					<div class="col-span-10 md:col-span-1">
+						<input class="!w-full" id="ctipodato" name="ctipodato" type="text" pInputText [ngModel]="registro.tipodatocdetalle" [disabled]="true" />
+					</div>
+					<div class="col-span-11 md:col-span-2">
+						<input class="!w-full" type="text" pInputText id="ntipodato" name="ntipodato" [(ngModel)]="registro.mdatos.ntipodato" required [disabled]="true" />
+					</div>
+					<div class="col-span-1 md:col-span-1">
+						<button pButton type="button" id="lovtipodato" name="lovtipodato" (click)="mostrarLovTipodato()" *ngIf="editable && registro.esnuevo" class="f-float-right"
+							icon="pi pi-directions" class="p-button-rounded">
+						</button>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="registro.tipodatocdetalle==5">
+					<div class="col-span-12 md:col-span-3">
+						<label for="ctipodato" class="f-outputlabel required">Catálogo</label>
+					</div>
+					<div class="col-span-10 md:col-span-1">
+						<input class="!w-full" id="ccatalogo" name="ccatalogo" type="text" pInputText [ngModel]="registro.ccatalogo" required [readOnly]="true" />
+					</div>
+					<div class="col-span-11 md:col-span-7">
+						<input class="!w-full" type="text" pInputText id="ncatalogo" name="ncatalogo" [(ngModel)]="registro.mdatos.ncatalogo" required [readOnly]="true" />
+					</div>
+					<div class="col-span-1 md:col-span-1">
+						<button pButton type="button" id="lovcatalogo" name="lovcatalogo" (click)="mostrarLovCatalogos()" class="f-float-right" icon="pi pi-directions" class="p-button-rounded">
+						</button>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="registro.tipodatocdetalle!=5 && registro.tipodatocdetalle!=4">
+					<div class="col-span-12 md:col-span-3">
+						<label for="longitud" class="f-outputlabel required">Longitud</label>
+					</div>
+					<div class="col-span-12 md:col-span-4">
+						<input class="!w-full" type="text" pInputText id="longitud" name="longitud" [(ngModel)]="registro.longitud" required entero maxlength="4" [disabled]="!editable" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="requerido" class="f-outputlabel">Requerido?</label>
+					</div>
+					<div class="col-span-12 md:col-span-4">
+						<p-checkbox size="large" name="requerido" [(ngModel)]="registro.requerido" [binary]="true" [disabled]="!editable"></p-checkbox>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="orden" class="f-outputlabel required">Orden</label>
+					</div>
+					<div class="col-span-12 md:col-span-4">
+						<input class="!w-full" type="text" pInputText id="orden" name="orden" [(ngModel)]="registro.orden" required entero maxlength="3" [disabled]="!editable" />
+					</div>
+				</div>
+
+			</div>
+			<footer>
+				<acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo"></acciones-dialogo>
+			</footer>
+		</div>
+	</form>
+</p-dialog>

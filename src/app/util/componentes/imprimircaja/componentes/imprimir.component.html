@@ -1,0 +1,87 @@
+<p-fieldset legend="Acciones impresión" *ngIf="mostraraccionesimp">
+    <div class="f-datacontent grid text-center">
+        <div class="col-span-12 text-right">
+            <button pButton type="button" (click)="imprimirRecibo()" *ngIf="textoRecibo!=null" label="Reimprimir Recibo" icon="pi -pi-print" class="f-btn"></button>
+            <button pButton type="button" (click)="imprimirReciboPapeleta()" *ngIf="textoRecibo!=null && imprimirpapeleta" label="Imprimir papeleta" icon="pi -pi-print" class="f-btn"></button>
+        </div>
+        <div class="col-span-12">
+            <p-table [value]="paginasSlip" [scrollable]="true" scrollHeight="200px" *ngIf="paginasSlip!=null" sortField="pagina">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Páginas libreta</div>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="30">Pag.</th>
+                        <th width="70">#Interno</th>
+                        <th width="40">Lado</th>
+                        <th width="40" class="!text-right">#Libreta</th>
+                        <th width="80">Cabecera</th>
+                        <th width="80">Movimientos</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td width="30">
+                            <span *ngIf="!reg.impreso">{{reg.pag}}</span>
+                            <span *ngIf="reg.impreso" style="color: blue;">{{reg.pag}}</span>
+                        </td>
+                        <td width="70">{{reg.num}}</td>
+                        <td width="40">{{reg.lado}}</td>
+                        <td width="40" class="!text-right">{{reg.numespecie}}</td>
+                        <td width="80">
+                            @if(imprimircabecera){
+                            <div class="f-table-actions">
+                                <button pButton type="button" (click)="imprimirLibretaCabeceraEspecie(reg)" *ngIf="reg.lado=='FRENTE' && estadoimprimircabecera" label="Imprimir" icon="pi -pi-print"
+                                    class="f-btn p-button-warn"></button>
+                                <button pButton type="button" (click)="reImprimirLibretaCabeceraEspecie(reg)" *ngIf="reg.lado=='FRENTE' && !estadoimprimircabecera" label="Reimprimir"
+                                    icon="pi -pi-print" class="f-btn"></button>
+                            </div>
+                            }@else{
+                            <div class="f-table-actions">
+                                <button pButton type="button" (click)="imprimirLibretaCabeceraEspecie(reg)" *ngIf="reg.lado=='FRENTE' && reg.numespecie==null" label="Imprimir" icon="pi -pi-print"
+                                    class="f-btn p-button-warn"></button>
+                                <button pButton type="button" (click)="reImprimirLibretaCabeceraEspecie(reg)" *ngIf="reg.lado=='FRENTE' && reg.numespecie!=null" label="Reimprimir" icon="pi -pi-print"
+                                    class="f-btn"></button>
+                            </div>
+                            }
+                        </td>
+                        <td width="80">
+                            <div class="f-table-actions">
+                                <button pButton type="button" (click)="imprimirSlip(reg)" *ngIf="!reg.pagimp || reg.numespecie==null" label="Imprimir" icon="pi -pi-print" class="f-btn"></button>
+                                <button pButton type="button" (click)="imprimirSlip(reg)" *ngIf="reg.pagimp && reg.numespecie!=null" label="Reimprimir" icon="pi -pi-print" class="f-btn"></button>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</p-fieldset>
+
+
+<p-dialog appendTo="body" header="Num. preimpreso" [(visible)]="mostrarDialogoEspecie" [modal]="true" position="center" [style]="{width: '600px'}">
+    <div class="col-span-12">
+        <app-alert-dialog></app-alert-dialog>
+    </div>
+
+    <form #formDialogoEspecie="ngForm" autocomplete="off">
+        <div class="grid">
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="numespecie" class="f-outputlabel required">No de especie</label>
+                </div>
+                <div class="col-span-12 md:col-span-4">
+                    <input class="!w-full" type="text" pInputText name="numespecie" [(ngModel)]="registroActual.numespecie" required entero maxlength="15" autofoco />
+                </div>
+            </div>
+            <div class="col-span-12"></div>
+            <div class="col-span-12"></div>
+        </div>
+        <footer>
+            <div class="col-span-12 text-center">
+                <button type="button" name="btnespecie" pButton icon="pi pi-check-circle" (click)="imprimirLibreta()" label="Generar" class="f-btn" [disabled]="!formDialogoEspecie.valid">
+                </button>
+            </div>
+        </footer>
+    </form>
+</p-dialog>

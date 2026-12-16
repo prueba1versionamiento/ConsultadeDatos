@@ -1,0 +1,29 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+	</div>
+
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+		<div class="col-span-12 md:col-span-9">
+			<app-lov-oper-cartera (eventoOperCartera)="fijarLovOperacionCarteraSelec($event)" [componentePadre]="componentehijo">
+			</app-lov-oper-cartera>
+		</div>
+
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-8" *ngIf="this.tran === 35">
+			<div class="col-span-12 md:col-span-3">
+				<label for="comentario" class="f-outputlabel">Comentario:</label>
+			</div>
+			<div class="col-span-12 md:col-span-8">
+				<textarea pTextarea variant="filled" class="!w-full" name="comentario" [(ngModel)]="rqMantenimiento.comentario" mayusculas maxlength="250" rows="3" required></textarea>
+			</div>
+		</div>
+
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-8">
+			<div class="col-span-2">
+				<button pButton type="button" id="calcular" name="calcular" (click)="grabar()" label="Procesar" class="f-btn">
+				</button>
+			</div>
+		</div>
+
+	</form>
+</div>

@@ -1,0 +1,101 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+		<div class="col-span-12 md:col-span-3">
+			<p-floatlabel class="md-inputfield md-inputfield-fill"><p-select class="w-full" appendTo="body" name="fcmodulo" [options]="lmodulos" [(ngModel)]="mfiltros.cmodulo" autofocus
+					(onChange)="cambiarModulo($event)" required [filter]="true" filterBy="label"></p-select>
+				<label>Reportes del módulo</label></p-floatlabel>
+		</div>
+	</form>
+
+
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Plantillas de notificación</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="100" class="!text-left">C&oacute;digo</th>
+						<th class="!text-left">Asunto</th>
+						<th width="100" class="!text-left">Acciones</th>
+					</tr>
+					<tr>
+						<th class="!text-right"><input class="!w-full" type="text" pInputText name="fcodnot" [(ngModel)]="mfiltros.pk" autofoco entero maxlength="4"
+								(keyup.enter)="ejecutarCons($event)" /></th>
+						<th class="!text-left"><input class="!w-full" type="text" pInputText name="fasunto" [(ngModel)]="mfiltros.asunto" mayusculas maxlength="200"
+								(keyup.enter)="ejecutarCons($event)" /></th>
+						<th></th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td width="100" class="!text-left">{{reg.pk}}</td>
+						<td class="!text-left">{{reg.asunto}}</td>
+						<td width="100">
+							<div class="f-table-actions">
+								<acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary">
+					<div class="f-acciones-footer" *ngIf="ins">
+						<button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+					</div>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>
+
+
+
+<p-dialog appendTo="body" header="Compañia" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" [contentStyle]="{height: '100%'}" [style]="{width: '70vw', height: '70vw'}"
+	[maximizable]="true">
+	<form #formDialogo="ngForm" autocomplete="off">
+		<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="pk" class="f-outputlabel required">Código</label>
+				</div>
+				<div class="col-span-12 md:col-span-3">
+					<input class="!w-full" type="text" pInputText id="pk" name="pk" [(ngModel)]="registro.pk" required [disabled]="true" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="asunto" class="f-outputlabel required">Asunto</label>
+				</div>
+				<div class="col-span-12 md:col-span-9">
+					<input class="!w-full" type="text" pInputText id="asunto" name="asunto" [(ngModel)]="registro.asunto" required [disabled]="!editable" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="texto" class="f-outputlabel required">Texto</label>
+				</div>
+				<div class="col-span-12 md:col-span-9">
+					<p-editor id="texto" name="texto" [(ngModel)]="registro.texto" [style]="{'min-height':'400px'}" required maxlength="3000" [disabled]="!editable"></p-editor>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-3"></div>
+				<div class="col-span-9">
+					<footer>
+						<acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo"></acciones-dialogo>
+					</footer>
+				</div>
+			</div>
+		</div>
+	</form>
+</p-dialog>

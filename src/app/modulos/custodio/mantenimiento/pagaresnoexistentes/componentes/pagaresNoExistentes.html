@@ -1,0 +1,155 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 mb-1 border border-1">
+		<ng-container *ngIf="tran == 16 then mostrarUsuario else mostrarSucursal"></ng-container>
+		<ng-template #mostrarUsuario>
+			<div class="grid grid-cols-12 col-span-12 md:col-span-8 gap-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="fcusuario" class="f-outputlabel required">Usuario al que envia</label>
+				</div>
+				<div class="col-span-2 md:col-span-3">
+					<input class="!w-full" id="fcusuario" name="fcusuario" type="text" pInputText [(ngModel)]="operacionesCustodioComponent.mcampos.cusuario" [readOnly]="true" />
+				</div>
+				<div class="col-span-9 md:col-span-5">
+					<input class="!w-full" type="text" pInputText name="fnpersona" [(ngModel)]="mcampos.npersona" [readOnly]="true" />
+				</div>
+				<div class="col-span-1 md:col-span-1">
+					<button pButton type="button" id="lovdocumento" name="lovdocumento" (click)="mostrarLovUsuarios()" icon="pi pi-directions" class="p-button-rounded">
+					</button>
+				</div>
+				<app-lov-usuarios (eventoCliente)="fijarLovUsuariosSelec($event)"></app-lov-usuarios>
+			</div>
+			<div class="grid grid-cols-12 col-span-12 md:col-span-8 gap-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="csucursal" class="f-outputlabel required">Sucursal usuario</label>
+				</div>
+				<div class="col-span-2 md:col-span-3">
+					<input class="!w-full" id="csucursal" name="csucursal" type="text" pInputText [(ngModel)]="operacionesCustodioComponent.mcampos.csucursal" [readOnly]="true" />
+				</div>
+				<div class="col-span-9 md:col-span-5">
+					<input class="!w-full" type="text" pInputText name="nsucursal" [(ngModel)]="mcampos.nsucursal" [readOnly]="true" />
+				</div>
+			</div>
+			<div class="grid grid-cols-12 col-span-12 md:col-span-8 gap-1">
+				<div class="col-span-2 md:col-span-3">
+					<label for="fpersona" class="f-outputlabel required">Filtro por persona</label>
+				</div>
+				<div class="col-span-2 md:col-span-2">
+					<p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" name="fpkcpersonalov" type="text" pInputText [(ngModel)]="mcampos.cpersonalov" required disabled />
+						<label>Código</label></p-floatlabel>
+				</div>
+				<div class="col-span-9 md:col-span-5">
+					<p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="fnpersonalov" [(ngModel)]="mcampos.npersonalov" required disabled />
+						<label>Nombre de Persona</label></p-floatlabel>
+				</div>
+				<div class="col-span-1 md:col-span-1">
+					<button pButton type="button" name="lovpersonas" (click)="mostrarLovPersonas()" icon="pi pi-directions" class="p-button-rounded">
+					</button>
+				</div>
+				<app-lov-personas (eventoCliente)="fijarLovPersonasSelec($event)"></app-lov-personas>
+			</div>
+			<div class="grid grid-cols-12 col-span-12 md:col-span-8 gap-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="csucursalope" class="f-outputlabel required">Sucursal</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<p-select class="w-full" appendTo="body" id="csucursalope" name="csucursalope" [options]="lsucursales" [(ngModel)]="operacionesCustodioComponent.mcampos.csucursalope"
+						(onChange)="cambiarSucursal($event)" required [filter]="true" filterBy="label"></p-select>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 md:col-span-8 gap-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="cagenciaope" class="f-outputlabel required">Agencia</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<p-select class="w-full" appendTo="body" id="cagenciaope" name="cagenciaope" [options]="lagencias" [(ngModel)]="operacionesCustodioComponent.mcampos.cagenciaope"
+						(onChange)="cambiarAgencia($event)" required [filter]="true" filterBy="label"></p-select>
+				</div>
+			</div>
+		</ng-template>
+		<ng-template #mostrarSucursal>
+			<div class="grid grid-cols-12 col-span-12 md:col-span-8 gap-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="sucursal" class="f-outputlabel required">Sucursal</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<p-select class="w-full" appendTo="body" id="sucursal" name="sucursal" [options]="lsucursales" [(ngModel)]="operacionesCustodioComponent.mfiltros.csucursal"
+						(onChange)="cambiarSucursal($event)" required [filter]="true" filterBy="label"></p-select>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 md:col-span-8 gap-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="agencia" class="f-outputlabel required">Agencia</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<p-select class="w-full" appendTo="body" id="agencia" name="agencia" [options]="lagencias" [(ngModel)]="operacionesCustodioComponent.mfiltros.cagencia"
+						(onChange)="cambiarAgencia($event)" required [filter]="true" filterBy="label"></p-select>
+				</div>
+			</div>
+		</ng-template>
+
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-2">
+				<label for="tipodocumento" class="f-outputlabel">Tipo de documento</label>
+			</div>
+			<div class="col-span-12 md:col-span-4">
+				<p-select class="w-full" appendTo="body" name="tipodocumento" [options]="transferenciaDetalleComponent.ltipodocumentos"
+					[(ngModel)]="operacionesCustodioComponent.mcampos.ctipodocumento" [filter]="true" filterBy="label" required></p-select>
+			</div>
+		</div>
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="tran==16">
+			<div class="col-span-12 md:col-span-2">
+				<label for="motivo" class="f-outputlabel">Motivo</label>
+			</div>
+			<div class="col-span-12 md:col-span-4">
+				<p-select class="w-full" appendTo="body" name="motivo" [options]="lmotivos" [(ngModel)]="operacionesCustodioComponent.mcampos.cmotivo" [filter]="true" filterBy="label"
+					required></p-select>
+			</div>
+		</div>
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="grid grid-cols-12 col-span-6 gap-1">
+				<div class="col-span-12 md:col-span-4">
+					<label for="finicio" class="f-outputlabel required">Fecha desde</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<p-datepicker appendTo="body" name="finicio" [(ngModel)]="operacionesCustodioComponent.mcampos.finicio" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+						[yearRange]="anioactual-100+':'+anioactual" [disabled]="false" [dateFormat]="formatofecha" showButtonBar="true" required></p-datepicker>
+				</div>
+			</div>
+			<div class="grid grid-cols-12 col-span-6 gap-1">
+				<div class="col-span-12 md:col-span-4">
+					<label for="ffin" class="f-outputlabel required">Fecha hasta</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<p-datepicker appendTo="body" name="ffin" [(ngModel)]="operacionesCustodioComponent.mcampos.ffin" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+						[yearRange]="anioactual-100+':'+anioactual" [disabled]="false" [dateFormat]="formatofecha" showButtonBar="true" required></p-datepicker>
+				</div>
+			</div>
+		</div>
+		<ng-container *ngIf="tran==16">
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-2">
+					<label for="observacion" class="f-outputlabel required">Observación</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<textarea variant="filled" class="!w-full" pTextarea name="observacion" maxlength="300" [(ngModel)]="operacionesCustodioComponent.mcampos.obsestadodocumento" [required]="true"
+						mayusculas rows="4"></textarea>
+				</div>
+			</div>
+		</ng-container>
+
+	</form>
+
+	<div class="col-span-12">
+		<app-pag-operacion-custodio (onCrearDetalle)="crearDetalle($event)" (onLimpiarDetalle)="limpiarRegistros()"></app-pag-operacion-custodio>
+	</div>
+	<div class="col-span-12">
+		<app-pag-trasferencia-detalle [nusuario]="mcampos.npersona"></app-pag-trasferencia-detalle>
+	</div>
+
+</div>

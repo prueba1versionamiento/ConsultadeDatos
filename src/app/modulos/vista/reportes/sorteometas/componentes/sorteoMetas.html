@@ -1,0 +1,35 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+    </div>
+
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div class="col-span-12 md:col-span-10">
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-1">
+                        <label for="lovsorteo" class="f-outputlabel required">Sorteo</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-1">
+                        <input class="!w-full" type="text" pInputText id="sini" name="sini" [(ngModel)]="mcampos.csorteo" [disabled]="true" />
+                    </div>
+                    <div class="col-span-12 md:col-span-6">
+                        <p-select class="w-full" appendTo="body" id="lovsorteo" name="lovsorteo" [options]="lnombresorteo" [(ngModel)]="mcampos.csorteo" required [disabled]="!editable" [filter]="true"
+                            filterBy="label"></p-select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </form>
+
+    <div class="col-span-12 flex justify-center my-3">
+        <div class="!text-right">
+            <label class="f-outputlabel">Reportes</label>
+        </div>
+        <div class="!text-left">
+            <app-jasper #vista [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporte"></app-jasper>
+        </div>
+    </div>
+
+</div>

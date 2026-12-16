@@ -1,0 +1,61 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [responsive]="true" dataKey="idreg">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Comprobantes de compra</div>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th class="!text-left" width="50">Código</th>
+						<th class="!text-left" width="90">Sucursal</th>
+						<th class="!text-left" width="120">Tipo de comprobante</th>
+						<th class="!text-left" width="40">Serie</th>
+						<th class="!text-left" width="60">Número</th>
+						<th class="!text-left" width="60">Usuario ingreso</th>
+						<th class="!text-left" width="80">Fecha de ingreso</th>
+						<th class="!text-left" width="70">Fecha de contabilización</th>
+						<th class="!text-left" width="70">Estado</th>
+						<th class="!text-center" width="40">Es electrónica?</th>
+						<th class="!text-right" width="50">Monto a pagar</th>
+						<th class="!text-right" width="50">Monto pagado</th>
+						<th class="!text-right" width="50">Monto adeudado</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td class="!text-left" width="50">{{reg.pk.cfacturacompra}}</td>
+						<td class="!text-left" width="90">{{reg.mdatos.nsucursal}}</td>
+						<td class="!text-left" width="120">{{reg.mdatos.ntipocomprobante}}</td>
+						<td class="!text-left" width="40">
+							<span *ngIf="reg.ctipocomprobante!=3">{{reg.numcomprobante.substring(0,6) | mask: '999-999'}}</span>
+							<span *ngIf="reg.ctipocomprobante==3">{{reg.mdatos.cestablecimiento + reg.numpuntoemision | mask: '999-999'}}</span>
+						</td>
+						<td class="!text-left" width="60">
+							<span *ngIf="reg.ctipocomprobante!=3">{{reg.numcomprobante.substring(6,15)}}</span>
+							<span *ngIf="reg.ctipocomprobante==3">{{reg.numcomprobante}}</span>
+						</td>
+						<td class="!text-left" width="60">{{reg.cusuarioing}}</td>
+						<td class="!text-left" width="80">{{reg.fingreso | fechaentero}}</td>
+						<td class="!text-left" width="70">{{integerToFormatoFechaISO(reg.fcontabilizacion)}}</td>
+						<td class="!text-left" width="70">{{reg.mdatos.nestado}}</td>
+						<td width="40">
+							<div class="flex justify-center">
+								<p-checkbox size="large" [ngModel]="reg.eselectronico" [binary]="true" [disabled]="true"></p-checkbox>
+							</div>
+						</td>
+						<td class="!text-right" width="50">{{reg.totalapagar | number:'1.2-2'}}</td>
+						<td class="!text-right" width="50">{{reg.totalpagado | number:'1.2-2'}}</td>
+						<td class="!text-right" width="50">{{reg.totalapagar-reg.totalpagado | number:'1.2-2'}}</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="footer">
+					<tr>
+						<td width="50" class="!text-right" colspan="12"><b>TOTAL:</b></td>
+						<td width="60" class="!text-right">{{ totalAdeudado | number:'1.2-2' }} </td>
+					</tr>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>

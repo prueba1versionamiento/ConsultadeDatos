@@ -1,0 +1,32 @@
+<p-dialog appendTo="body" header="Lista de transferencias" [(visible)]="displayLov" styleClass="w-[90%] md:w-[40%]" [draggable]="false" position="top">
+	<div class="col-span-12">
+		<app-alert-dialog> </app-alert-dialog>
+	</div>
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12 ">
+			<p-table [value]="lregistros" [scrollable]="true" selectionMode="single" (onRowSelect)="seleccionaRegistro($event)" dataKey="idreg" scrollHeight="475px">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Transferencias</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th class="p-text-left">Usuario Origen</th>
+						<th class="p-text-left">Estado</th>
+						<th class="p-text-left">Fecha Ingreso</th>
+						<th class="p-text-right">Total Documentos</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr [pSelectableRow]="reg">
+						<td class="p-text-left">{{reg.cusuarioorigen}}</td>
+						<td class="p-text-left">{{reg.procesado}}</td>
+						<td class="p-text-left">{{integerToFormatoFecha(reg.pk.fingreso)}}</td>
+						<td class="p-text-right">{{reg.numerodocumentos}}</td>
+					</tr>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+
+</p-dialog>

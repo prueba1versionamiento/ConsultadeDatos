@@ -1,0 +1,121 @@
+<div class="f-contenedor-transaccion grid grid-cols-12">
+  <div class="grid grid-cols-12 col-span-12 md:col-span-10 md:col-start-2 gap-1">
+    <div class="f-acciones-cabecera col-span-12">
+      <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+    </div>
+
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 col-span-12 border border-1">
+      <app-lov-oper-vista (eventoOperVista)="fijarLovOperacionVistaSelec($event)" [componentePadre]="componentehijo" class="col-span-12 my-4">
+      </app-lov-oper-vista>
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-2">
+          <label for="monto" class="f-outputlabel required">Monto</label>
+        </div>
+        <div class="col-span-12 md:col-span-2">
+          <p-inputgroup>
+            <p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+            <input class="!w-full" name="monto" #monto type="text" pInputText [(ngModel)]="registro.monto" numero required maxlength="11" seleccionar [disabled]="grabo" />
+          </p-inputgroup>
+        </div>
+      </div>
+      <div class="col-span-12">
+        <div class="title_separator">
+          <i class="material-icons">adjust</i>
+          <span>Beneficiario</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-2">
+          <label for="tipoidben" class="f-outputlabel required">Tipo identificación</label>
+        </div>
+        <div class="col-span-12 md:col-span-8">
+          <p-select class="w-full" appendTo="body" name="tipoidben" [options]="ltipoidentificacion" [(ngModel)]="registro.tipoidentificabencdetalle" required [disabled]="false" [filter]="true"
+            filterBy="label"></p-select>
+        </div>
+      </div>
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-2">
+          <label for="idben" class="f-outputlabel required">Identificación</label>
+        </div>
+        <div class="col-span-12 md:col-span-8">
+          <input class="!w-full" type="text" pInputText name="idben" [(ngModel)]="registro.identificacionbeneficiario" required enteroleft maxlength="13" />
+        </div>
+      </div>
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-2">
+          <label for="nomben" class="f-outputlabel required">Nombre</label>
+        </div>
+        <div class="col-span-12 md:col-span-8">
+          <input class="!w-full" type="text" pInputText name="nomben" [(ngModel)]="registro.nombrebeneficiario" required mayusculas maxlength="30" />
+        </div>
+      </div>
+
+      <div class="col-span-12">
+        <div class="title_separator">
+          <i class="material-icons">adjust</i>
+          <span>Cuenta beneficiario</span>
+        </div>
+      </div>
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-2">
+          <label for="instrecept" class="f-outputlabel required">Institución financiera</label>
+        </div>
+        <div class="col-span-12 md:col-span-8">
+          <p-select class="w-full" appendTo="body" name="instrecept" [options]="lparticipantes" [(ngModel)]="registro.codigoinstitucionreceptora" required [disabled]="false" [filter]="true"
+            filterBy="label"></p-select>
+        </div>
+      </div>
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-2">
+          <label for="tipoctarec" class="f-outputlabel required">Tipo cuenta</label>
+        </div>
+        <div class="col-span-12 md:col-span-8">
+          <p-select class="w-full" appendTo="body" name="tipoctarec" [options]="ltipocuentabeneficiario" [(ngModel)]="registro.tipocuentabeneficdetalle" required [disabled]="false" [filter]="true"
+            filterBy="label"></p-select>
+        </div>
+      </div>
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-2">
+          <label for="numctarec" class="f-outputlabel required">Número cuenta</label>
+        </div>
+        <div class="col-span-12 md:col-span-8">
+          <input class="!w-full" type="text" pInputText name="numctarec" [(ngModel)]="registro.cuentabeneficiaria" required mayusculas maxlength="18" />
+        </div>
+      </div>
+
+      <div class="col-span-12">
+        <div class="title_separator">
+          <i class="material-icons">adjust</i>
+          <span>Detalle</span>
+        </div>
+      </div>
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-2">
+          <label for="concepto" class="f-outputlabel required">Concepto</label>
+        </div>
+        <div class="col-span-12 md:col-span-8">
+          <p-select class="w-full" appendTo="body" name="concepto" [options]="lconcepto" [(ngModel)]="registro.conceptocdetalle" required [disabled]="false" [filter]="true"
+            filterBy="label"></p-select>
+        </div>
+      </div>
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-2">
+          <label for="desc" class="f-outputlabel required">Descripción</label>
+        </div>
+        <div class="col-span-12 md:col-span-8">
+          <input class="!w-full" type="text" pInputText name="desc" [(ngModel)]="registro.instrucciones" required mayusculas maxlength="80" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-2">
+          <label for="mail" class="f-outputlabel">Notificación</label>
+        </div>
+        <div class="col-span-12 md:col-span-8">
+          <input class="!w-full" type="text" pInputText name="mail" [(ngModel)]="registro.mailnotificacion" maxlength="80" />
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,44 @@
+<div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="!esEmpleado">
+	<div class="col-span-12 md:col-span-2">
+		<label for="fpkcpersona" class="f-outputlabel required">Persona</label>
+	</div>
+	<div class="col-span-2 md:col-span-1">
+		<input class="!w-full" name="fpkcpersona" type="text" pInputText [(ngModel)]="mcampos.cpersona" required [readOnly]="true" />
+	</div>
+	<div class="col-span-9 md:col-span-4">
+		<input class="!w-full" type="text" pInputText name="fnpersona" [(ngModel)]="mcampos.npersona" [readOnly]="true" />
+	</div>
+	<div class="col-span-1 md:col-span-3">
+		<button pButton type="button" name="lovpersonas" (click)="mostrarLovPersonas()" icon="pi pi-directions" class="p-button-rounded" autofoco>
+		</button>
+	</div>
+	<app-lov-personas (eventoCliente)="fijarLovPersonasSelec($event)"></app-lov-personas>
+</div>
+<p-dialog appendTo="body" header="Lista de cargos de personal" [(visible)]="displayLov" [style]="{width: '60vw'}" [draggable]="false" position="top" appendTo="body">
+	<div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1">
+		<div class="col-span-12 ">
+			<p-table [value]="lregistros" [scrollable]="true" selectionMode="single" (onRowSelect)="seleccionaRegistro($event)" dataKey="idreg" scrollHeight="475px">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Cargos de empleados</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th class="!text-left">Código</th>
+						<th class="!text-left">Fecha de Inicio</th>
+						<th class="!text-left">Fecha de Fin</th>
+						<th class="!text-left">Cargos</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr [pSelectableRow]="reg">
+						<td class="!text-left">{{reg.codigo}}</td>
+						<td class="!text-left">{{ integerToFormatoFechaISO(reg.finiciocargo) }}</td>
+						<td class="!text-left">{{ integerToFormatoFechaISO(reg.ffincargo) }}</td>
+						<td class="!text-left">{{reg.nombre}}</td>
+					</tr>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</p-dialog>

@@ -1,0 +1,103 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="col-span-12">
+            <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Perfiles</div>
+                    <acciones-consulta [componente]="componentehijo" [consulta]="false"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="60" class="!text-left">C&oacute;digo</th>
+                        <th class="!text-left">Perfil</th>
+                        <th class="!text-left">Canal</th>
+                        <th class="!text-left">Caducidad</th>
+                        <th width="100" class="!text-left">Acciones</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td width="60" class="!text-left">{{reg.pk.crol}}</td>
+                        <td class="!text-left">{{reg.mdatos.nrol}}</td>
+                        <td class="!text-left">{{reg.mdatos.ncanal}}</td>
+                        <td class="!text-left">{{reg.fcaducidad == null ? 'INDEFINIDO' : reg.fcaducidad | date:"dd-MM-yyyy" }}</td>
+                        <td width="100">
+                            <div class="f-table-actions">
+                                <acciones-reg [componente]="componentehijo" [reg]="reg" [mostrarEliminar]="false">
+                                </acciones-reg>
+                                <button type="button" iconPos="right" pButton icon="pi pi-trash" (click)="eliminarRegistro(reg)" class="p-button-danger p-button-rounded" title="Eliminar"
+                                    [disabled]="false">
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="summary">
+                    <div class="f-acciones-footer" *ngIf="ins">
+                        <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Agregar Perfil" class="f-btn f-float-left p-button-warn"></button>
+                    </div>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>
+
+
+
+
+<p-dialog appendTo="body" header="Perfil" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" [style]="{width: '500px'}">
+    <div class="col-span-12">
+        <app-alert-dialog></app-alert-dialog>
+    </div>
+    <form #formDialogoRol="ngForm" autocomplete="off">
+        <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="perfil" class="f-outputlabel required">Perfil</label>
+                </div>
+                <div class="col-span-12 md:col-span-9">
+                    <p-select class="w-full" appendTo="body" name="perfil" [options]="lperfiles" [(ngModel)]="registro.pk.crol" [disabled]="!editable || !registro.esnuevo" required [filter]="true"
+                        filterBy="label"
+                        (onChange)="registrarEtiqueta(registro, lperfilesall, 'pk.crol', 'nrol', 'pk.crol', 'nombre'); registrarEtiqueta(registro, lperfilesall, 'pk.crol', 'ncanal', 'pk.crol', 'mdatos.ncanal')"
+                        appendTo="body"></p-select>
+                </div>
+
+                <div class="col-span-12 md:col-span-3">
+                    <label for="perfil" class="f-outputlabel required">Vigencia</label>
+                </div>
+                <div class="col-span-12 md:col-span-9">
+                    <p-select class="w-full" appendTo="body" name="vigenciaRol" [options]="lVigenciaRol" [disabled]="!editable || !registro.esnuevo" required [filter]="true" filterBy="label"
+                        (onChange)="capturaVigencia($event)" appendTo="body"></p-select>
+                </div>
+                <div name="lblfhasta" class="col-span-12 md:col-span-3">
+                    <label for="fhasta" class="f-outputlabel required">Caducidad</label>
+                </div>
+                <div name="calendarfhasta" class="col-span-12 md:col-span-9">
+                    <p-datepicker name="fhasta" [(ngModel)]="registro.fcaducidad" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual"
+                        [dateFormat]="formatofecha" [maxDate]="mfiltros.ffin" required [minDate]="minimumDate" showButtonBar="true" [disabled]="calendarioDeshabilitado" appendTo="body"></p-datepicker>
+                </div>
+                <div name="ticketingreso" class="col-span-12 md:col-span-3">
+                    <label for="ticketingreso" class="f-outputlabel required">N°. Ticket</label>
+                </div>
+                <div class="col-span-12 md:col-span-9">
+                    <textarea variant="filled" class="!w-full" pTextarea name="ticketingreso" [(ngModel)]="registro.ticketingreso" rows="2" mayusculas maxlength="200" [disabled]="!registro.esnuevo"
+                        required></textarea>
+                </div>
+            </div>
+        </div>
+        <footer>
+            <acciones-dialogo [formAcciones]="formDialogoRol" [componente]="componentehijo"></acciones-dialogo>
+        </footer>
+    </form>
+</p-dialog>
+<p-dialog [(visible)]="mostrarModalTicket" modal="modal" header="Número de Ticket para eliminación" [closable]="false" [style]="{width: '30vw'}">
+    <app-alert-dialog></app-alert-dialog>
+    <div class="p-fluid">
+        <textarea variant="filled" class="!w-full" pTextarea id="ticketeliminacion" mayusculas [(ngModel)]="registro.ticketeliminacion" rows="4" required></textarea>
+    </div>
+    <ng-template pTemplate="footer">
+        <button pButton label="Cancelar" class="p-button-text" (click)="mostrarModalTicket = false"></button>
+
+        <button pButton label="Eliminar" class="p-button-danger" (click)="confirmarTicketEliminacion()"></button>
+    </ng-template>
+</p-dialog>

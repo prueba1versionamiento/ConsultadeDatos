@@ -1,0 +1,30 @@
+<p-dialog appendTo="body" header="Lista de errores de {{mcampos.ntipodocumento}}" [(visible)]="displayDialog" [breakpoints]="{'960px': '80vw', '640px': '100vw'}" [style]="{width: '60vw'}"
+    contentStyle="height: 100%;" [draggable]="false" position="center" appendTo="body" [modal]="true">
+
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="col-span-12">
+            <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Errores de {{mcampos.ntipodocumento}}</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th class="!text-left" width="40">Tipo</th>
+                        <th class="!text-right" width="30">Código</th>
+                        <th class="!text-left" width="120">Mensaje</th>
+                        <th class="!text-left" width="200">Información adicional</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td class="!text-left" width="40">{{reg.mdatos.ntipo}}</td>
+                        <td class="!text-right" width="30">{{reg.mdatos.codigo}}</td>
+                        <td class="!text-left" width="120">{{reg.mdatos.mensaje}}</td>
+                        <td class="!text-left" width="200">{{reg.mdatos.infadicional}}</td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</p-dialog>

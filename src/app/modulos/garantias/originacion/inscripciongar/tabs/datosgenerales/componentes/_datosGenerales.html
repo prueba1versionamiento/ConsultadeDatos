@@ -1,0 +1,232 @@
+<div class="f-contenedor-transaccion">
+	<form #formularioSolicitud="ngForm" autocomplete="off">
+		<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+			<acciones-editar [formAcciones]="formularioSolicitud" [componentes]="[componentehijo,operaciongar.componentehijo,campos.componentehijo]"
+				class="grid grid-cols-12 col-span-12 gap-1 mb-1"></acciones-editar>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-4">
+					<label for="fcproducto" class="f-outputlabel required">Producto</label>
+				</div>
+				<div class="col-span-1 md:col-span-1">
+					<input class="!w-full" type="text" pInputText id="fcproducto" name="fcproducto" [(ngModel)]="operaciongar.registro.cproducto" entero required maxlength="5" [disabled]="true" />
+				</div>
+				<div class="col-span-11 md:col-span-7">
+					<p-select class="w-full" appendTo="body" id="nproducto" name="nproducto" [options]="operaciongar.lproducto" [(ngModel)]="operaciongar.registro.cproducto" required
+						[disabled]="true"></p-select>
+				</div>
+			</div>
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-4">
+					<label for="ctipoproducto" class="f-outputlabel required">Tipo Producto</label>
+				</div>
+				<div class="col-span-1 md:col-span-1">
+					<input class="!w-full" type="text" pInputText id="ctipoproducto" name="ctipoproducto" [(ngModel)]="operaciongar.registro.ctipoproducto" entero required maxlength="5"
+						[disabled]="true" />
+				</div>
+				<div class="col-span-11 md:col-span-7">
+					<p-select class="w-full" appendTo="body" id="ntipoproducto" name="ntipoproducto" [options]="operaciongar.ltipoproducto" [(ngModel)]="operaciongar.registro.ctipoproducto" required
+						[disabled]="true">
+					</p-select>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-4">
+					<label for="ctipogar" class="f-outputlabel required">Tipo de garantía</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<p-select class="w-full" appendTo="body" id="ctipogar" name="ctipogar" [options]="operaciongar.ltipogarantia" [(ngModel)]="operaciongar.registro.ctipogarantia" required
+						(onChange)="cambiaTipoGarantia()" [disabled]="!editable || !operaciongar.registro.esnuevo" [filter]="true" filterBy="label"></p-select>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-4">
+					<label for="ctipobien" class="f-outputlabel required">Tipo bien</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<p-select class="w-full" appendTo="body" id="ctipobien" name="ctipobien" [options]="operaciongar.ltipobien" [(ngModel)]="operaciongar.registro.ctipobien" required
+						(onChange)="cambiaTipoBien()" [disabled]="!editable || !operaciongar.registro.esnuevo" [filter]="true" filterBy="label"></p-select>
+				</div>
+			</div>
+
+			<!-- <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-4">
+					<label for="cclasif" class="f-outputlabel required">Clasificación</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<p-select class="w-full" appendTo="body"id="cclasif" name="cclasif" [options]="operaciongar.lclasificacion" [(ngModel)]="operaciongar.registro.cclasificacion" required
+								[disabled]="!editable" [filter]="true" filterBy="label" ></p-select>
+				</div>
+			</div> -->
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6" *ngIf="operaciongar.registro.ctipogarantia=='A22'">
+				<div class="col-span-12 md:col-span-4">
+					<label for="numtitulovalor" class="f-outputlabel">No Título valor
+						<i class="material-icons f-tooltip" pTooltip="No plazo fijo, No póliza, etc.">info</i>
+					</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<input class="!w-full" type="text" pInputText name="numtitulovalor" [(ngModel)]="operaciongar.registro.numtitulovalor" required mayusculas maxlength="50" [disabled]="!editable" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-4">
+					<label for="fven" class="f-outputlabel">Fecha vencimiento</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<p-datepicker appendTo="body" id="fven" name="fven" [(ngModel)]="operaciongar.registro.mdatos.fvencimiento" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+						[yearRange]="anioactual-100+':'+anioactual" [disabled]="!editable" [dateFormat]="formatofecha" showButtonBar="true"></p-datepicker>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-4">
+					<label for="monto" class="f-outputlabel required">Monto</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<p-inputgroup>
+						<p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+						<input class="!w-full" type="text" pInputText id="monto" name="monto" maxlength="10" numero required [(ngModel)]="operaciongar.registro.montooriginal" [disabled]="!editable" />
+					</p-inputgroup>
+				</div>
+			</div>
+
+
+			<div class="col-span-12">
+				<div class="title_separator">
+					<i class="material-icons">adjust</i>
+					<span>Localización</span>
+				</div>
+				<hr />
+			</div>
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-4">
+					<label for="cpais" class="f-outputlabel required">País</label>
+				</div>
+				<div class="col-span-1">
+					<input class="!w-full" id="cpais" name="cpais" type="text" pInputText [(ngModel)]="operaciongar.registro.cpais" [readOnly]="true" />
+				</div>
+				<div class="col-span-10 md:col-span-6">
+					<input class="!w-full" type="text" pInputText id="npais" name="npais" [(ngModel)]="operaciongar.registro.mdatos.npais" [disabled]="true" />
+				</div>
+				<div class="col-span-1">
+					<button pButton type="button" id="lovpaises" name="lovpaises" (click)="operaciongar.mostrarLovPaises()" icon="pi pi-directions" class="p-button-rounded f-float-right"
+						*ngIf="editable">
+					</button>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-4">
+					<label for="cprovincia" class="f-outputlabel required">Provincia</label>
+				</div>
+				<div class="col-span-1">
+					<input class="!w-full" id="cprovincia" name="cprovincia" type="text" pInputText [(ngModel)]="operaciongar.registro.cpprovincia" required [readOnly]="true" />
+				</div>
+				<div class="col-span-10 md:col-span-6">
+					<input class="!w-full" type="text" pInputText id="nprovincia" name="nprovincia" [(ngModel)]="operaciongar.registro.mdatos.nprovincia" [disabled]="true" />
+				</div>
+				<div class="col-span-1">
+					<button pButton type="button" id="lovprovincias" name="lovprovincias" (click)="operaciongar.mostrarLovProvincias()" icon="pi pi-directions" class="p-button-rounded f-float-right"
+						*ngIf="editable">
+					</button>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-4">
+					<label for="ccanton" class="f-outputlabel required">Cantón</label>
+				</div>
+				<div class="col-span-1">
+					<input class="!w-full" id="ccanton" name="ccanton" type="text" pInputText [(ngModel)]="operaciongar.registro.ccanton" required [readOnly]="true" />
+				</div>
+				<div class="col-span-10 md:col-span-6">
+					<input class="!w-full" type="text" pInputText id="ncanton" name="ncanton" [(ngModel)]="operaciongar.registro.mdatos.ncanton" [disabled]="true" />
+				</div>
+				<div class="col-span-1">
+					<button pButton type="button" id="lovcantones" name="lovcantones" (click)="operaciongar.mostrarLovCantones()" icon="pi pi-directions" class="p-button-rounded f-float-right"
+						*ngIf="editable">
+					</button>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-4">
+					<label for="dir" class="f-outputlabel required">Dirección</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<textarea variant="filled" class="!w-full" pTextarea id="dir" name="dir" maxlength="500" rows="4" mayusculas required [(ngModel)]="operaciongar.registro.direccion"
+						[disabled]="!editable">
+					</textarea>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-4">
+					<label for="caract" class="f-outputlabel required">Características</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<textarea variant="filled" class="!w-full" pTextarea id="caract" name="caract" maxlength="400" rows="4" mayusculas required [(ngModel)]="operaciongar.registro.caracteristicas"
+						[disabled]="!editable">
+					</textarea>
+				</div>
+			</div>
+		</div>
+
+
+		<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+			<div class="col-span-12">
+				<div class="title_separator">
+					<i class="material-icons">adjust</i>
+					<span>Información adicional</span>
+				</div>
+				<hr />
+			</div>
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6" *ngFor="let reg of campos.lregistros">
+				<div class="col-span-12 md:col-span-4">
+					<label for="{{'campo_'+reg.pk.ccampo}}" class="f-outputlabel {{reg.requerido?'required':''}}">{{reg.nombre}}</label>
+				</div>
+				<div class="col-span-12 md:col-span-8" *ngIf="reg.tipodatocdetalle!='5'">
+					<input class="!w-full" type="text" pInputText id="{{'campo_'+reg.pk.ccampo}}" name="{{'campo_'+reg.pk.ccampo}}" maxlength="{{reg.longitud}}" [(ngModel)]="reg.valor"
+						[disabled]="!editable" [required]="reg.requerido" *ngIf="reg.tipodatocdetalle=='1'" mayusculas />
+
+					<input class="!w-full" type="text" pInputText id="{{'campo_'+reg.pk.ccampo}}" name="{{'campo_'+reg.pk.ccampo}}" maxlength="{{reg.longitud}}" [(ngModel)]="reg.valor"
+						[disabled]="!editable" [required]="reg.requerido" *ngIf="reg.tipodatocdetalle=='2'" entero />
+
+					<p-inputgroup *ngIf="reg.tipodatocdetalle=='3'">
+						<p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+						<input class="!w-full" type="text" pInputText id="{{'campo_'+reg.pk.ccampo}}" name="{{'campo_'+reg.pk.ccampo}}" maxlength="{{reg.longitud}}" [(ngModel)]="reg.valor"
+							[disabled]="!editable" [required]="reg.requerido" numero />
+					</p-inputgroup>
+
+					<p-datepicker appendTo="body" id="{{'campo_'+reg.pk.ccampo}}" name="{{'campo_'+reg.pk.ccampo}}" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+						[yearRange]="anioactual-100+':'+anioactual" [dateFormat]="formatofecha" [(ngModel)]="reg.mdatos.valor" [disabled]="!editable" [required]="reg.requerido"
+						*ngIf="reg.tipodatocdetalle=='4'" showButtonBar="true"></p-datepicker>
+					<textarea variant="filled" class="!w-full" pTextarea id="{{'campo_'+reg.pk.ccampo}}" name="{{'campo_'+reg.pk.ccampo}}" maxlength="{{reg.longitud}}" [(ngModel)]="reg.valor"
+						[disabled]="!editable" [required]="reg.requerido" *ngIf="reg.tipodatocdetalle=='6'" mayusculas rows="4"></textarea>
+				</div>
+
+				<div class="col-span-10 md:col-span-1" *ngIf="reg.tipodatocdetalle=='5'">
+					<input class="!w-full" id="{{'campo_'+reg.pk.ccampo}}" name="{{'campo_'+reg.pk.ccampo}}" type="text" pInputText [ngModel]="reg.valorcdetalle" [required]="reg.requerido"
+						[readOnly]="true" />
+				</div>
+				<div class="col-span-11 md:col-span-6" *ngIf="reg.tipodatocdetalle=='5'">
+					<input class="!w-full" type="text" pInputText id="{{'ncatalogo_'+reg.pk.ccampo}}" name="{{'ncatalogo_'+reg.pk.ccampo}}" [(ngModel)]="reg.mdatos.ncatalogo"
+						[required]="reg.requerido" [readOnly]="true" />
+				</div>
+				<div class="col-span-1 md:col-span-1" *ngIf="reg.tipodatocdetalle=='5'">
+					<button pButton type="button" (click)="campos.mostrarLovCatalogos(reg)" *ngIf="editable" class="f-float-right" icon="pi pi-directions" class="p-button-rounded">
+					</button>
+				</div>
+			</div>
+		</div>
+
+	</form>
+</div>

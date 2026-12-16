@@ -1,0 +1,134 @@
+<div class="f-contenedor-transaccion">
+  <form #formularioUsuario="ngForm" autocomplete="off">
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+      <div *ngIf="mostrareditar" class="col-span-12">
+        <acciones-editar [formAcciones]="formularioUsuario" [componentes]="[componentehijo,promotor.componentehijo]" class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        </acciones-editar>
+      </div>
+
+      <div class="col-span-12">
+        <div class="title_separator_bg">
+          <i class="material-icons">label_outline</i>
+          <span>Datos del promotor</span>
+        </div>
+        <hr />
+      </div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+        <div class="col-span-12 md:col-span-4">
+          <label for="nombre" class="f-outputlabel required">Nombre</label>
+        </div>
+        <div class="col-span-12 md:col-span-8">
+          <input class="!w-full" type="text" pInputText id="nombre" name="nombre" [(ngModel)]="promotor.registro.nombre" maxlength="200" required mayusculas
+            [disabled]="!editable || (tran !== 1050 && tran !== 1051)" autofoco />
+        </div>
+      </div>
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6"></div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+        <div class="col-span-12 md:col-span-4">
+          <label for="identiinfgen" class="f-outputlabel required">Identificación</label>
+        </div>
+        <div class="col-span-12 md:col-span-4">
+          <input class="!w-full" type="text" pInputText id="identiinfgen" name="identiinfgen" [(ngModel)]="promotor.registro.identificacion" maxlength="13" required
+            [disabled]="!editable  || (tran !== 1050 && tran !== 1051)" />
+        </div>
+      </div>
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6"></div>
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+        <div class="col-span-12 md:col-span-4">
+          <label for="email" class="f-outputlabel">Email</label>
+        </div>
+        <div class="col-span-12 md:col-span-8">
+          <input class="!w-full" type="text" pInputText id="email" name="email" [(ngModel)]="promotor.registro.email" maxlength="120" [disabled]="habilitacionEmail()" required />
+        </div>
+      </div>
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6"></div>
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+        <div class="col-span-12 md:col-span-4">
+          <label for="celular" [ngClass]="tran !== 5 ? 'f-outputlabel required': 'f-outputlabel'">Celular</label>
+        </div>
+        <div class="col-span-12 md:col-span-4">
+          <input class="!w-full" type="text" pInputText id="celular" name="celular" [(ngModel)]="promotor.registro.celular" maxlength="10" minlength="10" entero [disabled]="habilitacionCelular()"
+            required />
+        </div>
+      </div>
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6"></div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6" *ngIf="!estaVacio(promotor.registro.pk.cpromotor)">
+        <div class="col-span-12 md:col-span-4">
+          <label for="cpromotor" class="f-outputlabel">Código de promotor</label>
+        </div>
+        <div class="col-span-12 md:col-span-4">
+          <input class="!w-full" type="text" pInputText id="csocio" name="cpromotor" [(ngModel)]="promotor.registro.pk.cpromotor" [disabled]="true" />
+        </div>
+      </div>
+
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6" *ngIf="false">
+        <div class="col-span-12 md:col-span-4">
+          <label for="esfuncionario" class="f-outputlabel">Es funcionario?</label>
+        </div>
+        <div class="col-span-12 md:col-span-4">
+          <p-checkbox size="large" id="esfuncionario" name="esfuncionario" [(ngModel)]="promotor.registro.esfuncionario" [binary]="true" [disabled]="!editable"></p-checkbox>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+        <div class="col-span-12 md:col-span-4">
+          <label for="estadopromotor" class="f-outputlabel">Activo</label>
+        </div>
+        <div class="col-span-12 md:col-span-4">
+          <p-checkbox size="large" id="estadopromotor" name="estadopromotor" [(ngModel)]="promotor.registro.estado" [binary]="true" [disabled]="!editable"></p-checkbox>
+        </div>
+      </div>
+
+      <div class="col-span-12">
+        <div class="title_separator_bg">
+          <i class="material-icons">label_outline</i>
+          <span>Datos de registro</span>
+        </div>
+        <hr />
+      </div>
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+        <div class="col-span-12 md:col-span-4">
+          <label for="fingreso" class="f-outputlabel">F.Ingreso</label>
+        </div>
+        <div class="col-span-12 md:col-span-4">
+          {{promotor.registro.fingreso| date:'yyyy-MM-dd HH:mm:ss'}}
+        </div>
+      </div>
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+        <div class="col-span-12 md:col-span-4">
+          <label for="cusuarioing" class="f-outputlabel">Usuario ingr.</label>
+        </div>
+        <div class="col-span-12 md:col-span-4">
+          <input class="!w-full" type="text" pInputText id="cusuarioing" name="cusuarioing" [(ngModel)]="promotor.registro.cusuarioing" [disabled]="true" />
+        </div>
+      </div>
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+        <div class="col-span-12 md:col-span-4">
+          <label for="csucursaling" class="f-outputlabel">Sucursal</label>
+        </div>
+        <div class="col-span-12 md:col-span-3">
+          <input class="!w-full" type="text" pInputText id="csucursaling" name="csucursaling" [(ngModel)]="promotor.registro.mdatos.csucursaling" [disabled]="true" />
+        </div>
+        <div class="col-span-12 md:col-span-5">
+          <input class="!w-full" type="text" pInputText id="nsucursal" name="nsucursal" [(ngModel)]="promotor.registro.mdatos.nsucursal" [disabled]="true" />
+        </div>
+      </div>
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+        <div class="col-span-12 md:col-span-4">
+          <label for="cagenciaing" class="f-outputlabel">Agencia</label>
+        </div>
+        <div class="col-span-12 md:col-span-3">
+          <input class="!w-full" type="text" pInputText id="cagenciaing" name="cagenciaing" [(ngModel)]="promotor.registro.mdatos.csucursaling" [disabled]="true" />
+        </div>
+        <div class="col-span-12 md:col-span-5">
+          <input class="!w-full" type="text" pInputText id="nagencia" name="nagencia" [(ngModel)]="promotor.registro.mdatos.nagencia" [disabled]="true" />
+        </div>
+      </div>
+
+    </div>
+  </form>
+</div>

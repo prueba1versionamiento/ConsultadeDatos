@@ -1,0 +1,62 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+    </div>
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div class="col-span-12 md:col-span-2">
+                <label for="fcpersona" class="f-outputlabel required">Persona</label>
+            </div>
+            <div class="col-span-3 md:col-span-1">
+                <input class="!w-full" name="fcpersona" type="text" pInputText [ngModel]="mfiltros.cpersona" required [readOnly]="true" />
+            </div>
+            <div class="col-span-8 md:col-span-3">
+                <input class="!w-full" type="text" pInputText id="npersona" name="npersona" [(ngModel)]="mcampos.npersona" [readOnly]="true" />
+            </div>
+            <div class="col-span-1 md:col-span-3">
+                <button pButton type="button" id="lovpersona" name="lovpersona" (click)="mostrarLovPersona()" icon="pi pi-directions" class="p-button-rounded" autofoco>
+                </button>
+            </div>
+            <app-lov-personas (eventoCliente)="fijarLovPersonaSelec($event)"></app-lov-personas>
+        </div>
+    </form>
+
+    <form #formFiltros="ngForm" class="f-filtros col-span-12 border border-1">
+        <p-table [value]="listaCertificado" [scrollable]="true" selectionMode="single" dataKey="reg" scrollHeight="550px">
+            <ng-template pTemplate="caption">
+                <div class="text-lg font-bold">Lista Certificados</div>
+                <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+            </ng-template>
+            <ng-template pTemplate="header">
+                <tr>
+                    <th width="100" class="!text-right">Identificación Gestor</th>
+                    <th width="200" class="!text-left">Nombre Gestor</th>
+                    <th width="120" class="!text-left">Sucursal</th>
+                    <th width="70" class="!text-left">Monto</th>
+                    <th width="110" class="!text-left">Reporte</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-reg>
+                <tr [pSelectableRow]="reg">
+                    <td width="100" class="!text-right">{{reg.identificaciongestor}}</td>
+                    <td width="200" class="!text-left">{{reg.nombregestor}}</td>
+                    <td width="120" class="!text-left">{{reg.nombresucursal}}</td>
+                    <td width="70" class="!text-left">{{reg.monto}}</td>
+                    <td width="110" class="!text-left">
+                        <div class="f-datacontent grid grid-cols-12 gap-1">
+                            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                                <div class="col-span-12">
+                                    <app-jasper #vista [componente]="componentehijo" [formulario]="formFiltros" (click)="generarReporte(reg)" metododescargar="descargarReporte" [mostrarexcel]="false">
+                                    </app-jasper>
+                                </div>
+                            </div>
+                        </div>
+
+                    </td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </form>
+
+
+</div>

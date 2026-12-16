@@ -1,0 +1,66 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera col-span-12">
+        <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+    </div>
+    <div class="col-span-12">
+        <p-tabView styleClass="w-[100%]">
+            <p-tabPanel header="Lista de Usuarios">
+                <div class="f-datacontent grid grid-cols-12 col-span-12 gap-1">
+                    <div class="col-span-12">
+                        <p-pickList [source]="lusuariosconsulta" [target]="lusuariosasignados" dragdrop="true" [sourceStyle]="{'height':'500px'}" sourceHeader="Usuarios Asignados en Ventanilla"
+                            targetHeader="Usuarios a Modificar Ventanilla" [targetStyle]="{'height':'500px'}">
+                            <ng-template let-reg pTemplate="item">
+                                <div class="f-acciones-footer">
+                                    <div class="grid grid-cols-12 col-span-12 gap-1">
+                                        <div class="col-span-1">
+                                            <div class="f-outputlabel-center">{{reg.cusuario}}</div>
+                                        </div>
+                                        <div class="col-span-4">
+                                            <div class="f-outputlabel-center">{{reg.nombre}} {{reg.apellido}}</div>
+                                        </div>
+                                        <div class="col-span-4">
+                                            <div class="f-outputlabel-center">{{reg.ncargo}}</div>
+                                        </div>
+                                        <div class="col-span-3">
+                                            <div class="f-outputlabel-center">{{reg.nventanilla}}</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </ng-template>
+                        </p-pickList>
+                    </div>
+                </div>
+            </p-tabPanel>
+
+            @if(showErrores){
+            <p-tabPanel header="Registros Errores">
+                <p-table [value]="lusuariosErrores" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[5, 10, 20, 50]" [showCurrentPageReport]="true"
+                    currentPageReportTemplate="{first} a {last} de {totalRecords} registros" paginatorPosition="bottom" pageLinks="3" [tableStyle]="{'width': '100%'}">
+                    <ng-template pTemplate="caption">
+                        <div class="text-lg font-bold">Registros de errores</div>
+                    </ng-template>
+                    <ng-template pTemplate="header">
+                        <tr>
+                            <th scope="col">Usuario</th>
+                            <th scope="col">Nombre</th>
+                            <th scope="col">Cargo</th>
+                            <th scope="col">Extensión</th>
+                            <th scope="col">Observacion</th>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-row>
+                        <tr>
+                            <td>{{row.cusuario}}</td>
+                            <td>{{row.nombre}} {{row.apellido}}</td>
+                            <td>{{row.ncargo}}</td>
+                            <td>{{row.nventanilla}}</td>
+                            <td>{{row.estadocierre}}</td>
+                        </tr>
+                    </ng-template>
+                </p-table>
+
+            </p-tabPanel>
+            }
+        </p-tabView>
+    </div>
+</div>

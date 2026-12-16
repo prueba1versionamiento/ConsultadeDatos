@@ -1,0 +1,38 @@
+<div class="f-contenedor-transaccion">
+  <!-- <div class="grid">
+    <div class="col-span-12">
+      <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+    </div>
+  </div> -->
+  <div class="f-datacontent grid grid-cols-12">
+    <div class="col-span-12">
+      <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+        <ng-template pTemplate="caption">
+          <div class="text-lg font-bold">Campo</div>
+          <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+        </ng-template>
+        <ng-template pTemplate="header">
+          <tr>
+            <th width="75" class="!text-left">Estructura</th>
+            <th width="100" class="!text-left">Código de registro</th>
+            <th width="160" class="!text-left">Campo</th>
+            <th width="150" class="!text-left">Fecha de proceso</th>
+            <th width="100" class="!text-left">Código de error</th>
+            <th class="!text-left">Mensaje</th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-reg>
+          <tr>
+            <td width="75" class="!text-left">{{reg.pk.cestructura}}</td>
+            <td width="100" class="!text-left">{{reg.pk.cregistro}}</td>
+            <td width="160" class="!text-left">{{reg.pk.ccampo}}</td>
+            <td width="150" class="!text-left">{{reg.freal | date: 'yyyy-MM-dd hh:mm:ss'}}</td>
+            <td width="100" class="!text-left">{{reg.pk.cresultado}}</td>
+            <td class="!text-left">{{reg.mensaje}}</td>
+          </tr>
+        </ng-template>
+
+      </p-table>
+    </div>
+  </div>
+</div>

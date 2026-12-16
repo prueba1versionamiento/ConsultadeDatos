@@ -1,0 +1,174 @@
+<div class="f-acciones-cabecera grid grid-cols-1">
+  <acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="!grabo"></acciones-cabecera>
+</div>
+
+<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+  <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+    <div class="col-span-12 md:col-span-4">
+      <label for="pkcbodega" class="f-outputlabel required">Bodega</label>
+    </div>
+    <div class="col-span-12 md:col-span-8">
+      <p-select class="w-full" appendTo="body" name="pkcbodega" [options]="lbodega" [(ngModel)]="mcampos.pk_cbodega" (ngModelChange)="setFiltroOperacionSaldo()" required [filter]="true"
+        filterBy="label" appendTo="body"></p-select>
+    </div>
+  </div>
+
+  <div class="col-span-12 my-4">
+    <app-lov-operacion-saldos (eventoOperSaldoInventario)="fijarLovOperacionInventarioSelec($event)" [componentePadre]="componentehijo"></app-lov-operacion-saldos>
+  </div>
+
+  @if(tran == 21){
+  <div class="grid grid-cols-12 col-span-12 gap-1 md:col-span-10">
+    <div class="col-span-1">
+      <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" name="fcpersona" type="text" pInputText [ngModel]="mcampos.cpersona" [readOnly]="true" />
+        <label>Persona</label></p-floatlabel>
+    </div>
+    <div class="col-span-12 md:col-span-2">
+      <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" name="fidenti" type="text" pInputText [ngModel]="mcampos.identificacion" [readOnly]="true" />
+        <label>Identificación</label></p-floatlabel>
+    </div>
+    <div class="col-span-12 md:col-span-5">
+      <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="npersona" [(ngModel)]="mcampos.nombre" [readOnly]="true" />
+        <label>Nombre</label></p-floatlabel>
+    </div>
+    <div class="col-span-1">
+      <button pButton type="button" id="lovpersona" name="lovpersona" (click)="mostrarLovPersonas()" icon="pi pi-directions" class="p-button-rounded" autofoco></button>
+    </div>
+  </div>
+  }
+
+  <div *ngIf="tran == 20" class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-8">
+    <div class="col-span-12 md:col-span-3">
+      <label for="pkcusuario" class="f-outputlabel">Selecciona Usuario</label>
+    </div>
+    <div class="col-span-2 md:col-span-1">
+      <input class="!w-full" name="pkcusuario" type="text" pInputText [(ngModel)]="mcampos.cusuario" [readOnly]="true" />
+    </div>
+    <div class="col-span-9 md:col-span-5">
+      <input class="!w-full" type="text" pInputText id="fusr" name="fusr" [(ngModel)]="registro.mdatos.npersona" [readOnly]="true" />
+    </div>
+    <div class="col-span-1 md:col-span-1">
+      <button pButton type="button" name="lovusr" (click)="mostrarLovUsuarios()" icon="pi pi-directions" class="p-button-rounded"></button>
+    </div>
+  </div>
+  <app-lov-usuarios (eventoCliente)="fijarLovUsuariosSelec($event)"></app-lov-usuarios>
+
+</form>
+<app-lov-personas (eventoCliente)="fijarLovPersonaSelec($event)"></app-lov-personas>
+<div class="f-contenedor-transaccion">
+  <form #formularioUsuario="ngForm">
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+      <acciones-editar [formAcciones]="formularioUsuario" [componentes]="[componentehijo]" class="col-span-12 mb-1"></acciones-editar>
+
+      <!-- <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+        <div class="col-span-12 md:col-span-4">
+          <label for="cfacturaventa" class="f-outputlabel required">Código Factura Venta</label>
+        </div>
+        <div class="col-span-12 md:col-span-8">
+          <input class="!w-full" type="text" pInputText name="cfacturaventa" [(ngModel)]="registro.cfacturaventa" entero maxlength="15" [disabled]="!editable" />
+        </div>
+      </div> -->
+
+      <div class="col-span-12">
+        <div class="title_separator">
+          <i class="material-icons">adjust</i>
+          <span>Venta</span>
+        </div>
+        <hr />
+      </div>
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+        <div class="col-span-12 md:col-span-4">
+          <label for="cantidadventa" class="f-outputlabel">Cantidad Venta</label>
+        </div>
+        <div class="col-span-12 md:col-span-8">
+          <p-inputgroup>
+            <p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+            <input class="!w-full" type="text" pInputText name="cantidadventa" [(ngModel)]="mcampos.cantidadventa" numero maxlength="6" [options]="{precision : 0}" [min]="1" [disabled]="!editable"
+              required />
+          </p-inputgroup>
+        </div>
+      </div>
+      <!-- <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+        <div class="col-span-12 md:col-span-4">
+          <label for="costounitarioventa" class="f-outputlabel">Costo Unitario Venta</label>
+        </div>
+        <div class="col-span-12 md:col-span-8">
+          <p-inputgroup>
+    <p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+    <input class="!w-full" type="text" pInputText name="costounitarioventa" [(ngModel)]="registro.costounitarioventa" numero [options]="{ precision: '7 ' }" maxlength="26" [disabled]="true" required />
+</p-inputgroup>
+        </div>
+      </div>
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+        <div class="col-span-12 md:col-span-4">
+          <label for="costototalventa" class="f-outputlabel">Costo Total Venta</label>
+        </div>
+        <div class="col-span-12 md:col-span-8">
+          <p-inputgroup>
+    <p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+    <input class="!w-full" type="text" pInputText name="costototalventa" [(ngModel)]="registro.costototalventa" numero [options]="{ precision: '7 ' }" maxlength="26" [disabled]="true" required />
+</p-inputgroup>
+        </div>
+      </div> -->
+
+      <div class="col-span-12">
+        <div class="title_separator">
+          <i class="material-icons">adjust</i>
+          <span>Saldos actual en bodega</span>
+        </div>
+        <hr />
+      </div>
+      <div class="grid grid-cols-12 col-span-12">
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+          <div class="col-span-12 md:col-span-4">
+            <label for="scantidad" class="f-outputlabel">Saldo Cantidad</label>
+          </div>
+          <div class="col-span-12 md:col-span-8">
+            <p-inputgroup>
+              <p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+              <input class="!w-full" type="text" pInputText name="scantidad" maxlength="8" [(ngModel)]="registro.scantidad" entero [disabled]="!editable" [readOnly]="true" required />
+            </p-inputgroup>
+          </div>
+        </div>
+      </div>
+      <div class="grid grid-cols-12 col-span-12">
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+          <div class="col-span-12 md:col-span-4">
+            <label for="scostounitario" class="f-outputlabel">Saldo Costo Unitario</label>
+          </div>
+          <div class="col-span-12 md:col-span-8">
+            <p-inputgroup>
+              <p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+              <input class="!w-full" type="text" pInputText name="scostounitario" [(ngModel)]="registro.scostounitario" numero [options]="{ precision: '7 ' }" maxlength="26" [disabled]="!editable"
+                [readOnly]="true" required />
+            </p-inputgroup>
+          </div>
+        </div>
+      </div>
+      <div class="grid grid-cols-12 col-span-12">
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+          <div class="col-span-12 md:col-span-4">
+            <label for="scostototal" class="f-outputlabel">Saldo Costo Total</label>
+          </div>
+          <div class="col-span-12 md:col-span-8">
+            <p-inputgroup>
+              <p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+              <input class="!w-full" type="text" pInputText name="scostototal" [(ngModel)]="registro.scostototal" numero [options]="{ precision: '7 ' }" maxlength="26" [disabled]="!editable"
+                [readOnly]="true" required />
+            </p-inputgroup>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-2">
+          <label for="descripcion" class="f-outputlabel">Descripción</label>
+        </div>
+        <div class="col-span-12 md:col-span-8">
+          <textarea variant="filled" class="!w-full" pTextarea name="descripcion" [(ngModel)]="mcampos.descripcion" rows="3" mayusculas maxlength="300" [disabled]="!editable" required></textarea>
+        </div>
+      </div>
+
+    </div>
+  </form>
+</div>

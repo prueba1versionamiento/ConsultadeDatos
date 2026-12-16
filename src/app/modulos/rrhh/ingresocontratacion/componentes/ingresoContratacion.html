@@ -1,0 +1,72 @@
+<div class="f-contenedor-transaccion">
+	<form #formularioUsuario="ngForm" autocomplete="off">
+		<div class="f-acciones-cabecera grid grid-cols-1">
+			<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+		</div>
+
+		<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+			<div class="col-span-12">
+				<div class="title_separator">
+					<i class="material-icons">adjust</i>
+					<span>Información del candidato</span>
+				</div>
+				<hr />
+			</div>
+			<acciones-editar [formAcciones]="formularioUsuario" [componentes]="[componentehijo]" class="col-span-12 mb-1"></acciones-editar>
+			<div class="grid grid-cols-12 col-span-12 md:col-span-6 gap-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="identificacion" class="f-outputlabel required">Identificacion</label>
+				</div>
+				<div class="col-span-12 md:col-span-9">
+					<input class="!w-full" type="text" pInputText id="identificacion" name="identificacion" [(ngModel)]="registro.identificacion" autofoco required entero maxlength="15"
+						[disabled]="!editable" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 md:col-span-6 gap-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="profesion" class="f-outputlabel required">Profesion</label>
+				</div>
+				<div class="col-span-12 md:col-span-9">
+					<input class="!w-full" type="text" pInputText id="profesion" name="profesion" [(ngModel)]="registro.profesion" maxlength="50" [disabled]="!editable" mayusculas required />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 md:col-span-6 gap-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="nombre" class="f-outputlabel required">Nombre</label>
+				</div>
+				<div class="col-span-12 md:col-span-9">
+					<input class="!w-full" id='nombre' name='nombre' type="text" pInputText [(ngModel)]="registro.nombre" autocomplete="off" required maxlength="20" [disabled]="!editable"
+						mayusculas />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 md:col-span-6 gap-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="nuevacon" class="f-outputlabel required">Apellido</label>
+				</div>
+				<div class="col-span-12 md:col-span-9">
+					<input class="!w-full" id='apellido' name='apellido' type="text" pInputText [(ngModel)]="registro.apellido" autocomplete="off" required maxlength="20" [disabled]="!editable"
+						mayusculas />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 md:col-span-6 gap-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="mail" class="f-outputlabel required">Mail</label>
+				</div>
+				<div class="col-span-12 md:col-span-9">
+					<input class="!w-full" id='mail' name='mail' type="text" pInputText [(ngModel)]="registro.mail" autocomplete="off" required maxlength="50" [disabled]="!editable" />
+				</div>
+			</div>
+		</div>
+
+
+		<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+			<div class="col-span-12">
+				<app-docs-panel></app-docs-panel>
+			</div>
+		</div>
+	</form>
+</div>

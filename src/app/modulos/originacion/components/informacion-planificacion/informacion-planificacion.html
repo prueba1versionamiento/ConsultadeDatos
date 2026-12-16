@@ -1,0 +1,326 @@
+<div class="col-span-12">
+    <app-alert-dialog></app-alert-dialog>
+</div>
+
+<div class="state-timelin mt-2 mb-2">
+    <p-timeline [value]="values" align="alternate" layout="horizontal">
+        <ng-template pTemplate="marker" let-data>
+            <span class="custom-marker shadow-2" [style.backgroundColor]="data.color">
+            </span>
+        </ng-template>
+        <ng-template pTemplate="content" let-data>
+            <span [ngClass]="{ 'active-status': cestadoactual === data.id }" [ngStyle]="{ 'background-color': cestadoactual === data.id ? data.color : '#FFF' }"
+                (click)="selectionEnabled ? selectStatus(data.id) : null">
+                {{ data.status }}
+            </span>
+        </ng-template>
+    </p-timeline>
+</div>
+
+<div class="mt-4 mb-4 resumen-productos" *ngIf="currentTabIndex !== 2 && currentTabIndex !== 3">
+    <span *ngFor="let proceso of procesosHijos" class="chip-tab m-2">
+        {{ proceso.producto.label }}
+    </span>
+</div>
+
+<p-tabView styleClass="tabview-custom" [(activeIndex)]="currentTabIndex">
+    <p-tabPanel header="Gestión">
+        <app-actividad></app-actividad>
+    </p-tabPanel>
+    <p-tabPanel header="Datos personales">
+        <app-informacion-general #datosPersona [hidden]="!(esNatural)" [readonly]="(tran === 5 || tran === 11 || tran === 12) ? 'all' : canEditCedula"></app-informacion-general>
+        <app-informacion-juridica-general #datosPersonaJuridica [hidden]="!(esJuridica)"
+            [readonly]="(tran === 5 || tran === 11 || tran === 12) ? 'all' : canEditCedula"></app-informacion-juridica-general>
+        <p-fieldset legend="Dirección de domicilio" [toggleable]="true" styleClass="mb-2">
+            <app-persona-temporal-direccion #dirDomicilioMain [tipodireccion]="'DOMICILIO'" [readonly]="tran === 5 || tran === 11 || tran === 12"></app-persona-temporal-direccion>
+        </p-fieldset>
+        <p-fieldset legend="Dirección de trabajo" [toggleable]="true" styleClass="mb-2">
+            <app-persona-temporal-direccion #dirTrabajoMain [tipodireccion]="'TRABAJO'" [readonly]="tran === 5 || tran === 11 || tran === 12"></app-persona-temporal-direccion>
+        </p-fieldset>
+    </p-tabPanel>
+    <p-tabPanel header="Datos productos">
+        <div class="grid grid-cols-12 gap-1 mb-1 m-2">
+            <ng-container *ngFor="let procesohijo of procesosHijos">
+                <div [ngClass]="{ 'grid': true, 'col-span-12': procesohijo.full, 'col-span-6': !procesohijo.full, 'container': true }">
+                    <div class="grid grid-cols-12 col-span-12 mb-2 justify-center items-center section-card">
+                        <div class="col-span-12 flex justify-center">
+                            <img class="producto-imagen" [alt]="procesohijo.producto.label" [src]="procesohijo.producto.icono" style="width: 68px !important;" />
+                        </div>
+
+                        <span class="col-span-12 text-center">{{ procesohijo.producto.label }}</span>
+                        <div *ngIf="procesohijo.monto && procesohijo.producto.label === 'DPF'" class="card-container-detail col-span-12 flex flex-col justify-center items-center">
+                            <div class="shadow-1 card-item-detail">
+                                <span class="!text-center">Monto</span>
+                                <span class="!text-center">{{ procesohijo.monto | currency }}</span>
+                            </div>
+                            <div class="shadow-1 card-item-detail">
+                                <span class="!text-center">Plazo</span>
+                                <span class="!text-center">{{ procesohijo.plazo }} días</span>
+                            </div>
+                        </div>
+                        <div *ngIf="procesohijo.monto && procesohijo.producto.label === 'CRÉDITO'" class="card-container-detail col-span-12 flex flex-col justify-center items-center">
+                            <div class="shadow-1 card-item-detail">
+                                <span class="!text-center">Monto</span>
+                                <span class="!text-center">{{ procesohijo.monto | currency }}</span>
+                            </div>
+                            <div class="shadow-1 card-item-detail">
+                                <span class="!text-center">Numero Cuotas</span>
+                                <span class="!text-center">{{ procesohijo.numerocuotas }} </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-span-12 mb-2 flex justify-center items-center shadow-6 tactividad-card mt-1" [style]="{ 'background-color': procesohijo.estadoprocesocolor }">
+                        <span class="!text-center">{{ procesohijo.nestadoproceso }}</span>
+                    </div>
+                    <div class="item-float-left" *ngIf="(procesohijo.producto.pk.cmodulo === 6  && procesohijo.producto.pk.cproducto === 1) || (procesohijo.producto.pk.cmodulo === 7  && procesohijo.producto.pk.cproducto === 17)
+                         && (tran === 3 || tran === 9 || tran === 10 || tran === 8 || tran === 4 || tran === 7)" (click)="mostrarModalAccion(procesohijo.producto)">
+                        <button type="button" class="btn-simulador" name="simuladorPlazobtn">
+                            <img src="assets/zima/icons/calculator.ico" width="38" />
+                        </button>
+                    </div>
+                    <div class="item-float-rigth m-1" *ngIf="tran !== 5 && tran !== 11 && tran !== 12">
+                        <button *ngIf="!procesohijo.cestadoprocesooriginal" pButton pRipple type="button" icon="pi pi-trash" (click)="mostrarDialogoElim(procesohijo)"
+                            class="p-button-text p-button-rounded p-button-plain p-button-danger">
+                        </button>
+                        <button *ngIf="procesohijo.cestadoprocesooriginal" pButton pRipple type="button" icon="pi pi-undo" (click)="undoEliminado(procesohijo)"
+                            class="p-button-text p-button-rounded p-button-plain">
+                        </button>
+                    </div>
+                </div>
+            </ng-container>
+        </div>
+    </p-tabPanel>
+    <p-tabPanel header="Timeline" *ngIf="tran !== 4 && tran !== 7 && tran !== 8">
+        <app-timeline></app-timeline>
+    </p-tabPanel>
+</p-tabView>
+
+<p-dialog appendTo="body" [(visible)]="mostrarDialogoEliminacion" [modal]="true" position="center" styleClass="w-[90%] md:w-[65%]" class="show-close-btn">
+    <div class="grid grid-cols-12 gap-1 mb-2 justify-center">
+        <span class="mb-2 text-bold col-span-12">Motivo de la eliminación</span>
+    </div>
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-2">
+            <label for="observacion" class="f-outputlabel">Observaciones</label>
+        </div>
+        <div class="col-span-12 md:col-span-10">
+            <textarea variant="filled" class="!w-full" pTextarea name="observacion" [(ngModel)]="registro.observacion" rows="3" mayusculas maxlength="500"></textarea>
+        </div>
+    </div>
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <button pButton pRipple type="button" icon="pi pi-trash" (click)="eliminarProceso()" class="!w-full !bg-red-600 !border-red-600 !text-white hover:!bg-red-700" label="Eliminar">
+        </button>
+        <!-- <button pButton pRipple type="button" icon="pi pi-trash" (click)="eliminarProceso()" class="p-button-text p-button-rounded p-button-plain p-button-danger !w-full" label="Eliminar">
+        </button> -->
+    </div>
+</p-dialog>
+
+<p-dialog appendTo="body" header="Simulador plazo" [(visible)]="displayModalPlazo" [modal]="true" position="center" [style]="{width: '85vw', 'min-height': '80vh'}"
+    [contentStyle]="{'overflow':'scroll'}">
+    <div class="grid justify-center col-span-12">
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div class="col-span-6">
+                <button pButton type="button" id="guardarSimPlazo" name="cancelarSimPlazo" label="Guardar" (click)="guardarDatosSimPlazo()" icon="pi pi-directions">
+                </button>
+            </div>
+            <div class="col-span-6">
+                <button pButton type="button" id="cancelarSimPlazo" name="cancelarSimPlazo" label="Cancelar" icon="pi pi-plus-circle" (click)="cancelarSimPlazo()" class="p-button-danger">
+                </button>
+            </div>
+        </div>
+    </div>
+    <app-formulario-simulacion-plazo [mcampospadre]="mcampos" (eventoMostrarMensaje)="mostrarMensaje($event)" (eventoMostrarError)="mostrarError($event)"></app-formulario-simulacion-plazo>
+    <div class="flex justify-end" style="height: 60px;" *ngIf="displayModalPlazo">
+        <div class="mr-2 mt-4">
+            <button pButton name="simular" id="simular" label="Simular" class="" icon="pi pi-refresh" [disabled]="!formSimulacionPlazo.formularioSolicitud.valid"
+                (click)="grabarSimulacion(this.simulacionPlazo)"></button>
+        </div>
+    </div>
+    <p-divider align="center" *ngIf="formSimulacionPlazo?.mtotales">
+        <div class="inline-flex items-center">
+            <i class="pi pi-money-bill mr-2"></i>
+            <b>Resultados de la simulación</b>
+        </div>
+    </p-divider>
+    <div class="col-span-12" *ngIf="formSimulacionPlazo?.mtotales">
+        <app-jasper #tblapagosPlazo [mostrarexcel]="false" [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporteTablaPagos" clasealineacion="f-float-right">
+        </app-jasper>
+    </div>
+    <p-card styleClass="p-card-shadow" *ngIf="formSimulacionPlazo?.mtotales">
+        <ng-template pTemplate="header">
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 header-total">
+                <span class="col-span-12 flex items-center justify-center header-item">Intereses ganados</span>
+                <span class="col-span-12 flex items-center justify-center">
+                    {{ formSimulacionPlazo?.mtotales?.int | currency }}
+                </span>
+            </div>
+        </ng-template>
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 body-item-card justify-center items-center">
+            <div class="wrapper">
+                <div class="col-span-6 shadow-6 section-card-white-sim">
+                    <span class="flex items-center justify-center header-item mb-2">
+                        Capital
+                    </span>
+                    <span class="flex items-center justify-center">
+                        {{ formSimulacionPlazo?.mtotales?.cap | currency }}
+                    </span>
+                </div>
+                <div class="col-span-6 shadow-6 section-card-white-sim">
+                    <span class="flex items-center justify-center header-item mb-2">
+                        Plazo
+                    </span>
+                    <span class="flex items-center justify-center">
+                        {{ formSimulacionPlazo?.mtotales?.plazo }} días
+                    </span>
+                </div>
+            </div>
+            <div class="col-span-12 shadow-6 section-card-green-sim mb-2">
+                <span class="col-span-12 flex items-center justify-center header-item">
+                    Tasa
+                </span>
+                <span class="col-span-12 flex items-center justify-center">
+                    {{ '%' + formSimulacionPlazo?.mtotales?.tasa }}
+                </span>
+            </div>
+            <div class="col-span-12 shadow-6 section-card-sim">
+                <span class="col-span-12 flex items-center justify-center header-item">
+                    Total a recibir
+                </span>
+                <span class="col-span-12 flex items-center justify-center">
+                    {{ formSimulacionPlazo?.mtotales?.valcuo | currency }}
+                </span>
+            </div>
+        </div>
+    </p-card>
+    <p-divider align="center" *ngIf="formSimulacionPlazo?.mtotales">
+        <div class="inline-flex items-center">
+            <i class="pi pi-table mr-2"></i>
+            <b>Detalle del resultado</b>
+        </div>
+    </p-divider>
+    <p-table *ngIf="formSimulacionPlazo?.mtable.length > 0" [value]="formSimulacionPlazo?.mtable" responsiveLayout="scroll">
+        <ng-template pTemplate="caption">
+            <div class="flex items-center justify-between">
+                Tabla de amortización
+            </div>
+        </ng-template>
+        <ng-template pTemplate="header">
+            <tr>
+                <th>N°</th>
+                <th>Fecha</th>
+                <th>Interés</th>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-detalle>
+            <tr>
+                <td>{{ detalle.num }}</td>
+                <td>{{ detalle.fven.substring(3) }}</td>
+                <td><span class="product-badge status-instock">{{ detalle.int | currency }}</span></td>
+            </tr>
+        </ng-template>
+    </p-table>
+</p-dialog>
+
+<p-dialog appendTo="body" header="Simulador crédito" [(visible)]="displayModalCredito" [modal]="true" position="center" [style]="{width: '80vw'}" [contentStyle]="{'overflow':'auto'}">
+    <div class="grid justify-center col-span-12">
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div class="col-span-6">
+                <button pButton type="button" id="guardarSimCredito" name="guardarSimCredito" label="Guardar" (click)="guardarDatosSimCredito()" icon="pi pi-directions">
+                </button>
+            </div>
+            <div class="col-span-6">
+                <button pButton type="button" id="cancelarSimCredito" name="cancelarSimCredito" label="Cancelar" icon="pi pi-times-circle" (click)="cancelarSimCredito()" class="p-button-danger">
+                </button>
+            </div>
+        </div>
+    </div>
+    <app-formulario-simulacion-credito [mcampospadre]="mcampos" (eventoTablaAmortizacion)="accionTablaAmortizacion($event)" (eventoMostrarMensaje)="mostrarMensaje($event)"
+        (eventoMostrarError)="mostrarError($event)" [infoPlanificacion]="componentehijo"></app-formulario-simulacion-credito>
+    <br>
+    <div class="flex justify-end" style="height: 60px;" *ngIf="displayModalCredito">
+        <div class="mr-2 mt-4">
+            <p-button name="simular" id="simular" label="Simular" class="f-btn" icon="pi pi-refresh" [disabled]="!formSimulacioCredito.formularioSolicitud.valid"
+                *ngIf="formSimulacioCredito.iniciosolicitud || formSimulacioCredito.esarreglopago" (click)="grabarSimulacion(this.simulacionCredito)"></p-button>
+        </div>
+    </div>
+
+    <p-divider align="center" *ngIf="fcredValorCuota">
+        <div class="inline-flex items-center">
+            <i class="pi pi-money-bill mr-2"></i>
+            <b>Resultados de la simulación</b>
+        </div>
+    </p-divider>
+    <div class="col-span-12" *ngIf="fcredValorCuota">
+        <app-jasper #tblapagosCredito [mostrarexcel]="false" [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReportePagosCredito" clasealineacion="f-float-right">
+        </app-jasper>
+    </div>
+    <p-card styleClass="p-card-shadow" *ngIf="fcredValorCuota">
+        <ng-template pTemplate="header">
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 header-total">
+                <span class="col-span-12 flex items-center justify-center header-item">Valor de Cuota</span>
+                <span class="col-span-12 flex items-center justify-center">
+                    {{ fcredValorCuota | currency }}
+                </span>
+            </div>
+        </ng-template>
+        <div class="col-span-12 body-item-card justify-center items-center">
+            <div class="wrapper-grid-first mb-2">
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 shadow-6 section-card-white-sim">
+                    <span class="col-span-12 flex items-center justify-center">
+                        Plazo (Dias): {{ fcredPlazo }}
+                    </span>
+                </div>
+            </div>
+
+            <div class="wrapper-grid">
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 shadow-6 section-card-green-sim">
+                    <span class="col-span-12 flex items-center justify-center header-item">
+                        Tasa de Interes
+                    </span>
+                    <span class="col-span-12 flex items-center justify-center">
+                        {{ fcredTasaInteres + ' %'}}
+                    </span>
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 shadow-6 section-card-sim">
+                    <span class="col-span-12 flex items-center justify-center header-item">
+                        Gastos de Liquidación
+                    </span>
+                    <span class="col-span-12 flex items-center justify-center">
+                        {{ fcredGastosLiquidacion | currency }}
+                    </span>
+                </div>
+            </div>
+        </div>
+    </p-card>
+    <p-divider align="center" *ngIf="fcredmtable.length > 0">
+        <div class="inline-flex items-center">
+            <i class="pi pi-table mr-2"></i>
+            <b>Detalle del resultado</b>
+        </div>
+    </p-divider>
+    <p-table *ngIf="fcredmtable.length > 0" [value]="fcredmtable" responsiveLayout="scroll">
+        <ng-template pTemplate="caption">
+            <div class="flex items-center justify-between">
+                Tabla de amortización
+            </div>
+        </ng-template>
+        <ng-template pTemplate="header">
+            <tr>
+                <th>N°</th>
+                <th>Fecha</th>
+                <th>Capital</th>
+                <th>Crédito</th>
+                <th>Interés</th>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-detalle>
+            <tr>
+                <td>{{ detalle.num }}</td>
+                <td>{{ detalle.fven.substring(3) }}</td>
+                <td>{{ detalle.cap }}</td>
+                <td>{{ detalle.cred }}</td>
+                <td><span class="product-badge status-instock">{{ detalle.int | currency }}</span></td>
+            </tr>
+        </ng-template>
+    </p-table>
+</p-dialog>

@@ -1,0 +1,79 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+		<div class="grid grid-cols-12 col-span-6 gap-1">
+			<div class="col-span-12 md:col-span-4">
+				<label for="fanio" class="f-outputlabel required">Año</label>
+			</div>
+			<div class="col-span-12 md:col-span-2">
+				<input class="!w-full" type="text" pInputText id="fanio" name="fanio" [(ngModel)]="mcampos.anioactual" entero required maxlength="4" />
+			</div>
+		</div>
+
+		<div class="grid grid-cols-12 col-span-6 gap-1">
+			<div class="col-span-12 md:col-span-4">
+				<label for="ffinicio" class="f-outputlabel required">Fecha de inicio</label>
+			</div>
+			<div class="col-span-12 md:col-span-4">
+				<p-datepicker appendTo="body" name="ffinicio" [(ngModel)]="mcampos.finicio" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual"
+					[dateFormat]="formatofecha" required autofoco showButtonBar="true"></p-datepicker>
+			</div>
+		</div>
+
+		<div class="grid grid-cols-12 col-span-6 gap-1">
+			<div class="col-span-12 md:col-span-4">
+				<label for="fcsucursalinicio" class="f-outputlabel required">Sucursal inicio</label>
+			</div>
+			<div class="col-span-12 md:col-span-2">
+				<input class="!w-full" type="text" pInputText id="fcsucursalinicio" name="fcsucursalinicio" [(ngModel)]="mcampos.csucursalinicio" entero required maxlength="4" />
+			</div>
+		</div>
+
+		<div class="grid grid-cols-12 col-span-6 gap-1">
+			<div class="col-span-12 md:col-span-4">
+				<label for="fcsucursalfin" class="f-outputlabel required">Sucursal fin</label>
+			</div>
+			<div class="col-span-12 md:col-span-2">
+				<input class="!w-full" type="text" pInputText id="fcsucursalfin" name="fcsucursalfin" [(ngModel)]="mcampos.csucursalfin" entero required maxlength="4" />
+			</div>
+		</div>
+	</form>
+
+
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<p-table [value]="ldias" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Días</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th class="!text-left">Mes</th>
+						<th width="150" class="!text-center">Trabajo?</th>
+						<th width="150" class="!text-center">Contable?</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td class="!text-left">{{reg.ndia}}</td>
+						<td width="150">
+							<div class="flex justify-center">
+								<p-checkbox size="large" [(ngModel)]="reg.trabajo" [binary]="true"></p-checkbox>
+							</div>
+						</td>
+						<td width="150">
+							<div class="flex justify-center">
+								<p-checkbox size="large" [(ngModel)]="reg.contable" [binary]="true"></p-checkbox>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>

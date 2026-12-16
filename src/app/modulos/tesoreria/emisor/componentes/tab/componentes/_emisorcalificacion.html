@@ -1,0 +1,70 @@
+<div class="f-contenedor-transaccion">
+	<form #formularioUsuario="ngForm" autocomplete="off">
+		<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+			<acciones-editar [formAcciones]="formularioUsuario" [componentes]="[componentehijo]" class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			</acciones-editar>
+
+
+			<div class="col-span-12">
+				<div class="title_separator_bg">
+					<i class="material-icons">adjust</i>
+					<span>Calificación del Emisor</span>
+				</div>
+				<hr />
+			</div>
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+					<div class="col-span-12 md:col-span-4">
+						<label for="pkemi" class="f-outputlabel required">Código Emisor:</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<input class="!w-full" type="text" pInputText name="pkemi" [(ngModel)]="registro.pk" required mayusculas maxlength="60" [disabled]="true" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+					<div class="col-span-12 md:col-span-4">
+						<label for="ccalificadorariesgo" class="f-outputlabel required">Calificación riesgo</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<p-select class="w-full" appendTo="body" name="ccalificadorariesgo" [options]="lcalificadorariesgo" [(ngModel)]="registro.ccalificadorariesgo" [disabled]="!editable" required
+							[filter]="true" filterBy="label"></p-select>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+					<div class="col-span-12 md:col-span-4">
+						<label for="ccalificacionemisor" class="f-outputlabel required">Calificación emisor</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<p-select class="w-full" appendTo="body" name="ccalificacionemisor" [options]="lcalificacionemisor" [(ngModel)]="registro.ccalificacionemisor" [disabled]="!editable" required
+							[filter]="true" filterBy="label"></p-select>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+					<div class="col-span-12 md:col-span-4">
+						<label for="ccalificacioninterna" class="f-outputlabel required">Calificación Interna</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<p-select class="w-full" appendTo="body" name="ccalificacioninterna" [options]="lcalificacionriesgo" [(ngModel)]="registro.ccalificacioninterna" [disabled]="!editable" required
+							[filter]="true" filterBy="label">
+						</p-select>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+					<div class="col-span-12 md:col-span-4">
+						<label for="fcalificacion" class="f-outputlabel">Fecha de calificación</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<p-datepicker name="fcalificacion" [(ngModel)]="mcampos.fechacalificacion" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+							[yearRange]="anioactual-100+':'+anioactual" [disabled]="!editable" [dateFormat]="formatofecha" showButtonBar="true"  appendTo="body"></p-datepicker>
+					</div>
+				</div>
+
+			</div>
+
+		</div>
+	</form>
+</div>

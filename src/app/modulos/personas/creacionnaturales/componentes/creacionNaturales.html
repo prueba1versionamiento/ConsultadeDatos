@@ -1,0 +1,85 @@
+<div class="f-acciones-cabecera grid grid-cols-1">
+  <acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="mostrarGrabar"></acciones-cabecera>
+</div>
+
+<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 col-span-12 gap-1 mb-1 border border-1">
+  <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="tran !== 1 && tran !== 5">
+    <div class="col-span-12 md:col-span-2">
+      <label for="fpkcpersona" class="f-outputlabel required">Persona</label>
+    </div>
+    <div class="col-span-2 md:col-span-1">
+      <input class="!w-full" name="fpkcpersona" type="text" pInputText [(ngModel)]="mcampos.cpersona" required [readOnly]="true" />
+    </div>
+    <div class="col-span-9 md:col-span-4">
+      <input class="!w-full" type="text" pInputText name="fnpersona" [(ngModel)]="mcampos.npersona" [readOnly]="true" />
+    </div>
+    <div class="col-span-1 md:col-span-3">
+      <button pButton type="button" name="lovpersonas" (click)="mostrarLovPersonas()" icon="pi pi-directions" class="p-button-rounded" autofoco>
+      </button>
+    </div>
+  </div>
+
+  <app-lov-personas (eventoCliente)="fijarLovPersonasSelec($event)"></app-lov-personas>
+
+  <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="ins && tran==1">
+    <div class="col-span-12 md:col-span-2">
+      <label for="fregcivil" class="f-outputlabel required">Registro civil</label>
+    </div>
+    <div class="col-span-1 md:col-span-3">
+      <button pButton type="button" name="lovpersonas" (click)="mostrarLovRegCivil()" icon="pi pi-directions" class="p-button-rounded" autofoco>
+      </button>
+    </div>
+    <div class="col-span-1 md:col-span-3">
+      <p-fieldset *ngIf="mostrarDialogoReporte" legend="Reporte">
+
+        <app-jasper #repregciv [componente]="componentehijo" [mostrarexcel]="false" metododescargar="descargarReporteRegistroCivil" class="">
+        </app-jasper>
+      </p-fieldset>
+
+    </div>
+
+  </div>
+
+  <app-lov-regcivil (eventoLov)="fijarLovRegCivil($event)"></app-lov-regcivil>
+</form>
+
+<p-tabView>
+  <p-tabPanel header="Información general" [selected]="true">
+    <app-persona-trabajo></app-persona-trabajo>
+    <app-persona-natural (cambioNacionalidad)="validarIndiciosFactaCRS($event)"></app-persona-natural>
+    <app-persona-detalle></app-persona-detalle>
+    <app-informacion-general [natural]="personaNaturalComponent" [detalle]="personaDetalleComponent" [adicional]="personaInfAdicionalComponent"
+      [direccion]="personaDireccionComponent"></app-informacion-general>
+  </p-tabPanel>
+  <p-tabPanel header="Dirección" [disabled]="!personaDetalleComponent.formvalidado">
+    <app-persona-direccion [adicional]="personaInfAdicionalComponent" [personatrabajo]="personaTrabajoComponent" [detalle]="personaDetalleComponent"></app-persona-direccion>
+  </p-tabPanel>
+  <!-- <p-tabPanel header="Trabajo" [disabled]="!personaDetalleComponent.formvalidado">
+    <app-persona-trabajo></app-persona-trabajo>
+  </p-tabPanel> -->
+  <p-tabPanel header="Balance" [disabled]="!personaDetalleComponent.formvalidado">
+    <app-persona-balance (evento)="actualizarPatrimonio($event)"></app-persona-balance>
+  </p-tabPanel>
+  <p-tabPanel header="Referencia bancaria" [disabled]="!personaDetalleComponent.formvalidado">
+    <app-persona-ref-bancaria></app-persona-ref-bancaria>
+  </p-tabPanel>
+  <p-tabPanel header="Referencia personal" [disabled]="!personaDetalleComponent.formvalidado">
+    <app-persona-ref-personal></app-persona-ref-personal>
+  </p-tabPanel>
+  <p-tabPanel header="Referencia comercial" [disabled]="!personaDetalleComponent.formvalidado">
+    <app-persona-ref-comercial></app-persona-ref-comercial>
+  </p-tabPanel>
+  <p-tabPanel header="Comentario" [disabled]="!personaDetalleComponent.formvalidado">
+    <app-persona-comentario></app-persona-comentario>
+  </p-tabPanel>
+  <p-tabPanel header="Documentos personales" [disabled]="!personaDetalleComponent.formvalidado" *ngIf="tran==1">
+    <app-docs-transaccion [componenteprincipal]="componentehijo.personaDetalleComponent"></app-docs-transaccion>
+  </p-tabPanel>
+  <p-tabPanel header="Información consolidada" [disabled]="!personaDetalleComponent.formvalidado">
+    <app-persona-inf-adicional [totalActualiza]="totalActualiza"></app-persona-inf-adicional>
+  </p-tabPanel>
+</p-tabView>
+
+<valida-listas-negras (registroevent)="registrarVerificacionListasNegras($event)" [componente]="componentehijo"></valida-listas-negras>
+
+<p-confirmDialog styleClass="!w-[90%] md:!w-[40%]"></p-confirmDialog>

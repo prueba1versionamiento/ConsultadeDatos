@@ -1,0 +1,127 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+	</div>
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-1">
+				<p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" name="pk_coperacion" type="text" pInputText [(ngModel)]="mfiltrosigual.pk_coperacion" required disabled />
+					<label>Código</label></p-floatlabel>
+			</div>
+
+			<div class="col-span-12 md:col-span-2">
+				<p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" name="numcomprobante" type="text" pInputText [(ngModel)]="mcampos.numcomprobante" required disabled />
+					<label>No comprobante</label></p-floatlabel>
+			</div>
+
+			<div class="col-span-12 md:col-span-5">
+				<p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="nproveedor" [(ngModel)]="mcampos.nproveedor" disabled />
+					<label>Proveedor</label></p-floatlabel>
+			</div>
+
+			<div class="col-span-12 md:col-span-3">
+				<p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" name="ntipocomprobante" type="text" pInputText [(ngModel)]="mcampos.ntipocomprobante" required disabled />
+					<label>Tipo de comprobante</label></p-floatlabel>
+			</div>
+
+			<div class="col-span-12 md:col-span-1">
+				<button pButton type="button" name="lovactivo" (click)="mostrarLovComprobante()" icon="pi pi-directions" class="p-button-rounded" autofoco></button>
+			</div>
+			<app-lov-comprobante-compra (eventoLov)="fijarLovComprobante($event)"></app-lov-comprobante-compra>
+		</div>
+	</form>
+</div>
+
+<div class="f-datacontent grid grid-cols-12">
+	<div class="col-span-12">
+		<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+			<ng-template pTemplate="caption">
+				<div class="text-lg font-bold">Movimientos de la cuenta.</div>
+				<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+			</ng-template>
+			<ng-template pTemplate="header">
+				<tr>
+					<th width="150" class="!text-left">Mensaje</th>
+					<th width="100" class="!text-left">Operación</th>
+					<th width="60" class="!text-right">Módulo</th>
+					<th width="60" class="!text-right">Transacción</th>
+					<th width="250" class="!text-left">Nombre</th>
+					<th width="130" class="!text-center">Fecha</th>
+					<th width="100" class="!text-right">Monto</th>
+					<th width="150" class="!text-right">Acciones</th>
+				</tr>
+			</ng-template>
+			<ng-template pTemplate="body" let-reg>
+				<tr>
+					<td class="!text-left" width="150">{{reg.pk.mensaje}}</td>
+					<td class="!text-left" width="100">{{reg.pk.coperacion}}</td>
+					<td class="!text-right" width="60">{{reg.cmodulo}}</td>
+					<td class="!text-right" width="60">{{reg.ctransaccion}}</td>
+					<td class="!text-left" width="250">{{reg.mdatos.ntransaccion}}</td>
+					<td class="!text-center" width="130">{{ reg.freal | fechaentero}}</td>
+					<td class="!text-right" width="100">{{ reg.monto | number:'1.2-2'}}</td>
+					<td width="150" class="!text-right">
+						<div class="f-table-actions">
+							<reversar-caja [componente]="componentehijo" [solicitarClave]="false" [reg]="reg"></reversar-caja>
+
+							<button type="button" class="w-full" pButton (click)="consultaMovimientos(reg)" icon="pi pi-search"> </button>
+						</div>
+					</td>
+				</tr>
+			</ng-template>
+		</p-table>
+	</div>
+</div>
+
+<p-dialog appendTo="body" header="Movimientos" [(visible)]="mostrarDialogoMovContable" [breakpoints]="{'960px': '75vw', '640px': '100vw'}" [style]="{width: '85vw'}" position="top">
+	<div class="col-span-12">
+		<app-alert-dialog></app-alert-dialog>
+	</div>
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<p-table [value]="lmovimientos" [scrollable]="true" dataKey="idreg">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Movimientos contables</div>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="80" class="!text-left">Operación</th>
+						<th class="!text-left">Producto</th>
+						<th width="60" class="!text-right">Módulo</th>
+						<th width="80" class="!text-right">Tran.</th>
+						<th class="!text-left">Transacción</th>
+						<th width="70" class="!text-left">Código rubro</th>
+						<th width="100" class="!text-left">Rubro</th>
+						<th width="90" class="!text-left">Cuenta contable</th>
+						<th width="150" class="!text-left">Cuenta</th>
+						<th class="!text-left">Sucursal Afectación</th>
+						<th width="80" class="!text-right">Débito</th>
+						<th width="80" class="!text-right">Crédito</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td width="80" class="!text-left">{{reg.coperacion}}</td>
+						<td class="!text-left">{{reg.nproducto}}</td>
+						<td width="60" class="!text-right">{{reg.mod}}</td>
+						<td width="80" class="!text-right">{{reg.tran}}</td>
+						<td class="!text-left">{{reg.ntran}}</td>
+						<td width="70" class="!text-left">{{reg.rubro}}</td>
+						<td width="100" class="!text-left">{{reg.csaldo}}</td>
+						<td width="90" class="!text-left">{{reg.cuenta}}</td>
+						<td width="150" class="!text-left">{{reg.ncuenta}}</td>
+						<td class="!text-left">{{reg.nsuctransf}}</td>
+						<td width="80" class="!text-right">{{ reg.debito | number:'1.2-2'}} </td>
+						<td width="80" class="!text-right">{{ reg.credito | number:'1.2-2'}} </td>
+					</tr>
+				</ng-template>
+			</p-table>
+		</div>
+
+	</div>
+	<footer>
+		<div class="grid grid-cols-12 gap-1 mb-2">
+			<button type="button" class="!w-auto" pButton icon="pi pi-times-circle" (click)="cerrarDialogoMovContable()" label="Cerrar" class="p-button-warn f-btn"> </button>
+		</div>
+	</footer>
+</p-dialog>

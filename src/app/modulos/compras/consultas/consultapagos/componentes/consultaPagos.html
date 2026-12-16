@@ -1,0 +1,135 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+    </div>
+
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="col-span-12">
+            <p-table [value]="lregistros" scrollable="true" scrollHeight="65vh" dataKey="idreg">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Pagos y Anticipos</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true">
+                        <app-jasper #reporte [componente]="componentehijo"></app-jasper>
+                    </acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th class="!text-left" width="40">Código pago</th>
+                        <th class="!text-left" width="120">Tipo de pago</th>
+                        <th class="!text-left" width="90">Sucursal</th>
+                        <th class="!text-left" width="100">Tipo de comprobante</th>
+                        <th class="!text-left" width="40">Código orden</th>
+                        <th class="!text-left" width="60">Usuario ingreso</th>
+                        <th class="!text-left" width="80">Fecha de ingreso</th>
+                        <th class="!text-left" width="80">Fecha de pago</th>
+                        <th class="!text-left" width="170">Proveedor</th>
+                        <th class="!text-left" width="70">Estado</th>
+                        <th class="!text-center" width="40">Pago/Anticipo</th>
+                        <th class="!text-right" width="40">Monto</th>
+                        <th class="!text-right" width="30">Acciones</th>
+                    </tr>
+                    <tr class="f-filtros-tbl">
+                        <th class="!text-left" width="40">
+                            <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="fcordencompra" placeholder="Filtro"
+                                    [(ngModel)]="mfiltrosigual.pk" entero maxlength="15" autofoco (keyup.enter)="consultar()" /></p-floatlabel>
+                        </th>
+                        <th width="120">
+                            <p-floatlabel class="md-inputfield md-inputfield-fill"><p-select class="w-full" appendTo="body" [options]="ltipopago" [(ngModel)]="mfiltrosigual.ctipopago"
+                                    (onChange)="consultar()" [filter]="true" filterBy="label" appendTo="body"> </p-select></p-floatlabel>
+                        </th>
+                        <th width="90"></th>
+                        <th width="100"></th>
+                        <th width="40"></th>
+                        <th width="60" class="!text-left">
+                            <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="fcusuarioing" placeholder="Filtro"
+                                    [(ngModel)]="mfiltros.cusuarioing" mayusculas maxlength="20" (keyup.enter)="consultar()" /></p-floatlabel>
+                        </th>
+                        <th width="80">
+                            <p-datepicker [(ngModel)]="rangoFingreso" selectionMode="range" [readonlyInput]="false" inputId="range" [maxDateCount]="10" [defaultDate]="fechaactual"
+                                [dateFormat]="formatofecha" appendTo="body">
+                            </p-datepicker>
+                        </th>
+                        <th width="80">
+                            <p-datepicker [(ngModel)]="rangoFpago" selectionMode="range" [readonlyInput]="false" inputId="range" [maxDateCount]="10" [defaultDate]="fechaactual"
+                                [dateFormat]="formatofecha" appendTo="body">
+                            </p-datepicker>
+                        </th>
+                        <th width="170">
+                            <div class="grid grid-cols-12 gap-1 items-center">
+                                <div class="col-span-9">
+                                    <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" name="nproveedor" type="text" pInputText name="fnproveedor"
+                                            [(ngModel)]="mcampos.nproveedor" [readOnly]="true" /></p-floatlabel>
+                                </div>
+                                <div class="col-span-2">
+                                    <button pButton type="button" name="lovpersonas" (click)="mostrarLovProveedor()" icon="pi pi-directions" class="p-button-rounded">
+                                    </button>
+                                </div>
+                                <div class="col-span-1 ">
+                                    <button pButton type="button" name="encerfiltro" (click)="limpiarFiltroProveedor()" icon="pi pi-trash">
+                                    </button>
+                                </div>
+                                <app-lov-proveedor #lovProveedor (eventoLov)="fijarLovProveedorSelec($event)"></app-lov-proveedor>
+                            </div>
+                        </th>
+                        <th width="70">
+                            <p-floatlabel class="md-inputfield md-inputfield-fill"><p-select class="w-full" appendTo="body" [options]="lestado" [(ngModel)]="mfiltrosigual.cestadopago"
+                                    (onChange)="consultar()" [filter]="true" filterBy="label" appendTo="body"> </p-select></p-floatlabel>
+                        </th>
+                        <th width="40" class="!text-center">
+                            <p-select class="w-full" appendTo="body" [options]="ltipoanticipo" [(ngModel)]="mfiltrosigual.esanticipo" (onChange)="consultar()" [filter]="true" filterBy="label"
+                                appendTo="body"> </p-select>
+                        </th>
+                        <th width="40"></th>
+                        <th width="30"></th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td class="!text-left" width="40">{{reg.pk}}</td>
+                        <td class="!text-left" width="120">{{reg.mdatos.ntipopago}}</td>
+                        <td class="!text-left" width="90">
+                            <span *ngIf="!estaVacio(reg.cfacturacompra)">{{reg.mdatos.nsucursal}}</span>
+                            <span *ngIf="!estaVacio(reg.cordencompra) && estaVacio(reg.cfacturacompra)">{{reg.mdatos.nsucursalorden}}</span>
+                        </td>
+                        <td class="!text-left" width="100">
+                            <span *ngIf="!estaVacio(reg.cfacturacompra)">{{reg.mdatos.ntipocomprobante}} ({{reg.cfacturacompra}})</span>
+                        </td>
+                        <td class="!text-left" width="40">{{reg.cordencompra}}</td>
+                        <td class="!text-left" width="60">{{reg.cusuarioing}}</td>
+                        <td class="!text-left" width="80">{{reg.fingreso | date: 'yyyy-MM-dd HH:mm:ss'}}</td>
+                        <td class="!text-left" width="80">{{reg.fpago | date: 'yyyy-MM-dd HH:mm:ss'}}</td>
+                        <td class="!text-left" width="170">{{reg.mdatos.nproveedor}}</td>
+                        <td class="!text-left" width="70">{{reg.mdatos.nestado}}</td>
+                        <td width="40">
+                            <div class="flex justify-center">
+                                <p-checkbox size="large" [ngModel]="reg.esanticipo" [binary]="true" [disabled]="true"></p-checkbox>
+                            </div>
+                        </td>
+                        <td class="!text-right" width="40">{{reg.monto | number:'1.2-2'}}</td>
+                        <td class="!text-right" width="30">
+                            <div class="f-table-actions" *ngIf="!estaVacio(reg.cfacturacompra)">
+                                <acciones-reg [componente]="componentehijo" [reg]="reg" [mostrarEliminar]="false" [mostrarEditar]="false"></acciones-reg>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>
+
+<p-dialog appendTo="body" header="Factura de compra" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" [style]="{width: '98vw', height: '98vh'}" [draggable]="false"
+    [resizable]="false" styleClass="f-dialog-maximized">
+    <div class="col-span-12">
+        <app-alert-dialog></app-alert-dialog>
+    </div>
+
+    <div class="col-span-12">
+        <app-impresion-documentos-compra *ngIf="mostrarComponenteCompra"></app-impresion-documentos-compra>
+
+        <footer>
+            <acciones-dialogo [componente]="componentehijo" [mostrarConfirmar]="false" *ngIf="!estaVacio(consultacompra)">
+            </acciones-dialogo>
+        </footer>
+    </div>
+</p-dialog>

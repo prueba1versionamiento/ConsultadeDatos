@@ -1,0 +1,126 @@
+<div class="f-contenedor-transaccion">
+  <div class="f-acciones-cabecera grid grid-cols-1">
+    <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+  </div>
+
+
+  <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+      <div class="col-span-12 md:col-span-2">
+        <label for="fpkcpersona" class="f-outputlabel required">Persona</label>
+      </div>
+      <div class="col-span-2 md:col-span-1">
+        <input class="!w-full" name="fpkcpersona" type="text" pInputText [(ngModel)]="mcampos.cpersona" required [readOnly]="true" />
+      </div>
+      <div class="col-span-9 md:col-span-4">
+        <input class="!w-full" type="text" pInputText name="fnpersona" [(ngModel)]="mcampos.npersona" [readOnly]="true" />
+      </div>
+      <div class="col-span-1 md:col-span-3">
+        <button pButton type="button" name="lovpersonas" (click)="mostrarLovPersonas()" icon="pi pi-directions" class="p-button-rounded" autofoco>
+        </button>
+      </div>
+    </div>
+
+    <app-lov-personas (eventoCliente)="fijarLovPersonasSelec($event)"></app-lov-personas>
+
+  </form>
+
+
+  <div class="f-datacontent grid grid-cols-12">
+    <div class="col-span-12">
+      <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" [tableStyle]="{'min-width': '80rem'}" dataKey="idreg">
+        <ng-template pTemplate="caption">
+          <div class="text-lg font-bold">Autorización Sin Digitalización</div>
+          <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+        </ng-template>
+        <ng-template pTemplate="header">
+          <tr>
+            <th style="width:20%" class="!text-left">Código</th>
+            <th style="width:30%" class="!text-left">Nombre</th>
+            <th style="width:10%" class="!text-left">Acciones</th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-reg>
+          <tr>
+            <td class="!text-left">{{reg.pk.cpersona}}</td>
+            <td class="!text-left">{{reg.mdatos.npersona}}</td>
+            <td width="100" class="!text-center">
+              <div class="f-table-actions">
+                <acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+              </div>
+            </td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="summary">
+          <div class="f-acciones-footer" *ngIf="ins">
+            <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+          </div>
+        </ng-template>
+      </p-table>
+    </div>
+  </div>
+</div>
+
+
+
+<p-dialog appendTo="body" header="Autorización" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center">
+  <form #formDialogoProv="ngForm" autocomplete="off">
+    <div class="f-dialogo" style="max-width: 700px">
+      <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+          <div class="col-span-12 md:col-span-3">
+            <label for="pkcodigo" class="f-outputlabel required">Código</label>
+          </div>
+          <div class="col-span-12 md:col-span-3">
+            <input class="!w-full" type="text" pInputText id="pkcodigo" name="pkcodigo" [(ngModel)]="registro.pk.cpersona" autofoco required mayusculas maxlength="30" [disabled]="true" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+          <div class="col-span-12 md:col-span-3">
+            <label for="nombre" class="f-outputlabel required">Nombre</label>
+          </div>
+          <div class="col-span-12 md:col-span-9">
+            <input class="!w-full" type="text" pInputText id="nombre" name="nombre" [(ngModel)]="registro.mdatos.npersona" required mayusculas maxlength="100" [disabled]="true" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+          <div class="col-span-12 md:col-span-3">
+            <label for="nombre" class="f-outputlabel required">Estado</label>
+          </div>
+          <div class="col-span-12 md:col-span-9">
+            <p-select class="w-full" appendTo="body" name="cestadocdetalle" [options]="lestadoAutorizacion" [(ngModel)]="registro.cestadocdetalle" [filter]="true" filterBy="label" appendTo="body"
+              required (onChange)="evaluar($event)"></p-select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+          <div class="col-span-12 md:col-span-3">
+            <label for="comentario" class="f-outputlabel required">Comentario</label>
+          </div>
+          <div class="col-span-12 md:col-span-9">
+            <textarea pTextarea variant="filled" class="!w-full" name="comentario" [(ngModel)]="registro.comentario" required maxlength="200" rows="6" mayusculas
+              [disabled]="!editable || comentario"></textarea>
+          </div>
+        </div>
+
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+          <div class="col-span-12 md:col-span-3">
+            <label for="fvencimiento" class="f-outputlabel required">Fecha vencimiento</label>
+          </div>
+          <div class="col-span-12 md:col-span-3">
+            <p-datepicker name="fvencimiento" [(ngModel)]="mcampos.fvencimiento" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual"
+              [dateFormat]="formatofecha" required showButtonBar="true" [minDate]="fvencimiento" appendTo="body" [disabled]="!editable || fecha">
+            </p-datepicker>
+          </div>
+        </div>
+
+      </div>
+      <footer>
+        <acciones-dialogo [formAcciones]="formDialogoProv" [componente]="componentehijo"></acciones-dialogo>
+      </footer>
+    </div>
+  </form>
+</p-dialog>

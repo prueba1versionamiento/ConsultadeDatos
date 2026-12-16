@@ -1,0 +1,81 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+    </div>
+    <div class="grid grid-cols-12 gap-1 mb-1">
+        <div class="col-span-12">
+            <p-fieldset legend="Reporte de cuadre con BANRED">
+                <div class="m-0">
+                    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+                        <div class="col-span-12 md:col-span-5">
+                            <div class="col-span-12 md:col-span-4">
+                                <label for="ffinicio" class="f-outputlabel">Fecha de incio:</label>
+                            </div>
+                            <div class="col-span-12 md:col-span-6">
+                                <p-datepicker appendTo="body" name="ffinicio" [(ngModel)]="mfiltros.finicio" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+                                    [yearRange]="anioactual-100+':'+anioactual" [dateFormat]="formatofecha" required showButtonBar="true"></p-datepicker>
+                            </div>
+                        </div>
+
+                        <div class="col-span-12 md:col-span-5">
+                            <div class="col-span-12 md:col-span-4">
+                                <label for="fnombre" class="f-outputlabel">Fecha fin:</label>
+                            </div>
+                            <div class="col-span-12 md:col-span-6">
+                                <p-datepicker appendTo="body" name="ffin" [(ngModel)]="mfiltros.ffin" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+                                    [yearRange]="anioactual-100+':'+anioactual" [dateFormat]="formatofecha" required showButtonBar="true"></p-datepicker>
+                            </div>
+                        </div>
+                    </form>
+
+                    <div class="f-datacontent grid grid-cols-12 gap-1">
+                        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                            <div class="col-span-12 md:col-span-3">
+                                <label class="f-outputlabel">Reporte de cuadre con BANRED</label>
+                            </div>
+                            <div class="col-span-12 md:col-span-8">
+                                <app-jasper #reportepagodirecto [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporte"></app-jasper>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </p-fieldset>
+            <p-fieldset legend="Reporte de anexo contable">
+                <div class="m-0">
+                    <form #formFiltros1="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+                        <div class="col-span-12 md:col-span-5">
+                            <div class="col-span-12 md:col-span-4">
+                                <label for="ffinicio1" class="f-outputlabel">Fecha de incio:</label>
+                            </div>
+                            <div class="col-span-12 md:col-span-6">
+                                <p-datepicker appendTo="body" name="ffinicio1" [(ngModel)]="mcampos.finicio" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+                                    [yearRange]="anioactual-100+':'+anioactual" [dateFormat]="formatofecha" required showButtonBar="true"></p-datepicker>
+                            </div>
+                        </div>
+
+                        <div class="col-span-12 md:col-span-5">
+                            <div class="col-span-12 md:col-span-4">
+                                <label for="ffin1" class="f-outputlabel">Fecha fin:</label>
+                            </div>
+                            <div class="col-span-12 md:col-span-6">
+                                <p-datepicker appendTo="body" name="ffin1" [(ngModel)]="mcampos.ffin" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+                                    [yearRange]="anioactual-100+':'+anioactual" [dateFormat]="formatofecha" required showButtonBar="true"></p-datepicker>
+                            </div>
+                        </div>
+                    </form>
+
+                    <div class="f-datacontent grid grid-cols-12 gap-1">
+                        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                            <div class="col-span-12 md:col-span-3">
+                                <label class="f-outputlabel">Reporte de anexo contable</label>
+                            </div>
+                            <div class="col-span-12 md:col-span-8">
+                                <app-jasper #reportepagodirectoanexo [componente]="componentehijo" [formulario]="formFiltros1" metododescargar="descargarReporteAnexo"></app-jasper>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </p-fieldset>
+        </div>
+    </div>
+</div>

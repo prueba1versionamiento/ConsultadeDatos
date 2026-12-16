@@ -1,0 +1,229 @@
+<div class="f-contenedor-transaccion grid grid-cols-12">
+    <div class="f-contenedor-transaccion grid grid-cols-12 col-span-12 md:col-span-10 md:col-start-2">
+        <div class="f-acciones-cabecera col-span-12">
+            <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+        </div>
+        <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 col-span-12 gap-1 border border-1">
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 items-center">
+                <div class="col-span-12 md:col-span-2">
+                    <label for="fpkcpersona" class="f-outputlabel required">Persona</label>
+                </div>
+                <div class="col-span-2 md:col-span-1">
+                    <input class="!w-full" name="fpkcpersona" type="text" pInputText [(ngModel)]="rqMantenimiento.cpersona" required [readOnly]="true" />
+                </div>
+                <div class="col-span-9 md:col-span-6">
+                    <input class="!w-full" type="text" pInputText name="fnpersona" [(ngModel)]="mcampos.npersona" [readOnly]="true" />
+                </div>
+                <div class="col-span-1 md:col-span-3">
+                    <button pButton type="button" name="lovpersonas" (click)="mostrarLovPersonas()" icon="pi pi-directions" class="p-button-rounded" autofoco>
+                    </button>
+                </div>
+                <app-lov-personas (eventoCliente)="fijarLovPersonasSelec($event)"></app-lov-personas>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 items-center">
+                <div class="col-span-12 md:col-span-2 text-lg font-bold">
+                    <label for="comentariocertificado" class="f-outputlabel">Comentario</label>
+                </div>
+                <div class="col-span-12 md:col-span-10">
+                    <textarea variant="filled" class="!w-full" pTextarea name="comentariocertificado" [(ngModel)]="rqMantenimiento.comentariocertificado" rows="5" mayusculas maxlength="300"
+                        [disabled]="!editable"></textarea>
+                </div>
+
+            </div>
+
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="grid grid-cols-12 col-span-6 gap-1 md:col-span-3">
+                    <div class="col-span-12 md:col-span-8">
+                        <label for="todos" class="f-outputlabel ">Todos:</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-4">
+                        <p-checkbox size="large" id="todos" name="todos" [(ngModel)]="mcampos.todos" [binary]="true" [disabled]="!editable" (onChange)="manejaTodos($event)">
+                        </p-checkbox>
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-6 gap-1 md:col-span-3">
+                    <div class="col-span-12 md:col-span-6">
+                        <label for="vista" class="f-outputlabel ">Vista:</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-6">
+                        <p-checkbox size="large" id="vista" name="vista" [(ngModel)]="rqMantenimiento.vista" [binary]="true" [disabled]="!editable" (onChange)="manejaEditaVista($event)">
+                        </p-checkbox>
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-6 gap-1 md:col-span-3" *ngIf="mostrarPlazo">
+                    <div class="col-span-12 md:col-span-6">
+                        <label for="plazo" class="f-outputlabel ">Plazo:</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-6">
+                        <p-checkbox size="large" id="plazo" name="plazo" [(ngModel)]="rqMantenimiento.plazo" [binary]="true" [disabled]="!editable" (onChange)="manejaEditaPlazo($event)">
+                        </p-checkbox>
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-6 gap-1 md:col-span-3" *ngIf="mostrarCartera">
+                    <div class="col-span-12 md:col-span-6">
+                        <label for="cartera" class="f-outputlabel ">Cartera:</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-6">
+                        <p-checkbox size="large" id="cartera" name="cartera" [(ngModel)]="rqMantenimiento.cartera" [binary]="true" [disabled]="!editable" (onChange)="manejaEditaCartera($event)">
+                        </p-checkbox>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="grid grid-cols-12 col-span-6 gap-1 md:col-span-3">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="cestatus" class="f-outputlabel ">Estado:</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <p-select class="w-full" appendTo="body" id="cestatus" name="cestatus" [options]="ltipoEstatus" [(ngModel)]="rqMantenimiento.cestatus" required [disabled]="!editable"
+                            [filter]="true" filterBy="label"></p-select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-6 gap-1 md:col-span-3">
+                    <div class="col-span-12 md:col-span-6">
+                        <label for="todosvista" class="f-outputlabel ">Todos:</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-6">
+                        <p-checkbox size="large" id="todosvista" name="todosvista" [(ngModel)]="mcampos.todosvista" [binary]="true" [disabled]="!editable" (onChange)="manejaTodosVista($event)">
+                        </p-checkbox>
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-6 gap-1 md:col-span-3" *ngIf="mostrarPlazo">
+                    <div class="col-span-12 md:col-span-6">
+                        <label for="todosplazo" class="f-outputlabel ">Todos:</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-6">
+                        <p-checkbox size="large" id="todosplazo" name="todosplazo" [(ngModel)]="mcampos.todosplazo" [binary]="true" [disabled]="!editable" (onChange)="manejaTodosPlazo($event)">
+                        </p-checkbox>
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-6 gap-1 md:col-span-3" *ngIf="mostrarCartera">
+                    <div class="col-span-12 md:col-span-6">
+                        <label for="todoscartera" class="f-outputlabel ">Todos:</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-6">
+                        <p-checkbox size="large" id="todoscartera" name="todoscartera" [(ngModel)]="mcampos.todoscartera" [binary]="true" [disabled]="!editable"
+                            (onChange)="manejaTodosCartera($event)">
+                        </p-checkbox>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="grid grid-cols-12 col-span-6 gap-1 md:col-span-3">
+                </div>
+                <div class="grid grid-cols-12 col-span-6 gap-1 md:col-span-3">
+                    <div class="col-span-12 md:col-span-6">
+                        <label for="titvista" class="f-outputlabel ">Titular:</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-6">
+                        <p-checkbox size="large" id="titvista" name="titvista" [(ngModel)]="mcampos.titvista" [binary]="true" [disabled]="!editavista">
+                        </p-checkbox>
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-6 gap-1 md:col-span-3" *ngIf="mostrarPlazo">
+                    <div class="col-span-12 md:col-span-6">
+                        <label for="titplazo" class="f-outputlabel ">Titular:</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-6">
+                        <p-checkbox size="large" id="titplazo" name="titplazo" [(ngModel)]="mcampos.titplazo" [binary]="true" [disabled]="!editaplazo">
+                        </p-checkbox>
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-6 gap-1 md:col-span-3" *ngIf="mostrarCartera">
+                    <div class="col-span-12 md:col-span-6">
+                        <label for="deudoscart" class="f-outputlabel ">Deudor:</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-6">
+                        <p-checkbox size="large" id="deudoscart" name="deudoscart" [(ngModel)]="mcampos.deudoscart" [binary]="true" [disabled]="!editacartera">
+                        </p-checkbox>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="grid grid-cols-12 col-span-6 gap-1 md:col-span-3">
+                </div>
+                <div class="grid grid-cols-12 col-span-6 gap-1 md:col-span-3">
+                    <div class="col-span-12 md:col-span-6">
+                        <label for="tutorvista" class="f-outputlabel ">Tutor:</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-6">
+                        <p-checkbox size="large" id="tutorvista" name="tutorvista" [(ngModel)]="mcampos.tutorvista" [binary]="true" [disabled]="!editavista">
+                        </p-checkbox>
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-6 gap-1 md:col-span-3" *ngIf="mostrarPlazo">
+                    <div class="col-span-12 md:col-span-6">
+                        <label for="beneficiarioplazo" class="f-outputlabel ">Beneficiario:</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-6">
+                        <p-checkbox size="large" id="beneficiarioplazo" name="beneficiarioplazo" [(ngModel)]="mcampos.beneficiarioplazo" [binary]="true" [disabled]="!editaplazo">
+                        </p-checkbox>
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-6 gap-1 md:col-span-3" *ngIf="mostrarCartera">
+                    <div class="col-span-12 md:col-span-6">
+                        <label for="codeudorcart" class="f-outputlabel ">Codeudor:</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-6">
+                        <p-checkbox size="large" id="codeudorcart" name="codeudorcart" [(ngModel)]="mcampos.codeudorcart" [binary]="true" [disabled]="!editacartera">
+                        </p-checkbox>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="grid grid-cols-12 col-span-6 gap-1 md:col-span-3">
+                </div>
+                <div class="grid grid-cols-12 col-span-6 gap-1 md:col-span-3">
+                    <div class="col-span-12 md:col-span-6">
+                        <label for="cotvista" class="f-outputlabel ">Cotitular:</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-6">
+                        <p-checkbox size="large" id="cotvista" name="cotvista" [(ngModel)]="mcampos.cotvista" [binary]="true" [disabled]="!editavista">
+                        </p-checkbox>
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-6 gap-1 md:col-span-3" *ngIf="mostrarPlazo">
+                    <div class="col-span-12 md:col-span-6">
+                        <label for="cotplazo" class="f-outputlabel ">Cotitular:</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-6">
+                        <p-checkbox size="large" id="cotplazo" name="cotplazo" [(ngModel)]="mcampos.cotplazo" [binary]="true" [disabled]="!editaplazo">
+                        </p-checkbox>
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-6 gap-1 md:col-span-3" *ngIf="mostrarCartera">
+                    <div class="col-span-12 md:col-span-6">
+                        <label for="garantecart" class="f-outputlabel ">Garante:</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-6">
+                        <p-checkbox size="large" id="garantecart" name="garantecart" [(ngModel)]="mcampos.garantecart" [binary]="true" [disabled]="!editacartera">
+                        </p-checkbox>
+                    </div>
+                </div>
+            </div>
+        </form>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1"></div>
+        <div class="f-datacontent grid grid-cols-12 col-span-12 gap-1" *ngIf="!tieneCredito && tieneSoloCuentaBono">
+
+            <div class="grid grid-cols-12 col-span-8 gap-1">
+                <div class="grid grid-cols-12 col-span-12 md:col-span-6 md:col-start-4 gap-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label class="f-outputlabel-left">Certificado Bancario:</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8 flex justify-end" *ngIf="grabo">
+                        <app-jasper #fiscal [componente]="componentehijo" [mostrarexcel]="false" metododescargar="CertificadoBancario">
+                        </app-jasper>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

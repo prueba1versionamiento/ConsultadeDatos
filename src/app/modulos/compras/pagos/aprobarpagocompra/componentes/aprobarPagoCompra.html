@@ -1,0 +1,74 @@
+<div class="f-acciones-cabecera grid grid-cols-1">
+    <acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+</div>
+
+<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+    <div class="grid grid-cols-12 col-span-12 gap-1 my-4">
+        <div class="col-span-12 md:col-span-1">
+            <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" name="pk_coperacion" type="text" pInputText [(ngModel)]="mcampos.ccomprobante" required disabled />
+                <label>Código</label></p-floatlabel>
+        </div>
+
+        <div class="col-span-12 md:col-span-2">
+            <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" name="numcomprobante" type="text" pInputText [(ngModel)]="mcampos.numcomprobante" required disabled />
+                <label>No comprobante</label></p-floatlabel>
+        </div>
+
+        <div class="col-span-12 md:col-span-5">
+            <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="nproveedor" [(ngModel)]="mcampos.nproveedor" disabled />
+                <label>Proveedor</label></p-floatlabel>
+        </div>
+
+        <div class="col-span-12 md:col-span-3">
+            <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" name="ntipocomprobante" type="text" pInputText [(ngModel)]="mcampos.ntipocomprobante" required disabled />
+                <label>Tipo de comprobante</label></p-floatlabel>
+        </div>
+
+        <div class="col-span-12 md:col-span-1">
+            <button pButton type="button" name="lovactivo" (click)="mostrarLovComprobante()" icon="pi pi-directions" class="p-button-rounded" autofoco></button>
+        </div>
+        <app-lov-comprobante-compra (eventoLov)="fijarLovComprobante($event)"></app-lov-comprobante-compra>
+    </div>
+</form>
+
+<form #formFiltros="ngForm" class="f-filtros grid border border-1">
+    <app-persona-natural></app-persona-natural>
+    <app-persona-detalle></app-persona-detalle>
+    <app-adquisicion-proveedor></app-adquisicion-proveedor>
+
+    <app-informacion-general-proveedor [detalle]="personaDetalleComponent" [adquisicion]="adquisicionProveedorComponent" [comprobante]="comprobante" [ingresocompra]="componentehijo">
+    </app-informacion-general-proveedor>
+
+    <app-comprobante-compra [ingresocompra]="componentehijo"></app-comprobante-compra>
+</form>
+
+
+<p-tabView>
+    <p-tabPanel header="Detalle del Comprobante">
+        <app-comprobante-detalle [ingresocompra]="componentehijo"></app-comprobante-detalle>
+
+        <div class="grid grid-cols-12 gap-1 mb-2">
+            <div class="col-span-8">
+                <p-tabView>
+                    <p-tabPanel header="Comprobante de retención">
+                        <app-retencion></app-retencion>
+                        <app-retencion-consolidado [ingresocompra]="componentehijo"></app-retencion-consolidado>
+                        <app-retencion-detalle [ingresocompra]="componentehijo"></app-retencion-detalle>
+                    </p-tabPanel>
+                </p-tabView>
+            </div>
+
+            <div class="col-span-4">
+                <p-tabView>
+                    <p-tabPanel header="Totales">
+                        <app-comprobante-totales [ingresocompra]="componentehijo"></app-comprobante-totales>
+                    </p-tabPanel>
+                </p-tabView>
+            </div>
+        </div>
+    </p-tabPanel>
+
+    <p-tabPanel header="Aprobación de pagos" [selected]="true">
+        <app-aprueba-pago [ingresocompra]="componentehijo"></app-aprueba-pago>
+    </p-tabPanel>
+</p-tabView>

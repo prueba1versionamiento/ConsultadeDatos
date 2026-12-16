@@ -1,0 +1,81 @@
+<div class="f-contenedor-transaccion">
+	<form #formularioUsuario="ngForm" autocomplete="off">
+		<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+			<acciones-editar [formAcciones]="formularioUsuario" [componentes]="[componentehijo]" class="col-span-12"></acciones-editar>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1  md:col-span-6">
+				<div class="col-span-12 md:col-span-2">
+					<label for="nombre" class="f-outputlabel required">Nombre</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<input class="!w-full" type="text" pInputText id="nombre" name="nombre" maxlength="100" mayusculas [(ngModel)]="registro.nombre" [disabled]="!editable" required />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-2">
+					<label for="cflujo" class="f-outputlabel required">Flujo</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<input class="!w-full" type="text" pInputText name="cflujo" maxlength="30" [(ngModel)]="registro.cflujo" [disabled]="!editable" required />
+				</div>
+			</div>
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-2">
+					<label for="cbaseconocimiento" class="f-outputlabel required">Base de conocimiento</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<input class="!w-full" type="text" pInputText name="cbaseconocimiento" maxlength="80" [(ngModel)]="registro.cbaseconocimiento" [disabled]="!editable" required />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-2">
+					<label for="cproductoexterno" class="f-outputlabel required">Código producto externo</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<input class="!w-full" type="text" pInputText name="cproductoexterno" maxlength="4" mayusculas [(ngModel)]="registro.cproductoexterno" [disabled]="!editable" required />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-2">
+					<label for="bin" class="f-outputlabel required">Bin</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<input class="!w-full" type="text" pInputText name="bin" maxlength="8" entero [(ngModel)]="registro.bintarjeta" [disabled]="!editable" required />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-2">
+					<label for="scoreminimo" class="f-outputlabel required">Score mínimo permitido</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<input class="!w-full" type="text" pInputText name="scoreminimo" maxlength="3" entero [(ngModel)]="registro.scoreminimo" [disabled]="!editable" required />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-2">
+					<label for="montominimo" class="f-outputlabel required">Monto minimo</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<input class="!w-full" type="text" pInputText name="montominimo" maxlength="22" numero [(ngModel)]="registro.montominimo" [disabled]="!editable" required />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-2">
+					<label for="montomaximo" class="f-outputlabel required">Monto máximo</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<input class="!w-full" type="text" pInputText name="montomaximo" maxlength="22" numero [(ngModel)]="registro.montomaximo" [disabled]="!editable" required />
+				</div>
+			</div>
+
+
+		</div>
+	</form>
+
+</div>

@@ -1,0 +1,16 @@
+<div class="flex justify-end mr-4">
+    <!-- COMO ES UN ARCHIVO TEMPORAL NO TIENE UNA RESTRICCION DE TAMANIO DE ARCHIVO 12582912 ===> 10MB-->
+    <div class="flex justify-center flex-wrap">
+        <div class="flex flex-col items-center justify-end">
+            <p-fileUpload [chooseLabel]="nombreArchivoGeneral || 'Doc General'" [auto]="true" #fileUploadgeneral name="docgeneral[]" mode="basic" (onSelect)="listenerUploadGeneralDocument($event)"
+                class="upload-hidden" accept="application/pdf" [uploadLabel]="" chooseIcon="pi pi-cloud-upload" [pTooltip]="obtenerNombreDocumentoGeneral('')" tooltipPosition="top">
+            </p-fileUpload>
+        </div>
+        <div class="flex items-center justify-center px-1">
+            <button pButton type="button" icon="pi pi-refresh" (click)="resetFileUploadGeneral()" [disabled]="!archivoSubido"></button>
+        </div>
+    </div>
+</div>
+
+<!-- Se instancia el componente que comprime pdf -->
+<app-compression-pdf (eventoCompresionPdf)="llenarArchivoPdfComprimido($event)"></app-compression-pdf>

@@ -1,0 +1,488 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-2">
+        <div class="col-span-12">
+            <p-table [value]="lregistros" [scrollable]="true" scrollHeight="350px" dataKey="idreg">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Direcciones</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="130" class="!text-left">Tipo</th>
+                        <th class="!text-left">Dirección</th>
+                        <th width="130" class="!text-left">Teléfono fijo</th>
+                        <th width="130" class="!text-center">Negocio principal</th>
+                        <th width="100" class="!text-left">Acciones</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td width="130" class="!text-left">
+                            <p-select class="w-full" appendTo="body" [options]="ltipodireccion" [ngModel]="reg.tipodireccioncdetalle" [disabled]="true" appendTo="body"></p-select>
+                        </td>
+                        <td class="!text-left">{{reg.direccion}}</td>
+                        <td width="130" class="!text-left">
+                            {{reg.telefonofijo}}
+                        </td>
+                        <td width="130">
+                            <div class="flex justify-center">
+                                <p-checkbox size="large" [ngModel]="reg.negocioprincipal" [binary]="true" [disabled]="true"></p-checkbox>
+                            </div>
+                        </td>
+                        <td width="100">
+                            <div class="f-table-actions">
+                                <acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="summary">
+                    <div class="f-acciones-footer" *ngIf="ins">
+                        <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+                    </div>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>
+
+<app-persona-dir-geo></app-persona-dir-geo>
+
+<p-dialog appendTo="body" header="Dirección" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center">
+    <div class="sticky top-0 left-0 w-full z-50 p-2">
+        @for(item of msgserror; track item.id){
+        <p-message [severity]="item.severity" [text]="item.summary" closable class="mb-2"></p-message>
+        }
+    </div>
+    <form #formDialogoDir="ngForm" autocomplete="off">
+        <div class="f-dialogo" style="max-width: 900px">
+            <div class="f-datacontent grid grid-cols-12 gap-2">
+                <div class="grid grid-cols-12 col-span-12 gap-1">
+                    <div class="grid grid-cols-12 col-span-12 gap-1 md:col-span-6">
+                        <div class="col-span-12 md:col-span-3">
+                            <label for="pksecdir" class="f-outputlabel required">Código</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-4">
+                            <input class="!w-full" type="text" pInputText id="pksecdir" name="pksecdir" [(ngModel)]="registro.pk.secuencia" [disabled]="true" />
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-12 col-span-12 gap-1 md:col-span-6">
+                        <div class="col-span-12 md:col-span-3">
+                            <label for="tipodireccioncdetalle" class="f-outputlabel required">Tipo dirección</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <p-select class="w-full" appendTo="body" id="tipodireccioncdetalle" name="tipodireccioncdetalle" [options]="ltipodireccion" [(ngModel)]="registro.tipodireccioncdetalle"
+                                required (onChange)="capturaTipoDireccion()" [disabled]="!editable || !mantenercampocritico" [filter]="true" filterBy="label" appendTo="body"></p-select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1">
+                    <div class="grid grid-cols-12 col-span-12 gap-1  md:col-span-6">
+                        <div class="col-span-12 md:col-span-3">
+                            <label for="cpaisdir" class="f-outputlabel required">País</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-2">
+                            <input class="!w-full" id="cpaisdir" name="cpaisdir" type="text" pInputText [(ngModel)]="registro.cpais" required [readOnly]="true" />
+                        </div>
+                        <div class="col-span-12 md:col-span-6">
+                            <input class="!w-full" type="text" pInputText id="npaisdir" name="npaisdir" [(ngModel)]="registro.mdatos.npais" [disabled]="true" />
+                        </div>
+                        <div class="col-span-12 md:col-span-1">
+                            <button pButton type="button" id="lovpaisesdir" name="lovpaisesdir" (click)="mostrarLovPaises()" icon="pi pi-directions" class="p-button-rounded"
+                                [disabled]="!editable || !mantenercampocritico"></button>
+                        </div>
+                        <app-lov-paises (eventoCliente)="fijarLovPaisesSelec($event)"></app-lov-paises>
+                    </div>
+
+                    <div class="grid grid-cols-12 col-span-12 gap-1  md:col-span-6" *ngIf="!espaisexterior">
+                        <div class="col-span-12 md:col-span-3">
+                            <label for="cprovinciadir" class="f-outputlabel required">Provincia</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-2">
+                            <input class="!w-full" id="cprovinciadir" name="cprovinciadir" type="text" pInputText [(ngModel)]="registro.cpprovincia" required [readOnly]="true" />
+                        </div>
+                        <div class="col-span-12 md:col-span-6">
+                            <input class="!w-full" type="text" pInputText id="nprovinciadir" name="nprovinciadir" [(ngModel)]="registro.mdatos.nprovincia" [disabled]="true" />
+                        </div>
+                        <div class="col-span-12 md:col-span-1">
+                            <button pButton type="button" id="lovprovinciasdir" name="lovprovinciasdir" (click)="mostrarLovProvincias()" icon="pi pi-directions" class="p-button-rounded"
+                                [disabled]="!editable || !mantenercampocritico"></button>
+                        </div>
+                        <app-lov-provincias (eventoCliente)="fijarLovProvinciasSelec($event)"></app-lov-provincias>
+                    </div>
+
+                    <div class="grid grid-cols-12 col-span-12 gap-1  md:col-span-6" *ngIf="!espaisexterior">
+                        <div class="col-span-12 md:col-span-3">
+                            <label for="ccantondir" class="f-outputlabel required">Cantón</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-2">
+                            <input class="!w-full" id="ccantondir" name="ccantondir" type="text" pInputText [(ngModel)]="registro.ccanton" required [readOnly]="true" />
+                        </div>
+                        <div class="col-span-12 md:col-span-6">
+                            <input class="!w-full" type="text" pInputText id="ncantondir" name="ncantondir" [(ngModel)]="registro.mdatos.ncanton" [disabled]="true" />
+                        </div>
+                        <div class="col-span-12 md:col-span-1">
+                            <button pButton type="button" id="lovcantonesdir" name="lovcantonesdir" (click)="mostrarLovCantones()" icon="pi pi-directions" class="p-button-rounded"
+                                [disabled]="!editable || !mantenercampocritico"></button>
+                        </div>
+                        <app-lov-cantones (eventoCliente)="fijarLovCantonesSelec($event)"></app-lov-cantones>
+                    </div>
+
+                    <div class="grid grid-cols-12 col-span-12 gap-1  md:col-span-6" *ngIf="!espaisexterior">
+                        <div class="col-span-12 md:col-span-3">
+                            <label for="cparroquia" class="f-outputlabel required">Parroquia</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-2">
+                            <input class="!w-full" id="cparroquia" name="cparroquia" type="text" pInputText [(ngModel)]="registro.cparroquia" required [readOnly]="true" />
+                        </div>
+                        <div class="col-span-12 md:col-span-6">
+                            <input class="!w-full" type="text" pInputText id="nparroquiadir" name="nparroquiadir" [(ngModel)]="registro.mdatos.nparroquia" [disabled]="true" />
+                        </div>
+                        <div class="col-span-12 md:col-span-1">
+                            <button pButton type="button" id="lovparroquiasdir" name="lovparroquiasdir" (click)="mostrarLovParroquias()" icon="pi pi-directions" class="p-button-rounded"
+                                [disabled]="!editable || !mantenercampocritico"></button>
+                        </div>
+                        <app-lov-parroquias (eventoCliente)="fijarLovParroquiasSelec($event)"></app-lov-parroquias>
+                    </div>
+
+                    <div class="grid grid-cols-12 col-span-12 gap-1  md:col-span-6">
+                        <div class="col-span-12 md:col-span-3">
+                            <label for="cciudaddir" class="f-outputlabel required">Ciudad</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-2">
+                            <input class="!w-full" id="cciudaddir" name="cciudaddir" type="text" pInputText [(ngModel)]="registro.cciudad" required [readOnly]="true" />
+                        </div>
+                        <div class="col-span-12 md:col-span-6">
+                            <input class="!w-full" type="text" pInputText id="nciudaddir" name="nciudaddir" [(ngModel)]="registro.mdatos.nciudad" [disabled]="true" />
+                        </div>
+                        <div class="col-span-12 md:col-span-1">
+                            <button pButton type="button" id="lovciudadesdir" name="lovciudadesdir" (click)="mostrarLovCiudades()" icon="pi pi-directions" class="p-button-rounded"
+                                [disabled]="!editable || !mantenercampocritico"></button>
+                        </div>
+                        <app-lov-ciudades (eventoCliente)="fijarLovCiudadesSelec($event)"></app-lov-ciudades>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 items-center">
+                    <div class="col-span-12 md:col-span-2">
+                        <label for="principal" class="f-outputlabel">Dirección principal?</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-2">
+                        <p-checkbox size="large" id="principal" name="principal" [(ngModel)]="registro.principal" [binary]="true" [disabled]="!editable || !mantenercampocritico"
+                            (onChange)="validarDireccionPrincipal()"></p-checkbox>
+                    </div>
+
+                    @if(registro.tipodireccioncdetalle === '2'){
+                    <div class="col-span-12 md:col-span-2">
+                        <label for="negocioprincipal" class="f-outputlabel">Negocio principal?</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-2">
+                        <p-checkbox size="large" id="negocioprincipal" name="negocioprincipal" [(ngModel)]="registro.negocioprincipal" [binary]="true"
+                            [disabled]="!editable || !mantenercampocritico"></p-checkbox>
+                    </div>
+                    }
+
+                    @if(espaisexterior || registro.tipodireccioncdetalle === '3'){
+                    <div class="col-span-12 md:col-span-2">
+                        <label for="dirtributaria" class="f-outputlabel required">Dirección tributaria?</label>
+                    </div>
+
+                    <div class="col-span-12 md:col-span-2">
+                        <p-checkbox size="large" name="dirtributaria" required [(ngModel)]="registro.esdirecciontributaria" [binary]="true" [disabled]="!editable || !mantenercampocritico"
+                            (onChange)="actualizarDireccionTributaria()">
+                        </p-checkbox>
+                    </div>
+                    }
+                </div>
+
+
+                @if(!espaisexterior){
+                <div class="grid grid-cols-12 col-span-12 gap-1" *ngIf="registro.esdirecciontributaria || registro.tipodireccioncdetalle === '3'">
+                    <div class="col-span-12 md:col-span-2">
+                        <label for="idtributaria" class="f-outputlabel required">Identificación tributaria</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-2">
+                        <input class="!w-full" id="idtributaria" name="idtributaria" type="text" pInputText [(ngModel)]="registro.identificaciontributaria" required
+                            [disabled]="!editable || !mantenercampocritico" maxlength="20" />
+                    </div>
+                </div>
+                }
+
+                <div class="grid grid-cols-12 col-span-12 gap-1">
+                    <div class="col-span-12 md:col-span-2">
+                        <label for="numcasaedif" class="f-outputlabel">N° casa/edif.</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-2">
+                        <input class="!w-full" id="numcasaedif" name="numcasaedif" type="text" pInputText [(ngModel)]="registro.numcasaedificio" [disabled]="!editable || !mantenercampocritico" />
+                    </div>
+
+                    <div class="col-span-12 md:col-span-2">
+                        <label for="numdepto" class="f-outputlabel">N° departamento.</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-2">
+                        <input class="!w-full" id="numdepto" name="numdepto" type="text" pInputText [(ngModel)]="registro.numdepartamento" [disabled]="!editable || !mantenercampocritico" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1">
+                    <div class="col-span-12 md:col-span-2" *ngIf="!estaVacio(registro.tipodireccioncdetalle) && registro.tipodireccioncdetalle === '1' ">
+                        <label for="fingresiden" class="f-outputlabel required">Tiempo Viv.Actual(años)</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-1" *ngIf="!estaVacio(registro.tipodireccioncdetalle) && registro.tipodireccioncdetalle === '1' ">
+                        <input class="!w-full" type="text" pInputText name="edad" [(ngModel)]="registro.mdatos.aniosresidencia" (keyup)="calcularAniosResidencia(false)" entero maxlength="2"
+                            aria-describedby="anio-help" [required]="tran !== 2 && tran !== 10 && tran !== 11" />
+                        <small id="anio-help">
+                            Año(s)
+                        </small>
+                    </div>
+                    <div class="col-span-12 md:col-span-1" *ngIf="!estaVacio(registro.tipodireccioncdetalle) && registro.tipodireccioncdetalle === '1' ">
+                        <input class="!w-full" type="text" pInputText name="mes" [(ngModel)]="registro.mdatos.mesresidencia" (keyup)="calcularAniosResidencia(false)" entero maxlength="2"
+                            aria-describedby="mes-help" [required]="tran !== 2 && tran !== 10 && tran !== 11" />
+                        <small id="mes-help">
+                            Mes(es)
+                        </small>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1">
+                    <div class="col-span-12 md:col-span-2">
+                        <label for="codpostal" class="f-outputlabel required">Código postal.</label>
+                    </div>
+
+                    <div class="col-span-12 md:col-span-2" *ngIf="!espaisexterior">
+                        <input class="!w-full" id="codpostal" name="codpostal" type="text" minlength="4" maxlength="6" pInputText [(ngModel)]="registro.codigopostal" required
+                            [disabled]="!editable || !mantenercampocritico" />
+                    </div>
+                    <div class="col-span-12 md:col-span-4" *ngIf="!espaisexterior">
+                        <button pButton type="button" name="generarcodigo" (click)="generarcodigo()" icon="pi pi-refresh" label="GENERAR CÓDIGO"
+                            [disabled]="!editable || !mantenercampocritico"></button>
+                    </div>
+                    <div class="col-span-12 md:col-span-2" *ngIf="espaisexterior">
+                        <input class="!w-full" id="codpostal" name="codpostal" type="text" minlength="4" pInputText [(ngModel)]="registro.codigopostal" required
+                            [disabled]="!editable || !mantenercampocritico" />
+                    </div>
+
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1">
+                    <div class="col-span-12 md:col-span-2">
+                        <label for="cciudaddir" class="f-outputlabel">Localización mapa</label>
+                    </div>
+                    @if(!estaVacio(registro.geom)){
+                    <div class="col-span-12 md:col-span-6">
+                        <label class="f-outputtext">{{registro.geom}}</label>
+                    </div>
+                    }
+                    <div class="col-span-12 md:col-span-2">
+                        <button pButton type="button" name="lovmapa" (click)="mostrarLovMapa()" icon="pi pi-map-marker" class="p-button-rounded"
+                            [disabled]="!editable || !mantenercampocritico"></button>
+                    </div>
+                    <app-lov-mapa #mapa [registroExterno]="registro" tipoCapa="POINT" sridSource="4326" (eventoMapa)="fijarLovMapa($event)"></app-lov-mapa>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1">
+                    <div class="col-span-12 md:col-span-2">
+                        <label for="direcciond" class="f-outputlabel required">Dirección</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-10">
+                        <textarea variant="filled" class="!w-full" pTextarea name="direccion" [(ngModel)]="registro.direccion" required mayusculas maxlength="2000" rows="3"
+                            [disabled]="!editable || !mantenercampocritico"></textarea>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1">
+                    <div class="col-span-12 md:col-span-2">
+                        <label for="refdireccion" class="f-outputlabel required">Referencia</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-10">
+                        <textarea variant="filled" class="!w-full" pTextarea name="refdireccion" [(ngModel)]="registro.referencia" required mayusculas maxlength="200" rows="3"
+                            [disabled]="!editable || !mantenercampocritico"></textarea>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1">
+                    <div class="col-span-12 md:col-span-2">
+                        <label for="telefonofijodir" class="f-outputlabel">Teléfono fijo</label>
+                    </div>
+
+                    <div class="col-span-12 md:col-span-2">
+                        <input class="!w-full" type="text" pInputText id="telefonofijodir" name="telefonofijodir" [(ngModel)]="registro.telefonofijo" maxlength="12" entero
+                            [disabled]="!editable || !mantenercampocritico" />
+                    </div>
+                    <div class="col-span-12 md:col-span-2">
+                        <label for="extencion" class="f-outputlabel">Extensión</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-2">
+                        <input class="!w-full" type="text" pInputText name="extencion" maxlength="6" entero [(ngModel)]="registro.extencion" [disabled]="!editable || !mantenercampocritico" />
+                    </div>
+
+                    <div class="col-span-12 md:col-span-2">
+                        <label for="celulardir" class="f-outputlabel">Celular</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-2">
+                        <input class="!w-full" type="text" pInputText id="celulardir" name="celulardir" [(ngModel)]="registro.celular" maxlength="10" minlength="10" entero
+                            [disabled]="!editable || !mantenercampocritico" />
+                    </div>
+                </div>
+
+                <!-- PANEL DE TIPO DE TRABAJO-->
+                @if(personatrabajo && registro.tipodireccioncdetalle === '2'){
+                <div class="grid grid-cols-12 col-span-12 gap-1">
+                    <div class="col-span-12 md:col-span-2">
+                        <label for="tipodetrabajodireccion" class="f-outputlabel required">Tipo de trabajo</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-4">
+                        <p-select class="w-full" appendTo="body" id="tipodetrabajodireccion" name="tipodetrabajodireccion" [options]="personatrabajo.componentehijo.ltipotrabajo"
+                            [(ngModel)]="personatrabajo.registro.tipotrabajocdetalle" required [disabled]="!editable" [filter]="true" filterBy="label" appendTo="body"
+                            (onChange)="capturaTipoDeTrabajo()"></p-select>
+                    </div>
+                </div>
+
+
+                @if(personatrabajo.registro.tipotrabajocdetalle === '1'){
+                <div class="grid grid-cols-12 col-span-12 gap-1">
+                    <div class="col-span-12 md:col-span-2">
+                        <label for="tiposectortrabajo" class="f-outputlabel required">Sector</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-4">
+                        <p-select class="w-full" appendTo="body" id="tiposectortrabajo" name="tiposectortrabajo" [options]="personatrabajo.componentehijo.ltiposectortrabajo"
+                            [(ngModel)]="personatrabajo.registro.tiposectorcdetalle" required [disabled]="!editable" [filter]="true" filterBy="label" appendTo="body"></p-select>
+                    </div>
+
+                    <div class="col-span-12 md:col-span-2">
+                        <label for="trabajocdetalle" class="f-outputlabel required">Cargo</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-4">
+                        <p-select class="w-full" appendTo="body" id="trabajocdetalle" name="trabajocdetalle" [options]="personatrabajo.componentehijo.lcargo"
+                            [(ngModel)]="personatrabajo.registro.trabajocdetalle" required [disabled]="!editable" [filter]="true" filterBy="label" appendTo="body"></p-select>
+                    </div>
+                </div>
+                }
+
+                @if(personatrabajo.registro.tipotrabajocdetalle === '1' || personatrabajo.registro.tipotrabajocdetalle === '2'){
+                <div class="grid grid-cols-12 col-span-12 gap-1">
+                    <div class="col-span-12 md:col-span-2">
+                        <label for="nombreempleador" class="f-outputlabel required">Nombre de la empresa</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-10">
+                        <textarea pTextarea variant="filled" class="!w-full" id="nombreempleador" name="nombreempleador" [(ngModel)]="personatrabajo.registro.nombreempleador" required mayusculas
+                            maxlength="80" required rows="2" [disabled]="!editable"></textarea>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1">
+                    <div class="col-span-12 md:col-span-2">
+                        <label for="grupo" class="f-outputlabel">Actividad de la empresa</label>
+                    </div>
+                    <div class="col-span-1 md:col-span-1">
+                        <input class="!w-full" id="actividad" name="actividad" type="text" pInputText [(ngModel)]="personatrabajo.registro.cactividadempresa" readonly required />
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <input class="!w-full" type="text" pInputText id="nactividad" name="nactividad" [(ngModel)]="personatrabajo.registro.mdatos.nactividadempresa" readonly required />
+                    </div>
+                    <div class="col-span-1">
+                        <button pButton type="button" id="acteconnivelseis" name="acteconnivelseis" (click)="personatrabajo.componentehijo.mostrarLovActividad()" icon="pi pi-directions"
+                            class="p-button-rounded f-float-right">
+                        </button>
+                    </div>
+                </div>
+                @if((tipoPersona === 'N' || ['C','F','P'].includes(detalle.registro.tipoidentificacdetalle)) && (mod === 3 && (tran ===1 || tran ===8 || tran ===9)) &&
+                personatrabajo.registro.tipotrabajocdetalle ===
+                '2' && registro.tipodireccioncdetalle === '2' ){
+                <div class="grid grid-cols-12 col-span-12 gap-1">
+                    <div class="col-span-12 md:col-span-2">
+                        <label for="finiactividad" class="f-outputlabel required">Fecha inicio actividad</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-4">
+                        <p-datepicker name="finiactividad" [(ngModel)]="personatrabajo.registro.finicioactividad" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+                            [yearRange]="anioactual-100+':'+anioactual" [dateFormat]="formatofecha" [maxDate]="fechaactual" required showButtonBar="true">
+                        </p-datepicker>
+                    </div>
+                </div>
+                }
+                }
+
+                @if(personatrabajo.registro.tipotrabajocdetalle === '1'){
+                <div class="grid grid-cols-12 col-span-12 gap-1">
+                    <div class="col-span-12 md:col-span-2">
+                        <label for="tipocontartocdetalle" class="f-outputlabel required">Tipo contrato</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-4">
+                        <p-select class="w-full" appendTo="body" id="tipocontartocdetalle" name="tipocontartocdetalle" [options]="personatrabajo.componentehijo.ltipocontrato"
+                            [(ngModel)]="personatrabajo.registro.tipocontartocdetalle" required [disabled]="!editable" [filter]="true" filterBy="label" appendTo="body"></p-select>
+                    </div>
+
+                    <div class="col-span-12 md:col-span-2">
+                        <label for="fingresotrabjo" class="f-outputlabel required">F. Ingreso</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-4">
+                        <p-datepicker id="fingresotrabjo" name="fingresotrabjo" [(ngModel)]="personatrabajo.registro.fingresotrabjo" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+                            [yearRange]="anioactual-100+':'+anioactual" [disabled]="!editable" required [dateFormat]="formatofecha" (onSelect)="personatrabajo.componentehijo.verificaFechas()"
+                            showButtonBar="true"></p-datepicker>
+                    </div>
+                </div>
+                }
+
+                @if(personatrabajo.registro.tipotrabajocdetalle === '3'){
+                <div class="col-span-12 md:col-span-2">
+                    <label for="tipoocupaciontabajo" class="f-outputlabel required">Ocupación</label>
+                </div>
+                <div class="col-span-12 md:col-span-4">
+                    <p-select class="w-full" appendTo="body" id="tipoocupaciontabajo" name="tipoocupaciontabajo" [options]="personatrabajo.componentehijo.ltipoocupacion"
+                        [(ngModel)]="personatrabajo.registro.tipoocupacioncdetalle" required [disabled]="!editable" [filter]="true" filterBy="label" appendTo="body"
+                        (onChange)="capturaTipoOcupacion()"></p-select>
+                </div>
+
+                @if(personatrabajo.registro.tipoocupacioncdetalle === 'OT'){
+                <div class="grid grid-cols-12 col-span-12 gap-1">
+                    <div class="col-span-12 md:col-span-2">
+                        <label for="refocupacion" class="f-outputlabel required">Detalle de la actividad</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-10 md:col-start-2">
+                        <textarea pTextarea variant="filled" class="!w-full" id="refocupacion" name="refocupacion" [(ngModel)]="personatrabajo.registro.ocupaciondetalle" required mayusculas
+                            maxlength="200" rows="2" [disabled]="!editable"></textarea>
+                    </div>
+                </div>
+                }
+                @if(personatrabajo.registro.tipoocupacioncdetalle === 'JU' && (tipoPersona === 'N' || ['C','F','P'].includes(detalle.registro.tipoidentificacdetalle)) && (mod === 3 && (tran ===1 ||
+                tran ===8 || tran
+                ===9)) && personatrabajo.registro.tipotrabajocdetalle
+                === '3' && registro.tipodireccioncdetalle === '2'){
+                <div class="grid grid-cols-12 col-span-12 gap-1">
+                    <div class="col-span-12 md:col-span-2">
+                        <label for="nomempleador" class="f-outputlabel required">Nombre del último empleador</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <input class="!w-full" type="text" pInputText id="nomempleador" name="nomempleador" [(ngModel)]="personatrabajo.registro.nombreultimoempleador" mayusculas required
+                            maxlength="99" />
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1">
+                    <div class="col-span-12 md:col-span-2">
+                        <label for="ultimocargo" class="f-outputlabel required">Último cargo</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <input class="!w-full" type="text" pInputText id="ultimocargo" name="ultimocargo" [(ngModel)]="personatrabajo.registro.ultimocargo" mayusculas required maxlength="99" />
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1">
+                    <div class="col-span-12 md:col-span-2">
+                        <label for="fjubilacion" class="f-outputlabel required">Fecha de jubilación</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-4">
+                        <p-datepicker name="fjubilacion" [(ngModel)]="personatrabajo.registro.fjubilacion" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+                            [yearRange]="anioactual-100+':'+anioactual" [dateFormat]="formatofecha" [maxDate]="fechaactual" showButtonBar="true" required></p-datepicker>
+                    </div>
+                </div>
+                }
+                }
+                }
+            </div>
+            <footer>
+                <acciones-dialogo [formAcciones]="formDialogoDir" [componente]="componentehijo" [mostrarConfirmar]="mantenercampocritico"></acciones-dialogo>
+            </footer>
+        </div>
+    </form>
+</p-dialog>

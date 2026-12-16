@@ -1,0 +1,110 @@
+<ng-container *ngIf="isdialog; else mostrarDatos">
+    <div class="flex justify-center flex-wrap">
+
+        <!-- SI EL ARCHIVO NO EXISTE SE MOSTRARA EL BOTON PARA CARGAR EL ARCHIVO -->
+        @if(this.verificarSubeDocumento()){
+
+        @if(verificarCdocumento()){
+        <!-- SI ESISTE UN CDOCUMENTO SE PRESENTEN LOS BOTONES DE ADMINISTRAR DOCUMENTOS -->
+
+        @if(mostrarVer){
+        <div class="flex items-center justify-center ">
+            <i class="material-icons f-docs-icons ml-2 cursor-pointer" (click)="visualizarDocumento()">remove_red_eye</i>
+        </div>
+        }
+
+        @if(mostrarDescargar){
+        <div class="flex items-center justify-center ">
+            <i class="material-icons f-docs-icons ml-2 cursor-pointer" (click)="descargarDocumento()">cloud_download</i>
+        </div>
+        }
+
+        @if(mostrarEliminar){
+        <div class="flex items-center justify-center ">
+            <i class="material-icons f-docs-icons ml-2 cursor-pointer text-red-700" (click)="eliminarRegistro()">delete</i>
+        </div>
+        }
+
+        }@else{
+
+        <!-- CASO CONTRARIO SI EL ARCHIVO NO EXISTE SE MOSTRARA EL BOTON PARA CARGAR EL ARCHIVO -->
+        @if(subirarchivo){
+        <div class="flex flex-col items-center justify-end">
+            <p-fileUpload [chooseLabel]="nombreArchivoGeneral || 'Archivo'" [auto]="true" #fileUpload name="fotos[]" mode="basic" (onSelect)="listenerUpload($event)" class="upload-hidden"
+                accept="image/*, application/pdf, .doc, .docx, .xls,  xslx" [uploadLabel]="" chooseIcon="pi pi-cloud-upload" [pTooltip]="getTooltip()" tooltipPosition="left"
+                styleClass="nowraparchivo">
+            </p-fileUpload>
+        </div>
+        @if (['DB-002', 'DB-003', 'DB-004', 'DB-005','IF-001'].includes(tbpmRequisitoItem.mdatos.siglas)) {
+        <div class="flex items-center justify-center self-start">
+            <button type="button" pButton icon="pi pi-cloud-download" label="Obtener" (click)="obtenerDocumento()"></button>
+        </div>
+        }
+        }
+
+        }
+        }
+
+    </div>
+</ng-container>
+
+<ng-template #mostrarDatos>
+    <div class="f-datacontent">
+        <div class="col-span-12">
+            <pdf-viewer [src]="pdfSrc" [page]="page" [rotation]="rotacion" [original-size]="true" [show-all]="true" [render-text]="true"
+                [style]="{ width: '100%', height: ocultarpanel ? '0vh' : '35vh' }" (after-load-complete)="afterLoadComplete($event)" [zoom]="zoomLevel">
+            </pdf-viewer>
+        </div>
+        <ng-container *ngIf="!ocultarpanel; else mensajeEmpty">
+            <div class="col-span-12 pt-1 text-center">
+                <i class="pi pi-search-minus cursor-pointer mx-4 text-lg" (click)="zoomOut()"></i>
+                <i class="pi pi-arrow-left cursor-pointer mx-4 text-lg" (click)="previous()"></i>
+                <span class="px-2 text-lg font-italic no-select">Pág {{ page }} de {{ totalPages }}</span>
+                <i class="pi pi-arrow-right cursor-pointer mx-4  text-lg" (click)="next()"></i>
+                <i class="pi pi-search-plus cursor-pointer mx-4 text-lg" (click)="zoomIn()"></i>
+            </div>
+            <hr style="flex-grow: 1; border: none; border-top: 1px solid #ccc; margin: 0 10px;">
+        </ng-container>
+        <ng-template #mensajeEmpty>
+            @if(mostrarmsg){
+            <div class="col-span-12 gap-1 mb-2 text-bold">
+                <label>No se ha encontrado ningún archivo para mostrar en esta sección</label>
+            </div>
+            <hr style="flex-grow: 1; border: none; border-top: 1px solid #ccc; margin: 0 10px;">
+            }
+        </ng-template>
+
+    </div>
+</ng-template>
+
+
+
+<p-dialog appendTo="body" header=" Visor" [(visible)]="mostrarDialogoVisor" styleClass="f-dialog-viewer" [style]="{width: '100%', height: '100%'}" position="top" [maximizable]="true"
+    (onHide)="onCancelar()" appendTo="body">
+    <div class="f-datacontent">
+        <div class="col-span-12">
+            <pdf-viewer [src]="pdfSrc" [page]="page" [rotation]="rotacion" [original-size]="true" [show-all]="true" [render-text]="true" style="width: 100%; height: 80vh;"
+                (after-load-complete)="afterLoadComplete($event)">
+            </pdf-viewer>
+        </div>
+        <div class="col-span-12 text-center pt-5">
+            <i class="pi pi-arrow-left cursor-pointer mx-4 font-semibold text-lg" (click)="previous()"></i>
+            <span class="px-2 font-medium text-lg font-italic no-select">Página {{ page }} de {{ totalPages }}</span>
+            <i class="pi pi-arrow-right cursor-pointer mx-4 font-semibold text-lg" (click)="next()"></i>
+
+        </div>
+    </div>
+
+    @if(mostrarFormularioDialog){
+    <div class="flex justify-center flex-wrap">
+        <i class="flex items-center justify-center m-2 font-medium text-base" for="cope">Subir Archivo</i>
+    </div>
+    <div class="flex justify-center flex-wrap">
+        <button type="button" class="w-full" pButton icon="pi pi-check-circle" (click)="onConfirmar()" label="Confirmar" class="w-auto mx-2 text-base custom-button-icon"></button>
+        <button type="button" class="w-full" pButton icon="pi pi-times-circle" (click)="onCancelar()" label="Cancelar" class="w-auto mx-2 text-base custom-button-icon"> </button>
+    </div>
+    }
+</p-dialog>
+
+<!-- Se instancia el componente que comprime pdf -->
+<app-compression-pdf (eventoCompresionPdf)="llenarArchivoPdfComprimido($event)"></app-compression-pdf>

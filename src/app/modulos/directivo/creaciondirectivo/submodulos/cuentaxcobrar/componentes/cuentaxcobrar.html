@@ -1,0 +1,163 @@
+<div class="f-contenedor-transaccion">
+
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="col-span-12">
+            <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+                <ng-template pTemplate="caption">
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="130" class="!text-left">Tipo de Identificacion</th>
+                        <th width="130" class="!text-left">Identificación del Deudor</th>
+                        <th width="130" class="!text-left">Nombres</th>
+                        <th width="100" class="!text-left">Apellidos</th>
+                        <th width="130" class="!text-left">Tipo de Garantía</th>
+                        <th width="130" class="!text-left">Fecha de Transacción</th>
+                        <th width="130" class="!text-left">Valor Crédito</th>
+                        <th width="130" class="!text-left">Saldo a la Fecha</th>
+                        <th>Acciones</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td width="130" class="!text-left">
+                            {{reg.mdatos.ntipidentificacion}}
+                        </td>
+                        <td width="130" class="!text-left">{{reg.identificacion}}</td>
+                        <td width="130" class="!text-left">{{reg.nombres}}</td>
+                        <td width="130" class="!text-left">{{reg.apellidos}}</td>
+                        <td width="130" class="!text-left">{{reg.mdatos.ntipgarantia}}</td>
+                        <td width="130" class="!text-left">{{ integerToDate(reg.ftransaccion) | date:'dd/MM/yyyy' }}</td>
+                        <td width="130" class="!text-left">{{reg.valorcredito | currency }}</td>
+                        <td width="130" class="!text-left">{{reg.saldodisponible | currency }}</td>
+                        <td width="100">
+                            <div class="f-table-actions">
+                                <acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="summary">
+                    <div class="f-acciones-footer" *ngIf="ins">
+                        <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+                    </div>
+                </ng-template>
+            </p-table>
+        </div>
+
+    </div>
+
+    <app-lov-catalogos-detalle (eventoCliente)="fijarLovCatalogos($event)"></app-lov-catalogos-detalle>
+
+    <p-dialog appendTo="body" header="Cuenta por cobrar" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" [style]="{width:'900px'}">
+        <app-alert-dialog></app-alert-dialog>
+        <form #formDerecho="ngForm" autocomplete="off">
+            <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="tipoidentificacion" class="f-outputlabel required">Tipo de Identificacion
+                        </label>
+                    </div>
+
+                    <div class="col-span-12 md:col-span-2">
+                        <input class="!w-full" id="tipoidentcdetalle" name="tipoidentcdetalle" type="text" pInputText [(ngModel)]="registro.tipoidentcdetalle" required [readOnly]="true" />
+                    </div>
+                    <div class="col-span-12 md:col-span-5">
+                        <input class="!w-full" id="ntipidentificacion" name="ntipidentificacion" type="text" pInputText [(ngModel)]="registro.mdatos.ntipidentificacion" [disabled]="true" />
+                    </div>
+                    <div class="col-span-12 md:col-span-1">
+                        <button pButton type="button" id="lovtipidentificacion" name="lovtipidentificacion" (click)="mostrarLovCatalogo(tipoidentccatalogo)" icon="pi pi-directions"
+                            class="p-button-rounded" *ngIf="editable">
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="identificacion" class="f-outputlabel required">Identificación
+                        </label>
+                    </div>
+                    <div class="col-span-12 md:col-span-7">
+                        <input class="!w-full" type="text" pInputText id="identificacion" name="identificacion" [(ngModel)]="registro.identificacion" maxlength="13" required [disabled]="!editable" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="nombres" class="f-outputlabel required">Nombres
+                        </label>
+                    </div>
+                    <div class="col-span-12 md:col-span-7">
+                        <input class="!w-full" type="text" pInputText id="nombres" name="nombres" [(ngModel)]="registro.nombres" required mayusculas [disabled]="!editable" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="apellidos" class="f-outputlabel required">Apellidos
+                        </label>
+                    </div>
+                    <div class="col-span-12 md:col-span-7">
+                        <input class="!w-full" type="text" pInputText id="apellidos" name="apellidos" [(ngModel)]="registro.apellidos" required mayusculas [disabled]="!editable" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="fini" class="f-outputlabel">Fecha Transaccion
+                        </label>
+                    </div>
+                    <div class="col-span-12 md:col-span-7">
+                        <p-datepicker appendTo="body" name="ftransacion" [(ngModel)]="ftransacion" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+                            [yearRange]="anioactual-100+':'+anioactual" [dateFormat]="formatofecha" showButtonBar="true" (onSelect)="changeFtransaccion($event)"></p-datepicker>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="tipogarantia" class="f-outputlabel required">Tipo de Garantia
+                        </label>
+                    </div>
+
+                    <div class="col-span-12 md:col-span-2">
+                        <input class="!w-full" id="tipogarantiacdetalle" name="tipogarantiacdetalle" type="text" pInputText [(ngModel)]="registro.tipogarantiacdetalle" required [readOnly]="true" />
+                    </div>
+                    <div class="col-span-12 md:col-span-5">
+                        <input class="!w-full" id="ntipgarantia" name="ntipgarantia" type="text" pInputText [(ngModel)]="registro.mdatos.ntipgarantia" [disabled]="true" />
+                    </div>
+                    <div class="col-span-12 md:col-span-1">
+                        <button pButton type="button" id="lovgarantia" name="lovgarantia" (click)="mostrarLovCatalogo(tipogarantiaccatalogo)" icon="pi pi-directions" class="p-button-rounded"
+                            *ngIf="editable">
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="valorcredito" class="f-outputlabel required">Valor Credito
+                        </label>
+                    </div>
+                    <div class="col-span-12 md:col-span-7">
+                        <p-inputNumber [(ngModel)]="registro.valorcredito" inputId="valorcredito" name="valorcredito" mode="currency" currency="USD" locale="en-US" required [disabled]="!editable">
+                        </p-inputNumber>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="saldodisponible" class="f-outputlabel required">Saldo Disponible
+                        </label>
+                    </div>
+                    <div class="col-span-12 md:col-span-7">
+                        <p-inputNumber [(ngModel)]="registro.saldodisponible" inputId="saldodisponible" name="saldodisponible" mode="currency" currency="USD" locale="en-US" required
+                            [disabled]="!editable">
+                        </p-inputNumber>
+                    </div>
+                </div>
+
+            </div>
+            <acciones-dialogo [formAcciones]="formDerecho" [componente]="componentehijo"></acciones-dialogo>
+        </form>
+    </p-dialog>
+</div>

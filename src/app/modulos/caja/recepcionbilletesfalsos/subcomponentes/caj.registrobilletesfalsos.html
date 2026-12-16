@@ -1,0 +1,50 @@
+<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+	<div class="grid grid-cols-12 col-span-12 gap-1 mb-1" #fechas>
+		<div class="grid grid-cols-12 col-span-6 gap-1">
+			<div class="col-span-12 md:col-span-4">
+				<label for="finicio" class="f-outputlabel required">Fecha desde</label>
+			</div>
+			<div class="col-span-12 md:col-span-4">
+				<p-datepicker  appendTo="body" name="finicio" [(ngModel)]="mcampos.finicio" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual"
+					[disabled]="false" [dateFormat]="formatofecha" showButtonBar="true" required (onSelect)="gestionFechas()"></p-datepicker>
+			</div>
+		</div>
+		<div class="grid grid-cols-12 col-span-6 gap-1">
+			<div class="col-span-12 md:col-span-4">
+				<label for="ffin" class="f-outputlabel required">Fecha hasta</label>
+			</div>
+			<div class="col-span-12 md:col-span-4">
+				<p-datepicker  appendTo="body" name="ffin" [(ngModel)]="mcampos.ffin" [minDate]="mcampos.finicio" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+					[yearRange]="anioactual-100+':'+anioactual" [disabled]="false" [dateFormat]="formatofecha" showButtonBar="true" required></p-datepicker>
+			</div>
+		</div>
+	</div>
+	<div class="shadow grid grid-cols-12 col-span-12 gap-1 mb-1 w-full shadow-1 p-3 mt-3">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="pk.cregistrobf" class="w-full">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Formularios de billetes falsos recibidos</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="100" class="!text-left">N° de Formulario</th>
+						<th width="200" class="!text-left">Usuario origen</th>
+						<th width="200" class="!text-left">Instituci&oacute;n</th>
+						<th width="100" class="!text-center">Fecha de recepci&oacute;n</th>
+						<th width="200" class="!text-left">Lugar de recepci&oacute;n</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td width="100" class="!text-left">{{ reg.pk.secuenciaformbf }}</td>
+						<td width="200" class="!text-left">{{ reg.cusuarioenvia }}</td>
+						<td width="200" class="!text-left">{{ reg.mdatos.institucion }}</td>
+						<td width="100" class="!text-left">{{ integerToFormatoFechaISO(reg.frecepcion) }}</td>
+						<td width="200" class="!text-left">{{ reg.mdatos.lugarrecepcion }}</td>
+					</tr>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>

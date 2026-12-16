@@ -1,0 +1,79 @@
+<div class="f-contenedor-transaccion">
+  <div class="f-acciones-cabecera grid grid-cols-1">
+    <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+  </div>
+
+  <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+    <div class="col-span-12">
+      <p-table [value]="lregistros" [scrollable]="true" dataKey="idreg">
+        <ng-template pTemplate="caption">
+          <div class="text-lg font-bold">PEPS</div>
+          <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+        </ng-template>
+        <ng-template pTemplate="header">
+          <tr>
+            <th class="!text-right">Código</th>
+            <th class="!text-left">Identificacion</th>
+            <th class="!text-left">Apellidos Nombres</th>
+            <th class="!text-left">Puesto</th>
+            <th class="!text-left">Entidad</th>
+            <th class="!text-center">Activo</th>
+
+          </tr>
+          <tr class="f-filtros-tbl">
+            <th class="!text-right">
+              <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="fcpeps" placeholder="Filtro" [(ngModel)]="mfiltros.pk" entero maxlength="6"
+                  autofoco (keyup.enter)="consultar()" /></p-floatlabel>
+            </th>
+            <th class="!text-right">
+              <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="fccedula" placeholder="Filtro" [(ngModel)]="mfiltros.numerodocumento" entero
+                  maxlength="10" autofoco (keyup.enter)="consultar()" /></p-floatlabel>
+            </th>
+            <th class="!text-left">
+              <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="fnombre" placeholder="Filtro" [(ngModel)]="mfiltros.apellidosnombres"
+                  mayusculas maxlength="60" (keyup.enter)="consultar()" /></p-floatlabel>
+            </th>
+            <th></th>
+
+            <th></th>
+            <th></th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-reg>
+          <tr>
+            <td class="text-left text-sm-right">
+              Código
+              {{reg.pk}}
+            </td>
+            <td class="text-left text-sm-center">
+              Identidicacion
+              {{reg.numerodocumento}}
+            </td>
+            <td class="text-left text-sm-center">
+              Apellidos Nombres
+              {{reg.apellidosnombres}}
+            </td>
+            <td class="text-left text-sm-center">
+              Puesto
+              {{reg.denominacionpuesto}}
+            </td>
+            <td class="text-left text-sm-center">
+              Entidad
+              {{reg.entidad}}
+            </td>
+            <td class="text-left text-sm-center">
+              Estado
+              {{reg.estado}}
+            </td>
+
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="summary">
+          <div class="f-acciones-footer" *ngIf="ins">
+            <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+          </div>
+        </ng-template>
+      </p-table>
+    </div>
+  </div>
+</div>

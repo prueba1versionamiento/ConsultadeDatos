@@ -1,0 +1,37 @@
+<p-dialog header="Lista de tipos de comprobantes" [(visible)]="displayLov" [style]="{width: '800px'}" [draggable]="false" position="top" appendTo="body">
+    <div class="col-span-12">
+        <app-alert-dialog></app-alert-dialog>
+    </div>
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="col-span-12 p-fluid">
+            <p-table [value]="lregistros" [scrollable]="true" selectionMode="single" (onRowSelect)="seleccionaRegistro($event)" dataKey="idreg">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Comprobantes</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="60" class="!text-right">Código legal</th>
+                        <th width="300" class="!text-left">Tipo Comprobante</th>
+                    </tr>
+                    <tr>
+                        <th width="60">
+                            <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" pInputText name="pk_ctipocomprobante" [(ngModel)]="mfiltrosigual.clegal" placeholder="Filtro"
+                                    maxlength="4" entero (keyup.enter)="consultar()" autocomplete="off" /></p-floatlabel>
+                        </th>
+                        <th width="300" class="!text-left">
+                            <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" pInputText name="nombre" [(ngModel)]="mfiltros.nombre" placeholder="Filtro" maxlength="50"
+                                    mayusculas (keyup.enter)="consultar()" autocomplete="off" /></p-floatlabel>
+                        </th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr [pSelectableRow]="reg">
+                        <td width="60" class="!text-right">{{reg.clegal}}</td>
+                        <td width="300" class="!text-left">{{reg.nombre}}</td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</p-dialog>

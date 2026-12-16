@@ -1,0 +1,213 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera">
+        <div class="f-acciones-cabecera grid grid-cols-1">
+            <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+        </div>
+        <div class="grid grid-cols-12 gap-1 mb-1">
+            <div class="col-span-2">
+                <label for="producto" class="f-outputlabel">Producto</label>
+            </div>
+            <div class="col-span-3">
+                <p-select class="w-full" appendTo="body" name="producto" [options]="lproductos" [(ngModel)]="mcampos.producto" [disabled]="!editable" required [filter]="true" filterBy="label"
+                    (onChange)="consultar()">
+                </p-select>
+            </div>
+            <!--
+        <div class="col-span-12 md:col-span-6 lg:col-span-3">
+            <label for="condicionsocio" class="f-outputlabel">Condición Socio </label>
+        </div>
+        <div class="col-span-12 md:col-span-6 lg:col-span-6">
+            <p-select class="w-full" appendTo="body" name="condicionsocio" [options]="lcondicionSocio" [(ngModel)]="mcampos.esnuevo" [disabled]="!editable" required [filter]="true" filterBy="label">
+            </p-select>
+        </div>
+        -->
+        </div>
+        <div class="f-datacontent col-span-12">
+            <p-table [value]="lregistros" [scrollable]="true" scrollHeight="500px" dataKey="idreg" rowGroupMode="subheader" groupRowsBy="mdatos.dimension"
+                [globalFilterFields]="['pk.cvariable', 'mdatos.nombre']">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Lista de Variable por escala</div>
+                    <ng-container>
+                        <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                    </ng-container>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="150" class="!text-left">C&oacute;digo</th>
+                        <th width="100" class="!text-left">Nombre</th>
+                        <th width="100" class="!text-left">Escala Mínima</th>
+                        <th width="100" class="!text-left">Escala Máxima</th>
+                        <th width="100" class="!text-left">Valor Comparar</th>
+                        <th width="100" class="!text-left">Peso Nuevo</th>
+                        <th width="100" class="!text-left">Peso Recurrente</th>
+                        <th width="100" class="!text-left">Acciones</th>
+                    </tr>
+                    <tr>
+                        <th><p-columnFilter class="!text-left" type="text" [showMenu]="false" [showClearButton]="false" matchMode="contains" field="pk.cvariable"></p-columnFilter></th>
+                        <th><p-columnFilter class="!text-left" type="text" [showMenu]="false" [showClearButton]="false" matchMode="contains" field="mdatos.nombre"></p-columnFilter></th>
+                        <th></th>
+                        <th></th>
+                        <th></th>
+                        <th></th>
+                        <th></th>
+                        <th></th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="groupheader" let-reg>
+                    <tr pRowGroupHeader>
+                        <td colspan="8">
+                            <span class="font-bold ml-2 text-left">DIMENSIÓN: {{reg.mdatos.dimension}}</span>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td width="150" class="!text-left">{{reg.pk.cvariable}}</td>
+                        <td width="200" class="!text-left">{{reg.mdatos.nombre}}</td>
+                        <td width="100" class="!text-left">{{reg.escalaminimo | number:'1.2-2' }}</td>
+                        <td width="100" class="!text-left">{{reg.escalamaximo | number:'1.2-2'}}</td>
+                        <td width="100" class="!text-left">{{reg.valorcomparacion}}</td>
+                        <td width="100" class="!text-left">{{reg.pesonuevo | number:'1.2-2'}}</td>
+                        <td width="100" class="!text-left">{{reg.pesosrecurrente | number:'1.2-2'}}</td>
+                        <td width="100">
+                            <div class="f-table-actions">
+                                <acciones-reg [componente]="componentehijo" [reg]="reg" [mostrarVisualizar]="true"></acciones-reg>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+
+                <ng-template pTemplate="summary">
+                    <div class="f-acciones-footer" *ngIf="ins">
+                        <button type="button" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+                    </div>
+                </ng-template>
+
+            </p-table>
+        </div>
+    </div>
+
+
+    <p-dialog header="Variable por escalas" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center">
+        <form #formDialogoRefPersonal="ngForm" autocomplete="off">
+            <div class="f-dialogo" style="max-width: 700px">
+                <div class="f-datacontent">
+                    @if( registro.esnuevo){
+                    <div class="grid grid-cols-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-3">
+                            <label for="dimension" class="f-outputlabel">Dimensión</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-6">
+                            <p-select class="w-full" appendTo="body" name="dimension" [options]="ldimension" [(ngModel)]="mcampos.cdimension" [disabled]="!editable" required [filter]="true"
+                                filterBy="label" (onChange)="listarVariable($event)">
+                            </p-select>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-3">
+                            <label for="variable" class="f-outputlabel">Variable</label>
+                        </div>
+
+                        <div class="col-span-12 md:col-span-6">
+                            <p-select class="w-full" appendTo="body" name="variable" [options]="lvariables" [(ngModel)]="mcampos.cvariable" [disabled]="!editable" required [filter]="true"
+                                filterBy="label" (onChange)="seleccionarVariable($event)">
+                            </p-select>
+                        </div>
+                    </div>
+                    }
+                    <div class="grid grid-cols-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-3">
+                            <label for="orden" class="f-outputlabel required">Orden</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-2">
+                            <input class="!w-full" type="text" pInputText id="orden" name="orden" [(ngModel)]="registro.pk.orden" [disabled]="true" />
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-3">
+                            <label for="pksecrefper" class="f-outputlabel required">Código</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-3">
+                            <input class="!w-full" type="text" pInputText id="pksecrefper" name="pksecrefper" [(ngModel)]="registro.pk.cvariable" [disabled]="true" />
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-3">
+                            <label for="nombre" class="f-outputlabel required">Nombre</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-6">
+                            <input class="!w-full" type="text" pInputText id="nombre" name="nombre" [(ngModel)]="registro.mdatos.nombre" [disabled]="true" />
+                        </div>
+                    </div>
+
+                    @if(registro.mdatos.cdetalletipovariable === 'CUAN'){
+
+                    <div class="grid grid-cols-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-3">
+                            <label for="escmin" class="f-outputlabel">Escala Mínimo</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-4">
+                            <input class="!w-full" type="text" pInputText id="escmin" name="escmin" [(ngModel)]="registro.escalaminimo" numero maxlength="9" [disabled]="!editable" required />
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-3">
+                            <label for="escmax" class="f-outputlabel">Escala Máximo</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-4">
+                            <input class="!w-full" type="text" pInputText id="escmax" name="escmax" [(ngModel)]="registro.escalamaximo" numero maxlength="9" [disabled]="!editable" required />
+                        </div>
+                    </div>
+                    }
+                    @if(registro.mdatos.cdetalletipovariable === 'CUAL') {
+                    <div class="grid grid-cols-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-3">
+                            <label for="valcom" class="f-outputlabel">Valor Comparar </label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <input class="!w-full" type="text" pInputText id="valcom" name="valcom" mayusculas [(ngModel)]="registro.valorcomparacion" maxlength="120" [disabled]="!editable"
+                                required />
+                        </div>
+                    </div>
+
+                    }
+
+                    <div class="grid grid-cols-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-3">
+                            <label for="pesnue" class="f-outputlabel">Peso Nuevo <i class="pi pi-info-circle" pTooltip="Valoración para socios nuevos" tooltipPosition="right" style=" cursor:pointer">
+                                </i></label>
+
+                        </div>
+                        <div class="col-span-12 md:col-span-4">
+                            <input class="!w-full" type="text" pInputText id="pesnue" name="pesnue" [(ngModel)]="registro.pesonuevo" numero maxlength="6" [disabled]="!editable" required />
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-3">
+                            <label for="pesrec" class="f-outputlabel">Peso Recurrente <i class="pi pi-info-circle" pTooltip="Valoración para socios con créditos anteriores" tooltipPosition="right"
+                                    style=" cursor:pointer">
+                                </i></label>
+                        </div>
+                        <div class="col-span-12 md:col-span-4">
+                            <input class="!w-full" type="text" pInputText id="pesrec" name="pesrec" [(ngModel)]="registro.pesosrecurrente" numero maxlength="6" required />
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-3">
+                            <label for="fdescripcion" class="f-outputlabel">Observación</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-9">
+                            <textarea variant="filled" class="!w-full" pTextarea name="descripcion" [(ngModel)]="registro.observacion" maxlength="128" rows="3" [disabled]="!editable"></textarea>
+                        </div>
+                    </div>
+
+
+                </div>
+                <footer>
+                    <acciones-dialogo [formAcciones]="formDialogoRefPersonal" [componente]="componentehijo"></acciones-dialogo>
+                </footer>
+            </div>
+        </form>
+    </p-dialog>

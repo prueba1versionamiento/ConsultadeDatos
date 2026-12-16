@@ -1,0 +1,120 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+	</div>
+
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6 items-start content-start">
+			<div class="col-span-12">
+				<div class="title_separator f-margin-0">
+					<i class="material-icons">info</i>
+					<span>Variables de segmentación</span>
+				</div>
+				<hr />
+			</div>
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12"></div>
+				<div class="col-span-12 my-2">
+					<p-floatlabel class="md-inputfield md-inputfield-fill"><p-select class="w-full" appendTo="body" name="sucursal" [options]="lsucursales"
+							[(ngModel)]="rqMantenimiento.csucursalasignacion" [filter]="true" filterBy="label"></p-select>
+						<label>Sucursal de la operación</label></p-floatlabel>
+				</div>
+				<div class="col-span-12"></div>
+				<div class="col-span-12"></div>
+				<div class="col-span-12  my-2">
+					<p-floatlabel class="md-inputfield md-inputfield-fill"><p-select class="w-full" appendTo="body" name="tipocred" [options]="ltipocredito"
+							[(ngModel)]="rqMantenimiento.ctipocreditoasignacion" [filter]="true" filterBy="label">
+						</p-select>
+						<label>Segmento de crédito de la operación</label></p-floatlabel>
+				</div>
+				<div class="col-span-12"></div>
+				<div class="col-span-12"></div>
+				<div class="col-span-12  my-2">
+					<p-floatlabel class="md-inputfield md-inputfield-fill"><p-select class="w-full" appendTo="body" name="califica" [options]="lcalificacion"
+							[(ngModel)]="rqMantenimiento.ccalificacionasignacion" [filter]="true" filterBy="label">
+						</p-select>
+						<label>Calificación de la operación</label></p-floatlabel>
+				</div>
+				<div class="col-span-12"></div>
+				<div class="col-span-12"></div>
+				<div class="col-span-12  my-2">
+					<p-floatlabel class="md-inputfield md-inputfield-fill">
+						<p-select class="w-full" appendTo="body" name="tipogestio" [options]="ltipogestion" [(ngModel)]="rqMantenimiento.tipogestion" [filter]="true" filterBy="label">
+						</p-select>
+						<label>Tipo de gestión de cobro</label></p-floatlabel>
+				</div>
+			</div>
+		</div>
+
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6 items-start content-start">
+			<div class="col-span-12">
+				<div class="title_separator f-margin-0">
+					<i class="material-icons">user</i>
+					<span>Gestor de cobranza asignado</span>
+				</div>
+				<hr />
+			</div>
+			<div class="grid grid-cols-12 col-span-12 gap-1 my-2">
+				<div class="col-span-12"></div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-2">
+						<p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" name="cpergestor" type="text" pInputText [(ngModel)]="mfiltros.cpersonagestor"
+								[readOnly]="true" />
+							<label>Código</label></p-floatlabel>
+					</div>
+					<div class="col-span-3">
+						<p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" name="identifica" type="text" pInputText [(ngModel)]="mcampos.identificacion" [readOnly]="true" />
+							<label>Identificación</label></p-floatlabel>
+					</div>
+					<div class="col-span-6">
+						<p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="ngestor" [(ngModel)]="mcampos.npersonagestor" [readOnly]="true" />
+							<label>Nombre del gestor</label></p-floatlabel>
+
+					</div>
+					<div class="col-span-1">
+						<button pButton type="button" name="lovgestor" (click)="mostrarLovUsuarios()" icon="pi pi-directions" class="p-button-rounded"></button>
+						<app-lov-usuarios #usuario (eventoCliente)="fijarLovUsuariosSelec($event)"></app-lov-usuarios>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-8">
+			<div class="col-span-2">
+				<button pButton type="button" name="calcular" (click)="grabar()" label="Segmentar" class="f-btn">
+				</button>
+			</div>
+		</div>
+
+	</form>
+
+	<p-tabView>
+		<p-tabPanel header="Operaciones asignadas" [selected]="true">
+			<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+				<div class="col-span-12">
+					<p-table [value]="lregistros" [scrollable]="true" scrollHeight="350px" dataKey="idreg">
+						<ng-template pTemplate="header">
+							<tr>
+								<th class="!text-right" width="60">Código</th>
+								<th class="!text-left">Nombre</th>
+								<th class="!text-right">Número operacion</th>
+								<th class="!text-right">Valor vencido</th>
+								<th class="!text-right">Días de mora</th>
+							</tr>
+						</ng-template>
+						<ng-template pTemplate="body" let-reg>
+							<tr>
+								<td class="!text-right" width="60">{{reg.cpersona}}</td>
+								<td class="!text-left">{{reg.mdatos.ncliente}}</td>
+								<td class="!text-right">{{reg.pk.coperacion}}</td>
+								<td class="!text-right">{{reg.totaldeuda}}</td>
+								<td class="!text-right">{{reg.diasmora}}</td>
+							</tr>
+						</ng-template>
+					</p-table>
+				</div>
+			</div>
+		</p-tabPanel>
+	</p-tabView>
+
+</div>

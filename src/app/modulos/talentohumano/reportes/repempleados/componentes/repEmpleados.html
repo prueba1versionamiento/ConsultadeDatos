@@ -1,0 +1,120 @@
+<div class="f-contenedor-transaccion">
+  <div class="f-acciones-cabecera grid grid-cols-1">
+    <acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+  </div>
+  <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+      <div class="col-span-12 md:col-span-10 md:col-start-2">
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 my-2">
+          <div class="col-span-12 md:col-span-2">
+            <label for="sucinicio" class="f-outputlabel">Sucursal</label>
+          </div>
+          <div class="col-span-12 md:col-span-1">
+            <input class="!w-full" type="text" pInputText id="sini" name="sini" [(ngModel)]="mcampos.sucinicio" [disabled]="true" />
+          </div>
+          <div class="col-span-12 md:col-span-5">
+            <p-select class="w-full" appendTo="body" id="sucinicio" name="sucinicio" [options]="lsucursales" [(ngModel)]="mcampos.sucinicio" required [disabled]="todasLasSucursales" [filter]="true"
+              filterBy="label" (onChange)="fijarListaAgencias($event.value)"></p-select>
+          </div>
+          <div class="col-span-12 md:col-span-2">
+            <div class="col-span-12 md:col-span-2 flex items-center gap-2 mx-2">
+              <p-checkbox size="large" inputId="alluser" name="alluser" [(ngModel)]="todasLasSucursales" [binary]="true" (onChange)="actualizarTodasSucursales()" />
+              <label for="alluser" class="text-base"> Todos</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 my-2">
+          <div class="col-span-12 md:col-span-2">
+            <label for="ageinicio" class="f-outputlabel">Agencia</label>
+          </div>
+          <div class="col-span-12 md:col-span-1">
+            <input class="!w-full" type="text" pInputText id="aini" name="aini" [(ngModel)]="mcampos.ageinicio" [disabled]="true" />
+          </div>
+          <div class="col-span-12 md:col-span-5">
+            <p-select class="w-full" appendTo="body" id="ageinicio" name="ageinicio" [options]="lagencias" [(ngModel)]="mcampos.ageinicio" required [disabled]="todasLasSucursales" [filter]="true"
+              filterBy="label"></p-select>
+          </div>
+          <div class="col-span-12 md:col-span-2"></div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 my-2">
+          <div class="col-span-12 md:col-span-2">
+            <label for="fingreso" class="f-outputlabel">Fecha ingreso</label>
+          </div>
+          <div class="col-span-12 md:col-span-2">
+            <p-datepicker id="fingreso" name="fingreso" [(ngModel)]="mcampos.fingreso" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual"
+              [dateFormat]="formatofecha"></p-datepicker>
+          </div>
+          <div class="col-span-1 md:col-span-1"> </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 my-2">
+          <div class="col-span-12 md:col-span-2">
+            <label for="edad" class="f-outputlabel">Edad</label>
+          </div>
+          <div class="col-span-12 md:col-span-2">
+            <input class="!w-full" type="text" pInputText entero name="edad" id="edad" [(ngModel)]="mcampos.edad" maxlength="2">
+          </div>
+          <div class="col-span-1 md:col-span-1"> </div>
+        </div>
+        <div class="grid grid-cols-12 col-span-12 gap-1 my-2">
+          <div class="col-span-12 md:col-span-2">
+            <label for="cargoactual" class="f-outputlabel">Cargo Actual</label>
+          </div>
+          <div class="col-span-12 md:col-span-5">
+            <p-select class="w-full" appendTo="body" id="cargoactual" name="cargoactual" [options]="lcargo" [(ngModel)]="mcampos.cargoactual" [filter]="true" filterBy="label"></p-select>
+          </div>
+          <div class="col-span-12 md:col-span-2"></div>
+        </div>
+        <div class="grid grid-cols-12 col-span-12 gap-1 my-2">
+          <div class="col-span-12 md:col-span-2">
+            <label for="ageinicio" class="f-outputlabel">Género</label>
+          </div>
+          <div class="col-span-12 md:col-span-1">
+            <input class="!w-full" type="text" pInputText id="cgenero" name="cgenero" [(ngModel)]="mcampos.cgenero" [disabled]="true" />
+          </div>
+          <div class="col-span-12 md:col-span-5">
+            <p-select class="w-full" appendTo="body" id="ngenero" name="ngenero" [options]="lgenero" [(ngModel)]="mcampos.cgenero" [filter]="true" filterBy="label"></p-select>
+          </div>
+          <div class="col-span-12 md:col-span-2"></div>
+        </div>
+        <div class="grid grid-cols-12 col-span-12 gap-1 my-2">
+          <div class="col-span-12 md:col-span-2">
+            <label for="fcpersona" class="f-outputlabel ">Empleado</label>
+          </div>
+          <div class="col-span-2 md:col-span-1">
+            <input class="!w-full" name="fcpersona" type="text" pInputText [(ngModel)]="mcampos.cpersona" [readOnly]="true" />
+          </div>
+          <div class="col-span-9 md:col-span-2">
+            <input class="!w-full" type="text" pInputText id="fidenti" name="fidenti" [(ngModel)]="mcampos.identificacion" [readOnly]="true" />
+          </div>
+          <div class="col-span-9 md:col-span-4">
+            <input class="!w-full" type="text" pInputText name="fnpersona" [(ngModel)]="mcampos.npersona" [readOnly]="true" />
+          </div>
+          <div class="col-span-2">
+            <button pButton type="button" name="lovpersonas" (click)="mostrarEmpleado()" icon="pi pi-directions" class="p-button-rounded" autofoco>
+            </button>
+            <button pButton type="button" name="encerausu" (click)="mcampos.cpersona=null;mcampos.identificacion=null; mcampos.npersona=null;" icon="pi pi-replay"></button>
+          </div>
+          <app-lov-personas (eventoCliente)="fijarLovEmpleado($event)"></app-lov-personas>
+        </div>
+        <div class="grid grid-cols-12 col-span-12 gap-1 my-2">
+          <div class="col-span-12 md:col-span-2">
+            <label for="activo" class="f-outputlabel">Contrato activo</label>
+          </div>
+          <div class="col-span-12 md:col-span-2">
+            <p-checkbox size="large" name="activo" [(ngModel)]="contratoactivo" [binary]="true"></p-checkbox>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+
+  <div class="f-datacontent grid grid-cols-12 gap-1">
+    <div class="col-span-12 flex justify-center">
+      <app-jasper #empleado [componente]="componentehijo" [formulario]="formFiltros" metododescargar="reporteEmpleados" clasealineacion="f-center"></app-jasper>
+    </div>
+  </div>
+</div>

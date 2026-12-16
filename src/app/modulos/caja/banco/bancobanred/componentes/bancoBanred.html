@@ -1,0 +1,135 @@
+<div class="f-contenedor-transaccion">
+  <div class="f-acciones-cabecera grid grid-cols-1">
+    <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+  </div>
+  <app-lov-bancos (eventoLov)="fijaLovBanco($event)"></app-lov-bancos>
+  <app-lov-idifi (eventoSelectedLov)="seleccionadoLovIdifi($event)"></app-lov-idifi>
+  <div class="f-datacontent grid grid-cols-12">
+    <div class="col-span-12">
+      <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg" [loading]="ismostrarIdifi">
+        <ng-template pTemplate="caption">
+          <div class="text-lg font-bold">Entidad financiera</div>
+          <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+        </ng-template>
+        <ng-template pTemplate="header">
+          <tr>
+            <th class="!text-left">Código banco</th>
+            <th class="!text-left">Banco</th>
+            <th class="!text-left">Siglas</th>
+            <th class="!text-left">Cod ordenante</th>
+            <th class="!text-left">Cod receptor</th>
+            <th class="!text-left">AbaBin</th>
+            <th class="!text-left">Estado</th>
+            <th width="100" class="!text-left">Acciones</th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-reg>
+          <tr>
+            <td class="!text-left">{{reg.pk.cbanco}}</td>
+            <td class="!text-left">{{reg.mdatos.nbanco}}</td>
+            <td class="!text-left">{{reg.pk.siglas}}</td>
+            <td class="!text-left">{{reg.pk.cordenante}}</td>
+            <td class="!text-left">{{reg.pk.creceptor}}</td>
+            <td class="!text-left">{{reg.pk.ababin}}</td>
+            <td class="!text-left">{{reg.activo==1?'Activo':'Inactivo'}}</td>
+            <td width="100">
+              <div class="f-table-actions">
+                <acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+              </div>
+            </td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="summary">
+          <div class="f-acciones-footer" *ngIf="ins">
+            <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+          </div>
+        </ng-template>
+      </p-table>
+    </div>
+  </div>
+</div>
+
+
+<p-dialog appendTo="body" header="Registro entidad financiera pago directo" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" styleClass="w-[90%] md:w-[40%]">
+  <form #formDialogo="ngForm" autocomplete="off">
+    <div class="f-dialogo">
+      <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+          <div class="col-span-12 md:col-span-4">
+            <label for="codBanco" class="f-outputlabel">Código banco:</label>
+          </div>
+          <div class="col-span-2 md:col-span-2">
+            <input class="!w-full" name="cbanco" type="text" pInputText [(ngModel)]="registro.pk.cbanco" required [readOnly]="editable" />
+          </div>
+          <div class="col-span-9 md:col-span-5">
+            <input class="!w-full" type="text" pInputText name="nbanco" [(ngModel)]="registro.mdatos.nbanco" [disabled]="true" />
+          </div>
+          <div class="col-span-1 md:col-span-1">
+            <button pButton [disabled]="registro.pk.cbanco" type="button" name="lovbanco" (click)="mostrarLovBanco()" icon="pi pi-directions" class="p-button-rounded"></button>
+          </div>
+        </div>
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+          <div class="col-span-12 md:col-span-4">
+            <label for="siglas" class="f-outputlabel">Siglas:</label>
+          </div>
+          <div class="col-span-12 md:col-span-8">
+            <p-inputgroup>
+              <input class="!w-full" type="text" pInputText id="siglas" name="siglas" [(ngModel)]="registro.pk.siglas" maxlength="5" [disabled]="!editable" required />
+            </p-inputgroup>
+          </div>
+          <div class="col-span-12 md:col-span-4">
+            <label for="codOrdenante" class="f-outputlabel">Código ordenante:</label>
+          </div>
+          <div class="col-span-12 md:col-span-8">
+            <p-inputgroup>
+              <input class="!w-full" type="text" pInputText id="codOrdenante" name="codOrdenante" [(ngModel)]="registro.pk.cordenante" maxlength="6" [disabled]="!editable" required />
+            </p-inputgroup>
+          </div>
+          <div class="col-span-12 md:col-span-4">
+            <label for="codReceptor" class="f-outputlabel">Código receptor:</label>
+          </div>
+          <div class="col-span-12 md:col-span-8">
+            <p-inputgroup>
+              <input class="!w-full" type="text" pInputText id="codReceptor" name="codReceptor" [(ngModel)]="registro.pk.creceptor" maxlength="6" [disabled]="!editable" required />
+            </p-inputgroup>
+          </div>
+          <div class="col-span-12 md:col-span-4">
+            <label for="ababin" class="f-outputlabel">AbaBin:</label>
+          </div>
+          <div class="col-span-12 md:col-span-8">
+            <p-inputgroup>
+              <input class="!w-full" type="text" pInputText id="ababin" name="ababin" [(ngModel)]="registro.pk.ababin" maxlength="8" [disabled]="!editable" required />
+            </p-inputgroup>
+          </div>
+        </div>
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+          <div class="col-span-12 md:col-span-4">
+            <label for="codIdthbifis" class="f-outputlabel">IDTHBIFIS:</label>
+          </div>
+          <div class="col-span-2 md:col-span-2">
+            <input class="!w-full" type="text" pInputText name="idthbifis" [(ngModel)]="registro.idthbifis" [disabled]="true" required />
+          </div>
+          <div class="col-span-9 md:col-span-5">
+            <input class="!w-full" name="codIdthbifis" type="text" pInputText [(ngModel)]="registro.mdatos.codIdthbifis" [disabled]="!editable" [readOnly]="editable" />
+          </div>
+          <div class="col-span-1 md:col-span-1">
+            <button pButton type="button" name="lovbanco" (click)="mostrarLovIdthbifis()" icon="pi pi-directions" class="p-button-rounded"></button>
+          </div>
+        </div>
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+          <div class="col-span-12 md:col-span-4">
+            <label for="estado" class="f-outputlabel">Estado:</label>
+          </div>
+          <div class="col-span-12 md:col-span-8">
+            <p-inputgroup>
+              <p-toggleButton [(ngModel)]="registro.activo" name="estado" onLabel="Activo" offLabel="Inactivo" onIcon="pi pi-check" offIcon="pi pi-times"></p-toggleButton>
+            </p-inputgroup>
+          </div>
+        </div>
+      </div>
+      <footer>
+        <acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo"></acciones-dialogo>
+      </footer>
+    </div>
+  </form>
+</p-dialog>

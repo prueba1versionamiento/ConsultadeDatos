@@ -1,0 +1,30 @@
+<div class="f-contenedor-transaccion">
+  <form #formularioUsuario="ngForm">
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+      <acciones-editar [formAcciones]="formularioUsuario" [componentes]="[componentehijo]" class="col-span-12 gap-1 mb-2"></acciones-editar>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+        <div class="col-span-12 md:col-span-4">
+          <label for="nombre" class="f-outputlabel">Nombre Cuenta:</label>
+        </div>
+        <div class="col-span-12 md:col-span-8">
+          <input class="!w-full" type="text" pInputText id="nombre" name="nombre" maxlength="100" [(ngModel)]="registro.nombre" mayusculas autofocus [disabled]="!editable" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+        <div class="col-span-12 md:col-span-4">
+          <p-inputgroup>
+            <p-button icon="pi pi-info-circle" styleClass="p-button-text ml-2" [pTooltip]="'Cuando esta marcado, no se envia el estado de cuenta autom&aacute;tico'" tooltipPosition="right"></p-button>
+            <label for="retieneestadocuenta" class="f-outputlabel">Retiene estado de cuenta:</label>
+          </p-inputgroup>
+        </div>
+        <div class="col-span-12 md:col-span-8">
+          <p-checkbox size="large" [(ngModel)]="registro.retieneestadocuenta" [binary]="true" id="retieneestadocuenta" name="retieneestadocuenta" [disabled]="!editable">
+          </p-checkbox>
+        </div>
+      </div>
+
+    </div>
+  </form>
+</div>

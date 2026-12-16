@@ -1,0 +1,127 @@
+<div class="f-contenedor-transaccion">
+
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-2">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="350px" dataKey="idreg">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Desembolso a cuentas.</div>
+					<acciones-consulta [componente]="componentehijo" [consulta]="false" [anterior]="false" [siguiente]="false"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="100" class="!text-left">Tipo</th>
+						<th width="120" class="!text-right">Monto</th>
+						<th class="!text-left">Operación vista</th>
+						<th class="!text-left">Cuenta contable</th>
+						<th width="100" class="!text-left">Acciones</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td width="100" class="!text-left">{{reg.tipo}}</td>
+						<td width="120" class="!text-right">{{reg.valor | number:'1.2-2'}}</td>
+						<td class="!text-left">{{reg.coperacionvista}}</td>
+						<td class="!text-left">{{reg.ccuenta}}</td>
+						<td width="100">
+							<div class="f-table-actions">
+								<acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary">
+					<div class="f-acciones-footer" *ngIf="ins">
+						<button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+					</div>
+				</ng-template>
+			</p-table>
+
+		</div>
+	</div>
+</div>
+
+
+<p-dialog appendTo="body" header="Crédito a cuentas Vista o Contable" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center">
+	<form #formDialogo="ngForm" autocomplete="off">
+		<div class="f-dialogo" style="max-width: 600px">
+			<div class="f-datacontent grid grid-cols-12 gap-1 mb-2">
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="rtipo" class="f-outputlabel required">Tipo de cuenta:</label>
+					</div>
+					<div class="flex col-span-12 md:col-span-8 gap-4">
+						<div class="flex items-center">
+							<p-radiobutton size="large" name="rtipo" value="V" [(ngModel)]="registro.tipo"></p-radiobutton>
+							<label for="rtipo" class="ml-2">Operación vista</label>
+						</div>
+
+						<div class="flex items-center">
+							<p-radiobutton size="large" name="rtipo" value="C" [(ngModel)]="registro.tipo"></p-radiobutton>
+							<label for="rtipo" class="ml-2">Cuenta contable</label>
+						</div>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="valor" class="f-outputlabel required">Monto:</label>
+					</div>
+					<div class="col-span-12 md:col-span-3">
+						<p-inputgroup>
+							<p-inputgroup-addon>
+								<i class="pi pi-dollar"></i>
+							</p-inputgroup-addon>
+							<input class="!w-full" type="text" pInputText id="valor" name="valor" [(ngModel)]="registro.valor" required numero maxlength="12" [disabled]="!editable" />
+						</p-inputgroup>
+					</div>
+				</div>
+
+				<div class="col-span-12">
+					<div *ngIf="registro.tipo == 'V' ">
+						<p-fieldset legend="Cuenta Vista">
+							<div class="grid grid-cols-12 gap-1 mb-2">
+								<div class="col-span-12 sm:col-span-2">
+									<label for="nombre" class="f-outputlabel required">Operacion:</label>
+								</div>
+								<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 sm:col-span-10">
+									<div class="col-span-12 sm:col-span-6">
+										<input class="!w-full" type="text" pInputText id="operacion" required name="operacion" [(ngModel)]="registro.coperacionvista" [readOnly]="true" />
+									</div>
+									<div class="col-span-12 sm:col-span-1">
+										<button pButton type="button" id="lovoperacion" name="lovoperacion" (click)="mostrarLovOperacionVista()" icon="pi pi-directions"
+											class="p-button-rounded"></button>
+										<app-lov-operacion-vista (eventoOperVista)="fijarLovOperacionVistaSelec($event)"></app-lov-operacion-vista>
+									</div>
+								</div>
+							</div>
+						</p-fieldset>
+					</div>
+					<div *ngIf="registro.tipo == 'C' ">
+						<p-fieldset legend="Cuenta Contable">
+							<div class="grid grid-cols-12 gap-1 mb-2">
+								<div class="col-span-12 md:col-span-2">
+									<label for="nombre" class="f-outputlabel required">Cuenta:</label>
+								</div>
+								<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-10">
+									<div class="col-span-12 md:col-span-6">
+										<input class="!w-full" type="text" pInputText id="cuenta" required name="cuenta" [(ngModel)]="registro.ccuenta" [readOnly]="true" />
+									</div>
+									<div class="col-span-12 md:col-span-1">
+										<button pButton type="button" id="lovocuenta" name="lovocuenta" (click)="mostrarLovCuentaContable()" icon="pi pi-directions" class="p-button-rounded"></button>
+										<app-lov-cuentas-contables (eventoCuentaContable)="fijarLovCuentaContableSelec($event)"></app-lov-cuentas-contables>
+									</div>
+								</div>
+							</div>
+						</p-fieldset>
+					</div>
+
+				</div>
+
+			</div>
+			<footer>
+				<acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo"></acciones-dialogo>
+			</footer>
+		</div>
+	</form>
+</p-dialog>

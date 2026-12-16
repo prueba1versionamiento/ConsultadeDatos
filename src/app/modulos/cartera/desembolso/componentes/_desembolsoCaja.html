@@ -1,0 +1,106 @@
+<div class="f-contenedor-transaccion">
+
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-2">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="350px" dataKey="idreg">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Desembolso en caja.</div>
+					<acciones-consulta [componente]="componentehijo" [consulta]="false" [anterior]="false" [siguiente]="false"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="100" class="!text-left">Tipo</th>
+						<th width="120" class="!text-right">Monto</th>
+						<th class="!text-left">Identificación</th>
+						<th class="!text-left">Beneficiario</th>
+						<th width="100" class="!text-left">Acciones</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td width="100" class="!text-left">{{reg.tipo}}</td>
+						<td width="120" class="!text-right">{{reg.valor | number:'1.2-2'}}</td>
+						<td class="!text-left">{{reg.identificacion}}</td>
+						<td class="!text-left">{{reg.beneficiario}}</td>
+						<td width="100">
+							<div class="f-table-actions">
+								<acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary">
+					<div class="f-acciones-footer" *ngIf="ins">
+						<button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+					</div>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>
+
+
+<p-dialog appendTo="body" header="Crédito a caja o cheques" [(visible)]="mostrarDialogoGenerico" [modal]="true" showEffect="fade" position="center">
+	<form #formDialogo="ngForm" autocomplete="off">
+		<div class="f-dialogo" style="max-width: 850px">
+			<div class="f-datacontent grid grid-cols-12 gap-1 mb-2">
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="rtipo" class="f-outputlabel required">Tipo de cuenta:</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<p-radiobutton size="large" name="rtipo" value="E" label="Efectivo" [(ngModel)]="registro.tipo"></p-radiobutton>
+						<p-radiobutton size="large" name="rtipo" value="C" label="Cheque" [(ngModel)]="registro.tipo"></p-radiobutton>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="valcaja" class="f-outputlabel required">Monto:</label>
+					</div>
+					<div class="col-span-12 md:col-span-3">
+						<p-inputgroup>
+							<p-inputgroup-addon>
+								<i class="pi pi-dollar"></i>
+							</p-inputgroup-addon>
+							<input class="!w-full" type="text" pInputText id="valcaja" name="valcaja" [(ngModel)]="registro.valor" autofoco required numero maxlength="12" [disabled]="!editable" />
+						</p-inputgroup>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div *ngIf="registro.tipo == 'C' ">
+						<p-fieldset legend="Beneficiario">
+							<div class="col-span-12 md:col-span-1">
+								<label for="nombre" class="f-outputlabel required">Persona:</label>
+							</div>
+							<div class="col-span-12 md:col-span-10 md:col-start-2">
+								<div class="col-span-12 md:col-span-2">
+									<input class="!w-full" type="text" pInputText id="cpersona" required name="cpersona" [(ngModel)]="registro.cpersona" [readOnly]="true" />
+								</div>
+								<div class="col-span-12 md:col-span-3">
+									<input class="!w-full" type="text" pInputText id="identifica" name="identifica" [(ngModel)]="registro.identificacion" [readOnly]="true" />
+								</div>
+								<div class="col-span-12 md:col-span-6">
+									<input class="!w-full" type="text" pInputText id="nbenefi" name="nbenefi" [(ngModel)]="registro.beneficiario" [readOnly]="true" />
+								</div>
+								<div class="col-span-12 md:col-span-1">
+									<button pButton type="button" id="lovoperacion" name="lovoperacion" (click)="mostrarLovPersona()" icon="pi pi-directions" class="p-button-rounded"></button>
+									<app-lov-personas (eventoCliente)="fijarLovPersonaSelec($event)"></app-lov-personas>
+								</div>
+
+							</div>
+						</p-fieldset>
+					</div>
+
+
+				</div>
+
+			</div>
+			<footer>
+				<acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo"></acciones-dialogo>
+			</footer>
+		</div>
+	</form>
+</p-dialog>

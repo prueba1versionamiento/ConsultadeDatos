@@ -1,0 +1,97 @@
+<div class="grid grid-cols-12">
+    <div class="col-span-12 mb-1">
+        <acciones-consulta [componente]="componentehijo" [consulta]="false" [anterior]="false" [siguiente]="false" *ngIf="habilitaringresodetalle">
+            <button type="button" class="w-full" pButton icon="pi pi-plus" (click)="mostrarLovProducto($event)" class="f-btn mr-1 p-button-rounded" label="Agregar inventario"
+                [disabled]="!habilitaringresodetalle || estaVacio(ingresoordencompra.orden.registro.cpersonaproveedor) || !ingresoordencompra.orden.formvalidado || ingresoordencompra.orden.editable || !editable">
+            </button>
+
+            <button type="button" class="w-full" pButton icon="pi pi-plus" (click)="mostrarLovProductoActivos($event)" class="f-btn p-button-rounded" label="Agregar act. fijo"
+                [disabled]="!habilitaringresodetalle ||estaVacio(ingresoordencompra.orden.registro.cpersonaproveedor) || !ingresoordencompra.orden.formvalidado || ingresoordencompra.orden.editable || !editable">
+            </button>
+        </acciones-consulta>
+    </div>
+
+    <div class="col-span-12">
+        <p-table [value]="lregistros" [scrollable]="true" scrollHeight="400px">
+            <ng-template pTemplate="header">
+                <tr>
+                    <th width="70" class="!text-left">Módulo</th>
+                    <th width="60" class="!text-left">Tipo</th>
+                    <th width="130" class="!text-left">Producto</th>
+                    <th width="40" class="!text-right">Precio unitario</th>
+                    <th width="40" class="!text-right">Cantidad</th>
+                    <th width="35" class="!text-right">Subtotal</th>
+                    <th width="30" class="!text-right">Descuento</th>
+                    <th width="40" class="!text-right">Total</th>
+                    <th width="130" class="!text-left">Impuestos</th>
+                    <th width="40" class="!text-center" *ngIf="habilitaringresodetalle || !editable"> Acciones</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-reg>
+                <tr>
+                    <td width="70" class="!text-left">{{reg.mdatos.nmodulo}}</td>
+                    <td width="60" class="!text-left">{{reg.mdatos.ntipo}}</td>
+                    <td width="130" class="text-left text-capitalize">
+                        <span pTooltip="{{reg.mdatos.ncategoria}}" style="max-width: 110px;">{{reg.mdatos.nombre}}</span>
+                    </td>
+                    <td width="40" class="!text-right" pEditableColumn>
+                        <p-cellEditor>
+                            <ng-template pTemplate="input">
+                                <input class="!w-full" type="text" pInputText [(ngModel)]="reg.preciounitario" required numero maxlength="15" [options]="{precision : 2}" onfocus="select()"
+                                    (ngModelChange)="calcularTotalItem(reg)" [disabled]="!habilitaringresodetalle || !editable" />
+                            </ng-template>
+                            <ng-template pTemplate="output">
+                                {{reg.preciounitario | number:'1.2-2'}}
+                            </ng-template>
+                        </p-cellEditor>
+                    </td>
+                    <td width="40" class="!text-right" pEditableColumn>
+                        <p-cellEditor>
+                            <ng-template pTemplate="input">
+                                <input class="!w-full" type="text" pInputText [(ngModel)]="reg.cantidad" required entero maxlength="15" [options]="{precision : 2}" [min]="cantidadminima"
+                                    onfocus="select()" (ngModelChange)="calcularTotalItem(reg)" [disabled]="!habilitaringresodetalle || !editable" />
+                            </ng-template>
+                            <ng-template pTemplate="output">
+                                {{reg.cantidad}}
+                            </ng-template>
+                        </p-cellEditor>
+                    </td>
+                    <td width="35" class="!text-right">{{reg.subtotal | number:'1.2-2'}}</td>
+                    <td width="30" class="!text-right" pEditableColumn>
+                        <p-cellEditor>
+                            <ng-template pTemplate="input">
+                                <input class="!w-full" type="text" pInputText [(ngModel)]="reg.descuento" required numero maxlength="10" [max]="reg.subtotal-0.01" onfocus="select()"
+                                    (ngModelChange)="calcularTotalItem(reg)" [disabled]="!habilitaringresodetalle || !editable" />
+                            </ng-template>
+                            <ng-template pTemplate="output">
+                                {{reg.descuento | number:'1.2-2'}}
+                            </ng-template>
+                        </p-cellEditor>
+                    </td>
+                    <td width="40" class="!text-right">{{reg.total | number:'1.2-2'}}</td>
+                    <td width="130" class="!text-left">
+                        <app-listamultiple [litems]="impuestos.obtenerImpuestosPorDetalle(reg.pk.cdetalle)" netiqueta='mdatos.nombre' [permisoporitem]="true"
+                            [mostrarCrear]="!estaVacio(reg.ctipoproducto) && habilitaringresodetalle  && ins" [mostrarEditar]="habilitaringresodetalle && editable"
+                            [mostrarEliminar]="habilitaringresodetalle && del" campoeditar="permiteeditar" campoeliminar="permiteeliminar" (eventoCrear)="mostrarLovImpuesto(reg)"
+                            (eventoEditar)="editarImpuesto($event)" (eventoEliminar)="eliminarImpuesto($event)">
+                        </app-listamultiple>
+                    </td>
+                    <td width="40" class="!text-center" *ngIf="habilitaringresodetalle">
+                        <div class="f-table-actions">
+                            <acciones-reg [componente]="componentehijo" [reg]="reg" [mostrarEditar]="false" [mostrarVisualizar]="false"></acciones-reg>
+                        </div>
+                    </td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="footer">
+            </ng-template>
+        </p-table>
+    </div>
+</div>
+
+<app-lov-productoacf (eventoLov)="fijarLovProductoActivoSelec($event)"></app-lov-productoacf>
+<app-lov-productos #lovProductos (eventoLov)=fijarLovProductoSelec($event)></app-lov-productos>
+<app-lov-impuestos (eventoLov)=fijarLovImpuestoSelec($event)></app-lov-impuestos>
+
+<app-orden-detalle-impuesto [ingresoordencompra]="ingresoordencompra"></app-orden-detalle-impuesto>
+<app-impuesto-consolidado [ingresoordencompra]="ingresoordencompra"></app-impuesto-consolidado>

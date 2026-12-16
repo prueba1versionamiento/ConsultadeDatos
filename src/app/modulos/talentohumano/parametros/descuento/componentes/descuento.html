@@ -1,0 +1,137 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Descuento</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th class="!text-left" width="100">Código</th>
+						<th class="!text-left">Nombre</th>
+						<th class="!text-left">Saldo</th>
+						<th class="!text-right" width="120">Porcentaje</th>
+						<th class="!text-right" width="100">Valor fijo</th>
+						<th class="!text-center" width="60">Activo</th>
+						<th class="!text-center" width="100">Acciones</th>
+					</tr>
+					<tr class="f-filtros-tbl">
+						<th class="!text-right" width="100">
+							<p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="fcmodulo" placeholder="Filtro" [(ngModel)]="mfiltros.pk"
+									mayusculas maxlength="2" autofoco (keyup.enter)="consultar()" /></p-floatlabel>
+						</th>
+						<th class="!text-left">
+							<p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="fnombre" placeholder="Filtro" [(ngModel)]="mfiltros.nombre"
+									mayusculas maxlength="60" (keyup.enter)="consultar()" /></p-floatlabel>
+						</th>
+						<th></th>
+						<th width="120"></th>
+						<th width="100"></th>
+						<th width="60"></th>
+						<th width="100"></th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td class="!text-left" width="100">{{reg.pk}}</td>
+						<td class="!text-left">{{reg.nombre}}</td>
+						<td class="!text-left">{{reg.mdatos.nsaldo}}</td>
+						<td class="!text-right" width="120">{{reg.porcentaje}}</td>
+						<td class="!text-right" width="100">{{reg.valorfijo}}</td>
+						<td width="60">
+							<div class="flex justify-center">
+								<p-checkbox size="large" [ngModel]="reg.activo" [binary]="true" [disabled]="true"></p-checkbox>
+							</div>
+						</td>
+						<td class="!text-center" width="100">
+							<div class="f-table-actions">
+								<acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary">
+					<div class="f-acciones-footer" *ngIf="ins">
+						<button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+					</div>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>
+
+
+
+<p-dialog appendTo="body" header="Descuento" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" styleClass="w-[90%] md:w-[40%]" [contentStyle]="{'overflow':'visible'}">
+	<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+		<app-alert-dialog></app-alert-dialog>
+	</div>
+	<form #formDialogo="ngForm" autocomplete="off">
+		<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-4">
+					<label for="csaldo" class="f-outputlabel required">Saldo:</label>
+				</div>
+				<div class="col-span-12 md:col-span-3">
+					<p-select class="w-full" appendTo="body" name="csaldo" [options]="lmonsaldo" [(ngModel)]="registro.pk" [disabled]="true" required [filter]="true" filterBy="label"
+						[disabled]="!editable || !registro.esnuevo">
+					</p-select>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-4">
+					<label for="nombre" class="f-outputlabel required">Nombre:</label>
+				</div>
+				<div class="col-span-12 md:col-span-7">
+					<input class="!w-full" type="text" pInputText name="nombre" [(ngModel)]="registro.nombre" required mayusculas maxlength="80" [disabled]="!editable" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-4">
+					<label for="descrip" class="f-outputlabel required">Descripción:</label>
+				</div>
+				<div class="col-span-12 md:col-span-7">
+					<textarea name="descrip" variant="filled" class="!w-full" pTextarea [rows]="5" [cols]="30" [(ngModel)]="registro.descipcion" maxlength="200" mayusculas
+						[disabled]="!editable"></textarea>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-4">
+					<label for="porcentaje" class="f-outputlabel required">Porcentaje:</label>
+				</div>
+				<div class="col-span-12 md:col-span-3">
+					<input class="!w-full" type="text" pInputText name="porcentaje" [(ngModel)]="registro.porcentaje" required numero maxlength="12" [disabled]="!editable" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-4">
+					<label for="valorfijo" class="f-outputlabel required">Valor fijo:</label>
+				</div>
+				<div class="col-span-12 md:col-span-3">
+					<input class="!w-full" type="text" pInputText name="valorfijo" [(ngModel)]="registro.valorfijo" required numero maxlength="22" [disabled]="!editable" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-4">
+					<label for="activo" class="f-outputlabel">Activo:</label>
+				</div>
+				<div class="col-span-12 md:col-span-3">
+					<p-checkbox size="large" name="activo" [(ngModel)]="registro.activo" [binary]="true" [disabled]="!editable"></p-checkbox>
+				</div>
+			</div>
+		</div>
+		<footer>
+			<acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo"></acciones-dialogo>
+		</footer>
+	</form>
+</p-dialog>

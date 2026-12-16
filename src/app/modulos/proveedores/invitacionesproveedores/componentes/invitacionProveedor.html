@@ -1,0 +1,116 @@
+<div class="f-contenedor-transaccion">
+    <div class="col-span-12 mb-1">
+        @for(item of msgserror; track item.id){
+        <p-message [severity]="item.severity" [text]="item.summary" closable class="mb-2"></p-message>
+        }
+    </div>
+    <div class="col-span-12 mb-1">
+        <app-alert-dialog></app-alert-dialog>
+    </div>
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false">
+            <span class="flex justify-end">
+                <button pButton type="button" name="grabar" label="Notificar" class="mr-2 p-button-grabar" icon="fa fa-envelope" (click)="notificar()"> </button>
+            </span>
+        </acciones-cabecera>
+    </div>
+
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+        <div class="grid grid-cols-12 col-span-12 gap-1">
+            <div class="col-span-12 md:col-span-2">
+                <label for="pk_cpersona" class="f-outputlabel required">Proveedor</label>
+            </div>
+            <div class="col-span-2 md:col-span-1">
+                <input class="!w-full" name="pk_cpersona" type="text" pInputText [(ngModel)]="mfiltrosigual.pk_cpersona" [readOnly]="true" />
+            </div>
+            <div class="col-span-9 md:col-span-4">
+                <input class="!w-full" type="text" pInputText name="npersona" [(ngModel)]="mcampos.npersona" [readOnly]="true" />
+            </div>
+            <div class="col-span-1 md:col-span-3">
+                <button pButton type="button" name="lovpersonas" (click)="mostrarLovProveedores()" icon="pi pi-directions" class="p-button-rounded" autofoco>
+                </button>
+            </div>
+            <app-lov-proveedores (eventoLov)="fijarLovProveedores($event)"></app-lov-proveedores>
+        </div>
+        <div class="grid grid-cols-12 col-span-12 gap-1">
+            <div class="col-span-12 md:col-span-2">
+                <label for="grupo" class="f-outputlabel">Actividad Económica</label>
+            </div>
+            <div class="col-span-1 md:col-span-1">
+                <input class="!w-full" id="actividad" name="actividad" type="text" pInputText [(ngModel)]="mcampos.cactividadnivelseis" readonly />
+            </div>
+            <div class="col-span-12 md:col-span-4">
+                <input class="!w-full" type="text" pInputText id="nactividad" name="nactividad" [(ngModel)]="mcampos.nactividadnivelseis" readonly />
+            </div>
+            <div class="col-span-1">
+                <button pButton type="button" id="acteconnivelseis" name="acteconnivelseis" (click)="mostrarLovActividadNivelSeis()" icon="pi pi-directions" class="p-button-rounded f-float-right">
+                </button>
+            </div>
+            <app-lov-act-economica #lovActividadEconomica (eventoCliente)="fijarLovActividadNivelSeis($event)"></app-lov-act-economica>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div class="col-span-12">
+                <div class="title_separator f-margin-0">
+                    <i class="material-icons">info</i>
+                    <span>Datos Correo Electrónico</span>
+                </div>
+                <hr />
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-2">
+                    <label for="asunto" class="f-outputlabel required">Asunto</label>
+                </div>
+                <div class="col-span-12 md:col-span-5">
+                    <input class="!w-full" name="asunto" type="text" pInputText [(ngModel)]="mcampos.asunto" (input)="removerAcentoAsunto($event)" [value]="textasunto" mayusculas />
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-2">
+                    <label for="mensajeemail" class="f-outputlabel required">Mensaje a Enviar por Correo Electrónico</label>
+                </div>
+                <div class="col-span-12 md:col-span-5">
+                    <textarea variant="filled" class="!w-full" pTextarea name="mensajeemail" [(ngModel)]="mcampos.mensajeemail" rows="5" (input)="removerAcentoMensaje($event)"
+                        [value]="textmensaje"></textarea>
+                </div>
+            </div>
+        </div>
+    </form>
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="col-span-12">
+            <p-table [value]="lregistros" [scrollable]="true" scrollHeight="550px" dataKey="idreg" [(selection)]="selectedItems">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Listado de Proveedores Calificados</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="false" [siguiente]="false"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th class="!text-left" width="10">Identificación</th>
+                        <th class="!text-left" width="100">Nombre</th>
+                        <th class="!text-left" width="130">Actividad Económica</th>
+                        <th class="!text-left" width="40">Calificación</th>
+                        <th class="!text-center" width="20">
+                            <div class="flex flex-row items-center justify-center">
+                                Enviar Notificación Todos? <p-tableHeaderCheckbox class="ml-2"></p-tableHeaderCheckbox>
+                            </div>
+                        </th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td class="!text-left" width="10">{{reg.mdatos.identificacion}}</td>
+                        <td class="!text-left" width="100">{{reg.mdatos.tipoidentificacion === 'C' ? reg.mdatos.nombrenatural : reg.mdatos.nombrecomercialjuridico === null ? reg.mdatos.nombrenatural :
+                            reg.mdatos.nombrecomercialjuridico}}</td>
+                        <td class="!text-left" width="130">{{reg.actividadeconomica}}</td>
+                        <td class="!text-left" width="40">{{reg.decisioncalificacioncdetalle === 'APR' ? 'APROBADO' : 'RECHAZADO'}}</td>
+                        <td>
+                            <div class="flex flex-row items-center justify-center">
+                                <p-tableCheckbox [value]="reg"></p-tableCheckbox>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>

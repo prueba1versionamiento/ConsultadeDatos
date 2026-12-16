@@ -1,0 +1,104 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+    </div>
+</div>
+
+<div class="f-datacontent col-span-12">
+    <p-table #dt1 [value]="listaArchivoNoContabilidad" [scrollable]="true" scrollHeight="350px">
+        <ng-template pTemplate="caption">
+            <div class="text-lg font-bold">
+                Lista Archivos generar Contabilidad Interna
+            </div>
+            <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+        </ng-template>
+        <ng-template pTemplate="header">
+            <tr>
+                <th>#</th>
+                <th width="40" class="p-text-left">Nombre Archivo</th>
+                <th width="200" class="p-text-left">Fecha Carga</th>
+                <th width="70" class="p-text-left">Observacion</th>
+                <th width="30" class="p-text-left"># Registros Cargadoss</th>
+                <th width="80" class="p-text-left">Acciones</th>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-reg>
+            <tr>
+                <td width="40" class="p-text-left">
+                    <p-checkbox size="large" name="group2" value="reg" [value]="reg" [(ngModel)]="selectedReg" [inputId]="reg.nombre_archivo" (onChange)="onChangeSelected($event)"></p-checkbox>
+                </td>
+                <td width="40" class="p-text-left">{{reg.nombre_archivo}}</td>
+                <td width="200" class="p-text-left">
+                    {{ fechaISO8601ToStringFull(reg.fecha_creacion) }}
+                </td>
+                <td width="70" class="p-text-left">{{reg.observacion}}</td>
+                <td width="30" class="p-text-left">
+                    {{reg.registros_cargados}}
+                </td>
+                <td width="80">
+                    <div class="f-table-actions">
+                        <div class="f-btn-line">
+                            <!-- <button
+                                type="button"
+                                pButton
+                                icon="pi pi-send"
+                                (click)="contabilizarInterna(reg)"
+                                class="p-button-primary p-button-rounded"
+                                title="Contabilizar Interna"
+                            ></button> -->
+                        </div>
+                    </div>
+                </td>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="summary">
+            <div class="f-acciones-footer" *ngIf="ins">
+                <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="contabilizarInterna()" label="Contabilizar" class="f-btn f-float-left p-button-warn"
+                    title="Contabilizar Interna"></button>
+            </div>
+        </ng-template>
+    </p-table>
+</div>
+
+<!--DETALLE DE LA CONTABILIDAD-->
+<p-dialog appendTo="body" header=" Contabilidad Detalle" [(visible)]="mostrarDialogoGenerico" [style]="{width: '800px'}" [draggable]="false" position="top">
+    <p-table #dt1 [value]="listaContabilidadDiariaDetalle" [scrollable]="true" scrollHeight="350px">
+        <ng-template pTemplate="caption">
+            <div class="text-lg font-bold">Movimientos contables</div>
+        </ng-template>
+        <ng-template pTemplate="header">
+            <tr>
+                <th width="40" class="p-text-left">Transacción</th>
+                <th width="40" class="p-text-left">Descripción</th>
+                <th width="200" class="p-text-left">Cuenta Crédito</th>
+                <th width="70" class="p-text-left">Cuenta Débito</th>
+                <th width="30" class="p-text-left">Débito</th>
+                <th width="80" class="p-text-left">Monto</th>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-reg>
+            <tr>
+                <td width="40" class="p-text-left">{{reg.transaccion}}</td>
+                <td width="200" class="p-text-left">{{reg.descripcion }}</td>
+                <td width="70" class="p-text-left">{{reg.cuentacredito}}</td>
+                <td width="30" class="p-text-left">{{reg.cuentadebito}}</td>
+                <td width="30" class="p-text-left">
+                    <p-checkbox size="large" [(ngModel)]="reg.debito" [binary]="true" disabled></p-checkbox>
+                </td>
+                <td width="30" class="p-text-left">{{reg.monto}}</td>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="summary">
+            <div class="f-table-actions" *ngIf="registroSeleccionado.IDESTADO != 2">
+                <div *ngIf="registroSeleccionado.IDESTADO == 1" class="f-btn-line">
+                    <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="contabilizar(registroSeleccionado)" label="Contabilizar Zima" class="f-btn f-float-left"
+                        title="Contabilizar"></button>
+                </div>
+                <div *ngIf="registroSeleccionado.IDESTADO == 3" class="f-btn-line">
+                    <button type="button" class="w-full" pButton icon="pi pi-undo" (click)="reprocesar(registroSeleccionado)" label="Reprocesar Zima" class="f-btn f-float-left p-button-danger"
+                        title="Reprocesar"></button>
+                </div>
+            </div>
+        </ng-template>
+    </p-table>
+</p-dialog>

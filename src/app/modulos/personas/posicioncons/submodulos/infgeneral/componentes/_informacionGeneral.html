@@ -1,0 +1,296 @@
+<div class="f-contenedor-transaccion">
+	<form #formularioUsuario="ngForm" autocomplete="off">
+		<div class="f-datacontent grid grid-cols-12 gap-1">
+
+			<div class="col-span-12">
+				<acciones-editar [formAcciones]="formularioUsuario" [componentes]="[componentehijo,natural.componentehijo,detalle.componentehijo]"></acciones-editar>
+			</div>
+
+			<div class="col-span-12">
+				<div class="title_separator">
+					<i class="material-icons">adjust</i>
+					<span>Datos de la persona</span>
+				</div>
+				<hr />
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="apellidopaterno" class="f-outputlabel required">Apellido paterno</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<input class="!w-full" type="text" pInputText id="apellidopaterno" name="apellidopaterno" [(ngModel)]="natural.registro.apellidopaterno" maxlength="20" required mayusculas
+							readonly autofoco />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="nombre" class="f-outputlabel">Apellido materno</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<input class="!w-full" type="text" pInputText id="apellidomaterno" name="apellidomaterno" [(ngModel)]="natural.registro.apellidomaterno" maxlength="20" mayusculas readonly />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="primernombre" class="f-outputlabel required">Primer nombre</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<input class="!w-full" type="text" pInputText id="primernombre" name="primernombre" [(ngModel)]="natural.registro.primernombre" maxlength="20" required mayusculas readonly />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="segundonombre" class="f-outputlabel">Segundo nombre</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<input class="!w-full" type="text" pInputText id="segundonombre" name="segundonombre" [(ngModel)]="natural.registro.segundonombre" maxlength="20" mayusculas readonly />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="tipoidentificacdetalle" class="f-outputlabel required">Tipo de identificación</label>
+					</div>
+					<div class="col-span-12 md:col-span-6">
+						<p-select class="w-full" appendTo="body" id="tipoidentificacdetalle" name="tipoidentificacdetalle" [options]="detalle.componentehijo.ltipoidentificacion"
+							[(ngModel)]="detalle.registro.tipoidentificacdetalle" required [disabled]="!editable" [filter]="true" filterBy="label"></p-select>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="identificacion" class="f-outputlabel required">Identificación</label>
+					</div>
+					<div class="col-span-12 md:col-span-6">
+						<input class="!w-full" type="text" pInputText id="identificacion" name="identificacion" [(ngModel)]="detalle.registro.identificacion" maxlength="10" required entero readonly />
+					</div>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-6">
+					<div class="col-span-12 text-left" *ngIf="fotofirma.marchivosngstr['carchivofoto'] != undefined">
+						<img id="archivofoto" name="archivofoto" [src]="fotofirma.marchivosngstr['carchivofoto']" class="img-thumbnail" alt="Foto perfil" height="150" width="200" />
+					</div>
+				</div>
+
+				<div class="col-span-6" *ngIf="fotofirma.marchivosngstr['carchivofirma'] != undefined">
+					<div class="col-span-12 text-right">
+						<img id="archivofirma" name="archivofirma" [src]="fotofirma.marchivosngstr['carchivofirma']" class="img-thumbnail" alt="Foto firma" height="150" width="200" />
+					</div>
+				</div>
+			</div>
+
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-4">
+					<label for="genero" class="f-outputlabel required">Género</label>
+				</div>
+				<div class="col-span-12 md:col-span-6">
+					<p-select class="w-full" appendTo="body" id="genero" name="genero" [options]="natural.componentehijo.lgenero" [(ngModel)]="natural.registro.genero" required [disabled]="!editable"
+						[filter]="true" filterBy="label"></p-select>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-4">
+					<label for="estadocivilcdetalle" class="f-outputlabel required">Estado civil</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<p-select class="w-full" appendTo="body" id="estadocivilcdetalle" name="estadocivilcdetalle" [options]="natural.componentehijo.lestadocivil"
+						[(ngModel)]="natural.registro.estadocivilcdetalle" required [disabled]="!editable" [filter]="true" filterBy="label"></p-select>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-4">
+					<label for="estadocivilcdetalle" class="f-outputlabel">Nivel estudios</label>
+				</div>
+				<div class="col-span-12 md:col-span-6">
+					<p-select class="w-full" appendTo="body" id="nivelestudioscdetalle" name="nivelestudioscdetalle" [options]="natural.componentehijo.lnivelestudios"
+						[(ngModel)]="natural.registro.nivelestudioscdetalle" [disabled]="!editable" [filter]="true" filterBy="label"></p-select>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-4">
+					<label for="fnacimiento" class="f-outputlabel">F.Nacimiento</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<p-datepicker id="fnacimiento" name="fnacimiento" [(ngModel)]="natural.registro.fnacimiento" [dateFormat]="formatofecha" [readonlyInput]="true" [showOnFocus]="false"
+						showButtonBar="true"></p-datepicker>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-4">
+					<label for="email" class="f-outputlabel">Email</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<input class="!w-full" type="text" pInputText id="email" name="email" [(ngModel)]="detalle.registro.email" maxlength="120" readonly />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-4">
+					<label for="celular" class="f-outputlabel">Celular</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<input class="!w-full" type="text" pInputText id="celular" name="celular" [(ngModel)]="detalle.registro.celular" maxlength="20" entero readonly />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-4">
+					<label for="cnacionalidad" class="f-outputlabel required">Nacionalidad</label>
+				</div>
+				<div class="col-span-2 md:col-span-2">
+					<input class="!w-full" id="cnacionalidad" name="cnacionalidad" type="text" pInputText [(ngModel)]="natural.registro.cnacionalidad" required readonly />
+				</div>
+				<div class="col-span-9 md:col-span-6">
+					<input class="!w-full" type="text" pInputText id="nnacionalidad" name="nnacionalidad" [(ngModel)]="natural.registro.mdatos.nnacionalidad" readonly />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-4">
+					<label for="cpersonaejecutivo" class="f-outputlabel">Ejecutivo asignado</label>
+				</div>
+				<div class="col-span-2 md:col-span-2">
+					<input class="!w-full" id="cpersonaejecutivo" name="cpersonaejecutivo" type="text" pInputText [(ngModel)]="detalle.registro.cpersonaejecutivo" readonly />
+				</div>
+				<div class="col-span-9 md:col-span-6">
+					<input class="!w-full" type="text" pInputText id="nejecutivo" name="nejecutivo" [(ngModel)]="detalle.registro.mdatos.nejecutivo" readonly />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-4">
+					<label for="esbenefbono" class="f-outputlabel">Es beneficiario del bono?</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<p-checkbox size="large" id="esbenefbono" name="esbenefbono" [(ngModel)]="detalle.registro.esbeneficiariobono" [binary]="true" [disabled]="!editable"></p-checkbox>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-4">
+					<label for="etnia" class="f-outputlabel">Etnia</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<p-select class="w-full" appendTo="body" id="etnia" name="etnia" [options]="natural.componentehijo.letnia" [(ngModel)]="natural.registro.etniacdetalle" [disabled]="!editable"
+						[filter]="true" filterBy="label"></p-select>
+				</div>
+			</div>
+
+
+			<div class="col-span-12">
+				<div class="title_separator">
+					<i class="material-icons">adjust</i>
+					<span>Datos de registro</span>
+				</div>
+				<hr />
+			</div>
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-4">
+					<label for="fingreso" class="f-outputlabel">F.Ingreso</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					{{detalle.registro.fingreso| date:'yyyy-MM-dd HH:mm:ss'}}
+				</div>
+			</div>
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-4">
+					<label for="cusuarioing" class="f-outputlabel">Usuario ingr.</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<input class="!w-full" type="text" pInputText id="cusuarioing" name="cusuarioing" [(ngModel)]="detalle.registro.cusuarioing" readonly />
+				</div>
+			</div>
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-4">
+					<label for="csucursaling" class="f-outputlabel">Sucursal</label>
+				</div>
+				<div class="col-span-12 md:col-span-3">
+					<input class="!w-full" type="text" pInputText id="csucursaling" name="csucursaling" [(ngModel)]="detalle.registro.csucursaling" readonly />
+				</div>
+				<div class="col-span-12 md:col-span-5">
+					<input class="!w-full" type="text" pInputText id="nsucursal" name="nsucursal" [(ngModel)]="detalle.registro.mdatos.nsucursal" readonly />
+				</div>
+			</div>
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-4">
+					<label for="cagenciaing" class="f-outputlabel">Agencia</label>
+				</div>
+				<div class="col-span-12 md:col-span-3">
+					<input class="!w-full" type="text" pInputText id="cagenciaing" name="cagenciaing" [(ngModel)]="detalle.registro.csucursaling" readonly />
+				</div>
+				<div class="col-span-12 md:col-span-5">
+					<input class="!w-full" type="text" pInputText id="nagencia" name="nagencia" [(ngModel)]="detalle.registro.mdatos.nagencia" readonly />
+				</div>
+			</div>
+
+
+			<div class="col-span-12">
+				<div class="title_separator">
+					<i class="material-icons">adjust</i>
+					<span>Datos de socio</span>
+				</div>
+				<hr />
+			</div>
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6" *ngIf="!estaVacio(detalle.registro.csocio)">
+				<div class="col-span-12 md:col-span-4">
+					<label for="csocio" class="f-outputlabel">Código de socio</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<input class="!w-full" type="text" pInputText id="csocio" name="csocio" [(ngModel)]="detalle.registro.csocio" readonly />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6" *ngIf="!estaVacio(detalle.registro.csocio)">
+				<div class="col-span-12 md:col-span-4">
+					<label for="esrepresentanteasamblea" class="f-outputlabel">Es represent. asamblea?</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<p-checkbox size="large" id="esrepresentanteasamblea" name="esrepresentanteasamblea" [(ngModel)]="detalle.registro.esrepresentanteasamblea" [binary]="true"
+						[disabled]="!editable"></p-checkbox>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6" *ngIf="!estaVacio(detalle.registro.csocio)">
+				<div class="col-span-12 md:col-span-4">
+					<label for="faprobacionsocio" class="f-outputlabel">Fecha de aprobación</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<p-datepicker appendTo="body" id="faprobacionsocio" name="faprobacionsocio" [ngModel]="detalle.registro.faprobacionsocio" [dateFormat]="formatofecha" [readonlyInput]="true"
+						[showOnFocus]="false" showButtonBar="true"></p-datepicker>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6" *ngIf="!estaVacio(detalle.registro.csocio)">
+				<div class="col-span-12 md:col-span-4">
+					<label for="numeroactaaprobacion" class="f-outputlabel">Num. acta aprobación</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<input class="!w-full" type="text" pInputText id="numeroactaaprobacion" name="numeroactaaprobacion" [(ngModel)]="detalle.registro.numeroactaaprobacion" readonly />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6" *ngIf="!estaVacio(detalle.registro.csocio)">
+				<div class="col-span-12 md:col-span-4">
+					<label for="fsalida" class="f-outputlabel">Fecha de salida</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<p-datepicker appendTo="body" id="fsalida" name="fsalida" [(ngModel)]="detalle.registro.fsalida" [dateFormat]="formatofecha" [readonlyInput]="true" [showOnFocus]="false"
+						showButtonBar="true"></p-datepicker>
+				</div>
+			</div>
+
+		</div>
+	</form>
+</div>

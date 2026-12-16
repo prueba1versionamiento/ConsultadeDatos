@@ -1,0 +1,68 @@
+<form #formFiltros="ngForm" class="f-filtros grid border border-1">
+    <app-persona-natural></app-persona-natural>
+    <app-persona-detalle></app-persona-detalle>
+    <app-adquisicion-proveedor></app-adquisicion-proveedor>
+    <app-direccion-proveedor></app-direccion-proveedor>
+
+    <app-informacion-general-proveedor [detalle]="personaDetalleComponent" [adquisicion]="adquisicionProveedorComponent" [direccionproveedor]="direccionproveedor" [comprobante]="comprobante"
+        [ingresocompra]="componentehijo">
+    </app-informacion-general-proveedor>
+
+    <app-comprobante-compra [ingresocompra]="componentehijo"></app-comprobante-compra>
+</form>
+
+
+<p-tabView>
+    <p-tabPanel header="Detalle del Comprobante">
+        <app-comprobante-detalle [ingresocompra]="componentehijo"></app-comprobante-detalle>
+
+        <div class="grid grid-cols-12 gap-1 mb-2">
+            <div class="col-span-8">
+                <p-tabView>
+                    <p-tabPanel header="Comprobante de retención">
+                        <app-retencion></app-retencion>
+                        <app-retencion-consolidado [ingresocompra]="componentehijo"></app-retencion-consolidado>
+                        <app-retencion-detalle [ingresocompra]="componentehijo"></app-retencion-detalle>
+                    </p-tabPanel>
+                </p-tabView>
+            </div>
+
+            <div class="col-span-4">
+                <p-tabView>
+                    <p-tabPanel header="Totales">
+                        <div class="grid grid-cols-12 gap-1 mb-2">
+                            <div class="col-span-4 text-right">
+                            </div>
+                            <div class="col-span-3 text-right">
+                                Calculado
+                            </div>
+                            <div class="col-span-1"></div>
+                            <div class="col-span-3 text-right">
+                                Factura
+                            </div>
+                        </div>
+                        <p-dataView #dv [value]="detalle.ltotalimpuestos" layout="grid" emptyMessage="">
+                            <ng-template let-items #grid>
+                                <div class="grid grid-cols-12 gap-1 mb-2" *ngFor="let reg of items">
+                                    <div class="col-span-4 text-right">
+                                        {{reg.nombre}}
+                                    </div>
+                                    <div class="col-span-3 text-right">
+                                        {{reg.valorpresentacion | number:'1.2-2'}}
+                                    </div>
+                                    <div class="col-span-1"></div>
+                                    <div class="col-span-3 text-right" [ngStyle]="reg.error ? {color: 'red'}: ''">
+                                        <span *ngIf="!reg.editable">{{reg.valorpresentacionfact | number:'1.2-2'}}</span>
+                                        <input class="!w-full" type="text" pInputText [(ngModel)]="reg.valorpresentacionfact" required numero maxlength="10" onfocus="select()"
+                                            [disabled]="!detalle.habilitaringresodetalle" *ngIf="reg.editable" (keyup.enter)="detalle.calcularEdicionTotales()"
+                                            (blur)="detalle.calcularEdicionTotales()" />
+                                    </div>
+                                </div>
+                            </ng-template>
+                        </p-dataView>
+                    </p-tabPanel>
+                </p-tabView>
+            </div>
+        </div>
+    </p-tabPanel>
+</p-tabView>

@@ -1,0 +1,51 @@
+<div class="f-acciones-cabecera col-span-12" id="top">
+    <acciones-cabecera [mostrarGrabar]="false" [componente]="componentehijo"></acciones-cabecera>
+</div>
+<div class="grid border border-1 p-3 pb-2" style="width: 100%">
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="ltiposprocesos.length > 0">
+        <div class="col-span-1">
+            <label for="tipopoceso" class="f-outputlabel">Tipo</label>
+        </div>
+        <div class="col-span-5">
+            <p-select class="w-full" appendTo="body" inputId="tipoproceso" [options]="ltiposprocesos" [(ngModel)]="seleccionadotipoproceso">
+            </p-select>
+        </div>
+        <div class="col-span-1">
+            <label for="estadoproceso" class="f-outputlabel">Estado</label>
+        </div>
+        <div class="col-span-5">
+            <p-select class="w-full" appendTo="body" inputId="estadoproceso" [options]="lestadosprocesos" [(ngModel)]="seleccionadoestadoproceso">
+            </p-select>
+        </div>
+    </div>
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="grid grid-cols-12 col-span-6 gap-1">
+            <div class="field md:col-span-3 col-span-12">
+                <label for="fdesde" class="f-outputlabel">Fecha seguimiento desde</label>
+            </div>
+            <div class="field md:col-span-9 col-span-12">
+                <p-datepicker name="fdesde" [(ngModel)]="mcampos.fdesde" [showIcon]="true" [monthNavigator]="false" [yearNavigator]="false" [yearRange]="anioactual+':'+anioactual"
+                    [dateFormat]="formatofecha" showButtonBar="true" appendTo="body" (onSelect)="dateChange('desde')" [showButtonBar]="false"></p-datepicker>
+            </div>
+        </div>
+        <div class="grid grid-cols-12 col-span-6 gap-1">
+            <div class="field md:col-span-3 col-span-12">
+                <label for="fhasta" class="f-outputlabel">Fecha seguimiento hasta</label>
+            </div>
+            <div class="field md:col-span-9 col-span-12">
+                <p-datepicker name="fhasta" [(ngModel)]="mcampos.fhasta" [showIcon]="true" [monthNavigator]="false" [yearNavigator]="false" [yearRange]="anioactual+':'+anioactual"
+                    [dateFormat]="formatofecha" showButtonBar="true" appendTo="body" (onSelect)="dateChange('hasta')" [minDate]="mcampos.fdesde" [showButtonBar]="false"></p-datepicker>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="col-span-12 flex justify-center my-3">
+    <div class="!text-right">
+        <label class="f-outputlabel">Reporte Asistencia Sábado y Domingo</label>
+    </div>
+    <div class="!text-left">
+        <app-jasper #reportegeneral [mostrarexcel]="true" [mostrarpdf]="true" [componente]="componentehijo" [formulario]="formFiltros" metododescargar="generateJasperReportExcel"
+            clasealineacion="flex justify-center">
+        </app-jasper>
+    </div>
+</div>

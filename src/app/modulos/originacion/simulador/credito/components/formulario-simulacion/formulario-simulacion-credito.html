@@ -1,0 +1,281 @@
+<div class="col-span-12 gap-1 mb-1">
+    <app-alert-dialog></app-alert-dialog>
+</div>
+<div class="f-contenedor-transaccion">
+    <form #formularioSolicitud="ngForm" autocomplete="off">
+        <formulario-componente-producto [editable]="true" [lproducto]="lproducto" [ltipoproducto]="ltipoproducto" [regproducto]="registro" (eventoCambiarProducto)="cambiarTipoProducto($event)"
+            (eventoMostrar)="mostrar($event)"></formulario-componente-producto>
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-4" *ngIf="esarreglopago">
+            <div class="col-span-12 md:col-span-6">
+                <label for="ctipoarr" class="f-outputlabel required">Tipo arreglo de pagos</label>
+            </div>
+            <div class="col-span-12 md:col-span-6">
+                <p-select class="w-full" appendTo="body" id="ctipoarr" name="ctipoarr" [options]="ltipoarreglo" [(ngModel)]="mcampos.ctipoarreglopagos" [filter]="true" [required]="true"
+                    (onChange)="actualizarTipoArregloPagos()">
+                </p-select>
+            </div>
+        </div>
+        <div class="grid grid-cols-12 gap-1">
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="frecuenciainteres" class="f-outputlabel required">Frecuencia interés</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <p-select class="w-full" appendTo="body" name="frecuenciainteres" [options]="lfrecuenciainteres" [(ngModel)]="registro.cfrecuecia" [required]="true" [disabled]="!editable"
+                        (onChange)="actualizaFrecuencia()" [filter]="true"></p-select>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="periocidadcapital" class="f-outputlabel">Periocidad capital
+                    </label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <input class="!w-full" type="text" pInputText name="periocidadcapital" maxlength="1" entero [(ngModel)]="registro.periodicidadcapital" [disabled]="!editable" />
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="tablaamortizacion" class="f-outputlabel required">Tabla de amortización
+                    </label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <p-select class="w-full" appendTo="body" name="tablaamortizacion" [options]="ltablaamortizacion" [(ngModel)]="registro.ctabla" [required]="true" [disabled]="!editable"
+                        [filter]="true"></p-select>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="basecalculo" class="f-outputlabel required">Base de cálculo
+                    </label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <p-select class="w-full" appendTo="body" name="basecalculo" [options]="lbasecalculo" [(ngModel)]="registro.cbasecalculo" [required]="true" [disabled]="true"></p-select>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="monto" class="f-outputlabel required">Monto
+                    </label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <p-inputgroup>
+                        <p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+                        <input class="!w-full" type="text" pInputText name="monto" maxlength="13" autocomplete="off" numero required [(ngModel)]="registro.montooriginal"
+                            [disabled]="!editable || !permiteCambioMonto()" (ngModelChange)="calculaAhorroProgramadoMinimo()" />
+                    </p-inputgroup>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6" *ngIf="ahorroprogramadominimo > 0">
+                    <div class="col-span-12 md:col-span-8">
+                        <label for="ahprogop" class="f-outputlabel">Ahorro programado requerido
+                        </label>
+                    </div>
+                    <div class="col-span-12 md:col-span-4">
+                        <p-checkbox size="large" id="ahprogreq" name="ahprogreq" [(ngModel)]="ahorroprogramadoobligatorio" [binary]="true" [disabled]="true"></p-checkbox>
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6" *ngIf="ahorroprogramadominimo > 0">
+                    <div class="col-span-12 md:col-span-6">
+                        <label for="ahprog" class="f-outputlabel">Monto ahorro programado
+                        </label>
+                    </div>
+                    <div class="col-span-12 md:col-span-6">
+                        <p-inputgroup>
+                            <p-inputgroup-addon>
+                                <i class="pi pi-dollar"></i>
+                            </p-inputgroup-addon>
+                            <input class="!w-full" type="text" pInputText name="ahprog" maxlength="10" autocomplete="off" numero [(ngModel)]="registro.montocuentaacumulacion" [disabled]="!editable" />
+                        </p-inputgroup>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="numerocuotas" class="f-outputlabel required-opc">Número cuotas
+                    </label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <input class="!w-full" type="text" pInputText name="numerocuotas" autocomplete="off" maxlength="3" entero required [(ngModel)]="registro.numerocuotas"
+                        [disabled]="!editable || pagoVencimiento" (change)="ingresaCuotas()" />
+                </div>
+            </div>
+
+
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="finiciopago" class="f-outputlabel">Fecha inicio de pagos
+                    </label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <p-datepicker name="finiciopago" [(ngModel)]="registro.mdatos.finiciopagos" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+                        [yearRange]="anioactual+':'+(anioactual+2)" [disabled]="!editable || pagoVencimiento" [dateFormat]="formatofecha" (ngModelChange)="actualizaFiniciopagos()" showButtonBar="true"
+                        [minDate]="minDateValue" [maxDate]="maxDateValue"></p-datepicker>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="diapago" class="f-outputlabel">Día de pago
+                    </label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <input class="!w-full" type="text" pInputText name="diapago" maxlength="2" entero [(ngModel)]="registro.diapago" [disabled]="!editable || !diaPago || pagoVencimiento" />
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="valorcuota" class="f-outputlabel">Valor cuota
+                    </label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <p-inputgroup>
+                        <p-inputgroup-addon>
+                            <i class="pi pi-dollar"></i>
+                        </p-inputgroup-addon>
+                        <input class="!w-full" type="text" pInputText name="valorcuota" maxlength="10" numero [(ngModel)]="registro.valorcuota" [disabled]="!editable || pagoVencimiento" />
+                    </p-inputgroup>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="plazo" class="f-outputlabel required-opc">Plazo
+                    </label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <input class="!w-full" type="text" pInputText name="plazo" maxlength="3" entero [required]="pagoVencimiento" [(ngModel)]="mcampos.plazo" [disabled]="!editable || !pagoVencimiento"
+                        (change)="ingresaPlazo()" />
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="gastosliquidacion" class="f-outputlabel">Gastos de liquidación
+                    </label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <p-inputgroup>
+                        <p-inputgroup-addon>
+                            <i class="pi pi-dollar"></i>
+                        </p-inputgroup-addon>
+                        <input class="!w-full" type="text" pInputText name="gastosliquidacion" maxlength="10" numero [(ngModel)]="mcampos.gastosliquidacion" [disabled]="true" />
+                    </p-inputgroup>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="gastosfinanciar" class="f-outputlabel">Gastos a financiar
+                    </label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <p-inputgroup>
+                        <p-inputgroup-addon>
+                            <i class="pi pi-dollar"></i>
+                        </p-inputgroup-addon>
+                        <input class="!w-full" type="text" pInputText name="gastosfinanciar" maxlength="10" numero [(ngModel)]="mcampos.gastosfinanciar" [disabled]="true" />
+                    </p-inputgroup>
+                </div>
+            </div>
+
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="firmaconcodeudor" class="f-outputlabel">Firma con codeudor?</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <p-checkbox size="large" name="firmaconcodeudor" [(ngModel)]="registro.firmaconcodeudor" [binary]="true" [disabled]="!editable"></p-checkbox>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="escalculosobresaldo" class="f-outputlabel">Calcular seguro sobre saldos?
+                        <i class="material-icons f-tooltip ml-1" pTooltip="Si no esta seleccionado con el check sobre la opción. El cálculo del seguro se realizará sobre el monto original.">info</i>
+                    </label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <p-checkbox size="large" name="escalculosobresaldo" [(ngModel)]="registro.escalculosobresaldo" [binary]="true" [disabled]="!editable"></p-checkbox>
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6" *ngIf="mostrarCamposDpf()">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="montoplazofijo" class="f-outputlabel required">Monto plazo fijo</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <p-inputgroup>
+                        <p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+                        <input class="!w-full" type="text" pInputText name="montoplazofijo" maxlength="13" autocomplete="off" numero required [(ngModel)]="mcampos.montoplazofijo" />
+                    </p-inputgroup>
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6" *ngIf="mostrarCamposDpf()">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="tasaplazofijo" class="f-outputlabel">Tasa plazo fijo</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <p-inputgroup>
+                        <p-inputgroup-addon><i class="pi">%</i></p-inputgroup-addon>
+                        <input class="!w-full" type="text" pInputText name="tasaplazofijo" maxlength="5" numero required [(ngModel)]="mcampos.tasaplazofijo" />
+                    </p-inputgroup>
+                </div>
+            </div>
+
+
+
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6" *ngIf="mostrarCamposDaquiVehicular()">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="ctipovehiculo" class="f-outputlabel required">Tipo Vehículos</label>
+                </div>
+                <div class="col-span-1 md:col-span-1">
+                    <input class="!w-full" type="text" pInputText id="ctipovehiculo" name="ctipovehiculo" [(ngModel)]="mcampos.ctipovehiculo" entero required maxlength="4" [disabled]="true" />
+                </div>
+                <div class="col-span-11 md:col-span-7">
+                    <p-select class="w-full" appendTo="body" name="ntipovehiculo" [options]="ltipovehiculo" [(ngModel)]="mcampos.ctipovehiculo" [disabled]="!editable" [required]="true" [filter]="true"
+                        filterBy="label" appendTo="body">
+                    </p-select>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6" *ngIf="mostrarCamposDaquiVehicular()">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="montoplazofijo" class="f-outputlabel required">Monto garantía vehicular</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <p-inputgroup>
+                        <p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+                        <input class="!w-full" type="text" pInputText name="montoplazofijo" maxlength="13" autocomplete="off" numero required [(ngModel)]="mcampos.montovalorcomercial" />
+                    </p-inputgroup>
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6" *ngIf="mostrarCamposDaquiVehicular()">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="aniofabrica" class="f-outputlabel">Año fabricación</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <input class="!w-full" type="text" pInputText name="aniofabrica" [(ngModel)]="mcampos.aniofabrica" required entero maxlength="4" [disabled]="!editable" />
+                </div>
+            </div>
+        </div>
+        <div class="grid" *ngIf="muostrarGarantia()">
+            <app-garantias-relacion [solicitud]="solicitudComponent"></app-garantias-relacion>
+        </div>
+
+        <div class="col-span-12" [hidden]="!mostrarDpfVigentes()">
+            <app-dpf-vigentes [personaDpf]="mcampospadre.cpersona"></app-dpf-vigentes>
+        </div>
+
+    </form>
+</div>
+
+<!-- <app-solicitud></app-solicitud> -->
+<app-solicitud [principal]="componentehijo"></app-solicitud>

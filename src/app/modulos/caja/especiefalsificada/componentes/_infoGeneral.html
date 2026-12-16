@@ -1,0 +1,211 @@
+<div class="f-datacontent">
+    <form #formularioRegistroBilletes="ngForm" autocomplete="off">
+        <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+            <acciones-editar [formAcciones]="formularioRegistroBilletes" [componentes]="[componentehijo]" class="grid grid-cols-12 col-span-12 gap-1 mb-1"></acciones-editar>
+            <div class="col-span-12">
+                <div class="title_separator_bg">
+                    <i class="material-icons">label_outline</i>
+                    <span>DATOS GENERALES DEL TENEDOR</span>
+                </div>
+                <hr />
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 ">
+                <div class="col-span-3 md:col-span-2">
+                    <label for="Apellidopaterno" class="f-outputlabel required">Apellido paterno:</label>
+                </div>
+                <div class="col-span-9 md:col-span-4">
+                    <input class="!w-full" type="text" pInputText id="Apellidopaterno" name="Apellidopaterno" [(ngModel)]="mcampos.apellidopaterno" maxlength="30" required mayusculas
+                        [disabled]="datosInputDisable('apellidopaterno')" />
+                </div>
+                <div class="col-span-3 md:col-span-2">
+                    <label for="Apellidomaterno" class="f-outputlabel">Apellido materno:</label>
+                </div>
+                <div class="col-span-9 md:col-span-4">
+                    <input class="!w-full" type="text" pInputText id="Apellidomaterno" name="Apellidomaterno" [(ngModel)]="mcampos.apellidomaterno" maxlength="30" mayusculas
+                        [disabled]="datosInputDisable('apellidomaterno')" />
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-3 md:col-span-2">
+                    <label for="Primernombre" class="f-outputlabel required">Primer Nombre:</label>
+                </div>
+                <div class="col-span-9 md:col-span-4">
+                    <input class="!w-full" id="Primernombre" name="Primernombre" type="text" pInputText [(ngModel)]="mcampos.primernombre" mayusculas required
+                        [disabled]="datosInputDisable('primernombre')" />
+                </div>
+                <div class="col-span-3 md:col-span-2">
+                    <label for="Segundonombre" class="f-outputlabel ">Segundo Nombre:</label>
+                </div>
+                <div class="col-span-9 md:col-span-4">
+                    <input class="!w-full" id="Segundonombre" name="Segundonombre" type="text" pInputText [(ngModel)]="mcampos.segundonombre" mayusculas
+                        [disabled]="datosInputDisable('segundonombre')" />
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-3 md:col-span-2">
+                    <label for="tipoidentificacdetalle" class="f-outputlabel required">Tipo de identificación</label>
+                </div>
+                <div class="col-span-9 md:col-span-4">
+                    <p-select class="w-full" appendTo="body" id="tipoidentificacdetalle" name="tipoidentificacdetalle" [options]="ltipoidentificacion" [(ngModel)]="mcampos.tipoIdentificacion"
+                        [disabled]="datosInputDisable('tipoIdentificacion')" [filter]="true" filterBy="label" required></p-select>
+                </div>
+                <div class="col-span-3 md:col-span-2">
+                    <label for="Identificacion" class="f-outputlabel required">Identificación:</label>
+                </div>
+                <div class="col-span-9 md:col-span-4">
+                    <input class="!w-full" id="Identificacion" name="Identificacion" type="text" pInputText [(ngModel)]="mcampos.identificacion" required maxlength="20"
+                        [disabled]="datosInputDisable('identificacion')" />
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-3 md:col-span-2">
+                    <label for="Email" class="f-outputlabel ">Correo electrónico:</label>
+                </div>
+                <div class="col-span-9 md:col-span-4">
+                    <input class="!w-full" id="Email" name="Email" type="email" pInputText [(ngModel)]="mcampos.email" [disabled]="datosInputDisable('email')" />
+                </div>
+                <div class="col-span-3 md:col-span-2">
+                    <label for="celular" class="f-outputlabel required">Teléfono celular:</label>
+                </div>
+                <div class="col-span-9 md:col-span-4">
+                    <input class="!w-full" id="celular" name="celular" type="tel" entero maxlength="10" pInputText [(ngModel)]="mcampos.celular" required [disabled]="datosInputDisable('celular')" />
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-3 md:col-span-2">
+                    <label for="convencional" class="f-outputlabel ">Teléfono convencional:</label>
+                </div>
+                <div class="col-span-9 md:col-span-4">
+                    <input class="!w-full" id="convencional" name="convencional" type="tel" entero maxlength="9" pInputText [(ngModel)]="mcampos.convencional"
+                        [disabled]="datosInputDisable('convencional')" />
+                </div>
+                <div class="col-span-3 md:col-span-2">
+                    <label for="dirpermanente" class="f-outputlabel required">Dirección:</label>
+                </div>
+                <div class="col-span-9 md:col-span-4">
+                    <input class="!w-full" id="dirpermanente" name="dirpermanente" type="text" pInputText [(ngModel)]="mcampos.dirpermanente" mayusculas required
+                        [disabled]="datosInputDisable('dirpermanente')" />
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-2">
+                    <label for="cnacionalidad" class="f-outputlabel ">Nacionalidad</label>
+                </div>
+                <div class="col-span-2 md:col-span-1">
+                    <input class="!w-full" id="cnacionalidad" name="cnacionalidad" type="text" pInputText [(ngModel)]="mcampos.cnacionalidad" required="{{tran !== 5}}" [disabled]="false"
+                        [readOnly]="editable" />
+                </div>
+                <div class="col-span-9 md:col-span-3">
+                    <input class="!w-full" type="text" pInputText id="nnacionalidad" name="nnacionalidad" [(ngModel)]="mcampos.nnacionalidad" [disabled]="!editable" [readOnly]="true" />
+                </div>
+                <div class="col-span-1 md:col-span-1">
+                    <button pButton type="button" id="lovnacionalidades" name="lovnacionalidades" (click)="mostrarLovNacionalidades()" *ngIf="nacionalidadInputShow()" icon="pi pi-directions"
+                        class="p-button-rounded f-float-right">
+                    </button>
+                    <app-lov-nacionalidades (eventoCliente)=fijarLovNacionalidadesSelec($event)></app-lov-nacionalidades>
+                </div>
+            </div>
+        </div>
+        <div class="col-span-12">
+            <div class="title_separator_bg">
+                <i class="material-icons">label_outline</i>
+                <span>INFORMACIÓN REFERENCIAL SOBRE EL ORIGEN DE LA ESPECIE</span>
+            </div>
+            <hr />
+        </div>
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-4 md:col-span-7">
+                    <label for="otros" class="f-outputlabel ">Si recuerda de manera aproximada el lugar, tipo de establecimiento o circunstancia en la que recibió la especie, puede describirlo a
+                        continuación:</label>
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-9 md:col-span-10">
+                    <textarea variant="filled" class="!w-full" id="otros" type="otros" rows="3" name="otros" pTextarea [(ngModel)]="mcampos.otros" mayusculas maxlength="300"
+                        [disabled]="!editable"></textarea>
+                </div>
+            </div>
+        </div>
+        <div class="col-span-12">
+            <div class="title_separator_bg">
+                <i class="material-icons">label_outline</i>
+                <span>PARA SER LLENADO POR LA ENTIDAD FINANCIERA</span>
+            </div>
+            <hr />
+        </div>
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-3 md:col-span-2">
+                    <label for="ncompania" class="f-outputlabel ">Nombre de la entidad financiera:</label>
+                </div>
+                <div class="col-span-9 md:col-span-4">
+                    <input class="!w-full" id="ncompania" name="ncompania" type="text" pInputText [(ngModel)]="mcampos.ncompaniaagencia" [readOnly]="true" />
+                </div>
+                <div class="col-span-3 md:col-span-2">
+                    <label for="provincia" class="f-outputlabel ">Provincia</label>
+                </div>
+                <div class="col-span-9 md:col-span-4">
+                    <input class="!w-full" id="provincia" name="provincia" type="text" pInputText [(ngModel)]="mcampos.provincia" [readOnly]="true" />
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+
+                <div class="col-span-3 md:col-span-2">
+                    <label for="ciudad" class="f-outputlabel ">Ciudad:</label>
+                </div>
+                <div class="col-span-9 md:col-span-4">
+                    <input class="!w-full" id="ciudad" name="ciudad" type="text" pInputText [(ngModel)]="mcampos.ciudadagencia" [readOnly]="true" />
+                </div>
+                <div class="col-span-3 md:col-span-2">
+                    <label for="nombreagencia" class="f-outputlabel ">Nombre agencia:</label>
+                </div>
+                <div class="col-span-9 md:col-span-4">
+                    <input class="!w-full" id="nombreagencia" name="nombreagencia" type="text" pInputText [(ngModel)]="mcampos.nombreagencia" [readOnly]="true" />
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-3 md:col-span-2">
+                    <label for="ccanal" class="f-outputlabel ">Código de agencia:</label>
+                </div>
+                <div class="col-span-9 md:col-span-4">
+                    <input class="!w-full" id="ccanal" name="ccanal" type="text" pInputText [(ngModel)]="mcampos.csucursalagencia" [readOnly]="true" />
+                </div>
+                <div class="col-span-3 md:col-span-2">
+                    <label for="Telefono" class="f-outputlabel ">Teléfono:</label>
+                </div>
+                <div class="col-span-9 md:col-span-4">
+                    <input class="!w-full" id="Telefono" name="Telefono" type="text" pInputText [(ngModel)]="mcampos.telefonoagencia" [readOnly]="true" />
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-3 md:col-span-2">
+                    <label for="ext" class="f-outputlabel ">Ext:</label>
+                </div>
+                <div class="col-span-9 md:col-span-4">
+                    <input class="!w-full" id="ext" name="ext" type="text" pInputText [(ngModel)]="mcampos.ext" [readOnly]="true" />
+                </div>
+                <div class="col-span-3 md:col-span-2">
+                    <label for="Cargo" class="f-outputlabel ">Cargo:</label>
+                </div>
+                <div class="col-span-9 md:col-span-4">
+                    <input class="!w-full" id="Cargo" name="Cargo" type="text" pInputText [(ngModel)]="mcampos.cargoagencia" [readOnly]="true" />
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-3 md:col-span-2">
+                    <label for="nombre" class="f-outputlabel ">Funcionario que detectó la especie presuntamente falsa:</label>
+                </div>
+                <div class="col-span-9 md:col-span-4">
+                    <input class="!w-full" id="nombre" name="nombre" type="text" pInputText [(ngModel)]="mcampos.nombrefuncionario" [readOnly]="true" />
+                </div>
+                <div class="col-span-12 md:col-span-2">
+                    <label for="frecepcion" class="f-outputlabel">Fecha de retención:</label>
+                </div>
+                <div class="col-span-12 md:col-span-4">
+                    <input class="!w-full" type="text" pInputText id="frecepcion" name="frecepcion" [(ngModel)]="mcampos.frecepcion" disabled="true" />
+                </div>
+            </div>
+        </div>
+    </form>
+</div>

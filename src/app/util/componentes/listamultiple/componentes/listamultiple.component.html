@@ -1,0 +1,30 @@
+<div>
+    <div class="f-listamultiple" *ngFor="let item of litems">
+        <div class="f-listamultiple-item" [ngStyle]="{'color': (mostrarEditar && obtienePropiedadObjeto(item, campoeditar)) ? 'var(--primary-color)': ''}" *ngIf="permisoporitem">
+            <span class="f-listamultiple-item-text white-space-nowrap overflow-hidden text-overflow-ellipsis" pTooltip="{{obtienePropiedadObjeto(item, netiqueta)}}"
+                *ngIf="!mostrarEditar || !obtienePropiedadObjeto(item, campoeditar)">{{obtienePropiedadObjeto(item,
+                netiqueta)}}</span>
+
+            <span class="f-listamultiple-item-text white-space-nowrap overflow-hidden text-overflow-ellipsis" pTooltip="{{obtienePropiedadObjeto(item, netiqueta)}}"
+                *ngIf="mostrarEditar && obtienePropiedadObjeto(item, campoeditar)" style="cursor: pointer;" (click)="editarItem(item)">{{obtienePropiedadObjeto(item, netiqueta)}}</span>
+
+            <button type="button" class="p-link p-ripple" *ngIf="mostrarEliminar && obtienePropiedadObjeto(item, campoeliminar)" (click)="eliminarItem(item)">
+                <span class="pi pi-times f-listamultiple-close"></span></button>
+        </div>
+
+        <div class="f-listamultiple-item" [ngStyle]="{'color': mostrarEditar ? 'var(--primary-color)': ''}" *ngIf="!permisoporitem">
+            <span class="f-listamultiple-item-text white-space-nowrap overflow-hidden text-overflow-ellipsis" pTooltip="{{obtienePropiedadObjeto(item, netiqueta)}}"
+                *ngIf="!mostrarEditar">{{obtienePropiedadObjeto(item,
+                netiqueta)}}</span>
+
+            <span class="f-listamultiple-item-text white-space-nowrap overflow-hidden text-overflow-ellipsis" pTooltip="{{obtienePropiedadObjeto(item, netiqueta)}}" *ngIf="mostrarEditar"
+                style="cursor: pointer;" (click)="editarItem(item)">{{obtienePropiedadObjeto(item, netiqueta)}}</span>
+
+            <button type="button" class="p-link p-ripple" *ngIf="mostrarEliminar" (click)="eliminarItem(item)">
+                <span class="pi pi-times f-listamultiple-close"></span></button>
+        </div>
+    </div>
+    <div class="f-listamultiple-item f-listamultiple-item-crear f-btn p-button p-button-rounded" style="margin-left: 0px !important;min-width: 15px;" (click)="crearItem()" *ngIf="mostrarCrear">
+        <span class="pi pi-plus"></span>
+    </div>
+</div>

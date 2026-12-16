@@ -1,0 +1,123 @@
+<div class="f-acciones-cabecera grid grid-cols-1">
+  <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+</div>
+
+<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+  <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+    <div class="col-span-12 md:col-span-2">
+      <label for="fcproducto" class="f-outputlabel required">Producto</label>
+    </div>
+    <div class="col-span-12 md:col-span-1">
+      <input class="!w-full" type="text" pInputText id="fcproducto" name="fcproducto" [(ngModel)]="mfiltros.pk_cproducto" [readOnly]="true" />
+    </div>
+    <div class="col-span-12 md:col-span-4">
+      <p-select class="w-full" appendTo="body" id="fncproducto" name="fncproducto" [options]="lproducto" [(ngModel)]="mfiltros.pk_cproducto" (onChange)="cambiarTipoProducto($event)" autofoco required
+        [filter]="true" filterBy="label"></p-select>
+    </div>
+  </div>
+  <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+    <div class="col-span-12 md:col-span-2">
+      <label for="fctipoproducto" class="f-outputlabel required">Tipo Producto</label>
+    </div>
+    <div class="col-span-12 md:col-span-1">
+      <input class="!w-full" type="text" pInputText id="fctipoproducto" name="fctipoproducto" [(ngModel)]="mfiltros.pk_ctipoproducto" [readOnly]="true" />
+    </div>
+    <div class="col-span-12 md:col-span-4">
+      <p-select class="w-full" appendTo="body" id="fnctipoproducto" name="fnctipoproducto" [options]="ltipoproducto" [(ngModel)]="mfiltros.pk_ctipoproducto" (onChange)="consultar()" required
+        [filter]="true" filterBy="label">
+      </p-select>
+    </div>
+  </div>
+</form>
+
+<div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1">
+  <div class="col-span-12">
+    <p-table [value]="lregistros" [scrollable]="true" scrollHeight="350px" dataKey="idreg">
+      <ng-template pTemplate="caption">
+        <div class="text-lg font-bold">RANGO DE MONTOS PRODUCTO</div>
+        <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+      </ng-template>
+      <ng-template pTemplate="header">
+        <tr>
+          <th class="!text-right">Monto mínimo</th>
+          <th class="!text-right">Monto máximo</th>
+          <th class="!text-right">Plazo mínimo</th>
+          <th class="!text-right">Plazo máximo</th>
+          <th width="100" class="!text-left">Acciones</th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-reg>
+        <tr>
+          <td class="!text-right">{{reg.montominimo}}</td>
+          <td class="!text-right">{{reg.montomaximo}}</td>
+          <td class="!text-right">{{reg.plazominimo}}</td>
+          <td class="!text-right">{{reg.plazomaximo}}</td>
+          <td width="100">
+            <div class="f-table-actions">
+              <acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="summary">
+        <div class="f-acciones-footer" *ngIf="ins">
+          <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+        </div>
+      </ng-template>
+    </p-table>
+  </div>
+</div>
+
+<p-dialog appendTo="body" header="Tasas por Producto" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center">
+  <form #formDialogo="ngForm" autocomplete="off">
+    <div class="f-dialogo" style="max-width: 700px">
+      <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+          <div class="col-span-12 md:col-span-3">
+            <label for="montominimo" class="f-outputlabel required">Monto mínimo</label>
+          </div>
+          <div class="col-span-12 md:col-span-2">
+            <p-inputgroup>
+              <p-inputgroup-addon>$</p-inputgroup-addon>
+              <input class="!w-full" type="text" pInputText id="montominimo" name="montominimo" [(ngModel)]="registro.montominimo" required numero [disabled]="!editable" />
+            </p-inputgroup>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+          <div class="col-span-12 md:col-span-3">
+            <label for="montomaximo" class="f-outputlabel required">Monto máximo</label>
+          </div>
+          <div class="col-span-12 md:col-span-2">
+            <p-inputgroup>
+              <p-inputgroup-addon>$</p-inputgroup-addon>
+              <input class="!w-full" type="text" pInputText id="montomaximo" name="montomaximo" [(ngModel)]="registro.montomaximo" required numero [disabled]="!editable" />
+            </p-inputgroup>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+          <div class="col-span-12 md:col-span-3">
+            <label for="plazominimo" class="f-outputlabel required">Plazo mínimo</label>
+          </div>
+          <div class="col-span-12 md:col-span-2">
+            <input class="!w-full" type="text" pInputText id="plazominimo" name="plazominimo" [(ngModel)]="registro.plazominimo" required entero [disabled]="!editable" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+          <div class="col-span-12 md:col-span-3">
+            <label for="plazomaximo" class="f-outputlabel required">Plazo máximo</label>
+          </div>
+          <div class="col-span-12 md:col-span-2">
+            <input class="!w-full" type="text" pInputText id="plazomaximo" name="plazomaximo" [(ngModel)]="registro.plazomaximo" required entero [disabled]="!editable" />
+          </div>
+        </div>
+      </div>
+      <footer>
+        <acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo"></acciones-dialogo>
+      </footer>
+    </div>
+  </form>
+</p-dialog>

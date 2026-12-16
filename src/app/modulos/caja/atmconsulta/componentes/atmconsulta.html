@@ -1,0 +1,50 @@
+<div class="f-acciones-cabecera grid grid-cols-1">
+  <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+</div>
+<div class="grid grid-cols-12 col-span-12">
+  <div class="f-contenedor-transaccion col-span-12 md:col-span-8 md:col-start-3">
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-5">
+          <div class="col-span-12 md:col-span-5">
+            <label for="ffinicio" class="f-outputlabel">Fecha inicio:</label>
+          </div>
+          <div class="col-span-12 md:col-span-6">
+            <p-datepicker name="ffinicio" [(ngModel)]="mfiltros.finicio" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual"
+              [dateFormat]="formatofecha" required showButtonBar="true"></p-datepicker>
+          </div>
+        </div>
+
+        <div class="col-span-12 md:col-span-5">
+          <div class="col-span-12 md:col-span-5">
+            <label for="ffin" class="f-outputlabel">Fecha fin:</label>
+          </div>
+          <div class="col-span-12 md:col-span-6">
+            <p-datepicker name="ffin" [(ngModel)]="mfiltros.ffin" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual"
+              [dateFormat]="formatofecha" required showButtonBar="true"></p-datepicker>
+          </div>
+        </div>
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+          <div class="col-span-12 md:col-span-6 lg:col-span-3">
+            <label for="sucursal" class="f-outputlabel required">ATM</label>
+          </div>
+          <div class="col-span-12 md:col-span-6 lg:col-span-6">
+            <p-select class="w-full" appendTo="body" name="sucursal" [options]="listaDispositivos" [(ngModel)]="mfiltros.cdispositivo" [disabled]="false" required [filter]="true" filterBy="label">
+            </p-select>
+          </div>
+        </div>
+
+
+      </div>
+      <div class="col-span-12 flex justify-center my-3">
+        <div class="!text-right">
+          <label class="f-outputlabel-left">Reporte:</label>
+        </div>
+        <div class="!text-left">
+          <app-jasper [componente]="componentehijo" [mostrarexcel]="true" metododescargar="descargarReporte">
+          </app-jasper>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

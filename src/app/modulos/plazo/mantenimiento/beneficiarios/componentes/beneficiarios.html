@@ -1,0 +1,114 @@
+<div class="f-contenedor-transaccion">
+
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+		<div class="col-span-12 md:col-span-9">
+			<app-lov-oper-plazo (eventoOperPlazo)="fijarLovOperacionPlazoSelec($event)" [componentePadre]="componentehijo"></app-lov-oper-plazo>
+		</div>
+	</form>
+	<p-tabView>
+		<p-tabPanel header="Beneficiarios" [selected]="true">
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-1">
+					<label for="comentario" class="f-outputlabel">Comentario</label>
+				</div>
+				<div class="col-span-12 md:col-span-10">
+					<textarea variant="filled" class="!w-full" pTextarea name="comentario" [(ngModel)]="mcampos.comentario" rows="3" mayusculas maxlength="200" [disabled]="!editable"
+						required></textarea>
+				</div>
+			</div>
+			<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+				<div class="col-span-12">
+					<p-table [value]="lregistros" [scrollable]="true" scrollHeight="350px" dataKey="idreg">
+						<ng-template pTemplate="caption">
+							<div class="text-lg font-bold">Personas relacionadas</div>
+							<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+						</ng-template>
+						<ng-template pTemplate="header">
+							<tr>
+								<th class="!text-left">Persona</th>
+								<th class="!text-left">Relación</th>
+								<th width="100" class="!text-left">Acciones</th>
+							</tr>
+						</ng-template>
+						<ng-template pTemplate="body" let-reg>
+							<tr>
+								<td class="!text-left">{{reg.mdatos.npersona}}</td>
+								<td class="!text-left">{{reg.mdatos.nrelacion}}</td>
+								<td width="100">
+									<div class="f-table-actions">
+										<acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+									</div>
+								</td>
+							</tr>
+						</ng-template>
+						<ng-template pTemplate="summary">
+							<div class="f-acciones-footer" *ngIf="ins">
+								<button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+							</div>
+						</ng-template>
+					</p-table>
+				</div>
+			</div>
+		</p-tabPanel>
+		<p-tabPanel header="Forma de pago">
+			<app-forma-pago-cesion [personasRelacion]="this.componentehijo"></app-forma-pago-cesion>
+		</p-tabPanel>
+	</p-tabView>
+</div>
+
+<app-lov-personas #personarel (eventoCliente)="fijarLovPersonaRelSelec($event)"></app-lov-personas>
+
+<p-dialog appendTo="body" header="Persona relacionada" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center">
+	<form #formDialogoProv="ngForm" autocomplete="off">
+		<div class="f-dialogo" style="max-width: 700px">
+			<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-2">
+						<label for="cpersonarel" class="f-outputlabel required">Persona</label>
+					</div>
+					<div class="col-span-12 md:col-span-2">
+						<input class="!w-full" id="cpersonarel" name="cpersonarel" type="text" pInputText [ngModel]="registro.pk.cpersona" required [readOnly]="true" />
+					</div>
+					<div class="col-span-12 md:col-span-7">
+						<input class="!w-full" type="text" pInputText id="npersonarel" name="npersonarel" [(ngModel)]="registro.mdatos.npersona" [readOnly]="true" />
+					</div>
+					<div class="col-span-12 md:col-span-1">
+						<button pButton type="button" id="lovpersonarel" name="lovpersonarel" (click)="mostrarLovPersonaRel()" icon="pi pi-directions" class="p-button-rounded"
+							*ngIf="!(!editable || !registro.esnuevo)"></button>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-2">
+						<label for="relacion" class="f-outputlabel required">Relación</label>
+					</div>
+					<div class="col-span-12 md:col-span-9">
+						<p-select class="w-full" appendTo="body" id="relacion" name="relacion" [options]="lrelacion" [(ngModel)]="registro.mdatos.auxrelacion" required [filter]="true" filterBy="label"
+							apendTo="body" appendTo="body"></p-select>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-2">
+						<label for="porcentaje" class="f-outputlabel required">Porcentaje</label>
+					</div>
+
+					<div class="col-span-12 md:col-span-2">
+						<p-inputgroup>
+							<input class="!w-full" type="text" pInputText name="porcentaje" [(ngModel)]="registro.porcentaje" maxlength="6" numero [disabled]="!editable" required />
+							<p-inputgroup-addon>%</p-inputgroup-addon>
+						</p-inputgroup>
+					</div>
+				</div>
+			</div>
+			<footer>
+				<acciones-dialogo [formAcciones]="formDialogoProv" [componente]="componentehijo"></acciones-dialogo>
+			</footer>
+		</div>
+	</form>
+</p-dialog>

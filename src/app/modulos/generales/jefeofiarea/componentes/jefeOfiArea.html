@@ -1,0 +1,117 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+    </div>
+
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+        <div class="grid grid-cols-12 col-span-12 md:col-span-6 gap-1">
+            <div class="col-span-12 md:col-span-3">
+                <label for="area" class="f-outputlabel required">Área</label>
+            </div>
+            <div class="col-span-12 md:col-span-4">
+                <p-select class="w-full" appendTo="body" id="area" name="area" [options]="lareas" [(ngModel)]="mfiltrosigual.pk_carea" required [filter]="true" filterBy="label"
+                    (onChange)="consultar()"></p-select>
+            </div>
+        </div>
+    </form>
+
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="col-span-12">
+            <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Jefes de área por agencia</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="100" class="!text-left">C&oacute;digo</th>
+                        <th class="!text-left">Sucursal</th>
+                        <th class="!text-left">Agencia</th>
+                        <th class="!text-left">Jefe</th>
+                        <th class="!text-left">Rol</th>
+                        <th width="100" class="!text-left">Acciones</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td width="100" class="!text-left">{{reg.pk.cagencia}}</td>
+                        <td class="!text-left">{{reg.mdatos.nsucursal}}</td>
+                        <td class="!text-left">{{reg.mdatos.nagencia}}</td>
+                        <td class="!text-left">{{reg.mdatos.npersona}}</td>
+                        <td class="!text-left">{{reg.mdatos.nrol}}</td>
+                        <td width="100">
+                            <div class="f-table-actions">
+                                <acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="summary">
+                    <div class="f-acciones-footer" *ngIf="ins">
+                        <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+                    </div>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>
+
+
+
+<p-dialog appendTo="body" header="Jefe de Área" [(visible)]="mostrarDialogoGenerico" [modal]="true" [style]="{width: '600px'}">
+    <form #formDialogoProv="ngForm" autocomplete="off">
+        <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="sucursal" class="f-outputlabel required">Sucursal</label>
+                </div>
+                <div class="col-span-12 md:col-span-6">
+                    <p-select class="w-full" appendTo="body" id="sucursal" name="sucursal" [options]="lsucursales" [(ngModel)]="registro.pk_csucursal" required [filter]="true" filterBy="label"
+                        [disabled]="!registro.esnuevo" (onChange)="registrarEtiqueta(registro, lsucursales, 'pk.csucursal', 'nsucursal'); cambiarSucursal($event.value);" appendTo="body">
+                    </p-select>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="agencia" class="f-outputlabel required">Agencia</label>
+                </div>
+                <div class="col-span-12 md:col-span-6">
+                    <p-select class="w-full" appendTo="body" id="agencia" name="agencia" [options]="lagencias" [(ngModel)]="registro.pk_cagencia" required [filter]="true" filterBy="label"
+                        [disabled]="!registro.esnuevo" (onChange)="registrarEtiqueta(registro, lagencias, 'pk.cagencia', 'nagencia');" appendTo="body"></p-select>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="cpersonajefe" class="f-outputlabel">Jefe de área</label>
+                </div>
+                <div class="col-span-2 md:col-span-1">
+                    <input class="!w-full" id="cpersonajefe" name="cpersonajefe" type="text" pInputText [(ngModel)]="registro.cpersona" [readOnly]="true" />
+                </div>
+                <div class="col-span-9 md:col-span-6">
+                    <input class="!w-full" type="text" pInputText name="fnpersona" [(ngModel)]="registro.mdatos.npersona" [readOnly]="true" />
+                </div>
+                <div class="col-span-1 md:col-span-1">
+                    <button pButton type="button" name="lovpersonas" (click)="mostrarLovPersonas()" icon="pi pi-directions" class="p-button-rounded">
+                    </button>
+                </div>
+                <app-lov-personas (eventoCliente)="fijarLovPersonasSelec($event)"></app-lov-personas>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="rol" class="f-outputlabel">Perfil Autorizador</label>
+                </div>
+                <div class="col-span-12 md:col-span-6">
+                    <p-select class="w-full" appendTo="body" id="rol" name="rol" [options]="lroles" [(ngModel)]="registro.pk.crolautorizador" [filter]="true" filterBy="label"
+                        (onChange)="registrarEtiqueta(registro, lroles, 'pk.crol', 'nrol');" appendTo="body">
+                    </p-select>
+                </div>
+            </div>
+        </div>
+        <footer>
+            <acciones-dialogo [formAcciones]="formDialogoProv" [componente]="componentehijo"></acciones-dialogo>
+        </footer>
+    </form>
+</p-dialog>

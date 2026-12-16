@@ -1,0 +1,196 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+    </div>
+
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="col-span-12">
+            <p-table [value]="lregistros" dataKey="idreg">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Tipos de contribuyentes</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="100" class="!text-left">Tipo regimen</th>
+                        <th width="200" class="!text-left">Nombre</th>
+                        <th width="50" class="!text-center">Obligado llevar contabilidad?</th>
+                        <th width="50" class="!text-center">Es contribuyente especial?</th>
+                        <th width="50" class="!text-center">Es agente de retención?</th>
+                        <th width="50" class="!text-center">Es liq. compra?</th>
+                        <th width="100" class="!text-center"> Acciones</th>
+                    </tr>
+                    <tr>
+                        <th width="100">
+                            <p-select class="w-full" appendTo="body" name="fregimenfiltro" [options]="ltiporegimenfiltro" [(ngModel)]="mfiltros.ctiporegimen" [disabled]="!editable" [filter]="true"
+                                filterBy="label" appendTo="body" (onChange)="consultar()">
+                            </p-select>
+                        </th>
+                        <th width="200" class="!text-left"><input class="!w-full" type="text" pInputText name="fnombrefiltro" [(ngModel)]="mfiltros.nombre" mayusculas maxlength="150"
+                                (keyup.enter)="ejecutarCons($event)"></th>
+                        <th width="50"></th>
+                        <th width="50"></th>
+                        <th width="50"></th>
+                        <th width="50"></th>
+                        <th width="100"></th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td width="100" class="!text-left">{{reg.mdatos.nregimen}}</td>
+                        <td width="200" class="!text-left">{{reg.nombre}}</td>
+                        <td width="50">
+                            <div class="flex justify-center">
+                                <p-checkbox size="large" [ngModel]='reg.esobligadocontab' binary='true' disabled></p-checkbox>
+                            </div>
+                        </td>
+                        <td width="50">
+                            <div class="flex justify-center">
+                                <p-checkbox size="large" [ngModel]='reg.escontribuyenteespecial' binary='true' disabled></p-checkbox>
+                            </div>
+                        </td>
+                        <td width="50">
+                            <div class="flex justify-center">
+                                <p-checkbox size="large" [ngModel]='reg.esagenteretencion' binary='true' disabled></p-checkbox>
+                            </div>
+                        </td>
+                        <td width="50">
+                            <div class="flex justify-center">
+                                <p-checkbox size="large" [ngModel]='reg.esliqcompra' binary='true' disabled></p-checkbox>
+                            </div>
+                        </td>
+                        <td width="100">
+                            <div class="flex justify-center">
+                                <acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="summary">
+                    <div class="f-acciones-footer" *ngIf="ins">
+                        <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+                    </div>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>
+
+
+
+<p-dialog appendTo="body" header="Tipo de contribuyente" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" [style]="{width: '720px'}">
+    <form #formDialogo="ngForm" autocomplete="off">
+        <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="nombre" class="f-outputlabel required">Nombre</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <input class="!w-full" type="text" pInputText name="nombre" [(ngModel)]="registro.nombre" required mayusculas maxlength="150" [disabled]="!editable" />
+                </div>
+
+                <div class="col-span-12 md:col-span-4">
+                    <label for="ctiporegimen" class="f-outputlabel required">Tipo regimen</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <p-select class="w-full" appendTo="body" name="ctiporegimen" [options]="ltiporegimen" [(ngModel)]="registro.ctiporegimen" [disabled]="!editable" required [filter]="true"
+                        filterBy="label" appendTo="body" (onChange)="registrarEtiqueta(registro, ltiporegimen, 'ctiporegimen', 'nregimen')">
+                    </p-select>
+                </div>
+
+                <div class="col-span-12 md:col-span-4">
+                    <label for="leyendaregimen" class="f-outputlabel">Leyenda regimen</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <input class="!w-full" type="text" pInputText name="leyendaregimen" [(ngModel)]="registro.leyendaregimen" maxlength="150" [disabled]="!editable" />
+                </div>
+
+                <div class="col-span-12 md:col-span-4">
+                    <label for="etiquetaregimen" class="f-outputlabel">Etiqueta regimen</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <input class="!w-full" type="text" pInputText name="etiquetaregimen" [(ngModel)]="registro.etiquetaregimen" maxlength="80" [disabled]="!editable" />
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 items-center">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="esobligadocontab" class="f-outputlabel">Es obligado contabilidad?</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-2">
+                        <p-checkbox size="large" name="esobligadocontab" [(ngModel)]="registro.esobligadocontab" [binary]="true" (onChange)="encerarObligadoContab()"></p-checkbox>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="leyendaobligadocontab" class="f-outputlabel">Leyenda obligado a llevar contabilidad</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <input class="!w-full" type="text" pInputText name="leyendaobligadocontab" [(ngModel)]="registro.leyendaobligadocontab" maxlength="150"
+                            [disabled]="!editable || !registro.esobligadocontab" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 items-center">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="escontribuyenteespecial" class="f-outputlabel">Es contribuyente especial?</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-2">
+                        <p-checkbox size="large" name="escontribuyenteespecial" [(ngModel)]="registro.escontribuyenteespecial" [binary]="true" (onChange)="encerarContribEspecial()"></p-checkbox>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="leyendaconesp" class="f-outputlabel">Leyenda contribuyente especial</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <input class="!w-full" type="text" pInputText name="leyendaconesp" [(ngModel)]="registro.leyendacontribuyenteespecial" maxlength="150"
+                            [disabled]="!editable || !registro.escontribuyenteespecial" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 items-center">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="esagenteretencion" class="f-outputlabel">Es agente retención?</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-2">
+                        <p-checkbox size="large" name="esagenteretencion" [(ngModel)]="registro.esagenteretencion" [binary]="true" (onChange)="encerarAgenteRetencion()"></p-checkbox>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="leyendaagenteretencion" class="f-outputlabel">Leyenda agente retención</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <input class="!w-full" type="text" pInputText name="leyendaagenteretencion" [(ngModel)]="registro.leyendaagenteretencion" maxlength="150"
+                            [disabled]="!editable || !registro.esagenteretencion" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="etiquetaagenteretencion" class="f-outputlabel">Etiqueta agente retención</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <input class="!w-full" type="text" pInputText name="etiquetaagenteretencion" [(ngModel)]="registro.etiquetaagenteretencion" maxlength="150" [disabled]="!editable" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 items-center">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="esliqcompra" class="f-outputlabel">Es liq. compra?</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-2">
+                        <p-checkbox size="large" name="esliqcompra" [(ngModel)]="registro.esliqcompra" [binary]="true" (onChange)="encerarAgenteRetencion()"></p-checkbox>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <footer>
+            <acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo"></acciones-dialogo>
+        </footer>
+    </form>
+</p-dialog>

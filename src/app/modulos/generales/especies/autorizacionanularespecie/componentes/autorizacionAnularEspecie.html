@@ -1,0 +1,165 @@
+<div class="f-acciones-cabecera grid grid-cols-1">
+    <acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+</div>
+
+<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-8">
+        <div class="col-span-12 md:col-span-2">
+            <label for="csuc" class="f-outputlabel">Sucursal</label>
+        </div>
+        <div class="col-span-12 md:col-span-8">
+            <label for="nestado" class="f-outputtext">{{appService.dtoServicios.mradicacion.nsucursal}}</label>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-8">
+        <div class="col-span-12 md:col-span-2">
+            <label for="csuc" class="f-outputlabel">Agencia</label>
+        </div>
+        <div class="col-span-12 md:col-span-8">
+            <label for="nestado" class="f-outputtext">{{appService.dtoServicios.mradicacion.nagencia}}</label>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-8">
+        <div class="col-span-12 md:col-span-2">
+            <label for="fcmodulo" class="f-outputlabel required">Módulo</label>
+        </div>
+        <div class="col-span-2 md:col-span-1">
+            <input class="!w-full" name="fcmod" type="text" pInputText [(ngModel)]="mcampos.cmodulo" required [readOnly]="true" />
+        </div>
+        <div class="col-span-9 md:col-span-4">
+            <input class="!w-full" type="text" pInputText name="fnmod" [(ngModel)]="mcampos.nmodulo" [readOnly]="true" />
+        </div>
+        <div class="col-span-1 text-right">
+            <button pButton type="button" name="lovmod" (click)="mostrarLovModulo()" icon="pi pi-directions" class="p-button-rounded" autofoco>
+            </button>
+        </div>
+        <app-lov-modulos (eventoLov)=fijarLovModulo($event)></app-lov-modulos>
+    </div>
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-8">
+        <div class="col-span-12 md:col-span-2">
+            <label for="fctipoespecie" class="f-outputlabel">Tipo de especie</label>
+        </div>
+        <div class="col-span-12 md:col-span-5">
+            <p-select class="w-full" appendTo="body" name="fctipoespecie" [options]="ltipoespecie" [(ngModel)]="mfiltrosigual.pk_ctipoespecie" required [filter]="true" filterBy="label"
+                [disabled]="!editable" (onChange)="onChangeTipoEspecie()">
+            </p-select>
+        </div>
+    </div>
+</form>
+
+<div class="f-datacontent grid col-12">
+    <div class="col-12" style="max-height: 350px;">
+        <p-table [value]="lregistros" [scrollable]="true" scrollHeight="flex" dataKey="idreg">
+            <ng-template pTemplate="caption">
+                <div class="f-table-title">Rango de especies</div>
+                <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+            </ng-template>
+            <ng-template pTemplate="header">
+                <tr>
+                    <th class="text-left">Especie</th>
+                    <th class="text-right">Valor inicial</th>
+                    <th class="text-right">Valor final</th>
+                    <th class="text-right">Usuario anula</th>
+                    <th class="text-center">Fecha ingreso anulación</th>
+                    <th class="text-left">Estado anulación</th>
+                    <th width="100" class="text-right">Acciones</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-reg>
+                <tr>
+                    <td class="text-left">{{reg.mdatos.ntipoespecie}}</td>
+                    <td class="text-right">{{reg.pk.valorinicial}}</td>
+                    <td class="text-right">{{reg.pk.valorfinal}}</td>
+                    <td class="text-right">{{reg.cusuarioanulacion}}</td>
+                    <td class="text-center">{{reg.fingreso | date:"yyyy-MM-dd HH:mm:ss"}}</td>
+                    <td class="text-left">{{reg.mdatos.nestado}}</td>
+                    <td width="100" class="text-right">
+                        <div class="f-table-actions">
+                            <acciones-reg [componente]="componentehijo" [reg]="reg" [mostrarEditar]="false" [mostrarEliminar]="false"></acciones-reg>
+                        </div>
+                    </td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </div>
+</div>
+
+<!-- Anular especies -->
+<p-dialog header="Autorización de anulación" [(visible)]="mostrarDialogoAnular" [modal]="true" position="center" [style]="{width: '800px'}" [closable]="true">
+    <div class="col-12">
+        <app-alert-dialog></app-alert-dialog>
+    </div>
+
+    <form #formDialogoAnular="ngForm" autocomplete="off">
+        <div class="grid">
+
+            <div class="grid grid-cols-12 gap-1 mb-2">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="nombrespecie" class="f-outputlabel required">Nombre especie</label>
+                </div>
+                <div class="col-span-12 md:col-span-5">
+                    <label for="nombrespecie" class="f-outputtext">{{registro.mdatos.ntipoespecie}}</label>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 gap-1 mb-2">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="estado" class="f-outputlabel required">Estado</label>
+                </div>
+                <div class="col-span-12 md:col-span-5">
+                    <p-select name="cestadocdetalle" [options]="lestadoAutorizacion" [(ngModel)]="this.registro.cdetalleestadoautorizacion" [filter]="true" filterBy="label" appendTo="body"
+                        required></p-select>
+                </div>
+            </div>
+            <div class="grid grid-cols-12 gap-1 mb-2">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="observacionanular" class="f-outputlabel required">Comentario</label>
+                </div>
+                <div class="col-span-12 md:col-span-7">
+                    <textarea variant="filled" class="!w-full" pInputTextarea name="observacionanular" [(ngModel)]="rqMantenimiento.comentario" rows="3" mayusculas required maxlength="200"></textarea>
+                </div>
+            </div>
+        </div>
+        <footer>
+            <div class="col-12 md:col-8 text-center mx-auto">
+                <button pButton type="button" name="btnanularangograbar" label="Anular" class=" w-80 mt-2 mb-2" icon="pi pi-save" [disabled]="!formDialogoAnular.valid" (click)="grabar()">
+                </button>
+            </div>
+        </footer>
+    </form>
+
+    <div class="col-12" style="max-height: 450px; width: 750px;">
+        <p-table [value]="lespeciesAnuladas" [scrollable]="true" scrollHeight="flex" dataKey="idreg">
+            <ng-template pTemplate="caption">
+                <div class="text-lg font-bold">Detalle de especies a anular</div>
+                <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+            </ng-template>
+            <ng-template pTemplate="header">
+                <tr>
+                    <th class="text-right">Num. Especie</th>
+                    <th class="text-right">Operación</th>
+                    <th class="text-center">Activa?</th>
+                    <th class="text-center">Usuario anula</th>
+                    <th class="text-center">F. Ing. Anulación</th>
+                    <th class="text-center">Estado</th>
+                    <th class="text-center">Comentario</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-reg>
+                <tr>
+                    <td class="text-right">{{reg.numespecie}}</td>
+                    <td class="text-right">{{reg.coperacion}}</td>
+                    <td class="text-center">
+                        <p-checkbox [ngModel]="reg.vigente" binary="true" [disabled]="true"></p-checkbox>
+                    </td>
+                    <td class="text-center">{{reg.cusuarioanula}}</td>
+                    <td class="text-center"> {{reg.fanula | date:"yyyy-MM-dd"}}</td>
+                    <td class="text-left">{{reg.mdatos.nestado}} </td>
+                    <td class="text-left">{{reg.observacion}} </td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </div>
+</p-dialog>

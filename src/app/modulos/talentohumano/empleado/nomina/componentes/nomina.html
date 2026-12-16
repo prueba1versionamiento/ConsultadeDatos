@@ -1,0 +1,127 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+    </div>
+    <form #formularioUsuario="ngForm" autocomplete="off">
+        <div class="f-datacontent flex p-ai-center justify-center">
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+
+                <acciones-editar [formAcciones]="formularioUsuario" [componentes]="[componentehijo]" class="grid grid-cols-12 col-span-12 gap-1 mb-1" [mostrarEditar]="mostrarEditar"></acciones-editar>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 sm:col-span-12">
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-2">
+                        <div class="col-span-12 md:col-span-6">
+                            <label for="fcanio" class="f-outputlabel required">Año</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-6">
+                            <input class="!w-full" type="text" pInputText name="fcanio" entero autofocus [(ngModel)]="mcampos.anionomina" maxlength="4" [disabled]="true" />
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-3">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="fcmes" class="f-outputlabel required">Mes</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <p-select class="w-full" appendTo="body" name="fcmes" [options]="lmes" [(ngModel)]="mcampos.mesnomina" required [disabled]="!editable" [filter]="true"
+                                filterBy="label"></p-select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-4">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="fctiponomina" class="f-outputlabel">Tipo Nomina</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <p-select class="w-full" appendTo="body" name="fctiponomina" [options]="ltiponomina" [(ngModel)]="mcampos.ctiponomina" required [disabled]="!editable" [filter]="true"
+                                filterBy="label"></p-select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 sm:col-span-1" *ngIf="!mostrarEditar">
+                        <div class="col-span-12 md:col-span-1">
+                            <button pButton type="button" name="btnlovperiodo" (click)="mostrarLovNomina()" icon="pi pi-directions" class="p-button-rounded">
+                            </button>
+                        </div>
+                        <app-lov-nomina #lovnomina (eventoCliente)="fijarLovNominaSelec($event)"></app-lov-nomina>
+                    </div>
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-1" *ngIf="!mostrarEditar">
+                        <div class="col-span-12 md:col-span-8">
+                            <label for="cerrada" class="f-outputlabel">Cerrada</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-2 flex items-center">
+                            <p-checkbox size="large" name="cerrada" [(ngModel)]="mcampos.cerrada" [binary]="true" [disabled]="!editable"></p-checkbox>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-1" *ngIf="!mostrarEditar">
+                        <div class="col-span-12 md:col-span-8">
+                            <label for="pagada" class="f-outputlabel">Pagada</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-2 flex items-center">
+                            <p-checkbox size="large" name="pagada" [(ngModel)]="mcampos.pagada" [binary]="true" [disabled]="!editable"></p-checkbox>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-2">
+                        <label for="descripcion" class="f-outputlabel">Descripción</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-10">
+                        <textarea name="descripcion" variant="filled" class="!w-full" pTextarea [rows]="2" [cols]="30" [(ngModel)]="mcampos.descripcion" maxlength="200" mayusculas
+                            [disabled]="!editable"></textarea>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </form>
+
+    <div>
+        <div class="col-span-8 md:col-span-8">
+            <p-progressBar mode="indeterminate" showValue="true" *ngIf="tran !== 40 && !lotefinalizado"></p-progressBar>
+        </div>
+
+
+        <div class="col-span-8 md:col-span-8" *ngIf="lprogreso !== null">
+            <div class="grid mb-4">
+                <div class="title_separator f-margin-0">
+                    <i class="material-icons">info</i>
+                    <span>RESULTADO DE EJECUCIÓN DEL PROCESO</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12">
+                <p-panel [header]="reg.nmodulo" [style]="{'text-align':'center'}" class="col-span-12 md:col-span-4 p-2" *ngFor="let reg of lprogreso">
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-2 sm:col-span-6 text-left">TOTAL: </div>
+                        <div class="col-span-10 sm:col-span-6 text-right">
+                            <b>{{reg.total}}</b>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-2 sm:col-span-6 text-left">ERRORES: </div>
+                        <div class="col-span-10 sm:col-span-6 text-right">
+                            <b>{{reg.error}}</b>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-2 sm:col-span-6 text-left">PORCENTAJE: </div>
+                        <div class="col-span-10 sm:col-span-6 text-right">
+                            <b>{{reg.porcentaje}} %</b>
+                        </div>
+                    </div>
+                </p-panel>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!--p-tabView>
+    <p-tabPanel header="Generación" [selected]="tran === 47">
+
+
+    </p-tabPanel>
+
+</p-tabView-->

@@ -1,0 +1,94 @@
+<div class="f-contenedor-transaccion">
+	<form #formularioUsuario="ngForm" autocomplete="off">
+		<div class="f-acciones-cabecera grid grid-cols-1">
+			<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+		</div>
+
+		<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+			<div class="col-span-12">
+				<div class="title_separator">
+					<i class="material-icons">adjust</i>
+					<span>Información del Usuario</span>
+				</div>
+				<hr />
+			</div>
+			<acciones-editar [formAcciones]="formularioUsuario" [componentes]="[componentehijo]" class="grid grid-cols-12 col-span-12 gap-1 mb-1"></acciones-editar>
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="cusuario" class="f-outputlabel required">Username:</label>
+				</div>
+				<div class="col-span-12 md:col-span-2">
+					<input class="!w-full" type="text" pInputText id="cusuario" name="cusuario" [(ngModel)]="usuario.cusuario" autofoco required mayusculas maxlength="20" [disabled]="true" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="sobrenombre" class="f-outputlabel required">Alias:</label>
+				</div>
+				<div class="col-span-12 md:col-span-2">
+					<input class="!w-full" type="text" pInputText id="sobrenombre" name="sobrenombre" [(ngModel)]="usuario.sobrenombre" maxlength="30" [disabled]="true" autofoco required />
+				</div>
+			</div>
+
+			<div class="col-span-12">
+				<div class="title_separator">
+					<i class="material-icons">adjust</i>
+					<span>Credenciales</span>
+				</div>
+				<hr />
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="anteriorcon" class="f-outputlabel required">Password Anterior</label>
+				</div>
+				<div class="col-span-12 md:col-span-2">
+					<p-inputgroup>
+						<input class="!w-full" id='anteriorcon' name='anteriorcon' [type]="showAnteriorPassword ? 'text' : 'password'" pInputText [(ngModel)]="mcampos.anteriorcon" autocomplete="off"
+							required maxlength="12" [disabled]="!editable" />
+						<p-inputgroup-addon class="cursor-pointer">
+							<i [class]="showAnteriorPassword ? 'pi pi-eye-slash' : 'pi pi-eye'" (click)="toggleAnteriorPassword()"
+								[title]="showAnteriorPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'">
+							</i>
+						</p-inputgroup-addon>
+					</p-inputgroup>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="nuevacon" class="f-outputlabel required">Nuevo password</label>
+				</div>
+				<div class="col-span-12 md:col-span-2">
+					<p-inputgroup>
+						<input class="!w-full" id='nuevacon' name='nuevacon' [type]="showNuevoPassword ? 'text' : 'password'" pInputText [(ngModel)]="mcampos.nuevacon" autocomplete="off" required
+							maxlength="12" [disabled]="!editable" />
+						<p-inputgroup-addon class="cursor-pointer">
+							<i [class]="showNuevoPassword ? 'pi pi-eye-slash' : 'pi pi-eye'" (click)="toggleNuevoPassword()" [title]="showNuevoPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'">
+							</i>
+						</p-inputgroup-addon>
+					</p-inputgroup>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="confirmarcon" class="f-outputlabel required">Confirmar nuevo password</label>
+				</div>
+				<div class="col-span-12 md:col-span-2">
+
+					<p-inputgroup>
+						<input class="!w-full" id='confirmarcon' name='confirmarcon' [type]="showConfirmarPassword ? 'text' : 'password'" pInputText [(ngModel)]="mcampos.confirmarcon"
+							autocomplete="off" required maxlength="12" [disabled]="!editable" />
+						<p-inputgroup-addon class="cursor-pointer">
+							<i [class]="showConfirmarPassword ? 'pi pi-eye-slash' : 'pi pi-eye'" (click)="toggleConfirmarPassword()"
+								[title]="showConfirmarPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'">
+							</i>
+						</p-inputgroup-addon>
+					</p-inputgroup>
+				</div>
+			</div>
+		</div>
+	</form>
+</div>

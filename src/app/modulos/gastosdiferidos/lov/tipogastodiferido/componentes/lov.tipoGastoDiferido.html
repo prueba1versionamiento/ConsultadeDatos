@@ -1,0 +1,54 @@
+<p-dialog appendTo="body" header="Clase de Gasto Diferido" [(visible)]="displayLov" [style]="{width: '850px'}" [draggable]="false" position="top">
+    <div class="col-span-12">
+        <app-alert-dialog></app-alert-dialog>
+    </div>
+
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="col-span-12 ">
+            <p-treeTable [value]="root" selectionMode="single" [(selection)]="nodoSeleccionado" (onNodeSelect)="seleccionaNodo($event)">
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="150">Nivel</th>
+                        <th width="70" class="!text-left">Código</th>
+                        <th width="50" class="!text-right">Gasto Diferido</th>
+                        <th class="!text-left">Nombre</th>
+                    </tr>
+                    <tr class="f-filtros-tbl">
+                        <th width="150"></th>
+                        <th width="70"></th>
+                        <th width="50"></th>
+                        <th class="!text-left">
+                            <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="fnombre" placeholder="Filtro" [(ngModel)]="mcampos.nombre"
+                                    mayusculas autofoco maxlength="20" (keyup.enter)="consultar()" /></p-floatlabel>
+                        </th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-rowNode let-data="rowData">
+                    <tr [ttSelectableRow]="rowNode">
+                        <td width="150">
+                            <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
+                            {{data.reg.nivel}}
+                        </td>
+                        <td width="70" class="!text-left">{{data.reg.pk.codigo}}</td>
+                        <td width="50" class="!text-right">
+                            <p-checkbox size="large" [(ngModel)]="data.reg.activo" [binary]="true" [disabled]="true" [hidden]="data.nombre=='ROOT'"></p-checkbox>
+                        </td>
+                        <td class="!text-left"><span>{{data.nombre}}</span></td>
+                    </tr>
+                </ng-template>
+            </p-treeTable>
+        </div>
+    </div>
+    <footer>
+        <div class="flex">
+            <div>
+                <button type="button" class="w-full" pButton icon="pi pi-check-circle" (click)="confirmar()" label="Confirmar">
+                </button>
+            </div>
+            <div>
+                <button type="button" class="w-full" pButton icon="pi pi-times-circle" (click)="cancelar()" label="Cancelar">
+                </button>
+            </div>
+        </div>
+    </footer>
+</p-dialog>

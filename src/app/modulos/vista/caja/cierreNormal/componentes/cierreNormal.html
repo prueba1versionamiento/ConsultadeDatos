@@ -1,0 +1,190 @@
+<div class="f-contenedor-transaccion grid grid-cols-12">
+    <div class="grid grid-cols-12 col-span-12 md:col-span-10 md:col-start-2">
+        <div class="f-acciones-cabecera col-span-12">
+            <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+        </div>
+
+        <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 col-span-12 border border-1 justify-center">
+
+            <div class="col-span-12">
+                <div class="title_separator f-margin-0">
+                    <span>Operación a cerrar</span>
+                </div>
+                <hr />
+            </div>
+            <div class="col-span-12 gap-1 my-4">
+                <app-lov-oper-vista (eventoOperVista)="fijarLovOperacionVistaSelec($event)" [componentePadre]="componentehijo"
+                    [buscarporcuenta]="tran == 130 && mod ==5?false:true"></app-lov-oper-vista>
+            </div>
+            <div class="col-span-12" *ngIf="tran === 75">
+                <div class="title_separator f-margin-0">
+                    <span>Operación a realizar crédito</span>
+                </div>
+                <hr />
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="tran === 75">
+                <div class="col-span-12 md:col-span-2">
+                    <p-floatlabel class="md-inputfield md-inputfield-fill">
+                        <input class="!w-full" name="fcoperviscre" type="text" pInputText [(ngModel)]="mcampos.coperacioncredito" [disabled]="true" />
+                        <label>Cuenta crédito</label>
+                    </p-floatlabel>
+                </div>
+                <div class="col-span-12 md:col-span-1">
+                    <p-floatlabel class="md-inputfield md-inputfield-fill">
+                        <input class="!w-full" type="text" pInputText name="fmoncre" [(ngModel)]="mcampos.cmonedacre" disabled />
+                        <label>Moneda</label>
+                    </p-floatlabel>
+                </div>
+                <div class="col-span-12 md:col-span-2 inputgroup">
+                    <button pButton type="button" id="lovoperacioncre" name="lovoperacioncre" (click)="mostrarLovOperacionVistaCre()" icon="pi pi-search"></button>
+                </div>
+                <app-lov-operacion-vista (eventoOperVista)="fijarLovOperacionVistaSelecCre($event)"></app-lov-operacion-vista>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="tran === 7600">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="fncta" class="f-outputlabel">Cuenta contable crédito</label>
+                </div>
+                <div class="col-span-9 md:col-span-8">
+                    <input class="!w-full" name="fncta" type="text" pInputText [(ngModel)]="mcampos.ncuenta" required [readOnly]="true" />
+                </div>
+                <div class="col-span-12 md:col-span-1">
+                    <button pButton type="button" id="lovocuenta" name="lovocuenta" (click)="mostrarLovCuentaContable()" icon="pi pi-directions" class="p-button-rounded"></button>
+                    <app-lov-cuentas-contables (eventoCuentaContable)="fijarLovCuentaContableSelec($event)"></app-lov-cuentas-contables>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-7 md:col-span-2">
+                    <label class="f-outputlabel required">Causal de cierre</label>
+                </div>
+                <div class="col-span-5 md:col-span-4">
+                    <p-select class="w-full" appendTo="body" id="causal" name="causal" [options]="lcausalcierre" [(ngModel)]="rqMantenimiento.ccausalcierre" required [disabled]="!editable"
+                        [filter]="true" filterBy="label"></p-select>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-7 md:col-span-2">
+                    <label class="f-outputlabel required">Monto de cierre</label>
+                </div>
+                <div class="col-span-5 md:col-span-4">
+                    <input class="!w-full" id="montocierre" name="montocierre" pInputText [(ngModel)]="montocierre" numero [disabled]="true" />
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12" *ngIf="penalidadCuentaAcumulacion">
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-7 md:col-span-2">
+                        <label class="f-outputlabel required">Intereces pagados</label>
+                    </div>
+                    <div class="col-span-4">
+                        <input class="!w-full" id="intpag" name="intpag" pInputText [(ngModel)]="mcampos.interesesacumpagados" numero [disabled]="true" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-7 md:col-span-2">
+                        <label class="f-outputlabel required">Penalidad</label>
+                    </div>
+                    <div class="col-span-4">
+                        <input class="!w-full" id="penalidad" name="penalidad" pInputText [(ngModel)]="mcampos.penalidad" numero [disabled]="true" />
+                    </div>
+                    <div class="col-span-4">
+                        <button pButton type="button" name="calpenalidad" label="CALCULAR PENALIDAD" style="margin-bottom:10px" class="f-btn" icon="pi pi-save" (click)="calcularPenalidad()">
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-2">
+                        <label for="aplicarpenalidad" class="f-outputlabel required">Aplicar penalidad</label>
+                    </div>
+                    <div class="col-span-1 md:col-span-3">
+                        <p-checkbox size="large" name="aplicarpenalidad" [(ngModel)]="aplicarpenalidad" [binary]="true" (onChange)="actualizarMontoCierre()"></p-checkbox>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="tran===55">
+                <div class="col-span-12">
+                    <div class="title_separator f-margin-0">
+                        <i class="material-icons">info</i>
+                        <span>Datos beneficiario del cheque</span>
+                    </div>
+                    <hr />
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-7 md:col-span-5">
+                        <label class="f-outputlabel required">Banco</label>
+                    </div>
+                    <div class="col-span-5 md:col-span-7">
+                        <p-select class="w-full" appendTo="body" id="banco" name="banco" [options]="lbancos" [(ngModel)]="rqMantenimiento.cbanco" (onChange)="filtrarCuentasBanco($event.value)"
+                            required [disabled]="!editable" [filter]="true" filterBy="label">
+                        </p-select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-7 md:col-span-5">
+                        <label class="f-outputlabel required">Cuenta a girar cheque</label>
+                    </div>
+                    <div class="col-span-5 md:col-span-7">
+                        <p-select class="w-full" appendTo="body" name="ctabanco" [options]="lcuentasbanco" [(ngModel)]="rqMantenimiento.cuentabanco" required [filter]="true"
+                            filterBy="label"></p-select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-7 md:col-span-5">
+                        <label for="numchqemi" class="f-outputlabel required">Número cheque</label>
+                    </div>
+                    <div class="col-span-5 md:col-span-7">
+                        <input class="!w-full" name="numchqemi" type="text" pInputText [(ngModel)]="rqMantenimiento.documento" entero required maxlength="7" />
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-7 md:col-span-5">
+                        <label for="benefi" class="f-outputlabel required">Beneficiario</label>
+                    </div>
+                    <div class="col-span-5 md:col-span-7">
+                        <input class="!w-full" name="benefi" type="text" pInputText [(ngModel)]="rqMantenimiento.beneficiario" mayusculas required maxlength="80" />
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-7 md:col-span-5">
+                        <label for="consepto" class="f-outputlabel required">Concepto</label>
+                    </div>
+                    <div class="col-span-5 md:col-span-7">
+                        <textarea variant="filled" class="!w-full" pTextarea name="consepto" [(ngModel)]="rqMantenimiento.comentario" required mayusculas maxlength="180" rows="3"
+                            [disabled]="!editable"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-span-12"></div>
+            <div class="grid grid-cols-12 col-span-12 md:col-span-6 md:col-start-4" *ngIf="this.tran === 53">
+                <app-imprimir class="col-span-12"></app-imprimir>
+            </div>
+
+        </form>
+
+        <div class="f-datacontent grid grid-cols-12 gap-1">
+            <div class="grid grid-cols-12 col-span-6 gap-1" *ngIf="grabo && this.tran === 75 && this.tran !== 53">
+                <div class="col-span-12 md:col-span-3">
+                    <label class="f-outputlabel">Descargar reporte</label>
+                </div>
+                <div class="col-span-12 md:col-span-8 flex justify-end">
+                    <app-jasper #jasper [componente]="componentehijo" mostr metododescargar="descargarReporte" [mostrarexcel]="false"></app-jasper>
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-6 gap-1" *ngIf="grabo && tran === 75 && cproducto !== 3">
+                <div class="col-span-12 md:col-span-3">
+                    <label class="f-outputlabel">Solicitud Cierre Cuenta</label>
+                </div>
+                <div class="col-span-12 md:col-span-8 flex justify-end">
+                    <app-jasper #jasper [componente]="componentehijo" mostr metododescargar="descargarSolicitud" [mostrarexcel]="false"></app-jasper>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

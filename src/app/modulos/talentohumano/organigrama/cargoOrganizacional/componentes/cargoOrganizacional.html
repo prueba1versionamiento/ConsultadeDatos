@@ -1,0 +1,90 @@
+<p-dialog appendTo="body" header="" [(visible)]="mostrarDialogoRegistros" [modal]="true" position="center" appendTo="body">
+    <div class="col-span-12">
+        <p-table [value]="lregistrosPorArea" [scrollable]="true" scrollHeight="350px" [tableStyle]="{'min-width': '80rem'}" dataKey="idreg">
+            <ng-template pTemplate="caption">
+                <div class="text-lg font-bold">Cargos del Area: {{this.mcampos.narea}}</div>
+                <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+            </ng-template>
+            <ng-template pTemplate="header">
+                <tr>
+                    <th style="width:20%" class="!text-left">Código</th>
+                    <th style="width:30%" class="!text-left">Nombre</th>
+                    <th style="width:20%" class="!text-right">Orden</th>
+                    <th style="width:10%" class="!text-left">Acciones</th>
+                </tr>
+                <tr class="f-filtros-tbl">
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-reg>
+                <tr>
+                    <td class="!text-left">{{reg.pk.ccargo}}</td>
+                    <td class="!text-left">{{reg.nombre}}</td>
+                    <td class="!text-right">{{reg.orden}}</td>
+                    <td>
+                        <div class="f-table-actions">
+                            <acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+                        </div>
+                    </td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="summary">
+                <div class="f-acciones-footer" *ngIf="ins">
+                    <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+                </div>
+            </ng-template>
+        </p-table>
+    </div>
+</p-dialog>
+
+<p-dialog appendTo="body" header="" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" appendTo="body">
+    <form #formDialogoProv="ngForm" autocomplete="off">
+        <div class="f-dialogo " style="max-width: 650px">
+            <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="ccargo" class="f-outputlabel required">Código</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-4">
+                        <input class="!w-full" type="text" pInputText name="ccargo" [(ngModel)]="registro.pk.ccargo" required entero maxlength="4" [disabled]="true" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="nombre" class="f-outputlabel required">Nombre</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-9">
+                        <input class="!w-full" type="text" pInputText name="nombre" [(ngModel)]="registro.nombre" required mayusculas maxlength="60" [disabled]="!editable" required />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="orden" class="f-outputlabel required">Orden</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-3">
+                        <input class="!w-full" type="text" pInputText name="orden" [(ngModel)]="registro.orden" required entero maxlength="3" [disabled]="!editable" required />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="activo" class="f-outputlabel">Activo?</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <p-checkbox size="large" name="activo" [(ngModel)]="registro.activo" [binary]="true" [disabled]="!editable"></p-checkbox>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </form>
+    <footer>
+        <acciones-dialogo [formAcciones]="formDialogoProv" [componente]="componentehijo"></acciones-dialogo>
+    </footer>
+</p-dialog>

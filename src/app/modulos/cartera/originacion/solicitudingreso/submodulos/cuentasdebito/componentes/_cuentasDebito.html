@@ -1,0 +1,77 @@
+<div class="f-contenedor-transaccion">
+
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="col-span-12">
+            <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Cuentas débito</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="100" class="!text-left">Operación vista</th>
+                        <!-- <th class="!text-left">Monto</th> -->
+                        <th width="100" class="!text-left">Acciones</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td width="100" class="!text-left">{{reg.coperacionvista}}</td>
+                        <!-- <td class="!text-left">{{reg.montodeb}}</td> -->
+
+                        <td width="100">
+                            <div class="f-table-actions">
+                                <acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="summary">
+                    <div class="f-acciones-footer" *ngIf="ins">
+                        <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+                    </div>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>
+
+
+<app-lov-operacion-vista (eventoOperVista)="fijarLovOperacionVistaSelec($event)"></app-lov-operacion-vista>
+<p-dialog appendTo="body" header="Cuenta débito" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" [style]="{width: '600px'}">
+    <form #formDialogo="ngForm" autocomplete="off">
+        <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="coperacionvista" class="f-outputlabel required">Operación</label>
+                </div>
+                <div class="col-span-9 md:col-span-7">
+                    <input class="!w-full" id="coperacionvista" name="coperacionvista" type="text" pInputText [(ngModel)]="registro.coperacionvista" [readOnly]="true" required />
+                </div>
+                <div class="col-span-2 md:col-span-1">
+                    <input class="!w-full" type="text" pInputText id="cmoneda" name="cmoneda" [(ngModel)]="registro.mdatos.cmoneda" [readOnly]="true" />
+                </div>
+                <div class="col-span-1">
+                    <button pButton type="button" id="lovoperacion" name="lovoperacion" (click)="mostrarLovOperacionVista()" icon="pi pi-directions" class="p-button-rounded">
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-2">
+					<label for="montodeb" class="f-outputlabel">Monto</label>
+				</div>
+		    	<div class="col-span-12 md:col-span-2">
+		    		<p-inputgroup>
+    <p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+    <input class="!w-full" type="text" pInputText id="montodeb" name="montodeb" [(ngModel)]="registro.monto" numero [disabled]="!editable" />
+</p-inputgroup>
+				</div>
+			</div> -->
+        </div>
+        <footer>
+            <acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo"></acciones-dialogo>
+        </footer>
+    </form>
+</p-dialog>

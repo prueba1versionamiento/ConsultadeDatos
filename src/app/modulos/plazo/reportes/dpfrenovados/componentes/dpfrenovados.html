@@ -1,0 +1,28 @@
+<div class="f-contenedor-transaccion grid grid-cols-12">
+	<div class="col-span-12 flex justify-center">
+		<div class="w-full md:w-10/12">
+			<div class="f-acciones-cabecera flex w-full justify-end">
+				<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+			</div>
+			<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+				<div class="col-span-12 md:col-span-9">
+					<app-lov-oper-plazo (eventoOperPlazo)="fijarLovOperacionPlazoSelec($event)" [componentePadre]="componentehijo"></app-lov-oper-plazo>
+				</div>
+
+			</form>
+		</div>
+	</div>
+	<div class="col-span-12 flex justify-center my-3">
+		<div class="w-full md:w-1/2">
+			<div class="flex justify-center">
+				<div class="col-span-2">
+					<label class="f-outputlabel">Polizas de la renovación</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<app-jasper [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporte">
+					</app-jasper>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

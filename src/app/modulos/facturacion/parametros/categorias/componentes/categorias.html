@@ -1,0 +1,79 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+    </div>
+
+
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+    </form>
+
+
+    <div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12">
+            <p-treeTable [value]="root" selectionMode="single" [(selection)]="nodoSeleccionado">
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="150">Código</th>
+                        <th class="!text-left">Nombre</th>
+                        <th width="130">Acciones</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-rowNode let-data="rowData">
+                    <tr [ttSelectableRow]="rowNode">
+                        <td width="150">
+                            <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
+                            {{data.reg.pk.copcion}}
+                        </td>
+                        <td class="!text-left"><span [className]="!data.reg.eshoja? '':''">{{data.nombre}}</span></td>
+                        <td width="130" class="!text-right">
+                            <div class="f-table-actions">
+                                <app-acciones-arbol [componente]="componentehijo" [nodo]="rowNode"></app-acciones-arbol>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+            </p-treeTable>
+        </div>
+
+    </div>
+</div>
+
+
+<p-dialog appendTo="body" header="Impuesto" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center">
+    <form #formDialogo="ngForm" autocomplete="off">
+        <div class="f-dialogo" style="max-width: 650px">
+            <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="tipoitem" class="f-outputlabel required">Tipo nodo</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-9">
+                        <p-selectButton [unselectable]="true" styleClass="!w-full" style="width: 100% !important;" name="tipoitem" [options]="tiposmenu" [(ngModel)]="registro.eshoja"
+                            [disabled]="!editable || !registro.esnuevo"></p-selectButton>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="pk" class="f-outputlabel required">Código</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-2">
+                        <input class="!w-full" type="text" pInputText name="pk" [(ngModel)]="registro.pk" required entero [disabled]="true" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="nombre" class="f-outputlabel required">Nombre</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <input class="!w-full" type="text" pInputText name="nombre" [(ngModel)]="registro.nombre" required mayusculas maxlength="60" autofoco [disabled]="!editable" />
+                    </div>
+                </div>
+            </div>
+            <footer>
+                <acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo"></acciones-dialogo>
+            </footer>
+        </div>
+    </form>
+</p-dialog>

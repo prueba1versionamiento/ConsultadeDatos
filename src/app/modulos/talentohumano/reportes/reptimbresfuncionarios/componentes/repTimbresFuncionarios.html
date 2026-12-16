@@ -1,0 +1,57 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+    </div>
+
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 col-span-12 gap-1 mb-1 border border-1">
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-2 justify-center">
+            <div class="col-span-12 md:col-span-1">
+                <label for="fdesde" class="f-outputlabel required">Desde</label>
+            </div>
+            <div class="col-span-12 md:col-span-2">
+                <p-datepicker id="fdesde" name="fdesde" [(ngModel)]="mcampos.fdesde" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual"
+                    [dateFormat]="formatofecha" required  appendTo="body"></p-datepicker>
+            </div>
+            <div class="col-span-12 md:col-span-1">
+                <label for="fhasta" class="f-outputlabel required">Hasta</label>
+            </div>
+            <div class="col-span-12 md:col-span-2">
+                <p-datepicker id="fhasta" name="fhasta" [(ngModel)]="mcampos.fhasta" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual"
+                    [dateFormat]="formatofecha" required [minDate]="mcampos.fdesde"  appendTo="body"></p-datepicker>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12  gap-1 mb-2 justify-center">
+            <div class="col-span-12 md:col-span-1">
+                <label for="identiinfgen" class="f-outputlabel">Cédula</label>
+            </div>
+            <div class="col-span-12 md:col-span-2">
+                <input class="!w-full" type="text" pInputText id="identiinfgen" name="identiinfgen" [(ngModel)]="mcampos.identificacion" maxlength="10" entero />
+            </div>
+            <div class="col-span-12 md:col-span-1">
+                <label for="usuariozima" class="f-outputlabel">Usuario Zima</label>
+            </div>
+            <div class="col-span-12 md:col-span-2">
+                <input class="!w-full" type="text" pInputText id="usuariozima" name="usuariozima" [(ngModel)]="mcampos.usuariozima" maxlength="9" entero />
+            </div>
+        </div>
+    </form>
+
+
+    <div class="col-span-12 flex justify-center my-3">
+        <div class="!text-right">
+            <label class="f-outputlabel">Timbres Lunes a Viernes</label>
+        </div>
+        <div class="!text-left">
+            <app-jasper #lunesviernes [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporteHoras" clasealineacion="!text-center"></app-jasper>
+        </div>
+    </div>
+    <div class="col-span-12 flex justify-center my-3">
+        <div class="!text-right">
+            <label class="f-outputlabel">Timbres Sábado y Domingo</label>
+        </div>
+        <div class="!text-left">
+            <app-jasper #sabadodomingo [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporteHorasExtras" clasealineacion="!text-center"></app-jasper>
+        </div>
+    </div>
+</div>

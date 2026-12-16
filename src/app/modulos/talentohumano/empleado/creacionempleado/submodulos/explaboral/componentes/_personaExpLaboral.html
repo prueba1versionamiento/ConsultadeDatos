@@ -1,0 +1,300 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="350px" dataKey="idreg">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Experiencia laboral</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th class="!text-left">Empresa</th>
+						<th class="!text-left">Fecha de inicio</th>
+						<th class="!text-left">Fecha fin</th>
+						<th class="!text-left">Telefono fijo</th>
+						<th class="!text-left">Celular</th>
+						<th class="!text-left">Email</th>
+
+						<th width="150" class="!text-left">Acciones</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td class="!text-left">{{reg.nombreempresa}}</td>
+						<td class="!text-left">{{integerToFormatoFechaISO(reg.finicio)}}</td>
+						<td class="!text-left">{{integerToFormatoFechaISO(reg.ffin)}}</td>
+						<td class="!text-left">{{reg.telefonofijo}}</td>
+						<td class="!text-left">{{reg.celular}}</td>
+						<td class="!text-left">{{reg.email}}</td>
+
+						<td width="150">
+							<div class="f-table-actions">
+								<acciones-reg [componente]="componentehijo" [reg]="reg">
+									<div class="f-btn-line">
+										<button type="button" class="w-full" pButton icon="pi pi-list" (click)="mostrarListaReferenciaLaboral(reg)" class="p-button-rounded" title="Mostrar referencias"
+											*ngIf="!reg.esnuevo">
+										</button>
+									</div>
+								</acciones-reg>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary">
+					<div class="f-acciones-footer" *ngIf="ins">
+						<button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+					</div>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>
+
+
+<p-dialog appendTo="body" header="Experiencia laboral" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" [style]="{width: '700px'}" [contentStyle]="{'overflow':'visible'}">
+	<form #formDialogo="ngForm" autocomplete="off">
+		<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="empresaexplab" class="f-outputlabel required">Empresa</label>
+				</div>
+				<div class="col-span-12 md:col-span-9">
+					<input class="!w-full" type="text" pInputText name="empresaexplab" [(ngModel)]="registro.nombreempresa" maxlength="80" mayusculas required [disabled]="!editable" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="celexplab" class="f-outputlabel">Celular</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<p-inputMask name="celexplab" [(ngModel)]="registro.celular" mask="(999)-999999999" [disabled]="!editable"></p-inputMask>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="telefonofijoexplab" class="f-outputlabel">Telefono fijo</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<p-inputMask name="telefonofijoexplab" [(ngModel)]="registro.telefonofijo" mask="(99)-9999-999" [disabled]="!editable"></p-inputMask>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="extexplab" class="f-outputlabel">Extensión</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<input class="!w-full" type="text" pInputText name="extexplab" [(ngModel)]="registro.extension" maxlength="6" entero [disabled]="!editable" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="emailref" class="f-outputlabel">Email</label>
+				</div>
+				<div class="col-span-12 md:col-span-9">
+					<input class="!w-full" type="text" pInputText name="emailref" [(ngModel)]="registro.email" maxlength="120" [disabled]="!editable" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="cargo" class="f-outputlabel required">Cargo</label>
+				</div>
+				<div class="col-span-12 md:col-span-9">
+					<input class="!w-full" type="text" pInputText name="cargo" [(ngModel)]="registro.cargo" maxlength="80" mayusculas required [disabled]="!editable" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="descexplab" class="f-outputlabel required">Funciones</label>
+				</div>
+				<div class="col-span-12 md:col-span-9">
+					<textarea variant="filled" class="!w-full" pTextarea name="descexplab" [(ngModel)]="registro.funciones" mayusculas maxlength="1000" rows="6" required
+						[disabled]="!editable"></textarea>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="finicioexplab" class="f-outputlabel required">Fecha de inicio</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<p-datepicker name="finicioexplab" [(ngModel)]="registro.mdatos.finicio" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+						[yearRange]="(anioactual-20)+':'+anioactual" [maxDate]="fechaactual" [disabled]="!editable" [dateFormat]="formatofecha" showButtonBar="true" required></p-datepicker>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="ffinexplab" class="f-outputlabel">Fecha fin</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<p-datepicker name="ffinexplab" [(ngModel)]="registro.mdatos.ffin" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="(anioactual-20)+':'+anioactual"
+						[maxDate]="fechaactual" [disabled]="!editable" [dateFormat]="formatofecha" showButtonBar="true"></p-datepicker>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="motivosalida" class="f-outputlabel">Motivo de salida</label>
+				</div>
+				<div class="col-span-12 md:col-span-9">
+					<p-select class="w-full" appendTo="body" name="cmotsalidacdetalle" [options]="lmotivosalida" [(ngModel)]="registro.cmotsalidacdetalle" required [disabled]="!editable"
+						[filter]="true" filterBy="label"></p-select>
+				</div>
+			</div>
+		</div>
+
+		<footer>
+			<acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo"></acciones-dialogo>
+		</footer>
+	</form>
+</p-dialog>
+
+
+<app-persona-ref-laboral [expLaboral]="componentehijo"></app-persona-ref-laboral>
+
+<p-dialog appendTo="body" header="Lista de referencias laborales" [(visible)]="refLaboral.mostrarDialogoLista" [modal]="true" position="center" [style]="{width: '60vw'}">
+	<form #formDialogoListaRefLaboral="ngForm" autocomplete="off">
+		<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+			<div class="col-span-12">
+				<p-table [value]="refLaboral.obtenerRegistrosRefLaboral()" [scrollable]="true" scrollHeight="350px" dataKey="idreg">
+					<ng-template pTemplate="caption">
+						<div class="text-lg font-bold">Referencias laborales</div>
+						<acciones-consulta [componente]="refLaboral.componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+					</ng-template>
+					<ng-template pTemplate="header">
+						<tr>
+							<th class="!text-left">Nombre</th>
+							<th class="!text-left">Identificación</th>
+							<th class="!text-left">Celular</th>
+							<th class="!text-left">Email</th>
+							<th class="!text-left">Cargo</th>
+
+							<th width="100" class="!text-left">Acciones</th>
+						</tr>
+					</ng-template>
+					<ng-template pTemplate="body" let-reg>
+						<tr>
+							<td class="!text-left">{{reg.nombre}}</td>
+							<td class="!text-left">{{reg.identificacion}}</td>
+							<td class="!text-left">{{reg.celular}}</td>
+							<td class="!text-left">{{reg.email}}</td>
+							<td class="!text-left">{{reg.cargo}}</td>
+
+							<td width="100">
+								<div class="f-table-actions">
+									<acciones-reg [componente]="refLaboral.componentehijo" [reg]="reg"></acciones-reg>
+								</div>
+							</td>
+						</tr>
+					</ng-template>
+					<ng-template pTemplate="summary">
+						<div class="f-acciones-footer" *ngIf="ins">
+							<button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="refLaboral.crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+						</div>
+					</ng-template>
+				</p-table>
+			</div>
+		</div>
+	</form>
+</p-dialog>
+
+
+<p-dialog appendTo="body" header="Referencia laboral" [(visible)]="refLaboral.mostrarDialogoGenerico" [modal]="true" position="center" [style]="{width: '700px'}"
+	[contentStyle]="{'overflow':'visible'}">
+	<form #formDialogoRefLaboral="ngForm" autocomplete="off">
+		<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="nombrereflab" class="f-outputlabel required">Nombre persona</label>
+				</div>
+				<div class="col-span-12 md:col-span-9">
+					<input class="!w-full" type="text" pInputText name="nombrereflab" [(ngModel)]="refLaboral.registro.nombre" maxlength="80" mayusculas required [disabled]="!editable" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="identifreflab" class="f-outputlabel required">Identificación</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<input class="!w-full" type="text" pInputText name="identifreflab" [(ngModel)]="refLaboral.registro.identificacion" maxlength="20" required entero [disabled]="!editable" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="celreflab" class="f-outputlabel">Celular</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<p-inputMask name="celreflab" [(ngModel)]="refLaboral.registro.celular" mask="(999)-999999999" [disabled]="!editable"></p-inputMask>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="telefonofijoreflab" class="f-outputlabel">Telefono fijo</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<p-inputMask name="telefonofijoreflab" [(ngModel)]="refLaboral.registro.telefonofijo" mask="(99)-9999-999" [disabled]="!editable"></p-inputMask>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="extreflab" class="f-outputlabel">Extensión</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<input class="!w-full" type="text" pInputText name="extreflab" [(ngModel)]="refLaboral.registro.extension" maxlength="6" entero [disabled]="!editable" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="emailreflab" class="f-outputlabel">Email</label>
+				</div>
+				<div class="col-span-12 md:col-span-9">
+					<input class="!w-full" type="text" pInputText name="emailreflab" [(ngModel)]="refLaboral.registro.email" maxlength="120" [disabled]="!editable" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="cargoreflab" class="f-outputlabel">Cargo</label>
+				</div>
+				<div class="col-span-12 md:col-span-9">
+					<input class="!w-full" type="text" pInputText name="cargoreflab" [(ngModel)]="refLaboral.registro.cargo" maxlength="80" mayusculas [disabled]="!editable" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="profesioncdetallereflab" class="f-outputlabel required">Profesión</label>
+				</div>
+				<div class="col-span-12 md:col-span-9">
+					<p-select class="w-full" appendTo="body" name="profesioncdetallereflab" [options]="lprofesion" [(ngModel)]="refLaboral.registro.profesioncdetalle" [disabled]="!editable"
+						[filter]="true" filterBy="label"></p-select>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="ocupacionreflab" class="f-outputlabel">Ocupación</label>
+				</div>
+				<div class="col-span-12 md:col-span-9">
+					<input class="!w-full" type="text" pInputText name="ocupacionreflab" [(ngModel)]="refLaboral.registro.ocupacion" maxlength="120" mayusculas [disabled]="!editable" />
+				</div>
+			</div>
+
+		</div>
+
+		<footer>
+			<acciones-dialogo [formAcciones]="formDialogoRefLaboral" [componente]="refLaboral.componentehijo"></acciones-dialogo>
+		</footer>
+	</form>
+</p-dialog>

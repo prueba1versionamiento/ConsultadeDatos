@@ -1,0 +1,648 @@
+$zFiltrosMdInputFieldBg: #f7f7f7;
+
+html {
+    font-size: clamp(0.7rem, 0.3rem + 0.4819vw, 0.8rem) !important;
+}
+
+/** tabs transacciones*/
+p-tab.tabs-app-item .p-tabview-nav-link {
+    background: transparent !important;
+    font-weight: bold !important;
+    padding: 0.25rem 0.35rem !important;
+}
+
+p-tab.tabs-app-item {
+    margin: 0 2px -1px !important;
+    border-width: 1px !important;
+    background-color: #f7f7f7;
+    border-color: #bfbfbf;
+    border-style: solid;
+    border-radius: 2px 2px 0px 0px;
+    border-bottom: none;
+    padding: 0rem 0.2rem 0rem 0.7rem !important;
+    font-weight: 700;
+}
+
+p-tab.tabs-app-item.p-tab-active {
+    background-color: #fff1c9 !important;
+    border-color: #ffce3d !important;
+    font-weight: bold;
+    border-bottom-style: solid;
+}
+
+/* ordena tabs */
+.p-tabview-nav {
+    -moz-flex-flow: wrap;
+    -webkit-flex-flow: wrap;
+    flex-flow: wrap;
+}
+
+li.tabs-app-item.ng-star-inserted.f-tab-vacio {
+    display: none;
+}
+
+/* fin ordena tabs */
+
+.p-tabview-nav li.f-tab-allow-hidden.p-disabled {
+    display: none;
+}
+
+.p-tabview .p-tabview-nav .tabs-app-item~.p-tabview-ink-bar {
+    height: 0px !important;
+    background-color: transparent !important;
+}
+
+.f-tabview-main .p-tabview .p-tabview-nav .p-tabview-ink-bar {
+    // background-color: $accentColor;
+    min-width: 50px;
+}
+
+/** fin tabs transacciones*/
+
+
+/** acciones cabecera */
+acciones-cabecera {
+    /*para un solo tab*/
+    /*position: absolute;*/
+
+    /*para un multitab*/
+    position: initial;
+    top: 70px;
+    right: 15px;
+    float: right;
+    margin-bottom: 10px;
+}
+
+@media(max-width: 650px) {
+    acciones-cabecera {
+        display: flex;
+        align-items: center;
+        top: 0px;
+        right: initial;
+        position: relative;
+    }
+
+    acciones-cabecera span {
+        padding: .3em;
+    }
+}
+
+.f-acciones-cab-tabla {
+    margin: 3px 0px 0px 5px;
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    display: inline-flex;
+}
+
+app-jasper .f-outputtext {
+    color: rgba(0, 0, 0, .60) !important;
+}
+
+.f-acciones-footer {
+    margin-left: 0px;
+    margin-top: 3px;
+    display: inline-flex;
+    width: 100%;
+}
+
+/** fin acciones cabecera*/
+
+
+/** jasper */
+app-jasper {
+    display: block;
+}
+
+.f-excel,
+.f-excel-round {
+    background-repeat: no-repeat !important;
+    background-image: url(../images/excel.png) !important;
+    background-size: 25px;
+    background-position: center;
+}
+
+.f-pdf,
+.f-pdf-round {
+    background-repeat: no-repeat !important;
+    background-image: url(../images/pdf.png) !important;
+    background-size: 25px;
+    background-position: center;
+}
+
+.f-pdf,
+.f-excel {
+    width: 21px !important;
+    height: 21px !important;
+}
+
+.f-pdf-round,
+.f-excel-round {
+    width: 16px !important;
+    height: 16px !important;
+    border-radius: 20px !important;
+}
+
+button[icon="f-pdf"],
+button[icon="f-excel"] {
+    padding: 0.35rem !important;
+    width: 2.7rem !important;
+    height: 2.7rem;
+}
+
+/** fin jasper*/
+
+
+/** filtros*/
+.f-filtros {
+    padding: 15px 10px 10px 10px !important;
+    margin-bottom: 10px !important;
+    box-shadow: 0 0px 10px rgba(0, 0, 0, 0.12), 0 0px 0px rgba(0, 0, 0, 0.24) !important;
+    width: 100%;
+}
+
+.f-filtros *[class*="f-outputlabel"] {
+    text-align: left;
+    background-color: #fdfdfd;
+}
+
+.f-filtros-tbl th {
+    // background: #fbfbfb !important;
+    border-bottom: solid 1px $zFiltrosMdInputFieldBg !important;
+}
+
+.f-filtros .md-inputfield input {
+    opacity: 1 !important;
+    background-color: $zFiltrosMdInputFieldBg;
+}
+
+.f-filtros .md-inputfield input[readonly]:hover,
+.f-filtros .md-inputfield input[readonly]:focus {
+    background-color: $zFiltrosMdInputFieldBg !important;
+}
+
+.f-filtros .md-inputfield input:disabled {
+    background-image: none;
+}
+
+.f-filtros .md-inputfield .p-select-filter {
+    background-color: inherit !important;
+}
+
+.md-inputfield.md-inputfield-fill input,
+.md-inputfield.md-inputfield-fill .p-select-label,
+.p-datable-header tr .p-inputtext {
+    color: var(--primary-color);
+    transition: none;
+    font-weight: bold;
+    // height: 25px;
+    /*border: none;*/
+
+}
+
+:host ::ng-deep .p-table .md-inputfield.md-inputfield-fill input,
+:host ::ng-deep .p-table .md-inputfield.md-inputfield-fill .p-inputtext,
+:host ::ng-deep .p-table .md-inputfield.md-inputfield-fill .p-select-label,
+:host ::ng-deep .p-table .md-inputfield.md-inputfield-fill .p-datepicker input,
+:host ::ng-deep .p-table .md-inputfield.md-inputfield-fill .p-datepicker .p-inputtext {
+    color: var(--p-primary-color) !important;
+}
+
+// .p-input-filled {
+//     .p-float-label {
+
+//         input:focus~label,
+//         input.p-filled~label,
+//         textarea:focus~label,
+//         textarea.p-filled~label,
+//         .p-inputwrapper-focus~label,
+//         .p-inputwrapper-filled~label {
+//             margin-top: -20px !important;
+//         }
+//     }
+// }
+
+/** fin filtros*/
+
+
+/** tablas */
+.text-lg font-bold {
+    font-size: 14px;
+    display: inline-block;
+    margin-top: 2px;
+    height: 25px;
+    // color: #ffffff;
+}
+
+.p-datatable-header {
+    text-align: center;
+    min-height: 28px;
+}
+
+tbody.p-datatable-tbody {
+    tr:nth-child(even) {
+        background: #f8f9fa;
+    }
+}
+
+//Se agrega para que el texto sea adapta a un ancho
+tbody.p-datatable-tbody {
+    td {
+        white-space: normal;
+        max-width: 200px;
+        word-wrap: break-word;
+    }
+}
+
+thead.p-datatable-thead tr:first-child>th {
+    background-color: #727176;
+    color: var(--p-surface-0);
+}
+
+// thead.p-datatable-thead {
+
+//     //Se agrega perzonalizacion de las cabezeras de las tablas
+//     tr:first-child>th {
+//         background-color: #f8f8f8 !important;
+//     }
+// }
+
+.p-datatable-scrollable .p-datatable-thead,
+.p-datatable-scrollable .p-datatable-tbody,
+.p-datatable-scrollable .p-datatable-tfoot {
+    display: table-row-group !important;
+}
+
+.p-datatable-scrollable .p-datatable-thead>tr,
+.p-datatable-scrollable .p-datatable-tbody>tr,
+.p-datatable-scrollable .p-datatable-tfoot>tr {
+    display: table-row !important;
+}
+
+.p-datatable-scrollable .p-datatable-thead>tr>th,
+.p-datatable-scrollable .p-datatable-tbody>tr>td,
+.p-datatable-scrollable .p-datatable-tfoot>tr>td {
+    display: table-cell !important;
+    border: 0px;
+}
+
+/** fin tablas */
+
+
+
+/** lista multiple */
+.f-listamultiple {
+    display: inline-flex;
+    -webkit-flex-flow: row wrap;
+    flex-flow: row wrap;
+}
+
+.f-listamultiple-item {
+    box-shadow: inset 0 0 0 1px #777777;
+    padding: 0.3em 0.3em 0.2em 0.5em;
+    border-radius: 10rem;
+    margin: 1px 1px 1px 0px;
+    white-space: nowrap;
+}
+
+.f-listamultiple-item-text {
+    max-width: 110px;
+    display: inline-block;
+}
+
+.f-listamultiple-close {
+    background: #9d9d9d;
+    padding: 4px 4px 3px 4px;
+    border-radius: 10px;
+    color: #ffffff;
+    margin-left: 4px;
+}
+
+/** fin lista multiple */
+
+
+/** separator*/
+.title_separator {
+    display: inline-block;
+    width: 100%;
+    font-weight: bold;
+    padding: 4px 40px 4px 4px;
+    margin-bottom: 1px;
+}
+
+.title_separator_bg {
+    display: inline-block;
+    padding: 4px 40px 4px 4px;
+    background-color: #727176;
+    border-radius: 5px 10px 0px 0px;
+    color: #ffffff;
+    margin-bottom: 1px;
+}
+
+.f-separator-acciones {
+    display: inline;
+    width: 100%;
+}
+
+.title_separator .fa,
+.title_separator .material-icons,
+.title_separator_bg .fa,
+.title_separator_bg .material-icons {
+    margin-right: 5px;
+    vertical-align: middle;
+    font-size: 1.6em !important;
+}
+
+.title_separator+hr,
+.title_separator_bg+hr {
+    margin-top: 0px;
+    margin-bottom: 5px;
+}
+
+.title_separator_box {
+    margin-top: 20px;
+    font-weight: bold;
+    box-shadow: 0px 0px 10px;
+    padding: 5px 10px 5px 10px;
+    margin: 40px 0px 5px 0px;
+}
+
+.separador-linea {
+    display: inline-block;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.title_separator_sub {
+    font-weight: bold;
+    padding: 4px 10px 4px 5px;
+    display: flex;
+    background-color: #868686;
+    color: #ffffff;
+}
+
+/** fin separator*/
+
+
+// /** visor pdf*/
+// .f-dialog-viewer #viewerContainer,
+// .f-dialog-viewer .pdfViewer {
+//     background-color: inherit;
+// }
+
+// ngx-extended-pdf-viewer .body {
+//     background: none !important;
+// }
+
+// /** fin visor pdf*/
+
+
+/** bpm*/
+.f-bpm-data {
+    display: block;
+    margin-bottom: 10px;
+}
+
+.f-bpm-monitor {
+    width: 92% !important;
+    height: 90% !important;
+    overflow: auto !important;
+}
+
+.f-bpm-monitor .p-dialog-content {
+    height: 100%;
+}
+
+.f-mpb-thumbnail {
+    top: 0;
+    left: 0px;
+    border: 7px solid #ddd;
+    cursor: pointer;
+    border-radius: 4px;
+    padding: 5px;
+}
+
+/** fin bpm*/
+
+
+
+/** requeridos */
+
+.ng-valid[required]:not(p-inputmask):not(p-datepicker):not(p-select):not(p-multiselect):not(p-selectbutton):not(p-radiobutton),
+.ng-valid.required:not(p-inputmask):not(p-datepicker):not(p-select):not(p-multiselect):not(p-selectbutton):not(p-radiobutton),
+p-inputmask.ng-valid[required] .p-inputtext,
+p-inputmask.ng-valid.required .p-inputtext,
+p-datepicker.ng-valid[required] .p-inputtext,
+p-datepicker.ng-valid.required .p-inputtext,
+.p-inputtext .ng-valid {
+    border-left: 4px solid #42A948 !important;
+    display: flex;
+    /* green */
+}
+
+.ng-invalid:not(form):not(p-inputmask):not(p-select):not(p-multiselect):not(p-selectbutton):not(p-radiobutton),
+p-inputmask.ng-invalid .p-inputtext,
+p-datepicker.ng-invalid {
+    border-left: 4px solid #a94442 !important;
+    display: flex;
+    /* red */
+}
+
+p-select.ng-invalid {
+    border-left: 4px solid #a94442 !important;
+}
+
+// p-select.ng-invalid .p-select-label {
+//     border-left: none !important;
+// }
+
+p-select.ng-valid[required],
+p-select.ng-valid.required {
+    border-left: 3px solid #42A948 !important;
+    /* verde */
+}
+
+p-multiselect.ng-invalid .p-multiselect-label-container {
+    border-left: 4px solid #a94442 !important;
+}
+
+p-multiselect.ng-valid[required] .p-multiselect-label-container,
+p-multiselect.ng-valid.required .p-multiselect-label-container {
+    border-left: 3px solid #42A948 !important;
+}
+
+/* Cuando el campo es inválido */
+p-selectbutton.ng-invalid {
+    border-left: 4px solid #a94442 !important;
+    /* Rojo */
+}
+
+/* Cuando el campo es válido */
+p-selectbutton.ng-valid[required],
+p-selectbutton.ng-valid.required,
+p-selectbutton.ng-valid .p-selectbutton .p-component {
+    border-left: 4px solid #42A948 !important;
+    /* Verde */
+}
+
+p-radiobutton.ng-invalid .p-radiobutton-box {
+    box-shadow: -6px 0 0 0 #a94442 !important;
+}
+
+.p-radiobutton.p-variant-filled.p-radiobutton-checked .p-radiobutton-box {
+    background: #42A948 !important;
+    border-color: #42A948 !important;
+}
+
+// p-radiobutton.ng-valid[required] .p-radiobutton-box,
+// p-radiobutton.ng-valid.required .p-radiobutton-box {
+//     box-shadow: -6px 0 0 0 #42A948 !important;
+// }
+
+/** fin requeridos */
+
+
+/** elementos adicionales */
+.f-titulo {
+    margin: 2px 0px 0px 0px;
+    padding: 5px 10px;
+    border-radius: 15px;
+    /* background-color: #f4f4f4; */
+    color: #828282;
+}
+
+.f-btn-line {
+    display: inline-block;
+    padding: 0px 2px 0px 2px;
+}
+
+.f-btn {
+    width: initial !important;
+}
+
+.f-outputlabel {
+    width: 100%;
+    display: inline-block;
+    padding: 0.3rem 1.5rem 0.3rem 0.5rem;
+    font-weight: bold;
+}
+
+.f-outputtext {
+    display: block;
+    padding: 0.3rem 0.3rem 0.3rem 0.5rem;
+    position: relative;
+    width: 100%;
+}
+
+.f-tabview-center .p-tabview-nav {
+    justify-content: center !important;
+}
+
+.z-query-button {
+    background: var(--primary-color-400);
+}
+
+/** fin elementos adicionales */
+
+/** componentes primeng */
+p-celleditor {
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+.p-dialog {
+    max-height: 100% !important;
+}
+
+/** fin componentes primeng */
+
+
+.p-tablist-tab-list {
+    flex-flow: wrap;
+}
+
+/* Componentes  p-selectButton para utilizar dos botones*/
+.toggle-container-col-span-2 {
+    width: 50%;
+}
+
+.toggle-container-col-span-2 .p-togglebutton {
+    width: 100% !important;
+}
+
+.p-datepicker-panel {
+    min-width: 250px !important;
+}
+
+
+/* =======================
+   SHADOW SYSTEM (GLOBAL)
+   ======================= */
+
+.shadow-none {
+    box-shadow: none;
+}
+
+.shadow-1 {
+    box-shadow:
+        0px 3px 5px rgba(0, 0, 0, 0.02),
+        0px 0px 2px rgba(0, 0, 0, 0.05),
+        0px 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.shadow-2 {
+    box-shadow:
+        0px 4px 10px rgba(0, 0, 0, 0.03),
+        0px 0px 2px rgba(0, 0, 0, 0.06),
+        0px 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.shadow-3 {
+    box-shadow:
+        0px 1px 8px rgba(0, 0, 0, 0.08),
+        0px 3px 4px rgba(0, 0, 0, 0.1),
+        0px 1px 4px -1px rgba(0, 0, 0, 0.1);
+}
+
+.shadow-4 {
+    box-shadow:
+        0px 1px 10px rgba(0, 0, 0, 0.12),
+        0px 4px 5px rgba(0, 0, 0, 0.14),
+        0px 2px 4px -1px rgba(0, 0, 0, 0.2);
+}
+
+.shadow-5 {
+    box-shadow:
+        0px 1px 7px rgba(0, 0, 0, 0.1),
+        0px 4px 5px -2px rgba(0, 0, 0, 0.12),
+        0px 10px 15px -5px rgba(0, 0, 0, 0.2);
+}
+
+.shadow-6 {
+    box-shadow:
+        0px 3px 5px rgba(0, 0, 0, 0.06),
+        0px 7px 9px rgba(0, 0, 0, 0.12),
+        0px 20px 25px -8px rgba(0, 0, 0, 0.18);
+}
+
+.shadow-7 {
+    box-shadow:
+        0px 7px 30px rgba(0, 0, 0, 0.08),
+        0px 22px 30px 2px rgba(0, 0, 0, 0.15),
+        0px 8px 10px rgba(0, 0, 0, 0.15);
+}
+
+.shadow-8 {
+    box-shadow:
+        0px 9px 46px 8px rgba(0, 0, 0, 0.12),
+        0px 24px 38px 3px rgba(0, 0, 0, 0.14),
+        0px 11px 15px rgba(0, 0, 0, 0.2);
+}
+
+.p-togglebutton.p-togglebutton-checked .p-togglebutton-content {
+    background: var(--primary-color) !important;
+}
+
+.p-togglebutton.p-togglebutton-checked {
+    color: #ffffff !important;
+}

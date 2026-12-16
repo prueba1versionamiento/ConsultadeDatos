@@ -1,0 +1,287 @@
+<div class="grid grid-cols-12 gap-1 mb-2 justify-center">
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="grid grid-cols-12 col-span-2 gap-1">
+            <div class="col-span-12">
+                <label for="total" class="f-outputlabel required">Total factura</label>
+            </div>
+            <div class="col-span-12">
+                <label for="total" class="f-outputtext">{{ingresoordencompra.orden.registro.total | number:'1.2-2'}}</label>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-2 gap-1">
+            <div class="col-span-12">
+                <label for="totalapagar" class="f-outputlabel required">Total a pagar</label>
+            </div>
+            <div class="col-span-12">
+                <label for="totalapagar" class="f-outputtext">{{ingresoordencompra.orden.registro.totalapagar | number:'1.2-2'}}</label>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-2 gap-1">
+            <div class="col-span-12">
+                <label for="totalabonado" class="f-outputlabel required">Pagado</label>
+            </div>
+            <div class="col-span-12">
+                <label for="totalabonado" class="f-outputtext">{{ingresoordencompra.orden.registro.totalabonado | number:'1.2-2'}}</label>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-2 gap-1">
+            <div class="col-span-12">
+                <label for="totalPendiente" class="f-outputlabel required">Pendiente</label>
+            </div>
+            <div class="col-span-12">
+                <label for="totalPendiente" class="f-outputtext">{{ingresoordencompra.orden.registro.totalapagar - ingresoordencompra.orden.registro.totalabonado |
+                    number:'1.2-2'}}</label>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-span-12">
+        <p-table [value]="lregistros" [scrollable]="true" scrollHeight="400px">
+            <ng-template pTemplate="header">
+                <tr>
+                    <th width="30" class="!text-left">Código</th>
+                    <th width="120" class="!text-left">Tipo pago</th>
+                    <th width="80" class="!text-left">Fecha ingreso</th>
+                    <th width="80" class="!text-left">Banco origen</th>
+                    <th width="80" class="!text-left">Cuenta origen</th>
+                    <th width="80" class="!text-left">Banco destino</th>
+                    <th width="80" class="!text-left">Cuenta destino</th>
+                    <th width="80" class="!text-left">Tipo Cuenta</th>
+                    <th width="50" class="!text-right">Monto</th>
+                    <th width="80" class="!text-left">Estado</th>
+                    <th width="70" class="!text-right">Acciones</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-reg>
+                <tr>
+                    <td width="30" class="!text-left">{{reg.pk}}</td>
+                    <td width="120" class="!text-left">{{reg.mdatos.ntipopago}}</td>
+                    <td width="80" class="!text-left">{{reg.fingreso | fechaentero}}</td>
+                    <td width="80" class="!text-left">{{reg.mdatos.nbancoorigen}} </td>
+                    <td width="80" class="!text-left">{{reg.cuentabancoorg}}</td>
+                    <td width="80" class="!text-left">{{reg.mdatos.nbancodestino}} </td>
+                    <td width="80" class="!text-left">{{reg.cuentabancodest}}</td>
+                    <td width="80" class="!text-left">{{reg.mdatos.ntipocuenta}}</td>
+                    <td width="50" class="!text-right">{{reg.monto | number:'1.2-2'}}</td>
+                    <td width="80" class="!text-left">{{reg.mdatos.nestadopago}}</td>
+                    <td width="70" class="!text-right">
+                        <div class="f-table-actions">
+                            <acciones-reg [componente]="componentehijo" [reg]="reg" [mostrarEditar]="reg.esnuevo" [mostrarEliminar]="reg.esnuevo"></acciones-reg>
+                        </div>
+                    </td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="footer">
+                <tr>
+                    <td colspan="6" width="480" class="!text-right">Total</td>
+                    <td width="80" class="!text-right">
+                        <label class="p-pr-3">{{(totalPagado + this.totalAPagar) | number: '1.2-2'}}</label>
+                    </td>
+                    <td width="80"></td>
+                    <td width="70"></td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="summary">
+                <div class="f-acciones-footer">
+                    <button type="button" class="w-full" pButton icon="pi pi-list" label="Agregar Pago" class="f-btn text-left" (click)="menuaccionespagos.toggle($event)"></button>
+                </div>
+            </ng-template>
+        </p-table>
+    </div>
+</div>
+
+<p-menu #menuaccionespagos [popup]="true" [model]="accionespagos" class="f-menu-275"></p-menu>
+<app-lov-cuentas-proveedor #lovcuentasproveedorinterna (eventoLov)="fijarLovCuentasProveedorInterna($event)"></app-lov-cuentas-proveedor>
+<app-lov-cuentas-proveedor #lovcuentasproveedorexternacash (eventoLov)="fijarLovCuentasProveedorExternaCash($event)"></app-lov-cuentas-proveedor>
+<app-lov-cuentas-proveedor #lovcuentasproveedorexternaspi (eventoLov)="fijarLovCuentasProveedorExternaSpi($event)"></app-lov-cuentas-proveedor>
+
+<p-dialog appendTo="body" header="Anticipo transferencia" [(visible)]="mostrarDialogoCuentaBancaria" [modal]="true" position="center" [style]="{width: '40vw'}">
+    <div class="col-span-12">
+        <app-alert-dialog></app-alert-dialog>
+    </div>
+    <form #formDialogoTransferencia="ngForm" autocomplete="off">
+        <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="ntipopago" class="f-outputlabel required">Tipo pago</label>
+                </div>
+                <div class="col-span-12 md:col-span-9">
+                    <label for="ntipopago" class="f-outputtext">{{registro.mdatos.ntipopago}}</label>
+                </div>
+            </div>
+
+            <div class="col-span-12" *ngIf="[1,5].includes(registro.ctipopago)">
+                <div class="title_separator">
+                    <i class="material-icons">label_outline</i>
+                    <span>Origen</span>
+                </div>
+                <hr />
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="[1,5].includes(registro.ctipopago)">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="cbancoorigen" class="f-outputlabel required">Banco origen</label>
+                </div>
+                <div class="col-span-12 md:col-span-9">
+                    <p-select class="w-full" appendTo="body" name="cbancoorigen" [options]="linstfinanciera" [(ngModel)]="registro.cbancoorigen" [disabled]="!editable || registro.ctipopago==5"
+                        [filter]="true" filterBy="label" (onChange)="filtrarCuentasBancoOrigen()" appendTo="body" required *ngIf="registro.esnuevo"></p-select>
+
+                    <label for="cbancoorigen" class="f-outputtext" *ngIf="!registro.esnuevo">{{registro.mdatos.nbancoorigen}}</label>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="[1,5].includes(registro.ctipopago)">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="cuentabancoorg" class="f-outputlabel required">Cuenta banco origen</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <p-select class="w-full" appendTo="body" name="cuentabancoorg" [options]="lcuentasbanco" [(ngModel)]="registro.cuentabancoorg" required
+                        [readonly]="!editable || registro.ctipopago==5" [filter]="true" filterBy="label" appendTo="body" *ngIf="registro.esnuevo"></p-select>
+
+                    <label for="cuentabancoorg" class="f-outputtext" *ngIf="!registro.esnuevo">{{registro.cuentabancoorg}}</label>
+                </div>
+            </div>
+
+            <div class="col-span-12" *ngIf="[1,5].includes(registro.ctipopago)">
+                <div class="title_separator">
+                    <i class="material-icons">label_outline</i>
+                    <span>Destino</span>
+                </div>
+                <hr />
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="nbancodestino" class="f-outputlabel required">Banco destino</label>
+                </div>
+                <div class="col-span-12 md:col-span-9">
+                    <label for="nbancodestino" class="f-outputtext">{{registro.mdatos.nbancodestino}}</label>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="ntipocuenta" class="f-outputlabel reqiured">Tipo cuenta destino</label>
+                </div>
+                <div class="col-span-12 md:col-span-9">
+                    <label for="ntipocuenta" class="f-outputtext">{{registro.mdatos.ntipocuenta}}</label>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="cuentabancodest" class="f-outputlabel required">Cuenta banco destino</label>
+                </div>
+                <div class="col-span-12 md:col-span-9">
+                    <label for="cuentabancodest" class="f-outputtext">{{registro.cuentabancodest}}</label>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="monto" class="f-outputlabel required">Monto</label>
+                </div>
+                <div class="col-span-12 md:col-span-3">
+                    <input class="!w-full" type="text" pInputText name="monto" [(ngModel)]="registro.monto" numero maxlength="15" [disabled]="!editable || !registro.esnuevo" required autofoco />
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="monto" class="f-outputlabel">Comentario</label>
+                </div>
+                <div class="col-span-6 md:col-span-9">
+                    <textarea pTextarea variant="filled" class="!w-full" name="comentario" [(ngModel)]="registro.comentario" [disabled]="!editable || !registro.esnuevo" maxlength="500"
+                        rows="3"></textarea>
+                </div>
+            </div>
+        </div>
+        <footer>
+            <acciones-dialogo [formAcciones]="formDialogoTransferencia" [componente]="componentehijo"></acciones-dialogo>
+        </footer>
+    </form>
+</p-dialog>
+
+
+<p-dialog appendTo="body" header="Anticipo en cheque" [(visible)]="mostrarDialogoCheque" [modal]="true" position="center" [style]="{width: '40vw'}">
+    <div class="col-span-12">
+        <app-alert-dialog></app-alert-dialog>
+    </div>
+    <form #formDialogoCheque="ngForm" autocomplete="off">
+        <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="ntipopago" class="f-outputlabel required">Tipo pago</label>
+                </div>
+                <div class="col-span-12 md:col-span-9">
+                    <label for="ntipopago" class="f-outputtext">{{registro.mdatos.ntipopago}}</label>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="ntipocuenta" class="f-outputlabel reqiured">Tipo cuenta</label>
+                </div>
+                <div class="col-span-12 md:col-span-9">
+                    <label for="ntipocuenta" class="f-outputtext">{{registro.mdatos.ntipocuenta}}</label>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="cbancoorigen" class="f-outputlabel required">Banco origen</label>
+                </div>
+                <div class="col-span-12 md:col-span-9">
+                    <p-select class="w-full" appendTo="body" name="cbancoorigen" [options]="linstfinanciera" [(ngModel)]="registro.cbancoorigen" [disabled]="!editable" [filter]="true" filterBy="label"
+                        (onChange)="filtrarCuentasBancoOrigen()" appendTo="body" required *ngIf="registro.esnuevo"></p-select>
+
+                    <label for="cbancoorigen" class="f-outputtext" *ngIf="!registro.esnuevo">{{registro.mdatos.nbancoorigen}}</label>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="cuentabancoorg" class="f-outputlabel required">Cuenta banco origen</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <p-select class="w-full" appendTo="body" name="cuentabancoorg" [options]="lcuentasbanco" [(ngModel)]="registro.cuentabancoorg" required [filter]="true" filterBy="label"
+                        appendTo="body" *ngIf="registro.esnuevo"></p-select>
+
+                    <label for="cuentabancoorg" class="f-outputtext" *ngIf="!registro.esnuevo">{{registro.cuentabancoorg}}</label>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="numcheque" class="f-outputlabel required">No. cheque</label>
+                </div>
+                <div class="col-span-12 md:col-span-3">
+                    <input class="!w-full" type="text" pInputText name="numcheque" [(ngModel)]="registro.numcheque" entero-l maxlength="7" [disabled]="!editable || !registro.esnuevo" required />
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="monto" class="f-outputlabel required">Monto</label>
+                </div>
+                <div class="col-span-12 md:col-span-3">
+                    <input class="!w-full" type="text" pInputText name="monto" [(ngModel)]="registro.monto" numero maxlength="15" [disabled]="!editable || !registro.esnuevo" required />
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="monto" class="f-outputlabel">Comentario</label>
+                </div>
+                <div class="col-span-6 md:col-span-9">
+                    <textarea pTextarea variant="filled" class="!w-full" name="comentario" [(ngModel)]="registro.comentario" [disabled]="!editable || !registro.esnuevo" maxlength="500"
+                        rows="3"></textarea>
+                </div>
+            </div>
+        </div>
+        <footer>
+            <acciones-dialogo [formAcciones]="formDialogoCheque" [componente]="componentehijo"></acciones-dialogo>
+        </footer>
+    </form>
+</p-dialog>

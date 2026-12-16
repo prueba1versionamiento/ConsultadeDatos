@@ -1,0 +1,144 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+    </div>
+
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="col-span-12">
+            <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Tipos de errores de comprobantes</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="40" class="!text-left">Código</th>
+                        <th width="40" class="!text-left">Código legal</th>
+                        <th width="150" class="!text-left">Nombre</th>
+                        <th width="200" class="!text-left">Motivo</th>
+                        <th width="50" class="!text-center">Recepcion</th>
+                        <th width="50" class="!text-center">Autorización</th>
+                        <th width="50" class="!text-center">Validación emisor</th>
+                        <th width="50" class="!text-center">Es error</th>
+                        <th width="60" class="!text-center"> Acciones</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td width="40" class="!text-left">{{reg.pk}}</td>
+                        <td width="40" class="!text-left">{{reg.clegal}}</td>
+                        <td width="150" class="!text-left">{{reg.nombre}}</td>
+                        <td width="200" class="!text-left">{{reg.motivo}}</td>
+                        <td width="50">
+                            <div class="flex justify-center">
+                                <p-checkbox size="large" [ngModel]="reg.recepcion" [binary]="true" [disabled]="true"></p-checkbox>
+                            </div>
+                        </td>
+                        <td width="50">
+                            <div class="flex justify-center">
+                                <p-checkbox size="large" [ngModel]="reg.autorizacion" [binary]="true" [disabled]="true"></p-checkbox>
+                            </div>
+                        </td>
+                        <td width="50">
+                            <div class="flex justify-center">
+                                <p-checkbox size="large" [ngModel]="reg.valemisor" [binary]="true" [disabled]="true"></p-checkbox>
+                            </div>
+                        </td>
+                        <td width="50">
+                            <div class="flex justify-center">
+                                <p-checkbox size="large" [ngModel]="reg.eserror" [binary]="true" [disabled]="true"></p-checkbox>
+                            </div>
+                        </td>
+
+                        <td width="60" class="!text-center">
+                            <div class="flex justify-center">
+                                <acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="summary">
+                    <div class="f-acciones-footer" *ngIf="ins">
+                        <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+                    </div>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>
+
+
+
+<p-dialog appendTo="body" header="Tipo de error comprobante" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" [style]="{width: '600px'}">
+    <form #formDialogo="ngForm" autocomplete="off">
+        <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="Fclegal" class="f-outputlabel required">Código legal</label>
+                </div>
+                <div class="col-span-12 md:col-span-4">
+                    <input class="!w-full" type="text" pInputText name="Fclegal" [(ngModel)]="registro.clegal" required maxlength="2" [disabled]="!editable">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="fnombre" class="f-outputlabel required">Nombre</label>
+                </div>
+                <div class="col-span-12 md:col-span-9">
+                    <input class="!w-full" type="text" pInputText name="fnombre" [(ngModel)]="registro.nombre" required mayusculas maxlength="100" [disabled]="!editable">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="fmotivo" class="f-outputlabel required">Motivo</label>
+                </div>
+                <div class="col-span-12 md:col-span-9">
+                    <input class="!w-full" type="text" pInputText name="fmotivo" [(ngModel)]="registro.motivo" required mayusculas maxlength="500" [disabled]="!editable">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 items-center">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="recepcion" class="f-outputlabel ">Recepción</label>
+                </div>
+                <div class="col-span-12 md:col-span-2">
+                    <p-checkbox size="large" name="recepcion" [(ngModel)]="registro.recepcion" [binary]="true"></p-checkbox>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 items-center">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="fautorizacion" class="f-outputlabel ">Autorización</label>
+                </div>
+                <div class="col-span-12 md:col-span-2">
+                    <p-checkbox size="large" name="fautorizacion" [(ngModel)]="registro.autorizacion" [binary]="true"></p-checkbox>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 items-center">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="fvalem" class="f-outputlabel ">Validación emisor</label>
+                </div>
+                <div class="col-span-12 md:col-span-2">
+                    <p-checkbox size="large" name="fvalem" [(ngModel)]="registro.valemisor" [binary]="true"></p-checkbox>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 items-center">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="ferror" class="f-outputlabel ">Es error</label>
+                </div>
+                <div class="col-span-12 md:col-span-2">
+                    <p-checkbox size="large" name="ferror" [(ngModel)]="registro.eserror" [binary]="true"></p-checkbox>
+                </div>
+            </div>
+
+        </div>
+        <footer>
+            <acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo"></acciones-dialogo>
+        </footer>
+    </form>
+</p-dialog>

@@ -1,0 +1,124 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+    </div>
+
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="col-span-12">
+            <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Fracción básica IR naturales</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="50" class="!text-right">Código</th>
+                        <th width="70" class="!text-right">Año</th>
+                        <th width="100" class="!text-right">Monto mínimo</th>
+                        <th width="100" class="!text-right">Monto máxico</th>
+                        <th width="100" class="!text-right">Monto impuesto</th>
+                        <th width="100" class="!text-right">Porcentaje impuesto</th>
+                        <th width="100" class="!text-center">Acciones</th>
+                    </tr>
+                    <tr>
+                        <th width="50"></th>
+                        <th width="70" class="!text-right"><input class="!w-full" type="text" pInputText name="fanio" [(ngModel)]="mfiltros.pk_anio" entero maxlength="60"
+                                (keyup.enter)="ejecutarCons($event)"></th>
+                        <th width="100"></th>
+                        <th width="100"></th>
+                        <th width="100"></th>
+                        <th width="100"></th>
+                        <th width="100"></th>
+
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td width="50" class="!text-right">{{reg.pk.csecuencia}}</td>
+                        <td width="70" class="!text-right">{{reg.pk.anio}}</td>
+                        <td width="100" class="!text-right">{{reg.montominimo}}</td>
+                        <td width="100" class="!text-right">{{reg.montomaximo}}</td>
+                        <td width="100" class="!text-right">{{reg.montoimpuesto}}</td>
+                        <td width="100" class="!text-right">{{reg.porcentajeimpuesto}}</td>
+                        <td width="100" class="!text-center">
+                            <div class="flex justify-center">
+                                <acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="summary">
+                    <div class="f-acciones-footer" *ngIf="ins">
+                        <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+                    </div>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>
+
+
+
+<p-dialog appendTo="body" header="Fracción básica IR naturales" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" [style]="{width: '650px'}">
+    <form #formDialogo="ngForm" autocomplete="off">
+        <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="pkcdetalle" class="f-outputlabel">Código:</label>
+                </div>
+                <div class="col-span-12 md:col-span-2">
+                    <input class="!w-full" type="text" pInputText id="pkcdetalle" name="pkcdetalle" [(ngModel)]="registro.pk.csecuencia" [disabled]="true" />
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="pkanio" class="f-outputlabel required">Año:</label>
+                </div>
+                <div class="col-span-12 md:col-span-2">
+                    <input class="!w-full" type="text" pInputText name="pkanio" [(ngModel)]="registro.pk.anio" required entero maxlength="4" [disabled]="!editable || !registro.esnuevo">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="montominimo" class="f-outputlabel required">Monto mínimo:</label>
+                </div>
+                <div class="col-span-12 md:col-span-5">
+                    <input class="!w-full" type="text" pInputText name="montominimo" [(ngModel)]="registro.montominimo" required numero maxlength="19" [disabled]="!editable">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="montomaximo" class="f-outputlabel">Monto máximo:</label>
+                </div>
+                <div class="col-span-12 md:col-span-5">
+                    <input class="!w-full" type="text" pInputText name="montomaximo" [(ngModel)]="registro.montomaximo" numero maxlength="19" [disabled]="!editable">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="montoimpuesto" class="f-outputlabel required">Monto impuesto:</label>
+                </div>
+                <div class="col-span-12 md:col-span-5">
+                    <input class="!w-full" type="text" pInputText name="montoimpuesto" [(ngModel)]="registro.montoimpuesto" required numero maxlength="19" [disabled]="!editable">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="porcentajeimpuesto" class="f-outputlabel required">Porcentaje impuesto:</label>
+                </div>
+                <div class="col-span-12 md:col-span-5">
+                    <input class="!w-full" type="text" pInputText name="porcentajeimpuesto" [(ngModel)]="registro.porcentajeimpuesto" required numero maxlength="19" [disabled]="!editable">
+                </div>
+            </div>
+
+        </div>
+        <footer>
+            <acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo"></acciones-dialogo>
+        </footer>
+    </form>
+</p-dialog>

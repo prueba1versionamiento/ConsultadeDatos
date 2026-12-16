@@ -1,0 +1,127 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 border border-1">
+		<div class="col-span-12 md:col-span-8 md:col-start-3">
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-2">
+					<label for="fconcepto" class="f-outputlabel required">Concepto</label>
+				</div>
+				<div class="col-span-9 md:col-span-1">
+					<input class="!w-full" id="fconcepto" name="fconcepto" type="text" pInputText [(ngModel)]="mcampos.cconcepto" [readOnly]="true" />
+				</div>
+				<div class="col-span-2 md:col-span-8">
+					<input class="!w-full" type="text" pInputText id="fnconcepto" name="fnconcepto" [(ngModel)]="mcampos.nconcepto" [readOnly]="true" />
+				</div>
+				<div class="col-span-1">
+					<button pButton type="button" id="lovconcepto" name="lovconcepto" (click)="mostrarLovConcepto()" icon="pi pi-directions" class="p-button-rounded"></button>
+				</div>
+				<app-lov-concepto (eventoConcepto)="fijarLovConceptoSelec($event)"></app-lov-concepto>
+			</div>
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="comentario" class="f-outputlabel required">Comentario:</label>
+				</div>
+				<div class="col-span-12 md:col-span-9">
+					<textarea pTextarea variant="filled" class="!w-full" name="comentario" [(ngModel)]="rqMantenimiento.comentario" required mayusculas autofoco maxlength="150" rows="3"></textarea>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="tran == 12 || tran==14">
+				<!-- <div class="col-span-12">
+				<div class="title_separator f-margin-0">
+					<i class="material-icons">info</i>
+					<span>Datos del depositante</span>
+				</div>
+				<hr />
+			</div> -->
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-7 md:col-span-3">
+						<label class="f-outputlabel required">Identificación</label>
+					</div>
+					<div class="col-span-5 md:col-span-3">
+						<p-select class="w-full" appendTo="body" name="tipoidentipersonatran" [options]="ltipoidentificacion" [(ngModel)]="rqMantenimiento.tipoidentipersonatran" required
+							[filter]="true" filterBy="label"></p-select>
+					</div>
+					<div class="col-span-5 md:col-span-6">
+						<input class="!w-full" name="identipersonatran" type="text" pInputText [(ngModel)]="rqMantenimiento.identipersonatran" required />
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-7 md:col-span-3">
+						<label for="numpap" class="f-outputlabel required">Nombre</label>
+					</div>
+					<div class="col-span-5 md:col-span-9">
+						<input class="!w-full" name="nombrepersonatran" type="text" pInputText [(ngModel)]="rqMantenimiento.nombrepersonatran" mayusculas required />
+					</div>
+				</div>
+			</div>
+		</div>
+	</form>
+
+
+	<form #formulario="ngForm" autocomplete="off">
+		<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-6 md:col-start-4">
+				<p-table [value]="lregistros" [scrollable]="true" #tabla>
+					<ng-template pTemplate="caption">
+						<div class="text-lg font-bold">{{titulo}}</div>
+					</ng-template>
+					<ng-template pTemplate="header">
+						<tr>
+							<th>Rubro</th>
+							<th class="!text-right">Monto</th>
+						</tr>
+					</ng-template>
+					<ng-template pTemplate="body" let-reg>
+						<tr>
+							<td>{{reg.nombre}}</td>
+							<td class="!text-right">
+								<p-inputgroup>
+									<p-inputgroup-addon>
+										<i class="pi pi-dollar"></i>
+									</p-inputgroup-addon>
+									<input class="!w-full" [name]="reg.nombre" pInputText [(ngModel)]="reg.monto" numero maxlength="10" (ngModelChange)="sumaTotal()" />
+								</p-inputgroup>
+							</td>
+
+						</tr>
+					</ng-template>
+					<ng-template pTemplate="footer">
+						<tr>
+							<td class="!text-right">TOTAL: </td>
+							<td class="!text-right !px-0">
+								<p-inputgroup>
+									<p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+									<div class="p-inputtext p-component text-right">
+										{{total | number:'1.2-2' }}
+									</div>
+								</p-inputgroup>
+							</td>
+						</tr>
+					</ng-template>
+					<ng-template pTemplate="summary">
+					</ng-template>
+				</p-table>
+			</div>
+
+		</div>
+	</form>
+
+	<div class="col-span-12"></div>
+
+	<div class="f-datacontent grid grid-cols-12 gap-1" *ngIf="!estaVacio(mensaje)">
+		<div class="grid grid-cols-12 col-span-7 gap-1">
+			<div class="col-span-12 md:col-span-6">
+				<label class="f-outputlabel">Descargar reporte</label>
+			</div>
+			<div class="col-span-12 md:col-span-6">
+				<app-jasper #reporte [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporte" clasealineacion="f-float-right"></app-jasper>
+			</div>
+		</div>
+	</div>
+
+
+</div>

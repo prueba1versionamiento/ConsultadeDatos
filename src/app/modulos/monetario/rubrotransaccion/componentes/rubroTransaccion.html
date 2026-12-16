@@ -1,0 +1,198 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-2">
+				<label for="fpkcmodulo" class="f-outputlabel required">Transacción</label>
+			</div>
+			<div class="col-span-2 md:col-span-1">
+				<input class="!w-full" id="fpkcmodulo" name="fpkcmodulo" type="text" pInputText [(ngModel)]="mfiltros.pk_cmodulo" required [readOnly]="true" />
+			</div>
+			<div class="col-span-2 md:col-span-1">
+				<input class="!w-full" id="fpkctransaccion" name="fpkctransaccion" type="text" pInputText [(ngModel)]="mfiltros.pk_ctransaccion" required [readOnly]="true" />
+			</div>
+			<div class="col-span-9 md:col-span-4">
+				<input class="!w-full" type="text" pInputText id="fntransaccion" name="fntransaccion" [(ngModel)]="mcampos.ntransaccion" [readOnly]="true" />
+			</div>
+			<div class="col-span-1 md:col-span-3">
+				<button pButton type="button" id="lovtransacciones" name="lovtransacciones" (click)="mostrarLovTransacciones()" icon="pi pi-directions" class="p-button-rounded"></button>
+			</div>
+			<app-lov-transacciones (eventoTransaccion)="fijarLovTransaccionesSelec($event)"></app-lov-transacciones>
+		</div>
+	</form>
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Rubros por Transacción</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="80" class="!text-right">Cod.Rubro</th>
+						<th class="!text-left">Rubro</th>
+						<th width="80" class="!text-right">Cod. Rubro Par</th>
+						<th width="80" class="!text-right">Cod. Rubro IVA</th>
+						<th width="80" class="!text-center">Débito?</th>
+						<th width="80" class="!text-center">Ingresa valor página?</th>
+						<th width="80" class="!text-center">Deshabilitar en página?</th>
+						<th width="80" class="!text-center">Persistir rubro?</th>
+						<th width="80" class="!text-center">Controla lavado dinero?</th>
+						<th width="80" class="!text-center">Genera cxc cheques?</th>
+						<th width="100" class="!text-left">Acciones</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td width="80" class="!text-right">{{reg.pk.crubro}}</td>
+						<td class="!text-left">{{reg.csaldo}}</td>
+						<td width="80" class="!text-right">{{reg.crubropar}}</td>
+						<td width="80" class="!text-right">{{reg.rubroiva}}</td>
+						<td width="80">
+							<div class="flex justify-center">
+								<p-checkbox size="large" [ngModel]="reg.debito" [binary]="true" [disabled]="true"></p-checkbox>
+							</div>
+						</td>
+						<td width="80">
+							<div class="flex justify-center">
+								<p-checkbox size="large" [ngModel]="reg.ingreso" [binary]="true" [disabled]="true"></p-checkbox>
+							</div>
+						</td>
+						<td width="80">
+							<div class="flex justify-center">
+								<p-checkbox size="large" [ngModel]="reg.desabilitarpagina" [binary]="true" [disabled]="true"></p-checkbox>
+							</div>
+						</td>
+						<td width="80">
+							<div class="flex justify-center">
+								<p-checkbox size="large" [ngModel]="reg.grabar" [binary]="true" [disabled]="true"></p-checkbox>
+							</div>
+						</td>
+						<td width="80">
+							<div class="flex justify-center">
+								<p-checkbox size="large" [ngModel]="reg.controllavado" [binary]="true" [disabled]="true"></p-checkbox>
+							</div>
+						</td>
+						<td width="80">
+							<div class="flex justify-center">
+								<p-checkbox size="large" [ngModel]="reg.generacxxcheques" [binary]="true" [disabled]="true"></p-checkbox>
+							</div>
+						</td>
+						<td width="100">
+							<div class="f-table-actions">
+								<acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary">
+					<div class="f-acciones-footer" *ngIf="ins">
+						<button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+					</div>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>
+
+<p-dialog appendTo="body" header="Saldo por Transacción" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center">
+	<form #formDialogoProv="ngForm" autocomplete="off">
+		<div class="f-dialogo" style="max-width: 700px">
+			<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="csaldo" class="f-outputlabel required">Rubro</label>
+					</div>
+					<div class="col-span-2 md:col-span-2">
+						<input class="!w-full" id="csaldo" name="csaldo" type="text" pInputText [(ngModel)]="registro.csaldo" required [readOnly]="true" />
+					</div>
+					<div class="col-span-9 md:col-span-5">
+						<input class="!w-full" type="text" pInputText id="nombre" name="nombre" [(ngModel)]="registro.mdatos.nombre" [readOnly]="true" />
+					</div>
+					<div class="col-span-1 md:col-span-2">
+						<button pButton type="button" id="lovsaldo" name="lovsaldo" (click)="mostrarLovSaldo()" icon="pi pi-directions" class="p-button-rounded"></button>
+					</div>
+					<app-lov-saldo (eventoCliente)="fijarLovSaldoSelec($event)"></app-lov-saldo>
+				</div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="pkcrubro" class="f-outputlabel required">Código rubro</label>
+					</div>
+					<div class="col-span-12 md:col-span-2">
+						<input class="!w-full" type="text" pInputText id="pkcrubro" name="pkcrubro" [(ngModel)]="registro.pk.crubro" required entero maxlength="2"
+							[disabled]="!editable && !registro.esnuevo" />
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="crubropar" class="f-outputlabel">Rubro par</label>
+					</div>
+					<div class="col-span-12 md:col-span-2">
+						<input class="!w-full" type="text" pInputText id="crubropar" name="crubropar" [(ngModel)]="registro.crubropar" entero maxlength="2" [disabled]="!editable" />
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="rubiva" class="f-outputlabel">Rubro IVA</label>
+					</div>
+					<div class="col-span-12 md:col-span-2">
+						<input class="!w-full" type="text" pInputText id="rubiva" name="rubiva" [(ngModel)]="registro.rubroiva" entero maxlength="2" [disabled]="!editable" />
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="debito" class="f-outputlabel">Débito</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<p-checkbox size="large" name="debito" [(ngModel)]="registro.debito" [binary]="true"></p-checkbox>
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="ingreso" class="f-outputlabel">Ingreso valor página</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<p-checkbox size="large" name="ingreso" [(ngModel)]="registro.ingreso" [binary]="true"></p-checkbox>
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="desabilitarpagina" class="f-outputlabel">Deshabilitar en página</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<p-checkbox size="large" name="activo" [(ngModel)]="registro.desabilitarpagina" [binary]="true"></p-checkbox>
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="grabar" class="f-outputlabel">Persistir rubro</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<p-checkbox size="large" name="activo" [(ngModel)]="registro.grabar" [binary]="true"></p-checkbox>
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="controllavado" class="f-outputlabel">Controla lavado dinero</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<p-checkbox size="large" name="activo" [(ngModel)]="registro.controllavado" [binary]="true"></p-checkbox>
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="generacxxcheques" class="f-outputlabel">Genera cxc cheques</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<p-checkbox size="large" name="activo" [(ngModel)]="registro.generacxxcheques" [binary]="true"></p-checkbox>
+					</div>
+				</div>
+			</div>
+			<footer>
+				<acciones-dialogo [formAcciones]="formDialogoProv" [componente]="componentehijo"></acciones-dialogo>
+			</footer>
+		</div>
+	</form>
+</p-dialog>

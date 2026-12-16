@@ -1,0 +1,54 @@
+<p-dialog header="Lista de clientes" [(visible)]="displayLov" [breakpoints]="{'960px': '80vw', '640px': '100vw'}" [style]="{width: '75vw', 'max-width': '1000px'}" [draggable]="false" position="top"
+	appendTo="body" (onShow)="activarfocus()">
+	<div class="grid grid-cols-12 gap-1 mb-1">
+		<app-alert-dialog></app-alert-dialog>
+	</div>
+
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12 p-fluid">
+			<p-table [value]="lregistros" [scrollable]="true" selectionMode="single" (onRowSelect)="seleccionaRegistro($event)" dataKey="idreg">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Clientes</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="140" class="!text-right">Código</th>
+						<th width="210" class="!text-left">Identificación</th>
+						<th class="!text-left">Nombre</th>
+						<th width="100" class="!text-left">Tipo ident. Tributaria</th>
+						<th width="100" class="!text-left">Ident. Tributaria</th>
+						<th width="50" class="!text-right">Activo?</th>
+					</tr>
+					<tr>
+						<th class="!text-right">
+							<p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" pInputText name="fpkcpersona" placeholder="Filtro" [(ngModel)]="mfiltros.pk_cpersona"
+									[autofocus]="activefocus" entero maxlength="9" (keyup.enter)="consultar()" autocomplete="off" /></p-floatlabel>
+						</th>
+						<th class="!text-left">
+							<p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" pInputText name="fidentificacion" placeholder="Filtro" [(ngModel)]="mfiltros.identificacion"
+									mayusculas maxlength="15" (keyup.enter)="consultar()" autocomplete="off" /></p-floatlabel>
+						</th>
+						<th class="!text-left">
+							<p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" pInputText name="nombre" [(ngModel)]="mfiltros.nombre" placeholder="Filtro" mayusculas
+									maxlength="100" (keyup.enter)="consultar()" autocomplete="off" /></p-floatlabel>
+						</th>
+						<th></th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr [pSelectableRow]="reg">
+						<td class="!text-right">{{reg.cpersona}}</td>
+						<td class="!text-left">{{reg.identificacion}}</td>
+						<td class="!text-left">{{reg.nombre}}</td>
+						<td class="!text-left">{{reg.tipoidentificaciontrib}}</td>
+						<td class="!text-left">{{reg.identificaciontrib}}</td>
+						<td class="!text-right">
+							<p-checkbox size="large" [ngModel]="reg.activo" [binary]="true" [disabled]="true"></p-checkbox>
+						</td>
+					</tr>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</p-dialog>

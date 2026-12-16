@@ -1,0 +1,104 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Permisos por transacción</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="80" class="!text-left">Canal</th>
+						<th class="!text-left">C&oacute;digo consulta</th>
+						<th width="100" class="!text-right">C.módulo</th>
+						<th width="100" class="!text-right">C.transacción</th>
+						<th class="!text-left">Transacción</th>
+						<th width="100" class="!text-left">Acciones</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td width="80" class="!text-left">{{reg.pk.ccanal}}</td>
+						<td class="!text-left">{{reg.pk.cconsulta}}</td>
+						<td width="100" class="!text-right">{{reg.pk.cmodulo}}</td>
+						<td width="100" class="!text-right">{{reg.pk.ctransaccion}}</td>
+						<td class="!text-left">{{reg.mdatos.ntransaccion}}</td>
+						<td width="100">
+							<div class="f-table-actions">
+								<acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary">
+					<div class="f-acciones-footer" *ngIf="ins">
+						<button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+					</div>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>
+
+
+
+<p-dialog appendTo="body" header="Código de Consulta" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center">
+	<form #formDialogoProv="ngForm" autocomplete="off">
+		<div class="f-dialogo" style="max-width: 700px">
+			<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="pkccanal" class="f-outputlabel required">Canal</label>
+					</div>
+					<div class="col-span-12 md:col-span-3">
+						<input class="!w-full" type="text" pInputText id="pkccanal" name="pkccanal" [(ngModel)]="registro.pk.ccanal" autofoco mayusculas required maxlength="30" [disabled]="true" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="pkcconculta" class="f-outputlabel required">Código consulta</label>
+					</div>
+					<div class="col-span-12 md:col-span-3">
+						<input class="!w-full" id="pkcconculta" name="pkcconculta" type="text" pInputText required [ngModel]="registro.pk.cconsulta" [readOnly]="true" />
+					</div>
+					<div class="col-span-12 md:col-span-5">
+						<input class="!w-full" id="ncodigoconsulta" name="ncodigoconsulta" type="text" pInputText [ngModel]="registro.mdatos.ncodigoconsulta" [readOnly]="true" />
+					</div>
+					<div class="col-span-12 md:col-span-1">
+						<button pButton type="button" id="lovcodigoconsulta" name="lovcodigoconsulta" (click)="mostrarLovCodigosConsulta()" icon="pi pi-directions" class="p-button-rounded"
+							[disabled]="!editable || !registro.esnuevo">
+						</button>
+					</div>
+					<app-lov-cod-consultas #lovcodconsultatransacciones (eventoCliente)="fijarLovCodigosConsultaSelec($event)"></app-lov-cod-consultas>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="pkcmodulo" class="f-outputlabel required">Transacción</label>
+					</div>
+					<div class="col-span-1 md:col-span-1">
+						<input class="!w-full" id="pkcmodulo" name="pkcmodulo" type="text" pInputText [(ngModel)]="registro.pk.cmodulo" required [readOnly]="true" />
+					</div>
+					<div class="col-span-1 md:col-span-1">
+						<input class="!w-full" type="text" pInputText id="pkctransaccion" name="pkctransaccion" [(ngModel)]="registro.pk.ctransaccion" [readOnly]="true" />
+					</div>
+					<div class="col-span-9 md:col-span-6">
+						<input class="!w-full" type="text" pInputText id="ntransaccion" name="ntransaccion" [(ngModel)]="registro.mdatos.ntransaccion" [readOnly]="true" />
+					</div>
+					<div class="col-span-1 md:col-span-1">
+						<button pButton type="button" id="lovtransacciones" name="lovtransacciones" (click)="mostrarLovTransacciones()" icon="pi pi-directions" class="p-button-rounded"></button>
+					</div>
+					<app-lov-transacciones (eventoTransaccion)="fijarLovTransaccionesSelec($event)"></app-lov-transacciones>
+				</div>
+			</div>
+			<footer>
+				<acciones-dialogo [formAcciones]="formDialogoProv" [componente]="componentehijo"></acciones-dialogo>
+			</footer>
+		</div>
+	</form>
+</p-dialog>

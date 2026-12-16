@@ -1,0 +1,250 @@
+<div class="f-contenedor-transaccion">
+  <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+
+    <div class="col-span-12">
+      <p-table [value]="lregistros" [scrollable]="true" scrollHeight="350px" dataKey="idreg">
+        <ng-template pTemplate="caption">
+          <div class="text-lg font-bold">Garantias reales</div>
+          <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+        </ng-template>
+        <ng-template pTemplate="header">
+          <tr>
+            <th class="!text-left">No garantía</th>
+            <th class="!text-left">Tipo de garantía</th>
+            <th class="!text-left">Tipo de bien</th>
+            <th class="!text-left" width="250">Estado del registro</th>
+            <th class="!text-right">Porcentaje cobertura</th>
+            <th class="!text-right">Monto cobertura</th>
+            <th class="!text-right">Orden</th>
+            <th class="!text-left">No garantia sust.</th>
+            <th class="!text-left">Fecha sust.</th>
+            <th width="100"></th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-reg>
+          <tr>
+            <td class="!text-left">{{ reg.pk.coperaciongarantia}}</td>
+            <td class="!text-left">{{ reg.mdatos.ntipogar}}</td>
+            <td class="!text-left">{{ reg.mdatos.ntipobien}}</td>
+            <td class="!text-left" width="250">
+              <p-select class="w-full" appendTo="body" [options]="lestadoregistro" [(ngModel)]="reg.cestadoregistrocdetalle" [disabled]="true" [filter]="true" filterBy="label"></p-select>
+            </td>
+            <td class="!text-right">{{ reg.porcentajecobertura | number:'1.2-2'}}</td>
+            <td class="!text-right">{{reg.montocobertura | number:'1.2-2'}}</td>
+            <td class="!text-right">{{ reg.orden}}</td>
+            <td class="!text-left">{{ reg.coperaciongarantiasustituida}}</td>
+            <td class="!text-left">{{ integerToDate(reg.fsustitucion)|date:'yyyy-MM-dd'}}</td>
+            <td class="!text-left" width="100">
+              <div class="f-table-actions">
+                <div class="f-btn-line">
+                  <button type="button" class="w-full" pButton (click)="cargarPaginaGarantias(reg)" icon="pi pi-directions" class="p-button-rounded" title="Abrir"></button>
+                </div>
+                <div class="f-btn-line">
+                  <button type="button" class="w-full" pButton (click)="selectRegistro(reg)" icon="pi pi-sort-alt" class="p-button-rounded" title="Sustitución"
+                    *ngIf="!componenteprincipal.grabo && !reg.esnuevo && reg.cestadoregistrocdetalle=='N'"></button>
+                </div>
+              </div>
+            </td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="summary">
+          <div class="f-acciones-footer" *ngIf="ins">
+            <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Agregar nueva garantía" class="f-btn f-float-left p-button-warn"
+              *ngIf="permiteagregar"></button>
+          </div>
+        </ng-template>
+      </p-table>
+    </div>
+  </div>
+</div>
+
+<p-dialog appendTo="body" header="Sustitución de Garantías" [(visible)]="mostrarDialogoGenerico" [modal]="true" [style]="{width: '60vw'}" position="center">
+  <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+    <app-alert-dialog></app-alert-dialog>
+  </div>
+
+  <form #formDialogoGar="ngForm" autocomplete="off">
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+      <div class="col-span-12">
+        <div class="title_separator_bg">
+          <i class="material-icons">label_outline</i>
+          <span>GARANTÍA ANTERIOR</span>
+        </div>
+        <hr />
+      </div>
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-3">
+          <label for="operacion" class="f-outputlabel required">Garantía</label>
+        </div>
+        <div class="col-span-12 md:col-span-3">
+          <input class="!w-full" type="text" pInputText name="operacion" maxlength="10" required [(ngModel)]="registro.pk.coperaciongarantia" [disabled]="true" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-3">
+          <label for="tipogar" class="f-outputlabel required">Tipo garantía</label>
+        </div>
+        <div class="col-span-12 md:col-span-9">
+          <input class="!w-full" type="text" pInputText name="tipogar" [(ngModel)]="registro.mdatos.ntipogar" required [disabled]="true" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-3">
+          <label for="tipobien" class="f-outputlabel required">Tipo de bien</label>
+        </div>
+        <div class="col-span-12 md:col-span-9">
+          <input class="!w-full" type="text" pInputText name="tipobien" [(ngModel)]="registro.mdatos.ntipobien" required [disabled]="true" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-3">
+          <label for="porcentajecobertura" class="f-outputlabel required">Porcentaje cobertura</label>
+        </div>
+        <div class="col-span-12 md:col-span-4">
+          <p-iconfield>
+            <p-inputicon class="pi pi-percentage" />
+            <input class="!w-full" type="text" pInputText name="porcentajecobertura" maxlength="10" numero required [(ngModel)]="registro.porcentajecobertura" [disabled]="true" />
+          </p-iconfield>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-3">
+          <label for="montocobertura" class="f-outputlabel required">Monto cobertura</label>
+        </div>
+        <div class="col-span-12 md:col-span-4">
+          <p-iconfield>
+            <p-inputicon class="pi pi-dollar" />
+            <input class="!w-full" type="text" pInputText name="montocobertura" maxlength="10" numero required [(ngModel)]="registro.montocobertura" [disabled]="true" />
+          </p-iconfield>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-3">
+          <label for="orden" class="f-outputlabel required">Orden</label>
+        </div>
+        <div class="col-span-12 md:col-span-2">
+          <input class="!w-full" type="text" pInputText name="orden" [(ngModel)]="registro.orden" required entero maxlength="2" [disabled]="true" />
+        </div>
+      </div>
+
+
+
+
+      <div class="col-span-12">
+        <div class="title_separator_bg">
+          <i class="material-icons">label_outline</i>
+          <span>NUEVA GARANTÍA</span>
+        </div>
+        <hr />
+      </div>
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-3">
+          <label for="nuevaoperacion" class="f-outputlabel required">Garantía</label>
+        </div>
+        <div class="col-span-12 md:col-span-3">
+          <input class="!w-full" type="text" pInputText name="nuevaoperacion" maxlength="10" required [(ngModel)]="registroSustitucion.pk.coperaciongarantia" [readOnly]="true" />
+        </div>
+        <div class="col-span-12 md:col-span-1">
+          <button pButton type="button" name="lovnuevaoperacion" (click)="mostrarLovOperacion()" icon="pi pi-directions" class="p-button-rounded"></button>
+        </div>
+        <app-lov-operacion-gar #sustituciongar (eventoOperCartera)="fijarLovOperacionSelec($event)"></app-lov-operacion-gar>
+      </div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-3">
+          <label for="nuevatipogar" class="f-outputlabel required">Tipo garantía</label>
+        </div>
+        <div class="col-span-12 md:col-span-9">
+          <input class="!w-full" type="text" pInputText name="nuevatipogar" [(ngModel)]="registroSustitucion.mdatos.ntipogar" required [readOnly]="true" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-3">
+          <label for="nuevatipobien" class="f-outputlabel required">Tipo de bien</label>
+        </div>
+        <div class="col-span-12 md:col-span-9">
+          <input class="!w-full" type="text" pInputText name="nuevatipobien" [(ngModel)]="registroSustitucion.mdatos.ntipobien" required [readOnly]="true" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-3">
+          <label for="saldogarantia" class="f-outputlabel required">Saldo disponible</label>
+        </div>
+        <div class="col-span-12 md:col-span-4">
+          <p-iconfield>
+            <p-inputicon class="pi pi-dollar" />
+            <input class="!w-full" type="text" pInputText name="saldogarantia" maxlength="10" numero required [(ngModel)]="registroSustitucion.mdatos.saldogarantia" [readOnly]="true" />
+          </p-iconfield>
+        </div>
+      </div>
+
+    </div>
+    <footer>
+      <acciones-dialogo [formAcciones]="formDialogoGar" [componente]="componentehijo"></acciones-dialogo>
+    </footer>
+  </form>
+</p-dialog>
+
+
+<p-dialog appendTo="body" header="Nueva garantía" [(visible)]="mostrarDialogoNuevaGarantia" [modal]="true" [style]="{width: '60vw'}" position="center">
+  <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+    <app-alert-dialog></app-alert-dialog>
+  </div>
+
+  <form #formDialogoNuevaGar="ngForm" autocomplete="off">
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-3">
+          <label for="nuevaoperacion" class="f-outputlabel required">Garantía</label>
+        </div>
+        <div class="col-span-12 md:col-span-3">
+          <input class="!w-full" type="text" pInputText name="nuevaoperacion" maxlength="10" required [(ngModel)]="registro.pk.coperaciongarantia" [readOnly]="true" />
+        </div>
+        <div class="col-span-12 md:col-span-1">
+          <button pButton type="button" name="lovnuevaoperacion" (click)="mostrarLovOperacionNuevaGar()" icon="pi pi-directions" class="p-button-rounded"></button>
+        </div>
+        <app-lov-operacion-gar #nuevagar (eventoOperCartera)="fijarLovOperacionNuevaGarantia($event)"></app-lov-operacion-gar>
+      </div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-3">
+          <label for="nuevatipogar" class="f-outputlabel required">Tipo garantía</label>
+        </div>
+        <div class="col-span-12 md:col-span-9">
+          <input class="!w-full" type="text" pInputText name="nuevatipogar" [(ngModel)]="registro.mdatos.ntipogar" required [readOnly]="true" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-3">
+          <label for="nuevatipobien" class="f-outputlabel required">Tipo de bien</label>
+        </div>
+        <div class="col-span-12 md:col-span-9">
+          <input class="!w-full" type="text" pInputText name="nuevatipobien" [(ngModel)]="registro.mdatos.ntipobien" required [readOnly]="true" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-3">
+          <label for="saldogarantia" class="f-outputlabel required">Saldo disponible</label>
+        </div>
+        <div class="col-span-12 md:col-span-4">
+          <p-inputgroup>
+            <p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+            <input class="!w-full" type="text" pInputText name="saldogarantia" maxlength="10" numero required [(ngModel)]="registro.mdatos.saldogarantia" [readOnly]="true" />
+          </p-inputgroup>
+        </div>
+      </div>
+    </div>
+    <footer>
+      <acciones-dialogo [formAcciones]="formDialogoNuevaGar" [componente]="componentehijo" metodoActualizar="actualizarNuevaGarantia"></acciones-dialogo>
+    </footer>
+  </form>
+</p-dialog>

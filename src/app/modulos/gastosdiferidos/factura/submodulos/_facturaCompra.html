@@ -1,0 +1,170 @@
+<div class="f-contenedor-transaccion">
+    <form #formularioUsuario="ngForm" autocomplete="off">
+        <p-fieldset legend="Datos de compras" [toggleable]="true" styleClass="!mb-2">
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="sucursal" class="f-outputlabel">Sucursal</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-3">
+                        <p-select class="w-full" appendTo="body" name="sucursal" [options]="lsucursales" [(ngModel)]="registro.csucursal" required [filter]="true" filterBy="label"
+                            (onChange)="ingresocompra.fijarListaAgencias($event.value)" [disabled]="!editable">
+                        </p-select>
+                    </div>
+
+                    <div class="col-span-12 md:col-span-2">
+                        <label for="agencia" class="f-outputlabel">Agencia</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-3">
+                        <p-select class="w-full" appendTo="body" name="agencia" [options]="lagencias" [(ngModel)]="registro.cagencia" required [filter]="true" filterBy="label" [disabled]="!editable">
+                        </p-select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="fingreso" class="f-outputlabel">Fecha de ingreso</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-3">
+                        <label class="f-outputtext">{{(fechaactual) | date:"yyyy-MM-dd HH:mm:ss"}}</label>
+                    </div>
+
+                    <div class="col-span-12 md:col-span-2">
+                        <label for="fvalidez" class="f-outputlabel required">Estado</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-3">
+                        <label class="">{{registro.mdatos.nestado}}</label>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="csustentofisica" class="f-outputlabel required">Sustento tributario</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <p-select class="w-full" appendTo="body" name="csustentofisica" [options]="ltiposustento" [(ngModel)]="registro.csustento" [filter]="true" filterBy="label"
+                            [disabled]="!editable" required>
+                        </p-select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="femision" class="f-outputlabel required">Fecha de emisión comp.</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-3">
+                        <p-datepicker name="femision" [(ngModel)]="registro.mdatos.fcomprobante" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+                            [yearRange]="anioactual-10+':'+anioactual" [dateFormat]="formatofecha" required showButtonBar="true" [disabled]="!editable" appendTo="body">
+                        </p-datepicker>
+                    </div>
+
+                    <div class="col-span-12 md:col-span-2">
+                        <label for="fvalidez" class="f-outputlabel required">Fecha de validez</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-3">
+                        <p-datepicker name="fvalidez" [(ngModel)]="registro.mdatos.fvalidez" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+                            [yearRange]="anioactual + ':' + (anioactual + 3)" [dateFormat]="formatofecha" required showButtonBar="true" [disabled]="!editable" appendTo="body">
+                        </p-datepicker>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="fimpuesto" class="f-outputlabel required">Tipo compobante</label>
+                    </div>
+                    <div class="col-span-2 md:col-span-1">
+                        <input class="!w-full" name="fcimpuesto" type="text" pInputText [(ngModel)]="registro.ctipocomprobante" [readOnly]="true" required [disabled]="!editable" />
+                    </div>
+                    <div class="col-span-9 md:col-span-6">
+                        <input class="!w-full" type="text" pInputText name="fnimpuesto" [(ngModel)]="registro.mdatos.ntipocomprobante" [readOnly]="true" [disabled]="!editable" />
+                    </div>
+                    <div class="col-span-1 text-right">
+                        <button pButton type="button" name="lovimp" (click)="mostrarLovTipoComprobante()" icon="pi pi-directions" class="p-button-rounded" *ngIf="editable"></button>
+                    </div>
+                    <!-- <app-lov-tipo-comprobante-sustento #lovtipocomprobante (eventoLov)=fijarLovTipoComprobanteSelec($event)></app-lov-tipo-comprobante-sustento> -->
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="numsri" class="f-outputlabel required">No autorización SRI</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <input class="!w-full" type="text" pInputText name="numsri" [(ngModel)]="registro.numautorizacionsri" entero-l minlength="10" maxlength="49" required [disabled]="!editable" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6 items-center">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="esrelacionada" class="f-outputlabel">Es parte relacionada?</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-2">
+                        <p-checkbox size="large" name="esparterelacionada" [(ngModel)]="registro.esparterelacionada" [binary]="true" [disabled]="true"></p-checkbox>
+                    </div>
+
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="eselectronico" class="f-outputlabel">Es electrónica</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-2">
+                        <p-checkbox size="large" name="eselectronico" [(ngModel)]="registro.eselectronico" [binary]="true" [disabled]="true"></p-checkbox>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="numfact" class="f-outputlabel required">Número de comprobante</label>
+                    </div>
+                    <div class="col-span-11 md:col-span-7">
+                        <p-inputMask type="text" name="numfact" [(ngModel)]="registro.numcomprobante" maxlength="17" required [disabled]="!editable" [readonly]="editable"
+                            mask="999-999-999999999"></p-inputMask>
+                    </div>
+                    <div class="col-span-1 md:col-span-1">
+                        <button pButton type="button" name="ingnumcomp" (click)="mostrarIngresoNumComprobante()" icon="pi pi-directions" class="p-button-rounded" *ngIf="editable"></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 items-start">
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6 items-start">
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="descripcion" class="f-outputlabel">Descripción</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <textarea variant="filled" class="!w-full" pTextarea name="descripcion" [(ngModel)]="registro.descripcion" rows="3" mayusculas maxlength="500" required
+                                [disabled]="!editable"></textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6 items-start">
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="formapago" class="f-outputlabel">Formas de pago</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <p-multiSelect appendTo="body" class="!w-full" name="formapago" [options]="lformapago" [(ngModel)]="lformapagoseleccionadas" variant="filled" required
+                                [disabled]="!editable">
+                            </p-multiSelect>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="ordencompra" class="f-outputlabel">Orden de compra</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <input class="!w-full" name="cordencompra" type="text" pInputText [(ngModel)]="registro.cordencompra" required disabled />
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+        </p-fieldset>
+    </form>
+</div>

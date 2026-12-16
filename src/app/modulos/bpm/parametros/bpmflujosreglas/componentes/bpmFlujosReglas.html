@@ -1,0 +1,31 @@
+<div class="f-acciones-cabecera grid grid-cols-1">
+	<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+</div>
+
+<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+	<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+		<div class="col-span-12 md:col-span-2">
+			<label for="fcbaseconocimiento" class="f-outputlabel required">Base conocimiento</label>
+		</div>
+		<div class="col-span-2 md:col-span-2">
+			<input class="!w-full" id="fcbaseconocimiento" name="fcbaseconocimiento" type="text" pInputText [(ngModel)]="mcampos.cbaseconocimiento" [readOnly]="true" />
+		</div>
+		<div class="col-span-9 md:col-span-3">
+			<input class="!w-full" type="text" pInputText id="fnbaseconocimiento" name="fnbaseconocimiento" [(ngModel)]="mcampos.nbaseconocimiento" [readOnly]="true" />
+		</div>
+		<div class="col-span-1 md:col-span-1">
+			<button pButton type="button" id="lovbaseconocimiento" name="lovbaseconocimiento" (click)="mostrarLovBaseConocimiento()" icon="pi pi-directions" class="p-button-rounded" autofoco>
+			</button>
+		</div>
+		<app-lov-bpm-baseconocimiento (eventoCliente)="fijarLovBaseConocimientoSelec($event)"></app-lov-bpm-baseconocimiento>
+	</div>
+</form>
+
+<p-tabView>
+	<p-tabPanel header="Flujos" [selected]="true">
+		<app-bpm-flujos></app-bpm-flujos>
+	</p-tabPanel>
+	<p-tabPanel header="Reglas">
+		<app-bpm-reglas></app-bpm-reglas>
+	</p-tabPanel>
+</p-tabView>

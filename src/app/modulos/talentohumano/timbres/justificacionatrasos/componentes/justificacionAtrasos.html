@@ -1,0 +1,115 @@
+<div class="f-acciones-cabecera grid grid-cols-1">
+    <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+</div>
+
+<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-2">
+            <label for="fcpersona" class="f-outputlabel required">Persona</label>
+        </div>
+        <div class="col-span-12 md:col-span-1">
+            <input class="!w-full" name="fcpersona" type="text" pInputText [ngModel]="mcampos.cpersona" [readOnly]="true" />
+        </div>
+        <div class="col-span-12 md:col-span-3">
+            <input class="!w-full" type="text" pInputText id="npersona" name="npersona" [(ngModel)]="mcampos.npersona" [readOnly]="true" />
+        </div>
+        <div class="col-span-12 md:col-span-3">
+            <button pButton type="button" id="lovpersona" name="lovpersona" (click)="mostrarLovPersona()" icon="pi pi-directions" class="p-button-rounded" autofoco>
+            </button>
+        </div>
+        <app-lov-personas #lovpersona (eventoCliente)="fijarLovPersonaSelec($event)"></app-lov-personas>
+    </div>
+</form>
+<!--<app-jasper #solicitudvacaciones [componente]="componentehijo" [formulario]="formFiltros" [mostrarpdf]="false" [mostrarexcel]="false"></app-jasper>-->
+<div class="f-datacontent grid grid-cols-12">
+    <div class="col-span-12">
+        <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+            <ng-template pTemplate="caption">
+                <div class="text-lg font-bold">Atrasos de los funcionarios</div>
+                <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+            </ng-template>
+            <ng-template pTemplate="header">
+                <tr>
+                    <th class="!text-left" width="150">Funcionario</th>
+                    <th class="!text-left" width="100">Identificación</th>
+                    <th class="!text-left" width="70">Agencia</th>
+                    <th class="!text-left" width="50">Dia</th>
+                    <th class="!text-left" width="70">Primer timbre</th>
+                    <th class="!text-center" width="60">Minutos de atraso</th>
+                    <th class="!text-center" width="60">Notificación enviada?</th>
+                    <th class="!text-left" width="100">Acciones</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-reg>
+                <tr>
+                    <td class="!text-left" width="150">{{reg.funcionario}}</td>
+                    <td class="!text-left" width="100">{{ reg.identificacion }}</td>
+                    <td class="!text-left" width="70">{{ reg.nsuc_timbre }}</td>
+                    <td class="!text-left" width="50">{{ reg.dia }}</td>
+                    <td class="!text-left" width="70">{{reg.timbre_entrada | date: 'yyyy-MM-dd'}} {{reg.timbreuno}}</td>
+                    <td class="!text-center" width="60">{{reg.minutoatraso}}</td>
+                    <td width="70" class="!text-center">
+                        <div class="flex justify-center">
+                            <p-checkbox size="large" [(ngModel)]="reg.esNotificado" [binary]="true" [disabled]="true"></p-checkbox>
+                        </div>
+                    </td>
+                    <td width="100">
+                        <div class="f-table-actions">
+                            <acciones-reg [componente]="componentehijo" [reg]="reg" [mostrarEliminar]="false" [mostrarEditar]="true"></acciones-reg>
+                        </div>
+                    </td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </div>
+</div>
+
+
+
+<p-dialog appendTo="body" header="Justificación de atrasos" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" [style]="{width: '800px'}">
+    <form #formDialogo="ngForm" autocomplete="off">
+        <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="nestado" class="f-outputlabel">Funcionario:</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <label for="nestado" class="f-outputtext">{{ registro.funcionario }}</label>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="fperiodoinicio" class="f-outputlabel required">Identificación</label>
+                </div>
+                <div class="col-span-12 md:col-span-6">
+                    <label for="fperiodoinicio" class="f-outputtext">{{ registro.identificacion }}</label>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="espermiso" class="f-outputlabel">Justificación atraso </label>
+                </div>
+                <div class="col-span-12 md:col-span-4">
+                    <div class="p-field-checkbox">
+                        <p-checkbox size="large" [(ngModel)]="registro.esJustificado" [binary]="true" name="estat"></p-checkbox>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="comentario" class="f-outputlabel required">Comentario</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <textarea variant="filled" class="!w-full" pTextarea name="comentario" [(ngModel)]="registro.comentario" required mayusculas maxlength="50" rows="4"></textarea>
+                </div>
+            </div>
+        </div>
+    </form>
+    <footer>
+        <acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo"></acciones-dialogo>
+    </footer>
+</p-dialog>

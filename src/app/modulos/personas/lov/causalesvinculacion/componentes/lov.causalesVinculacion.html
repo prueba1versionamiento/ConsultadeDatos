@@ -1,0 +1,39 @@
+<p-dialog appendTo="body" header="Lista de causales de vinculación" [(visible)]="displayLov" [style]="{width: '800px'}" [draggable]="false" position="top">
+
+	<form #formFiltros="ngForm" class="f-filtros-lov grid border border-1">
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-2">
+				<label for="fpkctipocausal" class="f-outputlabel">Tipo causal</label>
+			</div>
+			<div class="col-span-12 md:col-span-6">
+				<p-select class="w-full" appendTo="body" name="fpkctipocausal" [options]="ltiposcausales" [(ngModel)]="mfiltros.pk_ctipocausal" required (onChange)="cambiaTipoCausal($event)"
+					[filter]="true" filterBy="label" appendTo="body">
+				</p-select>
+			</div>
+			<div class="col-span-12"></div>
+		</div>
+	</form>
+
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12 ">
+			<p-table [value]="lregistros" [scrollable]="true" selectionMode="single" (onRowSelect)="seleccionaRegistro($event)" dataKey="idreg">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Personas</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="90" class="!text-left">Código</th>
+						<th class="!text-left">Nombre</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr [pSelectableRow]="reg">
+						<td width="90" class="!text-left">{{reg.pk.ccausalvinculacion}}</td>
+						<td class="!text-left">{{reg.nombre}}</td>
+					</tr>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</p-dialog>

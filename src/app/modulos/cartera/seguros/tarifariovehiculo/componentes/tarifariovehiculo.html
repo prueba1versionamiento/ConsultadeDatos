@@ -1,0 +1,159 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+    </div>
+
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="col-span-12">
+            <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Tarifario vehículos</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th class="!text-left">Tipo de vehículo</th>
+                        <th width="100">Valor desde</th>
+                        <th width="100">Valor hasta</th>
+                        <th width="100">Edad desde</th>
+                        <th width="100">Edad hasta</th>
+                        <th width="100" class="!text-left">Acciones</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td class="!text-left">{{reg.mdatos.nnombre}}</td>
+                        <td width="50" class="!text-right">{{ reg.valordesde | number:'1.2-2'}} </td>
+                        <td width="50" class="!text-right">{{ reg.valorhasta | number:'1.2-2'}} </td>
+                        <td width="50" class="!text-right">{{ reg.edaddesde}} </td>
+                        <td width="50" class="!text-right">{{ reg.edadhasta}} </td>
+                        <td width="100">
+                            <div class="f-table-actions">
+                                <acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="summary">
+                    <div class="f-acciones-footer" *ngIf="ins">
+                        <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+                    </div>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>
+
+<p-dialog appendTo="body" header="Tarifario de vehículo" [(visible)]="mostrarDialogoGenerico" [style]="{width: '500px'}" [modal]="true" position="center">
+    <form #formDialogo="ngForm" autocomplete="off">
+        <div class="f-dialogo" style="max-width: 700px">
+            <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="nombre" class="f-outputlabel required">Tipo de vehículo:</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-4">
+                        <p-select class="w-full" appendTo="body" name="metodo" [options]="ltipovehiculos" [(ngModel)]="registro.pk.ctipovehiculo" [disabled]="!editable" required [filter]="true"
+                            filterBy="label" (onChange)="nombretipovehiculo($event)"></p-select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="valordesde" class="f-outputlabel">Valor desde</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <input class="!w-full" type="text" pInputText name="valordesde" [(ngModel)]="registro.valordesde" numero maxlength="10" [disabled]="!editable" required />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="valorhasta" class="f-outputlabel">Valor hasta</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <input class="!w-full" type="text" pInputText name="valorhasta" [(ngModel)]="registro.valorhasta" numero maxlength="10" [disabled]="!editable" required />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="edaddesde" class="f-outputlabel">Edad desde</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <input class="!w-full" type="text" pInputText name="edaddesde" [(ngModel)]="registro.edaddesde" entero maxlength="2" [disabled]="!editable" required />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="edadhasta" class="f-outputlabel">Edad hasta</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <input class="!w-full" type="text" pInputText name="edadhasta" [(ngModel)]="registro.edadhasta" entero maxlength="2" [disabled]="!editable" required />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="tasaprima" class="f-outputlabel">Tasa prima</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <p-inputgroup>
+                            <input class="!w-full" type="text" pInputText name="tasaprima" maxlength="5" numero [(ngModel)]="registro.tasaprima" [disabled]="!editable" required />
+                            <p-inputgroup-addon>
+                                <i class="pi pi-percentage"></i>
+                            </p-inputgroup-addon>
+                        </p-inputgroup>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="impuesto" class="f-outputlabel">Impuesto</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <p-inputgroup>
+                            <input class="!w-full" type="text" pInputText name="impuesto" maxlength="5" numero [(ngModel)]="registro.impuesto" [disabled]="!editable" required />
+                            <p-inputgroup-addon>
+                                <i class="pi pi-percentage"></i>
+                            </p-inputgroup-addon>
+                        </p-inputgroup>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="segurosocialcampesino" class="f-outputlabel">Seguro social campesino</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <p-inputgroup>
+                            <input class="!w-full" type="text" pInputText name="segurosocialcampesino" maxlength="5" numero [(ngModel)]="registro.segurosocialcampesino" [disabled]="!editable"
+                                required />
+                            <p-inputgroup-addon>
+                                <i class="pi pi-percentage"></i>
+                            </p-inputgroup-addon>
+                        </p-inputgroup>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="amparopatrimonial" class="f-outputlabel">Amparo patrimonial</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <p-inputgroup>
+                            <input class="!w-full" type="text" pInputText name="amparopatrimonial" maxlength="5" numero [(ngModel)]="registro.amparopatrimonial" [disabled]="!editable" required />
+                            <p-inputgroup-addon>
+                                <i class="pi pi-percentage"></i>
+                            </p-inputgroup-addon>
+                        </p-inputgroup>
+                    </div>
+                </div>
+            </div>
+            <footer>
+                <acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo"></acciones-dialogo>
+            </footer>
+        </div>
+    </form>
+</p-dialog>

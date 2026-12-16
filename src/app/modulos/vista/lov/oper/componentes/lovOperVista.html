@@ -1,0 +1,185 @@
+<form #formFiltrosLovVista="ngForm" autocomplete="off">
+    <div class="formgrid grid grid-cols-12 gap-1" *ngIf="mostrardatos">
+        <div class="col-span-12 md:col-span-2" *ngIf="componentePadre.tran != 25">
+            <p-floatlabel class="md-inputfield md-inputfield-fill">
+                <input class="!w-full" name="fcopervis" type="text" pInputText [(ngModel)]="mcampos.coperacionvista" (keyup.enter)="consultarDatosOperacion()" required autofoco
+                    [disabled]="!buscarporcuenta" />
+                <label for="fcopervis">Cuenta</label>
+            </p-floatlabel>
+        </div>
+        <div class="col-span-12 md:col-span-1">
+            <p-floatlabel class="md-inputfield md-inputfield-fill">
+                <input class="!w-full" type="text" pInputText name="fmon" [(ngModel)]="mcampos.cmoneda" disabled />
+                <label for="fmon">Moneda</label>
+            </p-floatlabel>
+        </div>
+        <div class="col-span-12 md:col-span-2 flex items-start gap-2" *ngIf="componentePadre.tran != 25">
+            <p-floatlabel class="md-inputfield md-inputfield-fill flex-1">
+                <input class="!w-full" type="text" pInputText name="fidenti" [(ngModel)]="mcampos.identificacion" disabled />
+                <label for="fidenti">Identificación</label>
+            </p-floatlabel>
+
+            <!-- boton lovempresa - lovpersona -->
+            <button class="w-auto" pButton type="button" id="lovoperacion" name="lovoperacion" (click)="mostrarLovOperacionVista()" icon="pi pi-search" [disabled]="!buscarporlov"
+                *ngIf="componentePadre.tran != 25"></button>
+            <button class="w-auto" pButton type="button" id="lovoperacion" name="lovoperacion" (click)="mostrarLovOperacionVista()" icon="pi pi-search" [disabled]="!buscarporlov"
+                *ngIf="componentePadre.tran == 25"></button>
+
+        </div>
+        <div class="col-span-12 md:col-span-3 flex items-start gap-2" *ngIf="componentePadre.tran == 25">
+            <p-floatlabel class="md-inputfield md-inputfield-fill flex-1">
+                <input class="!w-full" type="text" pInputText name="fidenti" [(ngModel)]="mcampos.identificacion" disabled />
+                <label for="fidenti">Identificación</label>
+            </p-floatlabel>
+
+            <!-- boton lovempresa - lovpersona -->
+            <button pButton type="button" id="lovoperacion" name="lovoperacion" (click)="mostrarLovOperacionVista()" icon="pi pi-search" [disabled]="!buscarporlov"
+                *ngIf="componentePadre.tran != 25"></button>
+            <button pButton type="button" id="lovoperacion" name="lovoperacion" (click)="mostrarLovOperacionVista()" icon="pi pi-search" [disabled]="!buscarporlov"
+                *ngIf="componentePadre.tran == 25"></button>
+
+        </div>
+        <div class="col-span-12 md:col-span-1" *ngIf="componentePadre.tran != 25">
+            <p-floatlabel class="md-inputfield md-inputfield-fill">
+                <input class="!w-full" type="text" pInputText name="fcod" [(ngModel)]="mcampos.cpersona" disabled />
+                <label for="fcod">Código</label>
+            </p-floatlabel>
+        </div>
+        <div class="col-span-12 md:col-span-2" *ngIf="componentePadre.tran == 25">
+            <p-floatlabel class="md-inputfield md-inputfield-fill">
+                <input class="!w-full" type="text" pInputText name="fcod" [(ngModel)]="mcampos.cpersona" disabled />
+                <label for="fcod">Código</label>
+            </p-floatlabel>
+        </div>
+        <div [ngClass]="digdocumentos ? 'col-span-12 md:col-span-3': 'col-span-12 md:col-span-4'">
+            <p-floatlabel class="md-inputfield md-inputfield-fill">
+                <input class="!w-full" type="text" pInputText name="fnom" [(ngModel)]="mcampos.npersona" disabled />
+                <label for="fnom">Cliente</label>
+            </p-floatlabel>
+        </div>
+        <div class="col-span-6 md:col-span-1">
+            <span>
+                <div style="margin-top: -10px !important;" class="!text-center">Libreta</div>
+                <div class="flex items-center justify-center">
+                    <p-checkbox size="large" name="flibreta" [ngModel]="mcampos.manejalibreta" [binary]="true" [disabled]="true"></p-checkbox>
+                </div>
+            </span>
+        </div>
+        <div class="col-span-6 md:col-span-1">
+            <span>
+                <div style="margin-top: -10px !important;" class="!text-center">Huella</div>
+                <div class="flex items-center justify-center">
+                    <p-checkbox size="large" name="fmanejahuella" [ngModel]="mcampos.manejahuella" [binary]="true" [disabled]="true"></p-checkbox>
+                </div>
+            </span>
+        </div>
+
+        <div class="col-span-6 md:col-span-1" *ngIf="digdocumentos">
+            <span class="flex flex-col items-start">
+                <div class="mb-2 whitespace-nowrap" style="margin-top: -15px !important;">
+                    Dig. Documentos
+                </div>
+                <div>
+                    <p-checkbox size="large" name="firmadigital" [ngModel]="mcampos.firmadigital" [binary]="true" [disabled]="true"></p-checkbox>
+                </div>
+            </span>
+        </div>
+        <div class="grid grid-cols-12 gap-1 mb-2"></div>
+    </div>
+
+    <!-- lov servicios de empresa -->
+    <div class="grid grid-cols-12 gap-2 col-span-12" *ngIf="componentePadre.tran == 25">
+        <div class="col-span-12 md:col-span-2">
+            <label for="cservicio" class="f-outputlabel required">Servicio</label>
+        </div>
+        <div class="col-span-12 md:col-span-4">
+            <input class="!w-full" type="text" pInputText id="cservicio" name="cservicio" [(ngModel)]="mcampos.cservicio" required [readOnly]="true" />
+        </div>
+
+        <div class="col-span-12 md:col-span-5">
+            <input class="!w-full" type="text" pInputText id="nnempresa" name="nnempresa" [(ngModel)]="mcampos.nnempresa" [readOnly]="true" />
+        </div>
+        <div class="col-span-12 md:col-span-1">
+            <button pButton type="button" id="lovservicio" name="lovservicio" (click)="mostrarLovServiciosEmpresas()" icon="pi pi-directions" class="p-button-rounded"></button>
+        </div>
+        <app-servicio-empresa #lovser (eventoConcepto)="fijarLovServiciosEmpresasSelect($event)"></app-servicio-empresa>
+    </div>
+
+    <!-- Numero de planillas -->
+    <div class="grid grid-cols-12 col-span-12 gap-2" *ngIf="componentePadre.tran == 25">
+        <div class="col-span-12 md:col-span-2">
+            <label for="cod" class="f-outputlabel required">Nro. plantillas</label>
+        </div>
+        <div class="col-span-12 md:col-span-4">
+            <input class="!w-full" type="text" pInputText name="cod" [(ngModel)]="mcampos.nplanillas" entero required maxlength="200" />
+        </div>
+    </div>
+
+
+</form>
+
+
+<app-lov-oper-empresa #lovemp (eventoConcepto)="fijarLovEmpresaSelect($event)"></app-lov-oper-empresa>
+<app-lov-personas #lovper (eventoCliente)="fijarLovPersonasSelec($event)"></app-lov-personas>
+<p-dialog appendTo="body" header="Lista Cuentas" [(visible)]="displayLov" [style]="{width: '1000px'}" [draggable]="false" position="top" *ngIf="displayLov">
+
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="col-span-12 " style="max-height: 50vh;">
+            <p-table [value]="lregistros" [scrollable]="true" selectionMode="single" (onRowSelect)="seleccionaRegistro($event)" dataKey="coperacion" scrollHeight="475px">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Operaciones a la Vista</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="120">Número Operación</th>
+                        <th>Nombre</th>
+                        <th width="70">Moneda</th>
+                        <th width="150">Producto</th>
+                        <th width="180">Tipo de producto</th>
+                        <th width="70">Estado</th>
+                        <th width="120">Sucursal</th>
+                        <th width="50" *ngIf="componentePadre.tran == 54 && componentePadre.mod == 7">Saldo Disponible</th>
+                        <th width="50" class="!text-center">Libreta</th>
+                        <th width="50" class="!text-center">Huella</th>
+                    </tr>
+                    <tr>
+                        <th width="120">
+                            <p-floatlabel class="md-inputfield md-inputfield-fill">
+                                <input class="!w-full" type="text" pInputText name="fpk" placeholder="Filtro" [(ngModel)]="mfiltros.pk" (keyup.enter)="consultar()" autofoco entero maxlength="15" />
+                            </p-floatlabel>
+                        </th>
+
+
+                        <th></th>
+                        <th width="70"></th>
+                        <th width="150"></th>
+                        <th width="180"></th>
+                        <th width="70"></th>
+                        <th width="120"></th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr [pSelectableRow]="reg">
+                        <td width="120">{{reg.coperacion}}</td>
+                        <td class="!text-left">{{reg.nombre}}</td>
+                        <td width="70">{{reg.moneda}}</td>
+                        <td width="150">{{reg.producto}}</td>
+                        <td width="180">{{reg.tipoproducto}}</td>
+                        <td width="70">{{reg.estatus}}</td>
+                        <th class="!text-left" width="120">{{reg.nsucursal}}</th>
+                        <th *ngIf="componentePadre.tran == 54 && componentePadre.mod == 7">
+                            {{reg.disponible}}
+                        </th>
+                        <th class="!text-center" width="50">
+                            <p-checkbox size="large" [ngModel]="reg.manejalibreta" [binary]="true" [disabled]="true"></p-checkbox>
+                        </th>
+                        <th class="!text-center" width="50">
+                            <p-checkbox size="large" [ngModel]="reg.manejahuella" [binary]="true" [disabled]="true"></p-checkbox>
+                        </th>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</p-dialog>

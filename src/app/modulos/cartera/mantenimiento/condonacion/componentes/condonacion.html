@@ -1,0 +1,141 @@
+<div class="f-acciones-cabecera grid grid-cols-1">
+	<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+</div>
+<div class="f-contenedor-transaccion col-span-12 md:col-span-9 md:col-start-2">
+
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 col-span-12 gap-1 mb-1 border border-1">
+		<div class="col-span-12">
+			<app-lov-oper-cartera (eventoOperCartera)="fijarLovOperacionCarteraSelec($event)" [componentePadre]="componentehijo">
+			</app-lov-oper-cartera>
+		</div>
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-3">
+				<label for="comentario" class="f-outputlabel required">Comentario</label>
+			</div>
+			<div class="col-span-2 md:col-span-9">
+				<textarea pTextarea variant="filled" class="!w-full" id="comentario" name="comentario" [(ngModel)]="rqMantenimiento.mdatos.comentario" required mayusculas maxlength="150"
+					rows="3"></textarea>
+			</div>
+
+		</div>
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-3">
+				<label for="porcentaje" class="f-outputlabel required">Porcentaje condonación</label>
+			</div>
+			<div class="col-span-2 md:col-span-2">
+				<input class="!w-full" type="text" pInputText id="porcentaje" name="porcentaje" [(ngModel)]="mcampos.porcentaje" numero max="100.00" required />
+			</div>
+			<div class="col-span-2">
+				<button pButton type="button" id="calcular" name="calcular" (click)="calcularPorcentaje()" label="Calcular" class="f-btn">
+				</button>
+			</div>
+
+		</div>
+	</form>
+
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Monto pendiente por rubro</div>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="120" class="!text-left">Rubro</th>
+						<th class="!text-left">Nombre</th>
+						<th width="110" class="!text-right">Monto</th>
+						<th width="110" class="!text-right">Monto condonar</th>
+						<th width="100" class="!text-right">
+							Condonar.<p-checkbox size="large" (onChange)="seleccionarTodos()" [(ngModel)]="condonartodos" [binary]="true"></p-checkbox>
+						</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td width="120" class="!text-left">{{ reg.csaldo }} </td>
+						<td class="!text-left">{{ reg.nsaldo }} </td>
+						<td width="110" class="!text-right">{{ reg.pendiente | number:'1.2-2'}} </td>
+						<td width="110" class="!text-right" pEditableColumn>
+							<p-cellEditor>
+								<ng-template pTemplate="input">
+									<input class="!w-full" pInputText type="text" [(ngModel)]="reg.condonado" numero (keyup)="validarmonto(reg)" [max]="reg.pendiente">
+								</ng-template>
+								<ng-template pTemplate="output">
+									{{ reg.condonado | number:'1.2-2'}}
+								</ng-template>
+							</p-cellEditor>
+
+						</td>
+						<td width="100" class="!text-right">
+							<p-checkbox size="large" name="{{reg.csaldo}}" (onChange)="sumar()" [(ngModel)]="reg.condonar" [binary]="true"></p-checkbox>
+						</td>
+
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="footer">
+					<tr>
+						<td></td>
+						<td class="!text-left">TOTAL: </td>
+						<td class="!text-right">
+							{{totalrubros | number:'1.2-2' }}
+						</td>
+						<td class="!text-right">
+
+							{{totalcondonado | number:'1.2-2' }}
+						</td>
+						<th width="100"></th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary"></ng-template>
+			</p-table>
+		</div>
+		<div class="col-span-12 md:col-span-2"> </div>
+	</div>
+</div>
+
+
+
+<p-dialog appendTo="body" header="Módulo" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center">
+	<form #formDialogo="ngForm" autocomplete="off">
+		<div class="f-dialogo" style="max-width: 500px">
+			<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="numcuota" class="f-outputlabel required">No Cuota</label>
+					</div>
+					<div class="col-span-12 md:col-span-7">
+						<input class="!w-full" type="text" pInputText id="numcuota" name="numcuota" maxlength="10" required [(ngModel)]="registro.num" [readOnly]="true" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="monto" class="f-outputlabel">Mora:</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<p-inputgroup>
+							<p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+							<input class="!w-full" type="text" pInputText id="monto" name="monto" [(ngModel)]="registro.monto" numero maxlength="15" [readOnly]="true" />
+						</p-inputgroup>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="montocond" class="f-outputlabel">Mora condonada:</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<p-inputgroup>
+							<p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+							<input class="!w-full" type="text" pInputText id="montocond" name="montocond" [(ngModel)]="registro.condonado" numero maxlength="10" autofoco />
+						</p-inputgroup>
+					</div>
+				</div>
+
+			</div>
+			<footer>
+				<acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo" [mostrarEliminar]="false"></acciones-dialogo>
+			</footer>
+		</div>
+	</form>
+</p-dialog>

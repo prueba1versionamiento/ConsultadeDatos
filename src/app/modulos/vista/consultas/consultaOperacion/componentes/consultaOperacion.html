@@ -1,0 +1,829 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+    </div>
+
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+        <app-lov-oper-vista (eventoOperVista)="fijarLovOperacionVistaSelec($event)" [componentePadre]="componentehijo" class="col-span-12 my-4">
+        </app-lov-oper-vista>
+    </form>
+</div>
+<p-tabView>
+    <p-tabPanel header="Datos generales" [selected]="true">
+        <div class="f-contenedor-transaccion">
+            <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="producto" class="f-outputlabel">Producto:</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <input class="!w-full" type="text" pInputText id="producto" name="producto" [(ngModel)]="moperacion.n_producto" [readOnly]="true" />
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="tipoproducto" class="f-outputlabel">Tipo de producto:</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <input class="!w-full" type="text" pInputText id="tipoproducto" name="tipoproducto" [(ngModel)]="moperacion.n_tipoproducto" [readOnly]="true" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="ejecutivo" class="f-outputlabel">Usuario apertura:</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <input class="!w-full" type="text" pInputText id="ejecutivo" name="ejecutivo" [(ngModel)]="moperacion.n_ejecutivo" [readOnly]="true" />
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="estatus" class="f-outputlabel">Estatus:</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <input class="!w-full" type="text" pInputText id="estatus" name="estatus" [(ngModel)]="moperacion.n_estatus" [readOnly]="true" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="suc" class="f-outputlabel">Sucursal:</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <input class="!w-full" type="text" pInputText id="suc" name="suc" [(ngModel)]="moperacion.n_sucursal" [readOnly]="true" />
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="agen" class="f-outputlabel">Agencia:</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <input class="!w-full" type="text" pInputText id="agen" name="agen" [(ngModel)]="moperacion.n_oficina" [readOnly]="true" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="frecorte" class="f-outputlabel">Frecuencia corte:</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <input class="!w-full" type="text" pInputText id="frecorte" name="frecorte" [(ngModel)]="moperacion.n_frecuenciacorte" [readOnly]="true" />
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="dcorte" class="f-outputlabel">Día de corte:</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <input class="!w-full" type="text" pInputText id="dcorte" name="dcorte" [(ngModel)]="moperacion.diacorte" [readOnly]="true" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="freccapitaliza" class="f-outputlabel">Frecuencia capitalización:</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <input class="!w-full" type="text" pInputText id="freccapitaliza" name="freccapitaliza" [(ngModel)]="moperacion.n_frecuenciacapi" [readOnly]="true" />
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="fapertura" class="f-outputlabel">Fecha apertura:</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <label class="f-outputtext">{{integerToFormatoFecha(moperacion.fapertura)}}</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="freccapitaliza" class="f-outputlabel">Condición Operativa:</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <label class="f-outputtext">{{registro.ccondicionoperativa}}</label>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                        <div class="col-span-12 md:col-span-4">
+                            <p-inputgroup>
+                                <p-button icon="pi pi-info-circle" styleClass="p-button-text ml-2" [pTooltip]="'Env&iacute;o de estado de cuenta autom&aacute;tico'" tooltipPosition="right"></p-button>
+                                <label for="fapertura" class="f-outputlabel">Retiene estado de Cuenta:</label>
+                            </p-inputgroup>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <label class="f-outputtext">{{registro.retieneestadocuenta != null ? (registro.retieneestadocuenta? 'SI' : 'NO') : ''}}</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="freccapitaliza" class="f-outputlabel">Usuario Ejecutivo:</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <label class="f-outputtext">{{registro.cusuarioejecutivo}}</label>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="fapertura" class="f-outputlabel">Es acumulación cartera:</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <label class="f-outputtext">{{registro.esacumulacioncartera != null ? (registro.esacumulacioncartera? 'SI' : 'NO') : ''}}</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="freccapitaliza" class="f-outputlabel">Maneja Huella:</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <label class="f-outputtext">{{registro.manejahuella != null ? (registro.manejahuella? 'SI' : 'NO') : ''}}</label>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="fapertura" class="f-outputlabel">Maneja Libreta:</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <label class="f-outputtext">{{registro.manejalibreta != null ? (registro.manejalibreta? 'SI' : 'NO') : ''}}</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="freccapitaliza" class="f-outputlabel">Firma Digital:</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <label class="f-outputtext">{{registro.firmadigital != null ? (registro.firmadigital? 'SI' : 'NO') : ''}}</label>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="fapertura" class="f-outputlabel">Ventanilla de Extención:</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <label class="f-outputtext">{{registro.cventanillaextension}}</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="freccapitaliza" class="f-outputlabel">Canal de Apertura:</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <label class="f-outputtext">{{registro.ccanalapertura}}</label>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="fapertura" class="f-outputlabel">Es cuenta digital:</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <label class="f-outputtext">{{registro.escuentadigital != null ? (registro.escuentadigital? 'SI' : 'NO') : ''}}</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="freccapitaliza" class="f-outputlabel">Fecha Inactiva Libreta:</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <label class="f-outputtext">{{registro.finactivalibreta | date:'dd-MM-yyyy HH:mm:ss'}}</label>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </p-tabPanel>
+    <p-tabPanel header="Saldos">
+        <div class="f-contenedor-transaccion">
+            <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <h6>
+                            <label for="producto" class="f-outputlabel">Saldos Pasivos</label>
+                        </h6>
+                    </div>
+                    <div class="col-span-12 md:col-span-4">
+                        <h6>
+                            <label for="producto" class="f-outputlabel">Sobregiros Autorizados</label>
+                        </h6>
+                    </div>
+                    <div class="col-span-12 md:col-span-4">
+                        <h6>
+                            <label for="producto" class="f-outputlabel">Sobregiros Utilizados</label>
+                        </h6>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-4">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="efe" class="f-outputlabel">Efectivo:</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-4">
+                            <p-inputgroup>
+                                <p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+                                <input class="!w-full" type="text" pInputText id="efe" name="efe" [(ngModel)]="msaldos.efe" numero [readOnly]="true" />
+                            </p-inputgroup>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-4">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="acon" class="f-outputlabel">Contratado:</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-4">
+                            <p-inputgroup>
+                                <p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+                                <input class="!w-full" type="text" pInputText id="acon" name="acon" [(ngModel)]="msaldos.acon" numero [readOnly]="true" />
+                            </p-inputgroup>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-4">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="ucon" class="f-outputlabel">Contratado:</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-4">
+                            <p-inputgroup>
+                                <p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+                                <input class="!w-full" type="text" pInputText id="ucon" name="ucon" [(ngModel)]="msaldos.ucon" numero [readOnly]="true" />
+                            </p-inputgroup>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-4">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="blq" class="f-outputlabel">Bloqueado:</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-4">
+                            <p-inputgroup>
+                                <p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+                                <input class="!w-full" type="text" pInputText id="blq" name="blq" [(ngModel)]="msaldos.blq" numero [readOnly]="true" />
+                            </p-inputgroup>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-4">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="ache" class="f-outputlabel">Sobre cheques:</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-4">
+                            <p-inputgroup>
+                                <p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+                                <input class="!w-full" type="text" pInputText id="ache" name="ache" [(ngModel)]="msaldos.ache" numero [readOnly]="true" />
+                            </p-inputgroup>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-4">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="uche" class="f-outputlabel">Sobre cheques:</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-4">
+                            <p-inputgroup>
+                                <p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+                                <input class="!w-full" type="text" pInputText id="uche" name="uche" [(ngModel)]="msaldos.uche" numero [readOnly]="true" />
+                            </p-inputgroup>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-4">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="enc" class="f-outputlabel">Encaje:</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-4">
+                            <p-inputgroup>
+                                <p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+                                <input class="!w-full" type="text" pInputText id="enc" name="enc" [(ngModel)]="msaldos.enc" numero [readOnly]="true" />
+                            </p-inputgroup>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-4">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="aoca" class="f-outputlabel">Ocasional:</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-4">
+                            <p-inputgroup>
+                                <p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+                                <input class="!w-full" type="text" pInputText id="aoca" name="aoca" [(ngModel)]="msaldos.aoca" numero [readOnly]="true" />
+                            </p-inputgroup>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-4">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="uoca" class="f-outputlabel">Ocasional:</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-4">
+                            <p-inputgroup>
+                                <p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+                                <input class="!w-full" type="text" pInputText id="uoca" name="uoca" [(ngModel)]="msaldos.uoca" numero [readOnly]="true" />
+                            </p-inputgroup>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-4">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="pig" class="f-outputlabel">Pignorado:</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-4">
+                            <p-inputgroup>
+                                <p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+                                <input class="!w-full" type="text" pInputText id="pig" name="pig" [(ngModel)]="msaldos.pig" numero [readOnly]="true" />
+                            </p-inputgroup>
+                        </div>
+                    </div>
+                    <div class="col-span-12 md:col-span-4"></div>
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-4">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="uind" class="f-outputlabel">Indirecto:</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-4">
+                            <p-inputgroup>
+                                <p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+                                <input class="!w-full" type="text" pInputText id="uind" name="uind" [(ngModel)]="msaldos.uind" numero [readOnly]="true" />
+                            </p-inputgroup>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-4">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="loc" class="f-outputlabel">Locales:</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-4">
+                            <p-inputgroup>
+                                <p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+                                <input class="!w-full" type="text" pInputText id="loc" name="loc" [(ngModel)]="msaldos.loc" numero [readOnly]="true" />
+                            </p-inputgroup>
+                        </div>
+                    </div>
+                    <div class="col-span-12 md:col-span-4"></div>
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-4">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="uvde" class="f-outputlabel">Varios deudores:</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-4">
+                            <p-inputgroup>
+                                <p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+                                <input class="!w-full" type="text" pInputText id="uvde" name="uvde" [(ngModel)]="msaldos.uvde" numero [readOnly]="true" />
+                            </p-inputgroup>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-4">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="rem" class="f-outputlabel">Remesas:</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-4">
+                            <p-inputgroup>
+                                <p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+                                <input class="!w-full" type="text" pInputText id="rem" name="rem" [(ngModel)]="msaldos.rem" numero [readOnly]="true" />
+                            </p-inputgroup>
+                        </div>
+                    </div>
+                    <div class="col-span-12 md:col-span-4"></div>
+                    <div class="col-span-12 md:col-span-4"></div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-4">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="apof" class="f-outputlabel">Aportes futuras capitalizaciones:</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-4">
+                            <p-inputgroup>
+                                <p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+                                <input class="!w-full" type="text" pInputText id="apof" name="apof" [(ngModel)]="msaldos.apo" numero [readOnly]="true" />
+                            </p-inputgroup>
+                        </div>
+                    </div>
+                    <div class="col-span-12 md:col-span-4"></div>
+                    <div class="col-span-12 md:col-span-4"></div>
+                </div>
+
+            </div>
+        </div>
+    </p-tabPanel>
+    <p-tabPanel header="Bloqueos">
+        <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+            <div class="col-span-12">
+                <p-table [value]="lbloqueos" [scrollable]="true" scrollHeight="475px">
+                    <ng-template pTemplate="caption">
+                        <div class="text-lg font-bold">Bloqueos</div>
+                        <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                    </ng-template>
+                    <ng-template pTemplate="header">
+                        <tr>
+                            <th width="80">Sucursal</th>
+                            <th width="100">Agencia</th>
+                            <th width="80">Fecha ingreso</th>
+                            <th width="80">Usuario</th>
+                            <th>Causal</th>
+                            <th width="90" class="!text-right">Monto</th>
+                            <th width="90" class="!text-right">
+                                Monto pendiente
+                            </th>
+                            <th width="90" class="!text-right">
+                                Monto liberado
+                            </th>
+                            <th>Comentario</th>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-reg>
+                        <tr>
+                            <td width="80">{{reg.mdatos.nsucursal}}</td>
+                            <td width="100">{{reg.mdatos.nagencia}}</td>
+                            <td width="80">
+                                {{integerToFormatoFecha(reg.fcontableing)}}
+                            </td>
+                            <td width="80">{{reg.cusuarioing}}</td>
+                            <td>{{reg.mdatos.nbloqueo}}</td>
+                            <td width="90" class="!text-right">
+                                {{ reg.montooriginal | number:'1.2-2'}}
+                            </td>
+                            <td width="90" class="!text-right">
+                                {{ reg.montopendiente | number:'1.2-2'}}
+                            </td>
+                            <td width="90" class="!text-right">
+                                {{ reg.montoliberado | number:'1.2-2'}}
+                            </td>
+                            <td>{{reg.comentario}}</td>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="summary"> </ng-template>
+                </p-table>
+            </div>
+        </div>
+    </p-tabPanel>
+    <p-tabPanel header="Encaje">
+        <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+            <div class="col-span-12">
+                <p-table [value]="lencaje" [scrollable]="true" scrollHeight="475px">
+                    <ng-template pTemplate="caption">
+                        <div class="text-lg font-bold">Encaje</div>
+                        <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                    </ng-template>
+                    <ng-template pTemplate="header">
+                        <tr>
+                            <th width="80">Sucursal</th>
+                            <th width="100">Agencia</th>
+                            <th width="80">Fecha ingreso</th>
+                            <th width="80">Usuario</th>
+                            <th width="90" class="!text-right">Monto</th>
+                            <th width="90" class="!text-right">
+                                Monto pendiente
+                            </th>
+                            <th width="90" class="!text-right">
+                                Monto liberado
+                            </th>
+                            <th width="100">Operación cartera</th>
+                            <th>Comentario</th>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-reg>
+                        <tr>
+                            <td width="80">{{reg.mdatos.nsucursal}}</td>
+                            <td width="100">{{reg.mdatos.nagencia}}</td>
+                            <td width="80">
+                                {{integerToFormatoFecha(reg.fcontableing)}}
+                            </td>
+                            <td width="80">{{reg.cusuarioing}}</td>
+                            <td width="90" class="!text-right">
+                                {{ reg.montooriginal | number:'1.2-2'}}
+                            </td>
+                            <td width="90" class="!text-right">
+                                {{ reg.montopendiente | number:'1.2-2'}}
+                            </td>
+                            <td width="90" class="!text-right">
+                                {{ reg.montoliberado | number:'1.2-2'}}
+                            </td>
+                            <td width="100">{{reg.coperacioncartera}}</td>
+                            <td>{{reg.comentario}}</td>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="summary"> </ng-template>
+                </p-table>
+            </div>
+        </div>
+    </p-tabPanel>
+    <p-tabPanel header="Promedios">
+        <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+            <div class="col-span-12">
+                <p-table [value]="lpromedios" [scrollable]="true" scrollHeight="475px">
+                    <ng-template pTemplate="caption">
+                        <div class="text-lg font-bold">Promedios</div>
+                    </ng-template>
+                    <ng-template pTemplate="header">
+                        <tr>
+                            <th width="50">Año</th>
+                            <th width="100">Mes</th>
+                            <th class="!text-right">Promedio contable</th>
+                            <th class="!text-right">Promedio efectivo</th>
+                            <th class="!text-right">Total ingresos</th>
+                            <th class="!text-right">Total egresos</th>
+                            <th class="!text-right">Num. ingresos</th>
+                            <th class="!text-right">Num. egresos</th>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-reg>
+                        <tr>
+                            <td width="50">{{reg.mdatos.anio}}</td>
+                            <td width="100">{{reg.mdatos.nmes}}</td>
+                            <td class="!text-right">
+                                {{reg.promediocontable | number:'1.2-2'}}
+                            </td>
+                            <td class="!text-right">
+                                {{ reg.promedioefectivo | number:'1.2-2'}}
+                            </td>
+                            <td class="!text-right">
+                                {{ reg.ingresos | number:'1.2-2'}}
+                            </td>
+                            <td class="!text-right">
+                                {{ reg.egresos | number:'1.2-2'}}
+                            </td>
+                            <td class="!text-right">{{ reg.numingresos}}</td>
+                            <td class="!text-right">{{ reg.numegresos}}</td>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="summary"> </ng-template>
+                </p-table>
+            </div>
+        </div>
+    </p-tabPanel>
+    <p-tabPanel header="Relacionados">
+        <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+            <div class="col-span-12">
+                <p-table [value]="lpersonarel" [scrollable]="true" scrollHeight="475px">
+                    <ng-template pTemplate="caption">
+                        <div class="text-lg font-bold">Personas relacionadas</div>
+                    </ng-template>
+                    <ng-template pTemplate="header">
+                        <tr>
+                            <th width="90" class="!text-left">
+                                Identificación
+                            </th>
+                            <th class="!text-left">Nombre</th>
+                            <th width="80" class="!text-left">Relación</th>
+                            <th class="text-lefth">Descripción</th>
+                            <th width="80" class="!text-right">
+                                Orden presentación
+                            </th>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-reg>
+                        <tr>
+                            <td width="90" class="!text-left">
+                                {{reg.mdatos.identificacion}}
+                            </td>
+                            <td class="!text-left">{{reg.mdatos.npersona}}</td>
+                            <td width="80" class="!text-left">
+                                {{reg.crelacionpersona}}
+                            </td>
+                            <td class="text-lefth">
+                                {{ reg.mdatos.nrelacion}}
+                            </td>
+                            <td width="80" class="!text-right">
+                                {{ reg.ordenpresentacion}}
+                            </td>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="summary"> </ng-template>
+                </p-table>
+            </div>
+        </div>
+    </p-tabPanel>
+
+    <p-tabPanel header="Firmantes">
+        <div class="f-datacontent grid grid-cols-12">
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6 md:col-start-3">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="producto" class="f-outputlabel">Condición de giro</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <p-select class="w-full" appendTo="body" [options]="ltipocondiciongiro" [(ngModel)]="condicionesgiro.ctipoinstruccion" [disabled]="true"></p-select>
+                </div>
+            </div>
+            <div class="col-span-12">
+                <p-table [value]="lpersonasfirmantes" [scrollable]="true" scrollHeight="475px">
+                    <ng-template pTemplate="caption">
+                        <!-- <div class="text-lg font-bold">Personas Firmantes</div> -->
+                    </ng-template>
+                    <ng-template pTemplate="header">
+                        <tr>
+                            <th width="90" class="!text-left">
+                                Identificación
+                            </th>
+                            <th class="!text-left">Nombre</th>
+                            <th width="100" class="!text-left">Tipo firma</th>
+                            <th class="!text-left">Relación</th>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-reg>
+                        <tr>
+                            <td width="90" class="!text-left">
+                                {{reg.mdatos.identificacion}}
+                            </td>
+                            <td class="!text-left">{{reg.mdatos.npersona}}</td>
+                            <td width="100" class="!text-left">
+                                {{ reg.mdatos.ntipofirma}}
+                            </td>
+                            <td class="!text-left">
+                                {{ reg.relacion}}
+                            </td>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="summary"> </ng-template>
+                </p-table>
+            </div>
+        </div>
+    </p-tabPanel>
+
+    <p-tabPanel header="Cheques por confirmar">
+        <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+            <div class="col-span-12 ">
+                <p-table [value]="lcheques" [scrollable]="true" scrollHeight="475px">
+                    <ng-template pTemplate="caption">
+                        <div class="text-lg font-bold">Cheques</div>
+                    </ng-template>
+                    <ng-template pTemplate="header">
+                        <tr>
+                            <th class="!text-left">Banco</th>
+                            <th width="80" class="!text-right">
+                                Cuenta del cheque
+                            </th>
+                            <th width="100" class="!text-right">
+                                Número cheque
+                            </th>
+                            <th width="140" class="!text-right">Valor</th>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-reg>
+                        <tr>
+                            <td class="!text-left">
+                                {{reg.mdatos.nbanco}}
+                            </td>
+                            <td width="80" class="!text-right">
+                                {{reg.cuentaduenacheque}}
+                            </td>
+                            <td width="100" class="!text-right">
+                                {{reg.numerocheque}}
+                            </td>
+                            <td width="140" class="!text-right">
+                                {{ reg.valorcheque}}
+                            </td>
+                        </tr>
+                    </ng-template>
+
+                    <ng-template pTemplate="footer">
+                        <tr>
+                            <td width="210"></td>
+                            <td width="210"></td>
+                            <td width="200" class="!text-right">TOTAL:</td>
+                            <td class="!text-right" width="130">
+                                <p-inputgroup>
+                                    <p-inputgroup-addon>
+                                        <i class="pi pi-dollar"></i>
+                                    </p-inputgroup-addon>
+                                    <div class="p-inputtext p-component text-right">
+                                        {{total | number:'1.2-2' }}
+                                    </div>
+                                </p-inputgroup>
+                            </td>
+                        </tr>
+                    </ng-template>
+
+                    <ng-template pTemplate="summary"> </ng-template>
+                </p-table>
+            </div>
+        </div>
+    </p-tabPanel>
+
+    <p-tabPanel header="CXC cheque">
+        <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+            <div class="col-span-12">
+                <p-table [value]="lcxccheques" [scrollable]="true" scrollHeight="475px">
+                    <ng-template pTemplate="caption">
+                        <div class="text-lg font-bold">Cheques</div>
+                    </ng-template>
+                    <ng-template pTemplate="header">
+                        <tr>
+                            <th class="!text-left">Banco</th>
+                            <th width="150" class="!text-left">
+                                Cuenta del cheque
+                            </th>
+                            <th width="100" class="!text-right">
+                                Número cheque
+                            </th>
+                            <th width="130" class="!text-right">
+                                Valor del cheque
+                            </th>
+                            <th width="130" class="!text-right">
+                                Valor cuenta a cobrar
+                            </th>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-reg>
+                        <tr>
+                            <th class="!text-left">
+                                {{reg.mdatos.nbanco}}
+                            </th>
+                            <td width="150" class="!text-left">
+                                {{reg.mdatos.cuentaduenacheque}}
+                            </td>
+                            <td width="100" class="!text-right">
+                                {{reg.mdatos.numerocheque}}
+                            </td>
+                            <td width="130" class="!text-right">
+                                {{ reg.mdatos.valorcheque | number:'1.2-2'}}
+                            </td>
+                            <td width="130" class="!text-right">
+                                {{ reg.montocxc | number:'1.2-2'}}
+                            </td>
+                        </tr>
+                    </ng-template>
+
+                    <ng-template pTemplate="footer"> </ng-template>
+
+                    <ng-template pTemplate="summary"> </ng-template>
+                </p-table>
+            </div>
+        </div>
+    </p-tabPanel>
+
+    <p-tabPanel header="Libretas">
+        <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+            <div class="col-span-12 ">
+                <p-table [value]="llibretas" [scrollable]="true" scrollHeight="475px">
+                    <ng-template pTemplate="caption">
+                        <div class="text-lg font-bold">Libretas</div>
+                    </ng-template>
+                    <ng-template pTemplate="header">
+                        <tr>
+                            <th class="!text-left">Usuario</th>
+                            <th class="!text-left">F. Real</th>
+                            <th class="!text-right">Num. Especie</th>
+                            <th class="!text-right">Num. Físico</th>
+                            <th class="!text-left">Estado</th>
+                            <th class="!text-right">Ult. Línea Anverso</th>
+                            <th class="!text-right">Ult. Línea Reverso</th>
+                            <th class="!text-left">Usuario anula</th>
+                            <th class="!text-left">F. Anula</th>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-reg>
+                        <tr>
+                            <td class="!text-left">{{reg.cusuario}}</td>
+                            <td class="!text-left">
+                                {{reg.freal | date: 'yyyy-MM-dd HH:mm:ss'}}
+                            </td>
+                            <td class="!text-right">{{reg.numespecie}}</td>
+                            <td class="!text-right">{{reg.numfisico}}</td>
+                            <td class="!text-left">{{reg.cestatus}}</td>
+                            <td class="!text-right">{{reg.ultlineaanv}}</td>
+                            <td class="!text-right">{{reg.ultlinearev}}</td>
+                            <td class="!text-left">{{reg.cusuarioanula}}</td>
+                            <td class="!text-left">
+                                {{reg.fanula | date: 'yyyy-MM-dd HH:mm:ss'}}
+                            </td>
+                        </tr>
+                    </ng-template>
+
+                    <ng-template pTemplate="footer"> </ng-template>
+
+                    <ng-template pTemplate="summary"> </ng-template>
+                </p-table>
+            </div>
+        </div>
+    </p-tabPanel>
+</p-tabView>

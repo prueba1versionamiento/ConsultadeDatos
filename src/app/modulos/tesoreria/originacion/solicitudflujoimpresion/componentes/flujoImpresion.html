@@ -1,0 +1,59 @@
+<div class="f-acciones-cabecera grid grid-cols-1">
+  <acciones-cabecera [componente]="componentehijo" etiquetaGrabar="Iniciar solicitud" [mostrarRecargar]="false" [mostrarGrabar]="false" metodoGrabar="grabar" [esTramite]="true"></acciones-cabecera>
+</div>
+
+<!-- <app-bpm-datos class="f-bpm-data" (eventoFin)="grabarEjecutarBpm($event)"></app-bpm-datos> -->
+<app-tramite-datos class="f-bpm-data" (eventoConsulta)="consultar()" (eventoFin)="grabarEjecutarBpm($event)"></app-tramite-datos>
+
+<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1" autocomplete="off">
+  <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-4">
+      <div class="col-span-12 md:col-span-4">
+        <label for="csuc" class="f-outputlabel">Sucursal</label>
+      </div>
+      <div class="col-span-12 md:col-span-8">
+        <p-select class="w-full" appendTo="body" id="sucursal" name="sucursal" [options]="lsucursales" [(ngModel)]="solicitudComponent.registro.csucursal" [filter]="true" filterBy="label"
+          (onChange)="fijarListaAgencias($event.value)" [disabled]="true">
+        </p-select>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-4">
+      <div class="col-span-12 md:col-span-4">
+        <label for="csuc" class="f-outputlabel">Agencia</label>
+      </div>
+      <div class="col-span-12 md:col-span-8">
+        <p-select class="w-full" appendTo="body" id="agencia" name="agencia" [options]="lagencias" [(ngModel)]="solicitudComponent.registro.cagencia" [filter]="true" filterBy="label"
+          [disabled]="true">
+        </p-select>
+      </div>
+    </div>
+  </div>
+</form>
+
+<p-tabView>
+  <p-tabPanel header="Datos generales">
+    <app-solicitud-tes></app-solicitud-tes>
+    <app-datos-generales [solicitud]="solicitudComponent"></app-datos-generales>
+    <br>
+    <app-tabla-amortizacion #tablaAmortizacion [mostraracciones]="false"></app-tabla-amortizacion>
+
+  </p-tabPanel>
+  <p-tabPanel header="Impresión Documentos" [selected]="true">
+    <div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1">
+      <div class="col-span-12">
+        <div class="title_separator">
+          <i class="material-icons">adjust</i>
+          <span>Impresión de documentos</span>
+        </div>
+        <hr />
+      </div>
+
+      <div class="col-span-12">
+        @if(!estaVacio(this.solicitudComponent)){
+        <app-docs-tbpm-tramites [componenteprincipal]="componentehijo"></app-docs-tbpm-tramites>
+        }
+      </div>
+    </div>
+  </p-tabPanel>
+</p-tabView>

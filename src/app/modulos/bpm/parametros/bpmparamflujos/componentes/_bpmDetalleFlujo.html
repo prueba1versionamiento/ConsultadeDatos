@@ -1,0 +1,56 @@
+<div class="f-contenedor-transaccion">
+	<form #formularioUsuario="ngForm" autocomplete="off">
+		<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+			<div class="col-span-12">
+				<div class="title_separator">
+					<i class="material-icons">adjust</i>
+					<span>Información del proceso</span>
+				</div>
+				<hr />
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-2">
+					<label for="pkcbaseconocimiento" class="f-outputlabel required">Base de conocimiento</label>
+				</div>
+				<div class="col-span-12 md:col-span-2">
+					<input class="!w-full" type="text" pInputText id="pkcbaseconocimiento" name="pkcbaseconocimiento" [(ngModel)]="registro.pk.cbaseconocimiento" [readOnly]="true" />
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<input class="!w-full" type="text" pInputText id="nbaseconocimiento" name="nbaseconocimiento" [(ngModel)]="registro.mdatos.nbaseconocimiento" [readOnly]="true" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-2">
+					<label for="pkcproceso" class="f-outputlabel required">Proceso</label>
+				</div>
+				<div class="col-span-12 md:col-span-2">
+					<input class="!w-full" type="text" pInputText id="pkcproceso" name="pkcproceso" [(ngModel)]="registro.pk.cproceso" [readOnly]="true" />
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<input class="!w-full" type="text" pInputText id="nproceso" name="nproceso" [(ngModel)]="registro.nombre" [readOnly]="true" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 items-center">
+				<div class="col-span-12 md:col-span-2">
+					<label for="activo" class="f-outputlabel required">Activo?</label>
+				</div>
+				<div class="col-span-12 md:col-span-2">
+					<p-checkbox size="large" id="activo" name="activo" [ngModel]="registro.activo" [binary]="true" [disabled]="true"></p-checkbox>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 items-center">
+				<div class="col-span-12 md:col-span-2">
+					<label for="essubproceso" class="f-outputlabel required">Es subproceso?</label>
+				</div>
+				<div class="col-span-12 md:col-span-2">
+					<p-checkbox size="large" id="essubproceso" name="essubproceso" [ngModel]="registro.essubproceso" [binary]="true" [disabled]="true"></p-checkbox>
+				</div>
+			</div>
+
+		</div>
+	</form>
+</div>

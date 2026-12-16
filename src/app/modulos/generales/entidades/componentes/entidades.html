@@ -1,0 +1,205 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Entidades</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th class="!text-left">Nombre tabla</th>
+						<th class="!text-left">Nombre entity bean</th>
+						<th width="80" class="!text-left">Proyecto</th>
+						<th width="80" class="!text-left">Paquete</th>
+						<th width="100" class="!text-center">Registra log de auditoria?</th>
+						<th width="100" class="!text-left">Acciones</th>
+					</tr>
+					<tr>
+						<th class="!text-right"><input class="!w-full" type="text" pInputText name="ftabla" [(ngModel)]="mfiltros.pk_tname" mayusculas maxlength="30" autofoco
+								(keyup.enter)="ejecutarCons($event)" /></th>
+						<th class="!text-left"><input class="!w-full" type="text" pInputText name="fentidad" [(ngModel)]="mfiltros.pk_entity" maxlength="60" (keyup.enter)="ejecutarCons($event)" />
+						</th>
+						<th class="!text-left"><input class="!w-full" type="text" pInputText name="fentidad" [(ngModel)]="mfiltros.project" mayusculas maxlength="60"
+								(keyup.enter)="ejecutarCons($event)" /></th>
+						<th></th>
+						<th></th>
+						<th></th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td class="!text-left">{{reg.pk.tname}}</td>
+						<td class="!text-left">{{reg.pk.entity}}</td>
+						<td width="80" class="!text-left">{{reg.project}}</td>
+						<td width="80" class="!text-left">{{reg.pac}}</td>
+						<td width="100">
+							<div class="flex justify-center">
+								<p-checkbox size="large" [ngModel]="reg.log" [binary]="true" [disabled]="true"></p-checkbox>
+							</div>
+						</td>
+						<td width="100">
+							<div class="f-table-actions">
+								<acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary">
+					<div class="f-acciones-footer" *ngIf="ins">
+						<button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+					</div>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>
+
+
+
+<p-dialog appendTo="body" header="Entidad" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center">
+	<form #formDialogoEnt="ngForm" autocomplete="off">
+		<div class="f-dialogo" style="max-width: 700px">
+			<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="pktname" class="f-outputlabel required">Nombre tabla</label>
+					</div>
+					<div class="col-span-12 md:col-span-3">
+						<input class="!w-full" type="text" pInputText id="pktname" name="pktname" [(ngModel)]="registro.pk.tname" autofoco required mayusculas maxlength="30"
+							[disabled]="!editable || !registro.esnuevo" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="pkentity" class="f-outputlabel required">Entidad</label>
+					</div>
+					<div class="col-span-12 md:col-span-3">
+						<input class="!w-full" type="text" pInputText id="pkentity" name="pkentity" [(ngModel)]="registro.pk.entity" required maxlength="120"
+							[disabled]="!editable || !registro.esnuevo" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="project" class="f-outputlabel required">Proyecto</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<input class="!w-full" type="text" pInputText id="project" name="project" [(ngModel)]="registro.project" required maxlength="120" [disabled]="!editable" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="paquete" class="f-outputlabel required">Paquete</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<input class="!w-full" type="text" pInputText id="paquete" name="paquete" [(ngModel)]="registro.pac" required maxlength="120" [disabled]="!editable" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="javaext" class="f-outputlabel">Java extends</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<input class="!w-full" type="text" pInputText id="javaext" name="javaext" [(ngModel)]="registro.javaextends" maxlength="150" [disabled]="!editable" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="javaimpl" class="f-outputlabel">Java implements</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<input class="!w-full" type="text" pInputText id="javaimpl" name="javaimpl" [(ngModel)]="registro.javaimplements" maxlength="150" [disabled]="!editable" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="crearef" class="f-outputlabel required">Crear referencias</label>
+					</div>
+					<div class="col-span-12 md:col-span-2">
+						<input class="!w-full" type="text" pInputText id="crearef" name="crearef" [(ngModel)]="registro.createreferences" required entero maxlength="1" [disabled]="!editable" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="optimisticlocking" class="f-outputlabel required">Bloqueo optimista</label>
+					</div>
+					<div class="col-span-12 md:col-span-2">
+						<input class="!w-full" type="text" pInputText id="optimisticlocking" name="optimisticlocking" [(ngModel)]="registro.optimisticlocking" required entero maxlength="1"
+							[disabled]="!editable" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="versionreg" class="f-outputlabel">Version registro</label>
+					</div>
+					<div class="col-span-12 md:col-span-2">
+						<input class="!w-full" type="text" pInputText id="versionreg" name="versionreg" [(ngModel)]="registro.versionreg" entero maxlength="1" [disabled]="!editable" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="autoimport" class="f-outputlabel required">Auto import</label>
+					</div>
+					<div class="col-span-12 md:col-span-2">
+						<input class="!w-full" type="text" pInputText id="autoimport" name="autoimport" [(ngModel)]="registro.autoimport" required entero maxlength="1" [disabled]="!editable" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="log" class="f-outputlabel required">Registra log</label>
+					</div>
+					<div class="col-span-12 md:col-span-2">
+						<input class="!w-full" type="text" pInputText id="log" name="log" [(ngModel)]="registro.log" required entero maxlength="1" [disabled]="!editable" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="cachetrans" class="f-outputlabel required">Cache</label>
+					</div>
+					<div class="col-span-12 md:col-span-2">
+						<input class="!w-full" type="text" pInputText id="cachetrans" name="cachetrans" [(ngModel)]="registro.cachetrans" required entero maxlength="1" [disabled]="!editable" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="secautomatica" class="f-outputlabel required">Sec. automática</label>
+					</div>
+					<div class="col-span-12 md:col-span-2">
+						<input class="!w-full" type="text" pInputText id="secautomatica" name="secautomatica" [(ngModel)]="registro.secautomatica" required entero maxlength="1"
+							[disabled]="!editable" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="retornapk" class="f-outputlabel required">Retorna pk</label>
+					</div>
+					<div class="col-span-12 md:col-span-2">
+						<input class="!w-full" type="text" pInputText id="retornapk" name="retornapk" [(ngModel)]="registro.retornapk" required entero maxlength="1" [disabled]="!editable" />
+					</div>
+				</div>
+
+
+			</div>
+			<footer>
+				<acciones-dialogo [formAcciones]="formDialogoEnt" [componente]="componentehijo"></acciones-dialogo>
+			</footer>
+		</div>
+	</form>
+</p-dialog>

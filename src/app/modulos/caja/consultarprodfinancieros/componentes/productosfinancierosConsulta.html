@@ -1,0 +1,201 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-2 border border-1 p-2">
+		<div class="grid grid-cols-12 col-span-12 md:col-span-6 gap-1 items-center">
+			<div class="col-span-12 md:col-span-4">
+				<label for="tipoproducto" class="f-outputlabel required">Tipo Producto</label>
+			</div>
+			<div class="col-span-12 md:col-span-8">
+				<p-select class="w-full" appendTo="body" id="tipoproducto" name="tipoproducto" [options]="tiposOpciones" [(ngModel)]="mfiltros.tipoproducto" optionLabel="label" optionValue="value"
+					required>
+				</p-select>
+			</div>
+		</div>
+
+		<div class="grid grid-cols-12 col-span-12 md:col-span-6 gap-1 items-center">
+			<div class="col-span-12 md:col-span-4">
+				<label for="estadofinan" class="f-outputlabel required">Estado</label>
+			</div>
+			<div class="col-span-12 md:col-span-8">
+				<p-select class="w-full" appendTo="body" id="estadofinan" name="estadofinan" [options]="estadosOpciones" [(ngModel)]="mfiltros.estado" optionLabel="label" optionValue="value" required>
+				</p-select>
+			</div>
+		</div>
+	</form>
+
+	<div class="f-datacontent grid grid-cols-12 gap-1 mt-2">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="450px" #tblproductos>
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Productos Financieros</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+
+				<ng-template pTemplate="header">
+					<tr>
+						<th style="width: 80px;">Código</th>
+						<th>Nombre</th>
+						<th style="width: 150px;">Tipo Producto</th>
+						<th style="width: 150px;" class="!text-right">Tasa Interés</th>
+						<th style="width: 120px;" class="!text-center">Estado</th>
+					</tr>
+				</ng-template>
+
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td>{{ reg.pk}}</td>
+						<td>{{ reg.nombre }}</td>
+						<td>{{ reg.tipoproducto }}</td>
+						<td class="!text-right">{{ reg.tasasinteres | number:'1.2-2' }}%</td>
+						<td class="!text-center">
+							<!--<p-tag [value]="reg.estado" [severity]="reg.estado === 'ACTIVO' ? 'success' : 'danger'"></p-tag>-->
+							{{ reg.estado }}
+						</td>
+					</tr>
+				</ng-template>
+
+				<ng-template pTemplate="emptymessage">
+					<tr>
+						<td colspan="5" class="text-center">No se encontraron productos financieros con los filtros seleccionados.</td>
+					</tr>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>
+
+
+
+
+<!--<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+		<div class="grid grid-cols-12 col-span-8 gap-1">
+			<div class="col-span-12 md:col-span-3">
+				<label for="sucursal" class="f-outputlabel required">TIPO</label>
+			</div>
+			<div class="col-span-12 md:col-span-4">
+				<p-select class="w-full" appendTo="body" id="sucursal" name="sucursal" [options]="lsucursales" [(ngModel)]="mcampos.csucursal" (onChange)="cambiarSucursal($event)" required
+					[filter]="true" filterBy="label"></p-select>
+			</div>
+		</div>
+
+		<div class="grid grid-cols-12 col-span-8 gap-1">
+			<div class="col-span-12 md:col-span-3">
+				<label for="agencia" class="f-outputlabel required">ESTADO</label>
+			</div>
+			<div class="col-span-12 md:col-span-4">
+				<p-select class="w-full" appendTo="body" id="agencia" name="agencia" [options]="lagencias" [(ngModel)]="mcampos.cagencia" (onChange)="cambiarAgencia($event)" required [filter]="true"
+					filterBy="label"></p-select>
+			</div>
+		</div>
+
+		<div class="grid grid-cols-12 col-span-8 gap-1">
+			<div class="col-span-12 md:col-span-3">
+				<label for="estadofinan" [ngClass]="tran !== 5 ? 'f-outputlabel required': 'f-outputlabel'">Estado</label>
+			</div>
+			<div class="col-span-12 md:col-span-4">
+				<p-dropdown class="w-full" id="estadofinan" name="estadofinan" [options]="estadosOpciones" [(ngModel)]="registro.estadofinan" maxlength="100" optionLabel="label" optionValue="value">
+				</p-dropdown>
+			</div>
+		</div>
+
+		<div class="grid grid-cols-12 col-span-8 gap-1">
+			<div class="col-span-12 md:col-span-3">
+				<label for="fpkcmoneda" class="f-outputlabel required">TODOS</label>
+			</div>
+			<div class="col-span-12 md:col-span-4">
+				<p-select class="w-full" appendTo="body" id="fpkcmoneda" name="fpkcmoneda" [options]="lmoneda" [(ngModel)]="mfiltros.pk_cmoneda" [disabled]="!editable" [filter]="true"
+					filterBy="label"></p-select>
+			</div>
+		</div>
+		<div class="grid grid-cols-12 col-span-8 gap-1">
+			<div class="col-span-12 md:col-span-3">
+				<label for="ventanilla" class="f-outputlabel">Ventanilla</label>
+			</div>
+			<div class="col-span-12 md:col-span-4">
+				<p-select class="w-full" appendTo="body" name="ventanilla" [options]="lventanilla" [(ngModel)]="mcampos.ncventanilla" [disabled]="!editable" required [filter]="true" filterBy="label"
+					(onChange)="cambiarVentanilla($event)"></p-select>
+			</div>
+		</div>
+		<div class="col-span-2"> </div>
+
+	</form>
+
+
+	. <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-2"> </div>
+		<div class="col-span-8" style="max-height: 370px;">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" #tbldenomina sortField="pk.cdenominacion">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Denominaciones por bóveda.</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+					<div class="f-acciones-cab-tabla col-span-3">
+						<div class="col-span-12 gap-1 mb-1">
+							<app-jasper #repboveda [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporte"></app-jasper>
+						</div>
+					</div>
+				</ng-template>
+
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="60">Código</th>
+						<th>NOMBRE</th>
+						<th width="100" class="!text-right">TIPOPRODUCTO</th>
+						<th width="100" class="!text-right">TASASINTERES</th>
+						<th width="150" class="!text-right">ESTADO</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td width="60">{{reg.pk.cdenominacion}}</td>
+						<td>{{reg.mdatos.ndenominacion}}</td>
+						<td width="100" class="!text-right">{{reg.valordenominacion}}</td>
+						<td width="100" class="!text-right">
+							<input class="!w-full" type="text" pInputText [name]="reg.pk.cdenominacion" [(ngModel)]="reg.cantidad" entero maxlength="8" (ngModelChange)="subTotal(reg)"
+								[disabled]="!ins || !espromeringreso" />
+						</td>
+						<td width="150" class="!text-right">
+							<p-inputgroup styleClass="px-3">
+								<p-inputgroup-addon>
+									<i class="pi pi-dollar"></i>
+								</p-inputgroup-addon>
+								<div class="p-inputtext p-component text-right">
+									{{reg.total | number:'1.2-2'}}
+								</div>
+							</p-inputgroup>
+						</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="footer">
+					<tr>
+						<td width="60"></td>
+						<td></td>
+						<td width="100"></td>
+						<td width="100" class="!text-right">Total: </td>
+						<td width="150" class="!text-right">
+							<p-inputgroup>
+								<p-inputgroup-addon>
+									<i class="pi pi-dollar"></i>
+								</p-inputgroup-addon>
+								<div class="p-inputtext p-component text-right">
+									{{ totalN | number:'1.2-2' }}
+								</div>
+							</p-inputgroup>
+						</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary">
+				</ng-template>
+			</p-table>
+
+		</div>
+	</div>
+</div>-->

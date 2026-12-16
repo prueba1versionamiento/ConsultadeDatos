@@ -1,0 +1,39 @@
+<div class="f-contenedor-transaccion">
+  <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+    <div class="f-datacontent">
+      <div class="grid">
+        <div class="col-span-6 p-offset-3">
+          <div class="grid">
+            <div class="col-span-3">
+              <label for="fanio" class="f-outputlabel required">Año</label>
+            </div>
+            <div class="col-span-2">
+              <input class="!w-full" type="text" pInputText id="fanio" name="fanio" [(ngModel)]="rqMantenimiento.anio" required entero autofoco maxlength="4" />
+            </div>
+          </div>
+          <div class="grid">
+            <div class="col-span-3">
+              <label for="minicio" class="f-outputlabel required">Mes desde</label>
+            </div>
+            <div class="col-span-3">
+              <p-select class="w-full" appendTo="body" name="minicio" [options]="lmeses" [(ngModel)]="rqMantenimiento.mesinicio" required [filter]="true" filterBy="label"></p-select>
+            </div>
+            <div class="col-span-3">
+              <label for="mfin" class="f-outputlabel required">Mes hasta</label>
+            </div>
+            <div class="col-span-3">
+              <p-select class="w-full" appendTo="body" name="mfin" [options]="lmeses" [(ngModel)]="rqMantenimiento.mesfin" required [filter]="true" filterBy="label"></p-select>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      <div class="grid">
+        <div class="col-span-6 p-offset-3">
+          <button pButton type="button" name="grabar" id="grabar" label="LLENAR INDICADORES" style="margin-bottom:10px" class="f-btn" icon="pi pi-save" (click)="grabar()"> </button>
+        </div>
+      </div>
+
+    </div>
+  </form>
+</div>

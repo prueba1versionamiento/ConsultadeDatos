@@ -1,0 +1,169 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+    </div>
+</div>
+
+<app-serv-gauge></app-serv-gauge>
+
+<div class="f-contenedor-transaccion">
+    <div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12">
+            <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 col-span-12 gap-1 mb-1 border border-1 justify-center">
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+
+                    <div class="col-span-12 md:col-span-1">
+                        <label for="codsorteo" class="f-outputlabel required">Sorteo:</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-1">
+                        <input class="!w-full" type="text" pInputText id="sini" name="sini" [(ngModel)]="mcampos.sorteo" [disabled]="true" required />
+                    </div>
+                    <div class="col-span-12 md:col-span-3">
+                        <p-select class="w-full" appendTo="body" id="codsorteo" name="codsorteo" [options]="lcodsorteo" [(ngModel)]="mcampos.sorteo" [filter]="true" filterBy="label" required>
+                        </p-select>
+                    </div>
+
+                    <div class="col-span-12 md:col-span-1">
+                    </div>
+
+                    <div class="col-span-12 md:col-span-1">
+                        <label for="nventas" class="f-outputlabel required">Mes:</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-2">
+                        <p-datepicker appendTo="body" name="fcorte" [(ngModel)]="mfiltros.messeleccionado" [showIcon]="true" view="month" dateFormat="mm/yy" required></p-datepicker>
+                    </div>
+
+                    <div class="col-span-12 md:col-span-2">
+                    </div>
+
+                    <div class="col-span-12 md:col-span-1">
+                        <button type="button" class="w-full" pButton icon="pi pi-search" (click)="consultar()" class="f-btn" label="Consultar" style="margin-left:10px; width: 250px;"></button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-7">
+            <div class="col-span-12">
+                <div class="title_separator_bg">
+                    <i class="material-icons">label_outline</i>
+                    <span>Indicador</span>
+                </div>
+                <hr />
+            </div>
+            <div [chart]="gauge.chart"></div>
+        </div>
+
+        <div class="col-span-12 md:col-span-5">
+            <div class="col-span-12">
+                <div class="title_separator_bg">
+                    <i class="material-icons">label_outline</i>
+                    <span>Datos</span>
+                </div>
+                <hr />
+            </div>
+
+            <p-fieldset legend="Promotor">
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-6">
+                        <label for="codsorteo" class="f-outputlabel required">Código:</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-6">
+                        {{this.registro.cpromotor}}
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-6">
+                        <label for="codsorteo" class="f-outputlabel required">Identificación:</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-6">
+                        {{this.registro.identificacion}}
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-6">
+                        <label for="codsorteo" class="f-outputlabel required">Nombre:</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-6">
+                        {{this.registro.nombre}}
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-6">
+                        <label for="codsorteo" class="f-outputlabel required">Cargo:</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-6">
+                        {{this.registro.cargo}}
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-6">
+                        <label for="codsorteo" class="f-outputlabel required">Agencia:</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-6">
+                        {{this.registro.sucursal}}
+                    </div>
+                </div>
+
+            </p-fieldset>
+
+            <p-fieldset legend="Cumplimiento">
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-6">
+                        <label for="codsorteo" class="f-outputlabel required">Meta de número de dépositos:</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-6">
+                        <strong>{{this.registro.numerometa}}</strong>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-6">
+                        <label for="codsorteo" class="f-outputlabel required">Número de dépositos real:</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-6">
+                        {{this.registro.numeroreal}}
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-6">
+                        <label for="codsorteo" class="f-outputlabel required">Monto de déposito real:</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-6">
+                        {{this.registro.montoreal}}
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-6">
+                        <label for="codsorteo" class="f-outputlabel required">Comisión ($):</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-6">
+                        {{this.registro.comision | number}}
+                    </div>
+                </div>
+
+                <div class="col-span-12 md:col-span-5">
+                    <div class="col-span-12">
+                        <div class="title_separator_bg">
+                            <i class="material-icons">label_outline</i>
+                            <span>Reporte de Detalles</span>
+                        </div>
+                        <hr />
+                    </div>
+                    <div class="col-span-12">
+                        <app-jasper #detalles [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporte"></app-jasper>
+                    </div>
+                </div>
+
+            </p-fieldset>
+        </div>
+    </div>
+</div>

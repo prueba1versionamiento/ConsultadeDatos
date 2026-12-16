@@ -1,0 +1,118 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+	<div class="f-datacontent justify-center">
+		<div class="grid grid-cols-12 gap-1 mb-2">
+			<p-organizationChart [value]="root" [collapsible]="true">
+				<ng-template let-node pTemplate="default">
+					<div class="flex flex-col gap-3 items-center">
+						<div class="col-span-12 ui-state-active" style="width: 25rem;" *ngIf="node.label=='ROOT'">
+							<span style="font-weight:bold">{{node.label}}</span>
+						</div>
+						<div class="col-span-12" style="width: 25rem;" *ngIf="node.label!='ROOT'">
+							<span style="font-weight:bold">{{node.label}}</span>
+						</div>
+						<div class="grid grid-cols-12 gap-1 mb-2" *ngIf="node.label!='ROOT'">
+							<div class="grid grid-cols-12 col-span-4" [hidden]="node.label=='ROOT'">
+								<div class="col-span-8">
+									<label for="valprev" class="f-outputlabel">Previo</label>
+								</div>
+								<div class="col-span-4">
+									<p-checkbox size="large" [(ngModel)]="node.data.reg.valprocesoantprev" [binary]="true" [disabled]="true"></p-checkbox>
+								</div>
+							</div>
+
+							<div class="grid grid-cols-12 col-span-4" [hidden]="node.label=='ROOT'">
+								<div class="col-span-8">
+									<label for="valreg" class="f-outputlabel">Registros</label>
+								</div>
+								<div class="col-span-4">
+									<p-checkbox size="large" [(ngModel)]="node.data.reg.valprocesoantregistros" [binary]="true" [disabled]="true"></p-checkbox>
+								</div>
+							</div>
+
+							<div class="grid grid-cols-12 col-span-4" [hidden]="node.label=='ROOT'">
+								<div class="col-span-8">
+									<label for="valfin" class="f-outputlabel">Fin</label>
+								</div>
+								<div class="col-span-4">
+									<p-checkbox size="large" [(ngModel)]="node.data.reg.valprocesoantfin" [binary]="true" [disabled]="true"></p-checkbox>
+								</div>
+							</div>
+						</div>
+						<div class="col-span-12">
+							<app-acciones-arbol [componente]="componentehijo" [nodo]="node"></app-acciones-arbol>
+						</div>
+					</div>
+				</ng-template>
+			</p-organizationChart>
+		</div>
+		<div class="grid grid-cols-12 gap-1 mb-2" style="display: none;">
+			<p-treeTable [value]="root"></p-treeTable>
+		</div>
+	</div>
+</div>
+
+<p-dialog [draggable]="false" header="Lote" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" appendTo="body">
+	<form #formDialogoProv="ngForm" autocomplete="off">
+		<div class="f-dialogo" style="max-width: 650px">
+			<div class="f-datacontent">
+				<div class="grid grid-cols-12 gap-1 mb-2 items-center">
+					<div class="col-span-12 md:col-span-3">
+						<label for="pkclote" class="f-outputlabel">Lote</label>
+					</div>
+					<div class="col-span-2 md:col-span-2">
+						<input class="!w-full" id="pkclote" name="pkclote" type="text" pInputText [(ngModel)]="registro.pk" [readOnly]="true" />
+					</div>
+					<div class="col-span-9 md:col-span-6">
+						<input class="!w-full" type="text" pInputText id="nlote" name="nlote" [(ngModel)]="registro.mdatos.nlote" [readOnly]="true" />
+					</div>
+					<div class="col-span-1 md:col-span-1">
+						<button pButton type="button" (click)="mostrarLovLotes()" icon="pi pi-directions" class="p-button-rounded" *ngIf="!(!editable || !registro.esnuevo)">
+						</button>
+						<app-lov-lotes (eventoLov)="fijarLovLotesSelec($event)"></app-lov-lotes>
+					</div>
+				</div>
+
+				<div class="col-span-12">
+					<div class="title_separator">
+						<i class="material-icons">adjust</i>
+						<span>Lote dependencia</span>
+					</div>
+					<hr />
+				</div>
+				<div class="grid grid-cols-12 gap-1 mb-2">
+					<div class="col-span-12 md:col-span-4">
+						<label for="valprev" class="f-outputlabel">Valida éxito procesos previos?</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<p-checkbox size="large" id="valprev" name="valprev" [(ngModel)]="registro.valprocesoantprev" [binary]="true" [disabled]="!editable"></p-checkbox>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 gap-1 mb-2">
+					<div class="col-span-12 md:col-span-4">
+						<label for="valreg" class="f-outputlabel">Valida éxito procesos registro?</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<p-checkbox size="large" id="valreg" name="valreg" [(ngModel)]="registro.valprocesoantregistros" [binary]="true" [disabled]="!editable"></p-checkbox>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 gap-1 mb-2">
+					<div class="col-span-12 md:col-span-4">
+						<label for="valfin" class="f-outputlabel">Valida éxito procesos fin?</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<p-checkbox size="large" id="valfin" name="fin" [(ngModel)]="registro.valprocesoantfin" [binary]="true" [disabled]="!editable"></p-checkbox>
+					</div>
+				</div>
+			</div>
+			<footer>
+				<acciones-dialogo [formAcciones]="formDialogoProv" [componente]="componentehijo"></acciones-dialogo>
+			</footer>
+		</div>
+	</form>
+</p-dialog>

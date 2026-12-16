@@ -1,0 +1,63 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+	</div>
+
+
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+		<div class="col-span-12 md:col-span-2"> </div>
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+			<div class="col-span-12 md:col-span-4">
+				<label for="ffinicio" class="f-outputlabel">Fecha contable:</label>
+			</div>
+			<div class="col-span-12 md:col-span-4">
+				<p-datepicker  appendTo="body" name="ffinicio" [(ngModel)]="mcampos.fcontable" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+					[yearRange]="anioactual-100+':'+anioactual" [dateFormat]="formatofecha" showButtonBar="true"></p-datepicker>
+			</div>
+		</div>
+	</form>
+
+
+	. <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12 md:col-span-2"> </div>
+		<div class="col-span-12 md:col-span-8" style="max-height: 370px;">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" #tbldenomina sortField="pk.cdenominacion">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Cierre por bóveda.</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+
+				<ng-template pTemplate="header">
+					<tr>
+						<th>Suursal</th>
+						<th>Agencia</th>
+						<th>Fecha</th>
+						<th>Usuario</th>
+						<th class="!text-right">Monto cierre</th>
+						<th>Estado</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td>{{reg.mdatos.nsucursal}}</td>
+						<td>{{reg.mdatos.nagencia}}</td>
+						<td>{{integerToFormatoFechaISO(reg.pk.ftrabajo)}}</td>
+						<td>{{reg.pk.cusuario}}</td>
+						<td class="!text-right">
+							<p-inputgroup styleClass="px-3">
+								<p-inputgroup-addon>
+									<i class="pi pi-dollar"></i>
+								</p-inputgroup-addon>
+								<div class="p-inputtext p-component text-right">
+									{{reg.total | number:'1.2-2'}}
+								</div>
+							</p-inputgroup>
+						</td>
+						<td>{{reg.cestatus}}</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="footer"></ng-template>
+			</p-table>
+
+		</div>
+	</div>
+</div>

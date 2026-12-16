@@ -1,0 +1,183 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+		<div class="col-span-12">
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-1">
+					<p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" name="fcpersona" type="text" pInputText [ngModel]="mfiltros.pk" [readOnly]="true" />
+						<label>Persona</label></p-floatlabel>
+				</div>
+				<div class="col-span-12 md:col-span-2">
+					<p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" name="fidenti" type="text" pInputText [ngModel]="mcampos.identificacion" [readOnly]="true" />
+						<label>Identificación</label></p-floatlabel>
+				</div>
+				<div class="col-span-12 md:col-span-5">
+					<p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="npersona" [(ngModel)]="mcampos.npersona" [readOnly]="true" />
+						<label>Nombre</label></p-floatlabel>
+				</div>
+				<div class="col-span-1">
+					<button pButton type="button" id="lovpersona" name="lovpersona" (click)="mostrarLovPersonas()" icon="pi pi-directions" class="p-button-rounded" autofoco></button>
+				</div>
+
+				<app-lov-personas #pconsulta (eventoCliente)="fijarLovPersonaSelec($event)"></app-lov-personas>
+			</div>
+		</div>
+
+	</form>
+
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Remesadoras</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="90" class="!text-left">C&oacute;digo</th>
+						<th class="!text-left">Nombre</th>
+						<th width="80" class="!text-center">Activo</th>
+						<th width="80" class="!text-center">Pagos</th>
+						<th width="80" class="!text-center">Envíos</th>
+						<th width="100" class="!text-left">Acciones</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td width="90" class="!text-left">{{reg.pk}}</td>
+						<td class="!text-left">{{reg.mdatos.npersona}}</td>
+						<td width="80">
+							<div class="flex justify-center">
+								<p-checkbox size="large" [ngModel]="reg.activo" [binary]="true" [disabled]="true"></p-checkbox>
+							</div>
+						</td>
+						<td width="80">
+							<div class="flex justify-center">
+								<p-checkbox size="large" [ngModel]="reg.pagos" [binary]="true" [disabled]="true"></p-checkbox>
+							</div>
+						</td>
+						<td width="80">
+							<div class="flex justify-center">
+								<p-checkbox size="large" [ngModel]="reg.envios" [binary]="true" [disabled]="true"></p-checkbox>
+							</div>
+						</td>
+						<td width="100">
+							<div class="f-table-actions">
+								<acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary">
+					<div class="f-acciones-footer" *ngIf="ins">
+						<button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+					</div>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>
+
+<p-dialog appendTo="body" header="Remesadora" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center">
+	<form #formDialogoEmpresa="ngForm" autocomplete="off">
+		<div class="f-dialogo" style="width: 900px">
+			<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-2">
+						<label for="cemp" class="f-outputlabel required">Remesadora</label>
+					</div>
+					<div class="col-span-12 md:col-span-1">
+						<p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" name="cpersonac" type="text" pInputText [ngModel]="registro.pk" [readOnly]="true" />
+							<label>Persona</label></p-floatlabel>
+					</div>
+					<div class="col-span-12 md:col-span-2">
+						<p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" name="fidentic" type="text" pInputText [ngModel]="registro.mdatos.identificacion"
+								[readOnly]="true" />
+							<label>Identificación</label></p-floatlabel>
+					</div>
+					<div class="col-span-12 md:col-span-6">
+						<p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="npersonac" [(ngModel)]="registro.mdatos.npersona"
+								[readOnly]="true" />
+							<label>Nombre</label></p-floatlabel>
+					</div>
+					<div class="col-span-1">
+						<button pButton type="button" id="lovpercreac" name="lovpercreac" (click)="mostrarLovPersonasCreaEmpresa()" icon="pi pi-directions" class="p-button-rounded" autofoco></button>
+					</div>
+
+					<app-lov-personas #pcrear (eventoCliente)="fijarLovPersonaSelecCreaEmpresa($event)"></app-lov-personas>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-2">
+						<label for="estrem" class="f-outputlabel">Cuenta contable</label>
+					</div>
+					<div class="col-span-12 md:col-span-2">
+						<input class="!w-full" id="fdocumento" name="fdocumento" type="text" pInputText [(ngModel)]="registro.codigocontable" entero required maxlength="12" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-2">
+						<label for="estrem" class="f-outputlabel">Activo</label>
+					</div>
+					<div class="col-span-12 md:col-span-1">
+						<p-checkbox size="large" id="estrem" name="estrem" [(ngModel)]="registro.activo" [binary]="true"></p-checkbox>
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-2">
+						<label for="estrem" class="f-outputlabel">Pagos</label>
+					</div>
+					<div class="col-span-12 md:col-span-1">
+						<p-checkbox size="large" id="pagos" name="pagos" [(ngModel)]="registro.pagos" [binary]="true"></p-checkbox>
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-2">
+						<label for="estrem" class="f-outputlabel">Envíos</label>
+					</div>
+					<div class="col-span-12 md:col-span-1">
+						<p-checkbox size="large" id="envios" name="envios" [(ngModel)]="registro.envios" [binary]="true"></p-checkbox>
+					</div>
+				</div>
+				<ng-container *ngIf="registro.pagos">
+					<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+						<div class="col-span-12 md:col-span-2">
+							<label for="sucursal" class="f-outputlabel required">Sucursal</label>
+						</div>
+						<div class="col-span-12 md:col-span-4">
+							<p-select class="w-full" appendTo="body" name="sucursal" [options]="lsucursales" [(ngModel)]="registro.csucursalregistropago" required [filter]="true" filterBy="label"
+								(onChange)="fijarListaAgencias($event.value)" [disabled]="!editable" appendTo="body"></p-select>
+						</div>
+					</div>
+
+					<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+						<div class="col-span-12 md:col-span-2">
+							<label for="agencia" class="f-outputlabel required">Agencia</label>
+						</div>
+						<div class="col-span-12 md:col-span-4">
+							<p-select class="w-full" appendTo="body" name="agencia" [options]="lagencias" [(ngModel)]="registro.cagenciaregistropago" required [filter]="true" filterBy="label"
+								[disabled]="!editable" appendTo="body"></p-select>
+						</div>
+					</div>
+
+					<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+						<div class="col-span-12 md:col-span-2">
+							<label for="ncompania" class="f-outputlabel ">Compañía</label>
+						</div>
+						<div class="col-span-12 md:col-span-4">
+							<input class="!w-full" id="ncompania" name="ncompania" type="text" pInputText [(ngModel)]="registro.ccompania" [readOnly]="true" />
+						</div>
+					</div>
+				</ng-container>
+			</div>
+			<footer>
+				<acciones-dialogo [formAcciones]="formDialogoEmpresa" [componente]="componentehijo"></acciones-dialogo>
+			</footer>
+		</div>
+	</form>
+</p-dialog>

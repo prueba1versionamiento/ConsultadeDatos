@@ -1,0 +1,63 @@
+<p-dialog appendTo="body" header="Rubros por transacción" [(visible)]="displayLov" [style]="{width: '700px'}" [draggable]="false" position="top" appendTo="body" [contentStyle]="{'overflow':'visible'}"
+	(onShow)="activarfocus()">
+
+	<form #formFiltros="ngForm" class="f-filtros-lov grid border border-1 ">
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-2">
+				<label for="frtcmodulo" class="f-outputlabel required">Módulo</label>
+			</div>
+			<div class="col-span-1 md:col-span-2">
+				<input class="!w-full" type="text" pInputText name="frtcmodulo" [(ngModel)]="mfiltros.pk_cmodulo" entero [autofocus]="activefocus" maxlength="2" [disabled]="disabledFilter" />
+			</div>
+			<div class="col-span-11 md:col-span-5">
+				<p-select class="w-full" appendTo="body" id="fnmodulo" name="fnmodulo" [options]="lmodulos" [(ngModel)]="mfiltros.pk_cmodulo" required [filter]="true" filterBy="label"
+					[readonly]="disabledFilter">
+				</p-select>
+			</div>
+		</div>
+
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-2">
+				<label for="frtctransaccion" class="f-outputlabel required">Cod. transacción</label>
+			</div>
+			<div class="col-span-12 md:col-span-2">
+				<input class="!w-full" type="text" pInputText name="frtctransaccion" [(ngModel)]="mfiltros.pk_ctransaccion" entero required maxlength="4" [readOnly]="disabledFilter" />
+			</div>
+		</div>
+	</form>
+
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12 ">
+			<p-table [value]="lregistros" [scrollable]="true" selectionMode="single" (onRowSelect)="seleccionaRegistro($event)" dataKey="idreg" scrollHeight="475px">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Rubros por transacción</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="90" class="!text-left">Módulo</th>
+						<th width="100" class="!text-left">Transacción</th>
+						<th width="90" class="!text-left">Código rubro</th>
+						<th class="!text-left">Código saldo</th>
+						<th width="90" class="!text-left">Código rubro par</th>
+						<th width="70" class="!text-center">Débito?</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr [pSelectableRow]="reg">
+						<td width="90" class="!text-right">{{reg.pk.cmodulo}}</td>
+						<td class="!text-left">{{reg.pk.ctransaccion}}</td>
+						<td class="!text-left">{{reg.pk.crubro}}</td>
+						<td class="!text-left">{{reg.csaldo}}</td>
+						<td class="!text-left">{{reg.crubropar}}</td>
+						<td width="70">
+							<div class="flex justify-center">
+								<p-checkbox size="large" [ngModel]="reg.debito" [binary]="true" [disabled]="true"></p-checkbox>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</p-dialog>

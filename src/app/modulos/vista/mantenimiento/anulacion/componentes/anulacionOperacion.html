@@ -1,0 +1,13 @@
+<div class="f-contenedor-transaccion grid grid-cols-12">
+    <div class="f-contenedor-transaccion grid grid-cols-12 col-span-12 md:col-span-10 md:col-start-2">
+
+        <div class="f-acciones-cabecera col-span-12">
+            <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+        </div>
+
+        <form #formFiltros="ngForm" class="f-filtros col-span-12 my-4 border border-1" autocomplete="off">
+            <app-lov-oper-vista (eventoOperVista)="fijarLovOperacionVistaSelec($event)" [componentePadre]="componentehijo"></app-lov-oper-vista>
+        </form>
+
+    </div>
+</div>

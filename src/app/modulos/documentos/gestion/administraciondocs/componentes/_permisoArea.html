@@ -1,0 +1,111 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1">
+		<div class="col-span-12" style="max-height: 250px;">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="200" class="!text-left">Área</th>
+						<th width="80" class="!text-center">Ver</th>
+						<th width="80" class="!text-center">Editar</th>
+						<th width="80" class="!text-center">Borrar</th>
+						<th width="80" class="!text-center">Descargar</th>
+						<th width="100" class="!text-left">Acciones</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td width="200" class="!text-left">{{reg.mdatos.narea}}</td>
+						<td width="80">
+							<div class="flex justify-center">
+								<p-checkbox size="large" [(ngModel)]="reg.ver" [binary]="true" [disabled]="true"></p-checkbox>
+							</div>
+						</td>
+						<td width="80">
+							<div class="flex justify-center">
+								<p-checkbox size="large" [(ngModel)]="reg.editar" [binary]="true" [disabled]="true"></p-checkbox>
+							</div>
+						</td>
+						<td width="80">
+							<div class="flex justify-center">
+								<p-checkbox size="large" [(ngModel)]="reg.borrar" [binary]="true" [disabled]="true"></p-checkbox>
+							</div>
+						</td>
+						<td width="80">
+							<div class="flex justify-center">
+								<p-checkbox size="large" [(ngModel)]="reg.descargar" [binary]="true" [disabled]="true"></p-checkbox>
+							</div>
+						</td>
+
+						<td width="100">
+							<div class="f-table-actions">
+								<acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary">
+					<div class="f-acciones-footer" *ngIf="ins">
+						<button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Agregar" class="f-btn f-float-left p-button-warn"></button>
+					</div>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>
+
+<p-dialog appendTo="body" header="Permisos por área" [(visible)]="mostrarDialogoGenerico" [modal]="true" [style]="{width: '600px'}" position="center" [contentStyle]="{'overflow':'visible'}">
+	<form #formDialogoArea="ngForm" autocomplete="off">
+		<div class="f-dialogo">
+			<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="carea" class="f-outputlabel required">Área'</label>
+					</div>
+					<div class="col-span-12 md:col-span-9">
+						<p-select class="w-full" appendTo="body" name="carea" [options]="lareas" [(ngModel)]="registro.pk.carea" [disabled]="!editable"
+							(onChange)="registrarEtiqueta(registro, lareas, 'pk.carea', 'narea')" [filter]="true" filterBy="label"></p-select>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="ver" class="f-outputlabel">Ver</label>
+					</div>
+					<div class="col-span-12 md:col-span-3">
+						<p-checkbox size="large" name="ver" [(ngModel)]="registro.ver" [binary]="true" [disabled]="!editable"></p-checkbox>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="editar" class="f-outputlabel">Editar</label>
+					</div>
+					<div class="col-span-12 md:col-span-3">
+						<p-checkbox size="large" name="editar" [(ngModel)]="registro.editar" [binary]="true" [disabled]="!editable"></p-checkbox>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="borrar" class="f-outputlabel">Borrar</label>
+					</div>
+					<div class="col-span-12 md:col-span-3">
+						<p-checkbox size="large" name="borrar" [(ngModel)]="registro.borrar" [binary]="true" [disabled]="!editable"></p-checkbox>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="descargar" class="f-outputlabel">Descargar</label>
+					</div>
+					<div class="col-span-12 md:col-span-3">
+						<p-checkbox size="large" name="descargar" [(ngModel)]="registro.descargar" [binary]="true" [disabled]="!editable"></p-checkbox>
+					</div>
+				</div>
+			</div>
+			<footer>
+				<acciones-dialogo [formAcciones]="formDialogoArea" [componente]="componentehijo"></acciones-dialogo>
+			</footer>
+		</div>
+	</form>
+</p-dialog>

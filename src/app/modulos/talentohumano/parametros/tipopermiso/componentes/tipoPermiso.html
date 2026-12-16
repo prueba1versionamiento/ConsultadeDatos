@@ -1,0 +1,119 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Tipos de permisos</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th class="!text-right" width="90">Código</th>
+						<th class="!text-left">Nombre</th>
+						<th class="!text-center">Aprueba jefe inmediato?</th>
+
+						<th class="!text-center" width="100">Acciones</th>
+					</tr>
+					<tr class="f-filtros-tbl">
+						<th class="!text-right" width="90">
+							<p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="fpk" placeholder="Filtro" [(ngModel)]="mfiltros.pk" entero
+									maxlength="2" autofoco maxlength="60" (keyup.enter)="consultar()" /></p-floatlabel>
+						</th>
+						<th class="!text-left">
+							<p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="fnombre" placeholder="Filtro" [(ngModel)]="mfiltros.nombre"
+									mayusculas (keyup.enter)="consultar()" /></p-floatlabel>
+						</th>
+
+						<th class="!text-center"></th>
+
+						<th width="100"></th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td class="!text-right" width="90">{{reg.pk}}</td>
+						<td class="!text-left">{{reg.nombre}}</td>
+						<td>
+							<div class="flex justify-center">
+								<p-checkbox size="large" [(ngModel)]="reg.esapruebajefe" [binary]="true" [disabled]="true"></p-checkbox>
+							</div>
+						</td>
+
+						<td class="!text-center" width="100">
+							<div class="f-table-actions">
+								<acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary">
+					<div class="f-acciones-footer" *ngIf="ins">
+						<button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+					</div>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>
+
+
+
+<p-dialog appendTo="body" header="Tipo de permiso" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" styleClass="w-[90%] md:w-[40%]" [contentStyle]="{'overflow':'visible'}">
+	<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+		<app-alert-dialog></app-alert-dialog>
+	</div>
+	<form #formDialogo="ngForm" autocomplete="off">
+		<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-4">
+					<label for="pk" class="f-outputlabel required">Código:</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<input class="!w-full" type="text" pInputText name="pk" [(ngModel)]="registro.pk" required entero maxlength="9" [disabled]="true" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-4">
+					<label for="nombre" class="f-outputlabel required">Nombre</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<input class="!w-full" type="text" pInputText name="nombre" [(ngModel)]="registro.nombre" required mayusculas maxlength="120" [disabled]="!editable" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-4">
+					<label for="esapruebajefe" class="flex f-outputlabel">Aprueba jefe inmediato?
+						<i class="material-icons f-tooltip" pTooltip="Indica si el permiso es aprobado por el feje inmediato, de lo contrario debe ser aprobado por el gerente general">info</i>
+					</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<p-checkbox size="large" name="esapruebajefe" [(ngModel)]="registro.esapruebajefe" [binary]="true" [disabled]="!editable"></p-checkbox>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-4">
+					<label for="padre" class="flex f-outputlabel">Elija al Padre :
+						<i class="material-icons f-tooltip" pTooltip="Si es padre no llene esta opción; Si es hijo elija el padre">info</i>
+					</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<p-select class="w-full" appendTo="body" name="cpermisodetalle" [(ngModel)]="registro.ctipopermisopadre" [options]="lpermisodetalle" required [filter]="true" filterBy="label"
+						appendTo="body">
+					</p-select>
+
+				</div>
+			</div>
+
+		</div>
+		<footer>
+			<acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo"></acciones-dialogo>
+		</footer>
+	</form>
+</p-dialog>

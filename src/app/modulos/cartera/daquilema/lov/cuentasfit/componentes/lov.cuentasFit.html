@@ -1,0 +1,25 @@
+<p-dialog appendTo="body" header="Lista cuentas Fitbank" [(visible)]="displayLov" [style]="{width: '800px'}" [draggable]="false" position="top">
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12 ">
+			<p-table [value]="lregistros" [scrollable]="true" selectionMode="single" (onRowSelect)="seleccionaRegistro($event)" dataKey="ccuenta" scrollHeight="475px">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Cuentas Fitbank</div>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="120">Cuenta</th>
+						<th width="70">Descripción producto</th>
+						<th width="70">Tip. Rel.</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr [pSelectableRow]="reg">
+						<td width="120">{{reg.ccuenta}}</td>
+						<td width="70">{{reg.descripcion}}</td>
+						<td width="70">{{reg.crelacionproducto}}</td>
+					</tr>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</p-dialog>

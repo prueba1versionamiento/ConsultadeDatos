@@ -1,0 +1,235 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+    </div>
+
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div class="col-span-12 md:col-span-2">
+                <label for="fcpersona" class="f-outputlabel required">Persona</label>
+            </div>
+            <div class="col-span-12 md:col-span-1">
+                <input class="!w-full" name="fcpersona" type="text" pInputText [ngModel]="mfiltros.cpersona" required [readOnly]="true" />
+            </div>
+            <div class="col-span-12 md:col-span-3">
+                <input class="!w-full" type="text" pInputText id="npersona" name="npersona" [(ngModel)]="mcampos.npersona" [readOnly]="true" />
+            </div>
+            <div class="col-span-12 md:col-span-3">
+                <button pButton type="button" id="lovpersona" name="lovpersona" (click)="mostrarLovPersona()" icon="pi pi-directions" class="p-button-rounded">
+                </button>
+            </div>
+            <app-lov-personas #lovpersona (eventoCliente)="fijarLovPersonaSelec($event)"></app-lov-personas>
+        </div>
+    </form>
+
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="col-span-12">
+            <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Vacaciones gozadas/pagadas</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th class="!text-left" width="30">Horas</th>
+                        <th class="!text-left" width="70">Fecha de salida</th>
+                        <th class="!text-left" width="70">Fecha de retorno</th>
+                        <th class="!text-center" width="70">Tipo</th>
+                        <th class="!text-center" width="70">Estado</th>
+                        <th class="!text-center" width="80">Observación</th>
+                        <th width="70" class="!text-left">Acciones</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td class="!text-left" width="30">{{reg.numhoras}}</td>
+                        <td class="!text-left" width="70">{{ integerToFormatoFechaISO(reg.fsalida) }}</td>
+                        <td class="!text-left" width="70">{{ integerToFormatoFechaISO(reg.fretorno) }}</td>
+                        <td class="!text-center" width="70">{{reg.mdatos.tipopermiso }}</td>
+                        <td class="!text-center" width="70">{{reg.mdatos.nestado}}</td>
+                        <td class="!text-center" width="80">{{reg.comentario}}</td>
+                        <td width="100">
+                            <div class="f-table-actions">
+                                <acciones-reg [componente]="componentehijo" [reg]="reg" [mostrarEditar]="reg.esnuevo" [mostrarEliminar]="false" [mostrarVisualizar]="true"></acciones-reg>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="summary">
+                    <div class="f-acciones-footer" *ngIf="ins">
+                        <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevoSolVacaciones()" label="Solicitar Vacaciones" class="f-btn f-float-left"></button>
+                    </div>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+
+
+</div>
+
+<p-dialog appendTo="body" header="Detalle de vacaciones gozadas/pagadas
+" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" styleClass="w-[90%] md:w-[50%]">
+    <form #formDialogoProv="ngForm" autocomplete="off">
+        <div class="col-span-12 mb-1">
+            <app-alert-dialog></app-alert-dialog>
+        </div>
+        <div class="f-acciones-cabecera grid grid-cols-1" (visible)="(registro.esnuevo)">
+            <acciones-cabecera [componente]="componentehijo" [mostrarRecargar]="false" [mostrarGrabar]="registro.esnuevo"></acciones-cabecera>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="registro.esnuevo">
+            <div class="col-span-12">
+                <div class="title_separator">
+                    <i class="material-icons">adjust</i>
+                    <span>Detalle de vacaciones</span>
+                </div>
+                <hr />
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="fperiodoinicio" class="f-outputlabel required">Periodo inicio</label>
+                </div>
+                <div class="col-span-12 md:col-span-6">
+                    <label for="fperiodoinicio" class="f-outputtext">{{ integerToFormatoFechaISO(registro.fperiodoinicio) }}</label>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="fperiodofin" class="f-outputlabel required">Periodo fin</label>
+                </div>
+                <div class="col-span-12 md:col-span-6">
+                    <label for="fperiodofin" class="f-outputtext">{{ integerToFormatoFechaISO(registro.fperiodofin) }}</label>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="fperiodofin" class="f-outputlabel">Días correspondientes al periodo</label>
+                </div>
+                <div class="col-span-12 md:col-span-6">
+                    <label for="fperiodofin" class="f-outputtext">{{ minfoperiodo.totaldiasperiodo }}</label>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="fperiodofin" class="f-outputlabel">Días solicitados</label>
+                </div>
+                <div class="col-span-12 md:col-span-2">
+                    <label for="fperiodofin" class="f-outputtext">{{ minfoperiodo.diassolicitados }}</label>
+                </div>
+
+                <div class="col-span-12 md:col-span-4">
+                    <label for="fperiodofin" class="f-outputlabel">Horas solicitadas</label>
+                </div>
+                <div class="col-span-12 md:col-span-2">
+                    <label for="fperiodofin" class="f-outputtext">{{ minfoperiodo.horassolicitadas }}</label>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="fperiodofin" class="f-outputlabel">Días disponibles</label>
+                </div>
+                <div class="col-span-12 md:col-span-2">
+                    <label for="fperiodofin" class="f-outputtext">{{ minfoperiodo.diasdispobibles }}</label>
+                </div>
+
+                <div class="col-span-12 md:col-span-4">
+                    <label for="fperiodofin" class="f-outputlabel">Horas disponibles</label>
+                </div>
+                <div class="col-span-12 md:col-span-2">
+                    <label for="fperiodofin" class="f-outputtext">{{ minfoperiodo.horasdisponibles }}</label>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="fperiodofin" class="f-outputlabel">Días habilitados</label>
+                </div>
+                <div class="col-span-12 md:col-span-2">
+                    <label for="fperiodofin" class="f-outputtext">{{ minfoperiodo.diashabilitados }}</label>
+                </div>
+
+                <div class="col-span-12 md:col-span-4">
+                    <label for="fperiodofin" class="f-outputlabel">Horas habilitadas</label>
+                </div>
+                <div class="col-span-12 md:col-span-2">
+                    <label for="fperiodofin" class="f-outputtext">{{ minfoperiodo.horashabilitadas }}</label>
+                </div>
+            </div>
+        </div>
+        <div class="f-dialogo">
+            <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="numhoras" class="f-outputlabel required"># Horas:</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-2">
+                        <input class="!w-full" type="text" pInputText name="numhoras" [(ngModel)]="registro.numhoras" entero maxlength="3" required [disabled]="!registro.esnuevo" />
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="fsalida" class="f-outputlabel required">Fecha de salida</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-6">
+                        <p-datepicker #calendarstart id="fsalida" (onSelect)="moveDate($event)" name="fsalida" [monthNavigator]="true" [(ngModel)]="registro.mdatos.fsalida" [showIcon]="true"
+                            [monthNavigator]="true" [dateFormat]="formatofecha" showButtonBar="true" required [disabled]="!registro.esnuevo">
+                        </p-datepicker>
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="fretorno" class="f-outputlabel required">Fecha de retorno</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-6">
+                        <p-datepicker name="fretorno" [(ngModel)]="registro.mdatos.fretorno" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+                            [yearRange]="anioactual-100+':'+anioactual" [dateFormat]="formatofecha" showButtonBar="true" required [disabled]="true"></p-datepicker>
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="tipo" class="f-outputlabel required">Tipo</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <p-select class="w-full" appendTo="body" name="tipo" [options]="ltipovacaciones" [(ngModel)]="registro.ctipopermiso" required [disabled]="false" [filter]="true"
+                            (onChange)="registrarEtiqueta(registro, ltipovacaciones, 'ctipopermiso', 'ctipopermiso')" [disabled]="!registro.esnuevo"></p-select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="estado" class="f-outputlabel required">Estado</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <p-select class="w-full" appendTo="body" name="estado" [options]="lestadovacaciones" [(ngModel)]="registro.cestadocdetalle" required [disabled]="!registro.esnuevo"
+                            [filter]="true" (onChange)="registrarEtiqueta(registro, lestadovacaciones, 'cestadocdetalle', 'cestadocdetalle')"></p-select>
+                    </div>
+                </div>
+                <div class="col-span-12 md:col-span-3">
+                    <label for="comentario" class="f-outputlabel required">Observacion:</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <textarea variant="filled" class="!w-full" pTextarea name="comentario" [(ngModel)]="registro.comentario" rows="3" mayusculas maxlength="120"
+                        [disabled]="!registro.esnuevo"></textarea>
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="cfuncionario" class="f-outputlabel required">Responsable Inmediato</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <p-select class="w-full" appendTo="body" name="cfuncionario" [(ngModel)]="registro.cpersonaresp" [options]="lfuncionarios" required [filter]="true" appendTo="body"
+                            [disabled]="true">
+                        </p-select>
+                    </div>
+                </div>
+            </div>
+            <app-docs-transaccion [componenteprincipal]="componentehijo" [mostrarSubir]="registro.esnuevo" [mostrarDescargar]="!registro.esnuevo"
+                [mostrarVer]="!registro.esnuevo"></app-docs-transaccion>
+            <footer>
+                <acciones-dialogo [formAcciones]="formDialogoProv" [componente]="componentehijo" [mostrarConfirmar]="false"></acciones-dialogo>
+            </footer>
+        </div>
+    </form>
+</p-dialog>

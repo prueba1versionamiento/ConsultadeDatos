@@ -1,0 +1,72 @@
+<div class="f-contenedor-transaccion grid grid-cols-12">
+	<div class="col-span-12 flex justify-start">
+		<div class="w-full">
+			<div class="f-acciones-cabecera flex w-full justify-end">
+				<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+			</div>
+
+			<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+				<div class="grid grid-cols-12 col-span-12 gap-1 my-2 md:col-span-8">
+					<div class="col-span-12 md:col-span-1 my-4 md:my-1">
+						<p-floatlabel class="md-inputfield md-inputfield-fill">
+							<input class="!w-full" id="fcpersona" name="fcpersona" type="text" pInputText [ngModel]="mfiltros.cpersona" [readOnly]="true" required />
+							<label for="fcpersona">Persona</label>
+						</p-floatlabel>
+					</div>
+
+					<div class="col-span-12 md:col-span-2 my-4 md:my-1">
+						<p-floatlabel class="md-inputfield md-inputfield-fill">
+							<input class="!w-full" name="fidenti" type="text" pInputText [ngModel]="mcampos.identificacion" [readOnly]="true" />
+							<label for="fidenti">Identificación</label>
+						</p-floatlabel>
+					</div>
+
+					<div class="col-span-12 md:col-span-5 my-4 md:my-1">
+						<p-floatlabel class="md-inputfield md-inputfield-fill">
+							<input class="!w-full" type="text" pInputText id="npersona" name="npersona" [(ngModel)]="mcampos.npersona" [disabled]="true" />
+							<label for="npersona">Nombre</label>
+						</p-floatlabel>
+					</div>
+
+					<div class="col-span-12 md:col-span-1 my-4 md:my-1">
+						<button pButton type="button" id="lovpersona" name="lovpersona" (click)="mostrarLovPersona()" icon="pi pi-directions" class="p-button-rounded" class="f-float-right"></button>
+					</div>
+					<app-lov-personas (eventoCliente)="fijarLovPersonaSelec($event)"></app-lov-personas>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-5">
+					<div class="col-span-12 md:col-span-3">
+						<label for="fcalculo" class="f-outputlabel">Fecha Inicio:</label>
+					</div>
+					<div class="col-span-12 md:col-span-3">
+						<p-datepicker appendTo="body" name="fcalculo" [(ngModel)]="mcampos.fdesde" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+							[yearRange]="anioactual-100+':'+anioactual" [dateFormat]="formatofecha" [maxDate]="fechaactual" showButtonBar="true"></p-datepicker>
+					</div>
+
+					<div class="col-span-12 md:col-span-3">
+						<label for="fcalculo" class="f-outputlabel">Fecha Fin:</label>
+					</div>
+					<div class="col-span-12 md:col-span-3">
+						<p-datepicker appendTo="body" name="fcalculo" [minDate]="mcampos.fdesde" [maxDate]="fechaactual" [(ngModel)]="mcampos.fhasta" [showIcon]="true" [monthNavigator]="true"
+							[yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual" [dateFormat]="formatofecha" showButtonBar="true"></p-datepicker>
+					</div>
+				</div>
+			</form>
+		</div>
+	</div>
+
+	<div class="col-span-12 flex justify-center">
+		<div class="w-ful md:w-1/2">
+			<div class="flex justify-center">
+				<div class="col-span-2">
+					<label class="f-outputlabel"> Historial DPF </label>
+				</div>
+				<div class="col-span-10">
+					<app-jasper #tblapagos [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporteHistorialDPF">
+					</app-jasper>
+				</div>
+			</div>
+		</div>
+	</div>
+
+</div>

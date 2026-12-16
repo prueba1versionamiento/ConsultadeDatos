@@ -1,0 +1,173 @@
+<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+	<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+		<div class="col-span-2 md:col-span-1">
+			<p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" name="fpkcpersona" type="text" pInputText [(ngModel)]="mcampos.identificacion" disabled />
+				<label>Identificación</label></p-floatlabel>
+		</div>
+		<div class="col-span-9 md:col-span-4">
+			<p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="fnpersona" [(ngModel)]="mcampos.npersona" disabled />
+				<label>Nombre de Persona</label></p-floatlabel>
+		</div>
+		<div class="col-span-1 md:col-span-3">
+			<button pButton type="button" name="lovpersonas" (click)="mostrarLovPersonas()" icon="pi pi-directions" class="p-button-rounded">
+			</button>
+		</div>
+		<app-lov-personas (eventoCliente)="fijarLovPersonasSelec($event)"></app-lov-personas>
+	</div>
+	<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+		<div class="col-span-11 mt-4 mx-3 sm:col-span-4 md:col-span-3 lg:col-span-2">
+			<div class="p-field">
+				<span class="p-float-label">
+					<p-select class="w-full" appendTo="body" name="cetapa" id="cetapa" [options]="lestadosEtapa" [(ngModel)]="mcampos.cetapa" (onChange)="changeEtapa( $event )">
+					</p-select>
+					<label for="fvencimiento">Etapa</label>
+				</span>
+			</div>
+		</div>
+		<div class="col-span-11 mt-4 mx-3 sm:col-span-4 md:col-span-3 lg:col-span-2">
+			<div class="p-field">
+				<span class="p-float-label">
+					<p-datepicker name="fsolicitud" [(ngModel)]="mcampos.fsolicitud" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual"
+						[dateFormat]="formatofecha" required showButtonBar="true">
+					</p-datepicker>
+					<label for="fsolicitud" class="required-float">Fecha de solicitud</label>
+				</span>
+			</div>
+		</div>
+	</div>
+</form>
+
+
+<div class="f-contenedor-transaccion">
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" dataKey="idreg" scrollHeight="350px">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Pre Aprobados</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th class="!text-left">Código</th>
+						<th class="!text-left">Estado</th>
+						<th class="!text-right">Frecuencia</th>
+						<th class="!text-right">Cuotas Minimas</th>
+						<th class="!text-right">Cuotas Máximas</th>
+						<th class="!text-right">Monto Minimo</th>
+						<th class="!text-right">Monto Máximo</th>
+						<th class="!text-right">Tasa</th>
+						<th class="!text-left">Fecha Aprobación</th>
+						<th class="!text-left">Fecha Caducidad</th>
+						<th class="!text-left">Etapa</th>
+						<th class="!text-right">Operación</th>
+						<th class="!text-left">Fecha Solicitud</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td class="!text-left">{{reg.pk.cpreaprobacion}}</td>
+						<td class="!text-left">{{reg.cestatus}}</td>
+						<td class="!text-right">{{reg.cfrecuencia}}</td>
+						<td class="!text-right">{{reg.cuotasminimas}}</td>
+						<td class="!text-right">{{reg.cuotasmaximas}}</td>
+						<td class="!text-right">{{reg.montominimo | number:'1.2-2'}}</td>
+						<td class="!text-right">{{reg.montomaximo | number:'1.2-2'}}</td>
+						<td class="!text-right">{{reg.tasa}}</td>
+						<td class="!text-left">{{integerToFormatoFechaISO(reg.faprobacion)}}</td>
+						<td class="!text-left">{{integerToFormatoFechaISO(reg.fcaducidad)}}</td>
+						<td class="!text-left">{{ShowProcessEstado(reg.mdatos.cetapa)}}</td>
+						<td class="!text-right">{{reg.mdatos.coperacion}}</td>
+						<td class="!text-left">{{integerToFormatoFechaISO(reg.mdatos.fsolicitud)}}</td>
+					</tr>
+				</ng-template>
+			</p-table>
+		</div>
+
+	</div>
+</div>
+
+<!-- <div *ngIf="!tieneCreditos; else showForm" class="f-contenedor-transaccion">
+	<div class="f-datacontent grid ">
+		<div class="justify-center">
+			<br>
+			<h3 style="margin-left: 20px;" *ngIf="errorCreditos">No tiene un crédito pre aprobado</h3>
+		</div>
+	</div>
+</div> -->
+
+
+<ng-template #showForm>
+
+	<!-- <div class="f-contenedor-transaccion">
+		<form #formulario="ngForm" autocomplete="off">
+			<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-4">
+					<div class="col-span-12 md:col-span-4">
+						<label for="identificacion" class="f-outputlabel ">Identificación</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<input class="!w-full" type="text" pInputText  id="identificacion" name="identificacion" [(ngModel)]="registro.identificacion" readonly="true" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-4">
+					<div class="col-span-12 md:col-span-4">
+						<label for="coperacion" class="f-outputlabel ">Operación</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<input class="!w-full" type="text" pInputText id="coperacion" name="coperacion" [(ngModel)]="registro.mdatos.coperacion" [disabled]="true" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-4">
+					<div class="col-span-12 md:col-span-4">
+						<label for="cmoneda" class="f-outputlabel ">Moneda</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<input class="!w-full" type="text" pInputText  id="cmoneda" name="cmoneda" [(ngModel)]="registro.cmoneda" [disabled]="true" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-4">
+					<div class="col-span-12 md:col-span-4">
+						<label for="frecuenciainteres" class="f-outputlabel ">Estado</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<p-select class="w-full" appendTo="body"name="cestatus" id="cestatus" [options]="lestadosEstadus" [(ngModel)]="registro.cestatus" [disabled]="true">
+						</p-select>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-4">
+					<div class="col-span-12 md:col-span-4">
+						<label for="frecuenciainteres" class="f-outputlabel ">Estado Etapa</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<p-select class="w-full" appendTo="body"name="cetapa" id="cetapa" [options]="lestadosEtapa" [(ngModel)]="registro.mdatos.cetapa" [disabled]="true">
+						</p-select>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-4">
+					<div class="col-span-12 md:col-span-4">
+						<label for="faprobacion" class="f-outputlabel">Fecha de aprobación</label>
+					</div>
+					<div class="col-span-12 md:col-span-4">
+						<p-datepicker appendTo="body" name="faprobacion" id="faprobacion" [(ngModel)]="registro.faprobacion" [showIcon]="true" [disabled]="true" [dateFormat]="formatofecha">						</p-datepicker>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-4">
+					<div class="col-span-12 md:col-span-4">
+						<label for="fcaducidad" class="f-outputlabel">Fecha de caducidad</label>
+					</div>
+					<div class="col-span-12 md:col-span-4">
+						<p-datepicker appendTo="body" name="fcaducidad" id="fcaducidad" [(ngModel)]="registro.fcaducidad" [showIcon]="true" [disabled]="true" [dateFormat]="formatofecha">						</p-datepicker>
+					</div>
+				</div>
+
+			</div>
+		</form>
+	</div> -->
+</ng-template>

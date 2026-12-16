@@ -1,0 +1,80 @@
+<p-dialog appendTo="body" header="Lista de usuarios" [(visible)]="displayLov" [style]="{width: '900px'}" [draggable]="false" position="top" appendTo="body" [contentStyle]="{'overflow':'scroll'}"
+    (onShow)="activarfocus()">
+
+    <form #formFiltros="ngForm" class="f-filtros-lov grid border border-1 " autocomplete="off">
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="mostrarSucursal">
+            <div class="col-span-12 md:col-span-2">
+                <label for="fsuc" class="f-outputlabel">Sucursal</label>
+            </div>
+            <div class="col-span-11 md:col-span-3">
+                <p-select class="w-full" appendTo="body" name="fsuc" [options]="lsucursales" (onChange)="consultar()" [(ngModel)]="mfiltrosigual.csucursal" [filter]="true" filterBy="label"
+                    [disabled]="mdesabilitaFiltros['csucursal']">
+                </p-select>
+            </div>
+
+            <div class="col-span-12 md:col-span-2">
+                <label for="fare" class="f-outputlabel">Área</label>
+            </div>
+            <div class="col-span-11 md:col-span-5">
+                <p-select class="w-full" appendTo="body" name="fare" [options]="lareas" (onChange)="consultar()" [(ngModel)]="mfiltrosigual.carea" [filter]="true" filterBy="label">
+                </p-select>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div class="col-span-12 md:col-span-2">
+                <label for="fidentificacion" class="f-outputlabel">Identificación</label>
+            </div>
+            <div class="col-span-12 md:col-span-3">
+                <input class="!w-full" type="text" pInputText name="fidentificacion" [(ngModel)]="mfiltrosigual.identificacion" mayusculas maxlength="13" (keyup.enter)="consultar()" />
+            </div>
+
+            <div class="col-span-12 md:col-span-2">
+                <label for="fnombre" class="f-outputlabel">Nombre</label>
+            </div>
+            <div class="col-span-12 md:col-span-5">
+                <input class="!w-full" type="text" pInputText name="fnombre" [(ngModel)]="mfiltros.nombre" mayusculas maxlength="80" (keyup.enter)="consultar()" />
+            </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div class="col-span-12 md:col-span-2">
+                <label for="fcusuario" class="f-outputlabel">Usuario</label>
+            </div>
+            <div class="col-span-12 md:col-span-3">
+                <input class="!w-full" type="text" pInputText name="fcusuario" [(ngModel)]="mfiltros.cusuario" mayusculas maxlength="80" [autofocus]="activefocus" (keyup.enter)="consultar()" />
+            </div>
+        </div>
+    </form>
+
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="col-span-12 ">
+            <p-table [value]="lregistros" [scrollable]="true" selectionMode="single" (onRowSelect)="seleccionaRegistro($event)" dataKey="idreg" scrollHeight="475px">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Usuarios</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="100" class="!text-left">Usuario</th>
+                        <th class="!text-left">Nombre</th>
+                        <th width="100" class="!text-left">Identificación</th>
+                        <th width="70" class="!text-left">Estado</th>
+                        <th width="100" class="!text-left">Susursal</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr [pSelectableRow]="reg">
+                        <td width="100" class="!text-left">{{reg.mdatos.cusuario}}</td>
+                        <td class="!text-left">{{reg.mdatos.npersona}}</td>
+                        <td width="100" class="!text-right">{{reg.mdatos.identificacion}}</td>
+                        <td width="70" class="!text-right">{{reg.mdatos.estado}}</td>
+                        <td width="100" class="!text-right">{{reg.mdatos.nsucursal}}</td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+
+</p-dialog>

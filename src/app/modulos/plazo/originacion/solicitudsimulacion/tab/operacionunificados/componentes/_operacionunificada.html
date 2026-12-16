@@ -1,0 +1,59 @@
+<div class="f-contenedor-transaccion">
+
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="col-span-12">
+            <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Operaciones Unificadas (Incremento Capital)</div>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="90" class="!text-center">Operación</th>
+                        <th class="!text-center">Nombre Precancelación</th>
+                        <th width="70" class="!text-center">Monto</th>
+                        <th width="70" class="!text-center">Plazo</th>
+                        <th width="120" class="!text-center">Fecha Precancelación</th>
+                        <th width="100" class="!text-center">Acciones</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td width="90" class="!text-center">
+                            {{reg.pk.coperacion}}
+                        </td>
+                        <td class="!text-center">
+                            {{reg.mdatos.nprecancelacion}}
+                        </td>
+                        <td width="70" class="!text-center">
+                            {{reg.monto}}
+                        </td>
+                        <td width="70" class="!text-center">
+                            {{reg.mdatos.plazo }}
+                        </td>
+                        <td width="120" class="!text-center">
+                            {{reg.mdatos.fcancelacion}}
+
+                        </td>
+
+                        <td width="100">
+                            <div class="f-table-actions">
+                                <acciones-reg [componente]="componentehijo" [reg]="reg" [mostrarEliminar]="true" [mostrarEditar]="false" [mostrarVisualizar]="false"></acciones-reg>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="summary">
+                    <div class="f-acciones-footer" *ngIf="ins">
+                        <div *ngIf="false">
+                            <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo(); agregaEfectivo();" label="Efectivo"
+                                class="f-btn f-float-left p-button-warn"></button>
+                            <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo(); agregaCheque();" label="Cheque" class="f-btn f-float-left p-button-warn"
+                                disabled></button>
+                        </div>
+                        <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo();" label="Reiniciar Operaciones" class="f-btn f-float-left p-button-warn"></button>
+                    </div>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>

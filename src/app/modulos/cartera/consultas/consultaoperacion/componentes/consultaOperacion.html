@@ -1,0 +1,46 @@
+<div class="f-acciones-cabecera grid grid-cols-1" *ngIf="!esPosicionConsolidada">
+    <acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+</div>
+
+<form #formFiltros="ngForm" class="f-filtros grid border border-1" *ngIf="!esPosicionConsolidada">
+    <div class="col-span-12 md:col-span-10">
+        <app-lov-oper-cartera (eventoOperCartera)="fijarLovOperacionCarteraSelec($event)" [componentePadre]="componentehijo"></app-lov-oper-cartera>
+    </div>
+</form>
+
+<p-tabView>
+    <p-tabPanel header="Datos generales" [selected]="true">
+        <app-solicitud></app-solicitud>
+        <app-datos-generales [solicitud]="solicitudComponent"></app-datos-generales>
+    </p-tabPanel>
+    <p-tabPanel header="Tabla de amortización">
+        <app-tabla-amortizacion></app-tabla-amortizacion>
+    </p-tabPanel>
+    <p-tabPanel header="Valores vencidos">
+        <app-val-vencidos></app-val-vencidos>
+    </p-tabPanel>
+    <p-tabPanel header="Gastos de liquidación">
+        <app-gastos-liq></app-gastos-liq>
+    </p-tabPanel>
+    <p-tabPanel header="Seguro">
+        <app-seguros></app-seguros>
+    </p-tabPanel>
+    <p-tabPanel header="Cuentas Débito">
+        <app-cuentas-debito></app-cuentas-debito>
+    </p-tabPanel>
+    <p-tabPanel header="Gar. personales">
+        <app-personas-rel [operacion]="solicitudComponent"></app-personas-rel>
+    </p-tabPanel>
+    <p-tabPanel header="Gar. reales">
+        <app-garantias-ope></app-garantias-ope>
+    </p-tabPanel>
+    <p-tabPanel header="Pagos" [disabled]="!permisos.pagos">
+        <app-car-pagos></app-car-pagos>
+    </p-tabPanel>
+    <p-tabPanel header="Cxc">
+        <app-car-cxc></app-car-cxc>
+    </p-tabPanel>
+    <p-tabPanel header="Gestion Cobranza">
+        <app-gestion-cobranza></app-gestion-cobranza>
+    </p-tabPanel>
+</p-tabView>

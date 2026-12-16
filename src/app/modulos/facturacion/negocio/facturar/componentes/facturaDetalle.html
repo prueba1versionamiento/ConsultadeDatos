@@ -1,0 +1,231 @@
+<div class="f-datacontent grid grid-cols-12 gap-1">
+  <div class="col-span-12 lg:col-span-10">
+    <div class="col-span-12">
+      <div class="title_separator_bg">
+        <i class="material-icons">shopping_cart</i>
+        <span>Productos</span>
+      </div>
+      <hr />
+    </div>
+
+    <div class="col-span-12">
+      <p-table [value]="lregistros" [scrollable]="true" scrollHeight="350px">
+        <ng-template pTemplate="header">
+          <tr>
+            <th width="300" class="!text-left">Nombre</th>
+            <!-- <th width="200" class="!text-left">Categoría</th> -->
+            <th width="80" class="!text-left">Es Servicio?</th>
+            <th width="80" class="!text-right">Valor Unit.</th>
+            <th width="80" class="!text-right">Cantidad</th>
+            <th width="80" class="!text-right">Subtotal</th>
+            <th width="80" class="!text-right">Descuento</th>
+            <th width="80" class="!text-right">IVA</th>
+            <th width="80" class="!text-right">ICE</th>
+            <th width="80" class="!text-right">Total</th>
+            <th width="40"></th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-reg>
+          <tr>
+            <td width="300" class="!text-left">{{reg.mdatos.nproducto}}</td>
+            <!-- <td width="200" class="!text-left">{{reg.mdatos.ncategoria}}</td> -->
+            <td width="80" class="!text-left">
+              <p-checkbox size="large" [ngModel]="reg.mdatos.esservicio" [binary]="true" [disabled]="true"></p-checkbox>
+            </td>
+            <td width="80" class="!text-right">
+              <input class="!w-full" type="text" pInputText [(ngModel)]="reg.preciounitario" numero [disabled]="true" />
+            </td>
+            <td width="80" class="!text-right">
+              <input class="!w-full" type="text" pInputText [(ngModel)]="reg.cantidad" entero seleccionar required (keyup)="totalItem(reg)" />
+            </td>
+            <td width="80" class="!text-right">
+              <input class="!w-full" type="text" pInputText [(ngModel)]="reg.subtotal" numero [disabled]="true" />
+            </td>
+            <td width="80" class="!text-right">
+              <input class="!w-full" type="text" pInputText [(ngModel)]="reg.descuento" numero [disabled]="true" />
+            </td>
+            <td width="80" class="!text-right">
+              <input class="!w-full" type="text" pInputText [(ngModel)]="reg.iva" numero [disabled]="true" />
+            </td>
+            <td width="80" class="!text-right">
+              <input class="!w-full" type="text" pInputText [(ngModel)]="reg.ice" numero [disabled]="true" />
+            </td>
+            <td width="80" class="!text-right">
+              <input class="!w-full" type="text" pInputText [(ngModel)]="reg.total" numero [disabled]="true" />
+            </td>
+            <td width="40" class="!text-center">
+              <div class="f-table-actions">
+                <acciones-reg [componente]="componentehijo" [reg]="reg" [mostrarEditar]="false" [mostrarEliminar]="!componenteprincipal.grabo"></acciones-reg>
+              </div>
+            </td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="summary">
+          <div class="f-acciones-footer" *ngIf="ins">
+            <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="mostrarLovProductos()" label="Agregar" class="f-btn f-float-left p-button-warn"
+              *ngIf="!componenteprincipal.grabo"></button>
+          </div>
+        </ng-template>
+      </p-table>
+    </div>
+
+    <div class="col-span-12"></div>
+
+    <div class="col-span-12">
+      <div class="col-span-8">
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+          <div class="title_separator">
+            <i class="material-icons">monetization_on</i>
+            <span>Forma de Pago</span>
+          </div>
+          <hr />
+        </div>
+        <div class="col-span-12">
+          <p-table [value]="formapago.lregistros" [scrollable]="true" scrollHeight="350px">
+            <ng-template pTemplate="header">
+              <tr>
+                <th width="300" class="!text-left">Nombre</th>
+                <th width="80" class="!text-right">No. Documento</th>
+                <th width="80" class="!text-right">Monto</th>
+                <th width="40"></th>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-reg>
+              <tr>
+                <td width="300" class="!text-left">{{reg.mdatos.nformapago}}</td>
+                <td width="80" class="!text-right">{{reg.numdocumento}}</td>
+                <td width="80" class="!text-right">{{reg.monto}}</td>
+                <td width="40" class="!text-center">
+                  <div class="f-table-actions">
+                    <acciones-reg [componente]="formapago.componentehijo" [reg]="reg" [mostrarEditar]="false" [mostrarEliminar]="!componenteprincipal.grabo"></acciones-reg>
+                  </div>
+                </td>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="summary">
+              <div class="f-acciones-footer" *ngIf="ins">
+                <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="formapago.mostrarLovFormaPago()" label="Agregar" class="f-btn f-float-left p-button-warn"
+                  *ngIf="!componenteprincipal.grabo"></button>
+              </div>
+            </ng-template>
+          </p-table>
+        </div>
+      </div>
+
+      <div class="col-span-1"></div>
+
+      <div class="col-span-3">
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+          <div class="col-span-7">
+            <label class="f-outputlabel">Subtotal</label>
+          </div>
+          <div class="col-span-5">
+            <label class="f-outputtext">{{subtotal | number:'1.2-2'}}</label>
+          </div>
+        </div>
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+          <div class="col-span-7">
+            <label class="f-outputlabel">Descuento</label>
+          </div>
+          <div class="col-span-5">
+            <label class="f-outputtext">{{descuento | number:'1.2-2'}}</label>
+          </div>
+        </div>
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+          <div class="col-span-12">
+            <label class="f-outputtext">=====================================</label>
+          </div>
+        </div>
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+          <div class="col-span-7">
+            <label class="f-outputlabel">Subtotal sin impuestos</label>
+          </div>
+          <div class="col-span-5">
+            <label class="f-outputtext">{{subtotal + subtotalexento - descuento | number:'1.2-2'}}</label>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+          <div class="col-span-7">
+            <label class="f-outputlabel">Subtotal exento</label>
+          </div>
+          <div class="col-span-5">
+            <label class="f-outputtext">{{subtotalexento | number:'1.2-2'}}</label>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngFor="let item of obtenerImpuestos()">
+          <div class="col-span-7">
+            <label class="f-outputlabel">{{item.nombre}}</label>
+          </div>
+          <div class="col-span-5">
+            <label class="f-outputtext">{{item.total | number:'1.2-2'}}</label>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+          <div class="col-span-7">
+            <label class="f-outputlabel">TOTAL</label>
+          </div>
+          <div class="col-span-5">
+            <label class="f-outputtext">{{total | number:'1.2-2'}}</label>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<app-lov-productos (eventoLov)="fijarLovProductos($event)"></app-lov-productos>
+<app-fact-fpago></app-fact-fpago>
+
+<p-dialog appendTo="body" header="Forma de Pago" [(visible)]="formapago.mostrarDialogoGenerico" [modal]="true" position="center" [style]="{width: '600px'}">
+  <form #formDialogoFpago="ngForm" autocomplete="off">
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-4">
+          <label for="nombre" class="f-outputlabel required">Forma de Pago</label>
+        </div>
+        <div class="col-span-12 md:col-span-8">
+          <input class="!w-full" type="text" pInputText name="nombre" [(ngModel)]="formapago.registro.mdatos.nformapago" required mayusculas maxlength="60" [disabled]="!editable" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-4">
+          <label for="ndoc" class="f-outputlabel">No Tarjeta/Nota Crédito/Etc</label>
+        </div>
+        <div class="col-span-12 md:col-span-8">
+          <input class="!w-full" type="text" pInputText name="ndoc" [(ngModel)]="formapago.registro.numdocumento" mayusculas maxlength="20" [disabled]="!editable" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-4">
+          <label for="monto" class="f-outputlabel required">Monto</label>
+        </div>
+        <div class="col-span-12 md:col-span-2">
+          <input class="!w-full" type="text" pInputText name="monto" [(ngModel)]="formapago.registro.monto" required numero maxlength="20" [disabled]="!editable" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-4">
+          <label for="valormedida" class="f-outputlabel required">Tiempo</label>
+        </div>
+        <div class="col-span-12 md:col-span-2">
+          <input class="!w-full" type="text" pInputText name="valormedida" [(ngModel)]="formapago.registro.valormedida" entero required maxlength="5" [disabled]="!editable" />
+        </div>
+        <div class="col-span-12 md:col-span-4">
+          <p-select class="w-full" appendTo="body" name="tipomedida" [options]="formapago.lunidadmedida" [(ngModel)]="formapago.registro.cmedida" required [disabled]="!editable" [filter]="true"
+            filterBy="label"></p-select>
+        </div>
+      </div>
+    </div>
+    <footer>
+      <acciones-dialogo [formAcciones]="formDialogoFpago" [componente]="formapago.componentehijo"></acciones-dialogo>
+    </footer>
+  </form>
+</p-dialog>

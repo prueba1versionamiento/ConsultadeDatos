@@ -1,0 +1,46 @@
+<div class="f-acciones-cabecera grid grid-cols-1">
+	<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+</div>
+
+<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+	<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-8">
+		<div class="col-span-12 md:col-span-2">
+			<label for="fcpersona" class="f-outputlabel required">Persona</label>
+		</div>
+		<div class="col-span-1">
+			<input class="!w-full" name="fcpersona" type="text" pInputText [ngModel]="mcampos.cpersona" required [readOnly]="true" />
+		</div>
+		<div class="col-span-10 md:col-span-8">
+			<input class="!w-full" type="text" pInputText id="npersona" name="npersona" [(ngModel)]="mcampos.nombre" [readOnly]="true" />
+		</div>
+		<div class="col-span-1">
+			<button pButton type="button" id="lovpersona" name="lovpersona" (click)="mostrarLovPersona()" icon="pi pi-directions" class="p-button-rounded f-float-right"></button>
+		</div>
+		<app-lov-personas (eventoCliente)="fijarLovPersonaSelec($event)"></app-lov-personas>
+	</div>
+
+	<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-4">
+		<div class="col-span-12 md:col-span-3">
+			<label for="operacion" class="f-outputlabel required">Operación</label>
+		</div>
+		<div class="col-span-12 md:col-span-8">
+			<input class="!w-full" type="text" pInputText id="operacion" name="operacion" maxlength="10" required [(ngModel)]="mcampos.coperacion" [disabled]="true" />
+		</div>
+		<div class="col-span-12 md:col-span-1">
+			<button pButton type="button" id="lovoperacion" name="lovoperacion" (click)="mostrarLovOperacion()" icon="pi pi-directions" class="p-button-rounded"></button>
+		</div>
+		<app-lov-operacion-gar (eventoOperCartera)="fijarLovOperacionSelec($event)"></app-lov-operacion-gar>
+	</div>
+</form>
+
+<p-tabView>
+	<p-tabPanel header="Datos generales" [selected]="true">
+		<app-operacion-gar></app-operacion-gar>
+		<app-datos></app-datos>
+		<app-operacion-vehiculo></app-operacion-vehiculo>
+		<app-datos-generales [operaciongar]="garComponent" [campos]="camposComponent" [operacionVehiculo]="opeGarVehiculoComponent"></app-datos-generales>
+	</p-tabPanel>
+	<p-tabPanel header="Avalúo">
+		<app-avaluo-gar></app-avaluo-gar>
+	</p-tabPanel>
+</p-tabView>

@@ -1,0 +1,120 @@
+<div class="f-contenedor-transaccion">
+
+	<div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="350px" dataKey="idreg">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Comentarios</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="60" class="!text-right">N&uacute;mero</th>
+						<th width="60" class="!text-right">C&oacute;digo</th>
+						<th class="!text-left">Comentario codificado</th>
+						<th class="!text-left">Comentario libre</th>
+						<th width="100" class="!text-left">F. Vigencia</th>
+						<th width="100" class="!text-left">F. Caducidad</th>
+						<th width="100" class="!text-left">U. Ingreso</th>
+						<th width="100" class="!text-left">Acciones</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td width="60" class="!text-right">{{reg.pk.secuencia}}</td>
+						<td width="60" class="!text-right">{{reg.ccodigocomentario}}</td>
+						<td class="!text-left">{{reg.mdatos.ncomentario}}</td>
+						<td class="!text-left">{{reg.comentario}}</td>
+						<td width="100" class="!text-left">{{reg.fvigencia | date: 'yyyy-MM-dd'}}</td>
+						<td width="100" class="!text-left">{{reg.fcaducidad | date: 'yyyy-MM-dd'}}</td>
+						<td width="100" class="!text-left">{{reg.cusuarioing}}</td>
+						<td width="100">
+							<div class="f-table-actions">
+								<acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary">
+					<div class="f-acciones-footer" *ngIf="ins">
+						<button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+					</div>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>
+
+
+
+<p-dialog appendTo="body" header="Comentario" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center">
+	<form #formDialogoComentarios="ngForm" autocomplete="off">
+		<div class="f-dialogo" style="max-width: 800px">
+			<div class="f-datacontent grid grid-cols-12 gap-1">
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-2">
+						<label for="porcodigo" class="f-outputlabel">Por C&oacute;digo ?</label>
+					</div>
+					<div class="col-span-12 md:col-span-3">
+						<p-checkbox size="large" name="porcodigo" [(ngModel)]="registro.porcodigocomentario" [binary]="true" [disabled]="!editable" (onChange)="encerarComentario()"></p-checkbox>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-2">
+						<label for="fvigcom" class="f-outputlabel required">Fecha vigencia</label>
+					</div>
+					<div class="col-span-12 md:col-span-2">
+						<p-datepicker name="fvigcom" [(ngModel)]="registro.fvigencia" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual+':'+(anioactual+1)"
+							[disabled]="!editable" [dateFormat]="formatofecha" showButtonBar="true" required appendTo="body"></p-datepicker>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-2">
+						<label for="fcadcom" class="f-outputlabel required">Fecha caducidad</label>
+					</div>
+					<div class="col-span-12 md:col-span-2">
+						<p-datepicker name="fcadcom" [(ngModel)]="registro.fcaducidad" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-1+':'+(anioactual+10)"
+							[disabled]="!editable" [dateFormat]="formatofecha" showButtonBar="true" required appendTo="body"></p-datepicker>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-2">
+						<label for="fcmodulo" class="f-outputlabel required">Módulo</label>
+					</div>
+					<div class="col-span-12 md:col-span-10">
+						<p-select class="w-full" appendTo="body" name="fcmodulo" [options]="lmodulos" [(ngModel)]="registro.cmodulo" required [disabled]="!editable" [filter]="true" filterBy="label">
+						</p-select>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="registro.porcodigocomentario">
+					<div class="col-span-12 md:col-span-2">
+						<label for="codcoment" class="f-outputlabel required">C&oacute;digo</label>
+					</div>
+					<div class="col-span-12 md:col-span-10">
+						<p-select class="w-full" appendTo="body" id="codcoment" name="codcoment" [options]="lcodigoscomentario" [(ngModel)]="registro.ccodigocomentario" required [disabled]="!editable"
+							[filter]="true" filterBy="label" appendTo="body" (onChange)="registrarEtiqueta(registro, lcodigoscomentario, 'ccodigocomentario', 'ncomentario')"></p-select>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 gap-1 mb-1 col-span-12" *ngIf="!registro.porcodigocomentario">
+					<div class="col-span-12 md:col-span-2">
+						<label for="comentper" class="f-outputlabel">Comentario</label>
+					</div>
+					<div class="col-span-12 md:col-span-10">
+						<textarea variant="filled" class="!w-full" pTextarea name="comentper" [(ngModel)]="registro.comentario" rows="4" mayusculas maxlength="1200" [disabled]="!editable"
+							required></textarea>
+					</div>
+				</div>
+
+			</div>
+			<footer>
+				<acciones-dialogo [formAcciones]="formDialogoComentarios" [componente]="componentehijo"></acciones-dialogo>
+			</footer>
+		</div>
+	</form>
+</p-dialog>

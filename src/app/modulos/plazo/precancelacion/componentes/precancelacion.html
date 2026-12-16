@@ -1,0 +1,80 @@
+<div class="f-acciones-cabecera grid grid-cols-1">
+	<acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="true"></acciones-cabecera>
+</div>
+
+<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+	<div class="col-span-12 md:col-span-11">
+		<app-lov-oper-plazo (eventoOperPlazo)="fijarLovOperacionPlazoSelec($event)" [componentePadre]="componentehijo"></app-lov-oper-plazo>
+	</div>
+
+	<div class="col-span-12 md:col-span-8">
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-4">
+				<label for="opcprec" class="f-outputlabel">Opción precancelación</label>
+			</div>
+			<div class="col-span-12 md:col-span-8">
+				<p-select class="w-full" appendTo="body" name="opcprec" [options]="lopcionprecancelacion" [(ngModel)]="rqMantenimiento.copcionprecancelacion" required [filter]="true" filterBy="label"
+					(onChange)="consultar()"></p-select>
+			</div>
+		</div>
+		<p-divider></p-divider>
+
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+			<div class="col-span-12 md:col-span-7">
+				<label for="capital" class="f-outputlabel">Capital</label>
+			</div>
+			<div class="col-span-12 md:col-span-3 text-right"> {{ msaldos.capital | number:'1.2-2'}} </div>
+			<div class="col-span-12 md:col-span-7">
+				<label for="capitaldesc" class="f-outputlabel">Descuento interés anticipado pagado</label>
+			</div>
+			<div class="col-span-12 md:col-span-3 text-right"> {{ msaldos.interesDescuento | number:'1.2-2'}} </div>
+			<div class="col-span-12 md:col-span-7">
+				<label for="capitalpag" class="f-outputlabel required">Capital a pagar</label>
+			</div>
+			<div class="col-span-12 md:col-span-3 text-right"> {{ msaldos.capitalPagar | number:'1.2-2'}} </div>
+		</div>
+
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+			<div class="col-span-12 md:col-span-7">
+				<label for="intantpag" class="f-outputlabel">Interés anticipado pagado</label>
+			</div>
+			<div class="col-span-12 md:col-span-3 text-right"> {{ msaldos.interesAnticipadoPagado | number:'1.2-2'}} </div>
+			<div class="col-span-12 md:col-span-7">
+				<label for="intFecha" class="f-outputlabel">Interés ganado</label>
+			</div>
+			<div class="col-span-12 md:col-span-3 text-right"> {{ msaldos.interesAlaFecha | number:'1.2-2'}} </div>
+			<div class="col-span-12 md:col-span-7">
+				<label for="intDescontar" class="f-outputlabel required">Interés a descontar del capital</label>
+			</div>
+			<div class="col-span-12 md:col-span-3 text-right"> {{ msaldos.interesDescuento| number:'1.2-2'}} </div>
+			<div class="col-span-12 md:col-span-7">
+				<label for="intPagar" class="f-outputlabel required">Interés a pagar</label>
+			</div>
+			<div class="col-span-12 md:col-span-3 text-right"> {{ msaldos.interesPagar| number:'1.2-2'}} </div>
+			<div class="col-span-12 md:col-span-7">
+				<label for="penaliza" class="f-outputlabel required">Penalización de interés</label>
+			</div>
+			<div class="col-span-12 md:col-span-3 text-right"> {{ msaldos.penalizacionprecancelacion| number:'1.2-2'}} </div>
+			<div class="col-span-12 md:col-span-7">
+				<label for="penaliza" class="f-outputlabel required">Valor del Premio</label>
+			</div>
+			<div class="col-span-12 md:col-span-3 text-right"> {{ msaldos.premio| number:'1.2-2'}} </div>
+		</div>
+	</div>
+
+</form>
+<p-dialog appendTo="body" header="AVISO" [(visible)]="bpmMostrarDialogoExito" [modal]="true" position="center" [closable]="false">
+	<div class="f-dialogo" style="max-width: 350px">
+		<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+			<div class="col-span-12">
+				<label style="font-weight:bold;">{{mensajeCapFreelance}}</label>
+			</div>
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-5">
+					<button type="button" class="w-full" pButton icon="pi pi-check-circle" (click)="cerrarDialog()" label="Ok" class="f-btn">
+					</button>
+				</div>
+			</div>
+		</div>
+	</div>
+</p-dialog>

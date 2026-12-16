@@ -1,0 +1,24 @@
+<div class="f-contenedor-transaccion">
+  <div class="f-acciones-cabecera grid grid-cols-1">
+    <acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+  </div>
+
+
+  <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+      <div class="col-span-12 md:col-span-2">
+        <label for="fdesde" class="f-outputlabel required">Fecha Corte</label>
+      </div>
+      <div class="col-span-1 md:col-span-2">
+        <p-datepicker appendTo="body" name="fdesde" [(ngModel)]="mcampos.fcalculo" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual"
+          [dateFormat]="formatofecha" required showButtonBar="true"></p-datepicker>
+      </div>
+    </div>
+  </form>
+
+  <div class="f-datacontent grid grid-cols-12 gap-1">
+    <div class="col-span-12 flex justify-center">
+      <app-jasper [componente]="componentehijo" [formulario]="formFiltros" clasealineacion="!text-center"></app-jasper>
+    </div>
+  </div>
+</div>

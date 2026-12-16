@@ -1,0 +1,161 @@
+<div class="f-contenedor-transaccion">
+
+    <div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12" style="max-height: 500px;">
+            <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Referencias Personales</div>
+                    <ng-container *ngIf="tran != 1021">
+                        <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                    </ng-container>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="60" class="!text-right">C&oacute;digo</th>
+                        <th class="!text-left">Nombre</th>
+                        <th class="!text-left">Celular</th>
+                        <th width="100" class="!text-left">Acciones</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td width="60" class="!text-right">{{reg.pk.secuencia}}</td>
+                        <td class="!text-left">{{reg.nombre}}</td>
+                        <td class="!text-left">{{reg.celular}}</td>
+                        <td width="100">
+                            <div class="f-table-actions">
+                                <acciones-reg [componente]="componentehijo" [reg]="reg" [mostrarVisualizar]="true"></acciones-reg>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="summary">
+                    <div class="f-acciones-footer" *ngIf="ins">
+                        <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+                    </div>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>
+
+<app-lov-personas (eventoCliente)="fijarLovPersonasSelec($event)"></app-lov-personas>
+
+<p-dialog appendTo="body" header="Referencia personal" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center">
+    <form #formDialogoRefPersonal="ngForm" autocomplete="off">
+        <div class="f-dialogo" style="max-width: 700px">
+            <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="pksecrefper" class="f-outputlabel required">Código</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-1">
+                        <input class="!w-full" type="text" pInputText id="pksecrefper" name="pksecrefper" [(ngModel)]="registro.pk.secuencia" [disabled]="true" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="ctipovinculacion" class="f-outputlabel required">Tipo de vinculación</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-4">
+                        <p-select class="w-full" appendTo="body" id="ctipovinculacion" name="ctipovinculacion" [options]="ltipovinculacion" [(ngModel)]="registro.ctipovinculacion" required
+                            [disabled]="!editable" [filter]="true" filterBy="label">
+                        </p-select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="nombrerefper" class="f-outputlabel required">Nombre</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <input class="!w-full" type="text" pInputText id="nombrerefper" name="nombrerefper" [(ngModel)]="registro.nombre" maxlength="80" mayusculas required [disabled]="!editable" />
+                    </div>
+                    <div class="col-span-1 sm:col-span-1">
+                        <button pButton type="button" name="lovrefper" (click)="mostrarLovPersonas()" icon="pi pi-directions" class="p-button-rounded" autofoco>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="identifref" class="f-outputlabel">Identificación</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-4">
+                        <input class="!w-full" type="text" pInputText id="identifref" name="identifref" [(ngModel)]="registro.identificacion" maxlength="13" entero [disabled]="!editable" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="celrefper" class="f-outputlabel">Celular</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-4">
+                        <input class="!w-full" type="text" pInputText name="celrefper" [(ngModel)]="registro.celular" maxlength="10" minlength="10" entero [disabled]="!editable" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="telefonofijorefper" class="f-outputlabel">Telefono fijo</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-4">
+                        <input class="!w-full" type="text" pInputText name="telefonofijorefper" [(ngModel)]="registro.telefonofijo" maxlength="9" minlength="9" entero [disabled]="!editable" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="extrefper" class="f-outputlabel">Extensión</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-4">
+                        <input class="!w-full" type="text" pInputText id="extrefper" name="extrefper" [(ngModel)]="registro.extension" maxlength="6" entero [disabled]="!editable" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="emailref" class="f-outputlabel">Email</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <input class="!w-full" type="text" pInputText id="emailref" name="emailref" [(ngModel)]="registro.email" maxlength="120" [disabled]="!editable" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="dirrefper" class="f-outputlabel required">Dirección</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-9">
+                        <textarea variant="filled" class="!w-full" pTextarea pInputText id="dirrefper" name="dirrefper" [(ngModel)]="registro.direccion" required mayusculas maxlength="200" rows="4"
+                            [disabled]="!editable"></textarea>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="estaconfirmado" class="f-outputlabel">Está confirmado?</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-3">
+                        <p-checkbox size="large" name="estaconfirmado" [(ngModel)]="registro.estaconfirmado" [binary]="true" [disabled]="!editable"></p-checkbox>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="descrefper" class="f-outputlabel">Descripción</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-9">
+                        <textarea variant="filled" class="!w-full" pTextarea id="descrefper" name="descrefper" [(ngModel)]="registro.descripcion" mayusculas maxlength="200" rows="4"
+                            [disabled]="!editable"></textarea>
+                    </div>
+                </div>
+
+            </div>
+            <footer>
+                <acciones-dialogo [formAcciones]="formDialogoRefPersonal" [componente]="componentehijo"></acciones-dialogo>
+            </footer>
+        </div>
+    </form>
+</p-dialog>

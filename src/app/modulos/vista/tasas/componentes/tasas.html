@@ -1,0 +1,194 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-2">
+				<label for="fcproducto" class="f-outputlabel">Producto</label>
+			</div>
+			<div class="col-span-12 md:col-span-1">
+				<input class="!w-full" type="text" pInputText id="fcproducto" name="fcproducto" [(ngModel)]="mfiltros.pk_cproducto" [readOnly]="true" />
+			</div>
+			<div class="col-span-12 md:col-span-4">
+				<p-select class="w-full" appendTo="body" id="fcproducto" name="fcproducto" [options]="lproducto" [(ngModel)]="mfiltros.pk_cproducto" (onChange)="filtrarTipoProducto($event.value)"
+					required [filter]="true" filterBy="label">
+				</p-select>
+			</div>
+		</div>
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-2">
+				<label for="fctipoproducto" class="f-outputlabel">Tipo Producto</label>
+			</div>
+			<div class="col-span-12 md:col-span-1">
+				<input class="!w-full" type="text" pInputText id="fctipoproducto" name="fctipoproducto" [(ngModel)]="mfiltros.pk_ctipoproducto" [readOnly]="true" />
+			</div>
+			<div class="col-span-12 md:col-span-4">
+				<p-select class="w-full" appendTo="body" id="fctipoproducto" name="fctipoproducto" [options]="ltipoproducto" [(ngModel)]="mfiltros.pk_ctipoproducto" (onChange)="consultar()" required
+					[filter]="true" filterBy="label"></p-select>
+			</div>
+		</div>
+	</form>
+
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-2">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="350px" dataKey="idreg">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Tasas por rubro</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="80" class="!text-left">Estado</th>
+						<th width="80" class="!text-left">Moneda</th>
+						<th width="200" class="!text-left">Rubro</th>
+						<th width="150" class="!text-left">Tasa referencial</th>
+						<th width="100" class="!text-right">Tasa base</th>
+						<th width="100" class="!text-right">Monto mínimo</th>
+						<th width="100" class="!text-right">Monto máximo</th>
+						<th width="80" class="!text-left">Operador</th>
+						<th width="80" class="!text-right">Margen</th>
+						<th width="100" class="!text-center">Acciones</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td width="80" class="!text-left">{{reg.mdatos.nestado}}</td>
+						<td width="80" class="!text-left">{{reg.mdatos.nomMoneda}}</td>
+						<td width="200" class="!text-left">{{reg.mdatos.nomSaldo}}</td>
+						<td width="150" class="!text-left">{{reg.mdatos.nomTasaReferencial}}</td>
+						<td width="100" class="!text-right">{{reg.mdatos.tasaReferencial}}</td>
+						<td width="100" class="!text-right">{{reg.montominimo}}</td>
+						<td width="100" class="!text-right">{{reg.montomaximo}}</td>
+						<td width="80" class="!text-left">{{reg.operador}}</td>
+						<td width="80" class="!text-right">{{reg.margen}}</td>
+						<td width="100" class="!text-center">
+							<div class="f-table-actions">
+								<acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary">
+					<div class="f-acciones-footer" *ngIf="ins">
+						<button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+					</div>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>
+
+
+
+<p-dialog appendTo="body" header="Tasas" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" [contentStyle]="{'overflow':'visible'}">
+	<form #formDialogo="ngForm" autocomplete="off">
+		<div class="f-dialogo" style="max-width: 700px">
+			<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="cestatus" class="f-outputlabel required">Estado</label>
+					</div>
+					<div class="col-span-12 md:col-span-2">
+						<input class="!w-full" type="text" pInputText name="cestatus" [(ngModel)]="registro.pk.cestatus" [readOnly]="true" />
+					</div>
+					<div class="col-span-12 md:col-span-7">
+						<p-select class="w-full" appendTo="body" name="nestatus" [options]="lestado" [(ngModel)]="registro.pk.cestatus" required [filter]="true" filterBy="label"
+							(onChange)="registrarEtiqueta(registro, lestado, 'pk.cestatus', 'nestado')"></p-select>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="moneda" class="f-outputlabel required">Moneda</label>
+					</div>
+					<div class="col-span-12 md:col-span-2">
+						<input class="!w-full" type="text" pInputText name="moneda" [(ngModel)]="registro.pk.cmoneda" [readOnly]="true" />
+					</div>
+					<div class="col-span-12 md:col-span-7">
+						<p-select class="w-full" appendTo="body" name="nmoneda" [options]="lmoneda" [(ngModel)]="registro.pk.cmoneda" (onChange)="filtrarTasaReferencial($event.value)" required
+							[filter]="true" filterBy="label">
+						</p-select>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="csaldo" class="f-outputlabel required">Rubro</label>
+					</div>
+					<div class="col-span-12 md:col-span-2">
+						<input class="!w-full" type="text" pInputText name="csaldo" [(ngModel)]="registro.pk.csaldo" [readOnly]="true" />
+					</div>
+					<div class="col-span-12 md:col-span-7">
+						<p-select class="w-full" appendTo="body" name="ncsaldo" [options]="lsaldo" [(ngModel)]="registro.pk.csaldo" required [filter]="true" filterBy="label"></p-select>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="ctasaref" class="f-outputlabel required">Tasa referencial</label>
+					</div>
+					<div class="col-span-12 md:col-span-2">
+						<input class="!w-full" type="text" pInputText name="ctasaref" [(ngModel)]="registro.ctasareferencial" [readOnly]="true" />
+					</div>
+					<div class="col-span-12 md:col-span-7">
+						<p-select class="w-full" appendTo="body" name="ntasaref" [options]="ltasareferencial" [(ngModel)]="registro.ctasareferencial" required [filter]="true"
+							filterBy="label"></p-select>
+					</div>
+				</div>
+
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="montomin" class="f-outputlabel required">Monto mínimo</label>
+					</div>
+					<div class="col-span-12 md:col-span-4">
+						<p-inputgroup>
+							<p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+							<input class="!w-full" type="text" pInputText name="montomin" maxlength="10" autocomplete="off" numero required [(ngModel)]="registro.montominimo" [disabled]="!editable" />
+						</p-inputgroup>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="montomax" class="f-outputlabel required">Monto máximo</label>
+					</div>
+					<div class="col-span-12 md:col-span-4">
+						<p-inputgroup>
+							<p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+							<input class="!w-full" type="text" pInputText name="montomax" maxlength="10" autocomplete="off" numero required [(ngModel)]="registro.montomaximo" [disabled]="!editable" />
+						</p-inputgroup>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="margen" class="f-outputlabel required">Margen:</label>
+					</div>
+					<div class="col-span-12 md:col-span-2">
+						<input class="!w-full" type="text" pInputText name="margen" [(ngModel)]="registro.margen" required numero maxlength="4" [disabled]="!editable" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="operador" class="f-outputlabel required">Operador</label>
+					</div>
+					<div class="col-span-12 md:col-span-2">
+						<input class="!w-full" type="text" pInputText name="operador" [(ngModel)]="registro.operador" [readOnly]="true" />
+					</div>
+					<div class="col-span-12 md:col-span-7">
+						<p-select class="w-full" appendTo="body" name="noperador" [options]="loperador" [(ngModel)]="registro.operador" required [filter]="true" filterBy="label"></p-select>
+					</div>
+				</div>
+
+
+			</div>
+			<footer>
+				<acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo"></acciones-dialogo>
+			</footer>
+		</div>
+	</form>
+</p-dialog>

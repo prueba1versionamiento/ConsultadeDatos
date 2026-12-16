@@ -1,0 +1,133 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Jornadas detalles laborales</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th class="!text-left" width="100">Jornada</th>
+						<th class="!text-left">Día</th>
+						<th class="!text-right" width="150">Hora Entrada</th>
+						<th class="!text-right" width="150">Hora Salida Almu.</th>
+						<th class="!text-right" width="150">Hora Entrada Alm.</th>
+						<th class="!text-right" width="150">Hora Salida</th>
+						<th class="!text-center" width="100">Acciones</th>
+					</tr>
+					<tr class="f-filtros-tbl">
+						<th class="!text-left" width="100">
+							<p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="fcjornada" placeholder="Filtro"
+									[(ngModel)]="mfiltros.pk_cjornada" entero maxlength="2" autofoco (keyup.enter)="consultar()" /></p-floatlabel>
+						</th>
+						<th class="!text-left">
+							<p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="fdia" placeholder="Filtro" [(ngModel)]="mfiltros.pk_dia"
+									mayusculas maxlength="60" (keyup.enter)="consultar()" /></p-floatlabel>
+						</th>
+						<th width="150"></th>
+						<th width="150"></th>
+						<th width="150"></th>
+						<th width="150"></th>
+						<th width="100"></th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td class="!text-left" width="100">{{reg.mdatos.njornada}}</td>
+						<td class="!text-left">{{ndias(reg.pk.dia)}}</td>
+						<td class="!text-right" width="150">{{reg.horaentrada}}</td>
+						<td class="!text-right" width="150">{{reg.horasalidaalmuerzo}}</td>
+						<td class="!text-right" width="150">{{reg.horaentradaalmuerzo}}</td>
+						<td class="!text-right" width="150">{{reg.horasalida}}</td>
+						<td class="!text-center" width="100">
+							<div class="f-table-actions">
+								<acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary">
+					<div class="f-acciones-footer" *ngIf="ins">
+						<button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+					</div>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>
+
+
+
+<p-dialog appendTo="body" header="Detalle Jornada Laboral" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" [style]="{width: '600px'}">
+	<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+		<app-alert-dialog></app-alert-dialog>
+	</div>
+	<form #formDialogo="ngForm" autocomplete="off">
+		<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-4">
+					<label for="fpkcjornada" class="f-outputlabel required">Jornada:</label>
+				</div>
+				<div class="col-span-12 md:col-span-3">
+					<p-select class="w-full" appendTo="body" name="fpkcjornada" [options]="ljornadas" [(ngModel)]="registro.pk.cjornada" [disabled]="true" required [filter]="true" filterBy="label"
+						[disabled]="!editable || !registro.esnuevo">
+					</p-select>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-4">
+					<label for="fpkdia" class="f-outputlabel required">Dia:</label>
+				</div>
+				<div class="col-span-12 md:col-span-3">
+					<p-select class="w-full" appendTo="body" name="fpkdia" [options]="ldias" [(ngModel)]="registro.pk.dia" [disabled]="true" required [filter]="true" filterBy="label"
+						[disabled]="!editable || !registro.esnuevo"></p-select>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-4">
+					<label for="horaentrada" class="f-outputlabel required">Hora entrada:</label>
+				</div>
+				<div class="col-span-12 md:col-span-3">
+					<p-inputMask name="horaentrada" [(ngModel)]="registro.horaentrada" mask="99:99" [disabled]="!editable" maxlength="5"></p-inputMask>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-4">
+					<label for="horasalidaalmuerzo" class="f-outputlabel required">Hora salida almuerzo:</label>
+				</div>
+				<div class="col-span-12 md:col-span-3">
+					<p-inputMask name="horasalidaalmuerzo" [(ngModel)]="registro.horasalidaalmuerzo" mask="99:99" [disabled]="!editable" maxlength="5"></p-inputMask>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-4">
+					<label for="horaentradaalmuerzo" class="f-outputlabel">Hora entrada almuerzo</label>
+				</div>
+				<div class="col-span-12 md:col-span-3">
+					<p-inputMask name="horaentradaalmuerzo" [(ngModel)]="registro.horaentradaalmuerzo" mask="99:99" [disabled]="!editable" maxlength="5"></p-inputMask>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-4">
+					<label for="horasalida" class="f-outputlabel">Hora salida</label>
+				</div>
+				<div class="col-span-12 md:col-span-3">
+					<p-inputMask name="horasalida" [(ngModel)]="registro.horasalida" mask="99:99" [disabled]="!editable" maxlength="5"></p-inputMask>
+				</div>
+			</div>
+		</div>
+		<footer>
+			<acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo"></acciones-dialogo>
+		</footer>
+	</form>
+</p-dialog>

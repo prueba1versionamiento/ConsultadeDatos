@@ -1,0 +1,92 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-1">
+				<label for="fanio" class="f-outputlabel">Año</label>
+			</div>
+			<div class="col-span-12 md:col-span-1">
+				<input class="!w-full" type="text" pInputText id="fanio" name="fanio" [(ngModel)]="mfiltros.pk_anio" entero autofoco maxlength="4" (keyup.enter)="consultar()" />
+			</div>
+		</div>
+	</form>
+
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Feriados</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th class="!text-left">Mes</th>
+						<th width="100" class="!text-right">Día</th>
+						<th class="!text-left">Descripción</th>
+						<th width="100" class="!text-left">Acciones</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td class="!text-left">{{reg.mdatos.nmes}}</td>
+						<td width="100" class="!text-right">{{reg.pk.dia}}</td>
+						<td class="!text-left">{{reg.descripcion}}</td>
+						<td width="100">
+							<div class="f-table-actions">
+								<acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary">
+					<div class="f-acciones-footer" *ngIf="ins">
+						<button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+					</div>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>
+
+<p-dialog appendTo="body" header="Feriado" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center">
+	<form #formDialogoProv="ngForm" autocomplete="off">
+		<div class="f-dialogo" style="max-width: 700px">
+			<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="pkmescdetalle" class="f-outputlabel required">Mes</label>
+					</div>
+					<div class="col-span-12 md:col-span-3">
+						<p-select class="w-full" appendTo="body" id="pkmescdetalle" name="pkmescdetalle" [options]="lmeses" [(ngModel)]="registro.pk.mescdetalle" required [filter]="true"
+							filterBy="label" [disabled]="!editable || !registro.esnuevo" (onChange)="registrarEtiqueta(registro, lmeses, 'pk.mescdetalle', 'nmes')" appendTo="body"></p-select>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="dia" class="f-outputlabel required">Día</label>
+					</div>
+					<div class="col-span-12 md:col-span-3">
+						<input class="!w-full" type="text" pInputText id="pkdia" name="pkdia" [(ngModel)]="registro.pk.dia" required entero maxlength="4" [disabled]="!editable" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="descripcion" class="f-outputlabel required">Descripción</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<textarea variant="filled" class="!w-full" pTextarea rows="4" id="descripcion" name="descripcion" [(ngModel)]="registro.descripcion" required mayusculas maxlength="150"
+							[disabled]="!editable"></textarea>
+					</div>
+				</div>
+			</div>
+			<footer>
+				<acciones-dialogo [formAcciones]="formDialogoProv" [componente]="componentehijo"></acciones-dialogo>
+			</footer>
+		</div>
+	</form>
+</p-dialog>

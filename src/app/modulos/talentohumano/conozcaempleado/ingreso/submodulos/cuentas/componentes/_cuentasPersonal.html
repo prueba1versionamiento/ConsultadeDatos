@@ -1,0 +1,315 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12" style="max-height: 500px;">
+            <p-table [value]="obtenerListaActivos()" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+                <ng-template pTemplate="caption">
+                    @switch (tipoActivo) {
+                    @case('ACT'){
+                    <div class="text-lg font-bold">Detalle de activo líquidos</div>
+                    }
+
+                    @case('OTR'){
+                    <div class="text-lg font-bold">Detalle de otros activos</div>
+                    }
+
+                    @case('CXC'){
+                    <div class="text-lg font-bold">Detalle de cuentas por cobrar</div>
+                    }
+                    }
+
+                    <ng-container *ngIf="tran != 1021">
+                        <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                    </ng-container>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th class="!text-left">N.</th>
+                        @switch (tipoActivo) {
+                        @case('ACT'){
+                        <th class="!text-left">País</th>
+                        <th class="!text-left">Institución financiera</th>
+                        <th class="!text-left">N. cuenta</th>
+                        <th class="!text-left">Tipo de cuenta</th>
+                        }
+
+                        @case('OTR'){
+                        <th class="!text-left">País</th>
+                        <th class="!text-left">Tipo de derecho</th>
+                        <th class="!text-left">Descripcion</th>
+                        }
+
+                        @case('CXC'){
+                        <th class="!text-left">Cédula/RUC/Número de pasaporte deudor</th>
+                        <th class="!text-left">Nombre y apellido/Razón social</th>
+                        <th class="!text-left">Garantía</th>
+                        <th class="!text-left">Fecha de transacción</th>
+                        <th class="!text-left">Valor/Monto de crédito</th>
+                        }
+                        }
+                        <th class="text-text" width="150">Saldo</th>
+                        <th width="100" class="!text-left">Acciones</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg let-index="rowIndex">
+                    <tr>
+                        <td class="!text-left">{{index + 1}}</td>
+                        @switch (tipoActivo) {
+                        @case('ACT'){
+                        <td class="!text-left">{{reg.mdatos.npais}}</td>
+                        <td class="!text-left">{{reg.institucion}}</td>
+                        <td class="!text-left">{{reg.numcuenta}}</td>
+                        <td class="!text-left">{{reg.mdatos.mtipocuentacdetalle}}</td>
+                        }
+
+                        @case('OTR'){
+                        <td class="!text-left">{{reg.mdatos.npais}}</td>
+                        <td class="!text-left">{{reg.tipoderechos}}</td>
+                        <td class="!text-left">{{reg.otros}}</td>
+                        }
+
+                        @case('CXC'){
+                        <td class="!text-left">{{reg.ruc}}</td>
+                        <td class="!text-left">{{reg.razonsocial}}</td>
+                        <td class="!text-left">{{reg.garantia}}</td>
+                        <td class="!text-center">{{integerToFormatoFechaISO(reg.ftransaccion)}}</td>
+                        <td class="!text-right">{{reg.montocredito | number:'1.2-2'}}</td>
+                        }
+                        }
+                        <td class="!text-right">{{reg.saldo | number:'1.2-2'}}</td>
+
+                        <td width="100">
+                            <div class="f-table-actions">
+                                <acciones-reg [componente]="componentehijo" [reg]="reg" [mostrarVisualizar]="true"></acciones-reg>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="footer">
+
+                    @switch (tipoActivo) {
+                    @case('ACT'){
+                    <tr>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td style="text-align: right">Dinero En Efectivo:</td>
+                        <td>
+                            <p-inputgroup>
+                                <p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+                                <input class="!w-full" type="text" pInputText name="totalefectivo" [(ngModel)]="totalefectivo" maxlength="12" numero (ngModelChange)="validarActivo()"
+                                    [disabled]="!editable" />
+                            </p-inputgroup>
+                        </td>
+                        <td width="100"></td>
+                    </tr>
+                    <tr>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td style="text-align: right">Total Activos Líquidos:</td>
+                        <td>
+                            <p-inputgroup>
+                                <p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+                                <input class="!w-full" pInputText type="text" [(ngModel)]="totalliquido" numero [readOnly]="true" />
+                            </p-inputgroup>
+                        </td>
+                        <td width="100"></td>
+                    </tr>
+                    }
+
+                    @case('OTR'){
+                    <tr>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td style="text-align: right">Total Otros Activos:</td>
+                        <td>
+                            <p-inputgroup>
+                                <p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+                                <input class="!w-full" pInputText type="text" [(ngModel)]="totalOtros" numero [readOnly]="true" />
+                            </p-inputgroup>
+                        </td>
+                        <td width="100"></td>
+                    </tr>
+                    }
+
+                    @case('CXC'){
+                    <tr>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td style="text-align: right">Total Otros Activos:</td>
+                        <td>
+                            <p-inputgroup>
+                                <p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+                                <input class="!w-full" pInputText type="text" [(ngModel)]="totalOtros" numero [readOnly]="true" />
+                            </p-inputgroup>
+                        </td>
+                        <td width="100"></td>
+                    </tr>
+                    }
+                    }
+                </ng-template>
+                <ng-template pTemplate="summary">
+                    <div class="f-acciones-footer" *ngIf="ins">
+                        <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+                    </div>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>
+
+
+<p-dialog header="Activos" [(visible)]="mostrarDialogoGenerico" [modal]="true" [style]="{width: '750px'}" [contentStyle]="{'overflow':'visible'}">
+    <form #formDialogoCuePersonal="ngForm" autocomplete="off">
+        <div class="f-dialogo">
+            <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+
+                @if(tipoActivo != 'CXC'){
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="cpais" class="f-outputlabel required">Pais
+                        </label>
+                    </div>
+                    <div class="col-span-2">
+                        <input class="!w-full" name="cpais" type="text" pInputText [(ngModel)]="registro.cpais" required [disabled]="!editable" [readOnly]="editable" />
+                    </div>
+                    <div class="col-span-9 md:col-span-5">
+                        <input class="!w-full" type="text" pInputText name="npais" [(ngModel)]="registro.mdatos.npais" [disabled]="true" />
+                    </div>
+                    <div class="col-span-1 md:col-span-1">
+                        <button pButton type="button" name="lovpais" (click)="mostrarLovPais()" *ngIf="editable" icon="pi pi-directions" class="p-button-rounded f-float-right">
+                        </button>
+                    </div>
+                </div>
+
+                <app-lov-paises (eventoCliente)="fijarLovPais($event)"></app-lov-paises>
+                }
+
+
+                @switch (tipoActivo) {
+                @case('ACT'){
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 ">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="insfinanciera" class="f-outputlabel required">Institución financiera</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <textarea variant="filled" class="!w-full" pTextarea name="insfinanciera" [(ngModel)]="registro.institucion" rows="2" maxlength="150" mayusculas required
+                            [disabled]="!editable"></textarea>
+                    </div>
+                </div>
+
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 ">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="numuenta" class="f-outputlabel required">N.cuenta</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <input class="!w-full" type="text" pInputText name="numuenta" [(ngModel)]="registro.numcuenta" maxlength="12" entero required [disabled]="!editable" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 ">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="tipocuenta" class="f-outputlabel required">Tipo de cuenta</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <p-select class="w-full" appendTo="body" id="ctipovinculacion" name="tipocuenta" [options]="ltipocuentas" [(ngModel)]="registro.tipocuentacdetalle" required
+                            [disabled]="!editable" (onChange)="actualizarRegistro($event,registro)">
+                        </p-select>
+                    </div>
+                </div>
+                }
+
+                @case('OTR'){
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 ">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="otros" class="f-outputlabel required">Descripcion</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <textarea variant="filled" class="!w-full" pTextarea name="otros" [(ngModel)]="registro.otros" rows="2" maxlength="150" mayusculas required [disabled]="!editable"></textarea>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 ">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="tipoderech" class="f-outputlabel required">Tipo de derecho</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <textarea variant="filled" class="!w-full" pTextarea name="tipoderech" [(ngModel)]="registro.tipoderechos" rows="2" mayusculas maxlength="50" [disabled]="!editable"></textarea>
+                    </div>
+                </div>
+
+                }
+
+                @case('CXC'){
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 ">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="ruc" class="f-outputlabel required">Cédula/RUC/Número de pasaporte deudor</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <input class="!w-full" type="text" pInputText name="ruc" [(ngModel)]="registro.ruc" maxlength="20" mayusculas required [disabled]="!editable" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 ">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="razonsoc" class="f-outputlabel required">Nombre y apellido/Razón social</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <textarea variant="filled" class="!w-full" pTextarea name="razonsoc" [(ngModel)]="registro.razonsocial" rows="2" maxlength="150" mayusculas required
+                            [disabled]="!editable"></textarea>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 ">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="garantia" class="f-outputlabel required">Garantía</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <textarea variant="filled" class="!w-full" pTextarea name="garantia" [(ngModel)]="registro.garantia" rows="2" mayusculas maxlength="150" required
+                            [disabled]="!editable"></textarea>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 ">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="ftran" class="f-outputlabel required"> Fecha de transacción</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <p-datepicker name="ftran" [(ngModel)]="registro.mdatos.ftransaccion" [showIcon]="true" [yearRange]="(anioactual-20)+':'+anioactual" [maxDate]="fechaactual"
+                            [disabled]="!editable" [dateFormat]="formatofecha" showButtonBar="true" appendTo="body" required></p-datepicker>
+                    </div>
+                </div>
+
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 ">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="mcred" class="f-outputlabel required"> Valor/Monto de crédito</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <input class="!w-full" type="text" pInputText name="mcred" [(ngModel)]="registro.montocredito" maxlength="12" numero required [disabled]="!editable" />
+                    </div>
+                </div>
+                }
+                }
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1  mt-2">
+                    <div class="col-span-12" [ngClass]="tipoActivo != 'CXC' ? 'md:col-span-3' : 'md:col-span-4'">
+                        <label for="saldoc" class="f-outputlabel required">Saldo</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <input class="!w-full" type="text" pInputText name="saldoc" [(ngModel)]="registro.saldo" maxlength="12" numero required [disabled]="!editable" />
+                    </div>
+                </div>
+            </div>
+            <footer>
+                <acciones-dialogo [formAcciones]="formDialogoCuePersonal" [componente]="componentehijo"></acciones-dialogo>
+            </footer>
+        </div>
+    </form>
+</p-dialog>

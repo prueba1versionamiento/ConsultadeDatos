@@ -1,0 +1,21 @@
+<div class="col-span-12 md:col-span-2 "></div>
+<div class="f-contenedor-transaccion col-span-12 md:col-span-11">
+
+	<form #formFiltros="ngForm" class="f-filtros grid border border-1 justify-center md:col-span-8">
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<app-lov-oper-vista (eventoOperVista)="fijarLovOperacionVistaSelec($event)" [componentePadre]="componentehijo"></app-lov-oper-vista>
+		</div>
+
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-2">
+				<label for="btnact" class="f-outputlabel required">Activar operación</label>
+			</div>
+			<div class="col-span-2">
+				<button pButton type="button" id="calcular" name="calcular" (click)="grabar()" label="Activar" class="f-btn"></button>
+			</div>
+		</div>
+
+
+	</form>
+
+</div>

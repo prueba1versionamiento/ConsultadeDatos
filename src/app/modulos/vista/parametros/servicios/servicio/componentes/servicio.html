@@ -1,0 +1,153 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-2">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="350px" dataKey="idreg">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Servicios</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="280" class="!text-left">Código</th>
+						<th width="220" class="!text-left">Nombre</th>
+						<th class="!text-left">Nombre empresa</th>
+						<th width="100" class="!text-left">Acciones</th>
+					</tr>
+					<tr>
+						<th class="!text-right"><input class="!w-full" type="text" pInputText name="scodigo" [(ngModel)]="mfiltros.pk" mayusculas maxlength="3" autofoco
+								(keyup.enter)="ejecutarCons($event)" /></th>
+						<th class="!text-left"><input class="!w-full" type="text" pInputText name="snombre" [(ngModel)]="mfiltros.nombre" mayusculas maxlength="60"
+								(keyup.enter)="ejecutarCons($event)" /></th>
+						<th></th>
+						<th></th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td width="280" class="!text-left">{{reg.pk}}</td>
+						<td width="220" class="!text-left">{{reg.nombre}}</td>
+						<td class="!text-left">{{reg.mdatos.nempresa}}</td>
+						<td width="100" class="!text-left">
+							<div class="f-table-actions">
+								<acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary">
+					<div class="f-acciones-footer" *ngIf="ins">
+						<button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+					</div>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>
+
+
+<app-lov-empresa-proveedora #lovempresaproov (eventoConcepto)="fijarEmpresaProveedoraSelect($event)"> </app-lov-empresa-proveedora>
+<app-lov-servicio-concepto #lovsericioconp (eventoConcepto)="fijarLovServicioConceptoSelect($event)"> </app-lov-servicio-concepto>
+<app-lov-servicio-categoria #loveserviciocat (eventoConcepto)="fijarServicioCategoriaSelect($event)"> </app-lov-servicio-categoria>
+<p-dialog appendTo="body" header="Servicios" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center">
+	<form #formDialogoServicio="ngForm" autocomplete="off">
+		<div class="f-dialogo" style="max-width: 750px">
+			<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+				<!-- Nombre -->
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="cod" class="f-outputlabel required">Código</label>
+					</div>
+					<div class="col-span-12 md:col-span-9">
+						<input class="!w-full" type="text" pInputText name="cod" [(ngModel)]="registro.pk" mayusculas required maxlength="200" [disabled]="!editable" />
+					</div>
+				</div>
+				<!-- lov empresa proveedor -->
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="cempresa" class="f-outputlabel required">Empresa proveedora</label>
+					</div>
+					<div class="col-span-12 md:col-span-1">
+						<input class="!w-full" type="text" pInputText id="cempresa" name="cempresa" [(ngModel)]="registro.cempresa" required [readOnly]="true" />
+					</div>
+
+					<div class="col-span-12 md:col-span-7">
+						<input class="!w-full" type="text" pInputText id="nempresa" name="nempresa" [(ngModel)]="registro.mdatos.nempresa" [readOnly]="true" />
+					</div>
+					<div class="col-span-12 md:col-span-1">
+						<button pButton type="button" id="lovempresaproov" name="lovempresaproov" (click)="mostrarLovEmpresaProveedora()" icon="pi pi-directions" class="p-button-rounded"></button>
+					</div>
+				</div>
+				<!-- drpdown -->
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="fcrecuencia" class="f-outputlabel required">Frecuencia:</label>
+					</div>
+					<div class="col-span-12 md:col-span-1">
+						<input class="!w-full" type="text" pInputText id="cfrecuencia" name="cfrecuencia" [(ngModel)]="registro.cfrecuecia" required [disabled]="true" />
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<p-select class="w-full" appendTo="body" id="fcrecuencia" name="fcrecuencia" [options]="lfrecuencia" [(ngModel)]="registro.cfrecuecia" [filter]="true"
+							filterBy="label"></p-select>
+					</div>
+				</div>
+				<!-- lov servcio concepto-->
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 items-center">
+					<div class="col-span-12 md:col-span-3">
+						<label for="cconceptomf" class="f-outputlabel required">Concepto MF</label>
+					</div>
+					<div class="col-span-12 md:col-span-1">
+						<input class="!w-full" type="text" pInputText id="cconceptomf" name="cconceptomf" [(ngModel)]="registro.cconcepto" required [readOnly]="true" />
+					</div>
+
+					<div class="col-span-12 md:col-span-6">
+						<input class="!w-full" type="text" pInputText id="nombremf" name="nombremf" [(ngModel)]="registro.mdatos.nombremf" [readOnly]="true" />
+					</div>
+
+					<div class="col-span-12 md:col-span-1">
+						<input class="!w-full" type="text" pInputText id="codigomf" name="codigomf" [(ngModel)]="registro.mdatos.codigomf" [readOnly]="true" />
+					</div>
+					<div class="col-span-12 md:col-span-1">
+						<button pButton type="button" id="lovservicioconcepto" name="lovservicioconcepto" (click)="mostrarLovServicioConcepto()" icon="pi pi-directions"
+							class="p-button-rounded"></button>
+					</div>
+				</div>
+				<!-- lov servcio categoria-->
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 items-center">
+					<div class="col-span-12 md:col-span-3">
+						<label for="ccategoria" class="f-outputlabel required">Categoría</label>
+					</div>
+					<div class="col-span-12 md:col-span-1">
+						<input class="!w-full" type="text" pInputText id="ccategoria" name="ccategoria" [(ngModel)]="registro.ccategoria" required [readOnly]="true" />
+					</div>
+
+					<div class="col-span-12 md:col-span-6">
+						<input class="!w-full" type="text" pInputText id="nombrebce" name="nombrebce" [(ngModel)]="registro.mdatos.nombrebce" [readOnly]="true" />
+					</div>
+
+					<div class="col-span-12 md:col-span-1">
+						<input class="!w-full" type="text" pInputText id="codigobce" name="codigobce" [(ngModel)]="registro.mdatos.codigobce" [readOnly]="true" />
+					</div>
+					<div class="col-span-12 md:col-span-1">
+						<button pButton type="button" id="lovserviciocat" name="lovserviciocat" (click)="mostrarLovServicioCategoria()" icon="pi pi-directions" class="p-button-rounded"></button>
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="nombre" class="f-outputlabel required">Nombre</label>
+					</div>
+					<div class="col-span-12 md:col-span-9">
+						<textarea variant="filled" class="!w-full" pTextarea name="nombre" [(ngModel)]="registro.nombre" rows="3" mayusculas required maxlength="200" [disabled]="!editable"></textarea>
+					</div>
+				</div>
+			</div>
+
+			<footer>
+				<acciones-dialogo [formAcciones]="formDialogoServicio" [componente]="componentehijo"></acciones-dialogo>
+			</footer>
+		</div>
+	</form>
+</p-dialog>

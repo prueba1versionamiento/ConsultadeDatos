@@ -1,0 +1,29 @@
+<p-dialog appendTo="body" header="Cheques depositados" [(visible)]="displayLov" [style]="{width: '700px'}" [draggable]="false" position="top">
+
+  <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+    <div class="col-span-12 ">
+      <p-table [value]="lregistros" [scrollable]="true" selectionMode="single" (onRowSelect)="seleccionaRegistro($event)" dataKey="idreg" scrollHeight="475px">
+        <ng-template pTemplate="caption">
+          <div class="text-lg font-bold">Bloqueos</div>
+          <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+        </ng-template>
+        <ng-template pTemplate="header">
+          <tr>
+            <th class="!text-left">Banco</th>
+            <th width="150" class="!text-left">Cuenta del cheque</th>
+            <th width="100" class="!text-right">Número cheque</th>
+            <th width="120" class="!text-right">Valor del cheque</th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-reg>
+          <tr [pSelectableRow]="reg">
+            <th class="!text-left">{{reg.mdatos.nbanco}}</th>
+            <td width="150" class="!text-left">{{reg.cuentaduenacheque}}</td>
+            <td width="100" class="!text-right">{{reg.numerocheque}}</td>
+            <td width="120" class="!text-right">{{ reg.valorcheque | number:'1.2-2'}}</td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </div>
+  </div>
+</p-dialog>

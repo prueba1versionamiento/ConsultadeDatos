@@ -1,0 +1,44 @@
+<p-dialog appendTo="body" header="Lista de tablas " [(visible)]="displayLov" [modal]="true" [style]="{width: '50vw'}" [contentStyle]="{height: '400px'}" [draggable]="false" position="top"
+    appendTo="body" (onShow)="activarfocus()">
+    <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" [(selection)]="tablasSeleccionadas" dataKey="pk">
+        <ng-template pTemplate="caption">
+            <div class="text-lg font-bold">Entidades</div>
+            <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+        </ng-template>
+        <ng-template pTemplate="header">
+            <tr>
+                <th style="width: 4rem"><p-tableHeaderCheckbox /></th>
+                <th class="!text-left">Tabla</th>
+                <th class="!text-center" width="150">Fecha ultima ejecución</th>
+                <th class="!text-center" width="150">Fecha ejecución actual</th>
+            </tr>
+            <tr>
+                <th style="width: 4rem"></th>
+                <th class="!text-left">
+                    <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="fpk" placeholder="Filtro" [(ngModel)]="mcampos.pk" class="w-full"
+                            mayusculas maxlength="100" [autofocus]="activefocus" (keyup.enter)="consultar()" autocomplete="off" /></p-floatlabel>
+                </th>
+                <th width="150">
+                    <p-floatlabel class="md-inputfield md-inputfield-fill"><p-datepicker name="fdesde" [(ngModel)]="mcampos.foffline" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+                            [yearRange]="anioactual-100+':'+anioactual" [dateFormat]="'dd-mm-yy'" appendTo="body" (onSelect)="ejecutaSeleccionFecha($event)"></p-datepicker></p-floatlabel>
+                </th>
+                <th width="150">
+                </th>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-reg>
+            <tr>
+                <td>
+                    <p-tableCheckbox [value]="reg" />
+                </td>
+                <td class="!text-left">{{reg.pk}}</td>
+                <td class="!text-center" width="90">{{integerToFormatoFecha(reg.fultimaejecucion)}}</td>
+                <td class="!text-center" width="90">{{integerToFormatoFecha(reg.fejecucionactual)}}</td>
+            </tr>
+        </ng-template>
+    </p-table>
+    <ng-template pTemplate="footer">
+        <button type="button" name="acc_conf" pButton icon="pi pi-check-circle" (click)="actualizar()" label="Confirmar" class="f-btn mr-4">
+        </button>
+    </ng-template>
+</p-dialog>

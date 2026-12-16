@@ -1,0 +1,119 @@
+<ng-container *ngIf="tran !=1021">
+  <div class="f-acciones-cabecera grid grid-cols-1">
+    <acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="accionGrabar"></acciones-cabecera>
+  </div>
+</ng-container>
+
+
+<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 col-span-12 gap-1 mb-1 border border-1">
+  <ng-container *ngIf="tran !=1021 && tran !=1022 else datosUsuario">
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+      <div class="col-span-12 md:col-span-2">
+        <label for="fpkcpersona" class="f-outputlabel required">Persona</label>
+      </div>
+      <div class="col-span-2 md:col-span-1">
+        <input class="!w-full" name="fpkcpersona" type="text" pInputText [(ngModel)]="mcampos.cpersona" [readOnly]="true" />
+      </div>
+      <div class="col-span-9 md:col-span-4">
+        <input class="!w-full" type="text" pInputText name="fnpersona" [(ngModel)]="mcampos.npersona" [readOnly]="true" />
+      </div>
+      <ng-container>
+        <div class="col-span-1 md:col-span-3">
+          <button pButton type="button" name="lovpersonas" (click)="mostrarLovPersonas()" icon="pi pi-directions" class="p-button-rounded" autofoco>
+          </button>
+        </div>
+      </ng-container>
+    </div>
+    <app-lov-conocer-personas (eventoCliente)="fijarLovPersonasSelec($event)"></app-lov-conocer-personas>
+  </ng-container>
+
+  <ng-template #datosUsuario>
+    <ng-container *ngIf="tran === 1022">
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-2 md:col-span-1 p-inputgroup">
+          <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="pk_cpersona" [(ngModel)]="mcampos.cpersona" disabled />
+            <label>Persona</label></p-floatlabel>
+        </div>
+
+        <div class="col-span-10 md:col-span-4 p-inputgroup">
+          <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="npersona" [(ngModel)]="mcampos.npersona" disabled />
+            <label>Nombre</label></p-floatlabel>
+        </div>
+      </div>
+    </ng-container>
+
+  </ng-template>
+
+</form>
+
+<p-tabView>
+  <p-tabPanel header="Información general" [selected]="true">
+    <app-persona-thutrabajo></app-persona-thutrabajo>
+    <app-persona-natural></app-persona-natural>
+    <app-persona-detalle></app-persona-detalle>
+    <app-informacion-general [natural]="personaNaturalComponent" [detalle]="personaDetalleComponent" [direccion]="personaDireccionComponent"></app-informacion-general>
+  </p-tabPanel>
+
+  <p-tabPanel header="Vinculación familiar" [disabled]="!personaDetalleComponent.formvalidado">
+    <app-persona-vin-familiar [informacionAdicional]="informacionadicionalComponent"></app-persona-vin-familiar>
+  </p-tabPanel>
+
+  <p-tabPanel header="Referencia personal" [disabled]="!personaDetalleComponent.formvalidado">
+    <app-persona-ref-personal></app-persona-ref-personal>
+  </p-tabPanel>
+
+  <p-tabPanel header="Dirección" [disabled]="!personaDetalleComponent.formvalidado">
+    <app-persona-direccion [adicional]="informacionadicionalComponent" [personatrabajo]="personaTrabajoComponent" [detalle]="personaDetalleComponent"></app-persona-direccion>
+  </p-tabPanel>
+
+  <p-tabPanel header="Información académica" [disabled]="!personaDetalleComponent.formvalidado">
+    <app-infoacademica></app-infoacademica>
+  </p-tabPanel>
+
+  <p-tabPanel header="Origen de recursos" [disabled]="!personaDetalleComponent.formvalidado">
+    <app-gastos></app-gastos>
+    <app-ingresos></app-ingresos>
+    <app-origen-recursos [gastos]="gastosComponent" [ingresos]="ingresosComponent"></app-origen-recursos>
+  </p-tabPanel>
+
+  <p-tabPanel header="Vehículos" [disabled]="!personaDetalleComponent.formvalidado">
+    <app-vehiculos></app-vehiculos>
+  </p-tabPanel>
+
+  <p-tabPanel header="Edificios y terrenos" [disabled]="!personaDetalleComponent.formvalidado">
+    <app-edificiosterrenos></app-edificiosterrenos>
+  </p-tabPanel>
+
+  <p-tabPanel header="Muebles y enseres" [disabled]="!personaDetalleComponent.formvalidado">
+    <app-muebles-enseres></app-muebles-enseres>
+  </p-tabPanel>
+
+  <p-tabPanel header="Acciones y participaciones" [disabled]="!personaDetalleComponent.formvalidado">
+    <app-acciones-participaciones></app-acciones-participaciones>
+  </p-tabPanel>
+
+  <p-tabPanel header="Activos" [disabled]="!personaDetalleComponent.formvalidado">
+    <app-cuentas-personal [tipoActivo]="'ACT'" #activos></app-cuentas-personal>
+  </p-tabPanel>
+
+  <p-tabPanel header="Pasivos" [disabled]="!personaDetalleComponent.formvalidado">
+    <app-pasivos [tipoPasivo]="'PAS'" #pasivos></app-pasivos>
+  </p-tabPanel>
+
+  <p-tabPanel header="Otros activos" [disabled]="!personaDetalleComponent.formvalidado">
+    <app-cuentas-personal [tipoActivo]="'OTR'" #otrosactivos></app-cuentas-personal>
+  </p-tabPanel>
+
+  <p-tabPanel header="Cuentas por cobrar	" [disabled]="!personaDetalleComponent.formvalidado">
+    <app-cuentas-personal [tipoActivo]="'CXC'" #cuentasporcobrar></app-cuentas-personal>
+  </p-tabPanel>
+
+  <p-tabPanel header="Otras cuentas por pagar" [disabled]="!personaDetalleComponent.formvalidado">
+    <app-pasivos [tipoPasivo]="'OTR'" #otrospasivos></app-pasivos>
+  </p-tabPanel>
+
+  <p-tabPanel header="Informacion adicional" [disabled]="!personaDetalleComponent.formvalidado">
+    <app-informacion-adicional></app-informacion-adicional>
+  </p-tabPanel>
+
+</p-tabView>

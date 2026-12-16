@@ -1,0 +1,236 @@
+<div class="f-contenedor-transaccion">
+
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="col-span-12">
+            <!-- es prendado - back - add -->
+            <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+                <ng-template pTemplate="caption">
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="130" class="!text-left">Placa</th>
+                        <th width="130" class="!text-left">Tipo Vehiculo</th>
+                        <th width="130" class="!text-left">Marca</th>
+                        <th width="100" class="!text-left">Modelo</th>
+                        <th width="130" class="!text-left">Año de Fabricación</th>
+                        <th width="130" class="!text-left">Fecha de Adquisición</th>
+                        <th width="130" class="!text-left">Pais Registrado</th>
+                        <th width="130" class="!text-left">Provincia</th>
+                        <th width="130" class="!text-left">Canton</th>
+                        <th width="100" class="!text-left">Ciudad</th>
+                        <th width="130" class="!text-left">Valor Matrícula</th>
+                        <th width="130" class="!text-left">Prendado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td width="130" class="!text-left">
+                            {{reg.placa}}
+                        </td>
+                        <td width="130" class="!text-left">{{reg.mdatos.ntipvehiculo}}</td>
+                        <td width="130" class="!text-left">{{reg.marca}}</td>
+                        <td width="130" class="!text-left">{{reg.modelo}}</td>
+                        <td width="130" class="!text-left">{{reg.aniofabricacion}}</td>
+                        <td width="130" class="!text-left">{{reg.fadquisicion | date: 'yyyy-MM-dd' }}</td>
+                        <td width="130" class="!text-left">{{reg.mdatos.npaismatricula}}</td>
+                        <td width="130" class="!text-left">{{reg.mdatos.nprovincia}}</td>
+                        <td width="130" class="!text-left">{{reg.mdatos.ncanton}}</td>
+                        <td width="130" class="!text-left">{{reg.mdatos.nciudad}}</td>
+                        <td width="130" class="!text-left">{{reg.valormatricula | currency }}</td>
+                        <td width="130" class="!text-left">{{reg.esprendado? 'Si':'No'}}</td>
+                        <td width="100">
+                            <div class="f-table-actions">
+                                <acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="summary">
+                    <div class="f-acciones-footer" *ngIf="ins">
+                        <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+                    </div>
+                </ng-template>
+            </p-table>
+        </div>
+
+    </div>
+
+    <app-lov-catalogos-detalle (eventoCliente)="fijarLovCatalogos($event)"></app-lov-catalogos-detalle>
+
+    <p-dialog appendTo="body" header="Derecho" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" [style]="{width:'900px'}">
+        <app-alert-dialog></app-alert-dialog>
+        <form #formVehiculo="ngForm" autocomplete="off">
+            <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="placa" class="f-outputlabel required">Placa
+                        </label>
+                    </div>
+                    <div class="col-span-12 md:col-span-7">
+                        <input class="!w-full" type="text" pInputText id="placa" name="placa" [(ngModel)]="registro.placa" required [disabled]="!editable" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="tipovehiculo" class="f-outputlabel required">Tipo de Vehiculo
+                        </label>
+                    </div>
+
+                    <div class="col-span-12 md:col-span-2">
+                        <input class="!w-full" id="tipovehcdetalle" name="tipovehcdetalle" type="text" pInputText [(ngModel)]="registro.tipovehcdetalle" required [readOnly]="true" />
+                    </div>
+                    <div class="col-span-12 md:col-span-5">
+                        <input class="!w-full" id="ntipvehiculo" name="ntipvehiculo" type="text" pInputText [(ngModel)]="registro.mdatos.ntipvehiculo" [disabled]="true" />
+                    </div>
+                    <div class="col-span-12 md:col-span-1">
+                        <button pButton type="button" id="lovtipvehiculo" name="lovtipvehiculo" (click)="mostrarLovCatalogo(tipovehccatalogo)" icon="pi pi-directions" class="p-button-rounded"
+                            *ngIf="editable">
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="marca" class="f-outputlabel required">Marca
+                        </label>
+                    </div>
+                    <div class="col-span-12 md:col-span-7">
+                        <input class="!w-full" type="text" pInputText id="marca" name="marca" [(ngModel)]="registro.marca" required [disabled]="!editable" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="modelo" class="f-outputlabel required">Modelo
+                        </label>
+                    </div>
+                    <div class="col-span-12 md:col-span-7">
+                        <input class="!w-full" type="text" pInputText id="modelo" name="modelo" [(ngModel)]="registro.modelo" required [disabled]="!editable" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="modelo" class="f-outputlabel required">Año de Fabricación
+                        </label>
+                    </div>
+                    <div class="col-span-12 md:col-span-7">
+                        <p-datepicker appendTo="body" [(ngModel)]="aniofabricacion" view="year" dateFormat="yy" inputId="aniofabricacion" name="aniofabricacion" [showIcon]="true"
+                            (onSelect)="changeFanioFabricacion($event)"></p-datepicker>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="fadquisicion" class="f-outputlabel">Fecha Adquisición
+                        </label>
+                    </div>
+                    <div class="col-span-12 md:col-span-7">
+                        <p-datepicker appendTo="body" name="fadquisicion" [(ngModel)]="fadquisicion" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+                            [yearRange]="anioactual-100+':'+anioactual" showButtonBar="true" [dateFormat]="formatofecha" (onSelect)="changeFadquisicion($event)"></p-datepicker>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="cpais" class="f-outputlabel required">Pais
+                        </label>
+                    </div>
+                    <div class="col-span-2 md:col-span-2">
+                        <input class="!w-full" name="cpais" type="text" pInputText [(ngModel)]="registro.cpaismatricula" required [disabled]="!editable" [readOnly]="editable" />
+                    </div>
+                    <div class="col-span-9 md:col-span-5">
+                        <input class="!w-full" type="text" pInputText name="npais" [(ngModel)]="registro.mdatos.npaismatricula" [disabled]="true" />
+                    </div>
+                    <div class="col-span-1 md:col-span-1">
+                        <button pButton type="button" name="lovpais" (click)="mostrarLovPais()" *ngIf="editable" icon="pi pi-directions" class="p-button-rounded f-float-right">
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="cprovinciadir" class="f-outputlabel required">Provincia
+                        </label>
+                    </div>
+                    <div class="col-span-12 md:col-span-2">
+                        <input class="!w-full" id="cprovinciadir" name="cprovinciadir" type="text" pInputText [(ngModel)]="registro.cprovincia" required [readOnly]="true" />
+                    </div>
+                    <div class="col-span-12 md:col-span-5">
+                        <input class="!w-full" type="text" pInputText id="nprovinciadir" name="nprovinciadir" [(ngModel)]="registro.mdatos.nprovincia" [disabled]="true" />
+                    </div>
+                    <div class="col-span-12 md:col-span-1">
+                        <button pButton type="button" id="lovprovinciasdir" name="lovprovinciasdir" (click)="mostrarLovProvincias()" icon="pi pi-directions" class="p-button-rounded" *ngIf="editable">
+                        </button>
+                    </div>
+                    <app-lov-provincias (eventoCliente)="fijarLovProvinciasSelec($event)"></app-lov-provincias>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="ccantondir" class="f-outputlabel required">Cantón</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-2">
+                        <input class="!w-full" id="ccantondir" name="ccantondir" type="text" pInputText [(ngModel)]="registro.ccanton" required [readOnly]="true" />
+                    </div>
+                    <div class="col-span-12 md:col-span-5">
+                        <input class="!w-full" type="text" pInputText id="ncantondir" name="ncantondir" [(ngModel)]="registro.mdatos.ncanton" [disabled]="true" />
+                    </div>
+                    <div class="col-span-12 md:col-span-1">
+                        <button pButton type="button" id="lovcantonesdir" name="lovcantonesdir" (click)="mostrarLovCantones()" icon="pi pi-directions" class="p-button-rounded" *ngIf="editable">
+                        </button>
+                    </div>
+                    <app-lov-cantones (eventoCliente)="fijarLovCantonesSelec($event)"></app-lov-cantones>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="cciudaddir" class="f-outputlabel required">Ciudad
+                        </label>
+                    </div>
+                    <div class="col-span-12 md:col-span-2">
+                        <input class="!w-full" id="cciudaddir" name="cciudaddir" type="text" pInputText [(ngModel)]="registro.cciudad" required [readOnly]="true" />
+                    </div>
+                    <div class="col-span-12 md:col-span-5">
+                        <input class="!w-full" type="text" pInputText id="nciudaddir" name="nciudaddir" [(ngModel)]="registro.mdatos.nciudad" [disabled]="true" />
+                    </div>
+                    <div class="col-span-12 md:col-span-1">
+                        <button pButton type="button" id="lovciudades" name="lovciudades" (click)="mostrarLovCiudades()" icon="pi pi-directions" class="p-button-rounded" *ngIf="editable">
+                        </button>
+                    </div>
+                    <app-lov-ciudades (eventoCliente)="fijarLovCiudadesSelec($event)"></app-lov-ciudades>
+
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="valormatricula" class="f-outputlabel required">Valor de Matrícula
+                        </label>
+                    </div>
+                    <div class="col-span-12 md:col-span-7">
+                        <p-inputNumber [(ngModel)]="registro.valormatricula" inputId="valormatricula" name="valormatricula" mode="currency" currency="USD" locale="en-US">
+                        </p-inputNumber>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="esprendado" class="f-outputlabel required">Es Prendado
+                        </label>
+                    </div>
+                    <div class="col-span-12 md:col-span-6">
+                        <p-selectButton [unselectable]="true" styleClass="!w-full" style="width: 100% !important;" name="esprendado" [options]="lestado" optionLabel="label"
+                            [(ngModel)]="registro.esprendado" optionValue="value"></p-selectButton>
+                    </div>
+                </div>
+                <app-lov-paises (eventoCliente)=fijarLovPais($event)></app-lov-paises>
+
+                <!-- fin -->
+            </div>
+        </form>
+        <acciones-dialogo [formAcciones]="formVehiculo" [componente]="componentehijo"></acciones-dialogo>
+    </p-dialog>
+</div>

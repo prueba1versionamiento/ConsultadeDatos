@@ -1,0 +1,64 @@
+.mapa-search-header {
+    position: absolute;
+    top: 48px;
+    right: 15px;
+    padding: 5px;
+    color: #85986c;
+    background-color: rgba(255, 255, 255, 0.8);
+}
+
+@media(max-width: 700px) {
+    .mapa-search-header {
+        position: static;
+    }
+}
+
+.dialog-responsive {
+    width: 85vw !important;
+}
+
+@media (min-width: 768px) {
+    .dialog-responsive {
+        width: 40vw !important;
+    }
+}
+
+::ng-deep .ol-zoom-in {
+    margin-left: 5px !important;
+    margin-top: 5px !important;
+    background-color: #1976d2;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 8px 12px;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.3s ease;
+}
+
+::ng-deep .ol-zoom-in:hover {
+    background-color: #1565c0;
+}
+
+::ng-deep .ol-zoom-out {
+    margin-left: 5px !important;
+    margin-top: 5px !important;
+    background-color: #1976d2;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 8px 12px;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.3s ease;
+}
+
+::ng-deep .ol-zoom-out:hover {
+    background-color: #1565c0;
+}
+
+::ng-deep .ol-rotate {
+    display: none !important;
+}

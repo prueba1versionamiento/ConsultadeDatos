@@ -1,0 +1,191 @@
+<div class="f-contenedor-transaccion">
+  <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+
+    <div class="col-span-12">
+      <p-table [value]="lregistros" [scrollable]="true" scrollHeight="350px" dataKey="idreg">
+        <ng-template pTemplate="caption">
+          <div class="text-lg font-bold">Personas relacionadas</div>
+          <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+        </ng-template>
+        <ng-template pTemplate="header">
+          <tr>
+            <th class="!text-left" width="80">Cod. persona</th>
+            <th class="!text-left" width="90">Identificación</th>
+            <th class="!text-left" width="150">Nombre</th>
+            <th class="!text-left" width="70">Relación</th>
+            <th class="!text-left" width="250" *ngIf="this.operacion.registro.cclasegarantia == 'GT'">Estado del registro(GT)</th>
+            <th class="!text-left" width="250" *ngIf="this.operacion.registro.cclasegarantia != 'GT'">Causa elim / sust</th>
+            <th class="!text-left" width="80">Cod. persona sust.</th>
+            <th class="!text-left" width="80">F. Eliminación</th>
+            <th class="!text-right" width="80">Orden</th>
+            <th width="100"></th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-reg>
+          <tr>
+            <td class="!text-left" width="80">{{reg.pk.cpersona}}</td>
+            <td class="!text-left" width="90">{{reg.mdatos.identificacion}}</td>
+            <td class="!text-left" width="150">{{ reg.mdatos.npersona}}</td>
+            <td class="!text-left" width="70">{{ reg.mdatos.nrelacion}}</td>
+            <td class="!text-left" width="250" *ngIf="this.operacion.registro.cclasegarantia == 'GT'">
+              <p-select class="w-full" appendTo="body" [options]="lestadoregistro" [(ngModel)]="reg.cestadoregistrocdetalle" [disabled]="true" [filter]="true" filterBy="label"></p-select>
+            </td>
+            <td class="!text-left" width="250" *ngIf="this.operacion.registro.cclasegarantia != 'GT'">
+              <p-select class="w-full" appendTo="body" [options]="lcausaeliminacion" [(ngModel)]="reg.ccausaeliminacdetalle" [disabled]="true" [filter]="true" filterBy="label"
+                appendTo="body"></p-select>
+            </td>
+            <td class="!text-left" width="80">{{ reg.cpersonasustituida}}</td>
+            <td class="!text-left" width="80">{{ reg.feliminacion}}</td>
+            <td class="!text-right" width="80">{{ reg.orden}}</td>
+            <td class="!text-left" width="100">
+              <div class="f-table-actions">
+                <div class="f-btn-line">
+                  <button type="button" class="w-full" pButton (click)="selectRegistro(reg)" icon="pi pi-sort-alt" class="p-button-rounded" title="Sustitución"
+                    *ngIf="!componenteprincipal.grabo && !reg.esnuevo && (estaVacio(reg.cestadoregistrocdetalle) || reg.cestadoregistrocdetalle=='N') && estaVacio(reg.ccausaeliminacdetalle) && !(reg.mdatos.actualizada==true)"></button>
+                </div>
+                <button type="button" class="w-full" pButton icon="pi pi-trash" (click)="mostrarEliminar(reg)" class="p-button-danger p-button-rounded" title="Eliminar"
+                  *ngIf="!componenteprincipal.grabo && !reg.esnuevo && (estaVacio(reg.cestadoregistrocdetalle) || reg.cestadoregistrocdetalle=='N') && estaVacio(reg.ccausaeliminacdetalle) && this.operacion.registro.cclasegarantia != 'GT' && !(reg.mdatos.actualizada==true)">
+                </button>
+              </div>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </div>
+  </div>
+</div>
+
+<p-dialog appendTo="body" header="Sustitución de garantes / codeudores" [(visible)]="mostrarDialogoGenerico" [modal]="true" [style]="{width: '50vw'}" position="center">
+  <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+    <app-alert-dialog></app-alert-dialog>
+  </div>
+
+  <form #formDialogoProv="ngForm" autocomplete="off">
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+      <div class="col-span-12">
+        <div class="title_separator_bg">
+          <i class="material-icons">label_outline</i>
+          <span>GARANTE/CODEUDOR ANTERIOR</span>
+        </div>
+        <hr />
+      </div>
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-3">
+          <label for="fcpersonasi" class="f-outputlabel required">Persona</label>
+        </div>
+        <div class="col-span-12 md:col-span-1">
+          <input class="!w-full" name="fcpersonasi" type="text" pInputText [ngModel]="registro.pk.cpersona" required [disabled]="true" />
+        </div>
+        <div class="col-span-12 md:col-span-5">
+          <input class="!w-full" type="text" pInputText name="npersonasi" [(ngModel)]="registro.mdatos.npersona" [disabled]="true" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-3">
+          <label for="relacion" class="f-outputlabel required">Relación</label>
+        </div>
+        <div class="col-span-12 md:col-span-6">
+          <p-select class="w-full" appendTo="body" name="relacion" [options]="lrelacion" [(ngModel)]="registro.crelacion" required [filter]="true" filterBy="label" appendTo="body"
+            [disabled]="true"></p-select>
+        </div>
+      </div>
+      <!-- <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="ordimp" class="f-outputlabel required">Orden impresión</label>
+					</div>
+					<div class="col-span-12 md:col-span-6">
+						<input class="!w-full" type="text" pInputText name="ordimp" [(ngModel)]="registro.ordenimpresion" required entero maxlength="2" [disabled]="!editable || !registro.esnuevo" />
+					</div>
+        </div> -->
+
+
+      <div class="col-span-12">
+        <div class="title_separator_bg">
+          <i class="material-icons">label_outline</i>
+          <span>NUEVO GARANTE/CODEUDOR</span>
+        </div>
+        <hr />
+      </div>
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-3">
+          <label for="nuevocpersona" class="f-outputlabel required">Persona</label>
+        </div>
+        <div class="col-span-12 md:col-span-1">
+          <input class="!w-full" name="nuevocpersona" type="text" pInputText [ngModel]="registroSustitucion.pk.cpersona" required [readOnly]="true" />
+        </div>
+        <div class="col-span-12 md:col-span-5">
+          <input class="!w-full" type="text" pInputText name="nuevonpersona" [(ngModel)]="registroSustitucion.mdatos.npersona" [readOnly]="true" />
+        </div>
+        <div class="col-span-12 md:col-span-1">
+          <button pButton type="button" name="nuevolovpersonas" (click)="mostrarLovPersona()" icon="pi pi-directions" class="p-button-rounded" *ngIf="editable"></button>
+        </div>
+        <app-lov-personas (eventoCliente)="fijarLovPersonaSelec($event)"></app-lov-personas>
+      </div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-3">
+          <label for="nuevorelacion" class="f-outputlabel required">Relación</label>
+        </div>
+        <div class="col-span-12 md:col-span-6">
+          <p-select class="w-full" appendTo="body" name="nuevorelacion" [options]="lrelacion" [(ngModel)]="registroSustitucion.crelacion" required [filter]="true" filterBy="label" appendTo="body"
+            [disabled]="true"></p-select>
+        </div>
+      </div>
+    </div>
+    <footer>
+      <acciones-dialogo [formAcciones]="formDialogoProv" [componente]="componentehijo"></acciones-dialogo>
+    </footer>
+  </form>
+</p-dialog>
+
+
+
+<p-dialog appendTo="body" header="Eliminar garante / codeudor" [(visible)]="mostrarDialogoEliminar" [modal]="true" [style]="{width: '50vw'}" position="center">
+  <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+    <app-alert-dialog></app-alert-dialog>
+  </div>
+
+  <form #formDialogoElim="ngForm" autocomplete="off">
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-3">
+          <label for="fcpersonasi" class="f-outputlabel required">Persona</label>
+        </div>
+        <div class="col-span-12 md:col-span-1">
+          <input class="!w-full" name="fcpersonasi" type="text" pInputText [ngModel]="registro.pk.cpersona" required [readOnly]="true" />
+        </div>
+        <div class="col-span-12 md:col-span-5">
+          <input class="!w-full" type="text" pInputText name="npersonasi" [(ngModel)]="registro.mdatos.npersona" [readOnly]="true" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-3">
+          <label for="nuevorelacion" class="f-outputlabel required">Relación</label>
+        </div>
+        <div class="col-span-12 md:col-span-6">
+          <p-select class="w-full" appendTo="body" name="nuevorelacion" [options]="lrelacion" [(ngModel)]="registro.crelacion" required [filter]="true" filterBy="label" appendTo="body"
+            [disabled]="true"></p-select>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-3">
+          <label for="relacion" class="f-outputlabel required">Causa de eliminación</label>
+        </div>
+        <div class="col-span-12 md:col-span-6">
+          <p-select class="w-full" appendTo="body" name="relacion" [options]="lcausaeliminacionelegir" [(ngModel)]="registro.ccausaeliminacdetalle" required [filter]="true" filterBy="label"
+            appendTo="body" [disabled]="!editable"></p-select>
+        </div>
+      </div>
+    </div>
+    <footer>
+      <div>
+        <button type="button" name="acc_cerr" pButton icon="pi pi-trash" (click)="eliminarGaranteCodeudor()" label="Eliminar" class="f-btn p-button-danger"
+          [disabled]="formDialogoElim!=null && !formDialogoElim.valid">
+        </button>
+      </div>
+    </footer>
+  </form>
+</p-dialog>

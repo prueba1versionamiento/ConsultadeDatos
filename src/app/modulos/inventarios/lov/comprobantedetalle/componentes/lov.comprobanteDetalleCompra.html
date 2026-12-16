@@ -1,0 +1,48 @@
+<p-dialog appendTo="body" header="Lista de comprobantes compra" [(visible)]="displayLov" [style]="{width: '95vw'}" [draggable]="false" position="top" appendTo="body" (onShow)="activarfocus()">
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <app-alert-dialog></app-alert-dialog>
+    </div>
+
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="col-span-12 ">
+            <p-table [value]="lregistros" [scrollable]="true" selectionMode="single" (onRowSelect)="seleccionaRegistro($event)" dataKey="idreg">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Detalle comprobantes compra</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="50" class="!text-right">Cod. Detalle Comprobante</th>
+                        <th width="90" class="!text-left">Módulo</th>
+                        <th width="60" class="!text-center">Categoria</th>
+                        <th width="150" class="!text-left">Producto</th>
+                        <th width="80" class="!text-right">Cantidad</th>
+                        <th width="80" class="!text-right">Precio - Iva</th>
+
+                    </tr>
+                    <tr>
+                        <th width="50">
+                            <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="cfacturacompra" placeholder="Filtro"
+                                    [(ngModel)]="mfiltros.pk_cdetalle" entero-l maxlength="15" [autofocus]="activefocus" (keyup.enter)="consultar()" /></p-floatlabel>
+                        </th>
+                        <th width="90"></th>
+                        <th width="60"></th>
+                        <th width="150"></th>
+                        <th width="80"></th>
+                        <th width="80"></th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr [pSelectableRow]="reg">
+                        <td width="50" class="!text-left">{{reg.pk.cdetalle}}</td>
+                        <td width="90" class="!text-left">{{reg.mdatos.nmodulo}}</td>
+                        <td width="60" class="!text-center">{{reg.mdatos.ncategoria}}</td>
+                        <td width="150" class="!text-left">{{reg.mdatos.nombre}}</td>
+                        <td width="80" class="!text-right">{{reg.cantidad}} </td>
+                        <td width="80" class="!text-right">{{reg.mdatos.valordetfac | number:'1.2-2'}}</td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</p-dialog>

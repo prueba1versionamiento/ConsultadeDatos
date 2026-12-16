@@ -1,0 +1,153 @@
+<div class="container_login" style="background: url({{backgroundImageUrl}});">
+    <div class="mx-auto mb-auto" style="max-width: 950px; margin-top: 10em !important">
+        <div class="flex flex-col w-full">
+            <app-alert></app-alert>
+        </div>
+        <div class="flex flex-col w-full card" style="
+                margin-left: auto;
+                margin-right: auto;
+                text-align: center;
+                background-color: rgba(255, 255, 255, 0.225);
+                margin-bottom: 20px;
+            ">
+            <div class="col-span-12 card-header bg-primary">
+                <img class="mx-auto mb-6 mt-6" src="./assets/images/logoBlanco.png" alt="Logo Blanco" style="height: 6rem !important;">
+            </div>
+            <div class="pages-detail mb-6 px-6">
+                <div class="login-info login-top"></div>
+            </div>
+
+            <div class="flex flex-col md:flex-row card-container mb-3">
+                <!--Seccion del login -->
+                <div class="w-full items-center justify-center m-2">
+                    <div class="letras-v2 col-span-12 p-4">CORE FINANCIERO ZIMA</div>
+                    <form #formlogSin="ngForm" autocomplete="off" *ngIf="!showOtp">
+                        <div class="flex w-full items-center justify-center p-3">
+                            <p-iconfield>
+                                <p-inputicon styleClass="pi pi-user" />
+                                <input class="!w-full" [pAutoFocus]="true" type="text" pInputText name="cu" [(ngModel)]="appService.modelo.u" autocomplete="off" placeholder="Ingresa tu usuario"
+                                    mayusculas required maxlength="20" class="form__field border-bottom-2" />
+                                <p-inputicon />
+                            </p-iconfield>
+                        </div>
+                        <div class="flex w-full items-center justify-center p-3">
+                            <p-iconfield>
+                                <p-inputicon styleClass="pi pi-key" />
+                                <input class="!w-full" pInputText name="pp" (input)="onPasswordInput($event)" [(ngModel)]="contraseniaAux" autocomplete="off" maxlength="20" required
+                                    placeholder="Contraseña" (keyup.enter)="ejecutalogin()" class="form__field border-bottom-2" />
+                                <p-inputicon [styleClass]="mostrarPassword ? 'pi pi-eye-slash' : 'pi pi-eye'" (click)="togglePasswordVisibility()" style="cursor: pointer; right: 0.75rem; left: auto;"
+                                    [title]="mostrarPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'"></p-inputicon>
+                            </p-iconfield>
+                        </div>
+                        <div class="flex w-full items-center justify-center p-3">
+                            <button class="w-1/2 items-center justify-center bg-primary" type="button" pButton label="INICIAR SESION" style="
+                                    border-radius: 5px;
+                                    height: 40px;
+                                    font-size: 14px;
+                                    font-family: Arial;
+                                    font-weight: bolder;
+                                " (click)="ejecutalogin()"></button>
+                        </div>
+                    </form>
+                    <form #formOTP="ngForm" autocomplete="off" *ngIf="showOtp">
+                        <div class="col-span-12 p-4">
+                            <span class="p-input-icon-left">
+                                <i class="pi pi-lock"></i>
+                                <input class="!w-full" type="text" pInputText name="otp" [(ngModel)]="otpValue" autocomplete="off" placeholder="Ingresa la clave temporal" required minlength="6"
+                                    maxlength="6" class="form__field border-bottom-2" (input)="validarNumero($event)" inputmode="numeric" pattern="[0-9]*" />
+                            </span>
+                        </div>
+                        <div class="col-span-12 pl-4 pr-4">
+                            <span class="pt-0 pb-0 font-bold text-xl">
+                                El código expira en {{temporizador}}
+                            </span>
+                        </div>
+                        <div class="col-span-12 p-4">
+                            <button class="col-span-7 center" type="button" pButton label="VALIDAR" style="
+                                    background-color: #ac100a;
+                                    border-radius: 5px;
+                                    height: 40px;
+                                    width: 100%;
+                                    font-size: 14px;
+                                    font-family: Arial;
+                                    font-weight: bolder;
+                                " [disabled]="!formOTP.valid" (click)="ejecutarValidarOtp()"></button>
+                        </div>
+                    </form>
+                </div>
+                <div class="w-full items-center justify-center m-2 p-6 pt-0">
+                    <div class="col-span-12 p-4 letras-v2 mb-3">
+                        Consejos de seguridad
+                    </div>
+                    <div class="flex w-full gap-1 items-center justify-center text-left m-2 p-0">
+                        <div class="w-1/5">
+                            <img src="./assets/images/pages/zima-08.png" style="
+                                    display: block;
+                                    width: 25px;
+                                    height: 25px;
+                                    margin-left: auto;
+                                    margin-right: auto;
+                                " />
+                        </div>
+                        <div class="w-4/5">
+                            <span class="login-tips font-bold">No compartas tu clave, ES PERSONAL</span>
+                        </div>
+                    </div>
+                    <div class="flex w-full gap-1 items-center justify-center text-left m-2 p-0">
+                        <div class="w-1/5">
+                            <img src="./assets/images/pages/zima-08.png" style="
+                                    display: block;
+                                    width: 25px;
+                                    height: 25px;
+                                    margin-left: auto;
+                                    margin-right: auto;
+                                " />
+                        </div>
+                        <div class="w-4/5">
+                            <span class="login-tips font-bold">Tu contraseña no debe contener: nombres, fechas conocidas ni número de cédula</span>
+                        </div>
+                    </div>
+                    <div class="flex w-full gap-1 items-center justify-center text-left m-2 p-0">
+                        <div class="w-1/5">
+                            <img src="./assets/images/pages/zima-08.png" style="
+                                    display: block;
+                                    width: 25px;
+                                    height: 25px;
+                                    margin-left: auto;
+                                    margin-right: auto;
+                                " />
+                        </div>
+                        <div class="w-4/5">
+                            <span class="login-tips font-bold">Siempre cierre sesión en SALIDA SEGURA</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-span-12 p-4 text-center" style="color: #727176; font-family: Arial; font-size: 11px">
+            <div style="font-weight: bolder;">Cooperativa de Ahorro y Crédito Fernando Daquilema © 2023</div>
+            <div>Powered by ZIMA-IT C.A.</div>
+        </div>
+    </div>
+
+    <p-dialog appendTo="body" header="NOTIFICACIÓN" closable="false" [(visible)]="mostrarErrorDialog" [modal]="true" [style]="{'width': '40vw', 'border-radius': '15px'}"
+        class="surface-card w-full shadow-2">
+        <div class="flex flex-col justify-center px-4">
+            <div class="flex flex-col text-center">
+                <p class="text-xl text-600"> {{mensajeError}} </p>
+            </div>
+            <div class="flex items-center justify-center mt-4">
+                <button label="Cerrar" type="button" pButton (click)="cerrar()" icon="pi pi-times" style="
+                background-color: var(--primary-color) !important;
+                border-radius: 5px;
+                height: 40px;
+                width: 50%;
+                font-size: 14px;
+                font-family: Arial;
+                font-weight: bolder;
+            "></button>
+            </div>
+        </div>
+    </p-dialog>
+
+</div>

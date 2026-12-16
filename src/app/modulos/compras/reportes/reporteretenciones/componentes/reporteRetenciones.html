@@ -1,0 +1,66 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+    </div>
+
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 lg:col-span-7">
+            <div class="col-span-12 md:col-span-3 lg:col-span-4">
+                <label for="fcontabiliza" class="f-outputlabel">Fecha de contabilización</label>
+            </div>
+            <div class="col-span-12 md:col-span-6">
+                <p-datepicker name="fcontabiliza" [(ngModel)]="rangoFcontabilizacion" selectionMode="range" [readonlyInput]="false" inputId="range" [maxDateCount]="10" [defaultDate]="fechaactual"
+                    [dateFormat]="formatofecha" appendTo="body" required>
+                </p-datepicker>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 lg:col-span-7">
+            <div class="col-span-12 md:col-span-3 lg:col-span-4">
+                <label for="ctiporetencion" class="f-outputlabel">Tipo de retención</label>
+            </div>
+            <div class="col-span-12 md:col-span-6">
+                <p-selectButton [unselectable]="true" styleClass="!w-full" style="width: 100% !important;" name="ctiporetencion" [options]="ltiporetencion"
+                    [(ngModel)]="mcampos.ctiporetencion"></p-selectButton>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 lg:col-span-7">
+            <div class="col-span-12 md:col-span-3 lg:col-span-4">
+                <label for="csucursal" class="f-outputlabel">Sucursal</label>
+            </div>
+            <div class="col-span-12 md:col-span-6">
+                <p-select class="w-full" appendTo="body" name="csucursal" [options]="lsucursales" [(ngModel)]="mcampos.csucursal" [filter]="true" filterBy="label" appendTo="body"> </p-select>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 lg:col-span-7">
+            <div class="col-span-12 md:col-span-3 lg:col-span-4">
+                <label for="fcontabiliza" class="f-outputlabel">Estado SRI</label>
+            </div>
+            <div class="col-span-12 md:col-span-6">
+                <p-select class="w-full" appendTo="body" name="festadosri" [options]="lestadosri" [(ngModel)]="mcampos.cestadosricdet" [filter]="true" filterBy="label" appendTo="body"> </p-select>
+            </div>
+        </div>
+    </form>
+
+    <div class="f-datacontent flex flex-row justify-center gap-x-16">
+        <div class="col-span-6 md:col-span-3 items-center">
+            <div class="col-span-12">
+                <label class="f-outputlabel-normal text-center">Compras</label>
+            </div>
+            <div class="col-span-12 flex justify-center">
+                <app-jasper #reportecompras [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporteCompras"> </app-jasper>
+            </div>
+        </div>
+
+        <div class="col-span-6 md:col-span-3 items-center">
+            <div class="col-span-12">
+                <label class="f-outputlabel-normal text-center">Plazo fijo</label>
+            </div>
+            <div class="col-span-12 flex justify-center">
+                <app-jasper #reportedpf [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporteDpf"> </app-jasper>
+            </div>
+        </div>
+    </div>
+</div>

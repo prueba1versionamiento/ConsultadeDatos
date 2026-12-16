@@ -1,0 +1,66 @@
+<div class="f-acciones-cabecera p-col-span-12">
+    <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+</div>
+
+<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1 ">
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 items-center justify-around">
+        <div class="col-span-12 md:col-span-1">
+            <label for="finicio" class="f-outputlabel font-semibold">Fecha Inicio:</label>
+        </div>
+        <div class="col-span-12 md:col-span-4">
+            <p-datepicker appendTo="body" name="finicio" [(ngModel)]="mcampos.finicio" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual"
+                [dateFormat]="formatofecha" [minDate]="fechainicio" [maxDate]="fechafin" showButtonBar="true" required></p-datepicker>
+        </div>
+        <div class="col-span-12 md:col-span-1">
+            <label for="ffin" class="f-outputlabel font-semibold">Fecha Fin:</label>
+        </div>
+        <div class="col-span-12 md:col-span-4">
+            <p-datepicker appendTo="body" name="ffin" [minDate]="fechainicio" [maxDate]="fechafin" [(ngModel)]="mcampos.ffin" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+                [yearRange]="anioactual-100+':'+anioactual" [dateFormat]="formatofecha" showButtonBar="true" (onSelect)="onCambioFechaFin()" required></p-datepicker>
+        </div>
+    </div>
+</form>
+<br />
+<div class="f-datacontent grid grid-cols-12 gap-1 mb-2">
+    <div class="col-span-12">
+        <p-table #dt1 [value]="lregistros" [scrollable]="true" scrollHeight="700px">
+            <ng-template pTemplate="caption">
+                <div class="text-lg font-bold"> SOLICITUDES</div>
+            </ng-template>
+            <ng-template pTemplate="header">
+                <tr>
+                    <th class="!text-center"># Solicitud</th>
+                    <th class="!text-center">Fecha solicitud</th>
+                    <th>Identificacion</th>
+                    <th>Nombre</th>
+                    <th>Número cuenta</th>
+                    <th class="!text-center">Comentario</th>
+                    <th class="!text-center">Accion</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-registro>
+                <tr>
+                    <td class="!text-center">{{ registro.pk.csolicitud }}</td>
+                    <td class="!text-center">{{ integerToDate(registro.fsolicitud) | date: 'yyyy-MM-dd' }}</td>
+                    <td>{{ registro.mdatos.peridentificacion }}</td>
+                    <td>{{ registro.mdatos.nombre }}</td>
+                    <td>{{ registro.operacion }}</td>
+                    <td class="!text-center">{{ registro.comentario }}</td>
+                    <td class="!text-center">
+                        <span class="flex justify-start md:justify-end col-span-12">
+                            <button pButton type="button" class="mr-2 blue-grey-btn f-btn" title="Enviar" [disabled]="registro.cestatussolicitud !== 'ENV'"
+                                (click)="cambiarEstadoRegistro(registro, false)">Enviar</button>
+                            <button pButton type="button" class="mr-2 blue-grey-btn f-btn" title="No Enviar" [disabled]="registro.cestatussolicitud !== 'ING'"
+                                (click)="cambiarEstadoRegistro(registro, true)">No Enviar</button>
+                        </span>
+                    </td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="summary">
+                <div class="flex justify-between">
+                    <span class="flex col-span-6 items-center" style="color: #8b8888;" *ngIf="totalregistro > 0">Total {{totalregistro}} registros.</span>
+                </div>
+            </ng-template>
+        </p-table>
+    </div>
+</div>

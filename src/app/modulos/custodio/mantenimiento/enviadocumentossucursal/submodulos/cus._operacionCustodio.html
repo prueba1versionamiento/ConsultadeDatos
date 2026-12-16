@@ -1,0 +1,60 @@
+<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+    <div class="col-span-12">
+        <p-table [value]="lregistrosConsulta" [scrollable]="true" scrollHeight="500px" sortField="mdatos.csocio">
+            <ng-template pTemplate="caption">
+                <div class="text-lg font-bold">Documentos a enviar</div>
+                <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+            </ng-template>
+
+            <ng-template pTemplate="header">
+                <tr>
+                    <th width="150" class="!text-left">Identificación</th>
+                    <th class="!text-left">Nombre Socio</th>
+                    <th width="100" class="!text-right">Monto Original</th>
+                    <th width="150" class="!text-left">Clase Garantia</th>
+                    <th width="100" class="!text-left">Número Socio</th>
+                    <th width="150" class="!text-left">Estatus</th>
+                    <th width="150" class="!text-left">Número Operación</th>
+                    <th width="150" class="!text-left">Fecha</th>
+                    <th width="100" class="!text-center">
+                        <div class="flex justify-center flex-row">
+                            Para enviar <p-checkbox size="large" (onChange)="seleccionarTodos()" [(ngModel)]="todos" [binary]="true" class="ml-2"></p-checkbox>
+                        </div>
+                    </th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-reg>
+                <tr>
+                    <td width="150" class="!text-left">{{reg.mdatos.identificacion}}</td>
+                    <td class="!text-left">{{reg.mdatos.npersona}}</td>
+                    <td width="100" class="!text-right">
+                        @if(esContrato && reg.mdatos.montocontrato !== null && reg.mdatos.montocontrato !== undefined){
+                        {{reg.mdatos.montocontrato | number:'1.2-2'}}
+                        }@else{
+                        {{((reg.mdatos.montooriginal === null || reg.mdatos.montooriginal === undefined ) ? reg.mdatos.montooriginalgarantia : reg.mdatos.montooriginal)| number:'1.2-2' }}
+                        }
+                    </td>
+                    <td width="100" class="!text-right">{{reg.mdatos.lblClaseGarantia }}</td>
+                    <td width="100" class="!text-left">{{reg.mdatos.csocio}}</td>
+                    <td width="150" class="!text-left">{{reg.mdatos.lblEstatus }}</td>
+                    <td width="150" class="!text-left">
+                        @if(esContrato && reg.mdatos.numerocuentacontrato !== null && reg.mdatos.numerocuentacontrato !== undefined){
+                        {{reg.mdatos.numerocuentacontrato}}
+                        }@else{
+                        {{reg.pk.cdocumento}}
+                        }
+                    </td>
+                    <td width="150" class="!text-left">{{ integerToFormatoFechaISO(reg.fcustodiorecepta)}}</td>
+                    <td width="100" class="!text-center">
+                        <div class="flex justify-center">
+                            <p-checkbox size="large" [(ngModel)]="reg.mdatos.enviasucursal" [binary]="true" (onChange)="enviarRegistro(reg)"></p-checkbox>
+                        </div>
+                    </td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="summary">
+            </ng-template>
+        </p-table>
+
+    </div>
+</div>

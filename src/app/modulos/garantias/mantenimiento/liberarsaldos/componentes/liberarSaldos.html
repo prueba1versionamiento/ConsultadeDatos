@@ -1,0 +1,78 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+    </div>
+
+    <div class="f-filtros grid grid-cols-12 gap-1 border border-1">
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div class="col-span-12">
+                <app-lov-oper-cartera (eventoOperCartera)="fijarLovOperacionCarteraSelec($event)" [componentePadre]="componentehijo"></app-lov-oper-cartera>
+            </div>
+        </div>
+        <div class="col-span-12">
+            <p-table [value]="lregistros" [scrollable]="true" selectionMode="single" (onRowSelect)="seleccionaGarantia($event)" scrollHeight="350px" dataKey="idreg">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Garantías de la operación de cartera</div>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th class="!text-left" width="200">Operación Garantía</th>
+                        <th class="!text-right">Monto Cobertura</th>
+                        <th class="!text-right">Monto Liberado</th>
+                        <th class="!text-right" width="120">Porcentaje Cobertura</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr [pSelectableRow]="reg">
+                        <td class="!text-left" width="200">{{reg.pk.coperaciongarantia}}</td>
+                        <td class="!text-right">{{reg.montocobertura | number:'1.2-2' }}</td>
+                        <td class="!text-right">{{reg.montoliberado == null ? 0 : reg.montoliberado | number:'1.2-2' }}</td>
+                        <td class="!text-right" width="120">{{reg.porcentajecobertura}}</td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+
+    <form #formFiltros="ngForm">
+
+        <div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <acciones-editar [formAcciones]="formFiltros" [componentes]="[componentehijo]" class="grid grid-cols-12 col-span-12 gap-1 mb-1"></acciones-editar>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="opecartera" class="f-outputlabel">Operación de Cartera</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <input class="!w-full" type="text" pInputText id="opecartera" name="opecartera" [(ngModel)]="mcampos.coperacion" [readOnly]="true" required [disabled]="!editable" />
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="opegarantia" class="f-outputlabel">Operación de Garantia</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <input class="!w-full" type="text" pInputText id="opegarantia" name="opegarantia" [(ngModel)]="mcampos.coperaciongarantia" [readOnly]="true" required [disabled]="!editable" />
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="montopagado" class="f-outputlabel">Capital Pagado</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <input class="!w-full" type="text" pInputText id="montopagado" name="montopagado" [(ngModel)]="mcampos.montopagado" numero [readOnly]="true" required [disabled]="!editable" />
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="montoliberado" class="f-outputlabel">Capital Liberado</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <input class="!w-full" type="text" pInputText id="montoliberado" name="montoliberado" [(ngModel)]="mcampos.montoliberado" numero required [disabled]="!editable" />
+                </div>
+            </div>
+        </div>
+    </form>
+
+
+</div>

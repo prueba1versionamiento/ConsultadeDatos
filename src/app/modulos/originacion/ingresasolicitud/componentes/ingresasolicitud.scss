@@ -1,0 +1,301 @@
+.grid {
+    margin: 0 !important;
+}
+
+.scrollable {
+    max-height: 160px;
+    height: 100%;
+    overflow-x: auto;
+}
+
+:host ::ng-deep .p-accordion-header.p-accordionTab {
+    .p-accordionTab-header {
+        .p-accordionTab-header-link{
+            font-weight:bolder;
+        }
+    }
+}
+
+:host ::ng-deep .p-dialog {
+    max-height: 95% !important;
+}
+
+@media (max-width: 767px) {
+    .hidden-xs {
+        display: none !important;
+    }
+}
+
+@media (min-width: 768px) {
+    .hidden-sm {
+        display: none !important;
+    }
+}
+
+.p-col-left {
+    display: flex;
+    justify-content: left;
+    align-items: center;
+}
+
+.text-center {
+    text-align: center;
+}
+
+// :host ::ng-deep .p-picklist-list {
+//     display: flex;
+//     flex-wrap: wrap;
+//     flex: 0 0 auto;
+//     width: 100%;
+// }
+
+// :host ::ng-deep .p-picklist-item {
+//     flex: 0 0 auto;
+//     width: 50%;
+// }
+
+:host ::ng-deep .p-listbox-list {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr); /* 3 columnas */
+    gap: 8px;
+}
+
+:host ::ng-deep .p-listbox-option {
+    width: 100% !important;
+    padding: 0 !important;
+}
+
+@media screen and (min-width: 820px) {
+    :host ::ng-deep .p-picklist-item {
+        width: 33%;
+    }
+}
+
+@media screen and (min-width: 1025px) {
+    :host ::ng-deep .p-dialog {
+        width: 60vw !important;
+    }
+
+    .wrapper-grid {
+        grid-template-rows: none !important;
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.btn-div:active {
+    color:red;
+    box-shadow: 0 0 5px -1px rgba(0,0,0,0.6);
+}
+
+.header-total {
+    padding: .5em;
+    font-size: 3.5rem;
+    font-weight: bold;
+    color: rgb(238, 235, 235);
+    background: linear-gradient(90deg, #0976b4 0%, #272768 100%);
+    border-radius: 6px 6px 0 0;
+    margin: 0 !important;
+}
+
+.wrapper {
+    display: flex;
+    gap: 6px;
+    margin-bottom: .5em !important;
+    padding: 0 !important;
+    flex-wrap: nowrap;
+    width: 90%;
+}
+
+.wrapper-grid,
+.wrapper-grid-first {
+    display: grid;
+    gap: 6px;
+    width: 100%;
+}
+
+.wrapper-grid {
+    grid-template-rows: 1fr 1fr;
+}
+
+.wrapper-grid-first {
+    grid-template-columns: 1fr 1fr;
+}
+
+.section-card {
+    padding: .5em;
+    font-size: 2rem;
+    font-weight: bold;
+    color: rgb(238, 235, 235);
+    background: linear-gradient(90deg, #2785bb 0%, #545496 100%);
+    border-radius: 6px 6px 6px 6px;
+}
+
+.section-card-white {
+    flex-basis: 50%;
+    padding: .75em;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 6px 6px 6px 6px;
+}
+
+.section-card-green {
+    padding: .5em;
+    font-size: 2rem;
+    font-weight: bold;
+    color: rgb(238, 235, 235);
+    background: linear-gradient(90deg, #0c864f 0%, #15966d 100%);
+    border-radius: 6px 6px 6px 6px;
+}
+
+.header-item {
+    font-size: 2.25rem;
+}
+
+.body-item-card {
+   font-size: 1.20rem;
+}
+
+.body-item-card p span {
+   font-weight: bold;
+}
+
+.index-rise {
+    z-index: 1000;
+    cursor: pointer;
+    button {
+        cursor: pointer;
+    }
+}
+
+p-divider {
+    margin: 1em;
+}
+
+.product-badge {
+    border-radius: 2px;
+    padding: .25em .5rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: .3px;
+}
+
+.product-badge.status-instock {
+    background: #C8E6C9;
+    color: #256029;
+}
+
+.card-container-detail {
+    border-top: 1px solid rgb(24, 23, 23);
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 2px;
+}
+
+.card-item-detail {
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.card-item-detail span:first-of-type {
+    font-weight: bold;
+}
+
+:host ::ng-deep .p-listbox-list > div {
+    border: 4px solid #0b7a48;
+    box-shadow: inset 0 0 12px 0 #0d8d53,
+                0 0 12px 3px #0d8d53 !important;
+}
+
+
+
+:host ::ng-deep .p-picklist-source li > div {
+    border: 4px solid rgb(75, 67, 67);
+}
+
+:host ::ng-deep .p-picklist-target-list-container li > div {
+    border: 4px solid #0b7a48;
+    box-shadow: inset 0 0 12px 0 #0d8d53 !important;
+}
+
+:host ::ng-deep .p-picklist-title {
+    font-size: 1.25em;
+}
+
+:host ::ng-deep legend {
+    font-size: 1.25rem;
+}
+
+.container {
+    position: relative;
+}
+
+.item-float-left {
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.btn-simulador {
+    background-color: transparent;
+    border: none;
+}
+
+.btn-simulador:hover {
+    border-radius: 50%;
+    background-color: rgb(182, 180, 180, .4);
+}
+
+.header-tab {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+}
+
+.header-tab-item {
+    padding: .5em;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    flex-wrap: wrap;
+
+    &.title {
+        font-size: 1.5rem;
+        font-weight: bold;
+    }
+
+    &.producto {
+        justify-content: start;
+        gap: 4px;
+    }
+
+    .chip-tab {
+        box-shadow: 0 0 5px -1px rgba(0,0,0,0.6);
+        border-radius: 20px;
+        border: 2px solid #0b7a48;
+        padding: .75em;
+    }
+}
+
+:host ::ng-deep .p-accordion
+.p-accordion-tab
+.p-accordion-toggle-icon {
+    flex-basis: 10%;
+    margin-left: 0;
+}
+
+:host ::ng-deep .p-accordion
+.p-accordion-tab
+.p-accordion-toggle-icon ~ div {
+    flex-basis: 90%;
+}
+
+:host ::ng-deep .p-datatable-wrapper {
+    overflow-x: auto; /* Permite desplazamiento horizontal */
+    max-width: 100%; /* Se adapta al contenedor */
+}

@@ -1,0 +1,39 @@
+<div class="f-contenedor-transaccion grid grid-cols-12">
+	<div class="col-span-12 flex justify-start">
+		<div class="w-full">
+			<div class="f-acciones-cabecera flex w-full justify-end">
+				<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+			</div>
+			<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12  md:col-span-9">
+						<app-lov-oper-plazo (eventoOperPlazo)="fijarLovOperacionPlazoSelec($event)" [componentePadre]="componentehijo"></app-lov-oper-plazo>
+					</div>
+					<div class="grid grid-cols-12 col-span-12 md:col-span-9 gap-1 mb-2">
+						<div class="col-span-12 md:col-span-4">
+							<label for="opcprec" class="f-outputlabel">Motivo</label>
+						</div>
+						<div class="col-span-12 md:col-span-8">
+							<p-select class="w-full" appendTo="body" name="opcprec" [options]="lconcepto" [(ngModel)]="registro.cmotivo" required [filter]="true" filterBy="label"
+								(onChange)="consultar()"></p-select>
+						</div>
+						<div class="col-span-12">
+							<p-divider></p-divider>
+						</div>
+					</div>
+				</div>
+			</form>
+		</div>
+	</div>
+	<div class="grid grid-cols-12 col-span-6 gap-1">
+		@if (grabo) {
+			<div class="col-span-12 md:col-span-3">
+				<label class="f-outputlabel">Solicitud Perdida</label>
+			</div>
+		}
+		<div class="col-span-12 md:col-span-8">
+			<app-jasper #plazo style="{{grabo ? '' : 'display: none;'}}" [componente]="componentehijo" [mostrarexcel]="false" metododescargar="generarSolicitud"></app-jasper>
+		</div>
+	</div>
+				
+</div>

@@ -1,0 +1,24 @@
+<div class="flex justify-between">
+
+    <div class="flex justify-start">
+        <ng-content select="[slot=left], :not([slot])"></ng-content>
+    </div>
+
+    <div class="flex justify-end gap-1">
+
+        <ng-content select="[slot=right]"></ng-content>
+
+        @if(consulta){
+        <button type="button" class="w-auto" pButton icon="pi pi-search" (click)="componente.consultar()" class="p-button-rounded z-query-button" title="Consultar"></button>
+        }
+        @if(anterior){
+        <button type="button" class="w-auto" pButton icon="pi pi-angle-left" (click)="componente.consultarAnterior()" class="p-button-rounded z-query-button" title="Anterior">
+        </button>
+        }
+        @if(siguiente){
+        <button type="button" class="w-auto" pButton icon="pi pi-angle-right" (click)="componente.consultarSiguiente()" class="p-button-rounded z-query-button" title="Siguiente">
+        </button>
+        }
+    </div>
+
+</div>

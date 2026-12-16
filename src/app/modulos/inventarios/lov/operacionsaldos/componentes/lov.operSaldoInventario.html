@@ -1,0 +1,57 @@
+<div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="mostrardatos">
+    <div class="col-span-12 md:col-span-1">
+        <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" name="fcoperobl" type="text" pInputText [(ngModel)]="mcampos.coperacioninventario" required readonly />
+            <label>Operacion </label></p-floatlabel>
+    </div>
+    <div class="col-span-12 md:col-span-2">
+        <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" name="fnombreobl" type="text" pInputText [(ngModel)]="mcampos.nombre"
+                (keyup.enter)="consultarDatosOperacionInventario()" required readonly />
+            <label>Producto </label></p-floatlabel>
+    </div>
+    <div class="col-span-12 md:col-span-2 flex items-start gap-2">
+        <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="fmonobl" [(ngModel)]="mcampos.cmoneda" disabled />
+            <label>Moneda</label></p-floatlabel>
+        <button pButton type="button" id="lovoperacioninv" name="lovoperacion" (click)="showDialog()" icon="pi pi-search" *ngIf="!isDisableCoperacion"></button>
+    </div>
+
+</div>
+
+<p-dialog appendTo="body" header="Lista Operaciones" [(visible)]="displayLov" [style]="{width: '800px'}" [draggable]="false" position="top">
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="col-span-12 ">
+            <p-table [value]="lregistros" [scrollable]="true" selectionMode="single" (onRowSelect)="seleccionaRegistro($event)" dataKey="coperacion" scrollHeight="475px">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Productos en Bodega</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="120">Número Operación</th>
+                        <th>Producto</th>
+                        <th width="70">Estatus</th>
+                        <th>Bodega</th>
+                        <th width="70">Saldo Cantidad</th>
+
+                    </tr>
+                    <tr>
+                        <th width="120"><input class="!w-full" type="text" pInputText name="fpk" placeholder="Filtro" [(ngModel)]="mfiltrosigual.pk_coperacion" (keyup.enter)="consultar()" autofoco
+                                entero maxlength="15" /></th>
+                        <th></th>
+                        <th width="70"></th>
+                        <th></th>
+                        <th width="70"></th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr [pSelectableRow]="reg">
+                        <td width="120">{{reg.coperacion}}</td>
+                        <td>{{reg.nombre}}</td>
+                        <td width="70">{{reg.cestatus}}</td>
+                        <td>{{reg.nbodega}}</td>
+                        <td width="70">{{reg.scantidad}}</td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</p-dialog>

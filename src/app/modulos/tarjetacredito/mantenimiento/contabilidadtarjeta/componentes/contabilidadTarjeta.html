@@ -1,0 +1,166 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+    </div>
+
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div class="col-span-12 md:col-span-3">
+                <label for="identificacion" class="f-outputlabel">Estado Contabilidad</label>
+            </div>
+            <div class="col-span-5 md:col-span-3">
+                <p-select class="w-full" appendTo="body" name="fcmodulo" [options]="lEstadoContabilidad" [(ngModel)]="rqMantenimiento.subproceso" required [filter]="true" filterBy="label">
+                </p-select>
+            </div>
+            <div class="col-span-1 md:col-span-1">
+                <button pButton type="button" id="btnconsultar" name="btnconsultar" (click)="consultarProceso()" icon="pi pi-search" class="p-button-rounded"></button>
+            </div>
+        </div>
+    </form>
+</div>
+
+<div class="f-datacontent col-span-12">
+    <p-table #dt1 [value]="listacontabilidad" [scrollable]="true" scrollHeight="350px">
+        <ng-template pTemplate="caption">
+            <div class="text-lg font-bold">
+                Lista de movimientos Contabilidad Diaria
+            </div>
+            <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+        </ng-template>
+        <ng-template pTemplate="header">
+            <tr>
+                <th width="40" class="p-text-left" pSortableColumn="NOMBREARCHIVO">
+                    Nombre Archivo
+                    <p-sortIcon field="NOMBREARCHIVO"></p-sortIcon>
+                </th>
+                <th width="30" class="p-text-left">Monto</th>
+                <th width="30" class="p-text-left">Estado</th>
+                <th width="200" class="p-text-left" pSortableColumn="FECHACARGA">
+                    Fecha Carga <p-sortIcon field="FECHACARGA"></p-sortIcon>
+                </th>
+                <!-- <th width="70" class="p-text-left">Cuadre Contable</th> -->
+                <th width="70" class="p-text-left">Observacion</th>
+                <th width="80" class="p-text-left">Acciones</th>
+            </tr>
+            <tr>
+                <th>
+                    <input class="!w-full" pInputText type="text" (input)="dt1.filter($event.target.value, 'NOMBREARCHIVO', 'contains')" [value]="dt1.filters['NOMBREARCHIVO']?.value"
+                        placeholder="Buscar Transacción" class="p-column-filter" />
+                </th>
+                <th></th>
+                <th></th>
+                <th>
+                    <input class="!w-full" pInputText type="text" (input)="dt1.filter($event.target.value, 'FECHACARGA', 'contains')" [value]="dt1.filters['FECHACARGA']?.value" placeholder=""
+                        class="p-column-filter" />
+                </th>
+                <th></th>
+                <th></th>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-reg>
+            <tr [ngStyle]="{'backgroundColor': reg.MONTOCUADRE === 0 || reg.MONTOCUADRE === null ? 'transparent' : '#FFB1A0'}">
+                <td width="40" class="p-text-left">{{reg.NOMBREARCHIVO}}</td>
+                <td width="30" class="p-text-left">
+                    <!-- *ngIf="reg.MONTOCUADRE !== 0 || reg.MONTO !== null" -->
+                    {{reg.MONTO | number:'1.2-2'}}
+                </td>
+                <td width="30" class="p-text-left">{{reg.NOMBREESTADO}}</td>
+                <td width="200" class="p-text-left">
+                    {{fechaISO8601ToStringFull(reg.FECHACARGA )}}
+                </td>
+                <!-- <td width="70" class="p-text-left">
+                    {{reg.MONTOCUADRE == 0 ? 'Si' : 'No'}}
+                </td> -->
+                <td width="70" class="p-text-left">{{reg.OBSERVACION}}</td>
+                <td width="80">
+                    <div class="f-btn-line">
+                        <button type="button" class="w-full" pButton icon="pi pi-search" (click)="consultadetalles(reg)" class="p-button-primary p-button-rounded" title="Ver Detalles"></button>
+                    </div>
+                </td>
+            </tr>
+        </ng-template>
+    </p-table>
+</div>
+
+<!--DETALLE DE LA CONTABILIDAD-->
+<p-dialog appendTo="body" header=" Contabilidad Detalle" [(visible)]="mostrarDialogoGenerico" [style]="{width: '800px'}" [draggable]="false" position="top">
+    <p-table #dt1 [value]="listaContabilidadDiariaDetalle" [scrollable]="true" scrollHeight="350px">
+        <ng-template pTemplate="caption">
+            <div class="text-lg font-bold">Movimientos contables</div>
+        </ng-template>
+        <ng-template pTemplate="header">
+            <tr>
+                <th width="30" class="p-text-left">Transacción</th>
+                <th width="40" class="p-text-left">Descripción</th>
+                <th width="30" class="p-text-left">Cuenta Contable</th>
+                <th width="30" class="p-text-left">Débitos</th>
+                <th width="30" class="p-text-left">Créditos</th>
+                <th width="80" class="p-text-left">Catalogo</th>
+                <th width="80" class="p-text-left">Catalogo Detalle</th>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-reg>
+            <tr>
+                <td width="30" class="p-text-left">{{reg.transaccion}}</td>
+                <td width="150" class="p-text-left">{{reg.descripcion }}</td>
+                <td width="30" class="p-text-left">{{reg.cuentavalue}}</td>
+                <td width="30" class="p-text-left" [ngStyle]="{'backgroundColor' : totaldebitos > totalcreditos ? '#FFB1A0' : 'transparent'}">
+                    {{reg.cuentaname == 'CUENTADEBITO' ? reg.monto : null}}
+                </td>
+                <td width="30" class="p-text-left" [ngStyle]="{'backgroundColor' : totaldebitos < totalcreditos ? '#FFB1A0' : 'transparent'}">
+                    {{reg.cuentaname == 'CUENTACREDITO' ? reg.monto : null}}
+                </td>
+                <td width="30" class="p-text-left">{{reg.n_catalogo}}</td>
+                <td width="30" class="p-text-left">
+                    {{reg.n_catalogodetalle}}
+                </td>
+            </tr>
+        </ng-template>
+
+        <ng-template pTemplate="summary">
+            <div class="f-table-actions" *ngIf="registroSeleccionado.IDESTADO != 2">
+                <div *ngIf="registroSeleccionado.IDESTADO == 1">
+                    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+                        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                            <div class="col-span-12 md:col-span-6">
+                                <strong> TOTALES DEBITOS/CREDITOS: </strong>
+                            </div>
+                            <div class="col-span-12 md:col-span-1" style="width: 61px" [ngStyle]="{'backgroundColor' : totaldebitos > totalcreditos ? '#FFB1A0' : 'transparent'}">
+                                <strong> {{totaldebitos}} </strong>
+                            </div>
+                            <div class="col-span-12 md:col-span-1" style="width: 70px" [ngStyle]="{'backgroundColor' : totaldebitos < totalcreditos ? '#FFB1A0' : 'transparent'}">
+                                <strong> {{totalcreditos}} </strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="f-btn-line">
+                        <button type="button" class="w-full" pButton icon="pi pi-plus-circle" [disabled]="cuadraContabilidad()" (click)="contabilizar(registroSeleccionado)" label="Contabilizar Zima"
+                            class="f-btn f-float-left" title="Contabilizar"></button>
+                    </div>
+                </div>
+
+                <div *ngIf="registroSeleccionado.IDESTADO == 3">
+                    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+                        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                            <div class="col-span-12 md:col-span-6">
+                                <strong> TOTALES DEBITOS/CREDITOS: </strong>
+                            </div>
+                            <div class="col-span-12 md:col-span-1" [style]="{backgroundColor: noCuadraDetalleMov()}">
+                                <strong> {{totaldebitos}} </strong>
+                            </div>
+                            <div class="col-span-12 md:col-span-1" [style]="{backgroundColor: noCuadraDetalleMov()}">
+                                <strong> {{totalcreditos}} </strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="f-btn-line">
+                        <button type="button" class="w-full" pButton icon="pi pi-undo" (click)="reprocesar(registroSeleccionado)" label="Reprocesar Zima" class="f-btn f-float-left p-button-danger"
+                            title="Reprocesar"></button>
+                    </div>
+                </div>
+            </div>
+        </ng-template>
+    </p-table>
+</p-dialog>

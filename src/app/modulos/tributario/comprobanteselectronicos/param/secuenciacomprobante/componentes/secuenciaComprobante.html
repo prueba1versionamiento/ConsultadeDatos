@@ -1,0 +1,111 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+    </div>
+
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="col-span-12">
+            <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Secuencias comprobante</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="90" class="!text-left">Sucursal</th>
+                        <th width="50" class="!text-right">Num. Establecimiento</th>
+                        <th width="50" class="!text-right">Num. Punto de emisión</th>
+                        <th width="160" class="!text-left">Tipo comprobante</th>
+                        <th width="100" class="!text-right">Número actual</th>
+                        <th width="80" class="!text-center"> Acciones</th>
+                    </tr>
+
+                    <tr class="f-filtros-tbl">
+                        <th width="90">
+                            <p-floatlabel class="md-inputfield md-inputfield-fill"><p-select class="w-full" appendTo="body" [options]="lsucursales" [(ngModel)]="mfiltrosigual.pk_csucursal"
+                                    (onChange)="consultar()" [filter]="true" filterBy="label" appendTo="body">
+                                </p-select></p-floatlabel>
+                        </th>
+                        <th width="50"></th>
+                        <th width="50"></th>
+                        <th width="160">
+                            <p-floatlabel class="md-inputfield md-inputfield-fill"><p-select class="w-full" appendTo="body" [options]="ltipocomprobante" [(ngModel)]="mfiltrosigual.pk_ctipocomprobante"
+                                    (onChange)="consultar()" [filter]="true" filterBy="label" appendTo="body">
+                                </p-select></p-floatlabel>
+                        </th>
+                        <th width="100"></th>
+                        <th width="80"></th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td width="90" class="!text-left">{{reg.mdatos.nsucursal}}</td>
+                        <td width="50" class="!text-right">{{reg.mdatos.cestablecimiento}}</td>
+                        <td width="50" class="!text-right">{{reg.pk.numpuntoemision}}</td>
+                        <td width="160" class="!text-left">{{reg.mdatos.ntipocomprobante}}</td>
+                        <td width="100" class="!text-right">{{reg.numeroactual}} </td>
+                        <td width="80" class="!text-right">
+                            <acciones-reg [componente]="componentehijo" [reg]="reg" [mostrarEditar]="reg.esnuevo || estaVacio(reg.numeroactual) ||reg.numeroactual<=0"></acciones-reg>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="summary">
+                    <div class="f-acciones-footer" *ngIf="ins">
+                        <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+                    </div>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>
+
+<app-lov-puntoemision (eventoLov)="fijarLovLovPuntoEmision($event)"></app-lov-puntoemision>
+
+<p-dialog appendTo="body" header="Secuencia comprobante" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" [style]="{width: '800px'}">
+    <form #formDialogo="ngForm" autocomplete="off">
+        <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="ptoemision" class="f-outputlabel ">Punto de emisión</label>
+                </div>
+                <div class="col-span-2 md:col-span-4">
+                    <input class="!w-full" name="nsucursal" type="text" pInputText [(ngModel)]="registro.mdatos.nsucursal" required [readOnly]="true" />
+                </div>
+                <div class="col-span-2 md:col-span-2">
+                    <input class="!w-full" name="cestablecimiento" type="text" pInputText [(ngModel)]="registro.mdatos.cestablecimiento" required [readOnly]="true" />
+                </div>
+                <div class="col-span-2 md:col-span-2">
+                    <input class="!w-full" name="numpuntoemision" type="text" pInputText [(ngModel)]="registro.pk.numpuntoemision" required [readOnly]="true" />
+                </div>
+                <div class="col-span-1 md:col-span-1">
+                    <button pButton type="button" name="lovptoemi" (click)="mostrarLovPuntoEmision()" icon="pi pi-directions" class="p-button-rounded" autofoco *ngIf="registro.esnuevo"> </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="estado" class="f-outputlabel required">Tipo comprobante</label>
+                </div>
+                <div class="col-span-12 md:col-span-9">
+                    <p-select class="w-full" appendTo="body" name="estado" [options]="ltipocomprobante" [(ngModel)]="registro.pk.ctipocomprobante" [disabled]="!editable || !registro.esnuevo"
+                        [filter]="true" filterBy="label" (onChange)="registrarEtiqueta(registro, ltipocomprobante, 'pk.ctipocomprobante', 'ntipocomprobante')" appendTo="body"></p-select>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="fnumero" class="f-outputlabel required">Número actual</label>
+                </div>
+                <div class="col-span-12 md:col-span-4">
+                    <input class="!w-full" type="text" pInputText name="fnumero" [(ngModel)]="registro.numeroactual" required entero maxlength="9"
+                        [disabled]="!editable || !registro.esnuevo || estaVacio(registro.numeroactual) ||registro.numeroactual<=0">
+                </div>
+            </div>
+
+        </div>
+        <footer>
+            <acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo"></acciones-dialogo>
+        </footer>
+    </form>
+</p-dialog>

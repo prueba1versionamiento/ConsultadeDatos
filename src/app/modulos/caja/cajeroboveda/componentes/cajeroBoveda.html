@@ -1,0 +1,76 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+	<div class="grid grid-cols-12">
+		<div class="col-span-12 md:col-span-8 md:col-start-3">
+			<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-2">
+						<label for="fcmoneda" class="f-outputlabel required">Moneda</label>
+					</div>
+					<div class="col-span-12 md:col-span-3">
+						<p-select class="w-full" appendTo="body" id="fcmoneda" name="fcmoneda" [options]="lmonedas" [(ngModel)]="mfiltros.cmoneda" required [filter]="true" filterBy="label"></p-select>
+					</div>
+				</div>
+			</form>
+
+			<div class="f-datacontent grid grid-cols-12 gap-1">
+				<div class="col-span-12">
+					<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" #tbldenomina sortField="pk.cdenominacion">
+						<ng-template pTemplate="caption">
+							<div class="text-lg font-bold">Entrega de cajero a bóveda.</div>
+						</ng-template>
+
+						<ng-template pTemplate="header">
+							<tr>
+								<th>Denominacion</th>
+								<th class="!text-right">Valor</th>
+								<th class="!text-right">Cantidad</th>
+								<th class="!text-right">Total</th>
+							</tr>
+						</ng-template>
+						<ng-template pTemplate="body" let-reg>
+							<tr>
+								<td>{{reg.mdatos.n_tipodenominacion}}</td>
+								<td class="!text-right">{{reg.valordenominacion}}</td>
+								<td class="!text-right">
+									<input class="!w-full" [name]="reg.pk.cdenominacion" pInputText [(ngModel)]="reg.cantidad" entero maxlength="8" (ngModelChange)="subTotal(reg)" />
+								</td>
+								<td class="!text-right">
+									<p-inputgroup styleClass="px-3">
+										<p-inputgroup-addon>
+											<i class="pi pi-dollar"></i>
+										</p-inputgroup-addon>
+										<div class="p-inputtext p-component text-right">
+											{{reg.total | number:'1.2-2'}}
+										</div>
+									</p-inputgroup>
+								</td>
+							</tr>
+						</ng-template>
+						<ng-template pTemplate="footer">
+							<tr>
+								<td colspan="3" class="!text-right">Total: </td>
+								<td class="!text-right">
+									<p-inputgroup>
+										<p-inputgroup-addon>
+											<i class="pi pi-dollar"></i>
+										</p-inputgroup-addon>
+										<div class="p-inputtext p-component text-right">
+											{{ totalN | number:'1.2-2' }}
+										</div>
+									</p-inputgroup>
+								</td>
+							</tr>
+						</ng-template>
+						<ng-template pTemplate="summary">
+						</ng-template>
+					</p-table>
+
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

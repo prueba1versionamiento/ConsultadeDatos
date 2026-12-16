@@ -1,0 +1,34 @@
+<p-dialog appendTo="body" header="Puntos de emisión" [(visible)]="displayLov" [draggable]="false" position="top" [style]="{width: '800px'}">
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="col-span-12 ">
+            <p-table [value]="lregistros" [scrollable]="true" selectionMode="single" (onRowSelect)="seleccionaRegistro($event)" scrollHeight="475px">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Puntos de emisión</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="120">Sucursal</th>
+                        <th width="60">Establecimiento</th>
+                        <th width="50">Punto emisión</th>
+                        <th width="100">Nombre</th>
+                        <th width="70">Activo?</th>
+                        <th width="80">Usuario</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr [pSelectableRow]="reg">
+                        <td width="120">{{reg.mdatos.nsucursal}}</td>
+                        <td width="60">{{reg.mdatos.cestablecimiento}}</td>
+                        <td width="50">{{reg.numpuntoemision}}</td>
+                        <td width="100">{{reg.nombre}}</td>
+                        <td width="70">
+                            <p-checkbox size="large" [ngModel]="reg.activo" [binary]="true" [disabled]="true"></p-checkbox>
+                        </td>
+                        <td width="80">{{reg.cusuario}}</td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</p-dialog>

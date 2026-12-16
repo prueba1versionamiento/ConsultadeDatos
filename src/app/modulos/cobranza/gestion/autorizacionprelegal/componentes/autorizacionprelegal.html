@@ -1,0 +1,114 @@
+<div class="f-contenedor-transaccion">
+
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+    </div>
+    <div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12" style="max-height: 500px;">
+            <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Autorización de documentos</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="250" class="!text-left">Numero Especie</th>
+                        <th width="150" class="!text-left">Coperacion</th>
+                        <th width="100" class="!text-left">Usuario Ingreso</th>
+                        <th width="80" class="!text-left">Usuario Asignado</th>
+                        <th width="80" class="!text-left">Numero cuota</th>
+                        <th width="100" class="!text-left">Estado autorización</th>
+                        <th width="100" class="!text-left">Acciones</th>
+                    </tr>
+                    <tr>
+                        <th class="!text-left"><input class="!w-full" type="text" pInputText placeholder="Buscar con 'enter'" [(ngModel)]="filterEspecie" maxlength="30"
+                                (keyup.enter)="filterTableClear()" /></th>
+                        <th class="!text-left"><input class="!w-full" type="text" pInputText placeholder="Buscar con 'enter'" [(ngModel)]="filterOperacion" maxlength="13"
+                                (keyup.enter)="filterTableClear()" /></th>
+                        <th class="!text-left"><input class="!w-full" type="text" pInputText placeholder="Buscar con 'enter'" [(ngModel)]="filterUsuarioIng" maxlength="13"
+                                (keyup.enter)="filterTableClear()" /></th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td width="250" class="!text-left">{{reg.pk}}</td>
+                        <td width="150" class="!text-left">{{reg.coperacion}}</td>
+                        <td width="100" class="!text-left">{{reg.cusuarioing}}</td>
+                        <td width="80" class="!text-left">{{reg.cusuarioasignado}}</td>
+                        <td width="80" class="!text-left">{{reg.numerocuota}}</td>
+                        <td width="100" class="!text-left">{{reg.tipoaccioncdetalle}}</td>
+                        <td width="100">
+                            <div class="f-table-actions">
+                                <acciones-reg [componente]="componentehijo" [reg]="reg" [mostrarEliminar]="false" *ngIf="reg.tipoaccioncdetalle == 'ING'" [mostrarEditar]="true">
+                                </acciones-reg>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>
+
+<p-dialog appendTo="body" header="Autorización Solicitud Pre-Legal" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" [style]="{width: '600px'}"
+    [contentStyle]="{'overflow':'visible'}">
+    <form #formDialogo="ngForm" autocomplete="off">
+        <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="numespecie" class="f-outputlabel required">Número Especie</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <input class="!w-full" type="text" pInputText id="numespecie" name="numespecie" [(ngModel)]="registro.pk" mayusculas [disabled]="true" />
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="coperacion" class="f-outputlabel required">Operación</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <input class="!w-full" type="text" pInputText id="coperacion" name="coperacion" [(ngModel)]="registro.coperacion" mayusculas [disabled]="true" />
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="cusuarioing" class="f-outputlabel required">Usuario Ingreso</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <input class="!w-full" type="text" pInputText id="cusuarioing" name="cusuarioing" [(ngModel)]="registro.cusuarioing" mayusculas [disabled]="true" />
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="cusuarioasignado" class="f-outputlabel required">Usuario Asignado</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <input class="!w-full" type="text" pInputText id="cusuarioasignado" name="cusuarioasignado" [(ngModel)]="registro.cusuarioasignado" mayusculas [disabled]="true" />
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="numerocuota" class="f-outputlabel required">Número Cuota</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <input class="!w-full" type="text" pInputText id="numerocuota" name="numerocuota" [(ngModel)]="registro.numerocuota" mayusculas [disabled]="true" />
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="tipoaccioncdetalle" class="f-outputlabel required">Estado Autorización</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <input class="!w-full" type="text" pInputText id="tipoaccioncdetalle" name="tipoaccioncdetalle" [(ngModel)]="registro.tipoaccioncdetalle" mayusculas [disabled]="true" />
+                </div>
+            </div>
+        </div>
+        <footer>
+            <acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo" [mostrarConfirmar]="false">
+                <button type="button" class="w-full" pButton icon="fa fa-check-circle" (click)="autorizar()" class="f-btn" label="Autorizar" title="Autorizar"
+                    *ngIf="registro.tipoaccioncdetalle == 'ING'"></button>
+                <button type="button" class="w-full" pButton icon="fa fa-ban" (click)="negar()" class="f-btn red-btn" label="Negar" title="Negar" *ngIf="registro.tipoaccioncdetalle == 'ING'"></button>
+            </acciones-dialogo>
+        </footer>
+    </form>
+</p-dialog>

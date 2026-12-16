@@ -1,0 +1,40 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+    </div>
+
+    <div class="grid grid-cols-12 gap-1 mb-1">
+        <div class="col-span-3 md:col-span-2">
+            <label for="fpkcpersona" class="f-outputlabel required">Persona</label>
+        </div>
+        <div class="col-span-2 md:col-span-1">
+            <input class="!w-full" id="fpkcpersona" name="fpkcpersona" type="text" pInputText [(ngModel)]="mcampos.cpersona" required [readOnly]="true" />
+        </div>
+        <div class="col-span-9 md:col-span-6">
+            <input class="!w-full" type="text" pInputText name="fnpersona" [(ngModel)]="mcampos.npersona" [readOnly]="true" />
+        </div>
+        <div class="col-span-1 md:col-span-3">
+            <button pButton type="button" name="lovpersonas" (click)="mostrarLovPersonas()" icon="pi pi-directions" class="p-button-rounded" autofoco>
+            </button>
+        </div>
+    </div>
+    <app-lov-personas (eventoCliente)="fijarLovPersonasSelec($event)"></app-lov-personas>
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-11 md:col-span-9"></div>
+        <div class="col-span-1 md:col-span-3">
+            <p-fieldset *ngIf="mostrarDialogoReporte" legend="Reporte">
+                <app-jasper #repregciv [componente]="componentehijo" [mostrarexcel]="false" metododescargar="descargarFormulario">
+                </app-jasper>
+            </p-fieldset>
+        </div>
+    </div>
+
+    <p-tabView>
+        <p-tabPanel header="Información general" [selected]="true">
+            <app-info-general></app-info-general>
+        </p-tabPanel>
+        <p-tabPanel header="Informacion especies">
+            <app-info-especie></app-info-especie>
+        </p-tabPanel>
+    </p-tabView>
+</div>

@@ -1,0 +1,552 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-6" style="max-height: 220px;">
+			<p-tree [value]="root" (onNodeExpand)="consultarNodo($event)" selectionMode="single" [(selection)]="nodoSeleccionado" (onNodeSelect)="onSeleccionaNodo($event)" scrollHeight="475px"
+				styleClass="f-tree-documentos">
+				<ng-template let-node pTemplate="default">
+					<div class="grid p-nogutter" style="margin-top: 0.5px;">
+						<div class="col-span-4">
+							<label class="f-outputtext">{{node.data.nombre}}
+								<span style="text-transform: lowercase; color: lightgray; padding: 0px 0px 0px 6px;">{{obtenerTipo(node.data.reg.tipo).nombre}}</span>
+							</label>
+						</div>
+						<div class="col-span-8">
+							<app-acciones-arbol [componente]="componentehijo" [nodo]="node" style="float: right;"></app-acciones-arbol>
+						</div>
+					</div>
+				</ng-template>
+			</p-tree>
+		</div>
+
+		<div class="col-span-6">
+			<p-panel header="{{nodoSeleccionado.data.nombre}}">
+				<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+					<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+						<div class="grid">
+							<div class="col-span-3" *ngIf="!estaVacio(nodoSeleccionado.data.reg.tipo) && nodoSeleccionado.data.reg.tipo!='cm:folder'">
+								<i class="material-icons f-docs-icons" (click)="visualizarDocumento(nodoSeleccionado.data.reg)" style="margin-left: 15px;">remove_red_eye</i>
+							</div>
+
+							<div class="col-span-3" *ngIf="!estaVacio(nodoSeleccionado.data.reg.tipo) && nodoSeleccionado.data.reg.tipo!='cm:folder'">
+								<button type="button" class="w-full" pButton icon="pi pi-list" (click)="consultarHistorialDocumentoGestor(nodoSeleccionado.data.reg.xPathLocation)" label="Historial"
+									class="f-btn">
+								</button>
+							</div>
+
+							<div class="col-span-12"></div>
+
+							<div class="col-span-4">
+								<label class="f-outputlabel">Nombre</label>
+							</div>
+							<div class="col-span-8">
+								<label class="f-outputtext">{{nodoSeleccionado.data.nombre}}</label>
+							</div>
+
+							<div class="col-span-4">
+								<label class="f-outputlabel">Título</label>
+							</div>
+							<div class="col-span-8">
+								<label class="f-outputtext">{{nodoSeleccionado.data.reg.propiedades['cm:title']}}</label>
+							</div>
+
+							<div class="col-span-4">
+								<label class="f-outputlabel">Modelo documental</label>
+							</div>
+							<div class="col-span-8">
+								<label class="f-outputtext">{{obtenerTipo(nodoSeleccionado.data.reg.tipo).cmodelo}}</label>
+							</div>
+
+							<div class="col-span-4">
+								<label class="f-outputlabel">Tipo de documento</label>
+							</div>
+							<div class="col-span-8">
+								<label class="f-outputtext">{{obtenerTipo(nodoSeleccionado.data.reg.tipo).nombre}}</label>
+							</div>
+
+							<div class="col-span-4">
+								<label class="f-outputlabel">Creado por</label>
+							</div>
+							<div class="col-span-8">
+								<label class="f-outputtext" *ngIf="nodoSeleccionado.data.reg.propiedades['cm:creator']">{{nodoSeleccionado.data.reg.propiedades['cm:creator']['userName']}}</label>
+							</div>
+
+							<div class="col-span-4">
+								<label class="f-outputlabel">Fecha de creación</label>
+							</div>
+							<div class="col-span-8">
+								<label class="f-outputtext" *ngIf="nodoSeleccionado.data.reg.propiedades['cm:created']">{{nodoSeleccionado.data.reg.propiedades['cm:created']['value']}}</label>
+							</div>
+
+							<div class="col-span-4">
+								<label class="f-outputlabel">Descripción</label>
+							</div>
+							<div class="col-span-8">
+								<label class="f-outputtext">{{nodoSeleccionado.data.reg.propiedades['cm:description']}}</label>
+							</div>
+						</div>
+					</div>
+
+					<div class="col-span-12"></div>
+					<div class="col-span-12"></div>
+
+
+					<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+						<div class="title_separator">
+							<i class="material-icons">adjust</i>
+							<span>Permisos por área</span>
+						</div>
+						<hr />
+					</div>
+					<div class="col-span-12" style="max-height: 250px;">
+						<p-table [value]="permisoArea.lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+							<ng-template pTemplate="header">
+								<tr>
+									<th width="200" class="!text-left">Área</th>
+									<th width="80" class="!text-center">Ver</th>
+									<th width="80" class="!text-center">Editar</th>
+									<th width="80" class="!text-center">Borrar</th>
+									<th width="80" class="!text-center">Descargar</th>
+								</tr>
+							</ng-template>
+							<ng-template pTemplate="body" let-reg>
+								<tr>
+									<td width="200" class="!text-left">{{reg.mdatos.narea}}</td>
+									<td width="80">
+										<div class="flex justify-center">
+											<p-checkbox size="large" [(ngModel)]="reg.ver" [binary]="true" [disabled]="true"></p-checkbox>
+										</div>
+									</td>
+									<td width="80">
+										<div class="flex justify-center">
+											<p-checkbox size="large" [(ngModel)]="reg.editar" [binary]="true" [disabled]="true"></p-checkbox>
+										</div>
+									</td>
+									<td width="80">
+										<div class="flex justify-center">
+											<p-checkbox size="large" [(ngModel)]="reg.borrar" [binary]="true" [disabled]="true"></p-checkbox>
+										</div>
+									</td>
+									<td width="80">
+										<div class="flex justify-center">
+											<p-checkbox size="large" [(ngModel)]="reg.descargar" [binary]="true" [disabled]="true"></p-checkbox>
+										</div>
+									</td>
+								</tr>
+							</ng-template>
+						</p-table>
+					</div>
+
+					<div class="col-span-12"></div>
+					<div class="col-span-12"></div>
+
+
+					<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+						<div class="title_separator">
+							<i class="material-icons">adjust</i>
+							<span>Permisos por usuarios</span>
+						</div>
+						<hr />
+					</div>
+					<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+						<p-table [value]="permisoUsuario.lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+							<ng-template pTemplate="header">
+								<tr>
+									<th width="100" class="!text-left">Usuario</th>
+									<th width="200" class="!text-left">Persona</th>
+									<th width="80" class="!text-center">Ver</th>
+									<th width="80" class="!text-center">Editar</th>
+									<th width="80" class="!text-center">Borrar</th>
+									<th width="80" class="!text-center">Descargar</th>
+								</tr>
+							</ng-template>
+							<ng-template pTemplate="body" let-reg>
+								<tr>
+									<td width="100" class="!text-left">{{reg.pk.cusuario}}</td>
+									<td width="200" class="!text-left">{{reg.mdatos.npersona}}</td>
+									<td width="80">
+										<div class="flex justify-center">
+											<p-checkbox size="large" [(ngModel)]="reg.ver" [binary]="true" [disabled]="true"></p-checkbox>
+										</div>
+									</td>
+									<td width="80">
+										<div class="flex justify-center">
+											<p-checkbox size="large" [(ngModel)]="reg.editar" [binary]="true" [disabled]="true"></p-checkbox>
+										</div>
+									</td>
+									<td width="80">
+										<div class="flex justify-center">
+											<p-checkbox size="large" [(ngModel)]="reg.borrar" [binary]="true" [disabled]="true"></p-checkbox>
+										</div>
+									</td>
+									<td width="80">
+										<div class="flex justify-center">
+											<p-checkbox size="large" [(ngModel)]="reg.descargar" [binary]="true" [disabled]="true"></p-checkbox>
+										</div>
+									</td>
+								</tr>
+							</ng-template>
+						</p-table>
+					</div>
+				</div>
+			</p-panel>
+		</div>
+
+	</div>
+</div>
+
+<app-tipoproducto-acf></app-tipoproducto-acf>
+
+<p-dialog appendTo="body" header="Crear" [(visible)]="mostrarDialogoTipoCrear" [modal]="true" [style]="{width: '300px'}">
+	<app-alert-dialog></app-alert-dialog>
+	<form #formDialogoCrear="ngForm" autocomplete="off">
+		<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+			<div class="col-span-12 text-center">
+				<p-selectButton [unselectable]="true" styleClass="!w-full" style="width: 100% !important;" name="tipoitem" [options]="tipoElemento" [(ngModel)]="tipoElementoCrear"></p-selectButton>
+			</div>
+		</div>
+	</form>
+	<footer>
+		<acciones-dialogo [formAcciones]="formDialogoCrear" [componente]="componentehijo" metodoActualizar="crearElemento" metodoCancelar="cancelarCrearElemento"></acciones-dialogo>
+	</footer>
+</p-dialog>
+
+
+<p-dialog appendTo="body" header="{{documentoAlfresco.esnuevo? 'Crear':'Editar'}} Carpeta" [(visible)]="mostrarDialogoCrearCarpeta" [modal]="true" [style]="{width: '600px'}">
+	<app-alert-dialog></app-alert-dialog>
+	<form #formDialogoCarpeta="ngForm" autocomplete="off">
+		<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="nombre" class="f-outputlabel required">Nombre</label>
+				</div>
+				<div class="col-span-12 md:col-span-9">
+					<input class="!w-full" type="text" pInputText name="nombre" [(ngModel)]="documentoAlfresco.nombre" required maxlength="60" [disabled]="!editable" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="titulo" class="f-outputlabel">Titulo</label>
+				</div>
+				<div class="col-span-12 md:col-span-9">
+					<input class="!w-full" type="text" pInputText name="titulo" [ngModel]="documentoAlfresco.getPropiedadCampo('cm:title')['value']"
+						(ngModelChange)="documentoAlfresco.setPropiedadCampo('cm:title', $event, ALFTIPODATO.STRING)" maxlength="60" [disabled]="!editable" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="descripcion" class="f-outputlabel">Descripción</label>
+				</div>
+				<div class="col-span-12 md:col-span-9">
+					<textarea variant="filled" class="!w-full" pTextarea name="descripcion" [ngModel]="documentoAlfresco.getPropiedadCampo('cm:description')['value']"
+						(ngModelChange)="documentoAlfresco.setPropiedadCampo('cm:description', $event, ALFTIPODATO.STRING)" rows="4" maxlength="60" [disabled]="!editable"></textarea>
+				</div>
+			</div>
+		</div>
+	</form>
+	<footer>
+		<acciones-dialogo [formAcciones]="formDialogoCarpeta" [componente]="componentehijo" metodoActualizar="crearCarpetaAlfresco" metodoCancelar="cancelarDialogoCrearCarpeta"></acciones-dialogo>
+	</footer>
+</p-dialog>
+
+
+<p-dialog appendTo="body" header="{{documentoAlfresco.esnuevo ? 'Crear':'Editar'}} Documento" [(visible)]="mostrarDialogoCrearDocumento" [modal]="true" [style]="{width: '800px'}">
+	<app-alert-dialog></app-alert-dialog>
+	<form #formDialogoDocumento="ngForm" autocomplete="off">
+		<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-4">
+					<label for="nombre" class="f-outputlabel required">Nombre</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<input class="!w-full" type="text" pInputText name="nombre" [(ngModel)]="documentoAlfresco.nombre" required maxlength="150" [disabled]="!editable" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-4">
+					<label for="titulo" class="f-outputlabel">Titulo</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<input class="!w-full" type="text" pInputText name="titulo" [ngModel]="documentoAlfresco.getPropiedadCampo('cm:title')['value']"
+						(ngModelChange)="documentoAlfresco.setPropiedadCampo('cm:title', $event, ALFTIPODATO.STRING)" maxlength="60" [disabled]="!editable" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-4">
+					<label for="descripcion" class="f-outputlabel">Descripción</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<textarea variant="filled" class="!w-full" pTextarea name="descripcion" [ngModel]="documentoAlfresco.getPropiedadCampo('cm:description')['value']"
+						(ngModelChange)="documentoAlfresco.setPropiedadCampo('cm:description', $event, ALFTIPODATO.STRING)" rows="4" maxlength="60" [disabled]="!editable"></textarea>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-4">
+					<label for="docsalf" class="f-outputlabel required">Cargar documento</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<p-fileUpload [chooseLabel]="nombreArchivoGeneral || 'Escoger archivo'" [chooseIcon]="!estaVacio(nombreArchivoGeneral) ? 'pi pi-check' : 'pi pi-upload'" [auto]="true"
+						name="docsalf[]" (onSelect)="listenerUpload($event)" class="upload-hidden" accept="image/*, application/pdf, .doc, .docx, .xls,  xslx" [uploadLabel]="" maxFileSize="10000000"
+						cancelLabel="Cancelar" showUploadButton="false">
+					</p-fileUpload>
+				</div>
+			</div>
+
+			<div class="col-span-12">
+				<div class="title_separator">
+					<i class="material-icons">adjust</i>
+					<span>Metadata</span>
+				</div>
+				<hr />
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="documentoAlfresco.esnuevo">
+				<div class="col-span-12 md:col-span-4">
+					<label for="nmodelo" class="f-outputlabel required">Tipo de documento</label>
+				</div>
+				<div class="col-span-1 md:col-span-3">
+					<input class="!w-full" name="nmodelo" type="text" pInputText [(ngModel)]="documentoAlfresco.mcampos.nmodelo" required [readOnly]="true" />
+				</div>
+				<div class="col-span-2 md:col-span-4">
+					<input class="!w-full" name="ntipodocumento" type="text" pInputText [(ngModel)]="documentoAlfresco.mcampos.ntipodocumento" [readOnly]="true" />
+				</div>
+				<div class="col-span-1 md:col-span-1">
+					<button pButton type="button" name="lovtipodoc" (click)="mostrarLovTipoDocumento()" icon="pi pi-directions" class="p-button-rounded f-float-right"
+						[disabled]="!editable || !documentoAlfresco.esnuevo"></button>
+				</div>
+				<app-lov-doc-tipodoc (eventoCliente)="fijarLovTipoDocumento($event)"></app-lov-doc-tipodoc>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="!documentoAlfresco.esnuevo">
+				<div class="col-span-12 md:col-span-4">
+					<label for="tipodoc" class="f-outputlabel">Tipo de documento</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<label class="f-outputtext">{{obtenerTipo(documentoAlfresco.tipo).nombre}}</label>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngFor="let item of lCamposTipoDocumento">
+				<div class="col-span-4">
+					<label class="f-outputlabel">{{item.nombre}}:</label>
+				</div>
+				<div class="col-span-8">
+					<input class="!w-full" name="{{item.alfccampo}}" type="text" pInputText [ngModel]="documentoAlfresco.getPropiedadCampo(item.alfccampo)['value']" *ngIf="item.ctipodato=='string'"
+						(ngModelChange)="documentoAlfresco.setPropiedadCampo(item.alfccampo, $event, item.ctipodato)" maxlength="20" />
+
+					<input class="!w-full" name="{{item.alfccampo}}" type="text" pInputText entero [ngModel]="documentoAlfresco.getPropiedadCampo(item.alfccampo)['value']"
+						*ngIf="item.ctipodato=='number' && item.alfccampo!='noi:nig_carea' && item.alfccampo!='noi:nig_ccategoria' && item.alfccampo!='noi:nig_cestado'"
+						(ngModelChange)="documentoAlfresco.setPropiedadCampo(item.alfccampo, $event, item.ctipodato)" maxlength="20" />
+
+					<p-select class="w-full" appendTo="body" name="{{item.alfccampo}}" [options]="permisoArea.lareas" [ngModel]="documentoAlfresco.getPropiedadCampo(item.alfccampo, true)['value']"
+						*ngIf="item.alfccampo=='noi:nig_carea'" (ngModelChange)="documentoAlfresco.setPropiedadCampo(item.alfccampo, $event, item.ctipodato)" [filter]="true"
+						filterBy="label"></p-select>
+
+					<p-select class="w-full" appendTo="body" name="{{item.alfccampo}}" [options]="lcategoria" [ngModel]="documentoAlfresco.getPropiedadCampo(item.alfccampo)['value']"
+						*ngIf="item.alfccampo=='noi:nig_ccategoria'" (ngModelChange)="documentoAlfresco.setPropiedadCampo(item.alfccampo, $event, item.ctipodato)" [filter]="true"
+						filterBy="label"></p-select>
+
+					<p-select class="w-full" appendTo="body" name="{{item.alfccampo}}" [options]="lestado" [ngModel]="documentoAlfresco.getPropiedadCampo(item.alfccampo)['value']"
+						*ngIf="item.alfccampo=='noi:nig_cestado'" (ngModelChange)="documentoAlfresco.setPropiedadCampo(item.alfccampo, $event, item.ctipodato)" [filter]="true"
+						filterBy="label"></p-select>
+				</div>
+			</div>
+
+
+			<div class="col-span-12">
+				<div class="title_separator">
+					<i class="material-icons">adjust</i>
+					<span>Permisos por área</span>
+				</div>
+				<hr />
+			</div>
+			<div class="col-span-12">
+				<app-permiso-area></app-permiso-area>
+			</div>
+
+
+			<div class="col-span-12">
+				<div class="title_separator">
+					<i class="material-icons">adjust</i>
+					<span>Permisos por usuarios</span>
+				</div>
+				<hr />
+			</div>
+			<div class="col-span-12">
+				<app-permiso-usuario></app-permiso-usuario>
+			</div>
+		</div>
+		<footer>
+			<acciones-dialogo [formAcciones]="formDialogoDocumento" [componente]="componentehijo" metodoActualizar="subirDocumentoAlfresco" metodoCancelar="cancelarDialogoCrearElemento">
+			</acciones-dialogo>
+		</footer>
+	</form>
+</p-dialog>
+
+
+<p-dialog appendTo="body" header="Visor" [(visible)]="mostrarDialogoVisor" styleClass="f-dialog-viewer" [style]="{width: '100%', height: '100%'}" position="top" [maximizable]="true">
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<!-- <div class="col-span-12">
+		<i class="material-icons ui-icon-rotate-left f-docs-icons-viewer" style="margin-right: 3px;" (click)="previous()"></i>
+
+		<i class="material-icons ui-icon-rotate-right f-docs-icons-viewer" style="margin-right: 3px;" (click)="next()"></i>
+	  </div> -->
+		<div class="col-span-12">
+			<pdf-viewer [src]="pdfSrc" [original-size]="true" [show-all]="true" [render-text]="true" style="width: 100%; height: 80vh;">
+			</pdf-viewer>
+		</div>
+	</div>
+</p-dialog>
+
+
+<p-dialog appendTo="body" header="Listado historial de documento" [(visible)]="mostrarDialogoHistorial" [modal]="true" [style]="{width: '70vw'}">
+	<form #formDialogoHistorial="ngForm" autocomplete="off">
+		<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+			<div class="col-span-12">
+				<p-table [value]="lHistoriaDocumento" [scrollable]="true" scrollHeight="350px" dataKey="id">
+					<ng-template pTemplate="caption">
+						<div class="text-lg font-bold">Historial de cambios</div>
+						<!-- <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta> -->
+					</ng-template>
+					<ng-template pTemplate="header">
+						<tr>
+							<th class="!text-left" width="180">Nombre</th>
+							<th class="!text-left" width="150">Título</th>
+							<th class="!text-left" width="70">Creado por</th>
+							<th class="!text-left" width="100">Fecha de creación</th>
+							<th class="!text-left" width="70">Modificado por</th>
+							<th class="!text-left" width="100">Fecha de modificación</th>
+							<th class="!text-right" width="60">Versión Documento</th>
+							<th class="!text-right" width="60">Versión Gestor</th>
+							<th class="!text-left" width="70">Identificación</th>
+
+							<th class="!text-center" width="100">Acciones</th>
+						</tr>
+					</ng-template>
+					<ng-template pTemplate="body" let-reg>
+						<tr>
+							<td class="!text-left" width="180">{{reg.nombre}}</td>
+							<td class="!text-left" width="150">{{reg.propiedades['cm:title']}}</td>
+							<td class="!text-left" width="70">{{reg.propiedades['cm:creator']['userName']}}</td>
+							<td class="!text-left" width="100">{{fechaISO8601ToStringFull(reg.propiedades['cm:created']['iso8601'])}}</td>
+							<td class="!text-left" width="70">{{reg.propiedades['cm:modifier']['userName']}}</td>
+							<td class="!text-left" width="100">{{fechaISO8601ToStringFull(reg.propiedades['cm:modified']['iso8601'])}}</td>
+							<td class="!text-right" width="60">{{reg.propiedades['noi:nig_version']}}</td>
+							<td class="!text-right" width="60">{{reg.propiedades['cm:versionLabel']}}</td>
+							<td class="!text-left" width="70">{{reg.propiedades['noi:nig_identificacionresp']}}</td>
+
+							<td class="!text-center" width="100">
+								<div class="f-table-actions">
+									<div style="display: inline-block;">
+										<i class="material-icons f-docs-icons" (click)="visualizarDocumentoHistoria(reg)" style="margin-left: 15px;">remove_red_eye</i>
+									</div>
+									<div style="display: inline-block;">
+										<button type="button" class="w-full" pButton (click)="selectRegistroHistoria(reg)" icon="pi pi-info-circle" title="Ver"></button>
+									</div>
+								</div>
+							</td>
+						</tr>
+					</ng-template>
+				</p-table>
+			</div>
+		</div>
+		<footer>
+			<acciones-dialogo [formAcciones]="formDialogoHistorial" [componente]="componentehijo" [mostrarConfirmar]="false" etiquetaCancelar="Cerrar" metodoCancelar="cancelarDialogoHistorial">
+			</acciones-dialogo>
+		</footer>
+	</form>
+</p-dialog>
+
+
+<p-dialog appendTo="body" header="Historia de Documento" [(visible)]="mostrarDialogoHistoriaItem" [modal]="true" [style]="{width: '800px'}">
+	<app-alert-dialog></app-alert-dialog>
+	<form #formDialogoDocumentoHistoria="ngForm" autocomplete="off">
+		<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-4">
+					<label for="nombre" class="f-outputlabel required">Nombre</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<input class="!w-full" type="text" pInputText name="nombre" [(ngModel)]="documentoAlfrescoHistoria.nombre" required maxlength="150" [disabled]="true" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-4">
+					<label for="titulo" class="f-outputlabel">Titulo</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<input class="!w-full" type="text" pInputText name="titulo" [ngModel]="documentoAlfrescoHistoria.getPropiedadCampo('cm:title')['value']"
+						(ngModelChange)="documentoAlfrescoHistoria.setPropiedadCampo('cm:title', $event, ALFTIPODATO.STRING)" maxlength="60" [disabled]="true" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-4">
+					<label for="descripcion" class="f-outputlabel">Descripción</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<textarea variant="filled" class="!w-full" pTextarea name="descripcion" [ngModel]="documentoAlfrescoHistoria.getPropiedadCampo('cm:description')['value']"
+						(ngModelChange)="documentoAlfrescoHistoria.setPropiedadCampo('cm:description', $event, ALFTIPODATO.STRING)" rows="4" maxlength="60" [disabled]="true"></textarea>
+				</div>
+			</div>
+
+			<div class="col-span-12">
+				<div class="title_separator">
+					<i class="material-icons">adjust</i>
+					<span>Metadata</span>
+				</div>
+				<hr />
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-4">
+					<label for="tipodoc" class="f-outputlabel">Tipo de documento</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<label class="f-outputtext">{{obtenerTipo(documentoAlfrescoHistoria.tipo).nombre}}</label>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngFor="let item of lCamposTipoDocumento">
+				<div class="col-span-4">
+					<label class="f-outputlabel">{{item.nombre}}:</label>
+				</div>
+				<div class="col-span-8">
+					<input class="!w-full" name="{{item.alfccampo}}" type="text" pInputText [ngModel]="documentoAlfrescoHistoria.getPropiedadCampo(item.alfccampo)['value']"
+						*ngIf="item.ctipodato=='string'" (ngModelChange)="documentoAlfrescoHistoria.setPropiedadCampo(item.alfccampo, $event, item.ctipodato)" maxlength="20" />
+
+					<input class="!w-full" name="{{item.alfccampo}}" type="text" pInputText entero [ngModel]="documentoAlfrescoHistoria.getPropiedadCampo(item.alfccampo)['value']"
+						*ngIf="item.ctipodato=='number' && item.alfccampo!='noi:nig_carea' && item.alfccampo!='noi:nig_ccategoria' && item.alfccampo!='noi:nig_cestado'"
+						(ngModelChange)="documentoAlfrescoHistoria.setPropiedadCampo(item.alfccampo, $event, item.ctipodato)" maxlength="20" />
+
+					<p-select class="w-full" appendTo="body" name="{{item.alfccampo}}" [options]="permisoArea.lareas"
+						[ngModel]="documentoAlfrescoHistoria.getPropiedadCampo(item.alfccampo, true)['value']" *ngIf="item.alfccampo=='noi:nig_carea'"
+						(ngModelChange)="documentoAlfrescoHistoria.setPropiedadCampo(item.alfccampo, $event, item.ctipodato)" [filter]="true" filterBy="label"></p-select>
+
+					<p-select class="w-full" appendTo="body" name="{{item.alfccampo}}" [options]="lcategoria" [ngModel]="documentoAlfrescoHistoria.getPropiedadCampo(item.alfccampo)['value']"
+						*ngIf="item.alfccampo=='noi:nig_ccategoria'" (ngModelChange)="documentoAlfrescoHistoria.setPropiedadCampo(item.alfccampo, $event, item.ctipodato)" [filter]="true"
+						filterBy="label"></p-select>
+
+					<p-select class="w-full" appendTo="body" name="{{item.alfccampo}}" [options]="lestado" [ngModel]="documentoAlfrescoHistoria.getPropiedadCampo(item.alfccampo)['value']"
+						*ngIf="item.alfccampo=='noi:nig_cestado'" (ngModelChange)="documentoAlfrescoHistoria.setPropiedadCampo(item.alfccampo, $event, item.ctipodato)" [filter]="true"
+						filterBy="label"></p-select>
+				</div>
+			</div>
+
+		</div>
+		<footer>
+			<acciones-dialogo [formAcciones]="formDialogoDocumentoHistoria" [componente]="componentehijo" [mostrarConfirmar]="false" metodoCancelar="cancelarDialogoHistoriaItem">
+			</acciones-dialogo>
+		</footer>
+	</form>
+</p-dialog>

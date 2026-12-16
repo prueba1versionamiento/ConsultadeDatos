@@ -1,0 +1,73 @@
+<div class="f-contenedor-transaccion">
+	<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+		<label style="margin-top: 1em; color: rgb(173, 169, 169);" *ngIf="lservicios.length==0">Consultando...</label>
+		<p-card *ngFor="let r of lservicios; let i = index" header="{{r.servicio}}" subheader="{{r.codigo}}" [ngStyle]="{'width': '25rem', 'margin-right': '1em', 'margin-top': '1em'}">
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-3">
+					<label>Estado:</label>
+				</div>
+				<div class="col-span-12 md:col-span-9"
+					[ngStyle]="{'border-radius': '5px', 'box-shadow': (r.tiene=='0') ? '0 0 10px 5px #F4BD08D7' : ((r.tiene=='')?'0 0 10px 5px #A91311F0':'0 0 0px 0px')}">
+					<label>{{r.estado}}</label>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-3">
+					<label>Cuenta:</label>
+				</div>
+				<div class="col-span-12 md:col-span-9">
+					<label>{{r.cuenta}}</label>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-3">
+					<label>Desde:</label>
+				</div>
+				<div class="col-span-12 md:col-span-9">
+					<label>{{r.fcreacion | date:'yyyy-MM-dd' }}</label>
+				</div>
+			</div>
+		</p-card>
+
+		<p-card header="Registro de huella" [ngStyle]="{'width': '25rem', 'margin-right': '1em', 'margin-top': '1em'}" *ngIf="mcampos.cpersona!==undefined && objHuellas.hasOwnProperty('fecha')">
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-3">
+					<label>Estado:</label>
+				</div>
+				<div class="col-span-12 md:col-span-9" [ngStyle]="{'border-radius': '5px'}">
+					<label>Registrado</label>
+				</div>
+			</div>
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-3">
+					<label>Fecha registro:</label>
+				</div>
+				<div class="col-span-12 md:col-span-9">
+					<label>{{objHuellas.fecha | date:'yyyy-MM-dd' }}</label>
+				</div>
+			</div>
+			<div class="p-card-subtitle"> Lista de cuentas con huella </div>
+			<li *ngFor="let huella of objHuellas.listaHuellas" style="list-style: none; margin-bottom: .5rem; border-radius: 5px; background-color: #f1f1f1;">
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label>Cuenta:</label>
+					</div>
+					<div class="col-span-12 md:col-span-9">
+						<div class="flex-1 flex flex-col gap-2">
+							<span class="font-bold">{{ huella.coperacion }}</span>
+							<div class="flex items-center gap-2">
+								<span>{{ huella.nombre }}</span>
+							</div>
+						</div>
+					</div>
+				</div>
+			</li>
+			<div class="flex-1 flex flex-col gap-2" *ngIf="objHuellas.listaHuellas.length==0">
+				<span class="font-bold">No registra</span>
+			</div>
+		</p-card>
+	</div>
+</div>

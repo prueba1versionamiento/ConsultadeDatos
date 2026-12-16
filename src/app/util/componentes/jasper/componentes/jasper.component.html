@@ -1,0 +1,72 @@
+@if(grid){
+<div *ngIf="mostrarreporte" class="grid grid-cols-12 gap-4">
+    <div class="col-span-6" *ngIf="!estaVacio(etiqueta)">
+        <label class="f-outputtext">{{ etiqueta }}</label>
+    </div>
+
+    <div [ngClass]="estaVacio(etiqueta) ? 'col-span-12' : 'col-span-6'" class="flex gap-2 justify-end">
+        <button pButton type="submit" name="reportepdf" icon="f-pdf" class="f-btn" *ngIf="mostrarpdf" (click)="descargaPdf()">
+        </button>
+
+        <button pButton type="submit" name="reporteexcel" icon="f-excel" class="f-btn" *ngIf="mostrarexcel" (click)="descargaExcel()">
+        </button>
+    </div>
+</div>
+}@else{
+<div [className]="clasealineacion" *ngIf="mostrarreporte" style="display: inline-flex;">
+    <div class="p-0" style="padding-right: 10px;" *ngIf="!estaVacio(etiqueta)">
+        <label class="f-outputtext">{{etiqueta}}</label>
+    </div>
+    <div class="p-0" style="width: 90px;">
+        <button pButton type="submit" name="reportepdf" icon="f-pdf" class="f-btn mr-2" *ngIf="mostrarpdf" (click)="descargaPdf()"> </button>
+        <button pButton type="submit" name="reporteexcel" icon="f-excel" class="f-btn" *ngIf="mostrarexcel" (click)="descargaExcel()"></button>
+    </div>
+</div>
+}
+
+
+
+
+<div class="col-span-12" *ngIf="!mostrarVisorDialogo">
+    <ngx-extended-pdf-viewer [base64Src]="bytesPdf" [zoom]="'100%'" height='100vh' useBrowserLocale="true" [showHandToolButton]="true" [filenameForDownload]="nombreArchivo"
+        [showOpenFileButton]="false" [showBookmarkButton]="false" [textLayer]="true" [printResolution]="300" [delayFirstView]="1000" backgroundColor="#ffffff"></ngx-extended-pdf-viewer>
+</div>
+
+
+<p-dialog appendTo="body" header="Reporte: {{nombreArchivo}}" *ngIf="mostrarDialogoGenerico" [(visible)]="mostrarDialogoGenerico" [modal]="true" [blockScroll]="true" position="center"
+    [style]="{width: '98vw', height: '96vh'}" appendTo="body" styleClass="f-dialog-viewer">
+    <div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12">
+            <ngx-extended-pdf-viewer [base64Src]="bytesPdf" [zoom]="'100%'" height="80vh" useBrowserLocale="true" [showHandToolButton]="true" [filenameForDownload]="nombreArchivo"
+                [showOpenFileButton]="false" [showBookmarkButton]="false" [textLayer]="true" [printResolution]="300" [delayFirstView]="1000" backgroundColor="#ffffff"></ngx-extended-pdf-viewer>
+        </div>
+    </div>
+</p-dialog>
+
+<p-dialog appendTo="body" header="Especie" [(visible)]="mostrarDialogoEspecie" [modal]="true" position="center" [style]="{width: '500px'}">
+    <div class="col-span-12">
+        <app-alert-dialog></app-alert-dialog>
+    </div>
+
+    <form #formDialogoEspecie="ngForm" autocomplete="off">
+        <div class="grid">
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="numespecie" class="f-outputlabel required">No de especie</label>
+                </div>
+                <div class="col-span-12 md:col-span-4">
+                    <input class="!w-full" type="text" pInputText name="numespecie" [(ngModel)]="rqMantenimiento.numespecie" required entero maxlength="15" autofoco />
+                </div>
+            </div>
+            <div class="col-span-12"></div>
+            <div class="col-span-12"></div>
+        </div>
+        <footer>
+            <div class="col-span-12 text-center">
+                <button type="button" name="jasperbtnespecie" pButton icon="pi pi-check-circle" (click)="ejecutaGeneraReporteCoreEspecie()" label="Generar" class="f-btn"
+                    [disabled]="!formDialogoEspecie.valid">
+                </button>
+            </div>
+        </footer>
+    </form>
+</p-dialog>

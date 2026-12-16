@@ -1,0 +1,173 @@
+<div class="f-acciones-cabecera grid grid-cols-1">
+    <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+</div>
+<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 col-span-12 gap-1 mb-1 border border-1">
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+        <div class="col-span-12 md:col-span-6">
+            <label for="lovsorteo" class="f-outputlabel required">Sorteo</label>
+        </div>
+        <div class="col-span-12 md:col-span-6">
+            <p-select class="w-full" appendTo="body" id="lovsorteo" name="lovsorteo" [options]="lcodsorteo" [(ngModel)]="mcampos.csorteo" required [disabled]="!editable" [filter]="true"
+                filterBy="label"></p-select>
+        </div>
+        <div class="col-span-12 md:col-span-6">
+            <label for="csuc" class="f-outputlabel">Agencia</label>
+        </div>
+        <div class="col-span-12 md:col-span-6">
+            <p-select class="w-full" appendTo="body" id="sucursal" name="csuc" [options]="lsucursales" [(ngModel)]="mcampos.csucursal" [filter]="true" filterBy="label"
+                (onChange)="cargarCargosPorAgenciaFijar($event.value)"></p-select>
+        </div>
+        <div class="col-span-12 md:col-span-6">
+            <label for="lovcargo" class="f-outputlabel required">Area (opcional)</label>
+        </div>
+        <div class="col-span-12 md:col-span-6">
+            <p-select class="w-full" appendTo="body" id="lovarea" name="lovarea" [options]="larea" [(ngModel)]="mcampos.carea" [disabled]="!editable"
+                (onChange)="cargarCargosPorAreaFijar($event.value)" [filter]="true" filterBy="label"></p-select>
+        </div>
+        <div class="col-span-12 md:col-span-6">
+            <label for="lovcargo" class="f-outputlabel required">Cargo (opcional)</label>
+        </div>
+        <div class="col-span-12 md:col-span-6">
+            <p-select class="w-full" appendTo="body" id="lovcargo" name="lovcargo" [options]="lcargo" [(ngModel)]="mcampos.ccargo" [disabled]="!editable" (onChange)="consultar()" [filter]="true"
+                filterBy="label"></p-select>
+        </div>
+
+    </div>
+</form>
+<div class="f-contenedor-transaccion">
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="col-span-12">
+            <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Datos para cumplimiento de metas</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="60" class="!text-left">Secuencia</th>
+                        <th width="60" class="!text-left">Agencia</th>
+                        <th class="!text-left">Cargo</th>
+                        <th class="!text-left">Fecha desde</th>
+                        <th class="!text-left">Fecha hasta</th>
+                        <th width="70" class="!text-center">Núm.Ventas</th>
+                        <th width="70" class="!text-center">Activo?</th>
+                        <th width="100" class="!text-left">Acciones</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td width="60" class="!text-left">{{reg.pk.csecuencia}}</td>
+                        <td width="60" class="!text-left">{{reg.mdatos.nsucursal}}</td>
+                        <td class="!text-left">{{reg.mdatos.ncargo}}</td>
+                        <th class="!text-left">{{reg.mdatos.finicio | date: 'yyyy-MM-dd'}}</th>
+                        <th class="!text-left">{{reg.mdatos.ffin | date: 'yyyy-MM-dd'}}</th>
+                        <th width="70" class="!text-left">{{reg.numventas}}</th>
+                        <td width="70">
+                            <div class="flex justify-center">
+                                <p-checkbox size="large" [ngModel]="reg.activo" [binary]="true" [disabled]="true"></p-checkbox>
+                            </div>
+                        </td>
+                        <td width="100">
+                            <div class="f-table-actions">
+                                <acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="summary">
+                    <div class="f-acciones-footer" *ngIf="ins">
+                        <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+                    </div>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>
+
+
+
+<p-dialog appendTo="body" header="Detalle de metas" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" [contentStyle]="{'overflow':'visible'}">
+    <form #formDialogoTrab="ngForm" autocomplete="off">
+        <div class="f-dialogo" style="max-width: 700px">
+            <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="pksecsorteo" class="f-outputlabel required">Código</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-1">
+                        <input class="!w-full" type="text" pInputText id="pksecsorteo" name="pksecsorteo" [(ngModel)]="registro.pk.csecuencia" [disabled]="true" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="csucu" class="f-outputlabel required">Agencia</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-6">
+                        <p-select class="w-full" appendTo="body" id="sucursal" name="csucu" [options]="lsucursales" [(ngModel)]="mcampos.csucursal" [filter]="true" filterBy="label"
+                            (onChange)="cargarCargosPorAgenciaFijar($event.value)"></p-select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="carea" class="f-outputlabel required">Area</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-6">
+                        <p-select class="w-full" appendTo="body" id="carea" name="carea" [options]="larea" [(ngModel)]="registro.carea" (onChange)="cargarCargosPorAreaFijar($event.value)" required
+                            [disabled]="!editable" [filter]="true" filterBy="label"></p-select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="cargo" class="f-outputlabel required">Cargo</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-6">
+                        <p-select class="w-full" appendTo="body" id="cargo" name="cargo" [options]="lcargo" [(ngModel)]="registro.ccargo" required [disabled]="!editable" [filter]="true"
+                            filterBy="label"></p-select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="nventas" class="f-outputlabel">Número ventas</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-3">
+                        <input class="!w-full" type="number" maxlength="2" [min]="maxnumventassorteometa" pInputText id="nventas" name="nventas" [(ngModel)]="registro.numventas" required />
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="estado" class="f-outputlabel">Activo?</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-4">
+                        <p-checkbox size="large" id="estado" name="estado" [(ngModel)]="registro.activo" [binary]="true" [disabled]="!editable"></p-checkbox>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                    <div class="col-span-12 md:col-span-6">
+                        <label for="finicio" class="f-outputlabel required">Fecha desde</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-6">
+                        <p-datepicker appendTo="body" name="finicio" [(ngModel)]="registro.mdatos.finicio" [showIcon]="true" [monthNavigator]="true" [maxDate]="registro.mdatos.ffin"
+                            [yearNavigator]="true" [dateFormat]="formatofecha" [disabled]="!editable" required showButtonBar="true"></p-datepicker>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="ffin" class="f-outputlabel">Fecha hasta</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-6">
+                        <p-datepicker appendTo="body" #calendarstart id="fsalida" name="fsalida" [monthNavigator]="true" [(ngModel)]="registro.mdatos.ffin" [minDate]="registro.mdatos.finicio"
+                            [showIcon]="true" [monthNavigator]="true" [dateFormat]="formatofecha" showButtonBar="true" required> </p-datepicker>
+                    </div>
+
+                </div>
+
+            </div>
+            <footer>
+                <acciones-dialogo [formAcciones]="formDialogoTrab" [componente]="componentehijo"></acciones-dialogo>
+            </footer>
+        </div>
+    </form>
+</p-dialog>

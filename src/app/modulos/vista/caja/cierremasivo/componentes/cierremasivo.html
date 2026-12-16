@@ -1,0 +1,95 @@
+<div class="f-contenedor-transaccion grid grid-cols-12">
+    <div class="grid grid-cols-12 col-span-12 md:col-span-10 md:col-start-2">
+
+        <div class="f-acciones-cabecera col-span-12">
+            <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+        </div>
+        <form #formularioPersona="ngForm" autocomplete="off" class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12">
+                    <div class="title_separator">
+                        <i class="material-icons">adjust</i>
+                        <span>Carga de archivo</span>
+                    </div>
+                </div>
+                <h6 class="col-span-12">Formato Archivo: identificación;coperación (sin encabezado).</h6>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-7 md:col-span-2">
+                    <label class="f-outputlabel required">Causal de cierre</label>
+                </div>
+                <div class="col-span-5 md:col-span-4">
+                    <p-select class="w-full" appendTo="body" id="causal" name="causal" [options]="lcausalcierre" [(ngModel)]="rqMantenimiento.ccausalcierre" required [disabled]="!editable"
+                        [filter]="true" filterBy="label"></p-select>
+                </div>
+            </div>
+        </form>
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div class="col-span-3"></div>
+            <div class="col-span-6">
+                <p-fileUpload [chooseLabel]="nombreArchivoGeneral || 'Escoger archivo'" [chooseIcon]="!estaVacio(nombreArchivoGeneral) ? 'pi pi-check' : 'pi pi-upload'" [auto]="true" name="archivos[]"
+                    (onSelect)="onSelectArchivo($event)" (onClear)="onCancelArchivo($event)" [multiple]="false" accept=".csv,.txt,.xls,.xlsx" [uploadLabel]="" maxFileSize="10000000"
+                    [showUploadButton]="false" [disabled]="!grabar" [showCancelButton]="grabar">
+                </p-fileUpload>
+            </div>
+        </div>
+        <div class="col-span-12 flex justify-center">
+            <div *ngIf="archivoErrores; else elseBlock"><span style="background-color: #d9534f;"> {{migrado}}</span></div>
+            <ng-template #elseBlock><span style="background-color: #5cb85c;"> {{migrado}}</span></ng-template>
+        </div>
+        <br>
+
+        <div class="col-span-12">
+            <p-table [value]="listaRegistrosCerrados" [scrollable]="true" scrollHeight="350px" dataKey="idreg" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[5,10,15,20]"
+                totalRecords="totalRecords" pageLinks="3">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Lista registros cuentas cerrada</div>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="50" class="!text-right">N.-</th>
+                        <th class="!text-left">Nombre</th>
+                        <th width="120" class="!text-right">Identificación</th>
+                        <th width="150" class="!text-right">Cuenta Cerrada</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg let-i="rowIndex">
+                    <tr>
+                        <td width="50" class="!text-right">{{i+1}}</td>
+                        <td class="!text-left">{{reg.nombre}}</td>
+                        <td width="120" class="!text-right">{{reg.mdatos.identificacion}}</td>
+                        <td width="150" class="!text-right">{{reg.pk}}</td>
+                    </tr>
+
+                </ng-template>
+            </p-table>
+        </div>
+
+        <div class="col-span-12">
+            <p-table [value]="listaRegistrosErrores" [scrollable]="true" scrollHeight="350px" dataKey="idreg" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[5,10,15,20]"
+                totalRecords="totalRecords" pageLinks="3">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Lista registros con errores</div>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="50" class="!text-right">N.-</th>
+                        <th width="150" class="!text-left">Nombre</th>
+                        <th width="120" class="!text-right">Identificación</th>
+                        <th width="150" class="!text-right">Cuenta a cerrar</th>
+                        <th class="!text-left">Observación</th>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg let-i="rowIndex">
+                    <tr>
+                        <td width="50" class="!text-right">{{i+1}}</td>
+                        <td width="150" class="!text-left">{{reg.nombre}}</td>
+                        <td width="120" class="!text-right">{{reg.identificacion}}</td>
+                        <td width="150" class="!text-right">{{reg.cuenta}}</td>
+                        <td class="!text-left">{{reg.observacion}}</td>
+                    </tr>
+
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>

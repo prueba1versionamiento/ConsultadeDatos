@@ -1,0 +1,119 @@
+<div class="f-acciones-cabecera grid grid-cols-1">
+	<acciones-cabecera [componente]="componentehijo" etiquetaGrabar="Iniciar solicitud" [mostrarGrabar]="!iniciosolicitud"></acciones-cabecera>
+</div>
+
+<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 mb-2 border border-1" autocomplete="off">
+	<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 mt-3">
+		<div class="col-span-5 md:col-span-1">
+			<p-floatlabel class="md-inputfield md-inputfield-fill">
+				<input class="!w-full" name="fcper" type="text" pInputText [ngModel]="mcampos.cpersona" [readOnly]="true" />
+				<label for="fcper">Persona</label>
+			</p-floatlabel>
+		</div>
+		<div class="col-span-5 md:col-span-2">
+			<p-floatlabel class="md-inputfield md-inputfield-fill">
+				<input class="!w-full" name="fidenti" type="text" pInputText [ngModel]="mcampos.identificacion" [readOnly]="true" />
+				<label for="fidenti">Identificación</label>
+			</p-floatlabel>
+		</div>
+		<div class="col-span-10 md:col-span-5">
+			<p-floatlabel class="md-inputfield md-inputfield-fill">
+				<input class="!w-full" type="text" pInputText name="nper" [(ngModel)]="mcampos.nombre" [readOnly]="true" />
+				<label for="nper">Nombre</label>
+			</p-floatlabel>
+		</div>
+		<div class="col-span-1">
+			<button pButton type="button" id="lovper" name="lovper" (click)="mostrarLovPersona()" icon="pi pi-directions" class="p-button-rounded" autofoco></button>
+		</div>
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-3">
+			<div class="col-span-12 md:col-span-6">
+				<label for="ctiposol" class="f-outputlabel required">Tipo solicitud</label>
+			</div>
+			<div class="col-span-12 md:col-span-6">
+				<p-select class="w-full" appendTo="body" id="ctiposol" name="ctiposol" [options]="ltiposolicitud" [(ngModel)]="mcampos.ctiposolicitud" [filter]="true" filterBy="label"
+					[disabled]="estaVacio(mcampos.cpersona) || tran == 101 || tran == 102" [required]="true" (onChange)="actualizarTipoSolicitud()">
+				</p-select>
+			</div>
+		</div>
+		<app-lov-personas (eventoCliente)="fijarLovPersonaSelec($event)"></app-lov-personas>
+	</div>
+	<div class="col-span-12" *ngIf="esrenovacion">
+		<p-table [value]="lregistros" [scrollable]="true" scrollHeight="350px" dataKey="coperacion">
+			<ng-template pTemplate="caption">
+				<div class="text-lg font-bold">Renovación</div>
+			</ng-template>
+			<ng-template pTemplate="header">
+				<tr>
+					<th width="100" class="!text-left">Operación</th>
+					<th width="50" class="!text-left">Moneda</th>
+					<th class="!text-left">Producto</th>
+					<th class="!text-left">Tipo de producto</th>
+					<th width="100" class="!text-right">Plazo</th>
+					<th width="100" class="!text-right">Capital</th>
+					<th width="100" class="!text-right" *ngIf="tran != 101">Capital con penalizacion</th>
+					<th width="100" class="!text-right" *ngIf="tran != 101">Interés</th>
+					<th width="150" class="!text-right" *ngIf="tran != 101">Impuesto rendimiento financiero</th>
+					<th width="100" class="!text-center">Renovación</th>
+					<th width="100" class="!text-center" *ngIf="tran != 101">Capitaliza Interés</th>
+				</tr>
+			</ng-template>
+			<ng-template pTemplate="body" let-reg>
+				<tr>
+					<td width="100" class="!text-left">{{reg.coperacion}}</td>
+					<td width="50" class="!text-left">{{reg.cmoneda}}</td>
+					<td class="!text-left">{{reg.nproducto}}</td>
+					<td class="!text-left">{{reg.ntipoproducto}}</td>
+					<td width="100" class="!text-right">{{ reg.plazo }}</td>
+					<td width="100" class="!text-right">{{ reg.capital | number:'1.2-2'}}</td>
+					<td width="100" class="!text-right" *ngIf="tran != 101">{{ reg.capitalConPenalizacion | number:'1.2-2'}}</td>
+					<td width="100" class="!text-right" *ngIf="tran != 101">{{ reg.interes | number:'1.2-2'}} </td>
+					<td width="100" class="!text-right" *ngIf="tran != 101">{{ reg.impRendFinanciero | number:'1.2-2'}} </td>
+					<td width="100" class="!text-center">
+						<div class="flex justify-center">
+							<p-checkbox size="large" name="{{reg.coperacion}}-apr" (onChange)="actualizarPorVerificacionPlazo()" [(ngModel)]="reg.renovacion" [binary]="true"></p-checkbox>
+						</div>
+					</td>
+					<td width="100" class="!text-center" *ngIf="tran != 101">
+						<div class="flex justify-center">
+							<p-checkbox size="large" name="{{reg.coperacion}}-cap" (onChange)="actualizarMontoRenovacion()" [(ngModel)]="reg.capitalizainteres" [binary]="true"
+								[disable]="reg.renovacion"></p-checkbox>
+						</div>
+					</td>
+				</tr>
+			</ng-template>
+		</p-table>
+
+	</div>
+</form>
+
+<p-tabView>
+	<p-tabPanel header="Datos generales" [selected]="true">
+		<div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-3">
+				<button pButton type="button" name="simular" id="simular" label="Simular" style="margin-bottom:10px" class="f-btn" icon="pi pi-refresh" (click)="grabarSimulacion()"
+					[disabled]="!datosGeneralesComponent.formularioSolicitud.valid" *ngIf="!iniciosolicitud"> </button>
+			</div>
+			<div class="col-span-6"></div>
+			<div class="col-span-3 flex justify-end" *ngIf="tablaAmortizacionComponent.lregistros.length>0">
+				<app-jasper #tblapagos [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporteTablaPagos" [grid]="true"></app-jasper>
+			</div>
+		</div>
+
+		<app-solicitud (onlimpiarlregistro)="limpiarRenovaciones()"></app-solicitud>
+		<app-debitos></app-debitos>
+		<app-datos-generales [solicitudSimulacion]="this" [solicitud]="solicitudComponent" [debitos]="debitosComponent"></app-datos-generales>
+		<app-tabla-amortizacion [mostraracciones]="false"></app-tabla-amortizacion>
+	</p-tabPanel>
+	<p-tabPanel header="Personas relación">
+		<app-personas-relacion></app-personas-relacion>
+	</p-tabPanel>
+	<p-tabPanel header="Forma pago">
+		<app-forma-pago [personasRelacion]="personasRelacionComponent"></app-forma-pago>
+	</p-tabPanel>
+	<p-tabPanel header="Firmantes">
+		<app-sfirmantes></app-sfirmantes>
+	</p-tabPanel>
+</p-tabView>
+<app-validador-tramite-huella [componentePrincipal]="componentehijo"></app-validador-tramite-huella>
+
+<valida-listas-negras (registroevent)="registrarVerificacionListasNegras($event)" [componente]="componentehijo"></valida-listas-negras>

@@ -1,0 +1,100 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+	<div class="f-datacontent grid grid-cols-12 gap-1">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="350px" dataKey="idreg">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Nivel Usuario</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="200" class="!text-left">Código Usuario</th>
+						<th class="!text-left">Usuario</th>
+						<th width="100" class="!text-left">Código nivel</th>
+						<th class="!text-left">Nivel</th>
+						<th width="100" class="!text-left">Acciones</th>
+					</tr>
+					<tr>
+						<th class="!text-left"><input class="!w-full" type="text" pInputText name="fcestado" [(ngModel)]="mfiltros.cusuario" mayusculas maxlength="3" autofoco
+								(keyup.enter)="ejecutarCons($event)" /></th>
+						<th></th>
+						<th class="!text-left"><input class="!w-full" type="text" pInputText name="fnivel" [(ngModel)]="mfiltros.cnivel" entero maxlength="2" autofoco
+								(keyup.enter)="ejecutarCons($event)" /></th>
+						<th></th>
+						<th></th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td width="200" class="!text-left">{{reg.cusuario}}</td>
+						<td class="!text-left">{{reg.mdatos.nusuario}}</td>
+						<td width="100" class="!text-left">{{reg.cnivel}}</td>
+						<td class="!text-left">{{reg.mdatos.nnivel}}</td>
+						<td width="100">
+							<div class="f-table-actions">
+								<acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary">
+					<div class="f-acciones-footer" *ngIf="ins">
+						<button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+					</div>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>
+
+<p-dialog appendTo="body" header="Nivel Usuario" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center">
+	<form #formDialogoEstatus="ngForm" autocomplete="off">
+		<div class="f-dialogo" style="max-width: 600px; height: 250px;">
+			<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+				<div class="grid grid-cols-12 col-span-12 gap-1 my-2">
+					<div class="col-span-12 md:col-span-3">
+						<label for="pk" class="f-outputlabel required">Código</label>
+					</div>
+					<div class="col-span-12 md:col-span-3">
+						<input class="!w-full" type="text" pInputText id="pk" name="pk" [(ngModel)]="registro.pk" autofoco entero maxlength="5" [disabled]="true" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 my-2">
+					<div class="col-span-12 md:col-span-3">
+						<label for="cnivel" class="f-outputlabel required">Codigo nivel</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<p-select class="w-full" appendTo="body" class="w-full" appendTo="self" name="cnivel" [options]="lnivel" [(ngModel)]="registro.cnivel" [disabled]="!editable" required
+							[scrollHeight]="'140px'" [filter]="true"></p-select>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 my-2">
+					<div class="col-span-12 md:col-span-3">
+						<label for="fcusuario" class="f-outputlabel required">Usuario</label>
+					</div>
+					<div class="col-span-2 md:col-span-2">
+						<input class="!w-full" id="fcusuario" name="fcusuario" type="text" pInputText [(ngModel)]="registro.cusuario" [readOnly]="true" required />
+					</div>
+					<div class="col-span-9 md:col-span-6">
+						<input class="!w-full" type="text" pInputText name="fnpersona" [(ngModel)]="registro.mdatos.nusuario" [readOnly]="true" />
+					</div>
+					<div class="col-span-1 md:col-span-1">
+						<button pButton type="button" id="lovusuario" name="lovusuario" (click)="mostrarLovUsuarios()" icon="pi pi-directions" class="p-button-rounded">
+						</button>
+					</div>
+					<app-lov-usuarios (eventoCliente)="fijarLovUsuariosSelec($event)"></app-lov-usuarios>
+				</div>
+
+			</div>
+			<footer>
+				<acciones-dialogo [formAcciones]="formDialogoEstatus" [componente]="componentehijo"></acciones-dialogo>
+			</footer>
+		</div>
+	</form>
+</p-dialog>

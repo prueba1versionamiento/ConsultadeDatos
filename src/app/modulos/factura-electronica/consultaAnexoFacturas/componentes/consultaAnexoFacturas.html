@@ -1,0 +1,61 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera col-span-12">
+        <acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+    </div>
+
+    <form #formFiltros="ngForm" class="f-filtros grid p-fluid border border-1">
+        <div class="grid grid-cols-12 gap-1 mb-1">
+            <div class="col-span-1 "></div>
+            <div class="col-span-10 md:col-span-10">
+                <div class="col-span-12 md:col-span-8">
+                    <div class="grid grid-cols-12 gap-1 mb-1">
+                        <div class="title_separator f-margin-0">
+                            <i class="material-icons">info</i>
+                            <span>Rango de fecha</span>
+                        </div>
+                        <hr />
+                    </div>
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6 my-1.5 mb-1">
+                        <div class="col-span-12 md:col-span-4 ">
+                            <span for="fdesde" class="f-outputlabel required">Días seleccionables:</span>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <label for="fdesde" class="f-outputlabel required">{{diasMaximos}} días</label>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                        <div class="col-span-12 md:col-span-4 ">
+                            <label for="fdesde" class="f-outputlabel required">Fecha desde:</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <p-datepicker appendTo="body" name="fdesde" [(ngModel)]="mfiltros.finicio" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+                                [yearRange]="anioactual-100+':'+anioactual" [dateFormat]="formatofecha" [minDate]="fechaMinimaCalculada" [maxDate]="mfiltros.ffin" showButtonBar="true"
+                                (onShow)="onClickFechaInicio()" required></p-datepicker>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="fnombre" class="f-outputlabel required">Fecha hasta:</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <p-datepicker appendTo="body" name="ffin" [(ngModel)]="mfiltros.ffin" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+                                [yearRange]="anioactual-100+':'+anioactual" [dateFormat]="formatofecha" [minDate]="mfiltros.finicio" showButtonBar="true" [maxDate]="fechaMaximaCalculada"
+                                (onShow)="onClickFechaFin()" required> </p-datepicker>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+
+    <div class="f-datacontent grid p-fluid justify-center">
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-2">
+            <label class="f-outputlabel">Descargar reporte</label>
+        </div>
+        <div class="col-span-2">
+            <app-jasper [componente]="componentehijo" [formulario]="formFiltros" [mostrarexcel]="true" clasealineacion="f-center"></app-jasper>
+        </div>
+    </div>
+</div>

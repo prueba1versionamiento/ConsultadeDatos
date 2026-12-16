@@ -1,0 +1,127 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+    </div>
+
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 col-span-12 gap-1 border border-1">
+        <div class="col-span-12 md:col-span-4">
+            <p-floatlabel class="md-inputfield md-inputfield-fill"><p-select class="w-full" appendTo="body" name="fcmodulo" [options]="lmodulos" [(ngModel)]="mfiltros.cmodulo" autofocus
+                    (onChange)="cambiarModulo($event)" required [filter]="true" filterBy="label"></p-select>
+                <label>Reportes del módulo</label></p-floatlabel>
+        </div>
+    </form>
+
+    <div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12" style="max-height: 65vh;">
+            <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Definición reportes</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="300" class="!text-left">Código reporte jasper</th>
+                        <th class="!text-left">Nombre</th>
+                        <th class="!text-left">Sub reportes</th>
+                        <th width="90" class="!text-center">Es subreporte</th>
+                        <th width="100" class="!text-left">Acciones</th>
+                    </tr>
+                    <tr>
+                        <th class="!text-left"><input class="!w-full" type="text" pInputText name="fcrep" [(ngModel)]="mfiltros.pk" maxlength="40" (keyup.enter)="ejecutarCons($event)" /></th>
+                        <th class="!text-left"><input class="!w-full" type="text" pInputText name="fnombre" [(ngModel)]="mfiltros.nombre" mayusculas maxlength="100"
+                                (keyup.enter)="ejecutarCons($event)" /></th>
+                        <th class="!text-left"><input class="!w-full" type="text" pInputText name="fnombre" [(ngModel)]="mfiltros.subreportes" maxlength="200" (keyup.enter)="ejecutarCons($event)" />
+                        </th>
+                        <th></th>
+                        <th></th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td width="300" class="!text-left">{{reg.pk}}</td>
+                        <td class="!text-left">{{reg.nombre}}</td>
+                        <td class="!text-left">{{reg.subreportes}}</td>
+                        <td width="90">
+                            <div class="flex justify-center">
+                                <p-checkbox size="large" [ngModel]="reg.essubreporte" [binary]="true" [disabled]="true"></p-checkbox>
+                            </div>
+                        </td>
+                        <td width="100">
+                            <div class="f-table-actions">
+                                <acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="summary">
+                    <div class="f-acciones-footer" *ngIf="ins">
+                        <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+                    </div>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>
+
+<p-dialog appendTo="body" header="Jasper del reporte" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center">
+    <form #formDialogoReporte="ngForm" autocomplete="off">
+        <div class="f-dialogo" style="max-width: 700px">
+            <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="pkcrep" class="f-outputlabel required">Código reporte jasper</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-6">
+                        <input class="!w-full" type="text" pInputText name="pkcrep" [(ngModel)]="registro.pk" autofoco required maxlength="55" [disabled]="!editable || !registro.esnuevo" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="nombre" class="f-outputlabel required">Nombre</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-9">
+                        <input class="!w-full" type="text" pInputText name="nombre" [(ngModel)]="registro.nombre" required mayusculas maxlength="120" [disabled]="!editable" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="subrep" class="f-outputlabel">Sub reportes</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-9">
+                        <textarea pTextarea variant="filled" class="!w-full" name="subrep" [(ngModel)]="registro.subreportes" maxlength="1500" rows="4"
+                            placeholder="jasper de subreportes separados por como y un espacio en blanco"></textarea>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="essubrep" class="f-outputlabel">Es subreporte</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-9">
+                        <p-checkbox size="large" name="essubrep" [(ngModel)]="registro.essubreporte" [binary]="true"></p-checkbox>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <div class="title_separator">
+                            <i class="material-icons">adjust</i>
+                            <span>Archivo jasper</span>
+                        </div>
+                        <hr />
+                    </div>
+                    <div class="col-span-12 md:col-span-9">
+                        <p-fileUpload [chooseLabel]="nombreArchivoGeneral || 'Escoger archivo'" [chooseIcon]="!estaVacio(nombreArchivoGeneral) ? 'pi pi-check' : 'pi pi-upload'" [auto]="true"
+                            #fileupload name="archivojasper[]" (onSelect)="onSelectArchivoJasper($event)" multiple="multiple" accept=".jasper, .jrxml" [uploadLabel]="" maxFileSize="10000000">
+                        </p-fileUpload>
+                    </div>
+                </div>
+            </div>
+            <footer>
+                <acciones-dialogo [formAcciones]="formDialogoReporte" [componente]="componentehijo"></acciones-dialogo>
+            </footer>
+        </div>
+    </form>
+</p-dialog>

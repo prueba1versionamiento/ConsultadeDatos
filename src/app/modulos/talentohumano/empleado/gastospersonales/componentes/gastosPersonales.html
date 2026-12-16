@@ -1,0 +1,231 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+    </div>
+
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1" *ngIf="tran == 250">
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div class="col-span-12 md:col-span-2">
+                <label for="fpkcpersona" class="f-outputlabel required">Persona</label>
+            </div>
+            <div class="col-span-2 md:col-span-1">
+                <input class="!w-full" name="fpkcpersona" type="text" pInputText [(ngModel)]="mcampos.cpersona" required [readOnly]="true" />
+            </div>
+            <div class="col-span-9 md:col-span-4">
+                <input class="!w-full" type="text" pInputText name="fnpersona" [(ngModel)]="mcampos.npersona" [readOnly]="true" />
+            </div>
+            <div class="col-span-1 md:col-span-3">
+                <button pButton type="button" name="lovpersonas" (click)="mostrarLovPersonas()" icon="pi pi-directions" class="p-button-rounded" autofoco>
+                </button>
+            </div>
+            <app-lov-personas (eventoCliente)="fijarLovPersonasSelec($event)"></app-lov-personas>
+        </div>
+    </form>
+
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="col-span-12">
+            <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Gastos Personales</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th class="!text-left" width="100">Año</th>
+                        <th class="!text-left" width="100">Mes</th>
+                        <th class="!text-left">Nombre</th>
+                        <th class="!text-center" width="100">Acciones</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td class="!text-left" width="100">{{reg.pk.anio}}</td>
+                        <td class="!text-left" width="100">{{reg.mdatos.nmes}}</td>
+                        <td class="!text-left">{{reg.mdatos.npersona}}</td>
+                        <td class="!text-center" width="100">
+                            <div class="f-table-actions" *ngIf="reg.esnuevo; else showAcciones">
+                                <acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+                            </div>
+                            <ng-template #showAcciones>
+                                <div class="f-table-actions" *ngIf="mesactual == reg.pk.cmes && reg.mdatos.ctiponomina === null; else showVer">
+                                    <acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+                                </div>
+                                <ng-template #showVer>
+                                    <div class="f-table-actions">
+                                        <button type="button" class="w-full" pButton (click)="selectRegistro(reg)" icon="pi pi-search" class="p-button-rounded" title="Ver"></button>
+                                    </div>
+                                </ng-template>
+                            </ng-template>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="summary">
+                    <div class="f-acciones-footer" *ngIf="ins && creargastopersonal">
+                        <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+                    </div>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>
+
+<p-dialog appendTo="body" header="Gastos Personales" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" [contentStyle]="{'overflow':'visible'}" styleClass="w-[80%] md:w-[45%]">
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <app-alert-dialog></app-alert-dialog>
+    </div>
+    <form #formDialogo="ngForm" autocomplete="off">
+        <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="fcanio" class="f-outputlabel required">Año</label>
+                </div>
+                <div class="col-span-12 md:col-span-3">
+                    <input class="!w-full" type="text" pInputText name="fcanio" entero autofocus [(ngModel)]="registro.pk.anio" maxlength="4" required [disabled]="!editable" />
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="ingresosconesteempleador" class="f-outputlabel required">Ingresos con el Empleador</label>
+                </div>
+                <div class="col-span-12 md:col-span-3">
+                    <p-inputgroup>
+                        <p-inputgroup-addon>$</p-inputgroup-addon>
+                        <input class="!w-full" type="text" pInputText name="ingresosconesteempleador" numero [(ngModel)]="registro.ingresosconesteempleador" required maxlength="22"
+                            [disabled]="!editable" />
+                    </p-inputgroup>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="ingresosexternos" class="f-outputlabel">Ingresos Externos</label>
+                </div>
+                <div class="col-span-12 md:col-span-3">
+                    <p-inputgroup>
+                        <p-inputgroup-addon>$</p-inputgroup-addon>
+                        <input class="!w-full" type="text" pInputText name="ingresosexternos" maxlength="22" numero [(ngModel)]="registro.ingresosexternos" required [disabled]="!editable" />
+                    </p-inputgroup>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="gastosvivienda" class="f-outputlabel">Gastos de Vivienda</label>
+                </div>
+                <div class="col-span-12 md:col-span-3">
+                    <p-inputgroup>
+                        <p-inputgroup-addon>$</p-inputgroup-addon>
+                        <input class="!w-full" type="text" pInputText name="gastosvivienda" maxlength="22" numero [(ngModel)]="registro.vivienda" [disabled]="!editable" />
+                    </p-inputgroup>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="gastoseduartcul" class="f-outputlabel">Gastos de Educación, Arte y Cultura</label>
+                </div>
+                <div class="col-span-12 md:col-span-3">
+                    <p-inputgroup>
+                        <p-inputgroup-addon>$</p-inputgroup-addon>
+                        <input class="!w-full" type="text" pInputText name="gastoseduartcul" maxlength="22" numero [(ngModel)]="registro.educacionartecultura" [disabled]="!editable" />
+                    </p-inputgroup>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="gastossalud" class="f-outputlabel">Gastos de Salud</label>
+                </div>
+                <div class="col-span-12 md:col-span-3">
+                    <p-inputgroup>
+                        <p-inputgroup-addon>$</p-inputgroup-addon>
+                        <input class="!w-full" type="text" pInputText name="gastossalud" maxlength="22" numero [(ngModel)]="registro.salud" [disabled]="!editable" />
+                    </p-inputgroup>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="gastosvestimenta" class="f-outputlabel">Gastos Vestimenta</label>
+                </div>
+                <div class="col-span-12 md:col-span-3">
+                    <p-inputgroup>
+                        <p-inputgroup-addon>$</p-inputgroup-addon>
+                        <input class="!w-full" type="text" pInputText name="gastosvestimenta" maxlength="22" numero [(ngModel)]="registro.vestimenta" [disabled]="!editable" />
+                    </p-inputgroup>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="gastosalimentacion" class="f-outputlabel">Gastos Alimentación</label>
+                </div>
+                <div class="col-span-12 md:col-span-3">
+                    <p-inputgroup>
+                        <p-inputgroup-addon>$</p-inputgroup-addon>
+                        <input class="!w-full" type="text" pInputText name="gastosalimentacion" maxlength="22" numero [(ngModel)]="registro.alimentacion" [disabled]="!editable" />
+                    </p-inputgroup>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="gastosturismo" class="f-outputlabel">Gastos Turismo</label>
+                </div>
+                <div class="col-span-12 md:col-span-3">
+                    <p-inputgroup>
+                        <p-inputgroup-addon>$</p-inputgroup-addon>
+                        <input class="!w-full" type="text" pInputText name="gastosturismo" maxlength="22" numero [(ngModel)]="registro.turismo" [disabled]="!editable" />
+                    </p-inputgroup>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="esenfermedadcatastrofica" class="f-outputlabel flex">Enfermedad Catastrófica
+                        <i class="material-icons f-tooltip" pTooltip="Trabajador o sus cargas familiares con enfermedad catastrófica.">info</i>
+                    </label>
+                </div>
+                <div class="col-span-12 md:col-span-6">
+                    <p-select class="w-full" appendTo="body" name="esenfermedadcatastrofica" [options]="lenfermedadcatastrofica" [(ngModel)]="registro.esenfermedadcatastrofica" required>
+                    </p-select>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="ccargafamiliar" class="f-outputlabel flex">Cargas Familiares
+                        <i class="material-icons f-tooltip" pTooltip="Número de cargas familiares para rebaja de gastos personales.">info</i>
+                    </label>
+                </div>
+                <div class="col-span-12 md:col-span-6">
+                    <p-select class="w-full" appendTo="body" name="ccargafamiliar" [options]="lcargasfamiliares" [(ngModel)]="registro.ccargafamiliar" required [filter]="true" filterBy="label">
+                    </p-select>
+                </div>
+            </div>
+        </div>
+        <footer *ngIf="registro.esnuevo; else showBtn">
+            <acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo"></acciones-dialogo>
+        </footer>
+        <ng-template #showBtn>
+            <footer *ngIf="mesactual == registro.pk.cmes && registro.mdatos.ctiponomina === null; else showBtnCerrar">
+                <acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo"></acciones-dialogo>
+            </footer>
+            <ng-template #showBtnCerrar>
+                <footer>
+                    <p-fieldset legend="Acciones">
+                        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                            <div>
+                                <ng-content> </ng-content>
+                            </div>
+                            <div>
+                                <button type="button" name="acc_cerr" pButton icon="pi pi-times-circle" (click)="cancelar()" [label]="'Cerrar'" class="f-btn p-button-warn">
+                                </button>
+                            </div>
+                        </div>
+                    </p-fieldset>
+                </footer>
+            </ng-template>
+        </ng-template>
+    </form>
+</p-dialog>

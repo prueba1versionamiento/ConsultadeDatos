@@ -1,0 +1,221 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12" style="max-height: 500px;">
+            <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+                <ng-template pTemplate="caption">
+                    @if (tipoPasivo !='PAS') {
+                    <div class="text-lg font-bold">Detalle de otras cuentas por pagar</div>
+                    }@else{
+                    <div class="text-lg font-bold">Detalle de pasivos</div>
+                    }
+
+                    <ng-container *ngIf="tran != 1021">
+                        <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                    </ng-container>
+                </ng-template>
+                <ng-template pTemplate="header">
+
+                    <tr>
+                        <th class="!text-left">N.</th>
+                        <ng-container *ngIf="tipoPasivo == 'PAS' ; else otrosEncabezadoPasivo">
+                            <th class="!text-left">Institución financiera</th>
+                            <th class="!text-left">Tipo de crédito</th>
+                            <th class="!text-left">Monto original</th>
+                            <th class="!text-left">Valor cuota</th>
+                        </ng-container>
+
+                        <ng-template #otrosEncabezadoPasivo>
+                            <!-- <th class="!text-left">Descripcion</th> -->
+                            <th class="!text-left">Cédula/RUC/Número de pasaporte deudor</th>
+                            <th class="!text-left">Nombre y apellido/Razón social</th>
+                            <th class="!text-left">Garantía</th>
+                            <th class="!text-left">Fecha de transacción</th>
+                            <th class="!text-left">Valor/Monto de crédito</th>
+                        </ng-template>
+
+                        <th class="text-text">Saldo</th>
+                        <th width="100" class="!text-left">Acciones</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg let-index="rowIndex">
+                    <tr>
+                        <td class="!text-left">{{index +1}}</td>
+
+                        <ng-container *ngIf="tipoPasivo == 'PAS' ; else otrosDatosPasivo">
+                            <td class="!text-left">{{reg.institucion}}</td>
+                            <td class="!text-left">{{reg.mdatos.mtipopasivocdetalle}}</td>
+                            <td class="!text-left">{{reg.montooriginal | number:'1.2-2'}}</td>
+                            <td class="!text-left">{{reg.valorcuota | number:'1.2-2'}}</td>
+                        </ng-container>
+
+                        <ng-template #otrosDatosPasivo>
+                            <!-- <td class="!text-left">{{reg.otros}}</td> -->
+                            <td class="!text-left">{{reg.ruc}}</td>
+                            <td class="!text-left">{{reg.razonsocial}}</td>
+                            <td class="!text-left">{{reg.garantia}}</td>
+                            <td class="!text-center">{{integerToFormatoFechaISO(reg.ftransaccion)}}</td>
+                            <td class="!text-right">{{reg.montocredito | number:'1.2-2'}}</td>
+                        </ng-template>
+
+                        <td class="!text-right" width="150">{{reg.saldo | number:'1.2-2'}}</td>
+                        <td width="100">
+                            <div class="f-table-actions">
+                                <acciones-reg [componente]="componentehijo" [reg]="reg" [mostrarVisualizar]="true"></acciones-reg>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="footer">
+                    <tr>
+                        <td></td>
+                        <ng-container *ngIf="tipoPasivo == 'PAS'; else otrosFooterPasivo">
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </ng-container>
+                        <ng-template #otrosFooterPasivo>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </ng-template>
+                        <td style=" text-align: right">Total:</td>
+                        <td>
+                            <p-inputgroup>
+                                <p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+                                <input class="!w-full" type="text" pInputText [(ngModel)]="totalpasivos" numero [readOnly]="true" />
+                            </p-inputgroup>
+                        </td>
+                        <td width="100"></td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="summary">
+                    <div class="f-acciones-footer" *ngIf="ins">
+                        <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+                    </div>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>
+
+
+
+<p-dialog appendTo="body" [header]="tipoPasivo == 'PAS' ? 'Pasivos' : 'Cuentas por pagar'" [(visible)]="mostrarDialogoGenerico" [modal]="true" [style]="{width: '750px'}"
+    [contentStyle]="{'overflow':'visible'}">
+    <form #formDialogoPasPersonal="ngForm" autocomplete="off">
+        <div class="f-dialogo">
+            <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+
+                <ng-container *ngIf="tipoPasivo == 'PAS' ; else otrosIngresoPasivo">
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-3">
+                            <label for="insfinanciera" class="f-outputlabel required">Institución financiera</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <textarea variant="filled" class="!w-full" pTextarea name="insfinanciera" [(ngModel)]="registro.institucion" rows="2" maxlength="150" mayusculas required
+                                [disabled]="!editable"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-12 col-span-12 gap-1">
+                        <div class="col-span-12 md:col-span-3">
+                            <label for="tipopasivocdetalle" class="f-outputlabel required">Tipo de crédito</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <p-select class="w-full" appendTo="body" name="tipopasivocdetalle" [options]="ltipoPasivos" [(ngModel)]="registro.tipopasivocdetalle" required [disabled]="!editable"
+                                (onChange)="actualizarRegistro($event,registro)">
+                            </p-select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mt-2">
+                        <div class="col-span-12 md:col-span-3">
+                            <label for="moriginal" class="f-outputlabel required">Monto original</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <input class="!w-full" type="text" pInputText name="moriginal" [(ngModel)]="registro.montooriginal" maxlength="12" numero required [disabled]="!editable" />
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mt-2">
+                        <div class="col-span-12 md:col-span-3">
+                            <label for="vcuota" class="f-outputlabel required">Valor cuota</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <input class="!w-full" type="text" pInputText name="vcuota" [(ngModel)]="registro.valorcuota" maxlength="12" numero required [disabled]="!editable" />
+                        </div>
+                    </div>
+                </ng-container>
+
+                <ng-template #otrosIngresoPasivo>
+
+                    <div class="grid grid-cols-12 col-span-12 gap-1">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="ruc" class="f-outputlabel required">Cédula/RUC/Número de pasaporte deudor</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <input class="!w-full" type="text" pInputText name="ruc" [(ngModel)]="registro.ruc" maxlength="20" mayusculas required [disabled]="!editable" />
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-12 col-span-12 gap-1">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="razonsoc" class="f-outputlabel required">Nombre y apellido/Razón social</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <textarea variant="filled" class="!w-full" pTextarea name="razonsoc" [(ngModel)]="registro.razonsocial" rows="2" maxlength="150" mayusculas required
+                                [disabled]="!editable"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-12 col-span-12 gap-1">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="garantia" class="f-outputlabel required">Garantía</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <textarea variant="filled" class="!w-full" pTextarea name="garantia" [(ngModel)]="registro.garantia" rows="2" mayusculas maxlength="150" required
+                                [disabled]="!editable"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-12 col-span-12 gap-1">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="ftran" class="f-outputlabel required"> Fecha de transacción</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <p-datepicker name="ftran" [(ngModel)]="registro.mdatos.ftransaccion" [showIcon]="true" [yearRange]="(anioactual-20)+':'+anioactual" [maxDate]="fechaactual"
+                                [disabled]="!editable" [dateFormat]="formatofecha" showButtonBar="true" appendTo="body" required></p-datepicker>
+                        </div>
+                    </div>
+
+
+                    <div class="grid grid-cols-12 col-span-12 gap-1">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="mcred" class="f-outputlabel required"> Valor/Monto de crédito</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <input class="!w-full" type="text" pInputText name="mcred" [(ngModel)]="registro.montocredito" maxlength="12" numero required [disabled]="!editable" />
+                        </div>
+                    </div>
+                </ng-template>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mt-2">
+
+
+                    <div class="col-span-12" [ngClass]="tipoPasivo == 'PAS' ? 'md:col-span-3' : 'md:col-span-4'">
+                        <label for="saldo" class="f-outputlabel required">Saldo</label>
+                    </div>
+
+
+                    <div class="col-span-12 md:col-span-8">
+                        <input class="!w-full" type="text" pInputText name="saldo" [(ngModel)]="registro.saldo" maxlength="12" numero required [disabled]="!editable" />
+                    </div>
+                </div>
+            </div>
+            <footer>
+                <acciones-dialogo [formAcciones]="formDialogoPasPersonal" [componente]="componentehijo"></acciones-dialogo>
+            </footer>
+        </div>
+    </form>
+</p-dialog>

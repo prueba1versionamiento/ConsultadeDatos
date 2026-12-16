@@ -1,0 +1,47 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 border border-1">
+		<div class="col-span-3"></div>
+		<div class="col-span-6">
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="fctipoarchivo" class="f-outputlabel required">Archivo</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<p-select class="w-full" appendTo="body" name="fctipoarchivo" [options]="ltipoarchivo" [(ngModel)]="rqMantenimiento.ctipoarchivo" required [disabled]="true" [filter]="true"
+						filterBy="label"></p-select>
+				</div>
+			</div>
+		</div>
+	</form>
+
+
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-2">
+		<div class="grid grid-cols-12 col-span-12 gap-1">
+			<div class="col-span-3"></div>
+			<div class="col-span-6">
+				<p-fileUpload [chooseLabel]="nombreArchivoGeneral || 'Escoger archivo'" [chooseIcon]="!estaVacio(nombreArchivoGeneral) ? 'pi pi-check' : 'pi pi-upload'" [auto]="true" name="archivos[]"
+					(onSelect)="onSelectArchivo($event)" (onClear)="onCancelArchivo($event)" [multiple]="false" accept=".csv,.txt,.xls,.xlsx" [uploadLabel]="" maxFileSize="10000000"
+					[showUploadButton]="false" [disabled]="!grabar" [showCancelButton]="grabar">
+				</p-fileUpload>
+			</div>
+		</div>
+
+		<div class="col-span-12" *ngIf="grabar">
+			<p-tabView>
+				<p-tabPanel header="Registro(s) sin Error(es)" [selected]="true">
+					<app-sinError [cmoduloarchivo]="rqMantenimiento.cmoduloarchivo" [ctipoarchivo]="rqMantenimiento.ctipoarchivo">
+					</app-sinError>
+				</p-tabPanel>
+				<p-tabPanel header="Registro(s) con Error(es)">
+					<app-conError [cmoduloarchivo]="rqMantenimiento.cmoduloarchivo" [ctipoarchivo]="rqMantenimiento.ctipoarchivo">
+					</app-conError>
+				</p-tabPanel>
+			</p-tabView>
+		</div>
+	</div>
+</div>

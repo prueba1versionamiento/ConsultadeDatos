@@ -1,0 +1,93 @@
+<div class="f-acciones-cabecera grid grid-cols-1">
+	<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+</div>
+
+<form #formFiltros="ngForm" class="grid grid-cols-12 border border-1 mmy-4" style="width: 100%">
+	<div class="grid grid-cols-12 col-span-12 gap-1">
+		<div class="col-span-12 gap-1 mb-1 md:col-span-2 py-4 p-3">
+			<p-floatlabel class="md-inputfield md-inputfield-fill">
+				<input class="!w-full" name="fpkcpersona" type="text" pInputText [(ngModel)]="mcampos.cpersona" required disabled [readOnly]="true" />
+				<label>Código</label>
+			</p-floatlabel>
+		</div>
+		<div class="col-span-10 gap-1 md:col-span-4 py-4 p-3">
+			<p-floatlabel class="md-inputfield md-inputfield-fill">
+				<input class="!w-full" type="text" pInputText name="fnpersona" [(ngModel)]="mcampos.npersona" required disabled [readOnly]="true" />
+				<label>Nombre de Persona</label>
+			</p-floatlabel>
+		</div>
+		<div class="col-span-2 gap-1 md:col-span-3 py-4 p-3">
+			<button pButton type="button" name="lovpersonas" (click)="mostrarLovPersonas()" icon="pi pi-directions" class="p-button-rounded">
+			</button>
+		</div>
+	</div>
+	<app-lov-personas (eventoCliente)="fijarLovPersonasSelec($event)"></app-lov-personas>
+</form>
+
+<div class="col-span-12">
+	<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+		<ng-template pTemplate="caption">
+			<div class="text-lg font-bold">ANULAR SOLICITUDES VISTAS/DPFs</div>
+			<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+		</ng-template>
+		<ng-template pTemplate="header">
+			<tr>
+				<th width="100" class="!text-center">Fecha ingreso</th>
+				<th width="140" class="!text-center">Solicitud</th>
+				<th width="140" class="!text-center">Módulo</th>
+				<th width="70" class="!text-center">Usuario Ingreso</th>
+				<th width="70" class="!text-center">Acciones</th>
+			</tr>
+
+		</ng-template>
+		<ng-template pTemplate="body" let-reg>
+			<tr>
+				<td width="140" class="!text-center">{{integerToDate(reg.fingreso) | date:"yyyy-MM-dd"}}</td>
+				<td width="140" class="!text-center">{{reg.csolicitud}}</td>
+				<td width="140" class="!text-center">{{reg.nombre}}</td>
+				<td width="70" class="!text-center">{{reg.cusuarioingreso}}</td>
+				<td width="70" class="!text-center">
+					<div class="f-table-actions">
+						<acciones-reg [componente]="componentehijo" [reg]="reg" [mostrarEliminar]="false" [mostrarVisualizar]="false"></acciones-reg>
+					</div>
+				</td>
+			</tr>
+		</ng-template>
+	</p-table>
+</div>
+
+<p-dialog appendTo="body" header="Detalle de la solicitud" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" [style]="{width: '40vw'}">
+	<form #formDialogoComentario="ngForm" autocomplete="off">
+		<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-4">
+					<label for="csolicitud" class="f-outputlabel">Número solicitud:</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<label for="csolicitud" class="f-outputtext">{{registro.csolicitud}}</label>
+				</div>
+			</div>
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-4">
+					<label for="modulo" class="f-outputlabel">Módulo:</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<label for="modulo" class="f-outputtext">{{registro.nombre}}</label>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-4">
+					<label for="comentario" class="f-outputlabel">Comentario</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<textarea for="comentario" variant="filled" class="!w-full" pTextarea name="comentario" [(ngModel)]="registro.comentario" required rows="3" mayusculas maxlength="200"></textarea>
+				</div>
+			</div>
+		</div>
+		<footer>
+			<acciones-dialogo [formAcciones]="formDialogoComentario" [componente]="componentehijo"></acciones-dialogo>
+		</footer>
+	</form>
+</p-dialog>

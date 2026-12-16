@@ -1,0 +1,80 @@
+<div class="pages-body login-page flex flex-col">
+    <div class="mx-auto mb-auto" style="max-width: 800px; margin-top: 5em !important;">
+        <div class="flex flex-col">
+            <div style="height:20px; margin-bottom: 100px;">
+                <app-alert></app-alert>
+            </div>
+        </div>
+
+        <div class="pages-panel card flex flex-col" style="box-shadow: 0 0 10px 0 #fff;">
+            <div class="pages-detail mb-6 px-6">
+                <div class="login-info login-top">
+                </div>
+            </div>
+
+            <div class="input-panel">
+                <form #formlogin="ngForm" autocomplete="off" class="grid">
+                    <div class="grid grid-cols-12 gap-1 mb-1 md:col-span-7 text-left">
+                        <div class="col-span-4 md:col-span-12">
+                            <div class="title_separator">SEGURO</div>
+                            <div class="title_separator">
+                                <i class="pi pi-lock mr-2" style="font-size: 35pt; color: green;"></i>
+                                <span class="login-tips">Manejo de políticas de seguridad, token se seguridad, validación de tiempo se sesión, auditoría, logs</span>
+                            </div>
+                        </div>
+
+                        <div class="col-span-4 md:col-span-12">
+                            <div class="title_separator">ROBUSTO</div>
+                            <div class="title_separator">
+                                <i class="pi pi-th-large mr-2" style="font-size: 35pt; color: darkred;"></i>
+                                <span class="login-tips">Mantiene una alta capacidad de desempeño y rendimiento para los distintos canales de comunicación</span>
+                            </div>
+                        </div>
+
+                        <div class="col-span-4 md:col-span-12">
+                            <div class="title_separator">INTEROPERABLE</div>
+                            <div class="title_separator">
+                                <i class="pi pi-cloud mr-2" style="font-size: 35pt;"></i>
+                                <span class="login-tips">Alta capacidad para integrarse con otros sistemas como: alfresco, jasper reports, bpm</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-5">
+                        <div class="col-span-7 md:col-span-12 p-4">
+                            <img src="./assets/zima/images/logo_login.png" style="width: initial;">
+                        </div>
+                        <div class="col-span-7 md:col-span-12 p-5">
+                            <span class="p-inputgroup">
+                                <span class="p-float-label">
+                                    <input class="!w-full" type="text" pInputText name="cu" [(ngModel)]="appService.modelo.u" autocomplete="off" autofoco required mayusculas maxlength="20"
+                                        style="padding: 10px 10px 10px 10px !important; background: #f7f7f7 !important; border: none; font-weight: bold;" class="border-noround">
+                                    <label style="margin-left: 5px;">Usuario..</label>
+                                </span>
+                                <span class="p-inputgroup-addon" style="background: #ebebeb; border-radius: 0px 8px 8px 0px;"><i class="pi pi-user"></i></span>
+                            </span>
+
+                        </div>
+                        <div class="col-span-7 md:col-span-12 p-5">
+                            <span class="p-inputgroup">
+                                <span class="p-float-label">
+                                    <input class="!w-full" type="text" pInputText name="pp" (input)="refactpassword()" [(ngModel)]="contraseniaAux" autocomplete="off" required maxlength="20"
+                                        (keyup.enter)="ejecutalogin()" style="padding: 10px 10px 10px 10px !important; background: #f7f7f7 !important; border: none; font-weight: bold;"
+                                        class="border-noround" />
+                                    <label style="margin-left: 5px;">Clave</label>
+                                </span>
+                                <span class="p-inputgroup-addon" style="background: #ebebeb; border-radius: 0px 8px 8px 0px;"><i class="pi pi-lock"></i></span>
+                            </span>
+                        </div>
+                        <div class="col-span-7 md:col-span-12 p-5">
+                            <button type="button" class="w-full" pButton label="Ingresar" icon="pi pi-user" [disabled]="!formlogin.valid" (click)="ejecutalogin()"></button>
+                        </div>
+                    </div>
+
+                    <div class="col-span-12 mx-auto" style="width: initial;">
+                        <img src="./assets/zima/images/logo_flip_footer.png">
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

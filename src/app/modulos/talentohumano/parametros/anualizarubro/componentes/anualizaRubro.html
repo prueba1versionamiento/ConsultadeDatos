@@ -1,0 +1,112 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-8">
+			<div class="col-span-1">
+				<p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" id="fcpersona" name="fcpersona" type="text" pInputText [ngModel]="mcampos.cpersona" [readOnly]="true"
+						required />
+					<label>Persona</label></p-floatlabel>
+			</div>
+			<div class="col-span-12 md:col-span-2">
+				<p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" name="fidenti" type="text" pInputText [ngModel]="mcampos.identificacion" [readOnly]="true" />
+					<label>Identificación</label></p-floatlabel>
+			</div>
+			<div class="col-span-12 md:col-span-5">
+				<p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText id="npersona" name="npersona" [(ngModel)]="mcampos.npersona" [disabled]="true" />
+					<label>Nombre</label></p-floatlabel>
+			</div>
+
+			<div class="col-span-12 md:col-span-1">
+				<button pButton type="button" id="lovpersona" name="lovpersona" (click)="mostrarLovPersona()" icon="pi pi-directions" class="p-button-rounded f-float-right"></button>
+			</div>
+			<app-lov-personas (eventoCliente)="fijarLovPersonaSelec($event)"></app-lov-personas>
+		</div>
+	</form>
+
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Anualiza Rubro</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th class="!text-left" width="100">Código</th>
+						<th class="!text-left">Nombre</th>
+						<th class="!text-center" width="60">Anualizar</th>
+						<th class="!text-center" width="100">Acciones</th>
+					</tr>
+					<tr class="f-filtros-tbl">
+						<th class="!text-left" width="100">
+							<p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="fcmodulo" placeholder="Filtro" [(ngModel)]="mfiltros.pk_csaldo"
+									mayusculas maxlength="10" autofoco (keyup.enter)="consultar()" /></p-floatlabel>
+						</th>
+						<th class="!text-left"></th>
+						<th width="60"></th>
+						<th width="100"></th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td class="!text-left" width="100">{{reg.pk.csaldo}}</td>
+						<td class="!text-left">{{reg.mdatos.nsaldo}}</td>
+						<td width="60">
+							<div class="flex justify-center">
+								<p-checkbox size="large" [ngModel]="reg.anualizar" [binary]="true" [disabled]="true"></p-checkbox>
+							</div>
+						</td>
+						<td class="!text-center" width="100">
+							<div class="f-table-actions">
+								<acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary">
+					<div class="f-acciones-footer" *ngIf="!estaVacio(mcampos.cpersona)">
+						<button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+					</div>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>
+
+
+
+<p-dialog appendTo="body" header="Anualizar Rubro" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" styleClass="w-[90%] md:w-[40%]" [contentStyle]="{'overflow':'visible'}">
+	<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+		<app-alert-dialog></app-alert-dialog>
+	</div>
+	<form #formDialogo="ngForm" autocomplete="off">
+		<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-4">
+					<label for="pkcompuestodevengo" class="f-outputlabel required">Devengo:</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<p-select class="w-full" appendTo="body" name="pkcompuestodevengo" [options]="lmonsaldo" [(ngModel)]="registro.pk.csaldo" required [filter]="true" filterBy="label"
+						[disabled]="!editable || !registro.esnuevo">
+					</p-select>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-4">
+					<label for="anualizar" class="f-outputlabel">Anualiza ?:</label>
+				</div>
+				<div class="col-span-12 md:col-span-3">
+					<p-checkbox size="large" name="anualizar" [(ngModel)]="registro.anualizar" [binary]="true" [disabled]="!editable"></p-checkbox>
+				</div>
+			</div>
+		</div>
+		<footer>
+			<acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo"></acciones-dialogo>
+		</footer>
+	</form>
+</p-dialog>

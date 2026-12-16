@@ -1,0 +1,104 @@
+<div class="grid grid-cols-12 gap-1 mb-1">
+	<div class="col-span-12 text-right">
+		<button type="button" class="w-auto" pButton icon="pi pi-search" (click)="consultar()" class="f-btn" label="Consultar"></button>
+	</div>
+</div>
+<div class="f-contenedor-transaccion">
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<p-table [value]="tareasPorUsuario" [scrollable]="true" scrollHeight="40vh">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">TAREAS ASIGNADAS</div>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="50" class="!text-left">#Tram</th>
+						<th width="120" class="!text-left">Módulo</th>
+						<th width="200" class="!text-left">Proceso</th>
+						<th width="200" class="!text-left">Tipo</th>
+						<th width="200" class="!text-left">Tarea</th>
+						<th width="100" class="!text-left">Identificación</th>
+						<th width="200" class="!text-left">Comentario</th>
+						<th width="80" class="!text-left">Estado</th>
+						<th width="80" class="!text-left">Fecha de vencimiento</th>
+						<th width="140">Acciones</th>
+						<th width="65"></th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td width="50" class="!text-left">{{reg.idflujo}}</td>
+						<td width="120" class="!text-left">{{reg.nmod}}</td>
+						<td width="200" class="!text-left">{{reg.nproceso}}</td>
+						<td width="200" class="!text-left">{{reg.ntp}}</td>
+						<td width="200" class="!text-left">{{reg.n_tarea +' (' + reg.idtarea + ')'}}</td>
+						<td width="100" class="!text-left">{{reg.identificacion}}</td>
+						<td width="200" class="!text-left">{{reg.comentario}}</td>
+						<td width="80" class="!text-left">{{reg.estatus}}</td>
+						<td width="80">
+							<span *ngIf="reg.vencida" style="color: red;">{{reg.fmaximaejecucion| date: 'yyyy-MM-dd'}}</span>
+							<span *ngIf="!reg.vencida">{{reg.fmaximaejecucion| date: 'yyyy-MM-dd'}}</span>
+						</td>
+						<td width="75" style="padding: 0px !important;">
+							<div class="f-table-actions">
+								<button type="button" class="w-full" pButton *ngIf="!estaVacio(reg.transaccion) && reg.estatus=='Reservada'" (click)="iniciarTarea(reg)" icon="fa fa-send" class="f-btn"
+									label="Iniciar"></button>
+							</div>
+						</td>
+						<td width="65" style="padding: 0px !important;">
+							<div class="f-table-actions">
+								<button type="button" class="w-full" pButton *ngIf="!estaVacio(reg.transaccion) && reg.estatus!='Reservada'" (click)="cargaPaginaBpm(reg)" icon="fa fa-external-link"
+									class="f-btn" label="Abrir"></button>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+			</p-table>
+		</div>
+
+		<div class="col-span-12">
+			<p-table [value]="tareasPorGrupo" [scrollable]="true" scrollHeight="40vh">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">TAREAS POR GRUPOS</div>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="140" class="!text-left">Grupo</th>
+						<th width="50" class="!text-left">#Tram</th>
+						<th width="120" class="!text-left">Módulo</th>
+						<th width="200" class="!text-left">Tipo</th>
+						<th width="200" class="!text-left">Proceso</th>
+						<th width="200" class="!text-left">Tarea</th>
+						<th width="100" class="!text-left">Identificación</th>
+						<th width="250" class="!text-left">Comentario</th>
+						<th width="80" class="!text-left">Estado</th>
+						<th width="80" class="!text-left">Fecha de vencimiento</th>
+						<th width="75">Acciones</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td width="140" class="!text-left">{{reg.ngrupo}}</td>
+						<td width="50" class="!text-left">{{reg.idflujo}}</td>
+						<td width="120" class="!text-left">{{reg.nmod}}</td>
+						<td width="200" class="!text-left">{{reg.ntp}}</td>
+						<td width="200" class="!text-left">{{reg.nproceso}}</td>
+						<td width="200" class="!text-left">{{reg.n_tarea +' (' + reg.idtarea + ')'}}</td>
+						<td width="100" class="!text-left">{{reg.identificacion}}</td>
+						<td width="250" class="!text-left">{{reg.comentario}}</td>
+						<td width="80" class="!text-left">{{reg.estatus}}</td>
+						<td width="80">
+							<span *ngIf="reg.vencida" style="color: red;">{{reg.fmaximaejecucion| date: 'yyyy-MM-dd'}}</span>
+							<span *ngIf="!reg.vencida">{{reg.fmaximaejecucion| date: 'yyyy-MM-dd'}}</span>
+						</td>
+						<td width="75" style="padding: 0px !important;">
+							<div class="f-table-actions">
+								<button type="button" class="w-full" pButton *ngIf="reg.estatus=='Disponible'" (click)="tomarTarea(reg)" icon="fa fa-send" class="f-btn" label="Tomar"></button>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>

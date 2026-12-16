@@ -1,0 +1,152 @@
+<div class="f-contenedor-transaccion">
+	<form #formularioSolicitud="ngForm" autocomplete="off">
+		<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+			<acciones-editar [formAcciones]="formularioSolicitud" [componentes]="[componentehijo, condicionGiro.componentehijo]" class="col-span-12 my-4"></acciones-editar>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-6">
+					<div class="col-span-12 md:col-span-4">
+						<label for="ncuenta" class="f-outputlabel required">Nombre cuenta:</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<input class="!w-full" type="text" pInputText id="ncuenta" name="ncuenta" [(ngModel)]="registro.nombre" [disabled]="!editable" />
+					</div>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 items-center">
+				<div class="grid grid-cols-12 col-span-12 md:col-span-6 gap-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="fcproducto" class="f-outputlabel required">Producto:</label>
+					</div>
+					<div class="col-span-12 md:col-span-1">
+						<input class="!w-full" type="text" pInputText id="fcproducto" name="fcproducto" [(ngModel)]="registro.cproducto" [disabled]="true" />
+					</div>
+					<div class="col-span-12 md:col-span-7">
+						<p-select class="w-full" appendTo="body" id="fcproducto" name="fcproducto" [options]="lproducto" [(ngModel)]="registro.cproducto" (onChange)="filtrarTipoProducto($event.value)"
+							required [disabled]="!editable" [filter]="true" filterBy="label"></p-select>
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-12 md:col-span-6 gap-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="fctipoproducto" class="f-outputlabel required">Tipo Producto:</label>
+					</div>
+					<div class="col-span-12 md:col-span-1">
+						<input class="!w-full" type="text" pInputText id="fctipoproducto" name="fctipoproducto" [(ngModel)]="registro.ctipoproducto" [disabled]="true" />
+					</div>
+					<div class="col-span-12 md:col-span-7">
+						<p-select class="w-full" appendTo="body" id="fctipoproducto" name="fctipoproducto" [options]="ltipoproducto" [(ngModel)]="registro.ctipoproducto"
+							(onChange)="cambiarTipoProducto($event.value)" required [disabled]="!editable" [filter]="true" filterBy="label"></p-select>
+					</div>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="grid grid-cols-12 col-span-12 gap-1 md:col-span-6">
+					<div class="col-span-12 md:col-span-4">
+						<label for="depinicial" class="f-outputlabel required">Depósito inicial:</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<p-inputgroup>
+							<p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+							<input class="!w-full" type="text" pInputText id="depinicial" name="depinicial" [(ngModel)]="registro.montodepositoinicial" numero [disabled]="true" />
+						</p-inputgroup>
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-6 gap-1 md:col-span-3">
+					<div class="col-span-12 md:col-span-8">
+						<label for="retestcta" class="f-outputlabel required">Retener estado cuenta?:</label>
+					</div>
+					<div class="col-span-12 md:col-span-4">
+						<p-checkbox size="large" id="retestcta" name="retestcta" [(ngModel)]="registro.retieneestadocuenta" [binary]="true" [disabled]="!editable"
+							(onChange)="manejaRetieneEstadoCuenta($event)">
+						</p-checkbox>
+					</div>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+					<div class="col-span-12 md:col-span-4">
+						<label for="sucret" class="f-outputlabel required">Sucursal retención:</label>
+					</div>
+					<div class="col-span-12 md:col-span-1">
+						<input class="!w-full" type="text" pInputText id="csuc" name="csuc" [(ngModel)]="registro.csucursalretencion" entero [disabled]="true" />
+					</div>
+					<div class="col-span-12 md:col-span-7">
+						<p-select class="w-full" appendTo="body" id="sucret" name="sucret" [options]="lsucursales" [(ngModel)]="registro.csucursalretencion" (onChange)="cambiarSucursal($event)"
+							[disabled]="!editable || !registro.retieneestadocuenta" [filter]="true" filterBy="label"></p-select>
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-12 md:col-span-6 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="ageret" class="f-outputlabel required">Agencia retención:</label>
+					</div>
+					<div class="col-span-12 md:col-span-1">
+						<input class="!w-full" type="text" pInputText id="cage" name="cage" [(ngModel)]="registro.cagenciaretencion" entero [disabled]="true" />
+					</div>
+					<div class="col-span-12 md:col-span-7">
+						<p-select class="w-full" appendTo="body" id="ageret" name="ageret" [options]="lagencias" [(ngModel)]="registro.cagenciaretencion"
+							[disabled]="!editable || !registro.retieneestadocuenta" required [filter]="true" filterBy="label"></p-select>
+					</div>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="grid grid-cols-12 col-span-6 gap-1 md:col-span-3">
+					<div class="col-span-12 md:col-span-8">
+						<label for="manejalibreta" class="f-outputlabel required">Maneja libreta?:</label>
+					</div>
+					<div class="col-span-12 md:col-span-4">
+						<p-checkbox size="large" name="manejalibreta" [(ngModel)]="registro.manejalibreta" [binary]="true" [disabled]="!editable"></p-checkbox>
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-6 gap-1 md:col-span-3">
+					<div class="col-span-12 md:col-span-8">
+						<label for="manejahuella" class="f-outputlabel required">Maneja huella digital?:</label>
+					</div>
+					<div class="col-span-12 md:col-span-4">
+						<p-checkbox size="large" name="manejahuella" [(ngModel)]="registro.manejahuella" [binary]="true" [disabled]="!editable"></p-checkbox>
+					</div>
+				</div>
+			</div>
+
+
+			<div class="col-span-12">
+				<div class="title_separator">
+					<i class="material-icons">adjust</i>
+					<span>Condiciones de Firma</span>
+				</div>
+				<hr />
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="grid grid-cols-12 col-span-12 gap-1 md:col-span-6">
+					<div class="col-span-12 md:col-span-4">
+						<label for="fcproducto" class="f-outputlabel required">Normales:</label>
+					</div>
+					<div class="col-span-12 md:col-span-1">
+						<input class="!w-full" type="text" pInputText id="tipofirma" name="tipofirma" [(ngModel)]="condicionGiro.registro.ctipoinstruccion" [disabled]="true" />
+					</div>
+					<div class="col-span-12 md:col-span-7">
+						<p-select class="w-full" appendTo="body" id="tipofirma" name="tipofirma" [options]="ltipocondiciongiro" [(ngModel)]="condicionGiro.registro.ctipoinstruccion" required
+							[disabled]="!editable" [filter]="true" filterBy="label"></p-select>
+					</div>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-2">
+					<label for="condgiro" class="f-outputlabel">Especiales:</label>
+				</div>
+				<div class="col-span-12 md:col-span-10">
+					<textarea pTextarea variant="filled" class="!w-full" id="condgiro" name="condgiro" [(ngModel)]="condicionGiro.registro.comentario" mayusculas maxlength="200" rows="2"
+						[disabled]="!editable"></textarea>
+				</div>
+			</div>
+
+
+		</div>
+	</form>
+
+</div>

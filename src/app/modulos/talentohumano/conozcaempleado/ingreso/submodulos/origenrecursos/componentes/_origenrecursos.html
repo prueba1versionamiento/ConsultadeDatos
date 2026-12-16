@@ -1,0 +1,209 @@
+<div class="f-contenedor-transaccion">
+    <form #formularioGastos="ngForm" autocomplete="off">
+        <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+            <div class="col-span-12">
+                <ng-container *ngIf="tran != 1021">
+                    <acciones-editar [formAcciones]="formularioGastos" [componentes]="[componentehijo,gastos.componentehijo,ingresos.componentehijo]" class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    </acciones-editar>
+                </ng-container>
+            </div>
+
+            <div class="col-span-12">
+                <div class="title_separator_bg">
+                    <i class="material-icons">label_outline</i>
+                    <span>Ingresos</span>
+                </div>
+                <hr />
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-4">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="sueldoactual" class="f-outputlabel required">Sueldo actual</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <input class="!w-full" type="text" pInputText name="sueldoactual" [(ngModel)]="ingresos.registro.sueldoactual" maxlength="12" numero required [disabled]="!editable" />
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-4">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="ingresoconyuge" class="f-outputlabel required">Ingreso conyuge</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <input class="!w-full" type="text" pInputText name="ingresoconyuge" [(ngModel)]="ingresos.registro.ingresoconyuge" maxlength="12" numero [disabled]="!editable" />
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-8">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="ingresoadicional" class="f-outputlabel required">Ingreso adicional de la fuente distinta al sueldo</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <input class="!w-full" type="text" pInputText name="ingresoadicional" [(ngModel)]="ingresos.registro.ingresoadicional" maxlength="12" numero [disabled]="!editable" />
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-8">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="actividadadicional" class="f-outputlabel required">Especifique la actividad</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <input class="!w-full" type="text" pInputText name="actividadadicional" [(ngModel)]="ingresos.registro.actividadadicional" maxlength="50" mayusculas [disabled]="!editable" />
+                </div>
+            </div>
+
+
+
+            <div class="col-span-12">
+                <div class="title_separator_bg">
+                    <i class="material-icons">label_outline</i>
+                    <span>Salidas de dinero mensuales-gasto</span>
+                </div>
+                <hr />
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-4">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="vestimenta" class="f-outputlabel required">Vestimenta</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <input class="!w-full" type="text" pInputText name="vestimenta" [(ngModel)]="gastos.registro.vestimenta" maxlength="12" numero required [disabled]="!editable"
+                        (ngModelChange)="obtenertotalGastos()" />
+                </div>
+            </div>
+
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-4">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="alimentacion" class="f-outputlabel required">Alimentación</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <input class="!w-full" type="text" pInputText name="alimentacion" [(ngModel)]="gastos.registro.alimentacion" maxlength="12" numero required [disabled]="!editable" autofoco
+                        (ngModelChange)="obtenertotalGastos()" />
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-4">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="serviciosbasicos" class="f-outputlabel required">Servicios básicos</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <input class="!w-full" type="text" pInputText name="serviciosbasicos" [(ngModel)]="gastos.registro.serviciosbasicos" maxlength="12" numero required [disabled]="!editable"
+                        (ngModelChange)="obtenertotalGastos()" />
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-4">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="salud" class="f-outputlabel required">Salud</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <input class="!w-full" type="text" pInputText name="salud" [(ngModel)]="gastos.registro.salud" maxlength="12" numero required [disabled]="!editable"
+                        (ngModelChange)="obtenertotalGastos()" />
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-4">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="transporte" class="f-outputlabel required">Transporte</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <input class="!w-full" type="text" pInputText name="transporte" [(ngModel)]="gastos.registro.transporte" maxlength="12" numero required [disabled]="!editable"
+                        (ngModelChange)="obtenertotalGastos()" />
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-4">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="cuotacredito" class="f-outputlabel required">Cuota del crédito</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <input class="!w-full" type="text" pInputText name="cuotacredito" [(ngModel)]="gastos.registro.cuotacredito" maxlength="12" numero required [disabled]="!editable"
+                        (ngModelChange)="obtenertotalGastos()" />
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-4">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="educacion" class="f-outputlabel required">Educación</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <input class="!w-full" type="text" pInputText name="educacion" [(ngModel)]="gastos.registro.educacion" maxlength="12" numero required [disabled]="!editable"
+                        (ngModelChange)="obtenertotalGastos()" />
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-4">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="arriendo" class="f-outputlabel required">Arriendo</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <input class="!w-full" type="text" pInputText name="arriendo" [(ngModel)]="gastos.registro.arriendo" maxlength="12" numero required [disabled]="!editable"
+                        (ngModelChange)="obtenertotalGastos()" />
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-4">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="tarjetacredito" class="f-outputlabel required">Tarjeta de crédito</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <input class="!w-full" type="text" pInputText name="tarjetacredito" [(ngModel)]="gastos.registro.tarjetacredito" maxlength="12" numero required [disabled]="!editable"
+                        (ngModelChange)="obtenertotalGastos()" />
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="pensionesalimenticias" class="f-outputlabel required">Pago de pensiones alimenticias</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <input class="!w-full" type="text" pInputText name="pensionesalimenticias" [(ngModel)]="gastos.registro.pensionesalimenticias" maxlength="12" numero [disabled]="!editable"
+                        (ngModelChange)="obtenertotalGastos()" />
+                </div>
+            </div>
+
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="entretenimiento" class="f-outputlabel required">Entretenimientos</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <input class="!w-full" type="text" pInputText name="entretenimiento" [(ngModel)]="gastos.registro.entretenimiento" maxlength="12" numero required [disabled]="!editable"
+                        (ngModelChange)="obtenertotalGastos()" />
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="sueldoempleados" class="f-outputlabel required">Pago de sueldo a empleados</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <input class="!w-full" type="text" pInputText name="sueldoempleados" [(ngModel)]="gastos.registro.sueldoempleados" maxlength="12" numero [disabled]="!editable"
+                        (ngModelChange)="obtenertotalGastos()" />
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="otros" class="f-outputlabel required">Otros</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <input class="!w-full" type="text" pInputText name="otros" [(ngModel)]="gastos.registro.otros" maxlength="12" numero required [disabled]="!editable"
+                        (ngModelChange)="obtenertotalGastos()" />
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="totalgastos" class="f-outputlabel required">Total de gastos mensuales </label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <input class="!w-full" type="text" pInputText name="totalgastos" [(ngModel)]="gastos.registro.totalgastos" maxlength="12" numero required [disabled]="true"
+                        (ngModelChange)="obtenertotalGastos()" />
+                </div>
+            </div>
+
+        </div>
+    </form>
+</div>

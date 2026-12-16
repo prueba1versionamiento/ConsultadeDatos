@@ -1,0 +1,64 @@
+<div class="f-acciones-cabecera grid grid-cols-1">
+  <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+</div>
+
+<!--<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 col-span-12 gap-1 mb-1 border border-1">
+  <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+    <div class="col-span-12 md:col-span-2">
+      <label for="fpkidentificacion" class="f-outputlabel required">Identificacion</label>
+    </div>
+    <div class="col-span-2 md:col-span-3">
+      <input class="!w-full" name="fpkcidentificacion" type="text" pInputText [(ngModel)]="mcampos.identificacion" required (keyup.enter)="buscarPromotor()" />
+    </div>
+    <div class="col-span-1 md:col-span-3">
+      <button pButton type="button" name="lovpersonas" (click)="mostrarLovPersonas()" icon="pi pi-directions" class="p-button-rounded" autofoco>
+      </button>
+    </div>
+  </div>
+  <app-lov-personas (eventoCliente)="fijarLovPersonasSelec($event)"></app-lov-personas>
+</form>-->
+
+
+<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 mb-1 border border-1">
+  <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 items-center" *ngIf="this.tran===1050">
+    <div class="col-span-12 md:col-span-2">
+      <label for="fpkcpersona" class="f-outputlabel required">Persona</label>
+    </div>
+    <div class="col-span-2 md:col-span-1">
+      <input class="!w-full" name="fpkcpersona" type="text" pInputText [(ngModel)]="mcampos.cpersona" required [readOnly]="true" />
+    </div>
+    <div class="col-span-9 md:col-span-4">
+      <input class="!w-full" type="text" pInputText name="fnpersona" [(ngModel)]="mcampos.npersona" [readOnly]="true" />
+    </div>
+    <div class="col-span-1 md:col-span-3">
+      <button pButton type="button" name="lovpersonas" (click)="mostrarLovPersonas()" icon="pi pi-directions" class="p-button-rounded" autofoco>
+      </button>
+    </div>
+  </div>
+  <app-lov-personas (eventoCliente)="fijarLovPersonasSelec($event)"></app-lov-personas>
+
+  <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="this.tran === 1051">
+    <div class="col-span-12 md:col-span-2">
+      <label for="fpkcpersona" class="f-outputlabel required">Persona</label>
+    </div>
+    <div class="col-span-2 md:col-span-1">
+      <input class="!w-full" name="fpkcpersona" type="text" pInputText [(ngModel)]="mcampos.cpromotor" required [readOnly]="true" />
+    </div>
+    <div class="col-span-9 md:col-span-4">
+      <input class="!w-full" type="text" pInputText name="fnpersona" [(ngModel)]="mcampos.npersona" [readOnly]="true" />
+    </div>
+    <div class="col-span-1 md:col-span-3">
+      <button pButton type="button" name="lovpersonas" (click)="mostrarLovPromotor()" icon="pi pi-directions" class="p-button-rounded" autofoco>
+      </button>
+    </div>
+  </div>
+  <app-lov-promotor (eventoCliente)="fijarLovPromotorSelec($event)"></app-lov-promotor>
+
+</form>
+
+<p-tabView>
+  <p-tabPanel header="Información general promotor" [selected]="true">
+    <app-promotor></app-promotor>
+    <app-informacion-general-promotor [promotor]="promotorComponent"></app-informacion-general-promotor>
+  </p-tabPanel>
+</p-tabView>

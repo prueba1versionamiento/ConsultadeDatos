@@ -1,0 +1,607 @@
+<div class="f-contenedor-transaccion">
+    <form #formularioUsuario="ngForm" autocomplete="off">
+        <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+            <acciones-editar [formAcciones]="formularioUsuario" [componentes]="[componentehijo, personaJuridica.componentehijo]" class="col-span-12 mb-1 mt-1"></acciones-editar>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-2">
+                    <label for="tipoticket" class="f-outputlabel ">Seleccione el tipo de ticket</label>
+                </div>
+                <div class="col-span-12 md:col-span-4">
+                    <p-select class="w-full" appendTo="body" name="tipoticket" [options]="ltipoticket" [(ngModel)]="esReclamoQueja" [disabled]="!editable" required
+                        (ngModelChange)="limpiarTipoTicket()"></p-select>
+                </div>
+            </div>
+
+            <ng-container *ngIf="esClienteSocio; else lugarAfectacionAmbiental">
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12">
+                        <div class="title_separator">
+                            <i class="material-icons">adjust</i>
+                            <span>Información de la persona que {{esReclamoQueja == 'R' ? 'reclama' : 'se queja'}}</span>
+                        </div>
+                        <hr class="col-span-12 md:col-span-6" />
+                    </div>
+
+                    <ng-container *ngIf="esReclamoQueja != 'QA'; else quejasambientales">
+                        <ng-container *ngTemplateOutlet="identificacion"></ng-container>
+                        <ng-container *ngTemplateOutlet="nombres"></ng-container>
+                        <ng-container *ngTemplateOutlet="apellidos"></ng-container>
+                        <ng-container *ngTemplateOutlet="email"></ng-container>
+                        <ng-container *ngTemplateOutlet="celular"></ng-container>
+                        <ng-container *ngTemplateOutlet="lovpais"></ng-container>
+                        <ng-container *ngTemplateOutlet="lovprovincia"></ng-container>
+                        <ng-container *ngTemplateOutlet="lovcanton"></ng-container>
+                        <ng-container *ngTemplateOutlet="lovparroquia"></ng-container>
+                        <ng-container *ngTemplateOutlet="lovciudad"></ng-container>
+                    </ng-container>
+
+                    <ng-template #quejasambientales>
+
+                        <p-tabView (onChange)="handleChange($event)">
+                            <!-- Persona Natural -->
+                            <p-tabPanel header="Persona Natural" [selected]="true" leftIcon="fa fa-user">
+                                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="!personalegalanonimo">
+                                    <!-- Campo nombres -->
+                                    <ng-container *ngTemplateOutlet="identificacion"></ng-container>
+                                    <ng-container *ngTemplateOutlet="nombres"></ng-container>
+                                    <ng-container *ngTemplateOutlet="apellidos"></ng-container>
+                                    <ng-container *ngTemplateOutlet="email"></ng-container>
+                                    <ng-container *ngTemplateOutlet="celular"></ng-container>
+                                    <ng-container *ngTemplateOutlet="lovpais"></ng-container>
+                                    <ng-container *ngTemplateOutlet="lovprovincia"></ng-container>
+                                    <ng-container *ngTemplateOutlet="lovcanton"></ng-container>
+                                    <ng-container *ngTemplateOutlet="lovparroquia"></ng-container>
+                                    <ng-container *ngTemplateOutlet="lovciudad"></ng-container>
+                                </div>
+                            </p-tabPanel>
+
+                            <p-tabPanel header="Persona Jurídica" leftIcon="fa fa-building">
+                                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="personalegalanonimo">
+
+                                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                                        <div class="col-span-12 md:col-span-3">
+                                            <label for="cruc" class="f-outputlabel">RUC</label>
+                                        </div>
+                                        <div class="col-span-12 md:col-span-4">
+                                            <input class="!w-full" type="text" pInputText name="cruc" [(ngModel)]="personaJuridica.registro.cruc" maxlength="13" entero [disabled]="!editable"
+                                                required />
+                                        </div>
+                                    </div>
+
+                                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                                        <div class="col-span-12 md:col-span-3">
+                                            <label for="razonsocial" class="f-outputlabel">Razón Social</label>
+                                        </div>
+                                        <div class="col-span-12 md:col-span-8">
+                                            <input class="!w-full" type="text" pInputText name="razonsocial" [(ngModel)]="personaJuridica.registro.razonsocial" maxlength="250" mayusculas
+                                                [disabled]="!editable" required />
+                                        </div>
+                                    </div>
+
+                                    <div class="col-span-12">
+                                        <div class="title_separator">
+                                            <i class="material-icons">adjust</i>
+                                            <span>Datos del Representante Legal</span>
+                                        </div>
+                                        <hr class="col-span-12 md:col-span-6" />
+                                    </div>
+
+                                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                                        <div class="col-span-12 md:col-span-3">
+                                            <label for="apellidopaterno" class="f-outputlabel">Apellido Paterno</label>
+                                        </div>
+                                        <div class="col-span-12 md:col-span-8">
+                                            <input class="!w-full" type="text" pInputText name="apellidopaterno" [(ngModel)]="personaJuridica.registro.apellidopaterno" maxlength="250" mayusculas
+                                                [disabled]="!editable" required />
+                                        </div>
+                                    </div>
+
+                                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                                        <div class="col-span-12 md:col-span-3">
+                                            <label for="apellidomaterno" class="f-outputlabel">Apellido Materno</label>
+                                        </div>
+                                        <div class="col-span-12 md:col-span-8">
+                                            <input class="!w-full" type="text" pInputText name="apellidomaterno" [(ngModel)]="personaJuridica.registro.apellidomaterno" maxlength="250" mayusculas
+                                                [disabled]="!editable" required />
+                                        </div>
+                                    </div>
+
+                                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                                        <div class="col-span-12 md:col-span-3">
+                                            <label for="nombresjuridico" class="f-outputlabel">Nombres</label>
+                                        </div>
+                                        <div class="col-span-12 md:col-span-8">
+                                            <input class="!w-full" type="text" pInputText name="nombresjuridico" [(ngModel)]="personaJuridica.registro.nombres" maxlength="30" mayusculas
+                                                [disabled]="!editable" required />
+                                        </div>
+                                    </div>
+
+
+                                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                                        <div class="col-span-12 md:col-span-3">
+                                            <label for="telefono" class="f-outputlabel">Teléfono De La Empresa</label>
+                                        </div>
+                                        <div class="col-span-12 md:col-span-8">
+                                            <input class="!w-full" type="text" pInputText name="telefono" [(ngModel)]="personaJuridica.registro.telefono" maxlength="9" entero [disabled]="!editable"
+                                                required />
+                                        </div>
+                                    </div>
+
+                                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                                        <div class="col-span-12 md:col-span-3">
+                                            <label for="celularjuridico" class="f-outputlabel">Celular</label>
+                                        </div>
+                                        <div class="col-span-12 md:col-span-8">
+                                            <input class="!w-full" type="text" pInputText name="celularjuridico" [(ngModel)]="personaJuridica.registro.celular" maxlength="10" entero required
+                                                [disabled]="!editable" />
+                                        </div>
+                                    </div>
+
+
+                                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                                        <div class="col-span-12 md:col-span-3">
+                                            <label for="otrotelefono" class="f-outputlabel">Otro teléfono</label>
+                                        </div>
+                                        <div class="col-span-12 md:col-span-8">
+                                            <input class="!w-full" type="text" pInputText name="otrotelefono" [(ngModel)]="personaJuridica.registro.otrotelefono" maxlength="9" entero
+                                                [disabled]="!editable" />
+                                        </div>
+                                    </div>
+
+                                    <ng-container *ngTemplateOutlet="email"></ng-container>
+
+                                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                                        <div class="col-span-12 md:col-span-3">
+                                            <label for="cpaisdirjuridico" class="f-outputlabel required">País</label>
+                                        </div>
+                                        <div class="col-span-12 md:col-span-1">
+                                            <input class="!w-full" id="cpaisdirjuridico" name="cpaisdirjuridico" type="text" pInputText [(ngModel)]="personaJuridica.registro.cpais" required
+                                                [readOnly]="true" />
+                                        </div>
+                                        <div class="col-span-12 md:col-span-5">
+                                            <input class="!w-full" type="text" pInputText id="npaisdirjuridico" name="npaisdirjuridico" [(ngModel)]="personaJuridica.registro.mdatos.npais"
+                                                [disabled]="true" />
+                                        </div>
+                                        <div class="col-span-12 md:col-span-3">
+                                            <button pButton type="button" id="lovpaisesdirjuridico" name="lovpaisesdirjuridico" (click)="personaJuridica.mostrarLovPaises()" icon="pi pi-directions"
+                                                class="p-button-rounded" [disabled]="!editable"></button>
+                                        </div>
+                                    </div>
+
+
+                                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                                        <div class="col-span-12 md:col-span-3">
+                                            <label for="cprovinciadirjuridico" class="f-outputlabel required">Provincia</label>
+                                        </div>
+                                        <div class="col-span-12 md:col-span-1">
+                                            <input class="!w-full" id="cprovinciadirjuridico" name="cprovinciadirjuridico" type="text" pInputText [(ngModel)]="personaJuridica.registro.cpprovincia"
+                                                required [readOnly]="true" />
+                                        </div>
+                                        <div class="col-span-12 md:col-span-5">
+                                            <input class="!w-full" type="text" pInputText id="nprovinciadirjuridico" name="nprovinciadirjuridico"
+                                                [(ngModel)]="personaJuridica.registro.mdatos.nprovincia" [disabled]="true" />
+                                        </div>
+                                        <div class="col-span-12 md:col-span-3">
+                                            <button pButton type="button" id="lovprovinciasdirjuridico" name="lovprovinciasdirjuridico" (click)="personaJuridica.mostrarLovProvincias()"
+                                                icon="pi pi-directions" class="p-button-rounded" [disabled]="!editable"></button>
+                                        </div>
+                                        <app-lov-provincias (eventoCliente)="fijarLovProvinciasSelec($event)"></app-lov-provincias>
+                                    </div>
+
+
+                                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                                        <div class="col-span-12 md:col-span-3">
+                                            <label for="ccantondirjuridico" class="f-outputlabel required">Cantón</label>
+                                        </div>
+                                        <div class="col-span-12 md:col-span-1">
+                                            <input class="!w-full" id="ccantondirjuridico" name="ccantondirjuridico" type="text" pInputText [(ngModel)]="personaJuridica.registro.ccanton" required
+                                                [readOnly]="true" />
+                                        </div>
+                                        <div class="col-span-12 md:col-span-5">
+                                            <input class="!w-full" type="text" pInputText id="ncantondirjuridico" name="ncantondirjuridico" [(ngModel)]="personaJuridica.registro.mdatos.ncanton"
+                                                [disabled]="true" />
+                                        </div>
+                                        <div class="col-span-12 md:col-span-3">
+                                            <button pButton type="button" id="lovcantonesdirjuridico" name="lovcantonesdirjuridico" (click)="personaJuridica.mostrarLovCantones()"
+                                                icon="pi pi-directions" class="p-button-rounded" [disabled]="!editable"></button>
+                                        </div>
+                                    </div>
+
+                                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                                        <div class="col-span-12 md:col-span-3">
+                                            <label for="cparroquiajuridico" class="f-outputlabel required">Parroquia</label>
+                                        </div>
+                                        <div class="col-span-12 md:col-span-1">
+                                            <input class="!w-full" id="cparroquiajuridico" name="cparroquiajuridico" type="text" pInputText [(ngModel)]="personaJuridica.registro.cparroquia" required
+                                                [readOnly]="true" />
+                                        </div>
+                                        <div class="col-span-12 md:col-span-5">
+                                            <input class="!w-full" type="text" pInputText id="nparroquiadirjuridico" name="nparroquiadirjuridico"
+                                                [(ngModel)]="personaJuridica.registro.mdatos.nparroquia" [disabled]="true" />
+                                        </div>
+                                        <div class="col-span-12 md:col-span-3">
+                                            <button pButton type="button" id="lovparroquiasdirjuridico" name="lovparroquiasdirjuridico" (click)="personaJuridica.mostrarLovParroquias()"
+                                                icon="pi pi-directions" class="p-button-rounded" [disabled]="!editable"></button>
+                                        </div>
+                                    </div>
+
+                                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                                        <div class="col-span-12 md:col-span-3">
+                                            <label for="cciudaddirjuridico" class="f-outputlabel required">Ciudad</label>
+                                        </div>
+                                        <div class="col-span-12 md:col-span-1">
+                                            <input class="!w-full" id="cciudaddirjuridico" name="cciudaddirjuridico" type="text" pInputText [(ngModel)]="personaJuridica.registro.cciudad" required
+                                                [readOnly]="true" />
+                                        </div>
+                                        <div class="col-span-12 md:col-span-5">
+                                            <input class="!w-full" type="text" pInputText id="nciudaddirjuridico" name="nciudaddirjuridico" [(ngModel)]="personaJuridica.registro.mdatos.nciudad"
+                                                [disabled]="true" />
+                                        </div>
+                                        <div class="col-span-12 md:col-span-3">
+                                            <button pButton type="button" id="lovciudadesdirjuridico" name="lovciudadesdirjuridico" (click)="personaJuridica.mostrarLovCiudades()"
+                                                icon="pi pi-directions" class="p-button-rounded" [disabled]="!editable"></button>
+                                        </div>
+                                    </div>
+
+
+                                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                                        <div class="col-span-12 md:col-span-6 lg:col-span-2">
+                                            <label for="direccion" class="f-outputlabel">Dirección</label>
+                                        </div>
+                                        <div class="col-span-12 md:col-span-6 lg:col-span-8">
+                                            <textarea variant="filled" class="!w-full" pTextarea name="direccion" [(ngModel)]="personaJuridica.registro.direccion" rows="3" mayusculas maxlength="250"
+                                                [disabled]="!editable" required></textarea>
+                                        </div>
+                                    </div>
+
+                                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                                        <div class="col-span-12 md:col-span-6 lg:col-span-2">
+                                            <label for="referencia" class="f-outputlabel">Referencia</label>
+                                        </div>
+                                        <div class="col-span-12 md:col-span-6 lg:col-span-8">
+                                            <textarea variant="filled" class="!w-full" pTextarea name="referencia" [(ngModel)]="personaJuridica.registro.referencia" rows="3" mayusculas maxlength="250"
+                                                [disabled]="!editable" required></textarea>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-span-12">
+                                        <div class="title_separator">
+                                            <i class="material-icons">adjust</i>
+                                            <span>Lugar de Afectación Ambiental</span>
+                                        </div>
+                                        <hr class="col-span-12 md:col-span-6" />
+                                    </div>
+
+                                    <ng-container *ngTemplateOutlet="lovpais"></ng-container>
+                                    <ng-container *ngTemplateOutlet="lovprovincia"></ng-container>
+                                    <ng-container *ngTemplateOutlet="lovcanton"></ng-container>
+                                    <ng-container *ngTemplateOutlet="lovparroquia"></ng-container>
+                                    <ng-container *ngTemplateOutlet="lovciudad"></ng-container>
+                                </div>
+                            </p-tabPanel>
+                        </p-tabView>
+                    </ng-template>
+                </div>
+            </ng-container>
+
+
+
+            <ng-template #lugarAfectacionAmbiental>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="esReclamoQueja ==='QA'">
+                    <div class="col-span-12">
+                        <div class="title_separator">
+                            <i class="material-icons">adjust</i>
+                            <span>Lugar de Afectación Ambiental</span>
+                        </div>
+                        <hr class="col-span-12 md:col-span-6" />
+                    </div>
+                    <ng-container *ngTemplateOutlet="lovpais"></ng-container>
+                    <ng-container *ngTemplateOutlet="lovprovincia"></ng-container>
+                    <ng-container *ngTemplateOutlet="lovcanton"></ng-container>
+                    <ng-container *ngTemplateOutlet="lovparroquia"></ng-container>
+                    <ng-container *ngTemplateOutlet="lovciudad"></ng-container>
+                </div>
+            </ng-template>
+
+
+            <ng-container *ngIf="esReclamoQueja != 'TP'; else tratamientoDatos">
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12">
+                        <div class="title_separator">
+                            <i class="material-icons">adjust</i>
+                            <span>Identificación {{esReclamoQueja == 'R' ? 'del Reclamo' : 'de la Queja'}}</span>
+                        </div>
+                        <hr class="col-span-12 md:col-span-6" />
+                    </div>
+
+                    <ng-container *ngIf="esReclamoQueja != 'QA'">
+                        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                            <div class="col-span-12 md:col-span-6 lg:col-span-3">
+                                <label for="modulo" class="f-outputlabel">Productos y/o servicios</label>
+                            </div>
+                            <div class="col-span-12 md:col-span-4 lg:col-span-6">
+                                <p-select class="w-full" appendTo="body" name="modulo" [options]="lproductosservicios" [(ngModel)]="mcampos.cmodulo" [disabled]="!editable" required [filter]="true"
+                                    (ngModelChange)="cambiarTipoReclamo()"></p-select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                            <div class="col-span-12 md:col-span-6 lg:col-span-3">
+                                <label for="ctiporeclamo" class="f-outputlabel">Tipo {{esReclamoQueja == 'R' ? 'reclamo' : 'queja'}}</label>
+                            </div>
+                            <div class="col-span-12 md:col-span-4 lg:col-span-6">
+                                <p-select class="w-full" appendTo="body" name="ctiporeclamo" [options]="ltiporeclamo" [(ngModel)]="mcampos.ctiporeclamo" [disabled]="!editable" required [filter]="true"
+                                    (ngModelChange)="cambiarconcepto()"></p-select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                            <div class="col-span-12 md:col-span-6 lg:col-span-3">
+                                <label for="concepto" class="f-outputlabel">Concepto</label>
+                            </div>
+                            <div class="col-span-12 md:col-span-4 lg:col-span-6">
+                                <p-select class="w-full" appendTo="body" name="concepto" [options]="lconcepto" [(ngModel)]="registro.cconcepto" [disabled]="!editable" required
+                                    [filter]="true"></p-select>
+                            </div>
+                        </div>
+                    </ng-container>
+
+
+                    <ng-container *ngIf="estaVacio(registro.cconcepto); else mostrarcampos"></ng-container>
+
+                    <ng-template #mostrarcampos>
+                        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                            <div class="col-span-12 md:col-span-6 lg:col-span-3">
+                                <label for="ccanalrecepcion" class="f-outputlabel">Canal Recepción</label>
+                            </div>
+                            <div class="col-span-12 md:col-span-4 lg:col-span-6">
+                                <p-select class="w-full" appendTo="body" name="ccanalrecepcion" [options]="lcanalrecepcion" [(ngModel)]="registro.ccanalrecepcion" [disabled]="!editable" required
+                                    [filter]="true" filterBy="label"></p-select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                            <div class="col-span-12 md:col-span-6 lg:col-span-3">
+                                <label for="ctipotransaccion" class="f-outputlabel">Tipo Transacción</label>
+                            </div>
+                            <div class="col-span-12 md:col-span-4 lg:col-span-6">
+                                <p-select class="w-full" appendTo="body" name="ctipotransaccion" [options]="ltipotransaccion" [(ngModel)]="registro.ctipotransaccion" [disabled]="!editable" required
+                                    [filter]="true" filterBy="label"></p-select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                            <div class="col-span-12 md:col-span-6 lg:col-span-3">
+                                <label for="prioridad" class="f-outputlabel">Prioridad</label>
+                            </div>
+                            <div class="col-span-12 md:col-span-4 lg:col-span-6">
+                                <p-select class="w-full" appendTo="body" name="prioridad" [options]="lprioridad" [(ngModel)]="registro.cprioridad" [disabled]="!editable" required [filter]="true"
+                                    filterBy="label"></p-select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6" *ngIf="esReclamoQueja == 'R'">
+                            <div class="col-span-12 md:col-span-6 lg:col-span-3">
+                                <label for="montoreclamo" class="f-outputlabel required">Monto Reclamo</label>
+                            </div>
+                            <div class="col-span-12 md:col-span-4 lg:col-span-6">
+                                <input class="!w-full" type="text" pInputText name="montoreclamo" [(ngModel)]="registro.montoreclamo" maxlength="17" [disabled]="!editable" required numero />
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                            <div class="col-span-12 md:col-span-2">
+                                <label for="descripcion" class="f-outputlabel">Descripción</label>
+                            </div>
+                            <div class="col-span-12 md:col-span-8">
+                                <textarea variant="filled" class="!w-full" pTextarea name="descripcion" [(ngModel)]="registro.descripcion" required mayusculas maxlength="20000" rows="15"
+                                    [disabled]="!editable"></textarea>
+                            </div>
+                        </div>
+                    </ng-template>
+
+                </div>
+            </ng-container>
+            <ng-template #tratamientoDatos>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12">
+                        <div class="title_separator">
+                            <i class="material-icons">adjust</i>
+                            <span>Seleccione una acción permitida </span>
+                        </div>
+                        <hr class="col-span-12 md:col-span-6" />
+                    </div>
+                    <div class="col-span-12">
+                        <div class="flex flex-wrap my-1">
+                            <ng-container *ngFor="let item of lcatalogoAccion">
+                                <div class="flex items-center m-1">
+                                    <p-radiobutton size="large" name="acceso" value="{{item.value}}" label="{{item.label}}" [(ngModel)]="registro.accionpermitida"
+                                        [disabled]="!editable"></p-radiobutton>
+                                    <label for="acceso" class="ml-2"></label>
+                                </div>
+                            </ng-container>
+                        </div>
+                        <div class="col-span-12 p-0 mx-0 my-2">
+                            <div class="col-span-12">
+                                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                                    <div class="col-span-12 md:col-span-2">
+                                        <label for="ccanalrecepcion" class="f-outputlabel">Canal Recepción</label>
+                                    </div>
+                                    <div class="col-span-12 md:col-span-8">
+                                        <div class="col-span-12 md:col-span-4 p-0 m-0">
+                                            <p-select class="w-full" appendTo="body" name="ccanalrecepcion" [options]="lcanalrecepcion" [(ngModel)]="registro.ccanalrecepcion" [disabled]="!editable"
+                                                required [filter]="true" filterBy="label"></p-select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                                <div class="col-span-12 md:col-span-2">
+                                    <label for="descripcion" class="f-outputlabel">Descripción</label>
+                                </div>
+                                <div class="col-span-12 md:col-span-8">
+                                    <textarea variant="filled" class="!w-full" pTextarea name="descripcion" [(ngModel)]="registro.descripcion" required mayusculas maxlength="4000" rows="10"
+                                        [disabled]="!editable"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </ng-template>
+        </div>
+
+        <!--templates -->
+
+        <ng-template #identificacion>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="identificacion" class="f-outputlabel">Identificación</label>
+                </div>
+                <div class="col-span-12 md:col-span-4">
+                    <input class="!w-full" type="text" pInputText name="identificacion" [(ngModel)]="registro.identificacion" maxlength="15" entero [disabled]="!editable" required autofoco />
+                </div>
+            </div>
+        </ng-template>
+
+        <ng-template #nombres>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="nombres" class="f-outputlabel">Nombres</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <input class="!w-full" type="text" pInputText name="nombres" [(ngModel)]="registro.nombres" maxlength="30" mayusculas [disabled]="!editable" required />
+                </div>
+            </div>
+        </ng-template>
+
+        <ng-template #apellidos>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="apellidos" class="f-outputlabel">Apellidos</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <input class="!w-full" type="text" pInputText name="apellidos" [(ngModel)]="registro.apellidos" maxlength="30" mayusculas [disabled]="!editable" required />
+                </div>
+            </div>
+        </ng-template>
+
+        <ng-template #email>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="email" class="f-outputlabel">Dirección Email</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <input class="!w-full" type="text" pInputText id="email" name="email" [(ngModel)]="registro.email" maxlength="120" required [disabled]="!editable" />
+                </div>
+            </div>
+        </ng-template>
+
+        <ng-template #celular>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="celular" class="f-outputlabel">Celular</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <input class="!w-full" type="text" pInputText id="celular" name="celular" [(ngModel)]="registro.celular" maxlength="10" entero required [disabled]="!editable" />
+                </div>
+            </div>
+        </ng-template>
+
+        <ng-template #lovpais>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="cpaisdir" class="f-outputlabel required">País</label>
+                </div>
+                <div class="col-span-12 md:col-span-1">
+                    <input class="!w-full" id="cpaisdir" name="cpaisdir" type="text" pInputText [(ngModel)]="registro.cpais" required [readOnly]="true" />
+                </div>
+                <div class="col-span-12 md:col-span-5">
+                    <input class="!w-full" type="text" pInputText id="npaisdir" name="npaisdir" [(ngModel)]="registro.mdatos.npais" [disabled]="true" />
+                </div>
+                <div class="col-span-12 md:col-span-3">
+                    <button pButton type="button" id="lovpaisesdir" name="lovpaisesdir" (click)="mostrarLovPaises()" icon="pi pi-directions" class="p-button-rounded" [disabled]="!editable"></button>
+                </div>
+                <app-lov-paises (eventoCliente)="fijarLovPaisesSelec($event)"></app-lov-paises>
+            </div>
+        </ng-template>
+
+        <ng-template #lovprovincia>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="cprovinciadir" class="f-outputlabel required">Provincia</label>
+                </div>
+                <div class="col-span-12 md:col-span-1">
+                    <input class="!w-full" id="cprovinciadir" name="cprovinciadir" type="text" pInputText [(ngModel)]="registro.cpprovincia" required [readOnly]="true" />
+                </div>
+                <div class="col-span-12 md:col-span-5">
+                    <input class="!w-full" type="text" pInputText id="nprovinciadir" name="nprovinciadir" [(ngModel)]="registro.mdatos.nprovincia" [disabled]="true" />
+                </div>
+                <div class="col-span-12 md:col-span-3">
+                    <button pButton type="button" id="lovprovinciasdir" name="lovprovinciasdir" (click)="mostrarLovProvincias()" icon="pi pi-directions" class="p-button-rounded"
+                        [disabled]="!editable"></button>
+                </div>
+                <app-lov-provincias (eventoCliente)="fijarLovProvinciasSelec($event)"></app-lov-provincias>
+            </div>
+        </ng-template>
+
+        <ng-template #lovcanton>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="ccantondir" class="f-outputlabel required">Cantón</label>
+                </div>
+                <div class="col-span-12 md:col-span-1">
+                    <input class="!w-full" id="ccantondir" name="ccantondir" type="text" pInputText [(ngModel)]="registro.ccanton" required [readOnly]="true" />
+                </div>
+                <div class="col-span-12 md:col-span-5">
+                    <input class="!w-full" type="text" pInputText id="ncantondir" name="ncantondir" [(ngModel)]="registro.mdatos.ncanton" [disabled]="true" />
+                </div>
+                <div class="col-span-12 md:col-span-3">
+                    <button pButton type="button" id="lovcantonesdir" name="lovcantonesdir" (click)="mostrarLovCantones()" icon="pi pi-directions" class="p-button-rounded"
+                        [disabled]="!editable"></button>
+                </div>
+                <app-lov-cantones (eventoCliente)="fijarLovCantonesSelec($event)"></app-lov-cantones>
+            </div>
+        </ng-template>
+
+        <ng-template #lovparroquia>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="cparroquia" class="f-outputlabel required">Parroquia</label>
+                </div>
+                <div class="col-span-12 md:col-span-1">
+                    <input class="!w-full" id="cparroquia" name="cparroquia" type="text" pInputText [(ngModel)]="registro.cparroquia" required [readOnly]="true" />
+                </div>
+                <div class="col-span-12 md:col-span-5">
+                    <input class="!w-full" type="text" pInputText id="nparroquiadir" name="nparroquiadir" [(ngModel)]="registro.mdatos.nparroquia" [disabled]="true" />
+                </div>
+                <div class="col-span-12 md:col-span-3">
+                    <button pButton type="button" id="lovparroquiasdir" name="lovparroquiasdir" (click)="mostrarLovParroquias()" icon="pi pi-directions" class="p-button-rounded"
+                        [disabled]="!editable"></button>
+                </div>
+                <app-lov-parroquias (eventoCliente)="fijarLovParroquiasSelec($event)"></app-lov-parroquias>
+            </div>
+        </ng-template>
+
+        <ng-template #lovciudad>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="cciudaddir" class="f-outputlabel required">Ciudad</label>
+                </div>
+                <div class="col-span-12 md:col-span-1">
+                    <input class="!w-full" id="cciudaddir" name="cciudaddir" type="text" pInputText [(ngModel)]="registro.cciudad" required [readOnly]="true" />
+                </div>
+                <div class="col-span-12 md:col-span-5">
+                    <input class="!w-full" type="text" pInputText id="nciudaddir" name="nciudaddir" [(ngModel)]="registro.mdatos.nciudad" [disabled]="true" />
+                </div>
+                <div class="col-span-12 md:col-span-3">
+                    <button pButton type="button" id="lovciudadesdir" name="lovciudadesdir" (click)="mostrarLovCiudades()" icon="pi pi-directions" class="p-button-rounded"
+                        [disabled]="!editable"></button>
+                </div>
+                <app-lov-ciudades (eventoCliente)="fijarLovCiudadesSelec($event)"></app-lov-ciudades>
+            </div>
+        </ng-template>
+
+
+    </form>
+</div>

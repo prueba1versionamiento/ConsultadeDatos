@@ -1,0 +1,65 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+	</div>
+
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+			<div class="col-span-12 md:col-span-3">
+				<label class="f-outputlabel">Sucursal</label>
+			</div>
+			<div class="col-span-12 md:col-span-6">
+				<p-select class="w-full" appendTo="body" name="fsuc" [options]="lsucursales" [(ngModel)]="mfiltros.csucursal" [filter]="true" filterBy="label"></p-select>
+			</div>
+		</div>
+
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+			<div class="col-span-12 md:col-span-3">
+				<label for="fpkcmodulo" class="f-outputlabel required">Transacción</label>
+			</div>
+			<div class="col-span-2 md:col-span-1">
+				<input class="!w-full" id="fpkcmodulo" name="fpkcmodulo" type="text" pInputText [(ngModel)]="mfiltros.cmodulo" required [readOnly]="true" />
+			</div>
+			<div class="col-span-2 md:col-span-1">
+				<input class="!w-full" id="fpkctransaccion" name="fpkctransaccion" type="text" pInputText [(ngModel)]="mfiltros.ctransaccion" required [readOnly]="true" />
+			</div>
+			<div class="col-span-9 md:col-span-6">
+				<input class="!w-full" type="text" pInputText id="fntransaccion" name="fntransaccion" [(ngModel)]="mcampos.ntransaccion" [readOnly]="true" />
+			</div>
+			<div class="col-span-1 md:col-span-1">
+				<button pButton type="button" name="lovtransacciones" (click)="mostrarLovTransacciones()" icon="pi pi-directions" class="p-button-rounded f-float-right"></button>
+			</div>
+			<app-lov-transacciones (eventoTransaccion)=fijarLovTransaccionesSelec($event)></app-lov-transacciones>
+		</div>
+
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+			<div class="col-span-12 md:col-span-3">
+				<label for="ffinicio" class="f-outputlabel">Fecha de incio:</label>
+			</div>
+			<div class="col-span-12 md:col-span-6">
+				<p-datepicker  appendTo="body" name="ffinicio" [(ngModel)]="mfiltros.finicio" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+					[yearRange]="anioactual-100+':'+anioactual" [dateFormat]="formatofecha" required showButtonBar="true"></p-datepicker>
+			</div>
+		</div>
+
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+			<div class="col-span-12 md:col-span-3">
+				<label for="fnombre" class="f-outputlabel">Fecha fin:</label>
+			</div>
+			<div class="col-span-12 md:col-span-6">
+				<p-datepicker  appendTo="body" name="ffin" [(ngModel)]="mfiltros.ffin" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual"
+					[dateFormat]="formatofecha" [minDate]="mfiltros.finicio" required showButtonBar="true"></p-datepicker>
+			</div>
+		</div>
+	</form>
+
+	<div class="col-span-12 flex justify-center my-3">
+		<div class="!text-right">
+			<label class="f-outputlabel">Descargar reporte</label>
+		</div>
+		<div class="!text-left">
+			<app-jasper #reptransacefe [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporte"></app-jasper>
+		</div>
+	</div>
+
+</div>

@@ -1,0 +1,158 @@
+<div class="f-contenedor-transaccion">
+  <div class="f-acciones-cabecera grid grid-cols-1">
+    <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+  </div>
+
+  <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-10">
+      <div class="col-span-12 p-nogutte">
+        <app-lov-oper-cartera (eventoOperCartera)="fijarLovOperacionCarteraSelec($event)" [componentePadre]="componentehijo"></app-lov-oper-cartera>
+      </div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="tran==44">
+        <div class="col-span-12 md:col-span-2">
+          <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="fncuenta" [(ngModel)]="rqMantenimiento.ccuenta" readonly required />
+            <label>Cuenta</label></p-floatlabel>
+        </div>
+
+        <div class="col-span-12 md:col-span-4">
+          <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="fccuenta" [(ngModel)]="mcampos.ncuenta" disabled />
+            <label>Nombre</label></p-floatlabel>
+        </div>
+
+        <div class="col-span-1 text-right">
+          <button pButton type="button" name="lovcuenta" (click)="mostrarLovCtaContable()" icon="pi pi-search"></button>
+          <app-lov-cuentas-contables (eventoCuentaContable)="fijarLovCtaContable($event)"></app-lov-cuentas-contables>
+        </div>
+
+        <div class="col-span-12">
+          <hr />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-4">
+          <label for="ncuotas" class="f-outputlabel required"> Número cuotas a pagar:</label>
+        </div>
+        <div class="col-span-12 md:col-span-2">
+          <input class="!w-full" id="ncuotas" name="ncuotas" type="text" pInputText [(ngModel)]="mcampos.ncuotas" required entero maxlength="1" />
+        </div>
+        <div class="col-span-12 md:col-span-1">
+          <button pButton type="button" id="btncalcular" name="btncalcular" (click)="consultarDatosOperacion()" label="Calcular" class="f-btn" icon="fa fa-calculator"></button>
+        </div>
+      </div>
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-4">
+          <label for="valor" class="f-outputlabel required"> Valor a pagar:</label>
+        </div>
+        <div class="col-span-12 md:col-span-2">
+          <p-iconfield>
+            <p-inputicon class="pi pi-dollar" />
+            <input class="!w-full" id="valor" name="valor" type="text" pInputText [ngModel]="mcampos.valor" required numero [disabled]="true" />
+          </p-iconfield>
+        </div>
+      </div>
+
+      <div class="col-span-12 p-nogutte">
+        <p-table [value]="lcuotas" [scrollable]="true" scrollHeight="475px" dataKey="num">
+          <ng-template pTemplate="caption">
+            <div class="text-lg font-bold">Valores por cuota</div>
+          </ng-template>
+          <ng-template pTemplate="header">
+            <tr>
+              <th class="!text-center">Núm.Cuota</th>
+              <th class="!text-right" width="85">Fecha de vencimiento</th>
+              <th class="!text-right">Capital</th>
+              <th class="!text-right">Interés</th>
+              <th class="!text-right">Cxc</th>
+              <th class="!text-right">Seguros</th>
+              <th class="!text-right">Serv. tasa máxima</th>
+              <th class="!text-right">Serv. tasa diferenciada</th>
+              <th class="!text-right">Mora</th>
+              <th class="!text-right">Val.Pagar</th>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="body" let-reg>
+            <tr>
+              <td class="!text-center">{{reg.num}}</td>
+              <td class="!text-right" width="85">
+                <span *ngIf="reg.ven" style="color: red;">{{reg.fven}}</span>
+                <span *ngIf="!reg.ven">{{reg.fven}}</span>
+              </td>
+              <td class="!text-right">{{ reg.cap | number:'1.2-2'}} </td>
+              <td class="!text-right">{{ reg.int | number:'1.2-2'}}</td>
+              <td class="!text-right">{{reg.cxc | number:'1.2-2'}}</td>
+              <td class="!text-right">{{reg.seg | number:'1.2-2'}}</td>
+              <td class="!text-right">{{ reg.sfm | number:'1.2-2'}}</td>
+              <td class="!text-right">{{ reg.sfd | number:'1.2-2'}}</td>
+              <td class="!text-right">{{ reg.mor | number:'1.2-2'}}</td>
+              <td class="!text-right">{{ reg.valpagar | number:'1.2-2'}}</td>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="footer">
+            <tr>
+              <td></td>
+              <td width="85"></td>
+              <td class="!text-right">{{ mtotales.cap | number:'1.2-2' }}</td>
+              <td class="!text-right">{{ mtotales.int | number:'1.2-2' }}</td>
+              <td class="!text-right">{{ mtotales.cxc | number:'1.2-2' }}</td>
+              <td class="!text-right">{{ mtotales.seg | number:'1.2-2' }}</td>
+              <td class="!text-right">{{ mtotales.sfm | number:'1.2-2' }}</td>
+              <td class="!text-right">{{ mtotales.sfd | number:'1.2-2' }}</td>
+              <td class="!text-right">{{ mtotales.mor | number:'1.2-2' }}</td>
+              <td class="!text-right">{{ mtotales.valpagar | number:'1.2-2' }}</td>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="summary">
+          </ng-template>
+        </p-table>
+        <div class="col-span-12"></div>
+      </div>
+    </div>
+  </form>
+
+
+  <div class="f-datacontent grid grid-cols-12 gap-1" *ngIf="tran!=44">
+    <div class="col-span-6 md:col-span-6 md:col-start-2">
+      <p-table [value]="lregistros" [scrollable]="true" #tblpago>
+        <ng-template pTemplate="caption">
+          <div class="text-lg font-bold">Rubros</div>
+        </ng-template>
+        <ng-template pTemplate="header">
+          <tr>
+            <th>Rubro</th>
+            <th class="!text-right">Monto</th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-reg>
+          <tr>
+            <td>{{reg.nombre}}</td>
+            <td>
+              <p-inputgroup>
+                <p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+                <input class="!w-full" type="text" pInputText [(ngModel)]="reg.monto" numero maxlength="16" style="text-align: right" (ngModelChange)="actualizarMonto()" />
+              </p-inputgroup>
+            </td>
+            <td class="!text-right" width="80">
+              <div class="p-inputgroup" *ngIf="reg.rubro == 1 ">
+                <label class="f-outputlabel" style="color: blue;" (click)="mostrarDetalleBilletes()">Detalle</label>
+              </div>
+            </td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="footer">
+          <tr>
+            <td class="!text-right">TOTAL: </td>
+            <td class="!text-right">{{rqMantenimiento.monto | number:'1.2-2' }}</td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="summary">
+        </ng-template>
+      </p-table>
+      <app-billetes (eventoBilletes)="fijarValorBilletes($event)"></app-billetes>
+
+      <div class="col-span-12"></div>
+    </div>
+
+  </div>
+</div>

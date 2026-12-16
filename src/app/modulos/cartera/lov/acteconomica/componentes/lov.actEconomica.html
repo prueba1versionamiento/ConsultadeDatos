@@ -1,0 +1,82 @@
+<p-dialog appendTo="body" header="Actividades receptoras" [(visible)]="displayLov" [contentStyle]="{'max-height': '90vh','overflow': 'auto'}" [style]="{width: '70vw'}" [draggable]="false"
+	position="center" (onShow)="activarfocus()">
+	<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+		<app-alert-dialog></app-alert-dialog>
+	</div>
+
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12 " *ngIf="!esBusqueda">
+			<p-treeTable [value]="root" selectionMode="multiple" [(selection)]="selectedNodes" (onNodeSelect)="seleccionaNodo($event)" class="col-span-12">
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="160" class="!text-left">Nivel</th>
+						<th width="70" class="!text-right">Código</th>
+						<th width="50" class="!text-left">Activo</th>
+						<th class="!text-left">Nombre</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-rowNode let-data="rowData">
+					<tr [ttSelectableRow]="rowNode">
+						<td width="160" class="!text-left">
+							<p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
+							{{data.reg.nivel}}
+						</td>
+						<td width="90" class="!text-left">{{data.reg.pk}}</td>
+						<td width="70" class="!text-right">
+							<p-checkbox size="large" [(ngModel)]="data.reg.activo" [binary]="true" [disabled]="true" [hidden]="data.nombre=='ROOT'"></p-checkbox>
+						</td>
+						<td class="!text-left"><span>{{data.nombre}}</span></td>
+					</tr>
+				</ng-template>
+			</p-treeTable>
+		</div>
+
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 " *ngIf="esBusqueda">
+			<p-treeTable [value]="root" class="col-span-12">
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="160" class="!text-left">Nivel</th>
+						<th width="70" class="!text-right">Código</th>
+						<th width="50" class="!text-left">Activo</th>
+						<th class="!text-left">Nombre</th>
+					</tr>
+
+					<tr class="f-filtros-tbl">
+						<th width="160"></th>
+						<th width="70"></th>
+						<th width="50"></th>
+						<th class="!text-left">
+							<p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="fnombre" placeholder="Filtro" [(ngModel)]="mcampos.nombre"
+									mayusculas [autofocus]="activefocus" maxlength="20" (keyup.enter)="consultar()" /></p-floatlabel>
+						</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-rowNode let-data="rowData">
+					<tr [ttSelectableRow]="rowNode">
+						<td width="160" class="!text-left">
+							<p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
+							{{data.reg.nivel}}
+						</td>
+						<td width="90" class="!text-left">{{data.reg.pk}}</td>
+						<td width="70" class="!text-right">
+							<p-checkbox size="large" [(ngModel)]="data.reg.activo" [binary]="true" [disabled]="true" [hidden]="data.nombre=='ROOT'"></p-checkbox>
+						</td>
+						<td class="!text-left"><span>{{data.nombre}}</span></td>
+					</tr>
+				</ng-template>
+			</p-treeTable>
+		</div>
+	</div>
+	<footer>
+		<div class="flex">
+			<div>
+				<button type="button" class="w-full" pButton icon="pi pi-check-circle" (click)="confirmar()" label="Confirmar" *ngIf="!esBusqueda">
+				</button>
+			</div>
+			<div>
+				<button type="button" class="w-full" pButton icon="pi pi-times-circle" (click)="cancelar()" label="Cerrar">
+				</button>
+			</div>
+		</div>
+	</footer>
+</p-dialog>

@@ -1,0 +1,104 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+    </div>
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div class="col-span-12 md:col-span-2">
+                <label for="cprovinciadir" class="f-outputlabel required">Provincia</label>
+            </div>
+            <div class="col-span-12 md:col-span-1">
+                <input class="!w-full" id="cprovinciadir" name="cprovinciadir" type="text" pInputText [(ngModel)]="registro.cpprovincia" required [readOnly]="true" [disabled]="todasLasProvincias" />
+            </div>
+            <div class="col-span-12 md:col-span-5">
+                <input class="!w-full" type="text" pInputText id="nprovinciadir" name="nprovinciadir" [(ngModel)]="mcampos.nprovincia" [disabled]="true" />
+            </div>
+            <div class="col-span-12 md:col-span-3">
+                <button pButton type="button" id="lovprovinciasdir" name="lovprovinciasdir" (click)="mostrarLovProvincias()" icon="pi pi-directions" class="p-button-rounded" *ngIf="editable"
+                    [disabled]="todasLasProvincias">
+                </button>
+            </div>
+            <app-lov-provincias (eventoCliente)="fijarLovProvinciasSelec($event)"></app-lov-provincias>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div class="col-span-12 md:col-span-2">
+                <label for="ccantondir" class="f-outputlabel required">Cantón</label>
+            </div>
+            <div class="col-span-12 md:col-span-1">
+                <input class="!w-full" id="ccantondir" name="ccantondir" type="text" pInputText [(ngModel)]="registro.ccanton" required [readOnly]="true" [disabled]="todasLasProvincias" />
+            </div>
+            <div class="col-span-12 md:col-span-5">
+                <input class="!w-full" type="text" pInputText id="ncantondir" name="ncantondir" [(ngModel)]="mcampos.ncanton" [disabled]="true" />
+            </div>
+            <div class="col-span-12 md:col-span-3">
+                <button pButton type="button" id="lovcantonesdir" name="lovcantonesdir" (click)="mostrarLovCantones()" icon="pi pi-directions" class="p-button-rounded" [disabled]="todasLasProvincias"
+                    *ngIf="editable">
+                </button>
+            </div>
+            <app-lov-cantones (eventoCliente)="fijarLovCantonesSelec($event)"></app-lov-cantones>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div class="col-span-12 md:col-span-2">
+                <label for="cparroquia" class="f-outputlabel required">Parroquia</label>
+            </div>
+            <div class="col-span-12 md:col-span-1">
+                <input class="!w-full" id="cparroquia" name="cparroquia" type="text" pInputText [(ngModel)]="registro.cparroquia" required [readOnly]="true" [disabled]="todasLasProvincias" />
+            </div>
+            <div class="col-span-12 md:col-span-5">
+                <input class="!w-full" type="text" pInputText id="nparroquiadir" name="nparroquiadir" [(ngModel)]="mcampos.nparroquia" [disabled]="true" />
+            </div>
+            <div class="col-span-12 md:col-span-3">
+                <button pButton type="button" id="lovparroquiasdir" name="lovparroquiasdir" (click)="mostrarLovParroquias()" icon="pi pi-directions" class="p-button-rounded" *ngIf="editable"
+                    [disabled]="todasLasProvincias">
+                </button>
+            </div>
+            <app-lov-parroquias (eventoCliente)="fijarLovParroquiasSelec($event)"></app-lov-parroquias>
+        </div>
+    </div>
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-2 flex items-center gap-2">
+            <p-checkbox size="large" name="allsuc" label="Todos" [(ngModel)]="todasLasProvincias" [binary]="true" (onChange)="actualizarFiltrosConsulta()"></p-checkbox>
+            <label for="alluser" class="text-base"> Todos</label>
+        </div>
+    </div>
+</div>
+<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+    <div class="col-span-12">
+        <p-table [value]="lregistros" [scrollable]="true" [(selection)]="sociosActivados" scrollHeight="475px" dataKey="cpersona" class="w-full">
+            <ng-template pTemplate="caption">
+                <div class="text-lg font-bold">Socios con cuentas Inactivas</div>
+                <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+            </ng-template>
+            <ng-template pTemplate="header">
+                <tr>
+                    <th width="100" class="!text-left">Identificaci&oacute;n</th>
+                    <th width="200" class="!text-left">Nombre</th>
+                    <th width="150" class="!text-left">Direcci&oacute;n principal</th>
+                    <th width="100" class="!text-left">Provincia</th>
+                    <th width="100" class="!text-left">Cant&oacute;n</th>
+                    <th width="100" class="!text-left">Parroquia</th>
+                    <th width="100" class="!text-left">Celular</th>
+                    <th width="100" class="!text-center">Certificado de aportaci&oacute;n</th>
+                    <th width="100" class="!text-center">Prospectar</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-reg>
+                <tr>
+                    <td class="!text-left">{{reg.identificacion}}</td>
+                    <td class="!text-left">{{reg.nombre}}</td>
+                    <td class="!text-left">{{reg.direccion}}</td>
+                    <td class="!text-left">{{reg.nprovincia}}</td>
+                    <td class="!text-left">{{reg.ncanton}}</td>
+                    <td class="!text-left">{{reg.nparroquia}}</td>
+                    <td class="!text-left">{{reg.celular}}</td>
+                    <td class="!text-center">{{reg.coperacioncert}}</td>
+                    <td width="100" class="!text-center">
+                        <p-tableCheckbox [value]="reg"></p-tableCheckbox>
+                    </td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </div>
+</div>

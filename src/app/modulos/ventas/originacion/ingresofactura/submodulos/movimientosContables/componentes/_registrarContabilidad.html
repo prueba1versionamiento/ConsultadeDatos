@@ -1,0 +1,153 @@
+<app-lov-cuentas-contables #lovctacompra (eventoCuentaContable)="fijarLovCtaCompra($event)"></app-lov-cuentas-contables>
+
+<div class="grid grid-cols-12 gap-1 mb-2 justify-center">
+    <div class="grid grid-cols-12 col-span-12 md:col-span-10 gap-1 md:col-start-2">
+        <div class="col-span-12 md:col-span-3">
+            <label for="ntipoimpuesto" class="f-outputlabel required">Total factura</label>
+        </div>
+        <div class="col-span-12 md:col-span-3">
+            <label for="ntipoimpuesto" class="f-outputtext">{{ingresoventa?.comprobante?.registro?.total}}</label>
+        </div>
+
+        <div class="col-span-12 md:col-span-3">
+            <label for="ntipoimpuesto" class="f-outputlabel required">Total a cobrar</label>
+        </div>
+        <div class="col-span-12 md:col-span-3">
+            <label for="ntipoimpuesto" class="f-outputtext">{{ingresoventa?.comprobante?.registro?.totalacobrar}}</label>
+        </div>
+    </div>
+
+    <!-- <div class="col-span-5 text-right">
+        <button type="button" pButton icon="pi pi-plus-reload" (click)="reiniciarParametrizacionContabilidad()" label="Reiniciar registro contable" class="f-btn p-button-rounded"
+            [disabled]="estaVacio(ingresoventa?.comprobante?.registro?.pk?.cfacturacompra)"></button>
+    </div> -->
+
+    <div class="col-span-12">
+        <p-table [value]="lregistros" [scrollable]="true" scrollHeight="400px">
+            <ng-template pTemplate="header">
+                <tr>
+                    <th class="!text-left" width="150">Nombre</th>
+                    <th class="!text-right" width="40">Porcentaje</th>
+                    <th class="!text-left" width="80">No cuenta</th>
+                    <th class="!text-left" width="150">Cuenta</th>
+                    <th class="!text-left" width="120">Sucursal</th>
+                    <th class="!text-right" width="70"></th>
+                    <th class="!text-right" width="20">Débito</th>
+                    <th width="10"></th>
+                    <th class="!text-right" width="70"></th>
+                    <th class="!text-right" width="20">Crédito</th>
+                    <th class="!text-right" width="60"></th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-reg>
+                <tr>
+                    <td class="!text-left" width="150">{{reg.nombre}}</td>
+                    <td class="!text-right" width="40">{{reg.porcentaje | number:'1.2-2'}}</td>
+                    <td class="!text-left" width="80">{{reg.ccuenta}}</td>
+                    <td class="!text-left" width="150">{{reg.mdatos.ncuenta}}</td>
+                    <td class="!text-left" width="120">{{reg.mdatos.nsucursal}}</td>
+                    <td class="!text-right" width="70">
+                        <span *ngIf="reg.mdatos.debito && !reg.permiteedicion">
+                            {{reg.monto | number:'1.2-2'}}
+                        </span>
+                        <span *ngIf="reg.mdatos.debito && reg.permiteedicion">
+                            <input class="!w-full" type="text" pInputText [(ngModel)]="reg.monto" required numero maxlength="10" onfocus="select()" (ngModelChange)="sumaDebitosCreditos()" autofoco />
+                        </span>
+                    </td>
+                    <td class="!text-right" width="20">
+                        <p-checkbox size="large" [(ngModel)]="reg.mdatos.debito" [binary]="true" (onChange)="cambiaDebito(reg)" class="p-ml-3" [disabled]="!reg.permiteedicion"></p-checkbox>
+                    </td>
+
+                    <td width="10"></td>
+
+                    <td class="!text-right" width="70">
+                        <span *ngIf="reg.mdatos.credito && !reg.permiteedicion">
+                            {{reg.monto | number:'1.2-2'}}
+                        </span>
+                        <span *ngIf="reg.mdatos.credito && reg.permiteedicion">
+                            <input class="!w-full" type="text" pInputText [(ngModel)]="reg.monto" required numero maxlength="10" onfocus="select()" (ngModelChange)="sumaDebitosCreditos()" autofoco />
+                        </span>
+                    </td>
+                    <td class="!text-right" width="20">
+                        <p-checkbox size="large" [(ngModel)]="reg.mdatos.credito" [binary]="true" (onChange)="cambiaCredito(reg)" class="p-ml-3" [disabled]="!reg.permiteedicion"></p-checkbox>
+                    </td>
+
+                    <td class="!text-right" width="60">
+                        <button type="button" pButton icon="pi pi-trash" (click)="eliminarRegistroContabilidad(reg)" class="p-button-danger p-button-rounded" title="Eliminar"
+                            *ngIf="reg.permiteedicion">
+                        </button>
+                    </td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="footer">
+                <tr>
+                    <td colspan="5" style="text-align:right" width="540">TOTAL: </td>
+                    <td width="70" class="!text-right">{{ sumadeb | number:'1.2-2'}}</td>
+                    <td width="20"></td>
+                    <td width="10"></td>
+
+                    <td width="70" class="!text-right">{{ sumacred | number:'1.2-2'}}</td>
+                    <td width="20"></td>
+
+                    <td width="60" class="!text-right">DIF: {{ dif | number:'1.2-2'}}</td>
+                </tr>
+            </ng-template>
+            <!-- <ng-template pTemplate="summary">
+                <div class="f-acciones-footer" *ngIf="ins">
+                    <button type="button" pButton icon="pi pi-plus-circle" (click)="mostrarLovCtaCompra(null)" label="Agregar asiento" class="f-btn f-float-left p-button-warn mr-2"></button>
+
+                    <button type="button" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Agregar asiento sucursal" class="f-btn f-float-left p-button-warn"></button>
+                </div>
+            </ng-template> -->
+        </p-table>
+    </div>
+</div>
+
+<app-lov-cuentas-contables #lovctasucursal (eventoCuentaContable)="fijarLovCtaCompraSucursal($event)"></app-lov-cuentas-contables>
+
+<p-dialog header="Distribución de gasto sucursales" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" [style]="{width: '40vw'}" appendTo="body">
+    <div class="col-span-12">
+        <app-alert-dialog></app-alert-dialog>
+    </div>
+    <form #formDialogo="ngForm" autocomplete="off">
+        <div class="f-datacontent" *ngIf="!estaVacio(registro)">
+            <div class="grid grid-cols-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="siglas" class="f-outputlabel required">Cuenta</label>
+                </div>
+                <div class="col-span-12 md:col-span-3">
+                    <input class="!w-full" type="text" pInputText name="siglas" [(ngModel)]="registro.ccuenta" required readonly />
+                </div>
+                <div class="col-span-11 md:col-span-5">
+                    <input class="!w-full" type="text" pInputText name="siglas" [(ngModel)]="registro.mdatos.ncuenta" required readonly />
+                </div>
+                <div class="col-span-1">
+                    <button pButton type="button" name="lovcuentasuc" (click)="mostrarLovCtaCompraSucursal()" icon="pi pi-directions" class="p-button-rounded" autofoco></button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="sucursalcont" class="f-outputlabel">Sucursal</label>
+                </div>
+                <div class="col-span-12 md:col-span-4">
+                    <p-select class="w-full" appendTo="body" name="sucursalcont" [options]="ingresoventa.infGeneral.lsucursales" [(ngModel)]="registro.csucursal" required [filter]="true"
+                        filterBy="label" (onChange)="ingresoventa.fijarListaAgenciasContabilidad($event.value)" [disabled]="!editable" appendTo="body">
+                    </p-select>
+                </div>
+
+                <div class="col-span-12 md:col-span-2">
+                    <label for="agenciacont" class="f-outputlabel">Agencia</label>
+                </div>
+                <div class="col-span-12 md:col-span-3">
+                    <p-select class="w-full" appendTo="body" name="agenciacont" [options]="lagencias" [(ngModel)]="registro.cagencia" required [filter]="true" filterBy="label" [disabled]="!editable"
+                        appendTo="body">
+                    </p-select>
+                </div>
+            </div>
+        </div>
+        <footer>
+            <acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo"></acciones-dialogo>
+        </footer>
+    </form>
+</p-dialog>

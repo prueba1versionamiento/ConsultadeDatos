@@ -1,0 +1,402 @@
+<div class="f-contenedor-transaccion">
+    <form #formActivo="ngForm" autocomplete="off">
+        <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+            <acciones-editar [formAcciones]="formActivo" [componentes]="[componentehijo]" class="grid grid-cols-12 col-span-12 gap-1 mb-1"></acciones-editar>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12">
+                    <div class="title_separator_bg">
+                        <i class="material-icons">label_outline</i>
+                        <span>Datos del gasto diferido</span>
+                    </div>
+                    <hr />
+                </div>
+
+                <div class="col-span-6">
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-6 lg:col-span-3">
+                            <label for="cope" class="f-outputlabel required">Código</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-4 lg:col-span-4">
+                            <input class="!w-full" type="text" pInputText name="cope" [(ngModel)]="registro.pk" required [disabled]="true" />
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-6 lg:col-span-3">
+                            <label for="nombre" class="f-outputlabel required">Nombre</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-6 lg:col-span-9">
+                            <input class="!w-full" type="text" pInputText name="nombre" [(ngModel)]="registro.nombre" maxlength="100" mayusculas [disabled]="!editable" required />
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-6 lg:col-span-3">
+                            <label for="cactivofijo" class="f-outputlabel">Código Migrado</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-4 lg:col-span-4">
+                            <input class="!w-full" type="text" pInputText name="cactivofijo" [(ngModel)]="registro.cactivofijo" autofoco mayusculas maxlength="20" [disabled]="!editable" />
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-6 lg:col-span-3">
+                            <label for="ntipoactivo" class="f-outputlabel required">Tipo de activo</label>
+                        </div>
+                        <div class="col-span-11 md:col-span-5 lg:col-span-8">
+                            <input class="!w-full" type="text" pInputText name="ntipoactivo" [(ngModel)]="registro.mdatos.ntipoactivo" [disabled]="!editable" [readOnly]="editable" required />
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-6 lg:col-span-3">
+                            <label for="moneda" class="f-outputlabel">Moneda</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-4 lg:col-span-4">
+                            <p-select class="w-full" appendTo="body" name="moneda" [options]="lmonedas" [(ngModel)]="registro.cmoneda" [disabled]="!editable" required [filter]="true"
+                                filterBy="label"></p-select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-6 lg:col-span-3">
+                            <label for="obs" class="f-outputlabel">Descripción</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-6 lg:col-span-9">
+                            <textarea variant="filled" class="!w-full" pTextarea name="obs" [(ngModel)]="registro.observaciones" rows="3" mayusculas maxlength="200" [disabled]="!editable"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <div class="col-span-6">
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-6 lg:col-span-3">
+                            <label for="sucursal" class="f-outputlabel">Sucursal</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-6 lg:col-span-6">
+                            <p-select class="w-full" appendTo="body" name="sucursal" [options]="lsucursales" [(ngModel)]="registro.csucursal" [disabled]="!editable" required
+                                (onChange)="cambiarSucursal($event.value)" [filter]="true" filterBy="label">
+                            </p-select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-6 lg:col-span-3">
+                            <label for="agencia" class="f-outputlabel">Agencia</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-6 lg:col-span-6">
+                            <p-select class="w-full" appendTo="body" name="agencia" [options]="lagencias" [(ngModel)]="registro.cagencia" [disabled]="!editable" required [filter]="true"
+                                filterBy="label"></p-select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-6 lg:col-span-3">
+                            <label for="area" class="f-outputlabel">Área</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-6 lg:col-span-6">
+                            <p-select class="w-full" appendTo="body" name="area" [options]="lareas" [(ngModel)]="registro.carea" [disabled]="!editable" required [filter]="true" filterBy="label">
+                            </p-select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-6 lg:col-span-3">
+                            <label for="cproveedor" class="f-outputlabel">Proveedor</label>
+                        </div>
+                        <div class="col-span-2 md:col-span-2">
+                            <input class="!w-full" name="cproveedor" type="text" pInputText [(ngModel)]="registro.cpersonaproveedor" [disabled]="!editable" [readOnly]="editable" />
+                        </div>
+                        <div class="col-span-9 md:col-span-3 lg:col-span-6">
+                            <input class="!w-full" type="text" pInputText name="nproveedor" [(ngModel)]="registro.mdatos.nproveedor" [disabled]="!editable" [readOnly]="editable" />
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-6 lg:col-span-3">
+                            <label for="fcompra" class="f-outputlabel required">Fecha de adquisición</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-4 lg:col-span-4">
+                            <p-datepicker name="fcompra" [(ngModel)]="registro.mdatos.fcompra" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+                                [yearRange]="anioactual-100+':'+anioactual" [disabled]="!editable" [dateFormat]="formatofecha" showButtonBar="true" required></p-datepicker>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-6 lg:col-span-3">
+                            <label for="vcompra" class="f-outputlabel required">Valor de adquisición</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-4 lg:col-span-4">
+                            <input class="!w-full" type="text" pInputText name="vcompra" [(ngModel)]="registro.valorcompra" maxlength="20" numero [disabled]="!editable" required />
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-6 lg:col-span-3">
+                            <label for="numfact" class="f-outputlabel required">No Factura</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-4 lg:col-span-4">
+                            <input class="!w-full" type="text" pInputText name="numfact" [(ngModel)]="registro.factura" maxlength="20" mayusculas [disabled]="!editable" required />
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="tran === 11">
+                <div class="col-span-12">
+                    <div class="title_separator_bg">
+                        <i class="material-icons">label_outline</i>
+                        <span>Datos de amortización</span>
+                    </div>
+                    <hr />
+                </div>
+
+                <div class="col-span-6">
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-6 lg:col-span-3">
+                            <label for="mesesvidautil" class="f-outputlabel required">Vida útil (meses)</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-2">
+                            <input class="!w-full" type="text" pInputText name="mesesvidautil" [(ngModel)]="registro.mesesvidautil" required entero maxlength="3" [disabled]="true"
+                                class="!text-left" />
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-6 lg:col-span-3">
+                            <label for="metodo" class="f-outputlabel required">Metodo</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-4 lg:col-span-4">
+                            <p-select class="w-full" appendTo="body" name="metodo" [options]="lmetodosdepreciacion" [(ngModel)]="registro.cdetallemetododeprec" [disabled]="true" required
+                                [filter]="true" filterBy="label"></p-select>
+                        </div>
+                    </div>
+
+                    <!-- <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+						<div class="col-span-12 md:col-span-6 lg:col-span-3">
+							<label for="frec" class="f-outputlabel required">Frecuencia</label>
+						</div>
+						<div class="col-span-12 md:col-span-4 lg:col-span-4">
+							<p-select class="w-full" appendTo="body"name="frec" [options]="lfrecuencia" [(ngModel)]="registro.cfrecuenciadeprec" [disabled]="true" required
+								[filter]="true" filterBy="label" ></p-select>
+						</div>
+					</div> -->
+                </div>
+
+
+                <div class="col-span-6">
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-6 lg:col-span-3">
+                            <label for="tipofecha" class="f-outputlabel required">Modo fecha</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-6 lg:col-span-6">
+                            <p-select class="w-full" appendTo="body" name="tipofecha" [options]="ltipofechadepreciacion" [(ngModel)]="registro.cdetallefechadeprec" [disabled]="!editable" required
+                                [filter]="true" filterBy="label" (onChange)="cambiaTipoFecha()">
+                            </p-select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-6 lg:col-span-3">
+                            <label for="finidep" class="f-outputlabel required">Fecha inicio Amorti.</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-4 lg:col-span-4">
+                            {{integerToFormatoFechaISO(registro.finiciodepreciacion)}}
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-6 lg:col-span-3">
+                            <label for="ffindep" class="f-outputlabel required">Fecha fin Amorti.</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-4 lg:col-span-4">
+                            {{integerToFormatoFechaISO(registro.ffindepreciacion)}}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+
+            <app-activo-inf-adicional-gad></app-activo-inf-adicional-gad>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="tran === 11">
+                <div class="col-span-12">
+                    <div class="title_separator_bg">
+                        <i class="material-icons">label_outline</i>
+                        <span>Características adicionales</span>
+                    </div>
+                    <hr />
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6" *ngFor="let reg of opeInfAdicional.lregistros">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="{{'campo_'+reg.pk.ccampo}}" class="f-outputlabel {{reg.requerido?'required':''}}">{{reg.nombre}}</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8" *ngIf="reg.tipodatocdetalle!='5'">
+                        <input class="!w-full" type="text" pInputText id="{{'campo_'+reg.pk.ccampo}}" name="{{'campo_'+reg.pk.ccampo}}" maxlength="{{reg.longitud}}" [(ngModel)]="reg.valor"
+                            [disabled]="!editable" [required]="reg.requerido" *ngIf="reg.tipodatocdetalle=='1'" mayusculas />
+
+                        <input class="!w-full" type="text" pInputText id="{{'campo_'+reg.pk.ccampo}}" name="{{'campo_'+reg.pk.ccampo}}" maxlength="{{reg.longitud}}" [(ngModel)]="reg.valor"
+                            [disabled]="!editable" [required]="reg.requerido" *ngIf="reg.tipodatocdetalle=='2'" entero />
+
+                        <p-inputgroup *ngIf="reg.tipodatocdetalle=='3'">
+                            <p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+                            <input class="!w-full" type="text" pInputText id="{{'campo_'+reg.pk.ccampo}}" name="{{'campo_'+reg.pk.ccampo}}" maxlength="{{reg.longitud}}" [(ngModel)]="reg.valor"
+                                [disabled]="!editable" [required]="reg.requerido" numero />
+                        </p-inputgroup>
+
+                        <p-datepicker appendTo="body" id="{{'campo_'+reg.pk.ccampo}}" name="{{'campo_'+reg.pk.ccampo}}" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+                            [yearRange]="anioactual-100+':'+anioactual" [dateFormat]="formatofecha" [(ngModel)]="reg.mdatos.valor" [disabled]="!editable" [required]="reg.requerido"
+                            *ngIf="reg.tipodatocdetalle=='4'" showButtonBar="true"></p-datepicker>
+                        <textarea variant="filled" class="!w-full" pTextarea id="{{'campo_'+reg.pk.ccampo}}" name="{{'campo_'+reg.pk.ccampo}}" maxlength="{{reg.longitud}}" [(ngModel)]="reg.valor"
+                            [disabled]="!editable" [required]="reg.requerido" *ngIf="reg.tipodatocdetalle=='6'" mayusculas rows="4"></textarea>
+                    </div>
+
+                    <div class="col-span-10 md:col-span-1" *ngIf="reg.tipodatocdetalle=='5'">
+                        <input class="!w-full" id="{{'campo_'+reg.pk.ccampo}}" name="{{'campo_'+reg.pk.ccampo}}" type="text" pInputText [ngModel]="reg.valorcdetalle" [required]="reg.requerido"
+                            [readOnly]="true" />
+                    </div>
+                    <div class="col-span-11 md:col-span-6" *ngIf="reg.tipodatocdetalle=='5'">
+                        <input class="!w-full" type="text" pInputText id="{{'ncatalogo_'+reg.pk.ccampo}}" name="{{'ncatalogo_'+reg.pk.ccampo}}" [(ngModel)]="reg.mdatos.ncatalogo"
+                            [required]="reg.requerido" [readOnly]="true" />
+                    </div>
+                    <div class="col-span-1 md:col-span-1" *ngIf="reg.tipodatocdetalle=='5'">
+                        <button pButton type="button" (click)="opeInfAdicional.mostrarLovCatalogos(reg)" *ngIf="editable" class="f-float-right" icon="pi pi-directions" class="p-button-rounded">
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+
+
+
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="tran === 11">
+                <div class="col-span-12">
+                    <div class="title_separator_bg">
+                        <i class="material-icons">label_outline</i>
+                        <span>Datos de registro</span>
+                    </div>
+                    <hr />
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                    <div class="col-span-12 md:col-span-6 lg:col-span-3">
+                        <label for="fingreso" class="f-outputlabel">F.Ingreso</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-4">
+                        {{integerToFormatoFechaISO(registro.fingreso)}}
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                    <div class="col-span-12 md:col-span-6 lg:col-span-3">
+                        <label for="cusuarioing" class="f-outputlabel">Usuario ingr.</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-4">
+                        {{registro.cusuarioingreso}}
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                    <div class="col-span-12 md:col-span-6 lg:col-span-3">
+                        <label for="fingreso" class="f-outputlabel">Estado</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-4">
+                        {{registro.mdatos.nestatus}}
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                    <div class="col-span-12 md:col-span-6 lg:col-span-3">
+                        <label for="fingreso" class="f-outputlabel">Persona asignada</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-4">
+                        {{registro.mdatos.nasignado}}
+                    </div>
+                </div>
+            </div>
+
+
+
+            <div class="col-span-12" *ngIf="tran === 12">
+                <div class="col-span-12">
+                    <div class="title_separator_bg">
+                        <i class="material-icons">label_outline</i>
+                        <span>Datos de la venta</span>
+                    </div>
+                    <hr />
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-2">
+                        <label for="obsven" class="f-outputlabel required">Comentario de la venta</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-10 md:col-start-2">
+                        <textarea variant="filled" class="!w-full" pTextarea name="obsven" [(ngModel)]="mcampos.observaciones" rows="2" mayusculas maxlength="200" required></textarea>
+                    </div>
+                </div>
+
+
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="depau" class="f-outputlabel">Amortización acumulada</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-2">
+                        <input class="!w-full" type="text" pInputText name="depau" [(ngModel)]="mcampos.depacumulada" maxlength="20" numero [disabled]="true" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="ivaven" class="f-outputlabel">Iva en ventas</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-2">
+                        <input class="!w-full" type="text" pInputText name="ivaven" [(ngModel)]="mcampos.iva" maxlength="20" numero [disabled]="true" />
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="col-span-12" *ngIf="tran === 13">
+                <div class="col-span-12">
+                    <div class="title_separator_bg">
+                        <i class="material-icons">label_outline</i>
+                        <span>Datos de la baja</span>
+                    </div>
+                    <hr />
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-2">
+                        <label for="obsbaja" class="f-outputlabel required">Comentario de la baja</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-10 md:col-start-2">
+                        <textarea variant="filled" class="!w-full" pTextarea name="obsbaja" [(ngModel)]="mcampos.observaciones" rows="2" mayusculas maxlength="200" required></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-span-12" *ngIf="tran === 14">
+                <div class="col-span-12">
+                    <div class="title_separator_bg">
+                        <i class="material-icons">label_outline</i>
+                        <span>Datos de la donación</span>
+                    </div>
+                    <hr />
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-2">
+                        <label for="obsdon" class="f-outputlabel required">Comentario de la donación</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-10 md:col-start-2">
+                        <textarea variant="filled" class="!w-full" pTextarea name="obsdon" [(ngModel)]="mcampos.observaciones" rows="2" mayusculas maxlength="200" required></textarea>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </form>
+</div>

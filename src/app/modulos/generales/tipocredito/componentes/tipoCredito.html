@@ -1,0 +1,207 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Tipo Crédito</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="100" class="!text-left">C&oacute;digo</th>
+						<th class="!text-left">Nombre</th>
+						<th width="120" class="!text-left">Días paso Vencido</th>
+						<th width="100" class="!text-left">C&oacute;digo BCE</th>
+						<th width="100" class="!text-left">Cuenta BCE</th>
+						<th width="100" class="!text-left">Tasa máxima legal</th>
+						<th width="100" class="!text-left">C&oacute;digo central riesgos</th>
+						<th width="50" class="!text-left">CSEPS</th>
+						<th width="100" class="!text-left">Acciones</th>
+					</tr>
+					<tr>
+						<th class="!text-right"><input class="!w-full" type="text" pInputText name="ffreq" [(ngModel)]="mfiltros.pk" autofoco mayusculas maxlength="3"
+								(keyup.enter)="ejecutarCons($event)" /></th>
+						<th class="!text-left"><input class="!w-full" type="text" pInputText name="fnombre" [(ngModel)]="mfiltros.nombre" mayusculas maxlength="60"
+								(keyup.enter)="ejecutarCons($event)" /></th>
+						<th></th>
+						<th></th>
+						<th></th>
+						<th></th>
+						<th></th>
+						<th></th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td width="100" class="!text-left">{{reg.pk}}</td>
+						<td class="!text-left">{{reg.nombre}}</td>
+						<td width="120" class="!text-left">{{reg.diasgraciapasovencido}}</td>
+						<td width="100" class="!text-left">{{reg.clegal}}</td>
+						<td width="100" class="!text-left">{{reg.ccuenta}}</td>
+						<td width="100" class="!text-left">{{reg.tasamaxima}}</td>
+						<td width="100" class="!text-left">{{reg.clegalcentralriesgo}}</td>
+						<td width="50" class="!text-left">{{reg.cseps}}</td>
+						<td width="100">
+							<div class="f-table-actions">
+								<acciones-reg [componente]="componentehijo" [reg]="reg" [mostrarEliminar]="false"></acciones-reg>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+				<!-- <ng-template pTemplate="summary">
+					<div class="f-acciones-footer" *ngIf="ins">
+						<button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+					</div>
+				</ng-template> -->
+			</p-table>
+		</div>
+	</div>
+</div>
+
+
+
+<p-dialog appendTo="body" header="Idioma" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center">
+	<form #formDialogoProv="ngForm" autocomplete="off">
+		<div class="f-dialogo" style="max-width: 600px">
+			<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="pk" class="f-outputlabel required">Código</label>
+					</div>
+					<div class="col-span-12 md:col-span-3">
+						<input class="!w-full" type="text" pInputText id="pk" name="pk" [(ngModel)]="registro.pk" autofoco required mayusculas maxlength="3" [disabled]="true" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="nombre" class="f-outputlabel required">Nombre:</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<input class="!w-full" type="text" pInputText id="nombre" name="nombre" [(ngModel)]="registro.nombre" required mayusculas maxlength="100" [disabled]="true" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="moneda" class="f-outputlabel">Grupo de crédito</label>
+					</div>
+					<div class="col-span-12 md:col-span-4 lg:col-span-4">
+						<p-select class="w-full" appendTo="body" name="moneda" [options]="lgrupocredito" [(ngModel)]="registro.cgrupotipocredito" [disabled]="true" required [filter]="true"
+							filterBy="label"></p-select>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="diasgraciapasovencido" class="f-outputlabel required">Días paso Vencido:</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<input class="!w-full" type="text" pInputText id="diasgraciapasovencido" name="diasgraciapasovencido" [(ngModel)]="registro.diasgraciapasovencido" required entero maxlength="3"
+							[disabled]="true" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="clegal" class="f-outputlabel required">C&oacute;digo BCE:</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<input class="!w-full" type="text" pInputText id="clegal" name="clegal" [(ngModel)]="registro.clegal" required entero maxlength="2" [disabled]="true" />
+					</div>
+				</div>
+
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="tasamaxima" class="f-outputlabel required">Tasa máxima legal:</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<input class="!w-full" type="text" pInputText id="tasamaxima" name="tasamaxima" [(ngModel)]="registro.tasamaxima" required numero maxlength="5" [disabled]="true" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="ccuenta" class="f-outputlabel required">Cuenta contable segmento BCE:</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<input class="!w-full" type="text" pInputText id="ccuenta" name="ccuenta" [(ngModel)]="registro.ccuenta" required entero maxlength="6" [disabled]="true" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="ccentriesgos" class="f-outputlabel required">Código central de riesgos:</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<input class="!w-full" type="text" pInputText id="ccentriesgos" name="ccentriesgos" [(ngModel)]="registro.clegalcentralriesgo" required mayusculas maxlength="5"
+							[disabled]="true" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label class="f-outputlabel required">CSEPS:</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<input class="!w-full" type="text" pInputText id="cseps" name="cseps" [(ngModel)]="registro.cseps" required mayusculas maxlength="2" [disabled]="!editable" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="cbce" class="f-outputlabel required">C&oacute;digo CBCE:</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<input class="!w-full" type="text" pInputText id="cbce" name="cbce" [(ngModel)]="registro.cbce" required mayusculas maxlength="3" [disabled]="!editable" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="nvendede" class="f-outputlabel">Nivel ventas desde:</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<input class="!w-full" type="text" pInputText id="nvendede" name="nvendede" [(ngModel)]="registro.nivelventasdesde" numero maxlength="12" [disabled]="!editable" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="nvenhasta" class="f-outputlabel">Nivel ventas hasta:</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<input class="!w-full" type="text" pInputText id="nvenhasta" name="nvenhasta" [(ngModel)]="registro.nivelventashasta" numero maxlength="12" [disabled]="!editable" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="montodesde" class="f-outputlabel">Monto crédito desde:</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<input class="!w-full" type="text" pInputText id="montodesde" name="montodesde" [(ngModel)]="registro.montocreditodesde" numero maxlength="12" [disabled]="true" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="montohasta" class="f-outputlabel">Monto crédito hasta:</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<input class="!w-full" type="text" pInputText id="montohasta" name="montohasta" [(ngModel)]="registro.montocreditohasta" numero maxlength="12" [disabled]="true" />
+					</div>
+				</div>
+
+			</div>
+			<footer>
+				<acciones-dialogo [formAcciones]="formDialogoProv" [componente]="componentehijo"></acciones-dialogo>
+			</footer>
+		</div>
+	</form>
+</p-dialog>

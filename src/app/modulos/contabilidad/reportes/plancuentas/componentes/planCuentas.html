@@ -1,0 +1,64 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+	</div>
+
+
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-3 "></div>
+
+			<div class="col-span-12 md:col-span-6">
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-2"></div>
+					<div class="col-span-4">
+						<label for="sucursal" class="f-outputlabel-left">DESDE</label>
+					</div>
+					<div class="col-span-4">
+						<label for="sucursal" class="f-outputlabel-left">HASTA</label>
+					</div>
+					<div class="col-span-2">
+					</div>
+				</div>
+
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-2">
+						<label for="cuentainicio" class="f-outputlabel required">Cuenta</label>
+					</div>
+					<div class="col-span-2">
+						<input class="!w-full" type="text" pInputText id="ctaini" name="ctaini" [(ngModel)]="mcampos.cuentainicio" [disabled]="true" />
+					</div>
+					<div class="col-span-1 md:col-span-2">
+						<button pButton type="button" name="lovcuentasContables" [disabled]="todasLasCuentas" (click)="mostrarlovcuentasContablesIni()" icon="pi pi-directions"
+							class="p-button-rounded"></button>
+					</div>
+
+					<div class="col-span-2">
+						<input class="!w-full" type="text" pInputText id="ctafin" name="ctafin" [(ngModel)]="mcampos.cuentafin" [disabled]="true" />
+					</div>
+					<div class="col-span-1 md:col-span-2">
+						<button pButton type="button" name="lovcuentasContables" [disabled]="todasLasCuentas" (click)="mostrarlovcuentasContablesFin()" icon="pi pi-directions"
+							class="p-button-rounded"></button>
+					</div>
+					<div class="col-span-1 flex items-center gap-2">
+						<p-checkbox size="large" name="allcuenta" [(ngModel)]="todasLasCuentas" [binary]="true" (onChange)="actualizarTodasCuentas()"></p-checkbox>
+						<label for="todosestados" class="text-base"> Todos</label>
+					</div>
+
+				</div>
+
+
+			</div>
+		</div>
+
+
+		<app-lov-cuentas-contables (eventoCuentaContable)=fijarLovCuentasContableSelec($event)></app-lov-cuentas-contables>
+	</form>
+
+	<div class="f-datacontent grid grid-cols-12 gap-1">
+		<div class="col-span-12">
+			<app-jasper [componente]="componentehijo" [formulario]="formFiltros" [mostrarVisorDialogo]="true" clasealineacion="!text-center"></app-jasper>
+		</div>
+	</div>
+</div>

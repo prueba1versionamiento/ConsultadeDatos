@@ -1,0 +1,34 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+    </div>
+
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+        <!--<div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="tran === 619">-->
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+
+            <div class="col-span-12 md:col-span-10">
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-1">
+                        <label for="sucinicio" class="f-outputlabel required">Identificación</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-2">
+                        <input class="!w-full" type="text" pInputText id="sini" name="sini" [(ngModel)]="mcampos.coperacion" required />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+
+    <div class="f-datacontent grid grid-cols-12 gap-1" *ngIf="tran === 619">
+        <div class="grid grid-cols-12 col-span-12 md:col-span-6 md:col-start-4 gap-1">
+            <div class="col-span-12 md:col-span-3">
+                <label class="f-outputlabel">Visualizar Reportes</label>
+            </div>
+            <div class="col-span-12 md:col-span-8">
+                <app-jasper #vista [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporteAhoProgramado"></app-jasper>
+            </div>
+        </div>
+    </div>
+
+</div>

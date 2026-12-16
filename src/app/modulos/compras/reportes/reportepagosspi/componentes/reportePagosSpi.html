@@ -1,0 +1,47 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+    </div>
+
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+        <div class="col-span-12 md:col-span-8">
+            <div class="col-span-12 mb-1">
+                <div class="title_separator f-margin-0">
+                    <i class="material-icons">info</i>
+                    <span>Escoja la fecha</span>
+                </div>
+                <hr />
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="fdesde" class="f-outputlabel required">Fecha desde:</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <p-datepicker appendTo="body" name="fdesde" [(ngModel)]="mcampos.camposfecha.finicio" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+                        [yearRange]="anioactual-100+':'+anioactual" [dateFormat]="formatofecha" [maxDate]="mcampos.camposfecha.ffin" required showButtonBar="true"></p-datepicker>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="fdesde" class="f-outputlabel required">Fecha hasta:</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <p-datepicker appendTo="body" name="fhasta" [(ngModel)]="mcampos.camposfecha.ffin" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+                        [yearRange]="anioactual-100+':'+anioactual" [dateFormat]="formatofecha" [minDate]="mcampos.camposfecha.finicio" required showButtonBar="true"></p-datepicker>
+                </div>
+            </div>
+        </div>
+    </form>
+
+    <div class="f-datacontent grid justify-center ">
+        <div class="col-span-6 md:col-span-3">
+            <div class="col-span-12">
+                <label class="f-outputlabel-normal text-center">Reporte</label>
+            </div>
+            <div class="col-span-12 text-center">
+                <app-jasper #reportespi [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporteSpi"> </app-jasper>
+            </div>
+        </div>
+    </div>
+</div>

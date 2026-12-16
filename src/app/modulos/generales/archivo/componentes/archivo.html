@@ -1,0 +1,143 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+</div>
+
+<div class="f-datacontent grid grid-cols-12">
+	<div class="col-span-12">
+		<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+			<ng-template pTemplate="caption">
+				<div class="text-lg font-bold">Tipos de Archivos</div>
+				<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+			</ng-template>
+			<ng-template pTemplate="header">
+				<tr>
+					<th class="!text-left" width="60">Codigo</th>
+					<th class="!text-left">Nombre</th>
+					<th class="!text-left">Bean Registro</th>
+					<th class="!text-left">Bean Finalizacion</th>
+					<th class="!text-left">Entiy Bean</th>
+					<th class="!text-left">Separador S/N</th>
+					<th class="!text-left">Separador</th>
+					<th class="!text-left">Estado</th>
+					<th width="100" class="!text-left">Acciones</th>
+				</tr>
+				<tr>
+					<th class="!text-right" width="60"><input class="!w-full" type="text" pInputText name="fpk" [(ngModel)]="mfiltros.pk" entero maxlength="2" autofoco (keyup.enter)="consultar()" />
+					</th>
+					<th class="!text-left"><input class="!w-full" type="text" pInputText name="fnombre" [(ngModel)]="mfiltros.nombre" mayusculas maxlength="60" (keyup.enter)="consultar()" /></th>
+					<th></th>
+					<th></th>
+					<th></th>
+					<th></th>
+					<th></th>
+					<th></th>
+					<th width="100"></th>
+				</tr>
+			</ng-template>
+			<ng-template pTemplate="body" let-reg>
+				<tr>
+					<td class="!text-left" width="60">{{reg.pk}}</td>
+					<td class="!text-left">{{reg.nombre}}</td>
+					<td class="!text-left">{{reg.claseregistro}}</td>
+					<td class="!text-left">{{reg.clasefinalizacion}}</td>
+					<td class="!text-left">{{reg.entitybean}}</td>
+					<td class="!text-left">{{reg.tieneseparador}}</td>
+					<td class="!text-left">{{reg.separadorcolumnas}}</td>
+					<td class="!text-left">
+						<p-select class="w-full" appendTo="body" [options]="lestado" [disabled]="true" [ngModel]="reg.activo" [filter]="true" filterBy="label"></p-select>
+					</td>
+					<td width="100">
+						<div class="f-table-actions">
+							<acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+						</div>
+					</td>
+				</tr>
+			</ng-template>
+			<ng-template pTemplate="summary">
+				<div class="f-acciones-footer" *ngIf="ins">
+					<button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+				</div>
+			</ng-template>
+		</p-table>
+	</div>
+</div>
+
+
+<p-dialog appendTo="body" header="Tipo de Archivos" [(visible)]="mostrarDialogoGenerico" modal]="true" position="center">
+	<form #formDialogoProv="ngForm" autocomplete="off">
+		<div class="f-dialogo" style="max-width: 700px">
+			<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="nombre" class="f-outputlabel">Nombre</label>
+					</div>
+					<div class="col-span-12 md:col-span-7">
+						<input class="!w-full" type="text" pInputText id="nombre" name="nombre" [(ngModel)]="registro.nombre" required mayusculas autofoco maxlength="40" [disabled]="!editable" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="claseregistro" class="f-outputlabel required">Clase Registro</label>
+					</div>
+					<div class="col-span-12 md:col-span-7">
+						<input class="!w-full" type="text" pInputText id="claseregistro" name="claseregistro" [(ngModel)]="registro.claseregistro" required maxlength="40" [disabled]="!editable" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="clasefinalizacion" class="f-outputlabel required">Clase Finalizacion</label>
+					</div>
+					<div class="col-span-12 md:col-span-7">
+						<input class="!w-full" type="text" pInputText id="clasefinalizacion" name="clasefinalizacion" [(ngModel)]="registro.clasefinalizacion" maxlength="10" [disabled]="!editable" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="entitybean" class="f-outputlabel required">Entity Bean</label>
+					</div>
+					<div class="col-span-12 md:col-span-7">
+						<input class="!w-full" type="text" pInputText id="entitybean" name="entitybean" [(ngModel)]="registro.entitybean" maxlength="200" [disabled]="!editable" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="tieneseparador" class="f-outputlabel required">Separador S/N </label>
+					</div>
+					<div class="col-span-12 md:col-span-7">
+						<p-checkbox size="large" name="otorgaanticipo" [(ngModel)]="registro.tieneseparador" [binary]="true"></p-checkbox>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="separadorcolumnas" class="f-outputlabel required">Separador</label>
+					</div>
+					<div class="col-span-12 md:col-span-4">
+						<p-select class="w-full" appendTo="body" id="separadorcolumnas" name="separadorcolumnas" [options]="lcharSeparacion" [(ngModel)]="registro.separadorcolumnas" required
+							[disabled]="!editable" [filter]="true" filterBy="label"></p-select>
+					</div>
+				</div>
+
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="estado" class="f-outputlabel required">Estado</label>
+					</div>
+					<div class="col-span-12 md:col-span-4">
+						<p-select class="w-full" appendTo="body" id="estado" name="estado" [options]="lestado" [(ngModel)]="registro.activo" required [disabled]="!editable" [filter]="true"
+							filterBy="label"></p-select>
+					</div>
+				</div>
+			</div>
+			<footer>
+				<acciones-dialogo [formAcciones]="formDialogoProv" [componente]="componentehijo"></acciones-dialogo>
+			</footer>
+		</div>
+	</form>
+</p-dialog>

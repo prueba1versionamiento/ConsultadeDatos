@@ -1,0 +1,129 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+    </div>
+
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+        <div class="grid grid-cols-12 col-span-12 gap-1">
+            <div class="col-span-12 md:col-span-2">
+                <label for="fnotcredito" class="f-outputlabel required">Nota crédito:</label>
+            </div>
+            <div class="col-span-12 md:col-span-4">
+                <p-selectButton [unselectable]="true" styleClass="!w-full" style="width: 100% !important;" name="tipoitem" [options]="ltipnota" [(ngModel)]="mcampos.confirmados"
+                    (onChange)="manejaNotaCredito($event)">
+                </p-selectButton>
+            </div>
+        </div>
+    </form>
+
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="col-span-12">
+            <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Motivos notas de crédito débito</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="40" class="!text-right">Código</th>
+                        <th width="70" class="!text-left">Cuenta</th>
+                        <th width="70" class="!text-left">Tipo Nota</th>
+                        <th width="70" class="!text-center">Es modificación items?</th>
+                        <th width="120" class="!text-left">Nombre</th>
+                        <th width="80" class="!text-center"> Acciones</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td width="40" class="!text-right">{{reg.pk}}</td>
+                        <td width="70" class="!text-left">{{reg.ccuenta}}</td>
+                        <td width="70" class="!text-left">{{reg.mdatos.nnota}} </td>
+                        <td width="70">
+                            <div class="flex justify-center">
+                                <p-checkbox size="large" [ngModel]="reg.esmodificacionitems" [binary]="true" [disabled]="true"></p-checkbox>
+                            </div>
+                        </td>
+                        <td width="120" class="!text-left">{{reg.nombre}}</td>
+                        <td width="80" class="!text-center">
+                            <div class="flex justify-center">
+                                <acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="summary">
+                    <div class="f-acciones-footer" *ngIf="ins">
+                        <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+                    </div>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>
+
+
+
+<p-dialog appendTo="body" header="Motivo nota crédito débito" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" [style]="{width: '650px'}">
+    <form #formDialogo="ngForm" autocomplete="off">
+        <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="pkcdetalle" class="f-outputlabel required">Código:</label>
+                </div>
+                <div class="col-span-12 md:col-span-3">
+                    <input class="!w-full" type="text" pInputText id="pkcdetalle" name="pkcdetalle" [(ngModel)]="registro.pk" [disabled]="true" entero />
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="ctacont" class="f-outputlabel required">Cuenta Contable:</label>
+                </div>
+                <div class="col-span-12 md:col-span-4">
+                    <input class="!w-full" type="text" pInputText id="ncta" name="ncta" [(ngModel)]="registro.mdatos.ncuenta" required [disabled]="!editable" readonly />
+                </div>
+                <div class="col-span-12 md:col-span-3">
+                    <input class="!w-full" type="text" pInputText id="ctacont" name="ctacont" [(ngModel)]="registro.ccuenta" [disabled]="!editable" readonly />
+                </div>
+                <div class="col-span-12 md:col-span-1">
+                    <button pButton type="button" (click)="mostrarLovCuentaContable()" icon="pi pi-directions" class="p-button-rounded" *ngIf="editable"></button>
+                </div>
+                <app-lov-cuentas-contables (eventoCuentaContable)=fijarLovCuentaContableSelec($event) class="!text-right"></app-lov-cuentas-contables>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="fesnotacred" class="f-outputlabel required">Es nota crédito:</label>
+                </div>
+                <div class="col-span-12 md:col-span-3">
+                    <p-selectButton [unselectable]="true" styleClass="!w-full" style="width: 100% !important;" name="tipoitem" [options]="ltipnota" [(ngModel)]="registro.esnotacredito"
+                        [disabled]="!editable" (onChange)="fijarTipoNota($event)">
+                    </p-selectButton>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 items-center">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="fmodiitems" class="f-outputlabel required">Es modificación items:</label>
+                </div>
+                <div class="col-span-12 md:col-span-3">
+                    <p-checkbox size="large" name="fmodiitems" [(ngModel)]="registro.esmodificacionitems" [binary]="true"></p-checkbox>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="fnombre" class="f-outputlabel required">Nombre:</label>
+                </div>
+                <div class="col-span-12 md:col-span-7">
+                    <input class="!w-full" type="text" pInputText id="fnombre" name="fnombre" [(ngModel)]="registro.nombre" mayusculas [disabled]="!editable" required maxlength="150">
+                </div>
+            </div>
+
+        </div>
+        <footer>
+            <acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo"></acciones-dialogo>
+        </footer>
+    </form>
+</p-dialog>

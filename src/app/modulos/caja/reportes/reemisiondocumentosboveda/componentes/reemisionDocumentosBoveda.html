@@ -1,0 +1,27 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+    </div>
+
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+        <div class="col-span-12 md:col-span-10 md:col-start-2">
+            <div class="col-span-12 md:col-span-10">
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-2">
+                        <label for="ageinicio" class="f-outputlabel required">Reporte</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-6">
+                        <p-select class="w-full" appendTo="body" id="reporteUsuarios" name="reporteUsuarios" [options]="lReportesTransacciones" required [filter]="true" filterBy="label"
+                            [(ngModel)]="mcampos.tiporeporte" (onChange)="cambiarTransaccion()"></p-select>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </form>
+    <app-boveda-mov-sub [hidden]="!(mcampos.tiporeporte === '900')"></app-boveda-mov-sub>
+    <app-entrega-recepcion-efectivo-sub [hidden]="!(mcampos.tiporeporte === '801')"></app-entrega-recepcion-efectivo-sub>
+    <app-concierre-caja-sub [hidden]="!(mcampos.tiporeporte === '715')"></app-concierre-caja-sub>
+    <app-bovedabanco-sub [hidden]="!(mcampos.tiporeporte === '640' || mcampos.tiporeporte === '639')"></app-bovedabanco-sub>
+    <app-dep-cheq-sub [hidden]="!(mcampos.tiporeporte === '905')"></app-dep-cheq-sub>
+</div>

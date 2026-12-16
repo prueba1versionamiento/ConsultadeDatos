@@ -1,0 +1,60 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="col-span-12">
+            <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Perfiles</div>
+                    <acciones-consulta [componente]="componentehijo" [consulta]="false"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="80" class="!text-left">C&oacute;digo</th>
+                        <th class="!text-left">Perfil</th>
+                        <th class="!text-left">Canal</th>
+                        <th width="150" class="!text-left">Acciones</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td width="80" class="!text-left">{{reg.pk.crol}}</td>
+                        <td class="!text-left">{{reg.mdatos.nrol}}</td>
+                        <td class="!text-left">{{reg.mdatos.ncanal}}</td>
+                        <td width="150">
+                            <div class="f-table-actions">
+                                <acciones-reg [componente]="componentehijo" [reg]="reg" [hidden]="desabilita"></acciones-reg>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="summary">
+                    <div class="f-acciones-footer" *ngIf="ins" [hidden]="desabilita">
+                        <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Agregar Perfil" class="f-btn f-float-left p-button-warn"></button>
+                    </div>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>
+
+
+
+
+<p-dialog appendTo="body" header="Perfil" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" [style]="{width: '500px'}">
+    <form #formDialogoRol="ngForm" autocomplete="off">
+        <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="perfil" class="f-outputlabel required">Perfil</label>
+                </div>
+                <div class="col-span-12 md:col-span-9">
+                    <p-select class="w-full" appendTo="body" name="perfil" [options]="lperfiles" [(ngModel)]="registro.pk.crol" [disabled]="!editable" required [filter]="true" filterBy="label"
+                        (onChange)="registrarEtiqueta(registro, lperfilesall, 'pk.crol', 'nrol', 'pk.crol', 'nombre'); registrarEtiqueta(registro, lperfilesall, 'pk.crol', 'ncanal', 'pk.crol', 'mdatos.ncanal')"
+                        appendTo="body"></p-select>
+                </div>
+            </div>
+        </div>
+        <footer>
+            <acciones-dialogo [formAcciones]="formDialogoRol" [componente]="componentehijo"></acciones-dialogo>
+        </footer>
+    </form>
+</p-dialog>

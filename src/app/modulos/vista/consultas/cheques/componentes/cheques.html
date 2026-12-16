@@ -1,0 +1,64 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+		<div class="col-span-12 md:col-span-8 my-4">
+			<app-lov-oper-vista (eventoOperVista)="fijarLovOperacionVistaSelec($event)" [componentePadre]="componentehijo"></app-lov-oper-vista>
+		</div>
+
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-8">
+			<div class="col-span-12 md:col-span-3">
+				<label for="fnumero" class="f-outputlabel required">Número cheque inicial</label>
+			</div>
+			<div class="col-span-2 md:col-span-2">
+				<input class="!w-full" type="text" pInputText id="fnumero" name="fnumero" [(ngModel)]="mcampos.numeroini" [readOnly]="false" entero />
+			</div>
+			<div class="col-span-12 md:col-span-1"></div>
+			<div class="col-span-12 md:col-span-3">
+				<label for="fnumero" class="f-outputlabel required">Número cheque final</label>
+			</div>
+			<div class="col-span-2 md:col-span-2">
+				<input class="!w-full" type="text" pInputText id="fnumero" name="fnumero" [(ngModel)]="mcampos.numerofin" [readOnly]="false" entero />
+			</div>
+		</div>
+	</form>
+
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Cheques</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th class="!text-left">Número</th>
+						<th class="!text-left">Estado</th>
+						<th class="!text-left">Fecha</th>
+						<th class="!text-left">Beneficiario</th>
+						<th class="!text-right">Monto</th>
+						<th class="!text-right">Multa</th>
+						<th class="!text-right">Multa pendiente</th>
+						<th class="!text-right">Comisión</th>
+						<th class="!text-right">Comisión pendiente</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td width="100" class="!text-left">{{reg.pk.numero}}</td>
+						<td class="!text-left">{{reg.mdatos.nestado}}</td>
+						<td class="!text-left">{{reg.fcontable}}</td>
+						<td class="!text-left">{{reg.nombrebeneficiario}}</td>
+						<td class="!text-right">{{reg.monto}}</td>
+						<td class="!text-right">{{reg.montomulta}}</td>
+						<td class="!text-right">{{reg.multapendientecobro}}</td>
+						<td class="!text-right">{{reg.montocomision}}</td>
+						<td class="!text-right">{{reg.comisionpendientecobro}}</td>
+					</tr>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>

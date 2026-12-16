@@ -1,0 +1,57 @@
+<div class="f-acciones-cabecera grid grid-cols-1">
+    <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+</div>
+<br />
+<div class="grid grid-cols-12">
+    <p-fileUpload [chooseLabel]="nombreArchivoGeneral || 'Carga archivo tarjeta Débito'" [chooseIcon]="!estaVacio(nombreArchivoGeneral) ? 'pi pi-check' : 'pi pi-upload'" [auto]="true" #fileUp
+        name="archivoimagen[]" (onSelect)="onSelectArchivoImagen($event)" accept=".txt" maxFileSize="1000000" [showUploadButton]="false" class="col-span-12">
+    </p-fileUpload>
+</div>
+<br />
+
+<p-tabView>
+    <p-tabPanel header="Tarjeta de Debito" [selected]="true">
+        <p-table [value]="lregistros">
+            <ng-template pTemplate="caption">
+                <div class="grid grid-cols-12 gap-1">
+                    <div class="col-span-6 text-lg font-bold flex justify-start">Tarjetas de Débito</div>
+                    <acciones-consulta [componente]="componentehijo" class="col-span-6" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                </div>
+            </ng-template>
+            <ng-template pTemplate="header">
+                <tr>
+                    <th>Codigo Operación</th>
+                    <th>Nombre Cuenta</th>
+                    <th>Persona</th>
+                    <th class="!text-center">Usuario Carga</th>
+                    <th class="!text-center">Fecha Carga</th>
+                    <th>Acciones</th>
+                </tr>
+                <tr>
+                    <th>
+                        <input class="!w-full" pInputText type="text" [(ngModel)]="mfiltros.pk" entero placeholder="Filtro" class="w-full" (keyup.enter)="consultar()" />
+                    </th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-reg>
+                <tr>
+                    <td>{{ reg.pk }}</td>
+                    <td>{{ reg.mdatos.ncuentaproducto}}</td>
+                    <td>{{ reg.mdatos.npersona}}</td>
+                    <td class="!text-center">{{ reg.mdatos.cusuariocargar }}</td>
+                    <td class="!text-center">{{ reg.mdatos.fcargaarchivo | date:'y-MM-dd HH:mm:ss' }}</td>
+                    <td>
+                        <button type="button" class="w-full" pButton (click)="selectRegistroR($event, reg)" icon="pi pi-pencil" class="p-button-rounded" title="Editar"></button>
+                    </td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </p-tabPanel>
+    <p-tabPanel header="Bitacora">
+        <app-insertarzima-bit [cmoduloarchivo]="cmodarchivo" [ctipoarchivo]="ctipoarchivo" class="w-full"></app-insertarzima-bit>
+    </p-tabPanel>
+    <p-tabPanel header="Log de errores">
+        <app-insertarzima-biterror [cmoduloarchivo]="cmodarchivo" [ctipoarchivo]="ctipoarchivo" class="w-full"></app-insertarzima-biterror>
+    </p-tabPanel>
+</p-tabView>
+<p-confirmPopup></p-confirmPopup>

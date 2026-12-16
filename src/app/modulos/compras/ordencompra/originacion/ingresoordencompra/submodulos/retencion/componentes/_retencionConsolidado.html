@@ -1,0 +1,35 @@
+<div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1">
+    <div class="col-span-12" style="max-height: 400px;">
+        <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px">
+            <ng-template pTemplate="header">
+                <tr>
+                    <th width="100" class="!text-left">Tipo de Impuesto</th>
+                    <th width="70" class="!text-right">Base imponible</th>
+                    <th width="70" class="!text-right">Código retención</th>
+                    <th width="70" class="!text-right">Porcentaje</th>
+                    <th width="70" class="!text-right">Valor retenido</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-reg>
+                <tr>
+                    <td width="100" class="!text-left">{{reg.mdatos.ntipoimpuesto}}</td>
+                    <td width="70" class="!text-right">{{reg.baseimponible | number:'1.2-2'}}</td>
+                    <td width="70" class="!text-right">{{reg.mdatos.clegal}}</td>
+                    <td width="70" class="!text-right">{{reg.porcentaje | number:'1.2-2'}} %</td>
+                    <td width="70" class="!text-right">{{reg.valorretenido | number:'1.2-2'}}</td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="footer">
+                <tr>
+                    <td width="100"></td>
+                    <td width="70"></td>
+                    <td width="70"></td>
+                    <td width="70"></td>
+                    <td width="70" class="!text-right !px-0">
+                        Total: {{ totalretencion | number:'1.2-2' }}
+                    </td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </div>
+</div>

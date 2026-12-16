@@ -1,0 +1,116 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="!(mod==0 && tran ==52)"></acciones-cabecera>
+	</div>
+
+
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+
+		@if(mod == 7 && tran == 75){
+		<div class="col-span-3"></div>
+		<div class="col-span-6">
+			<div class="col-span-12 flex justify-center mb-4">
+				<p class="upload-instructions text-center">
+					Subir archivo en formato <strong>.txt</strong><br>
+					<strong>COPERACION1</strong><br>
+					<strong>COPERACION2</strong><br>
+					<strong>...</strong>
+				</p>
+			</div>
+		</div>
+		<div class="col-span-12"></div>
+		}
+
+		<div class="col-span-3"></div>
+		<div class="col-span-6">
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="fcmodulo" class="f-outputlabel required">Módulo</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<p-select class="w-full" appendTo="body" name="fcmodulo" [options]="lmodulos" [(ngModel)]="rqMantenimiento.cmoduloarchivo" required [disabled]="grabo || isSelected" [filter]="true"
+						filterBy="label" (onChange)="cambiaModulo()">
+					</p-select>
+				</div>
+			</div>
+		</div>
+
+		<div class="col-span-12"></div>
+
+		<div class="col-span-3"></div>
+		<div class="col-span-6">
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="fctipoarchivo" class="f-outputlabel required">Tipo de archivo</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<p-select class="w-full" appendTo="body" name="fctipoarchivo" [options]="ltipoarchivo" [(ngModel)]="rqMantenimiento.ctipoarchivo" (onChange)="seleccionTipoArchivo($event)" required
+						[disabled]="grabo || isSelected" [filter]="true" filterBy="label"></p-select>
+				</div>
+			</div>
+		</div>
+		<div class="col-span-12"></div>
+
+		<div class="col-span-3"></div>
+
+		@if(mod == 7 && tran == 75){
+		<div class="col-span-6">
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="comentario" class="f-outputlabel required">Comentario</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<textarea id="comentario" pTextarea variant="filled" class="w-full" name="comentario" [(ngModel)]="rqMantenimiento.comentario" mayusculas maxlength="299" rows="3" required>
+                        </textarea>
+				</div>
+			</div>
+		</div>
+		}
+
+		@if(esfecha || (mod==0 && tran ==52) ){
+		<div class="col-span-6">
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="fprocesar" class="f-outputlabel required">Fecha proceso</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<p-datepicker appendTo="body" name="fprocesar" [(ngModel)]="mcampos.fprocesar" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+						[yearRange]="anioactual-100+':'+anioactual" [dateFormat]="formatofecha" required showButtonBar="true" [disabled]="grabo"> </p-datepicker>
+				</div>
+			</div>
+		</div>
+		}
+
+	</form>
+
+
+	<div class="f-datacontent grid grid-cols-12 gap-1">
+		@if(!(mod==0 && tran ==52)){
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-3"></div>
+			<div class="col-span-6">
+				<p-fileUpload [chooseLabel]="nombreArchivoGeneral || 'Escoger archivo'" [chooseIcon]="!estaVacio(nombreArchivoGeneral) ? 'pi pi-check' : 'pi pi-upload'" name="archivos[]"
+					(onSelect)="onSelectArchivo($event)" (onClear)="onCancelArchivo($event)" [multiple]="false" accept=".csv,.txt" [uploadLabel]="" maxFileSize="60 * 1024 * 1024"
+					[showUploadButton]="!grabo" [disabled]="grabo" [showCancelButton]="!grabo">
+				</p-fileUpload>
+			</div>
+		</div>
+		}
+
+
+		@if(grabo || (mod==0 && tran ==52)){
+		<div class="col-span-12">
+			<p-tabView>
+				<p-tabPanel header="Bitacora" [selected]="true">
+					<app-bitacora [cmoduloarchivo]="rqMantenimiento.cmoduloarchivo" [ctipoarchivo]="rqMantenimiento.ctipoarchivo" [fconsulta]="mcampos.fprocesar" class="w-full"></app-bitacora>
+				</p-tabPanel>
+				<p-tabPanel header="Log de errores">
+					<app-bitacora-errores [cmoduloarchivo]="rqMantenimiento.cmoduloarchivo" [ctipoarchivo]="rqMantenimiento.ctipoarchivo" [fconsulta]="mcampos.fprocesar"
+						class="w-full"></app-bitacora-errores>
+				</p-tabPanel>
+			</p-tabView>
+		</div>
+		}
+
+	</div>
+</div>

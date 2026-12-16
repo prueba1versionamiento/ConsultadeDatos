@@ -1,0 +1,171 @@
+<div class="f-contenedor-transaccion">
+    <form #formularioUsuario="ngForm" autocomplete="off">
+        <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+            <div class="col-span-12">
+                <div class="title_separator">
+                    <i class="material-icons">adjust</i>
+                    <span>Información del Usuario</span>
+                </div>
+                <hr />
+            </div>
+
+            <acciones-editar [formAcciones]="formularioUsuario" [componentes]="[componentehijo]" class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="!desabilita"></acciones-editar>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-2">
+                    <label for="cusuario" class="f-outputlabel required">Username</label>
+                </div>
+                <div class="col-span-6 md:col-span-2">
+                    <input class="!w-full" type="text" pInputText name="cusuario" [(ngModel)]="registro.pk.cusuario" autofoco required mayusculas maxlength="20"
+                        [disabled]="!registro.esnuevo || !editable || registro.mdatos.esautomatico" />
+                </div>
+
+                <div class="col-span-12 md:col-span-2 flex items-center gap-2">
+                    <p-checkbox size="large" name="automatico" [(ngModel)]="registro.mdatos.esautomatico" [binary]="true" [disabled]="!registro.esnuevo || !editable || mostrarCamposUsuario"
+                        (onChange)="encerarcusuario(registro.mdatos.esautomatico)"></p-checkbox>
+                    <label for="allautomaticouser" class="text-base"> Automático</label>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-2">
+                    <label for="sobrenombre" class="f-outputlabel required">Alias</label>
+                </div>
+                <div class="col-span-12 md:col-span-2">
+                    <input class="!w-full" type="text" pInputText name="sobrenombre" mayusculas [(ngModel)]="registro.sobrenombre" maxlength="30" [disabled]="!editable" autofoco required />
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-2">
+                    <label for="idioma" class="f-outputlabel required">Idioma</label>
+                </div>
+                <div class="col-span-12 md:col-span-4">
+                    <p-select class="w-full" appendTo="body" id="idioma" name="idioma" [options]="lidiomas" [(ngModel)]="registro.cidioma" [disabled]="!editable" required [filter]="true"
+                        filterBy="label"></p-select>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-2">
+                    <label for="sucursal" class="f-outputlabel required">Sucursal</label>
+                </div>
+                <div class="col-span-12 md:col-span-4">
+                    <p-select class="w-full" appendTo="body" id="sucursal" name="sucursal" [options]="lsucursales" [(ngModel)]="registro.csucursal" (onChange)="cambiarSucursal($event)"
+                        [disabled]="!editable" required [filter]="true" filterBy="label"></p-select>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-2">
+                    <label for="agencia" class="f-outputlabel required">Agencia</label>
+                </div>
+                <div class="col-span-12 md:col-span-4">
+                    <p-select class="w-full" appendTo="body" id="agencia" name="agencia" [options]="lagencias" [(ngModel)]="registro.cagencia" [disabled]="!editable" required [filter]="true"
+                        filterBy="label"></p-select>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-2">
+                    <label for="carea" class="f-outputlabel required">Área</label>
+                </div>
+                <div class="col-span-12 md:col-span-4">
+                    <p-select class="w-full" appendTo="body" id="carea" name="carea" [options]="lareas" [(ngModel)]="registro.carea" [disabled]="!editable" required [filter]="true"
+                        filterBy="label"></p-select>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="mostrarCargosUsuario">
+                <div class="col-span-12 md:col-span-2">
+                    <label for="ccargo" class="f-outputlabel required">Cargo</label>
+                </div>
+                <div class="col-span-12 md:col-span-4">
+                    <p-select class="w-full" appendTo="body" id="ccargo" name="ccargo" [options]="lcargos" [(ngModel)]="cargoTalentoHumano" [disabled]="true" required></p-select>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-2">
+                    <label for="impslip" class="f-outputlabel">Nombre de impresora libreta</label>
+                </div>
+                <div class="col-span-12 md:col-span-4">
+                    <input class="!w-full" type="text" pInputText id="impslip" name="impslip" [(ngModel)]="registro.impresoraslip" maxlength="50" [disabled]="!editable" />
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-2">
+                    <label for="imprecibo" class="f-outputlabel">Nombre de impresora recibo</label>
+                </div>
+                <div class="col-span-12 md:col-span-4">
+                    <input class="!w-full" type="text" pInputText id="imprecibo" name="imprecibo" [(ngModel)]="registro.impresorarecibo" maxlength="50" [disabled]="!editable" />
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="mod===2 && tran === 58">
+                <div class="col-span-12 md:col-span-2">
+                    <label for="custodio" class="f-outputlabel">Custodio</label>
+                </div>
+                <div class="col-span-2 md:col-span-1">
+                    <input class="!w-full" id="custodio" name="custodio" type="text" pInputText [(ngModel)]="registro.cusuariocustodio" required [readOnly]="true" [disabled]="!editable" />
+                </div>
+                <div class="col-span-9 md:col-span-3">
+                    <input class="!w-full" type="text" pInputText name="fnpersona" [(ngModel)]="mcampos.npersona" required [readOnly]="true" [disabled]="!editable" />
+                </div>
+                <div class="col-span-1 md:col-span-1">
+                    <button pButton type="button" id="lovusuario" name="lovusuario" (click)="mostrarLovUsuarios()" icon="pi pi-directions" class="p-button-rounded" [disabled]="!editable">
+                    </button>
+                </div>
+                <app-lov-usuarios (eventoCliente)="fijarLovUsuariosSelec($event)"></app-lov-usuarios>
+            </div>
+
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-2">
+                    <label for="cventanillaextension" class="f-outputlabel">Ventanilla de extensión</label>
+                </div>
+                <div class="col-span-2 md:col-span-1">
+                    <input class="!w-full" id="cventanillaextension" name="cventanillaextension" type="text" pInputText [(ngModel)]="registro.cventanillaextension" [readOnly]="true"
+                        [disabled]="!editable" />
+                </div>
+                <div class="col-span-9 md:col-span-3">
+                    <input class="!w-full" type="text" pInputText name="nventanilla" [(ngModel)]="registro.mdatos.nventanilla" [readOnly]="true" [disabled]="!editable" />
+                </div>
+                <div class="col-span-1 md:col-span-1">
+                    <button pButton type="button" id="lovventanilla" name="lovventanilla" (click)="mostrarLovVentanilla()" icon="pi pi-directions" class="p-button-rounded" [disabled]="!editable">
+                    </button>
+                </div>
+                <app-lov-ventanillas-extension (eventoLov)="fijarLovVentanillaSelec($event)"></app-lov-ventanillas-extension>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-2">
+                    <label for="esusuariobpm" class="f-outputlabel">Es Usuario Bpm ?</label>
+                </div>
+                <div class="col-span-12 md:col-span-4">
+                    <p-checkbox size="large" id="esusuariobpm" name="esusuariobpm" [(ngModel)]="registro.usuariobpm" [binary]="true" [disabled]="!editable"></p-checkbox>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-2">
+                    <label for="permiteloginexterno" class="f-outputlabel">Permitir Login Externo?</label>
+                </div>
+                <div class="col-span-12 md:col-span-4">
+                    <p-checkbox size="large" id="permiteloginexterno" name="permiteloginexterno" [(ngModel)]="registro.permiteloginexterno" [binary]="true" [disabled]="!editable"></p-checkbox>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-2">
+                    <label for="observacion" class="f-outputlabel">Observación</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <textarea id="observacion" name="observacion" rows="5" cols="30" variant="filled" class="!w-full" pTextarea [(ngModel)]="registro.observacion" [disabled]="!editable"
+                        [maxlength]="maxCaracteres"></textarea>
+                    <small>{{ registro?.observacion?.length??0 }} / {{ maxCaracteres }}</small>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>

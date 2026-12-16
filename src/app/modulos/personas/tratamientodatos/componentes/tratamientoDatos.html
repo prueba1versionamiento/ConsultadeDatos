@@ -1,0 +1,108 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo" [mostrarRecargar]="mostrarLov"></acciones-cabecera>
+    </div>
+
+    <form #formFiltros="ngForm" *ngIf="mostrarLov" class="f-filtros border border-1">
+        <div class="grid grid-cols-12 gap-1 mb-2">
+            <div class="col-span-12 md:col-span-2">
+                <label for="fcpersona" class="f-outputlabel required">Persona</label>
+            </div>
+            <div class="col-span-12 md:col-span-2">
+                <input class="!w-full" name="fcpersona" type="text" pInputText [ngModel]="mfiltros.pk_cpersona" required [readOnly]="true" />
+            </div>
+            <div class="col-span-12 md:col-span-3">
+                <input class="!w-full" type="text" pInputText id="npersona" name="npersona" [(ngModel)]="mcampos.npersona" [readOnly]="true" />
+            </div>
+            <div class="col-span-12 md:col-span-3">
+                <button pButton type="button" id="lovpersona" name="lovpersona" (click)="mostrarLovPersona()" icon="pi pi-directions" class="p-button-rounded">
+                </button>
+            </div>
+            <app-lov-personas #lovpersona (eventoCliente)="fijarLovPersonaSelec($event)"></app-lov-personas>
+        </div>
+    </form>
+
+    <div class="f-datacontent">
+        <div class="col-span-12">
+            <p-table [value]="[infoSocio]" [scrollable]="true" scrollHeight="200px" dataKey="idreg">
+                <ng-template pTemplate="caption">
+                    <div style="display: flex; justify-content: center;" class="text-lg font-bold">Información del socio</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="false" [siguiente]="false" [consulta]="mostrarLov"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th class="!text-left" style="width: 50%;">Persona vinculada</th>
+                        <th class="!text-left" style="width: 50%;">Identificación</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td class="!text-left">{{reg.nombre}}</td>
+                        <td class="!text-left">{{reg.identificacion}}</td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div><br><br>
+        <div class=" f-filtros grid border border-1 justify-center" *ngIf="mostrarConsentimiento">
+            <div style="display: flex; flex-direction: column;">
+                <div style="align-items: flex-start;">
+                    <div style="display: flex; width: 100%; margin-bottom: 20px;">
+                        <div style="flex: 3; text-align: justify; margin-right: 10px;">{{autorizacionTD}}</div>
+                        <div class="flex flex-row gap-4">
+                            <div class="flex items-center gap-1">
+                                <p-radiobutton size="large" name="group{{i}}td" inputId="rad1" [value]="true" [(ngModel)]="registro.esconsentimientopromocion" />
+                                <label for="rad1" class="ml-2">SI</label>
+                            </div>
+
+                            <div class="flex items-center gap-1">
+                                <p-radiobutton size="large" name="group{{i}}td" inputId="rad2" [value]="false" [(ngModel)]="registro.esconsentimientopromocion" />
+                                <label for="rad2" class="ml-2">NO</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="display: flex; width: 100%; margin-bottom: 20px;">
+                        <div style="flex: 3; text-align: justify; margin-right: 10px;">{{autorizacionCE}}</div>
+                        <div class="flex flex-row gap-4">
+                            <div class="flex items-center gap-1">
+                                <p-radiobutton size="large" name="group{{i}}ce" inputId="rad3" [value]="true" [(ngModel)]="registro.esconsentimientocompartir" />
+                                <label for="rad3" class="ml-2">SI</label>
+                            </div>
+
+                            <div class="flex items-center gap-1">
+                                <p-radiobutton size="large" name="group{{i}}ce" inputId="rad4" [value]="false" [(ngModel)]="registro.esconsentimientocompartir" />
+                                <label for="rad4" class="ml-2">NO</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="display: flex; width: 100%; margin-bottom: 20px;">
+                        <div style="flex: 3; text-align: justify; margin-right: 10px;">{{autorizacionDB}}</div>
+                        <div class="flex flex-row gap-4">
+                            <div class="flex items-center gap-1">
+                                <p-radiobutton size="large" name="group{{i}}db" inputId="rad5" [value]="true" [(ngModel)]="registro.esconsentimientobiometria" />
+                                <label for="rad5" class="ml-2">SI</label>
+                            </div>
+
+                            <div class="flex items-center gap-1">
+                                <p-radiobutton size="large" name="group{{i}}db" inputId="rad6" [value]="false" [(ngModel)]="registro.esconsentimientobiometria" />
+                                <label for="rad6" class="ml-2">NO</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="f-datacontent" *ngIf="mostrarReporte">
+        <div class="grid grid-cols-12 gap-1 mb-2">
+            <div class="col-span-12 md:col-span-4">
+                <label for="solicitud" class="f-outputlabel"> Tratamiento de datos personales pdf</label>
+            </div>
+            <div class="col-span-12 md:col-span-8 flex justify-end items-center">
+                <app-docs-tramites [cpersona]="cpersonaselect" metododescargar="descargarNuevoReporteTratamientoDeDatos" [ctarea]="0" [cdocumentotarea]="14" [componenteprincipal]="componentehijo"
+                    [validacionAdional]="digitalizarDocumentos" *ngIf="cpersonaselect" [porcentajeCompresion]="porcentajeCompresion"></app-docs-tramites>
+            </div>
+        </div>
+    </div>
+</div>

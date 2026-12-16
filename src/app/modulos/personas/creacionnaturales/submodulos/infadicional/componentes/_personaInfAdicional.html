@@ -1,0 +1,144 @@
+<div class="f-contenedor-transaccion">
+	<form #formularioInfAdicional="ngForm" autocomplete="off">
+		<div class="f-datacontent grid grid-cols-12 gap-1">
+			<!-- <acciones-editar [formAcciones]="formularioInfAdicional" [componentes]="[componentehijo]" class="grid grid-cols-12 col-span-12 gap-1 mb-1"></acciones-editar> -->
+
+			<!-- <div class="grid grid-cols-12 gap-1 mb-1 col-span-12 md:col-span-6">
+				<div class="col-span-12 md:col-span-4">
+					<label for="cargasfamiliares" class="f-outputlabel">No Cargas familiares</label>
+				</div>
+				<div class="col-span-12 md:col-span-2">
+					<input class="!w-full" type="text" pInputText id="cargasfamiliares" name="cargasfamiliares" [(ngModel)]="registro.cargasfamiliares" maxlength="2" entero [disabled]="!editable" />
+				</div>
+			</div> -->
+
+			<div class="grid grid-cols-12 gap-1 mb-1 col-span-12 md:col-span-6">
+				<div class="col-span-12 md:col-span-4">
+					<label for="valorvivienda" class="f-outputlabel">Valor de la vivienda</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<p-inputgroup>
+						<p-inputgroup-addon>
+							<i class="pi pi-dollar"></i>
+						</p-inputgroup-addon>
+						<input class="!w-full" type="text" pInputText id="valorvivienda" name="valorvivienda" [(ngModel)]="registro.valorvivienda" maxlength="15" numero [disabled]="!editable" />
+					</p-inputgroup>
+				</div>
+			</div>
+
+			<!-- <div class="grid grid-cols-12 gap-1 mb-1 col-span-12 md:col-span-6">
+				<div class="col-span-12 md:col-span-4">
+					<label for="tipoviviendacdetalle" class="f-outputlabel">Tipo vivienda</label>
+				</div>
+				<div class="col-span-12 md:col-span-6">
+					<p-select class="w-full" appendTo="body"id="tipoviviendacdetalle" name="tipoviviendacdetalle" [options]="ltipovivienda" [(ngModel)]="registro.tipoviviendacdetalle" (ngModelChange)="capturaTipoVivienda()"
+						[disabled]="!editable" [filter]="true" filterBy="label">
+					</p-select>
+				</div>
+			</div> -->
+
+			<div class="grid grid-cols-12 gap-1 mb-1 col-span-12 md:col-span-6">
+				<div class="col-span-12 md:col-span-4">
+					<label for="relaciondependenciacdetalle" class="f-outputlabel">Relación de dependencia</label>
+				</div>
+				<div class="col-span-12 md:col-span-6">
+					<p-select class="w-full" appendTo="body" id="relaciondependenciacdetalle" name="relaciondependenciacdetalle" [options]="lrelaciondependencia"
+						[(ngModel)]="registro.relaciondependenciacdetalle" [disabled]="!editable" [filter]="true" filterBy="label" (onChange)="filtrarOrigenIngresos()"></p-select>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 gap-1 mb-1 col-span-12 md:col-span-6">
+				<div class="col-span-12 md:col-span-4">
+					<label for="origeningresoscdetalle" class="f-outputlabel">Origen ingresos</label>
+				</div>
+				<div class="col-span-12 md:col-span-6">
+					<p-select class="w-full" appendTo="body" id="origeningresoscdetalle" name="origeningresoscdetalle" [options]="lorgingresosaux" [(ngModel)]="registro.origeningresoscdetalle"
+						[disabled]="!editable" (onChange)="capturaOrigenIngresos()" [filter]="true" filterBy="label"></p-select>
+				</div>
+			</div>
+
+
+			<div class="grid grid-cols-12 gap-1 mb-1 col-span-12 md:col-span-6">
+				<div class="col-span-12 md:col-span-4">
+					<label for="patrimonio" class="f-outputlabel">Patrimonio</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<p-inputgroup>
+						<p-inputgroup-addon>
+							<i class="pi pi-dollar"></i>
+						</p-inputgroup-addon>
+						<input class="!w-full" type="text" pInputText id="patrimonio" name="patrimonio" [(ngModel)]="registro.patrimonio" maxlength="15" numero [disabled]="true" />
+					</p-inputgroup>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 gap-1 mb-1 col-span-12 md:col-span-6">
+				<div class="col-span-12 md:col-span-4">
+					<label for="factualizacionpatrimonio" class="f-outputlabel">Fecha actualización patrimonio</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<p-datepicker appendTo="body" id="factualizacionpatrimonio" name="factualizacionpatrimonio" [(ngModel)]="registro.mdatos.factualizacionpatrimonio" [showIcon]="true"
+						[monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual" [disabled]="!editable" [dateFormat]="formatofecha"
+						showButtonBar="true"></p-datepicker>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 gap-1 mb-1 col-span-12 md:col-span-6">
+				<div class="col-span-12 md:col-span-4">
+					<label for="totalactivos" class="f-outputlabel">Total activos</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<p-inputgroup>
+						<p-inputgroup-addon>
+							<i class="pi pi-dollar"></i>
+						</p-inputgroup-addon>
+						<input class="!w-full" type="text" pInputText id="totalactivos" name="totalactivos" [(ngModel)]="registro.totalactivos" maxlength="15" numero [disabled]="true" />
+					</p-inputgroup>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 gap-1 mb-1 col-span-12 md:col-span-6">
+				<div class="col-span-12 md:col-span-4">
+					<label for="totalpasivos" class="f-outputlabel">Total pasivos</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<p-inputgroup>
+						<p-inputgroup-addon>
+							<i class="pi pi-dollar"></i>
+						</p-inputgroup-addon>
+						<input class="!w-full" type="text" pInputText id="totalpasivos" name="totalpasivos" [(ngModel)]="registro.totalpasivos" maxlength="15" numero [disabled]="true" />
+					</p-inputgroup>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 gap-1 mb-1 col-span-12 md:col-span-6">
+				<div class="col-span-12 md:col-span-4">
+					<label for="totalingresos" class="f-outputlabel">Total ingresos</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<p-inputgroup>
+						<p-inputgroup-addon>
+							<i class="pi pi-dollar"></i>
+						</p-inputgroup-addon>
+						<input class="!w-full" type="text" pInputText id="totalingresos" name="totalingresos" [(ngModel)]="registro.totalingresos" maxlength="15" numero [disabled]="true" />
+					</p-inputgroup>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 gap-1 mb-1 col-span-12 md:col-span-6">
+				<div class="col-span-12 md:col-span-4">
+					<label for="totalegresos" class="f-outputlabel">Total egresos</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<p-inputgroup>
+						<p-inputgroup-addon>
+							<i class="pi pi-dollar"></i>
+						</p-inputgroup-addon>
+						<input class="!w-full" type="text" pInputText id="totalegresos" name="totalegresos" [(ngModel)]="registro.totalegresos" maxlength="15" numero [disabled]="true" />
+					</p-inputgroup>
+				</div>
+			</div>
+
+		</div>
+	</form>
+</div>

@@ -1,0 +1,70 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo" etiquetaGrabar="Generar (F10)" [mostrarGrabar]="!iniciosgeneracionArchivo"></acciones-cabecera>
+    </div>
+
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div class="col-span-12 md:col-span-2">
+                <label for="finicio" class="f-outputlabel required">Fecha de Inicio</label>
+            </div>
+            <div class="col-span-12 md:col-span-2">
+                <p-datepicker  appendTo="body" name="finicio" [(ngModel)]="mcampos.finicio" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual"
+                    [maxDate]="fechaactual" [dateFormat]="formatofecha" showButtonBar="true" required></p-datepicker>
+            </div>
+
+            <!-- <div class="col-span-12 md:col-span-2">
+                <label for="descargararchivos" class="f-outputlabel">Descargar archivo?</label>
+            </div>
+            <div class="col-span-12 md:col-span-2">
+                <p-checkbox size="large" name="descargararchivos" [(ngModel)]="rqMantenimiento.descargararchivos" [binary]="true"></p-checkbox>
+            </div> -->
+        </div>
+
+        <div class="col-span-12 md:col-span-2">
+            <label for="ffin" class="f-outputlabel required">Fecha de Fin</label>
+        </div>
+        <div class="col-span-12 md:col-span-2">
+            <p-datepicker  appendTo="body" name="ffin" [(ngModel)]="mcampos.ffin" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual"
+                [maxDate]="fechaactual" [dateFormat]="formatofecha" showButtonBar="true" required></p-datepicker>
+        </div>
+    </form>
+
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="col-span-12">
+            <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Tarjeta de crédito</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="100" class="!text-left">Entidad</th>
+                        <th width="100" class="!text-left">Código</th>
+                        <th class="!text-left">Nombre</th>
+                        <th width="150" class="!text-left">Frecuencia</th>
+                        <th width="80" class="!text-right">Días de plazo</th>
+                        <th class="!text-left">Dependencia</th>
+                        <th width="100" class="!text-center">Seleccionar</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td width="100" class="!text-left">{{reg.pk.centidad}}</td>
+                        <td width="100" class="!text-left">{{reg.pk.cestructura}}</td>
+                        <td class="!text-left">{{reg.nombre}}</td>
+                        <td width="150" class="!text-left">{{reg.mdatos.nombreFrecuencia}}</td>
+                        <td width="80" class="!text-right">{{reg.diasplazo}}</td>
+                        <td class="!text-left">{{reg.cestructurapadre}}</td>
+                        <td width="100" class="!text-center">
+                            <div class="flex justify-center">
+                                <p-checkbox size="large" [(ngModel)]="reg.seleccionado" [binary]="true"></p-checkbox>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="summary"></ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>

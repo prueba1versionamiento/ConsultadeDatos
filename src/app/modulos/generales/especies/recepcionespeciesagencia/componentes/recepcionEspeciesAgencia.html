@@ -1,0 +1,167 @@
+<div class="f-acciones-cabecera grid grid-cols-1">
+    <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+</div>
+
+<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-4">
+            <div class="col-span-12 md:col-span-4">
+                <label for="csuc" class="f-outputlabel">Sucursal</label>
+            </div>
+            <div class="col-span-12 md:col-span-8">
+                <label for="nestado" class="f-outputtext">{{appService.dtoServicios.mradicacion.nsucursal}}</label>
+            </div>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-4">
+            <div class="col-span-12 md:col-span-4">
+                <label for="csuc" class="f-outputlabel">Agencia</label>
+            </div>
+            <div class="col-span-12 md:col-span-8">
+                <label for="nestado" class="f-outputtext">{{appService.dtoServicios.mradicacion.nagencia}}</label>
+            </div>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-12 col-span-8 gap-1">
+        <div class="col-span-12 md:col-span-2">
+            <label for="fcmodulo" class="f-outputlabel required">Módulo</label>
+        </div>
+        <div class="col-span-2 md:col-span-1">
+            <input class="!w-full" name="fcmod" type="text" pInputText [(ngModel)]="mcampos.cmodulo" required [readOnly]="true" />
+        </div>
+        <div class="col-span-9 md:col-span-8">
+            <input class="!w-full" type="text" pInputText name="fnmod" [(ngModel)]="mcampos.nmodulo" [readOnly]="true" />
+        </div>
+        <div class="col-span-1 text-right">
+            <button pButton type="button" name="lovmod" (click)="mostrarLovModulo()" icon="pi pi-directions" class="p-button-rounded" autofoco>
+            </button>
+        </div>
+        <app-lov-modulos (eventoLov)=fijarLovModulo($event)></app-lov-modulos>
+    </div>
+
+
+    <div class="grid grid-cols-12 col-span-8 gap-1">
+        <div class="col-span-12 md:col-span-2">
+            <label for="fctipoespecie" class="f-outputlabel">Especies</label>
+        </div>
+        <div class="col-span-12 md:col-span-10">
+            <p-select class="w-full" appendTo="body" name="fctipoespecie" [options]="ltipoespecie" [(ngModel)]="mfiltrosigual.pk_ctipoespecie" required [filter]="true" filterBy="label"
+                (onChange)="consultar()">
+            </p-select>
+        </div>
+    </div>
+</form>
+
+<div class="f-datacontent grid grid-cols-12">
+    <div class="col-span-12">
+        <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+            <ng-template pTemplate="caption">
+                <div class="text-lg font-bold">Rango de especies</div>
+                <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+            </ng-template>
+            <ng-template pTemplate="header">
+                <tr>
+                    <th class="!text-left">Sucursal</th>
+                    <th class="!text-right">Usuario Envío</th>
+                    <th class="!text-center">Fecha Envío</th>
+                    <th class="!text-right">Valor Inicial</th>
+                    <th class="!text-right">Valor Final</th>
+                    <th class="!text-left">Estado</th>
+                    <th class="!text-right">Usuario Recibe</th>
+                    <th class="!text-center">Fecha Recepción</th>
+                    <th width="100" class="!text-right">Acciones</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-reg>
+                <tr>
+                    <td class="!text-left">{{reg.mdatos.nsucursal}}</td>
+                    <td class="!text-right">{{reg.cusuarioenvio}}</td>
+                    <td class="!text-center">{{reg.fenvio | date:"yyyy-MM-dd HH:mm:ss"}}</td>
+                    <td class="!text-right">{{reg.valorinicial}}</td>
+                    <td class="!text-right">{{reg.valorfinal}}</td>
+                    <td class="!text-left">{{reg.mdatos.nestado}}</td>
+                    <td class="!text-right">{{reg.cusuariorecibe}}</td>
+                    <td class="!text-center">{{reg.frecepcion | date:"yyyy-MM-dd HH:mm:ss"}}</td>
+                    <td width="100" class="!text-right">
+                        <div class="f-table-actions">
+                            <acciones-reg [componente]="componentehijo" [reg]="reg" [mostrarEliminar]="false" [mostrarEditar]="reg.cestadocdetalle == 'ING'"></acciones-reg>
+                        </div>
+                    </td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </div>
+</div>
+
+<p-dialog appendTo="body" header="Rango" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" [style]="{width: '600px'}">
+    <div class="col-span-12">
+        <app-alert-dialog></app-alert-dialog>
+    </div>
+
+    <form #formDialogo="ngForm" autocomplete="off">
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div class="col-span-12 md:col-span-4">
+                <label for="csuc" class="f-outputlabel">Sucursal</label>
+            </div>
+            <div class="col-span-12 md:col-span-8">
+                <label for="nestado" class="f-outputtext">{{appService.dtoServicios.mradicacion.nsucursal}}</label>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div class="col-span-12 md:col-span-4">
+                <label for="cagen" class="f-outputlabel">Agencia</label>
+            </div>
+            <div class="col-span-12 md:col-span-8">
+                <label for="nestado" class="f-outputtext">{{appService.dtoServicios.mradicacion.nagencia}}</label>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div class="col-span-12 md:col-span-4">
+                <label for="nespecie" class="f-outputlabel">Usuario envio</label>
+            </div>
+            <div class="col-span-12 md:col-span-8">
+                <label for="nespecie" class="f-outputtext">{{registro.cusuarioenvio}}</label>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div class="col-span-12 md:col-span-4">
+                <label for="valorinicial" class="f-outputlabel">Valor inicial</label>
+            </div>
+            <div class="col-span-12 md:col-span-8">
+                <label for="nestado" class="f-outputtext">{{registro.valorinicial}}</label>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div class="col-span-12 md:col-span-4">
+                <label for="valorfinal" class="f-outputlabel">Valor final</label>
+            </div>
+            <div class="col-span-12 md:col-span-8">
+                <label for="nestado" class="f-outputtext">{{registro.valorfinal}}</label>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div class="col-span-12 md:col-span-4">
+                <label for="nestado" class="f-outputlabel">Estado</label>
+            </div>
+            <div class="col-span-12 md:col-span-8">
+                <label for="nestado" class="f-outputtext">{{registro.mdatos.nestado}}</label>
+            </div>
+        </div>
+
+        <footer>
+            <acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo" [mostrarConfirmar]="false">
+                <button type="button" class="w-full" pButton icon="fa fa-check-circle" (click)="autorizar()" class="f-btn" label="Recibir" title="Recibir"
+                    *ngIf="registro.cestadocdetalle == 'ING'"></button>
+                <button type="button" class="w-full" pButton icon="fa fa-ban" (click)="negar()" class="f-btn red-btn" label="Negar" title="Negar" *ngIf="registro.cestadocdetalle == 'ING'"></button>
+            </acciones-dialogo>
+        </footer>
+    </form>
+</p-dialog>

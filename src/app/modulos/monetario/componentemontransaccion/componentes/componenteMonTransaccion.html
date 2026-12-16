@@ -1,0 +1,155 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-2">
+				<label for="fpkcmodulo" class="f-outputlabel required">Transacción</label>
+			</div>
+			<div class="col-span-2 md:col-span-1">
+				<input class="!w-full" id="fpkcmodulo" name="fpkcmodulo" type="text" pInputText [(ngModel)]="mfiltros.pk_cmodulo" required [readOnly]="true" />
+			</div>
+			<div class="col-span-2 md:col-span-1">
+				<input class="!w-full" id="fpkctransaccion" name="fpkctransaccion" type="text" pInputText [(ngModel)]="mfiltros.pk_ctransaccion" required [readOnly]="true" />
+			</div>
+			<div class="col-span-9 md:col-span-3">
+				<input class="!w-full" type="text" pInputText id="fntransaccion" name="fntransaccion" [(ngModel)]="ntransaccion" [readOnly]="true" />
+			</div>
+			<div class="col-span-1 md:col-span-1">
+				<button pButton type="button" id="lovtransacciones" name="lovtransacciones" (click)="mostrarLovTransacciones()" icon="pi pi-directions" class="p-button-rounded"></button>
+			</div>
+			<app-lov-transacciones (eventoTransaccion)="fijarLovTransaccionesSelec($event)"></app-lov-transacciones>
+		</div>
+	</form>
+
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Componentes monetarios transacción</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="75" class="!text-left">Secuencia</th>
+						<th class="!text-left">Componente</th>
+						<th class="!text-left">Clase</th>
+						<th width="75" class="!text-left">Orden</th>
+						<th width="75" class="!text-left">Evento</th>
+						<th width="70" class="!text-center">Activo?</th>
+						<th width="100" class="!text-left">Acciones</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td width="75" class="!text-left">{{reg.pk.secuencia}}</td>
+						<td class="!text-left">{{reg.mdatos.ncomponente}}</td>
+						<td class="!text-left">{{reg.ccomponente}}</td>
+						<td width="75" class="!text-left">{{reg.orden}}</td>
+						<td width="75" class="!text-left">{{reg.evento}}</td>
+						<td width="70">
+							<div class="flex justify-center">
+								<p-checkbox size="large" [ngModel]="reg.activo" [binary]="true" [disabled]="true"></p-checkbox>
+							</div>
+						</td>
+						<td width="100">
+							<div class="f-table-actions">
+								<acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary">
+					<div class="f-acciones-footer" *ngIf="ins">
+						<button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+					</div>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>
+
+<p-dialog appendTo="body" header="Componente monetario transacción" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" (onHide)="OnHide($event)">
+	<form #formDialogoProv="ngForm" autocomplete="off">
+		<div class="f-dialogo" style="max-width: 700px">
+			<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="ccomponente" class="f-outputlabel required">Componente</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<input class="!w-full" id="ccomponente" name="ccomponente" type="text" pInputText required [ngModel]="registro.ccomponente" [readOnly]="true" />
+					</div>
+					<div class="col-span-12 md:col-span-1">
+						<button pButton type="button" id="lovcomponenteCRUD" name="lovcomponenteCRUD" (click)="mostrarLovCompNegocio()" icon="pi pi-directions" class="p-button-rounded"
+							[disabled]="!editable">
+						</button>
+					</div>
+					<div class="col-span-12 md:col-span-3"></div>
+					<div class="col-span-12 md:col-span-8">
+						<input class="!w-full" id="ncomponente" name="ncomponente" type="text" pInputText [ngModel]="ncomponenteSelectNew" [readOnly]="true" />
+					</div>
+					<!-- <app-lov-comp-negocio (eventoCliente)=fijarLovCompNegocioSelect($event) [hola]="ncomponente"></app-lov-comp-negocio> -->
+				</div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="fpkcmodulo" class="f-outputlabel required">Transacción</label>
+					</div>
+					<div class="col-span-2 md:col-span-1">
+						<input class="!w-full" id="fpkcmodulo" name="fpkcmodulo" type="text" pInputText [(ngModel)]="registro.pk.cmodulo" required [readOnly]="true" />
+					</div>
+					<div class="col-span-2 md:col-span-1">
+						<input class="!w-full" id="fpkctransaccion" name="fpkctransaccion" type="text" pInputText [(ngModel)]="registro.pk.ctransaccion" required [readOnly]="true" />
+					</div>
+					<div class="col-span-9 md:col-span-4">
+						<input class="!w-full" type="text" pInputText id="fntransaccion" name="fntransaccion" [(ngModel)]="nTransaccionSelectNew" [readOnly]="true" />
+					</div>
+					<div class="col-span-1 md:col-span-3">
+						<button pButton type="button" id="lovtransacciones" name="lovtransacciones" (click)="mostrarLovTransacciones()" icon="pi pi-directions" class="p-button-rounded"
+							[disabled]="!editable || !registro.esnuevo">
+						</button>
+					</div>
+					<!-- <app-lov-transacciones (eventoCliente)=fijarLovTransaccionesSelect($event)></app-lov-transacciones> -->
+				</div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="pksecuencia" class="f-outputlabel required">Secuencia</label>
+					</div>
+					<div class="col-span-12 md:col-span-2">
+						<input class="!w-full" type="text" pInputText id="pksecuencia" name="pksecuencia" [(ngModel)]="registro.pk.secuencia" required entero maxlength="2"
+							[disabled]="!editable || !registro.esnuevo" />
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="orden" class="f-outputlabel">Orden</label>
+					</div>
+					<div class="col-span-12 md:col-span-2">
+						<input class="!w-full" type="text" pInputText id="orden" name="orden" [(ngModel)]="registro.orden" entero maxlength="2" [disabled]="!editable && !registro.esnuevo" />
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="evento" class="f-outputlabel">Evento</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<p-select class="w-full" appendTo="body" name="evento" [options]="lstInicioFinal" [(ngModel)]="registro.evento" [ngModelOptions]="{standalone: true}" required>
+						</p-select>
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="activo" class="f-outputlabel">Activo</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<p-checkbox size="large" name="activo" [(ngModel)]="registro.activo" [binary]="true"></p-checkbox>
+					</div>
+				</div>
+			</div>
+			<footer>
+				<acciones-dialogo [formAcciones]="formDialogoProv" [componente]="componentehijo"></acciones-dialogo>
+			</footer>
+		</div>
+	</form>
+</p-dialog>

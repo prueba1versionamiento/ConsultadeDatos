@@ -1,0 +1,72 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+    </div>
+
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div class="col-span-12 md:col-span-2">
+                <label for="fsustento" class="f-outputlabel">Tipo de comprobante</label>
+            </div>
+            <div class="col-span-12 md:col-span-7">
+                <p-select class="w-full" appendTo="body" id="fsustento" name="fsustento" [options]="ltipocomprobante" (onChange)="consultar()" [(ngModel)]="mfiltros.pk_ctipocomprobante"
+                    [filter]="true" filterBy="label"></p-select>
+            </div>
+        </div>
+    </form>
+
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="col-span-12">
+            <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Tipos de documentos por sustento</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="40" class="!text-right">Código</th>
+                        <th width="400" class="!text-left">Tipo de sustento</th>
+                        <th width="100" class="!text-center"> Acciones</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td width="40" class="!text-right">{{reg.pk.csustento}}</td>
+                        <td width="400" class="!text-left">{{reg.mdatos.nsustento}}</td>
+                        <td width="100" class="!text-center">
+                            <div class="flex justify-center">
+                                <acciones-reg [componente]="componentehijo" [reg]="reg" [mostrarEditar]="false"></acciones-reg>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="summary">
+                    <div class="f-acciones-footer" *ngIf="ins">
+                        <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+                    </div>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>
+
+<p-dialog appendTo="body" header="Tipos de documentos por sustento" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" [style]="{width: '750px'}">
+    <form #formDialogo="ngForm" autocomplete="off">
+        <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-6 lg:col-span-3">
+                    <label for="csustento" class="f-outputlabel required">Tipo sustento:</label>
+                </div>
+                <div class="col-span-12 md:col-span-9">
+                    <p-select class="w-full" appendTo="body" name="csustento" [options]="ltiposustento" [(ngModel)]="registro.pk.csustento" [disabled]="!editable" required [filter]="true"
+                        filterBy="label" (onChange)="cambiarNombreSustento($event)" appendTo="body"></p-select>
+                </div>
+            </div>
+
+        </div>
+        <footer>
+            <acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo"></acciones-dialogo>
+        </footer>
+    </form>
+</p-dialog>

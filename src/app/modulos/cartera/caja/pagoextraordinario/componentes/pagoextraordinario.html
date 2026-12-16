@@ -1,0 +1,172 @@
+<div class="f-contenedor-transaccion grid grid grid-cols-12">
+	<div class="f-acciones-cabecera col-span-12">
+		<acciones-cabecera [componente]="componentehijo">
+			@if(mostrarPasoaVigente){
+			<button pButton type="button" name="ejecutarTran" label="Paso a Vigente" class="mr-2 blue-grey-btn f-btn" icon="pi pi-save" (click)="ejecutarTransaccion()" severity="success">
+			</button>
+			}
+		</acciones-cabecera>
+	</div>
+
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 col-span-12 border border-1 justify-center">
+		<div class="grid grid-cols-12 col-span-12 md:col-span-10 md:col-start-2 gap-2 mb-2">
+			<div class="col-span-12 mt-2">
+				<app-lov-oper-cartera (eventoOperCartera)="fijarLovOperacionCarteraSelec($event)" [componentePadre]="componentehijo">
+				</app-lov-oper-cartera>
+			</div>
+			<div class="grid grid-cols-12 col-span-12">
+				<div class="col-span-12 md:col-span-3">
+					<label for="valor" class="f-outputlabel required"> Valor a pagar:</label>
+				</div>
+				<div class="col-span-12 md:col-span-3">
+					<p-inputgroup>
+						<p-inputgroup-addon>
+							<i class="pi pi-dollar"></i>
+						</p-inputgroup-addon>
+						<input class="!w-full" id="valor" name="valor" type="text" pInputText [ngModel]="mcampos.valor" required numero [disabled]="true" />
+					</p-inputgroup>
+				</div>
+			</div>
+			<p-fieldset class="col-span-12">
+				<p-header>Opciones de pago extraordinario tabla: {{mcampos.ctabla === 1 ? 'FRANCESA' : 'ALEMANA'}}</p-header>
+				<div class="grid">
+					<div class="grid grid-cols-12 gap-1 mb-2 " *ngIf="mcampos.ctabla === 1">
+						<div class="col-span-12 flex flex-wrap gap-4">
+							<div class="flex items-center">
+								<p-radiobutton size="large" inputId="rtipo1" name="rtipo" value="1" [(ngModel)]="rqMantenimiento.mantieneplazo" (onClick)="actualizaValorCuota()"
+									[disabled]="controlDescargaReporte"></p-radiobutton>
+								<label for="rtipo1" class="ml-2">Mantiene plazo</label>
+							</div>
+
+							<div class="flex items-center">
+								<p-radiobutton size="large" inputId="rtipo2" name="rtipo" value="0" [(ngModel)]="rqMantenimiento.mantieneplazo" (onClick)="actualizaValorCuota()"
+									[disabled]="controlDescargaReporte"></p-radiobutton>
+								<label for="rtipo2" class="ml-2">Mantiene cuota</label>
+							</div>
+						</div>
+						<div class="grid grid-cols-12 col-span-12 gap-1">
+							<div class="col-span-12 md:col-span-3">
+								<label for="valorcuota" class="f-outputlabel"> Valor cuota actual:</label>
+							</div>
+							<div class="col-span-12 md:col-span-3">
+								<p-inputgroup>
+									<p-inputgroup-addon>
+										<i class="pi pi-dollar"></i>
+									</p-inputgroup-addon>
+									<input class="!w-full" id="valorcuota" name="valorcuota" type="text" pInputText [ngModel]="mcampos.valorcuota" numero [disabled]="true" />
+								</p-inputgroup>
+							</div>
+						</div>
+						<div class="grid grid-cols-12 col-span-12 gap-1" *ngIf="rqMantenimiento.mantieneplazo == '0' ">
+							<div class="col-span-12 md:col-span-3">
+								<label for="nuevovalorcuota" class="f-outputlabel required"> Valor cuota:</label>
+							</div>
+							<div class="col-span-12 md:col-span-3">
+								<p-inputgroup>
+									<p-inputgroup-addon>
+										<i class="pi pi-dollar"></i>
+									</p-inputgroup-addon>
+									<input class="!w-full" id="nuevovalorcuota" name="nuevovalorcuota" type="text" pInputText [(ngModel)]="rqMantenimiento.valorcuota" numero />
+								</p-inputgroup>
+							</div>
+						</div>
+					</div>
+
+					<div class="col-span-12 " *ngIf="mcampos.ctabla === 2">
+						<div class="grid grid-cols-12 gap-1 mb-2 ">
+							<div class="col-span-12 md:col-span-3">
+								<label for="numcuotas" class="f-outputlabel"> Número de cuotas a generar:</label>
+							</div>
+							<div class="col-span-12 md:col-span-3">
+								<p-inputgroup>
+									<input class="!w-full" name="numcuotas" type="text" pInputText [(ngModel)]="rqMantenimiento.numerocuotas" entero maxlength="3" />
+								</p-inputgroup>
+							</div>
+						</div>
+					</div>
+					<div class="grid grid-cols-12 gap-1 mb-2 ">
+						<div class="col-span-12 md:col-span-3">
+							<label for="fvenfran" class="f-outputlabel"> Fecha vencimiento última cuota:</label>
+						</div>
+						<div class="col-span-12 md:col-span-3">
+							<input class="!w-full" name="fvenfran" type="text" pInputText [(ngModel)]="mcampos.fvenultcuota" [disabled]="true" />
+						</div>
+					</div>
+					<div class="grid grid-cols-12 gap-1 mb-2 ">
+						<div class="col-span-12 md:col-span-3">
+							<label for="fvenprox" class="f-outputlabel"> Fecha vencimiento próxima cuota:</label>
+						</div>
+						<div class="col-span-12 md:col-span-3">
+							<input class="!w-full" name="fvenprox" type="text" pInputText [(ngModel)]="mcampos.fvenproximacuota" [disabled]="true" />
+						</div>
+					</div>
+					<div class="grid grid-cols-12 gap-1 mb-2 ">
+						<div class="col-span-12 md:col-span-3">
+							<label for="ftrabajo" class="f-outputlabel required"> Fecha inicio de pagos:</label>
+						</div>
+						<div class="col-span-12 md:col-span-3">
+							<p-select class="w-full" appendTo="body" name="finiciopagos" [options]="lfechas" [(ngModel)]="mcampos.finiciopagos" [disabled]="tran === 2 ? true : false" required
+								[filter]="true" filterBy="label" />
+						</div>
+					</div>
+				</div>
+			</p-fieldset>
+		</div>
+	</form>
+	<div class="f-datacontent grid grid-cols-12 col-span-12 md:col-span-6 md:col-start-4">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" #tblpago>
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Rubros</div>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th>Rubro</th>
+						<th class="!text-right">Monto</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td>{{reg.nombre}}</td>
+						<td>
+							<p-inputgroup>
+								<p-inputgroup-addon>
+									<i class="pi pi-dollar"></i>
+								</p-inputgroup-addon>
+								<input class="!w-full" type="text" pInputText [(ngModel)]="reg.monto" numero maxlength="16" style="text-align:right" (ngModelChange)="actualizarMonto()" />
+							</p-inputgroup>
+						</td>
+						<td class="!text-right" width="80">
+							<div class="p-inputgroup" *ngIf="reg.rubro == 1 ">
+								<label class="f-outputlabel" style="color: blue;" (click)="mostrarDetalleBilletes()">Detalle</label>
+							</div>
+							<div class="p-inputgroup" *ngIf="reg.rubro === 2">
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="footer">
+					<tr>
+						<td class="!text-right">TOTAL: </td>
+						<td class="!text-right">{{rqMantenimiento.monto | number:'1.2-2' }}</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary">
+				</ng-template>
+			</p-table>
+			<app-billetes (eventoBilletes)="fijarValorBilletes($event)"></app-billetes>
+		</div>
+		<div class="col-span-12"></div>
+		<div class="grid grid-cols-12 gap-1 mb-1 md:col-span-4 lg:col-span-4 text-center">
+			<div class="col-span-6">
+				<label for="activo" class="f-outputlabel">Solicitud abono pago en efectivo</label>
+			</div>
+			<div class="col-span-6">
+				<app-jasper [componente]="componentehijo" [mostrarexcel]="false" metododescargar="descargarReporte">
+				</app-jasper>
+			</div>
+		</div>
+	</div>
+	<div class="col-span-12"></div>
+	<app-imprimir class="col-span-12"></app-imprimir>
+</div>

@@ -1,0 +1,166 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-datacontent">
+		<div class="col-span-12" style="max-height: 40vh;">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Asientos contables</div>
+				</ng-template>
+				<ng-template pTemplate="header" let-reg>
+					<tr>
+						<th class="!text-left">Cuenta</th>
+						<th class="!text-left">Nombre Cuenta</th>
+						<th class="!text-left">Sucursal Afectación</th>
+						<th width="60" class="!text-center">Moneda</th>
+						<th class="!text-left">Comentario</th>
+						<th width="120" class="!text-right">Débito</th>
+						<th width="120" class="!text-right">Crédito</th>
+						<th width="100"></th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td class="!text-left">{{reg.ccuenta}}</td>
+						<td class="!text-left">{{reg.mdatos.ncuenta}}</td>
+						<td class="!text-left">{{reg.mdatos.nsucursaltransf}}</td>
+						<td width="60" class="!text-center">{{reg.cmoneda}}</td>
+						<td class="!text-left">{{reg.comentario}}</td>
+						<td width="120" class="!text-right">
+							<div *ngIf="reg.debito">
+								<p-inputgroup>
+									<p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+									<input class="!w-full" type="text" pInputText [(ngModel)]="reg.monto" numero maxlength="8" disabled style="text-align:right" />
+								</p-inputgroup>
+							</div>
+						</td>
+						<td width="120" class="!text-right">
+							<div *ngIf="!reg.debito">
+								<p-inputgroup>
+									<p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+									<input class="!w-full" type="text" pInputText [(ngModel)]="reg.monto" numero maxlength="8" disabled style="text-align:right" />
+								</p-inputgroup>
+							</div>
+						</td>
+						<td width="100">
+							<div class="f-table-actions">
+								<acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="footer">
+					<tr>
+						<td colspan="3" style="text-align:right">TOTAL: </td>
+						<td width="120" class="!text-right">{{ sumadeb | number:'1.2-2'}}</td>
+						<td width="120" class="!text-right">{{ sumacred | number:'1.2-2'}}</td>
+						<td width="100" class="!text-right">DIF: {{ dif | number:'1.2-2'}}</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary">
+					<div class="f-acciones-footer" *ngIf="ins">
+						<button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="mostrarlovcuentasContables(true)" label="Agregar asiento"
+							class="f-btn f-float-left p-button-warn"></button>
+					</div>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>
+
+<app-lov-cuentas-contables (eventoCuentaContable)="fijarLovCuentasContablesSelec($event)"></app-lov-cuentas-contables>
+<p-dialog appendTo="body" header="Asiento contable" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" [style]="{width: '700px'}">
+	<form #formDialogo="ngForm" autocomplete="off">
+		<div class="f-datacontent grid grid-cols-12 gap-1">
+			<div class="col-span-12">
+				<div class="title_separator_bg">
+					<i class="material-icons">adjust</i>
+					<span>Datos generales</span>
+				</div>
+				<hr />
+			</div>
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-2">
+				<div class="col-span-12 md:col-span-2">
+					<label for="ccuenta" class="f-outputlabel required">Cuenta</label>
+				</div>
+				<div class="col-span-1">
+					<input class="!w-full" type="text" pInputText name="moneda" [(ngModel)]="registro.cmoneda" [readOnly]="true" [disabled]="!editable" required />
+				</div>
+				<div class="col-span-2">
+					<input class="!w-full" id="ccuenta" name="ccuenta" type="text" pInputText [(ngModel)]="registro.ccuenta" [readOnly]="true" class="!text-right" />
+				</div>
+				<div class="col-span-6">
+					<input class="!w-full" type="text" pInputText id="nombre" name="nombre" [(ngModel)]="registro.mdatos.ncuenta" [readOnly]="true" />
+				</div>
+				<div class="col-span-1" *ngIf="tran !== 3">
+					<button pButton type="button" id="lovcuentasContables" name="lovcuentasContables" (click)="mostrarlovcuentasContables()" icon="pi pi-directions"
+						class="p-button-rounded f-float-right"></button>
+				</div>
+			</div>
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-2">
+				<div class="col-span-12 md:col-span-2">
+					<label for="monto" class="f-outputlabel required">Monto</label>
+				</div>
+				<div class="col-span-12 md:col-span-3">
+					<p-inputgroup>
+						<p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+						<input class="!w-full" type="text" pInputText #monto name="monto" [(ngModel)]="registro.monto" required numero maxlength="14" [disabled]="!editable" seleccionar />
+					</p-inputgroup>
+				</div>
+			</div>
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-2">
+				<div class="col-span-12 md:col-span-2">
+					<label for="monto" class="f-outputlabel required">Operación</label>
+				</div>
+				<div class="col-span-12 md:col-span-5 flex flex-wrap gap-4">
+					<div class="flex items-center">
+						<p-radiobutton size="large" name="debcre" value="1" [(ngModel)]="registro.debito" inputId="deb" [disabled]="!editable"></p-radiobutton>
+						<label for="deb" class="ml-2">Débito</label>
+					</div>
+					<div class="flex items-center">
+						<p-radiobutton size="large" name="debcre" value="0" [(ngModel)]="registro.debito" inputId="cre" [disabled]="!editable"></p-radiobutton>
+						<label for="cre" class="ml-2">Crédito</label>
+					</div>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12" *ngIf="esTransferenciaInterna()">
+				<div class="col-span-12">
+					<div class="title_separator">
+						<i class="material-icons">adjust</i>
+						<span>Transferencia internas</span>
+					</div>
+					<hr />
+				</div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-2">
+					<div class="col-span-12 md:col-span-2">
+						<label for="sucursal" class="f-outputlabel required">Sucursal</label>
+					</div>
+					<div class="col-span-12 md:col-span-4">
+						<p-select class="w-full" appendTo="body" name="sucursal" [options]="lsucursales" [(ngModel)]="registro.csucursaltransf" required [filter]="true" filterBy="label"
+							(onChange)="fijarListaAgencias($event.value, true);registrarEtiqueta(registro, lsucursales, 'csucursaltransf', 'nsucursaltransf');" [disabled]="!editable"></p-select>
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-2">
+					<div class="col-span-12 md:col-span-2">
+						<label for="agencia" class="f-outputlabel required">Agencia</label>
+					</div>
+					<div class="col-span-12 md:col-span-4">
+						<p-select class="w-full" appendTo="body" name="agencia" [options]="lagencias" [(ngModel)]="registro.cagenciatransf" required [filter]="true" filterBy="label"
+							[disabled]="!editable" (onChange)="registrarEtiqueta(registro, lagencias, 'cagenciatransf', 'nagenciatransf');" [disabled]="!editable"></p-select>
+					</div>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-2">
+				<div class="col-span-12 md:col-span-2">
+					<label for="comentario" class="f-outputlabel">Comentario</label>
+				</div>
+				<div class="col-span-12 md:col-span-10">
+					<textarea variant="filled" class="!w-full" pTextarea name="comentario" [(ngModel)]="registro.comentario" mayusculas maxlength="500" rows="8" [disabled]="!editable"></textarea>
+				</div>
+			</div>
+		</div>
+		<footer>
+			<acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo"></acciones-dialogo>
+		</footer>
+	</form>
+</p-dialog>

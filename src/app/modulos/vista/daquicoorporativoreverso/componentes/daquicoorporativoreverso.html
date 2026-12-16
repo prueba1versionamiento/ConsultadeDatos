@@ -1,0 +1,102 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+    </div>
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div class="col-span-12 md:col-span-1">
+                <label for="identificacion" class="f-outputlabel">Identificación</label>
+            </div>
+            <div class="col-span-3 md:col-span-4">
+                <input class="!w-full" id="identificacion" name="identificacion" type="text" pInputText [(ngModel)]="mfiltros.identificacion" (keyup.enter)="consultar()" />
+            </div>
+
+            <div class="col-span-12 md:col-span-2">
+                <div class="flex flex-col items-center leading-tight">
+                    <label for="ingredient1" class="-mt-2">Es Pago Parcial</label>
+                    <p-checkbox size="large" inputId="ingredient1" name="isPagoParcial" [(ngModel)]="ispagoparcial" [binary]="true" />
+                </div>
+            </div>
+
+            <div class="col-span-1 md:col-span-1">
+                <button pButton type="button" id="btnconsultar" name="btnconsultar" (click)="consultar()" icon="pi pi-search" class="p-button-rounded"></button>
+            </div>
+        </div>
+
+    </form>
+</div>
+
+<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+    <div class="col-span-12">
+        <p-table [value]="listadeudas" scrollable="true" dataKey="MENSAJETRANSACCION">
+            <ng-template pTemplate="caption">
+                <div class="text-lg font-bold">Lista de Pago Realizados.</div>
+                <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+            </ng-template>
+            <ng-template pTemplate="header">
+                <tr>
+                    <th style="width: 3rem"></th>
+                    <th class="!text-left" width="120">Codigo</th>
+                    <th class="!text-left" width="200">Fecha Transacción</th>
+                    <th class="!text-right" width="200">Mensaje Trasacción</th>
+                    <th class="!text-left">Monto</th>
+                    <th class="!text-right" width="120">Opción</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-reg let-expanded="expanded">
+                <tr>
+                    <td style="width: 3rem">
+                        <p-button type="button" pRipple [pRowToggler]="reg" [text]="true" [rounded]="true" [plain]="true" [icon]="expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'" />
+                    </td>
+                    <td class="!text-left" width="120">{{reg.CODIGO}}</td>
+                    <td class="!text-left" width="200">{{reg.FECHATRANSACCION}}</td>
+                    <td class="!text-right" width="200">{{reg.MENSAJETRANSACCION}}</td>
+                    <td class="!text-left">{{reg.MONTO | number:'1.2-2' }}</td>
+                    <td class="!text-right" width="120">
+                        <button pButton type="button" class="p-mr-2 blue-grey-btn" (click)="reversar(reg)">Reversar</button>
+                    </td>
+
+                </tr>
+            </ng-template>
+            <ng-template #expandedrow let-reg>
+                <tr>
+                    <td colspan="6">
+                        <div class="p-3">
+                            <p-table [value]="reg.detalle" dataKey="FECHATRANSACCION">
+                                <ng-template pTemplate="header">
+                <tr>
+                    <th pSortableColumn="id">Identificación Empresa <p-sortIcon field="price"></p-sortIcon></th>
+                    <th pSortableColumn="fecha">Fecha Pago<p-sortIcon field="fecha"></p-sortIcon></th>
+                    <th pSortableColumn="customer">Nombre Empresa <p-sortIcon field="customer"></p-sortIcon></th>
+                    <th pSortableColumn="date">Descripción <p-sortIcon field="date"></p-sortIcon></th>
+                    <th pSortableColumn="amount">Concepto <p-sortIcon field="amount"></p-sortIcon></th>
+                    <th pSortableColumn="status">Identificación <p-sortIcon field="status"></p-sortIcon></th>
+                    <th pSortableColumn="status">Monto <p-sortIcon field="status"></p-sortIcon></th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-order>
+                <tr>
+                    <td>{{order.IDENTIFICACIONEMPRESA}}</td>
+                    <td>{{order.FECHAPAGO}}</td>
+                    <td>{{order.NOMBREEMPRESA}}</td>
+                    <td>{{order.DESCRIPCION}}</td>
+                    <td>{{order.CONCEPTO }}</td>
+                    <td>{{order.IDENTIFICACION }}</td>
+                    <td>{{(order.COBROPARCIAL == '1' ? order.SALDORECIBODETALLE :
+                        (order.APLICAVALORADICIONAL == '1' ? order.MONTOREAL - order.MONTODESCUENTO + order.VALORADICIONAL :
+                        order.MONTOREAL - order.MONTODESCUENTO)) | number:'1.2-2'}}</td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+                <tr>
+                    <td colspan="6">No hay detalle del pago</td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </div>
+    </td>
+    </tr>
+    </ng-template>
+    </p-table>
+</div>
+</div>

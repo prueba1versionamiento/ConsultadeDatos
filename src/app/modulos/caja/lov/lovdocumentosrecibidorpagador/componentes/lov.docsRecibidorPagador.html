@@ -1,0 +1,63 @@
+<div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="mostrardatos">
+	<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+		<div class="col-span-12 md:col-span-2">
+			<label for="ffinicio" class="f-outputlabel">Fecha inicio:</label>
+		</div>
+		<div class="col-span-12 md:col-span-3">
+			<p-datepicker name="ffinicio" [(ngModel)]="mfiltros.finicio" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual"
+				[dateFormat]="formatofecha" required [maxDate]="fechaactual" showButtonBar="true"></p-datepicker>
+		</div>
+	</div>
+	<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+		<div class="col-span-12 md:col-span-2">
+			<label for="ffin" class="f-outputlabel">Fecha fin:</label>
+		</div>
+		<div class="col-span-12 md:col-span-3">
+			<p-datepicker name="ffin" [(ngModel)]="mfiltros.ffin" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual"
+				[dateFormat]="formatofecha" required [maxDate]="fechaactual" showButtonBar="true"></p-datepicker>
+		</div>
+	</div>
+	<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+		<div class="col-span-12 md:col-span-2">
+			<label for="pkcusuario" class="f-outputlabel">Usuario</label>
+		</div>
+		<div class="col-span-2 md:col-span-1">
+			<input class="!w-full" name="pkcusuario" type="text" pInputText [(ngModel)]="mcampos.cusuario" [readOnly]="true" />
+		</div>
+		<div class="col-span-8 md:col-span-4">
+			<input class="!w-full" type="text" pInputText name="fusr" [(ngModel)]="mcampos.npersona" [readOnly]="true" />
+		</div>
+		<div class="col-span-2">
+			<button pButton type="button" name="lovusr" (click)="mostrarLovUsuarios()" icon="pi pi-directions" class="p-button-rounded f-float-right"></button>
+			<button pButton type="button" name="encerausu" (click)="mcampos.cusuario=null;mcampos.npersona=null;" icon="pi pi-replay">
+			</button>
+			<app-lov-usuarios (eventoCliente)="fijarLovUsuariosSelec($event)"></app-lov-usuarios>
+		</div>
+	</div>
+</div>
+<p-dialog appendTo="body" header="Lista de documentos" [(visible)]="displayLov" styleClass="w-[90%] md:w-[60%]" [draggable]="false" position="top" appendTo="body">
+	<div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1">
+		<div class="col-span-12 ">
+			<p-table [value]="lregistros" [scrollable]="true" selectionMode="single" (onRowSelect)="seleccionaRegistro($event)" dataKey="idreg" scrollHeight="475px">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Documentos Recibidor Pagador</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th class="!text-left">Código Usuario</th>
+						<th class="!text-left">Fecha de Ingreso</th>
+						<th class="!text-left">Código Documento</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr [pSelectableRow]="reg">
+						<td class="!text-left">{{reg.codusuario}}</td>
+						<td class="!text-left">{{integerToFormatoFechaISO(reg.fingreso)}}</td>
+						<td class="!text-left">{{reg.idrelacionado}}</td>
+					</tr>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</p-dialog>

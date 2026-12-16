@@ -1,0 +1,55 @@
+<p-dialog appendTo="body" header="Operaciones Garantía" [(visible)]="displayLov" [style]="{width: '60vw'}" [modal]="true" position="top" (onShow)="activarfocus()">
+	<div class="col-span-12">
+		<app-alert-dialog></app-alert-dialog>
+	</div>
+
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12 " style="max-height: 250px;">
+			<p-table [value]="lregistros" [scrollable]="true" selectionMode="single" (onRowSelect)="seleccionaRegistro($event)" dataKey="idreg" scrollHeight="475px">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Operaciones de garantías</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="120" class="!text-left">Operación</th>
+						<th width="80" class="!text-left">Moneda</th>
+						<th class="!text-left">Tipo producto</th>
+						<th class="!text-left">Tipo garantía</th>
+						<th class="!text-left">Tipo bien</th>
+						<th class="!text-right">Monto org.</th>
+						<th class="!text-right">Saldo disponible</th>
+						<th class="!text-right">No titulo valor</th>
+						<th class="!text-left">Estado</th>
+					</tr>
+					<tr>
+						<th width="120" class="!text-right">
+							<p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="fpkcpersona" placeholder="Filtro" [(ngModel)]="mfiltros.pk"
+									[autofocus]="activefocus" entero maxlength="15" (keyup.enter)="consultar()" /></p-floatlabel>
+						</th>
+						<th></th>
+						<th></th>
+						<th></th>
+						<th></th>
+						<th></th>
+						<th></th>
+						<th></th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr [pSelectableRow]="reg">
+						<td width="120" class="!text-left">{{reg.pk}}</td>
+						<td width="80" class="!text-left">{{reg.mdatos.nmoneda}}</td>
+						<td class="!text-left">{{reg.mdatos.ntipoproducto}}</td>
+						<td class="!text-left">{{reg.mdatos.ntipogarantia}}</td>
+						<td class="!text-left">{{reg.mdatos.ntipobien}}</td>
+						<td class="!text-right">{{reg.montooriginal}}</td>
+						<td class="!text-right">{{reg.mdatos.saldogarantia}}</td>
+						<td class="!text-left">{{reg.numtitulovalor}}</td>
+						<td class="!text-left">{{reg.mdatos.nestatus}}</td>
+					</tr>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</p-dialog>

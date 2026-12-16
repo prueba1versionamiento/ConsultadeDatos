@@ -1,0 +1,158 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+    </div>
+
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+
+        <div class="grid grid-cols-12 col-span-12 md:col-span-6">
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-2">
+                    <label for="filtersucursal" class="f-outputlabel">Sucursal: </label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <p-select class="w-full" appendTo="body" name="filtersucursal" [options]="lsucursales" [(ngModel)]="mcampos.csucursal" [filter]="true" [disabled]="!editable"
+                        (onChange)="cambiarSucursal($event)" filterBy="label"></p-select>
+                </div>
+                <div class="col-span-12 md:col-span-2"></div>
+            </div>
+
+            <div class=" grid grid-cols-12 gap-1 mb-1 col-span-12">
+                <div class="col-span-12 md:col-span-2">
+                    <label for="filtroagencia" class="f-outputlabel">Agencia: </label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <p-select class="w-full" appendTo="body" name="filtroagencia" [options]="lagencias" [(ngModel)]="mcampos.cagencia" [filter]="true" [disabled]="!editable"
+                        filterBy="label"></p-select>
+                </div>
+            </div>
+
+        </div>
+    </form>
+
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="col-span-12">
+            <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Agencias Zonas</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th class="!text-left">Sucursal</th>
+                        <th class="!text-left">Agencia</th>
+                        <th class="!text-left">País</th>
+                        <th class="!text-left">Provincia</th>
+                        <th class="!text-left">Cantón</th>
+                        <th width="100" class="!text-left">Acciones</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td class="!text-left">{{reg.mdatos.ncsucursal}}</td>
+                        <td class="!text-left">{{reg.mdatos.ncagencia}}</td>
+                        <td class="!text-left">{{reg.mdatos.npais}}</td>
+                        <td class="!text-left">{{reg.mdatos.nprovincia}}</td>
+                        <td class="!text-left">{{reg.mdatos.ncanton}}</td>
+                        <td width="100">
+                            <div class="f-table-actions">
+                                <acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="summary">
+                    <div class="f-acciones-footer" *ngIf="ins">
+                        <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+                    </div>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>
+
+
+
+<p-dialog appendTo="body" header="Sucursal" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center">
+    <form #formDialogoProv="ngForm" autocomplete="off">
+        <div class="f-dialogo" style="max-width: 700px">
+            <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="csucursal" class="f-outputlabel required">Sucursal:</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <p-select class="w-full" appendTo="body" name="csucursal" [options]="lsucursales" [(ngModel)]="registro.pk.csucursal" [disabled]="!editable && !registro.esnuevo" required
+                            [filter]="true" filterBy="label" (onChange)="cambiaryllenarsucursaltabla($event)"></p-select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="cagencia" class="f-outputlabel required">Agencia:</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <p-select class="w-full" appendTo="body" name="cagencia" [options]="lagencias" [(ngModel)]="registro.pk.cagencia" [disabled]="!editable" required [filter]="true"
+                            filterBy="label" (onChange)="llenaragenciatabla($event)"></p-select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="cpais" class="f-outputlabel required">Pais</label>
+                    </div>
+                    <div class="col-span-2 md:col-span-2">
+                        <input class="!w-full" id="cpais" name="cpais" type="text" pInputText [(ngModel)]="registro.pk.cpais" required [readOnly]="true" />
+                    </div>
+                    <div class="col-span-9 md:col-span-6">
+                        <input class="!w-full" type="text" pInputText name="cpaisform" [(ngModel)]="registro.mdatos.npais" [readOnly]="true" />
+                    </div>
+                    <div class="col-span-1 md:col-span-1">
+                        <button pButton type="button" name="lovpaises" (click)="mostrarLovPaises()" icon="pi pi-directions" class="p-button-rounded">
+                        </button>
+                    </div>
+                    <app-lov-paises (eventoCliente)="fijarLovPaisesSelec($event)"></app-lov-paises>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="cpprovincia" class="f-outputlabel required">Provincia</label>
+                    </div>
+                    <div class="col-span-2 md:col-span-2">
+                        <input class="!w-full" id="cpprovincia" name="cpprovincia" type="text" pInputText [(ngModel)]="registro.pk.cpprovincia" required [readOnly]="true" />
+                    </div>
+                    <div class="col-span-9 md:col-span-6">
+                        <input class="!w-full" type="text" pInputText name="cprovinciaform" [(ngModel)]="registro.mdatos.nprovincia" [readOnly]="true" />
+                    </div>
+                    <div class="col-span-1 md:col-span-1">
+                        <button pButton type="button" name="lovprovincias" (click)="mostrarLovProvincias()" icon="pi pi-directions" class="p-button-rounded">
+                        </button>
+                    </div>
+                    <app-lov-provincias (eventoCliente)="fijarLovProvinciasSelec($event)"></app-lov-provincias>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="ccanton" class="f-outputlabel required">Canton</label>
+                    </div>
+                    <div class="col-span-2 md:col-span-2">
+                        <input class="!w-full" id="ccanton" name="ccanton" type="text" pInputText [(ngModel)]="registro.pk.ccanton" required [readOnly]="true" />
+                    </div>
+                    <div class="col-span-9 md:col-span-6">
+                        <input class="!w-full" type="text" pInputText name="ccantonesform" [(ngModel)]="registro.mdatos.ncanton" [readOnly]="true" />
+                    </div>
+                    <div class="col-span-1 md:col-span-1">
+                        <button pButton type="button" name="lovcantones" (click)="mostrarLovCantones()" icon="pi pi-directions" class="p-button-rounded">
+                        </button>
+                    </div>
+                    <app-lov-cantones (eventoCliente)="fijarLovCantonesSelec($event)"></app-lov-cantones>
+                </div>
+
+            </div>
+            <footer>
+                <acciones-dialogo [formAcciones]="formDialogoProv" [componente]="componentehijo"></acciones-dialogo>
+            </footer>
+        </div>
+    </form>
+</p-dialog>

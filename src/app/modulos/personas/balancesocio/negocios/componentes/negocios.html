@@ -1,0 +1,276 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera col-span-12">
+        <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+    </div>
+
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+        <div class="grid grid-cols-12 col-span-12">
+            <div class="col-span-2 md:col-span-1">
+                <p-floatlabel class="md-inputfield md-inputfield-fill">
+                    <input class="!w-full" name="fpkcpersona" type="text" pInputText [(ngModel)]="mcampos.cpersona" required disabled />
+                    <label>Código</label>
+                </p-floatlabel>
+            </div>
+            <div class="col-span-9 md:col-span-4">
+                <p-floatlabel class="md-inputfield md-inputfield-fill">
+                    <input class="!w-full" type="text" pInputText name="fnpersona" [(ngModel)]="mcampos.npersona" required disabled />
+                    <label>Nombre de Persona</label>
+                </p-floatlabel>
+            </div>
+            <div class="col-span-1 md:col-span-3">
+                <button pButton type="button" name="lovpersonas" (click)="mostrarLovPersonas()" icon="pi pi-directions" class="p-button-rounded">
+                </button>
+            </div>
+            <app-lov-personas (eventoCliente)="fijarLovPersonasSelec($event)"></app-lov-personas>
+        </div>
+    </form>
+
+    <div class="f-datacontent grid col-span-12">
+        <div class="col-span-12">
+            <p-table [value]="lregistros" [scrollable]="true" scrollHeight="350px" dataKey="idreg">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Negocio</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="80" class="!text-left">C&oacute;digo</th>
+                        <th class="!text-left">Nombre</th>
+                        <th width="200" class="!text-left">Descripcion</th>
+                        <th width="100" class="!text-center">Acciones</th>
+                    </tr>
+                    <tr>
+                        <th class="!text-right"><input class="!w-full" pInputText type="text" name="fcategoria" [(ngModel)]="mfiltros.pk_cnegocio" entero maxlength="3" autofoco
+                                (keyup.enter)="ejecutarCons($event)" /></th>
+                        <th class="!text-left"><input class="!w-full" pInputText type="text" name="fnombre" [(ngModel)]="mfiltros.nombrenegocio" mayusculas maxlength="60"
+                                (keyup.enter)="ejecutarCons($event)" /></th>
+                        <th></th>
+                        <th></th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td width="80" class="!text-left">{{reg.pk.cnegocio}}</td>
+                        <td class="!text-left">{{reg.nombrenegocio}}</td>
+                        <td width="200" class="!text-left">{{reg.descripcionnegocio}}</td>
+                        <td width="100" class="!text-center">
+                            <div class="f-table-actions">
+                                <acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="summary">
+                    <div class="f-acciones-footer" *ngIf="ins">
+                        <button type="button" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+                    </div>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>
+
+
+
+<p-dialog header="Categoría de servicios" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center">
+    <div class="col-span-12 mb-2">
+        @for(item of msgserror; track item.id){
+        <p-message [severity]="item.severity" [text]="item.summary" closable></p-message>
+        }
+    </div>
+    <form #formDialogoEstatus="ngForm" autocomplete="off">
+        <div class="f-dialogo" style="width: 800px">
+            <div class="f-datacontent grid grid-cols-12 gap-1">
+
+                <div class="grid grid-cols-12 col-span-12">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="cnegocio" class="f-outputlabel required">Código</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <input class="!w-full" type="text" pInputText name="cnegocio" [(ngModel)]="registro.pk.cnegocio" required maxlength="50" [disabled]="true" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="nombrenegocio" class="f-outputlabel required">Nombre de Negocio</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <input class="!w-full" type="text" pInputText name="nombrenegocio" [(ngModel)]="registro.nombrenegocio" required mayusculas maxlength="80" [disabled]="!editable" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="descripcionnegocio" class="f-outputlabel required">Descripcion</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <input class="!w-full" type="text" pInputText name="descripcionnegocio" [(ngModel)]="registro.descripcionnegocio" required maxlength="50" mayusculas [disabled]="!editable" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="secuenciadireccion" class="f-outputlabel required">Secuencia direccion</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-4">
+                        <p-select class="w-full" appendTo="body" class="w-full" id="secuenciadireccion" name="secuenciadireccion" [options]="ldirecciones" style="width:200px"
+                            [panelStyle]="{'width':'300px'}" panelStyleClass="dropdown-multiline" [(ngModel)]="registro.secuenciadireccion" [disabled]="!editable" [filter]="true" filterBy="label"
+                            (onChange)="onSelectDireccion($event)"></p-select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="faperturanegocio" class="f-outputlabel required">Fecha de apertura negocio</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-4">
+                        <p-datepicker id="finiciopago" name="fapertura" [(ngModel)]="registro.mdatos.fapertura" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+                            [yearRange]="anioactual-100+':'+anioactual" [disabled]="!editable" [dateFormat]="formatofecha" showButtonBar="true" required></p-datepicker>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="grupo" class="f-outputlabel">Actividad economica</label>
+                    </div>
+                    <div class="col-span-1">
+                        <input class="!w-full" id="actividad" name="actividad" type="text" pInputText [(ngModel)]="registro.cactividad" readonly required />
+                    </div>
+                    <div class="col-span-12 md:col-span-7">
+                        <input class="!w-full" type="text" pInputText id="nactividad" name="nactividad" [(ngModel)]="registro.mdatos.nactividad" readonly required />
+                    </div>
+                    <div class="col-span-1">
+                        <button pButton type="button" id="acteconnivelseis" name="acteconnivelseis" (click)="componentehijo.mostrarLovActividad()" icon="pi pi-directions"
+                            class="p-button-rounded f-float-right" [disabled]="tieneActividadEmpresa">
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="tiponegociocdetalle" class="f-outputlabel required">Tipo Negocio</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-4">
+                        <p-select class="w-full" appendTo="body" id="tiponegociocdetalle" name="tiponegociocdetalle" [options]="ltipoactividadnegocio" [(ngModel)]="registro.tiponegociocdetalle"
+                            required [disabled]="!editable" [filter]="true" filterBy="label" appendTo="body"></p-select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="tipolocalcdetalle" class="f-outputlabel required">Tipo de local</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-4">
+                        <p-select class="w-full" appendTo="body" id="tipolocalcdetalle" name="tipolocalcdetalle" [options]="ltipolocal" (onChange)="validarTipoLocal()"
+                            [(ngModel)]="registro.tipolocalcdetalle" required [disabled]="!editable" [filter]="true" filterBy="label" appendTo="body"></p-select>
+                    </div>
+                </div>
+
+                @if (registro.tipolocalcdetalle == 'ARR') {
+                <div class="grid grid-cols-12 col-span-12">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="nombrearrendador" class="f-outputlabel required">Nombre de Arrendador</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <input class="!w-full" type="text" pInputText name="nombrearrendador" [(ngModel)]="registro.nombrearrendador" required mayusculas maxlength="80" [disabled]="!editable" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="telefonoarrendador" class="f-outputlabel required">Teléfono de Arrendador</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <input class="!w-full" type="text" pInputText name="telefonoarrendador" [(ngModel)]="registro.telefonoarrendador" required mayusculas maxlength="20" [disabled]="!editable" />
+                    </div>
+                </div>
+                }
+
+                <div class="grid grid-cols-12 col-span-12">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="tipoadmincdetalle" class="f-outputlabel required">Tipo de administrador</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-4">
+                        <p-select class="w-full" appendTo="body" id="tipoadmincdetalle" name="tipoadmincdetalle" [options]="ltipoadminlocal" [(ngModel)]="registro.tipoadmincdetalle" required
+                            [disabled]="!editable" [filter]="true" filterBy="label" appendTo="body"></p-select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="tiempolocal" class="f-outputlabel required">Tiempo existencia del local (años)</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-2">
+                        <input class="!w-full" type="text" pInputText name="tiempolocal" [(ngModel)]="registro.tiempolocal" required entero maxlength="2" [disabled]="!editable" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="numeroempleados" class="f-outputlabel required">Cantidad de empleados del local</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-2">
+                        <input class="!w-full" type="text" pInputText name="numeroempleados" [(ngModel)]="registro.numeroempleados" required entero maxlength="2" [disabled]="!editable" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="diasatencion" class="f-outputlabel required">Dias de atención</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-2">
+                        <input class="!w-full" type="text" pInputText name="diasatencion" [(ngModel)]="registro.diasatencion" required mayusculas maxlength="7" [disabled]="!editable" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="competenciazona" class="f-outputlabel required">Nivel de competencia</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-4">
+                        <p-select class="w-full" appendTo="body" id="competenciazona" name="competenciazona" [options]="lnivelcompetencia" [(ngModel)]="registro.competenciazona" required
+                            [disabled]="!editable" [filter]="true" filterBy="label" appendTo="body"></p-select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="mecanismoventa" class="f-outputlabel required">Mecanismo de venta</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-4">
+                        <p-select class="w-full" appendTo="body" id="mecanismoventa" name="mecanismoventa" [options]="lmecanismoventa" [(ngModel)]="registro.mecanismoventa" required
+                            [disabled]="!editable" [filter]="true" filterBy="label" appendTo="body"></p-select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="zonaconflictocdetalle" class="f-outputlabel required">Zona de conflicto</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-4">
+                        <p-select class="w-full" appendTo="body" id="zonaconflictocdetalle" name="zonaconflictocdetalle" [options]="lzonaconflicto" [(ngModel)]="registro.zonaconflictocdetalle"
+                            required [disabled]="!editable" [filter]="true" filterBy="label" appendTo="body"></p-select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="negocioprincipal" class="f-outputlabel">Negocio principal?</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-2">
+                        <p-checkbox size="large" id="negocioprincipal" name="negocioprincipal" [(ngModel)]="registro.negocioprincipal" [binary]="true" [disabled]="!editable"
+                            (onChange)="validarNegocioPrincipal()"></p-checkbox>
+                    </div>
+                </div>
+
+
+            </div>
+            <footer>
+                <acciones-dialogo [formAcciones]="formDialogoEstatus" [componente]="componentehijo"></acciones-dialogo>
+            </footer>
+        </div>
+    </form>
+</p-dialog>
+
+<app-lov-act-economica #lovActividadEconomica (eventoCliente)="fijarLovActividadPersonaSelec($event)"></app-lov-act-economica>

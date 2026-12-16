@@ -1,0 +1,227 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+    </div>
+
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-8">
+            <div class="col-span-12 md:col-span-2">
+                <label for="fmes" class="f-outputlabel">Año - Mes</label>
+            </div>
+            <div class="col-span-2 md:col-span-2">
+                <input class="!w-full" name="fanio" type="text" pInputText [(ngModel)]="rqConsulta.anio" required entero maxlength="4" onfocus="select()" (ngModelChange)="inicializaRangoFechas()"
+                    (keyup.enter)="cambiarRangoFechas()" />
+            </div>
+            <div class="col-span-12 md:col-span-4">
+                <p-select class="w-full" appendTo="body" name="fmes" [options]="lmeses" [(ngModel)]="rqConsulta.cmes" required [filter]="true" filterBy="label"
+                    (onChange)="inicializaRangoFechas()"></p-select>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-8">
+            <div class="col-span-12 md:col-span-2">
+                <label for="fpkcmodulo" class="f-outputlabel">Transacción</label>
+            </div>
+            <div class="col-span-2 md:col-span-1">
+                <input class="!w-full" id="fcmod" name="fcmod" type="text" pInputText [(ngModel)]="mfiltrosigual.cmodulo" [readOnly]="true" />
+            </div>
+            <div class="col-span-2 md:col-span-1">
+                <input class="!w-full" id="fpkctransaccion" name="fpkctransaccion" type="text" pInputText [(ngModel)]="mfiltrosigual.ctransaccion" [readOnly]="true" />
+            </div>
+            <div class="col-span-9 md:col-span-6">
+                <input class="!w-full" type="text" pInputText id="fntransaccion" name="fntransaccion" [(ngModel)]="mcampos.ntransaccion" [readOnly]="true" />
+            </div>
+            <div class="col-span-2">
+                <button pButton type="button" name="lovtransacciones" (click)="mostrarLovTransacciones()" icon="pi pi-directions" class="p-button-rounded"></button>
+                <button pButton type="button" (click)="encerarTransaccion()" icon="pi pi-trash p-button-rounded">
+                </button>
+            </div>
+            <app-lov-transacciones (eventoTransaccion)="fijarLovTransaccionesSelec($event)"></app-lov-transacciones>
+        </div>
+    </form>
+
+
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="col-span-12">
+            <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Auditoria de usuario</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true">
+                        <app-jasper #reporte [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporte" [mostrarexcel]="false"> </app-jasper>
+                    </acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th class="!text-left" width="60">Usuario</th>
+                        <th class="!text-left" width="90">Acción</th>
+                        <th class="!text-left" width="200">Transacción</th>
+                        <th class="!text-left" width="180">Tabla</th>
+                        <th class="!text-left" width="90">Fecha</th>
+                        <th class="!text-left" width="90">Terminal</th>
+                        <th class="!text-left" width="100">Sucursal</th>
+                        <th width="50" class="!text-left">Acciones</th>
+                    </tr>
+                    <tr>
+                        <th class="!text-right" width="60">
+                            <input class="!w-full" type="text" pInputText name="fcusuario" [(ngModel)]="mfiltrosigual.cusuario" autofoco mayusculas maxlength="20"
+                                (keyup.enter)="consultaAuditoria()" />
+                        </th>
+                        <th width="90">
+                            <p-select class="w-full" appendTo="body" name="fcaccion" [options]="laccion" [(ngModel)]="rqConsulta.caccionaudit" [filter]="true" filterBy="label" appendTo="body"
+                                (onChange)="consultaAuditoria()"></p-select>
+                        </th>
+                        <th width="200"></th>
+                        <th width="180">
+                            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                                <div class="col-span-8">
+                                    <input class="!w-full" type="text" pInputText name="ftname" [(ngModel)]="mfiltrosigual.tabla" [readOnly]="true" />
+                                </div>
+                                <div class="col-span-4">
+                                    <button pButton type="button" (click)="mostrarLovEntidad()" icon="pi pi-directions" class="p-button-rounded"></button>
+                                    <button pButton type="button" (click)="encerarTabla()" icon="pi pi-trash p-button-rounded">
+                                    </button>
+                                </div>
+                            </div>
+                        </th>
+                        <th width="90">
+                            <p-datepicker [(ngModel)]="rangoFechas" selectionMode="range" [readonlyInput]="true" inputId="range" [minDate]="fechainicio" [maxDate]="fechafin" required
+                                [maxDateCount]="10" [defaultDate]="fechainicio" appendTo="body" (ngModelChange)="cambiarRangoFechas()">
+                            </p-datepicker>
+                        </th>
+                        <th width="90">
+                            <input class="!w-full" type="text" pInputText name="fcterminal" [(ngModel)]="mfiltrosigual.cterminal" mayusculas maxlength="15" (keyup.enter)="consultaAuditoria()" />
+                        </th>
+                        <th width="100">
+                            <p-select class="w-full" appendTo="body" name="fcsucursal" [options]="lsucursales" [(ngModel)]="mfiltrosigual.csucursal" [filter]="true" filterBy="label" appendTo="body"
+                                (onChange)="consultaAuditoria()"></p-select>
+                        </th>
+                        <th width="50"></th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td class="!text-left" width="60">{{reg.cusuario}}</td>
+                        <td class="!text-left" width="90">{{reg.tipo}}</td>
+                        <td class="!text-left" width="200">{{reg.ntran}}</td>
+                        <td class="!text-left" width="180">{{reg.tabla}}</td>
+                        <td class="!text-left" width="90">{{reg.fecha | fechaentero}}</td>
+                        <td class="!text-left" width="90">{{reg.cterminal}}</td>
+                        <td class="!text-left" width="100">{{reg.nsucursal}}</td>
+                        <td width="50">
+                            <div class="f-table-actions">
+                                <acciones-reg [componente]="componentehijo" [reg]="reg" [mostrarEliminar]="false"></acciones-reg>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="summary">
+                    <span [ngStyle]="{color:'var(--primary-color-text)'}">Cantidad: {{cantidad}}</span>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>
+
+<app-lov-entidad (eventoLov)="fijarLovEntidad($event)"></app-lov-entidad>
+
+<p-dialog appendTo="body" header="Auditoria de usuario" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center">
+    <form #formDialogoHorario="ngForm" autocomplete="off">
+        <div class="f-dialogo" style="max-width: 700px">
+            <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+                <div class="col-span-12">
+                    <label class="f-outputlabel-normal-center text-bold p-datatable-header">{{registro.tipo}}</label>
+                </div>
+
+                <div class="col-span-12">
+                    <p-dataView [value]="lcampospks">
+                        <ng-template pTemplate="header">
+                            <div class="col-span-12">CLAVE REGISTRO</div>
+                            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                                <div class="col-span-4 text-right p-pr-4">
+                                    CAMPO
+                                </div>
+                                <div class="col-span-8">
+                                    VALOR
+                                </div>
+                            </div>
+                        </ng-template>
+
+                        <ng-template let-item #list let-lcampospks>
+                            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngFor="let item of lcampospks">
+                                <div class="col-span-4">
+                                    <label class="f-outputlabel text-bold">{{item.c}}</label>
+                                </div>
+                                <div class="col-span-8">
+                                    <label class="f-outputtext">{{item.v}}</label>
+                                </div>
+                            </div>
+                        </ng-template>
+                    </p-dataView>
+                </div>
+
+                <div class="col-span-12">
+                    <p-dataView [value]="lcampos">
+                        <ng-template pTemplate="header">
+                            <div class="col-span-12">DATOS REGISTRO</div>
+                            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                                <div class="col-span-4 text-right p-pr-4">
+                                    CAMPO
+                                </div>
+                                <div class="col-span-4">
+                                    <span *ngIf="registro.tipo!='MODIFICADO'">VALOR</span>
+                                    <span *ngIf="registro.tipo=='MODIFICADO'">VALOR ANTERIOR</span>
+                                </div>
+                                <div class="col-span-4">
+                                    <span *ngIf="registro.tipo=='MODIFICADO'">VALOR NUEVO</span>
+                                </div>
+                            </div>
+                        </ng-template>
+                        <ng-template let-item #list let-lcampos>
+                            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" style="border-bottom:1px solid #D5D5D5;" *ngFor="let item of lcampos">
+                                <div class="col-span-4">
+                                    <label class="f-outputlabel text-bold">{{item.c}}</label>
+                                </div>
+                                <div class="col-span-4">
+                                    <label class="f-outputtext">{{item.va}}</label>
+                                </div>
+                                <div class="col-span-4">
+                                    <label class="f-outputtext">{{item.vn}}</label>
+                                </div>
+                            </div>
+                        </ng-template>
+                    </p-dataView>
+                </div>
+
+                <div class="col-span-12">
+                    <p-dataView [value]="lcamposet">
+                        <ng-template pTemplate="header">
+                            <div class="col-span-12">ETIQUETAS</div>
+                            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                                <div class="col-span-4 text-right p-pr-4">
+                                    CAMPO
+                                </div>
+                                <div class="col-span-4">
+                                    VALOR
+                                </div>
+                            </div>
+                        </ng-template>
+
+                        <ng-template let-item #list let-lcamposet>
+                            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" style="border-bottom:1px solid #D5D5D5;" *ngFor="let item of lcamposet">
+                                <div class="col-span-4">
+                                    <label class="f-outputlabel text-bold">{{item.ce}}</label>
+                                </div>
+                                <div class="col-span-4">
+                                    <label class="f-outputtext">{{item.ve}}</label>
+                                </div>
+                            </div>
+                        </ng-template>
+                    </p-dataView>
+                </div>
+            </div>
+            <footer>
+                <acciones-dialogo [formAcciones]="formDialogoHorario" [componente]="componentehijo" [mostrarEliminar]="false"></acciones-dialogo>
+            </footer>
+        </div>
+    </form>
+</p-dialog>

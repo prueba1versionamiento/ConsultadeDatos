@@ -1,0 +1,79 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-2">
+				<label for="fcproducto" class="f-outputlabel required">Producto</label>
+			</div>
+			<div class="col-span-12 md:col-span-1">
+				<input class="!w-full" type="text" pInputText id="fcproducto" name="fcproducto" [(ngModel)]="mfiltros.pk_cproducto" [readOnly]="true" entero required autofoco maxlength="5" />
+			</div>
+			<div class="col-span-12 md:col-span-4">
+				<p-select class="w-full" appendTo="body" id="fcproducto" name="fcproducto" [options]="lproducto" [(ngModel)]="mfiltros.pk_cproducto" (onChange)="cambiarTipoProducto($event)" required
+					[filter]="true" filterBy="label"></p-select>
+			</div>
+		</div>
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-2">
+				<label for="fctipoproducto" class="f-outputlabel required">Tipo Producto</label>
+			</div>
+			<div class="col-span-12 md:col-span-1">
+				<input class="!w-full" type="text" pInputText id="fctipoproducto" name="fctipoproducto" [(ngModel)]="mfiltros.pk_ctipoproducto" [readOnly]="true" entero required maxlength="5" />
+			</div>
+			<div class="col-span-8 md:col-span-4">
+				<p-select class="w-full" appendTo="body" id="fctipoproducto" name="fctipoproducto" [options]="ltipoproducto" [(ngModel)]="mfiltros.pk_ctipoproducto" (onChange)="consultar()" required
+					[filter]="true" filterBy="label">
+				</p-select>
+			</div>
+			<div class="col-span-4 md:col-span-5 text-right">
+				<button type="button" class="w-full" pButton icon="pi pi-search" (click)="abrirLovBusqueda()" label="Busqueda de Actividades" class="f-btn p-button-warn"></button>
+			</div>
+		</div>
+	</form>
+
+	<app-lov-acteconomica #actseleccion (eventoCliente)="fijarLovActEconomicaSelec($event)"></app-lov-acteconomica>
+
+	<app-lov-acteconomica #actbusqueda (eventoCliente)="fijarLovActEconomicaSelec($event)"></app-lov-acteconomica>
+
+	<div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<p-treeTable [value]="root" selectionMode="single" [(selection)]="nodoSeleccionado">
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="150">Nivel</th>
+						<th width="90" class="!text-left">Código</th>
+						<th width="70" class="!text-left">Activo</th>
+						<th class="!text-left">Nombre</th>
+						<th class="!text-right" width="150">Acciones</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-rowNode let-data="rowData">
+					<tr [ttSelectableRow]="rowNode">
+						<td width="150">
+							<p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
+							{{data.reg.nivel}}
+						</td>
+						<td width="90" class="!text-left">{{data.reg.pk.codigo}}</td>
+						<td width="70" class="!text-left">
+							<p-checkbox size="large" [(ngModel)]="data.reg.activo" [binary]="true" [disabled]="true" [hidden]="data.nombre=='ROOT'"></p-checkbox>
+						</td>
+						<td class="!text-left">
+							<span [hidden]="data.nombre=='ROOT'">{{data.nombre}} ({{data.reg.pk.codigo}})</span>
+							<span [hidden]="data.nombre!='ROOT'">{{data.nombre}}</span>
+						</td>
+						<td width="150" class="!text-right">
+							<div class="f-table-actions">
+								<app-acciones-arbol [componente]="componentehijo" [nodo]="rowNode" [mostrarCrear]="data.reg.nivel!=maximonivel" [mostrarEditar]="false"></app-acciones-arbol>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+			</p-treeTable>
+		</div>
+
+	</div>
+</div>

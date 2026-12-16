@@ -1,0 +1,26 @@
+<div class="f-acciones-cabecera grid grid-cols-1">
+	<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+</div>
+
+<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+	<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+		<div class="col-span-12 md:col-span-2">
+			<label for="fcbaseconocimiento" class="f-outputlabel required">Proceso</label>
+		</div>
+		<div class="col-span-2 md:col-span-2">
+			<input class="!w-full" id="fcbaseconocimiento" name="fcbaseconocimiento" type="text" pInputText [(ngModel)]="mcampos.cproceso" [readOnly]="true" />
+		</div>
+		<div class="col-span-9 md:col-span-4">
+			<input class="!w-full" type="text" pInputText id="fnbaseconocimiento" name="fnbaseconocimiento" [(ngModel)]="mcampos.nproceso" [readOnly]="true" />
+		</div>
+		<div class="col-span-1 md:col-span-3">
+			<button pButton type="button" id="lovbaseconocimiento" name="lovbaseconocimiento" (click)="mostrarLovProcesos()" icon="pi pi-directions" class="p-button-rounded">
+			</button>
+		</div>
+		<app-lov-bpm-procesos (eventoCliente)="fijarLovProcesosSelec($event)"></app-lov-bpm-procesos>
+	</div>
+</form>
+
+<app-bpm-detalle-flujo></app-bpm-detalle-flujo>
+
+<app-bpm-tareas></app-bpm-tareas>

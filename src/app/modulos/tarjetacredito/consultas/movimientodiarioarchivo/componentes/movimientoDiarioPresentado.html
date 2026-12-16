@@ -1,0 +1,344 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+    </div>
+
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+        <div class=" grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="basic">Fecha Inicio</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <p-datepicker  appendTo="body" name="fdesde" [(ngModel)]="mcampos.fdesde" (onSelect)="agregarLimite()" required [maxDate]="fechaActual"></p-datepicker>
+                </div>
+                <div class="col-span-12 md:col-span-4">
+                    <label for="basic">Fecha Fin</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <p-datepicker  appendTo="body" name="ffin" [(ngModel)]="mcampos.ffin" [minDate]="mcampos.fdesde" [maxDate]="dateLimit" required></p-datepicker>
+                </div>
+            </div>
+
+        </div>
+    </form>
+
+    <div class="f-datacontent col-span-12">
+        <p-table [value]="lregistros" sortField="NOMBREARCHIVO" sortMode="single" [scrollable]="true" scrollHeight="350px" rowGroupMode="subheader" groupRowsBy="NOMBREARCHIVO"
+            responsiveLayout="scroll">
+            <ng-template pTemplate="caption">
+                <div class="text-lg font-bold">Movimientos diarios presentados</div>
+                <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true">
+                </acciones-consulta>
+            </ng-template>
+            <ng-template pTemplate="header">
+                <tr>
+                    <th style="min-width:30px">N.- </th>
+                    <th style="min-width:200px">F. Proceso</th>
+                    <th style="min-width:200px">F. Contabilidacion</th>
+                    <th style="min-width:50px">Débito</th>
+                    <th style="min-width:200px">Tipo Registro</th>
+                    <th style="min-width:200px">Codigo Lote</th>
+                    <th style="min-width:200px">Reservado uso casa1</th>
+                    <th style="min-width:200px">Cod. Boleta</th>
+                    <th style="min-width:200px">Cod. Trx</th>
+                    <th style="min-width:200px">Cod. bcosucmov</th>
+                    <th style="min-width:200px">Reservado uso casa2</th>
+                    <th style="min-width:200px">Cod. cupon</th>
+                    <th style="min-width:200px">Cod. Moneda</th>
+                    <th style="min-width:200px">Monto Cotización</th>
+                    <th style="min-width:200px">Monto Venta</th>
+                    <th style="min-width:200px">Monto Origen</th>
+                    <th style="min-width:200px">Monto Destino</th>
+                    <th style="min-width:200px">Montosdorigen</th>
+                    <th style="min-width:200px">F. Transacción</th>
+                    <th style="min-width:200px">F. Presentación</th>
+                    <th style="min-width:200px">F. Proceso</th>
+                    <th style="min-width:200px">F. Compensación</th>
+                    <th style="min-width:200px">F. Liquidación</th>
+                    <th style="min-width:200px">F. Liquidación Socio</th>
+                    <th style="min-width:200px">F. Pago</th>
+                    <th style="min-width:200px">F. Vencimiento</th>
+                    <th style="min-width:200px">Cod. Comercio</th>
+                    <th style="min-width:200px">Plazo</th>
+                    <th style="min-width:200px">Por retencion Comerción</th>
+                    <th style="min-width:200px">Mcc</th>
+                    <th style="min-width:200px">IVA COMERCIO</th>
+                    <th style="min-width:200px">Cod. Producto Comercio</th>
+                    <th style="min-width:200px">Monto Descuento</th>
+                    <th style="min-width:200px">Cod. BancoSuc</th>
+                    <th style="min-width:200px">Cuenta TC</th>
+                    <th style="min-width:200px">Tarjeta</th>
+                    <th style="min-width:200px">Grupo</th>
+                    <th style="min-width:200px">Monto Iva Socio</th>
+                    <th style="min-width:200px">Cod. Producto Cuenta</th>
+                    <th style="min-width:200px">Autorización</th>
+                    <th style="min-width:200px">Reservado uso casa3</th>
+                    <th style="min-width:200px">Cod. País Origen</th>
+                    <th style="min-width:200px">Cod. País Destino</th>
+                    <th style="min-width:200px">Cod. DBAutomativo</th>
+                    <th style="min-width:200px">Marca Tipo Venta</th>
+                    <th style="min-width:200px">Motivo contra Partida</th>
+                    <th style="min-width:200px">F. Origen Movimiento</th>
+                    <th style="min-width:200px">Número Cuota</th>
+                    <th style="min-width:200px">Cod. Movimiento Financiero</th>
+                    <th style="min-width:200px">Cod. IdLimitecompra</th>
+                    <th style="min-width:200px">Id Retención Iva</th>
+                    <th style="min-width:200px">Id Cuota Anticipada</th>
+                    <th style="min-width:200px">Reservado uso casa4</th>
+                    <th style="min-width:200px">Tasa Interes</th>
+                    <th style="min-width:200px">Monto Interes Adelantado</th>
+                    <th style="min-width:200px">Tasa Interes Adelantado</th>
+                    <th style="min-width:200px">Por Arancel Adelantado</th>
+                    <th style="min-width:200px">Tasa Fija Adelando</th>
+                    <th style="min-width:200px">Descripción Movimiento</th>
+                    <th style="min-width:200px">Descripción Adicional Movimiento</th>
+                    <th style="min-width:200px">Id Estado Proceso</th>
+                    <th style="min-width:200px">Reservado uso casa5</th>
+                    <th style="min-width:200px">Num Cuota Plazo</th>
+                    <th style="min-width:200px">Reservado uso casa6</th>
+                    <th style="min-width:200px">Tasa Intercambio</th>
+                    <th style="min-width:200px">Arm</th>
+                    <th style="min-width:200px">Terminal ID</th>
+                    <th style="min-width:200px">Posentrymode</th>
+                    <th style="min-width:200px">Filler</th>
+                    <th style="min-width:200px">Estado Transaccion</th>
+                    <th style="min-width:200px">Estado Compensacion</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="groupheader" let-reg>
+                <tr pRowGroupHeader>
+                    <td colspan="5">
+
+                        <span class="font-bold ml-2">{{reg.NOMBREARCHIVO}}</span>
+                    </td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="groupfooter" let-reg>
+                <tr class="p-rowgroup-footer">
+                    <td style="min-width: 80%">
+                        <div style="text-align: right; width: 100%">Total Registro</div>
+                    </td>
+                    <td style="width: 20%">{{calcularTotal(reg.NOMBREARCHIVO)}}</td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-reg let-rowIndex="rowIndex">
+                <tr>
+                    <td style="min-width:30px">
+                        {{(rowIndex +1) }}
+                    </td>
+                    <td style="min-width:200px">
+                        {{reg.FPROCESO | date: 'yyyy-MM-dd'}}
+                    </td>
+                    <td style="min-width:200px">
+                        {{reg.FCONTABILIZACION | date: 'yyyy-MM-dd'}}
+                    </td>
+                    <td style="min-width:50px">
+                        {{reg.DEBITO}}
+                    </td>
+                    <td style="min-width:200px">
+                        {{reg.TIPOREGISTRO }}
+                    </td>
+                    <td style="min-width:200px">
+                        {{reg.CODIGOLOTE }}
+                    </td>
+                    <td style="min-width:200px">
+                        {{reg.RESERVADOUSOCASA1 }}
+                    </td>
+                    <td style="min-width:200px">
+                        {{reg.CODIGOBOLETA }}
+                    </td>
+                    <td style="min-width:200px">
+                        {{reg.CODIGOTRX }}
+                    </td>
+                    <td style="min-width:200px">
+                        {{reg.CODIGOBCOSUCMOV }}
+                    </td>
+                    <td style="min-width:200px">
+                        {{reg.RESERVADOUSOCASA2 }}
+                    </td>
+                    <td style="min-width:200px">
+                        {{reg.CODIGOCUPON }}
+                    </td>
+                    <td style="min-width:200px">
+                        {{reg.CODIGOMONEDA }}
+                    </td>
+                    <td style="min-width:200px">
+                        {{reg.MONTOCOTIZACION }}
+                    </td>
+                    <td style="min-width:200px">
+                        {{reg.MONTOVENTA }}
+                    </td>
+                    <td style="min-width:200px">
+                        {{reg.MONTOORIGEN }}
+                    </td>
+                    <td style="min-width:200px">
+                        {{reg.MONTODESTINO }}
+                    </td>
+                    <td style="min-width:200px">
+                        {{reg.MONTOSDORIGEN }}
+                    </td>
+                    <td style="min-width:200px">
+                        {{reg.FECHATRANSACCION | date: 'yyyy-MM-dd' }}
+                    </td>
+                    <td style="min-width:200px">
+                        {{reg.FECHAPRESENTACION | date: 'yyyy-MM-dd' }}
+                    </td>
+                    <td style="min-width:200px">
+                        {{reg.FECHAPROCESO | date: 'yyyy-MM-dd' }}
+                    </td>
+                    <td style="min-width:200px">
+                        {{reg.FECHACOMPENSACION | date: 'yyyy-MM-dd' }}
+                    </td>
+                    <td style="min-width:200px">
+                        {{reg.FECHALIQUIDACION | date: 'yyyy-MM-dd' }}
+                    </td>
+                    <td style="min-width:200px">
+                        {{reg.FECHALIQUIDACIONSOCIOS | date: 'yyyy-MM-dd' }}
+                    </td>
+                    <td style="min-width:200px">
+                        {{reg.FECHAPAGO | date: 'yyyy-MM-dd' }}
+                    </td>
+                    <td style="min-width:200px">
+                        {{reg.FECHAVENCIMIENTO | date: 'yyyy-MM-dd' }}
+                    </td>
+                    <td style="min-width:200px">
+                        {{reg.CODIGOCOMERCIO }}
+                    </td>
+                    <td style="min-width:200px">
+                        {{reg.PLAZO }}
+                    </td>
+                    <td style="min-width:200px">
+                        {{reg.PORRETENCIONCOMERCIO }}
+                    </td>
+                    <td style="min-width:200px">
+                        {{reg.MCC }}
+                    </td>
+                    <td style="min-width:200px">
+                        {{reg.IVACOMERCIO }}
+                    </td>
+                    <td style="min-width:200px">
+                        {{reg.CODIGOPRODUCTOCOMERCIO }}
+                    </td>
+                    <td style="min-width:200px">
+                        {{reg.MONTODESCUENTO }}
+                    </td>
+                    <td style="min-width:200px">
+                        {{reg.CODIGOBANCOSUC }}
+                    </td>
+                    <td style="min-width:200px">
+                        {{reg.CUENTATC }}
+                    </td>
+                    <td style="min-width:200px">
+                        {{reg.TARJETA }}
+                    </td>
+                    <td style="min-width:200px">
+                        {{reg.GRUPO }}
+                    </td>
+                    <td style="min-width:200px">
+                        {{reg.MONTOIVASOCIO }}
+                    </td>
+                    <td style="min-width:200px">
+                        {{reg.CODIGOPRODUCTOCUENTA }}
+                    </td>
+                    <td style="min-width:200px">
+                        {{reg.AUTORIZACION }}
+                    </td>
+                    <td style="min-width:200px">
+                        {{reg.RESERVADOUSOCASA3 }}
+                    </td>
+                    <td style="min-width:200px">
+                        {{reg.CODIGOPAISORIGEN }}
+                    </td>
+                    <td style="min-width:200px">
+                        {{reg.CODIGOPAISDESTINO }}
+                    </td>
+                    <td style="min-width:200px">
+                        {{reg.CODIGODBAUTOMATICO }}
+                    </td>
+                    <td style="min-width:200px">
+                        {{reg.MARCATIPOVENTA }}
+                    </td>
+                    <td style="min-width:200px">
+                        {{reg.MOTIVOCONTRAPARTIDA }}
+                    </td>
+                    <td style="min-width:200px">
+                        {{reg.FECHAORIGENMOVIMEINTO }}
+                    </td>
+                    <td style="min-width:200px">
+                        {{reg.NUMEROCUOTA }}
+                    </td>
+                    <td style="min-width:200px">
+                        {{reg.CODIGOMOVIMIENTOFINANCIERO }}
+                    </td>
+                    <td style="min-width:200px">
+                        {{reg.CODIGOIDLIMITECOMPRA }}
+                    </td>
+                    <td style="min-width:200px">
+                        {{reg.IDRETENCIONIVA }}
+                    </td>
+                    <td style="min-width:200px">
+                        {{reg.IDCUOTAANTICIPADA }}
+                    </td>
+                    <td style="min-width:200px">
+                        {{reg.RESERVADOUSOCASA4 }}
+                    </td>
+                    <td style="min-width:200px">
+                        {{reg.TASAINTERES }}
+                    </td>
+                    <td style="min-width:200px">
+                        {{reg.MONTOINTERESADELANTADO }}
+                    </td>
+                    <td style="min-width:200px">
+                        {{reg.TASAINTERESADELANTO }}
+                    </td>
+                    <td style="min-width:200px">
+                        {{reg.PORARANCELADELANTO }}
+                    </td>
+                    <td style="min-width:200px">
+                        {{reg.TASAFIJAADELANTO }}
+                    </td>
+                    <td style="min-width:200px">
+                        {{reg.DESCRIPCIONMOVIMIENTO }}
+                    </td>
+                    <td style="min-width:200px">
+                        {{reg.DESCRIPCIONADICIONALMOVIMIENTO }}
+                    </td>
+                    <td style="min-width:200px">
+                        {{reg.IDESTADOPROCESO }}
+                    </td>
+                    <td style="min-width:200px">
+                        {{reg.RESERVADOUSOCASA5 }}
+                    </td>
+                    <td style="min-width:200px">
+                        {{reg.NUMEROCUOTASPLAZO }}
+                    </td>
+                    <td style="min-width:200px">
+                        {{reg.RESERVADOUSOCASA6 }}
+                    </td>
+                    <td style="min-width:200px">
+                        {{reg.TASAINTERCAMBIO }}
+                    </td>
+                    <td style="min-width:200px">
+                        {{reg.ARN }}
+                    </td>
+                    <td style="min-width:200px">
+                        {{reg.TERMINALID }}
+                    </td>
+                    <td style="min-width:200px">
+                        {{reg.POSENTRYMODE }}
+                    </td>
+                    <td style="min-width:200px">
+                        {{reg.FILLER }}
+                    </td>
+                    <td style="min-width:200px">
+                        {{reg.ESTADOTRANSACCION }}
+                    </td>
+                    <td style="min-width:200px">
+                        {{reg.ESTADOCOMPENSACION }}
+                    </td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </div>
+</div>

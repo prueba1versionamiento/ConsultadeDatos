@@ -1,0 +1,314 @@
+<div class="f-contenedor-transaccion">
+    <form #formularioUsuario="ngForm" autocomplete="off">
+        <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+            <div class="col-span-12">
+                <acciones-editar [formAcciones]="formularioUsuario" [componentes]="[componentehijo]" class="grid grid-cols-12 col-span-12 gap-1 mb-1"></acciones-editar>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-2">
+                    <label for="nombprod" class="f-outputlabel required">Nombre producto</label>
+                </div>
+                <div class="col-span-12 md:col-span-10">
+                    <input class="!w-full" type="text" pInputText id="nombprod" name="nombprod" maxlength="100" mayusculas [(ngModel)]="registro.nombre" [disabled]="!editable" />
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="basecalculo" class="f-outputlabel required">Base de cálculo</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <p-select class="w-full" appendTo="body" name="basecalculo" [options]="lbasecalculo" [(ngModel)]="registro.cbasecalculo" required [disabled]="!editable" [filter]="true"
+                        filterBy="label"></p-select>
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="frecuenciainteres" class="f-outputlabel required">Frecuencia interés</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <p-select class="w-full" appendTo="body" id="frecuenciainteres" name="frecuenciainteres" [options]="lfrecuenciainteres" [(ngModel)]="registro.cfrecuecia" required
+                        [disabled]="!editable" [filter]="true" filterBy="label">
+                    </p-select>
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="origenfondos" class="f-outputlabel">Origen de fondos</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <p-select class="w-full" appendTo="body" id="origenfondos" name="origenfondos" [options]="lorigenfondos" [(ngModel)]="registro.corigenfondos" [disabled]="!editable" [filter]="true"
+                        filterBy="label"></p-select>
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="tabla" class="f-outputlabel">Tipo tabla amortización</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <p-select class="w-full" appendTo="body" id="tabla" name="tabla" [options]="ltabla" [(ngModel)]="registro.ctabla" [disabled]="!editable" [filter]="true"
+                        filterBy="label"></p-select>
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="grptipocredito" class="f-outputlabel">Grupo de crédito</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <p-select class="w-full" appendTo="body" id="grptipocredito" name="grptipocredito" [options]="lgrupotipocredito" [(ngModel)]="registro.cgrupotipocredito" [disabled]="!editable"
+                        [filter]="true" filterBy="label" (onChange)="actualizarGrupoTipoCredito($event.value)"></p-select>
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="tipocredito" class="f-outputlabel">Tipo de crédito</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <p-select class="w-full" appendTo="body" id="tipocredito" name="tipocredito" [options]="ltipocredito" [(ngModel)]="registro.ctipocredito" [disabled]="!editable" [filter]="true"
+                        filterBy="label" (onChange)="actualizarTipoCredito($event.value)"></p-select>
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="periocidadcapital" class="f-outputlabel">Periocidad capital</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <input class="!w-full" type="text" pInputText id="periocidadcapital" name="periocidadcapital" maxlength="5" entero [(ngModel)]="registro.periodicidadcapital"
+                        [disabled]="!editable" />
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="cobrovertical" class="f-outputlabel">Cobro Vertical</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <p-checkbox size="large" id="cobrovertical" name="cobrovertical" [(ngModel)]="registro.cobrovertical" [binary]="true" [disabled]="!editable">
+                    </p-checkbox>
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="tasareajustable" class="f-outputlabel">Tasa reajustable</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <p-checkbox size="large" id="tasareajustable" name="tasareajustable" [(ngModel)]="registro.tasareajustable" [binary]="true" [disabled]="!editable"></p-checkbox>
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="numerocoutasreajuste" class="f-outputlabel">No cuotas reajuste</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <input class="!w-full" type="text" pInputText id="numerocoutasreajuste" name="numerocoutasreajuste" maxlength="2" entero [(ngModel)]="registro.numerocuotasreajuste"
+                        [disabled]="!editable" />
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="mantieneplazo" class="f-outputlabel">Mantiene plazo</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <p-checkbox size="large" id="mantieneplazo" name="mantieneplazo" [(ngModel)]="registro.mantieneplazo" [binary]="true" [disabled]="!editable">
+                    </p-checkbox>
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="precancelacion" class="f-outputlabel">Permite precancelación</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <p-checkbox size="large" id="precancelacion" name="precancelacion" [(ngModel)]="registro.precancelacion" [binary]="true" [disabled]="!editable">
+                    </p-checkbox>
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="presonanat" class="f-outputlabel ">Persona natural:</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <p-checkbox size="large" id="presonanat" name="presonanat" [(ngModel)]="registro.personanatural" [binary]="true" [disabled]="!editable">
+                    </p-checkbox>
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="presonanajur" class="f-outputlabel ">Persona juridica:</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <p-checkbox size="large" id="presonanajur" name="presonanajur" [(ngModel)]="registro.personajuridica" [binary]="true" [disabled]="!editable">
+                    </p-checkbox>
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="mincoutaspagoextraordinario" class="f-outputlabel required">Mínimo de cuotas pago extraordinario</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <input class="!w-full" type="text" pInputText id="mincoutaspagoextraordinario" name="mincoutaspagoextraordinario" maxlength="2" entero
+                        [(ngModel)]="registro.mincuotaspagoextraordinario" required [disabled]="!editable" />
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="mesnogenerarcouta" class="f-outputlabel required">Mes de no pago</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <input class="!w-full" type="text" pInputText id="mesnogenerarcouta" name="mesnogenerarcouta" maxlength="2" entero [(ngModel)]="registro.mesnogeneracuota" [disabled]="!editable" />
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="finiciopago" class="f-outputlabel">Fecha de caducidad</label>
+                </div>
+                <div class="col-span-12 md:col-span-3">
+                    <p-datepicker appendTo="body" id="fcaducidad" name="fcaducidad" [(ngModel)]="registro.mdatos.fcaducidad" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+                        [yearRange]="anioactual-100+':'+anioactual" [dateFormat]="formatofecha" [disabled]="!editable"> </p-datepicker>
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="basecono" class="f-outputlabel required">Base de conocimiento</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <input class="!w-full" type="text" pInputText name="basecono" maxlength="80" [(ngModel)]="registro.cbaseconocimiento" [disabled]="!editable" />
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="cproceso" class="f-outputlabel">Código de proceso</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <input class="!w-full" type="text" pInputText name="cproceso" maxlength="30" [(ngModel)]="registro.cflujo" [disabled]="!editable" />
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="cactividad" class="f-outputlabel">Actividad económica</label>
+                </div>
+                <div class="col-span-12 md:col-span-7">
+                    <input class="!w-full" type="text" pInputText name="cactividad" [(ngModel)]="registro.mdatos.nactividad" [readOnly]="true" />
+                </div>
+                <div class="col-span-1 md:col-span-1 text-right">
+                    <button pButton type="button" name="lovactividad" (click)="mostrarLovActEconomica()" icon="pi pi-directions" class="p-button-rounded" autofoco>
+                    </button>
+                </div>
+                <app-lov-acteconomica-ult-nivel (eventoLov)=fijarLovActEconomica($event)></app-lov-acteconomica-ult-nivel>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="ahproop" class="f-outputlabel">Ahorro programado obligatorio</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <p-checkbox size="large" id="ahproop" name="ahproop" [(ngModel)]="registro.cargostablaobligatorio" [binary]="true" [disabled]="!editable">
+                    </p-checkbox>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="backtoback" class="f-outputlabel">Es back to back?</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <p-checkbox size="large" name="backtoback" [(ngModel)]="registro.backtoback" [binary]="true" [disabled]="!editable">
+                    </p-checkbox>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="cprodext" class="f-outputlabel">Código de producto externo</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <input class="!w-full" type="text" pInputText name="cprodext" maxlength="10" [(ngModel)]="registro.cproductoexterno" [disabled]="!editable" />
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="edadmin" class="f-outputlabel">Edad mínima
+                        <i class="material-icons f-tooltip" pTooltip="Formato AA-MM-DD año-mes-día">info</i>
+                    </label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <input class="!w-full" type="text" pInputText name="edadmin" maxlength="8" [(ngModel)]="registro.edadminimaingresosolicitud" [disabled]="!editable" />
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="edadmax" class="f-outputlabel">Edad máxima
+                        <i class="material-icons f-tooltip" pTooltip="Formato AA-MM-DD año-mes-día">info</i>
+                    </label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <input class="!w-full" type="text" pInputText name="edadmax" maxlength="8" [(ngModel)]="registro.edadmaximaingresosolicitud" [disabled]="!editable" />
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="edadmaxven" class="f-outputlabel">Edad máxima al vencimiento solicitud
+                        <i class="material-icons f-tooltip" pTooltip="Formato AA-MM-DD año-mes-día">info</i>
+                    </label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <input class="!w-full" type="text" pInputText name="edadmaxven" maxlength="8" [(ngModel)]="registro.edadmaximavencimientosolicitud" [disabled]="!editable" />
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="tasaporsegmento" class="f-outputlabel">Tasa por segmento?</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <p-checkbox size="large" name="tasaporsegmento" [(ngModel)]="registro.tasaporsegmento" [binary]="true" [disabled]="!editable"></p-checkbox>
+                </div>
+            </div>
+
+            <div class="col-span-12">
+                <div class="title_separator_bg">
+                    <i class="material-icons">label_outline</i>
+                    <span>Definición de garantías</span>
+                </div>
+                <hr />
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="montoexigegar" class="f-outputlabel">Monto exige garantía
+                            <i class="material-icons f-tooltip" pTooltip="Monto desde el cual se exige garantía real o financiera en la solicitud">info</i>
+                        </label>
+                    </div>
+                    <div class="col-span-12 md:col-span-4">
+                        <input class="!w-full" type="text" pInputText name="montoexigegar" maxlength="10" numero [(ngModel)]="registro.montoexigegarantia" [disabled]="!editable" />
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="montoexigegarantiareal" class="f-outputlabel">Monto exige garantía real
+                            <i class="material-icons f-tooltip" pTooltip="Monto desde el cual se exige el ingreso de una garantía real o financiera en la solicitud">info</i>
+                        </label>
+                    </div>
+                    <div class="col-span-12 md:col-span-4">
+                        <input class="!w-full" type="text" pInputText name="montoexigegarantiareal" maxlength="10" numero [(ngModel)]="registro.montoexigegarantiareal" [disabled]="!editable" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="porcentajegarantia" class="f-outputlabel">Porcentaje garantía
+                        <i class="material-icons f-tooltip"
+                            pTooltip="Porcentaje de cobertura de garantia que se aplica al monto base a cubrir al préstamo (Aplica cuaando el porcentaje de garantía se realiza por porcentaje del producto y no por porcentaje de admisibilidad parametrizado en el tipo de garantía, parametro: VAL_POR_ADMISIBILIDAD=0)">info</i>
+                    </label>
+                </div>
+                <div class="col-span-12 md:col-span-4">
+                    <input class="!w-full" type="text" pInputText name="porcentajegarantia" maxlength="5" entero [(ngModel)]="registro.porcentajegarantia" [disabled]="!editable" />
+                </div>
+            </div>
+
+        </div>
+    </form>
+</div>

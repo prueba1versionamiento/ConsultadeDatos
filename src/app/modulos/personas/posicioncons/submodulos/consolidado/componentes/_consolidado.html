@@ -1,0 +1,512 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-2">
+        <div *ngIf="verCreditos" class="col-span-12">
+            <div class="title_separator_bg">
+                <i class="material-icons">adjust</i>
+                <span>CRÉDITOS</span>
+            </div>
+            <hr />
+        </div>
+        <div *ngIf="verCreditos" class="col-span-12">
+            <p-table [value]="lcartera" [scrollable]="true" scrollHeight="350px" dataKey="idreg">
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="100" class="!text-left">No. Crédito</th>
+                        <th width="150" class="!text-left">Producto</th>
+                        <th width="80" class="!text-left">Relación</th>
+                        <th width="150" class="!text-left">Deudor principal</th>
+                        <th width="80" class="!text-right">Plazo(Días)</th>
+                        <th width="80" class="!text-left">F.Apertura</th>
+                        <th width="80" class="!text-left">F.Vencimiento</th>
+                        <th width="80" class="!text-right">Monto</th>
+                        <th width="80" class="!text-right">Tasa</th>
+                        <th width="80" class="!text-left">Estado</th>
+                        <th width="80" class="!text-right">Saldo vencido</th>
+                        <th width="80" class="!text-right">Saldo vigente</th>
+                        <th *ngIf="!soloLectura" width="70" class="!text-center">Acciones</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td width="100" class="!text-left">
+                            {{reg.coperacion}}
+                        </td>
+                        <td width="150" class="!text-left">
+                            {{reg.nproducto}}
+                        </td>
+                        <td width="80" class="!text-left">
+                            {{reg.nrelacion}}
+                        </td>
+                        <td width="150" class="!text-left">
+                            {{reg.npersona}}
+                        </td>
+                        <td width="80" class="!text-right">{{reg.plazo}}</td>
+                        <td width="80" class="!text-left">
+                            {{integerToFormatoFecha(reg.fapertura)}}
+                        </td>
+                        <td width="80" class="!text-left">
+                            {{integerToFormatoFecha(reg.fvencimiento)}}
+                        </td>
+                        <td width="80" class="!text-right">
+                            {{reg.monto | number:'1.2-2'}}
+                        </td>
+                        <td width="80" class="!text-right">
+                            {{reg.tasa | number:'1.6-6'}}
+                        </td>
+                        <td width="80" class="!text-left">{{reg.nestado}}</td>
+                        <td width="80" class="!text-right">
+                            {{reg.svencido | number:'1.2-2'}}
+                        </td>
+                        <td width="80" class="!text-right">
+                            {{reg.svigente | number:'1.2-2'}}
+                        </td>
+                        <td *ngIf="!soloLectura" width="70" class="!text-center">
+                            <div class="f-table-actions">
+                                <button type="button" class="w-full" pButton (click)="consultaOpeCartera(reg)" icon="pi pi-list"></button>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="footer">
+                    <tr>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td class="!text-right">Total:</td>
+                        <td width="80" class="!text-right">
+                            {{ sumaTotales(lcartera, 'svencido') | number:'1.2-2' }}
+                        </td>
+                        <td width="80" class="!text-right">
+                            {{ sumaTotales(lcartera, 'svigente') | number:'1.2-2' }}
+                        </td>
+                        <td *ngIf="!soloLectura" width="70"></td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+
+        <div *ngIf="verTarjeta" class="col-span-12 gap-1 mb-2">
+            <div class="title_separator_bg">
+                <i class="material-icons">adjust</i>
+                <span>TARJETAS DE CRÉDITO</span>
+            </div>
+            <hr />
+        </div>
+        <div *ngIf="verTarjeta" class="col-span-12">
+            <p-table [value]="ltarjeta" [scrollable]="true" scrollHeight="350px" dataKey="idreg">
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="100" class="!text-left">No. Cuenta</th>
+                        <th width="220" class="!text-left">Tipo de producto</th>
+                        <th width="100" class="!text-left">Relación</th>
+                        <th width="270" class="!text-left">Nombre tarjeta</th>
+                        <th width="180" class="!text-left">Estatus tarjeta</th>
+                        <th width="120" class="!text-left">Fecha entrega</th>
+                        <th width="120" class="!text-left">Total Pagar</th>
+                        <th width="120" class="!text-left">Mínimo Pagar</th>
+                        <th width="120" class="!text-left">Total Precancelación</th>
+                        <th width="120" class="!text-left">Fecha Pago</th>
+                        <th width="120" class="!text-left">Estado</th>
+                        <th *ngIf="!soloLectura" width="70" class="!text-center">Acciones</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td width="100" class="!text-left">{{reg.numerocuenta}}</td>
+                        <td width="220" class="!text-left">{{reg.tipodeproducto}}</td>
+                        <td width="100" class="!text-left">TITULAR</td>
+                        <td width="270" class="!text-left">{{reg.nombretarjeta}}</td>
+                        <td width="180" class="!text-left">{{reg.cestatus=='ESO'?'ENTREGADO A SOCIO':''}}</td>
+                        <td width="120" class="!text-left">{{integerToFormatoFechaISO(reg.fentregasocio)}}</td>
+                        <td width="120" class="!text-left">{{(reg.saltototal ? reg.saltototal : 0).toFixed(2) }}</td>
+                        <td width="120" class="!text-left">{{ (reg.minimopagar ? reg.minimopagar : 0).toFixed(2)}}</td>
+                        <td width="120" class="!text-left">{{ ((reg.datos ? reg.datos.totalPrecancelar ? reg.datos.totalPrecancelar : 0 : 0) + (reg.saltototal? reg.saltototal : 0 )).toFixed(2)}}</td>
+                        <td width="120" class="!text-left">{{ reg.fechapago ? integerToFormatoFecha(reg.fechapago) : "-"}}</td>
+                        <th width="120" class="!text-left">{{ reg.estadocartera}}</th>
+                        <td *ngIf="!soloLectura" width="70" class="!text-center">
+                            <div class="f-table-actions">
+                                <button type="button" class="w-full" pButton (click)="consultaOpeTarjeta(reg)" icon="pi pi-list"></button>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="footer">
+                    <tr>
+                        <td></td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+        <div *ngIf="verVista" class="col-span-12 gap-1 mb-2">
+            <div class="title_separator_bg">
+                <i class="material-icons">adjust</i>
+                <span>CUENTAS DE AHORROS</span>
+            </div>
+            <hr />
+        </div>
+        <div *ngIf="verVista" class="col-span-12">
+            <p-table [value]="lvista" [scrollable]="true" scrollHeight="350px" dataKey="idreg">
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="100" class="!text-left">No. Cuenta</th>
+                        <th width="220" class="!text-left">Producto</th>
+                        <th width="100" class="!text-left">Relación</th>
+                        <th width="360" class="!text-left">Nombre titular</th>
+                        <th width="100" class="!text-left">Estatus cuenta</th>
+                        <th width="120" class="!text-right">Saldo contable</th>
+                        <th width="120" class="!text-right">Saldo efectivo</th>
+                        <th *ngIf="!soloLectura" width="70" class="!text-center">Acciones</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td width="100" class="!text-left">
+                            {{reg.coperacion}}
+                        </td>
+                        <td width="220" class="!text-left">
+                            {{reg.nproducto}}
+                        </td>
+                        <td width="100" class="!text-left">
+                            {{reg.relacion}}
+                        </td>
+                        <td width="360" class="!text-left">{{reg.titular}}</td>
+                        <td width="100" class="!text-left">{{reg.nstatus}}</td>
+                        <td width="120" class="!text-right">
+                            {{reg.scontable | number:'1.2-2'}}
+                        </td>
+                        <td width="120" class="!text-right">
+                            {{reg.sefectivo | number:'1.2-2'}}
+                        </td>
+                        <td *ngIf="!soloLectura" width="70" class="!text-center">
+                            <div class="f-table-actions">
+                                <button type="button" class="w-full" pButton (click)="consultaMovVista(reg)" icon="pi pi-list"></button>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="footer">
+                    <tr>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td class="!text-right">Total:</td>
+                        <td width="120" class="!text-right">
+                            {{ sumaTotales(lvista, 'scontable') | number:'1.2-2'
+                            }}
+                        </td>
+                        <td width="130" class="!text-right">
+                            {{ sumaTotales(lvista, 'sefectivo') | number:'1.2-2'
+                            }}
+                        </td>
+                        <td *ngIf="!soloLectura" width="70"></td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+
+        <div *ngIf="verPlazo" class="col-span-12 gap-1 mb-2">
+            <div class="title_separator_bg">
+                <i class="material-icons">adjust</i>
+                <span>DEPÓSITOS A PLAZO FIJO</span>
+            </div>
+            <hr />
+        </div>
+        <div *ngIf="verPlazo" class="col-span-12">
+            <p-table [value]="lplazo" [scrollable]="true" scrollHeight="350px" dataKey="idreg">
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="100" class="!text-left">No. Cuenta</th>
+                        <th class="!text-left">Producto</th>
+                        <th width="120" class="!text-right">Relación</th>
+                        <th width="80" class="!text-right">Plazo(Días)</th>
+                        <th width="80" class="!text-left">F.Apertura</th>
+                        <th width="80" class="!text-left">F.Vencimiento</th>
+                        <th width="120" class="!text-right">Monto</th>
+                        <th width="80" class="!text-right">Tasa</th>
+                        <th width="120" class="!text-right">Saldo a pagar</th>
+                        <th *ngIf="!soloLectura" width="70" class="!text-center">Acciones</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td width="100" class="!text-left">
+                            {{reg.coperacion}}
+                        </td>
+                        <td class="!text-left">{{reg.nproducto}}</td>
+                        <td width="120" class="!text-right">
+                            {{reg.relacion}}
+                        </td>
+                        <td width="80" class="!text-right">{{reg.plazo}}</td>
+                        <td width="80" class="!text-left">
+                            {{integerToFormatoFecha(reg.fapertura)}}
+                        </td>
+                        <td width="80" class="!text-left">
+                            {{integerToFormatoFecha(reg.fvencimiento)}}
+                        </td>
+                        <td width="120" class="!text-right">
+                            {{reg.monto | number:'1.2-2'}}
+                        </td>
+                        <td width="80" class="!text-right">
+                            {{reg.tasa | number:'1.6-6'}}
+                        </td>
+                        <td width="120" class="!text-right">
+                            {{reg.spagar | number:'1.2-2'}}
+                        </td>
+                        <td *ngIf="!soloLectura" width="70" class="!text-center">
+                            <div class="f-table-actions">
+                                <button type="button" class="w-full" pButton (click)="consultaOpePlazo(reg)" icon="pi pi-list"></button>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="footer">
+                    <tr>
+                        <td colspan="6" class="!text-right">Total:</td>
+                        <td width="120" class="!text-right">
+                            {{ sumaTotales(lplazo, 'spagar') | number:'1.2-2' }}
+                        </td>
+                        <td *ngIf="!soloLectura" width="70"></td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>
+
+<p-dialog appendTo="body" header="Operación de Crédito" [(visible)]="opeCar.mostrarDialogoGenerico" [modal]="true" [contentStyle]="{'width': '80vw'}">
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-2">
+        <div class="col-span-12">
+            <app-consulta-operacion></app-consulta-operacion>
+        </div>
+    </div>
+</p-dialog>
+
+<p-dialog appendTo="body" header="Movimientos Vista" [(visible)]="movVista.mostrarDialogoGenerico" [modal]="true" [contentStyle]="{'width': '80vw'}">
+    <form #formDialogoDir="ngForm" autocomplete="off">
+        <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+            <div class="col-span-12">
+                <app-mov-vista></app-mov-vista>
+            </div>
+        </div>
+    </form>
+</p-dialog>
+<p-dialog appendTo="body" header="Operación de Plazo" [(visible)]="opeDpf.mostrarDialogoGenerico" [modal]="true" [contentStyle]="{'width': '80vw'}">
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-2">
+        <div class="col-span-12">
+            <consulta-operacion-plazo></consulta-operacion-plazo>
+        </div>
+    </div>
+</p-dialog>
+<p-dialog appendTo="body" header="Operación de Tarjeta Crédito" [(visible)]="opeTarjeta.mostrarDialogoGenerico" [modal]="true" [contentStyle]="{'width': '80vw'}">
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-2">
+        <div class="col-span-12">
+            <p-tabView>
+                <p-tabPanel header="Operación Tarjeta">
+                    <app-operacion></app-operacion>
+                </p-tabPanel>
+
+                <p-tabPanel header="Diferidos">
+
+                    <div class="col-span-12 gap-1 mb-2">
+                        <div class="title_separator_bg">
+                            <i class="material-icons">adjust</i>
+                            <span>Lista Diferidos</span>
+                        </div>
+                        <hr />
+                    </div>
+
+                    <div class="col-span-12">
+                        <p-table [value]="tarjeta.diferidos" [scrollable]="true" scrollHeight="350px">
+                            <ng-template pTemplate="header">
+                                <tr>
+                                    <th width="100" class="!text-left">CuentaTc</th>
+                                    <th width="80" class="!text-left">Fecha Compra</th>
+                                    <th width="120" class="!text-left">Desp Movimiento</th>
+                                    <th width="80" class="!text-right">Código Boleta</th>
+                                    <th width="80" class="!text-right">Plazo</th>
+                                    <th width="80" class="!text-right">Tasa</th>
+                                    <th width="80" class="!text-left">Monto</th>
+                                    <th width="80" class="!text-left">Interes</th>
+                                    <th width="80" class="!text-right">Total Pagar</th>
+                                    <th width="80" class="!text-left">Monto Precancelación</th>
+                                    <th width="80" class="!text-left">Interes Precancelación</th>
+                                    <th width="80" class="!text-right">Total Precancelación </th>
+                                    <th width="70" class="!text-center">Detalle</th>
+                                </tr>
+                            </ng-template>
+                            <ng-template pTemplate="body" let-reg>
+                                <tr>
+                                    <td width="100" class="!text-left">
+                                        {{reg.pk.cuentatc}}
+                                    </td>
+                                    <td width="80" class="!text-left">{{reg.fechacompra}}</td>
+                                    <td width="120" class="!text-left">{{reg.detallemovimiento}}</td>
+                                    <td width="80" class="!text-right">{{reg.pk.codigoboleta}}</td>
+                                    <td width="80" class="!text-right">{{reg.plazo}}</td>
+                                    <td width="80" class="!text-right">
+                                        {{reg.tasa | number:'1.2-2'}}
+                                    </td>
+                                    <td width="80" class="!text-left">
+                                        {{reg.monto | number:'1.2-2'}}
+                                    </td>
+                                    <td width="80" class="!text-left">
+                                        {{reg.interes | number:'1.2-2' }}
+                                    </td>
+                                    <td width="80" class="!text-right">
+                                        {{(reg.monto + reg.interes) | number:'1.2-2'}}
+                                    </td>
+                                    <td width="80" class="!text-left">
+                                        {{ reg.montoprecancelar ? reg.montoprecancelar : 0 | number:'1.2-2'}}
+                                    </td>
+                                    <td width="80" class="!text-left">
+                                        {{reg.interesprecancelar ? reg.interesprecancelar : 0 | number:'1.2-2' }}
+                                    </td>
+                                    <td width="80" class="!text-right">
+                                        {{reg.totalprecancelar ? reg.totalprecancelar : 0 | number:'1.2-2'}}
+                                    </td>
+                                    <td width="70" class="!text-center">
+                                        <div class="f-table-actions">
+                                            <button type="button" class="w-full" pButton (click)="verDetalellediferidos(reg)" icon="pi pi-list"></button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </ng-template>
+                            <ng-template pTemplate="footer">
+                                <tr>
+                                    <td colspan="6" class="!text-right">Total:</td>
+                                    <td width="80" class="!text-left">
+                                        {{ sumaTotales(tarjeta.diferidos, 'monto') | number:'1.2-2' }}
+                                    </td>
+                                    <td width="80" class="!text-left">
+                                        {{ sumaTotales(tarjeta.diferidos, 'interes') | number:'1.2-2' }}
+                                    </td>
+                                    <td width="80" class="!text-right">
+                                        {{ (sumaTotales(tarjeta.diferidos, 'monto')+ sumaTotales(tarjeta.diferidos, 'interes')) | number:'1.2-2' }}
+                                    </td>
+                                    <td width="80" class="!text-left">
+                                        {{ sumaTotales(tarjeta.diferidos, 'montoprecancelar') | number:'1.2-2' }}
+                                    </td>
+                                    <td width="80" class="!text-left">
+                                        {{ sumaTotales(tarjeta.diferidos, 'interesprecancelar') | number:'1.2-2' }}
+                                    </td>
+                                    <td width="80" class="!text-right">
+                                        {{ sumaTotales(tarjeta.diferidos, 'totalprecancelar') | number:'1.2-2' }}
+                                    </td>
+                                    <td width="70"></td>
+                                </tr>
+                            </ng-template>
+                        </p-table>
+                    </div>
+
+                </p-tabPanel>
+
+            </p-tabView>
+
+        </div>
+    </div>
+</p-dialog>
+
+<p-dialog appendTo="body" header="Tabla Pagos diferidos" [(visible)]="modalDetalleDiferidos" [modal]="true" [contentStyle]="{'width': '80vw'}">
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-2">
+        <div class="col-span-12">
+            <p-tabView>
+                <p-tabPanel header="Detalle de Diferidos">
+
+                    <div class="f-datacontent grid grid-cols-12 gap-1">
+                        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                            <div class="col-span-12 md:col-span-4">
+                                <label for="fechacompra" class="f-outputlabel required">Fecha Compra</label>
+                            </div>
+                            <div class="col-span-12 md:col-span-8">
+                                <label for="fechacompra" class="!text-left">{{diferidoSelect.fechacompra}}</label>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                            <div class="col-span-12 md:col-span-4">
+                                <label for="detallemovimiento" class="f-outputlabel required">Des. Movimiento</label>
+                            </div>
+                            <div class="col-span-12 md:col-span-8">
+                                <label for="detallemovimiento" class="!text-left">{{diferidoSelect.detallemovimiento}}</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-span-12 gap-1">
+                        <div class="title_separator_bg">
+                            <i class="material-icons">adjust</i>
+                            <span>Tabla Amortización</span>
+                        </div>
+                        <hr />
+                    </div>
+
+                    <div class="col-span-12">
+                        <p-table [value]="diferidoSelect.detalle" [scrollable]="true" scrollHeight="350px">
+                            <ng-template pTemplate="header">
+                                <tr>
+                                    <th width="100" class="!text-left">Cuota</th>
+                                    <th width="80" class="!text-left">Capital</th>
+                                    <th width="80" class="!text-left">Interes</th>
+                                    <th width="80" class="!text-right">Pago Cuota</th>
+                                    <th width="120" class="!text-right">saldo</th>
+                                    <th width="70" class="!text-center">Estado</th>
+                                </tr>
+                            </ng-template>
+                            <ng-template pTemplate="body" let-reg>
+                                <tr>
+                                    <td width="100" class="!text-left">
+                                        {{reg.pk.cuota}}
+                                    </td>
+                                    <td width="80" class="!text-left">
+                                        {{reg.capital | number:'1.2-2'}}
+                                    </td>
+                                    <td width="80" class="!text-left">
+                                        {{reg.interes | number:'1.2-2' }}
+                                    </td>
+                                    <td width="120" class="!text-right">
+                                        {{reg.pagocuota | number:'1.2-2'}}
+                                    </td>
+                                    <td width="80" class="!text-right">
+                                        {{reg.saldo | number:'1.2-2'}}
+                                    </td>
+                                    <td width="70" *ngIf="reg.estado==1" class="!text-center">
+                                        <i class="pi pi-check" style="color: #329e32;font-size: 1.5rem;" title="Cuota Pagado"></i>
+                                    </td>
+                                    <td width="70" *ngIf="reg.estado==0" class="!text-center" title="Cuota Por Pagar">
+                                        <i class="pi pi-times" style="color: #bd271d;font-size: 1.5rem;"></i>
+                                    </td>
+                                    <td width="70" *ngIf="reg.estado==2" class="!text-center" title="Cuota Pago Actual">
+                                        <i class="pi pi-exclamation-circle" style="color: #d89314;font-size: 1.5rem;"></i>
+                                    </td>
+                                </tr>
+                            </ng-template>
+                            <ng-template pTemplate="footer">
+                                <tr>
+                                    <td width="100" class="!text-right">Total:</td>
+                                    <td width="80" class="!text-left">
+                                        {{ sumaTotales(diferidoSelect.detalle, 'capital') | number:'1.2-2' }}
+                                    </td>
+                                    <td width="80" class="!text-left">
+                                        {{ sumaTotales(diferidoSelect.detalle, 'interes') | number:'1.2-2' }}
+                                    </td>
+                                    <td width="120" class="!text-right">
+                                        {{ sumaTotales(diferidoSelect.detalle, 'pagocuota') | number:'1.2-2' }}
+                                    </td>
+                                    <td width="70"></td>
+                                </tr>
+                            </ng-template>
+                        </p-table>
+                    </div>
+
+                </p-tabPanel>
+
+            </p-tabView>
+
+        </div>
+    </div>
+</p-dialog>

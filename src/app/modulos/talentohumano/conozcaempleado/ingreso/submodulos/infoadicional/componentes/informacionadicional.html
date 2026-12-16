@@ -1,0 +1,30 @@
+<div class="f-contenedor-transaccion">
+    <form #formularioInfAdicional="ngForm" autocomplete="off">
+        <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+            @if(mostrareditar){
+            <acciones-editar [formAcciones]="formularioInfAdicional" [componentes]="[componentehijo]" class="grid grid-cols-12 col-span-12 gap-1"></acciones-editar>
+            }
+            <div class="grid grid-cols-12 col-span-12 gap-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="cargasfamiliares" class="f-outputlabel">No Cargas familiares</label>
+                </div>
+                <div class="col-span-12 md:col-span-2">
+                    <input class="!w-full" type="text" pInputText id="cargasfamiliares" name="cargasfamiliares" [(ngModel)]="registro.cargasfamiliares" maxlength="2" entero [readOnly]="true"
+                        [disabled]="!editable" />
+                </div>
+            </div>
+
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="tipoviviendacdetalle" class="f-outputlabel">Tipo vivienda</label>
+                </div>
+                <div class="col-span-12 md:col-span-6">
+                    <p-select class="w-full" appendTo="body" id="tipoviviendacdetalle" name="tipoviviendacdetalle" [options]="ltipovivienda" [(ngModel)]="registro.tipoviviendacdetalle"
+                        [disabled]="!editable" [filter]="true">
+                    </p-select>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>

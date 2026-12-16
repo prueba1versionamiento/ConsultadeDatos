@@ -1,0 +1,40 @@
+<div class="f-contenedor-transaccion">
+
+	<div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1">
+
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="350px" dataKey="idreg">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Plazo Fijo Vigentes</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="120" class="!text-left">Operación</th>
+						<th class="!text-left">Plazo (días)</th>
+						<th class="!text-left">Tasa de Interés</th>
+						<th class="!text-left">Monto Plazo Fijo</th>
+						<th class="!text-left">Fecha Apertura</th>
+						<th class="!text-left">Fecha Vencimiento</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td width="120" class="!text-left">{{reg.pk}}</td>
+						<td class="!text-left">{{reg.plazo}}</td>
+						<td class="!text-left">{{reg.tasa}}</td>
+						<td class="!text-left">{{reg.monto}}</td>
+						<td class="!text-left">{{integerToFormatoFecha(reg.fapertura)}}</td>
+						<td class="!text-left">{{integerToFormatoFecha(reg.fvencimiento)}}</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary">
+					<div class="f-acciones-footer" *ngIf="ins">
+						<button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="mostrarLovOperacionPlazo()" label="Agregar" class="f-btn f-float-left p-button-warn"></button>
+					</div>
+				</ng-template>
+			</p-table>
+		</div>
+		<app-lov-operacion-plazo (eventoOperPlazo)="fijarLovOperacionSelec($event)"></app-lov-operacion-plazo>
+	</div>
+</div>

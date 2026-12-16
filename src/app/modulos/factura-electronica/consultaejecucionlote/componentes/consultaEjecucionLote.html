@@ -1,0 +1,81 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera col-span-12">
+        <acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+    </div>
+
+    <form #formFiltros="ngForm" class="f-filtros grid border border-1">
+        <div class="grid grid-cols-8 gap-1 mb-1">
+            <div class="col-span-7 md:col-span-3">
+                <label for="tipoprocesado" class="f-outputlabel required">Tipo Proceso</label>
+            </div>
+            <div class="col-span-8 md:col-span-6">
+                <p-selectButton name="tipoprocesado" [options]="tipoprocesado" [(ngModel)]="mcampos.procesado" (onOptionClick)="onOptionClick($event)"></p-selectButton>
+            </div>
+        </div>
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-8">
+            <div class="col-span-12 md:col-span-3">
+                <label for="fpklote" class="f-outputlabel required">Servicio</label>
+            </div>
+            <div class="col-span-12 md:col-span-6">
+                <p-select class="w-full" appendTo="body" id="fpklote" name="fpklote" [options]="[valorEstaticoLote]" [(ngModel)]="valorEstaticoLote.label" [filter]="true" filterBy="label"
+                    required></p-select>
+            </div>
+        </div>
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-8">
+            <div class="col-span-12 md:col-span-3">
+                <label for="fkestado" class="f-outputlabel required">Estados</label>
+            </div>
+            <div class="col-span-12 md:col-span-6" *ngIf="!mcampos.procesado">
+                <p-select class="w-full" appendTo="body" id="fkestado" name="fkestado" [options]="estadoFacturaIndividual" [(ngModel)]="selectedEstadoValue" [filter]="true" filterBy="label" required
+                    (onChange)="onEstadoChange($event)"></p-select>
+            </div>
+            <div class="col-span-12 md:col-span-6" *ngIf="mcampos.procesado">
+                <p-select class="w-full" appendTo="body" id="fkestado" name="fkestado" [options]="estadoFactura" [(ngModel)]="selectedEstadoValue" [filter]="true" filterBy="label" required
+                    (onChange)="onEstadoChange($event)"></p-select>
+            </div>
+        </div>
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-8">
+            <div class="col-span-12 md:col-span-3">
+                <label for="flote" class="f-outputlabel">Fecha de lote</label>
+            </div>
+            <div class="col-span-12 md:col-span-4">
+                <p-datepicker appendTo="body" name="flote" [(ngModel)]="fproceso" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual"
+                    [dateFormat]="formatofecha" showButtonBar="true" required></p-datepicker>
+            </div>
+        </div>
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-8 mt-3" *ngIf="!mcampos.procesado"></div>
+        <div class="grid grid-cols-12 gap-1 mb-1" *ngIf="!mcampos.procesado">
+            <div class="col-span-2 md:col-span-3">
+                <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" name="fpkcpersona" type="text" pInputText [(ngModel)]="mcampos.identificacion" required disabled />
+                    <label>Identificacion</label></p-floatlabel>
+            </div>
+            <div class="col-span-9 md:col-span-4">
+                <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="fnpersona" [(ngModel)]="mcampos.npersona" required disabled />
+                    <label>Nombre de Persona</label></p-floatlabel>
+            </div>
+            <div class="col-span-1 md:col-span-3">
+                <button pButton type="button" name="lovpersonas" (click)="mostrarLovPersonas()" icon="pi pi-directions" class="p-button-rounded"></button>
+            </div>
+        </div>
+    </form>
+
+    <app-lov-personas (eventoCliente)="fijarLovPersonasSelec($event)"></app-lov-personas>
+
+    <div class="grid">
+        <div class="col-span-12">
+            <acciones-consulta [componente]="componentehijo" [anterior]="false" [siguiente]="false"></acciones-consulta>
+        </div>
+    </div>
+
+    <p-tabView [activeIndex]="index" (onChange)="handleChange($event)">
+        <p-tabPanel header="Lote general" [selected]="true" *ngIf="mcampos.procesado">
+            <app-lote-resultado-cabecera></app-lote-resultado-cabecera>
+        </p-tabPanel>
+        <p-tabPanel header="Facturas agrupadas" *ngIf="mcampos.procesado">
+            <app-lote-resultado-agrupado></app-lote-resultado-agrupado>
+        </p-tabPanel>
+        <p-tabPanel header="Factura individual" *ngIf="!mcampos.procesado">
+            <app-lote-resultado-individual></app-lote-resultado-individual>
+        </p-tabPanel>
+    </p-tabView>
+</div>

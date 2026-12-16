@@ -1,0 +1,48 @@
+<div class="grid grid-cols-12 gap-1 mb-2">
+    <div class="col-span-8 text-right">
+        Subtotal
+    </div>
+    <div class="col-span-4 text-right">
+        {{ingresocompra.comprobante.registro.subtotalfact | number:'1.2-2'}}
+    </div>
+</div>
+
+<div class="grid grid-cols-12 gap-1 mb-2">
+    <div class="col-span-8 text-right">
+        Total descuento
+    </div>
+    <div class="col-span-4 text-right">
+        {{ingresocompra.comprobante.registro.totaldescuentofact | number:'1.2-2'}}
+    </div>
+</div>
+
+<div class="grid grid-cols-12 gap-1 mb-2">
+    <div class="col-span-8 text-right">
+        Propina
+    </div>
+    <div class="col-span-4 text-right">
+        {{ingresocompra.comprobante.registro.propina | number:'1.2-2'}}
+    </div>
+</div>
+
+<p-dataView #dv [value]="lregistros" layout="grid" emptyMessage="">
+    <ng-template #grid let-items>
+        <div class="grid grid-cols-12 gap-1 mb-2" *ngFor="let reg of items; let first = first">
+            <div class="col-span-8 text-right">
+                {{reg.mdatos.nimpuesto}}
+            </div>
+            <div class="col-span-4 text-right">
+                {{reg.valorfact | number:'1.2-2'}}
+            </div>
+        </div>
+    </ng-template>
+</p-dataView>
+
+<div class="grid grid-cols-12 gap-1 mb-1">
+    <div class="col-span-8 text-right">
+        Total
+    </div>
+    <div class="col-span-4 text-right">
+        {{ingresocompra.comprobante.registro.totalfact | number:'1.2-2'}}
+    </div>
+</div>

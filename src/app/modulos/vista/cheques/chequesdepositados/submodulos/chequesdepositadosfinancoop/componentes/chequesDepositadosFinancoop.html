@@ -1,0 +1,107 @@
+<div class="f-acciones-cabecera grid grid-cols-1">
+	<acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+</div>
+
+<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 col-span-12 gap-1 mb-1 border border-1 justify-center">
+
+	<div class="grid grid-cols-12 col-span-12 gap-1">
+		<div class="grid grid-cols-12 md:col-span-6 col-span-6">
+			<div class="col-span-3 md:col-span-3">
+				<label for="ffinicio" class="f-outputlabel">Fecha incio:</label>
+			</div>
+			<div class="col-span-9 md:col-span-6">
+				<p-datepicker appendTo="body" name="ffinicio" [(ngModel)]="mcampos.finicio" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual"
+					[dateFormat]="formatofecha" required showButtonBar="true"></p-datepicker>
+			</div>
+		</div>
+
+		<div class="grid grid-cols-12 md:col-span-6 col-span-6">
+			<div class="col-span-3 md:col-span-3">
+				<label for="fnombre" class="f-outputlabel">Fecha fin:</label>
+			</div>
+			<div class="col-span-9 md:col-span-6">
+				<p-datepicker appendTo="body" name="ffin" [(ngModel)]="mcampos.ffin" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual"
+					[dateFormat]="formatofecha" [minDate]="mcampos.finicio" required showButtonBar="true"></p-datepicker>
+			</div>
+		</div>
+	</div>
+
+	<div class="grid grid-cols-12 col-span-12 gap-1">
+
+		<div class="grid md:col-span-6 col-span-6">
+			<div class="col-span-3 md:col-span-3">
+				<button pButton type="button" name="concilacion" label="Conciliación automática" style="margin-bottom:10px" class="f-btn" (click)="conciliacionAutomatica()">
+				</button>
+			</div>
+		</div>
+	</div>
+
+</form>
+
+<div class="f-datacontent grid grid-cols-12">
+	<div class="col-span-12">
+		<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+			<ng-template pTemplate="caption">
+				<div class="text-lg font-bold">Cheques</div>
+				<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+			</ng-template>
+			<ng-template pTemplate="header">
+				<tr>
+					<th width="60" class="!text-center">Fecha</th>
+					<th width="140" class="!text-left">Banco</th>
+					<th width="140" class="!text-left">Oficina</th>
+					<th width="100" class="!text-left">Cuenta dueña cheque</th>
+					<th width="100" class="!text-right">Número cheque</th>
+					<th width="100" class="!text-right">Valor</th>
+					<th width="100" class="!text-right">Número depósito</th>
+					<th class="!text-center" width="70">Conciliado</th>
+					<th class="!text-center" width="70">Confirmado</th>
+					<th class="!text-center" width="70">Devuelto</th>
+				</tr>
+				<tr>
+					<th></th>
+					<th class="!text-left"><input class="!w-full" type="text" pInputText name="fbanco" [(ngModel)]="mfiltros.banco" mayusculas maxlength="60" autofoco
+							(keyup.enter)="ejecutarCons($event)" /></th>
+					<th></th>
+					<th class="!text-right"><input class="!w-full" type="text" pInputText name="fcuenta" [(ngModel)]="mfiltros.cuenta" mayusculas maxlength="20" (keyup.enter)="ejecutarCons($event)" />
+					</th>
+					<th class="!text-right"><input class="!w-full" type="text" pInputText name="fcheeque" [(ngModel)]="mfiltros.cheque" entero maxlength="10" (keyup.enter)="ejecutarCons($event)" />
+					</th>
+					<th class="!text-right"><input class="!w-full" type="text" pInputText name="fmonto" [(ngModel)]="mfiltros.monto" numero maxlength="60" (keyup.enter)="ejecutarCons($event)" /></th>
+					<th></th>
+					<th width="100" class="!text-center">
+						<p-checkbox size="large" [(ngModel)]="mcampos.ccoincidencia" [binary]="true" (onChange)="manejaCoincidencia($event)"></p-checkbox>
+					</th>
+					<th></th>
+					<th></th>
+				</tr>
+			</ng-template>
+			<ng-template pTemplate="body" let-reg>
+				<tr>
+					<td width="60" class="!text-center">{{reg.pk.ffinancoop}}</td>
+					<td width="140" class="!text-left">{{reg.banco}}</td>
+					<td width="140" class="!text-left">{{reg.oficina}}</td>
+					<td width="100" class="!text-left">{{reg.cuenta}}</td>
+					<td width="100" class="!text-right">{{reg.cheque}}</td>
+					<td width="100" class="!text-right">{{reg.monto}}</td>
+					<td width="100" class="!text-right">{{reg.numdeposito}}</td>
+					<td width="70">
+						<div class="flex justify-center">
+							<p-checkbox size="large" [ngModel]="reg.mdatos.ccoincidencia" [binary]="true" [disabled]="true"></p-checkbox>
+						</div>
+					</td>
+					<td width="70">
+						<div class="flex justify-center">
+							<p-checkbox size="large" [ngModel]="reg.confirmado" [binary]="true" [disabled]="true"></p-checkbox>
+						</div>
+					</td>
+					<td width="70">
+						<div class="flex justify-center">
+							<p-checkbox size="large" [ngModel]="reg.devuelto" [binary]="true" [disabled]="true"></p-checkbox>
+						</div>
+					</td>
+				</tr>
+			</ng-template>
+		</p-table>
+	</div>
+</div>

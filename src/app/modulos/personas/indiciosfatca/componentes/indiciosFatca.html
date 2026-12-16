@@ -1,0 +1,62 @@
+<div class="f-acciones-cabecera grid grid-cols-1">
+  <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+</div>
+
+<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 mb-2 border border-1">
+  <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+    <div class="col-span-12 md:col-span-2">
+      <label for="fpkcpersona" class="f-outputlabel required">Persona</label>
+    </div>
+    <div class="col-span-2 md:col-span-1">
+      <input class="!w-full" name="fpkcpersona" type="text" pInputText [(ngModel)]="mcampos.cpersona" required [readOnly]="true" />
+    </div>
+    <div class="col-span-9 md:col-span-4">
+      <input class="!w-full" type="text" pInputText name="fnpersona" [(ngModel)]="mcampos.npersona" [readOnly]="true" />
+    </div>
+    <div class="col-span-1 md:col-span-3">
+      <button pButton type="button" name="lovpersonas" (click)="mostrarLovPersonas()" icon="pi pi-directions" class="p-button-rounded" autofoco>
+      </button>
+    </div>
+  </div>
+
+  <app-lov-personas (eventoCliente)="fijarLovPersonasSelec($event)"></app-lov-personas>
+
+</form>
+
+<div class="f-contenedor-transaccion" *ngIf="!estaVacio(mcampos.cpersona)">
+  <form #formularioUsuario="ngForm" autocomplete="off">
+    <div class="f-datacontent grid grid-cols-12 gap-1">
+      <div class="col-span-12">
+        <acciones-editar [formAcciones]="formularioUsuario" [componentes]="[componentehijo]">
+        </acciones-editar>
+      </div>
+
+      <div class="col-span-12">
+        <div class="title_separator_bg">
+          <i class="material-icons">label_outline</i>
+          <span>Datos de la persona</span>
+        </div>
+        <hr />
+      </div>
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+        <div class="col-span-12 md:col-span-4">
+          <label for="codigotin" class="f-outputlabel required">Codigo TIN</label>
+        </div>
+        <div class="col-span-12 md:col-span-8">
+          <input class="!w-full" type="text" pInputText id="codigotin" name="codigotin" [(ngModel)]="registro.codigotin" maxlength="20" required mayusculas [disabled]="!editable" autofoco />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+        <div class="col-span-12 md:col-span-6 lg:col-span-3">
+          <label for="cestatustin" class="f-outputlabel required">Estado TIN</label>
+        </div>
+        <div class="col-span-12 md:col-span-6 lg:col-span-6">
+          <p-select class="w-full" appendTo="body" name="cestatustin" [options]="lestatus" [(ngModel)]="registro.cestatustin" [disabled]="!editable" required [filter]="true"
+            filterBy="label"></p-select>
+        </div>
+      </div>
+
+    </div>
+  </form>
+</div>

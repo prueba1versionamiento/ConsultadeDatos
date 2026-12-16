@@ -1,0 +1,198 @@
+<div class="f-acciones-cabecera grid grid-cols-1">
+    <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+</div>
+
+<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-2">
+            <label for="fcpersona" class="f-outputlabel required">Servicio:</label>
+        </div>
+        <div class="col-span-1 md:col-span-1">
+            <input class="!w-full" name="fcserv" type="text" pInputText [ngModel]="mcampos.cservicio" [disabled]="true" />
+        </div>
+        <div class="col-span-10 md:col-span-3">
+            <input class="!w-full" type="text" pInputText name="fnserv" [(ngModel)]="mcampos.nservicio" required [disabled]="true" />
+        </div>
+        <div class="col-span-1">
+            <button pButton type="button" name="lovserv" (click)="mostrarLovServicio()" icon="pi pi-directions" class="p-button-rounded" autofoco> </button>
+        </div>
+        <app-lov-servicios (eventoCliente)=fijarLovServicioSelec($event)></app-lov-servicios>
+    </div>
+</form>
+
+<div class="f-contenedor-transaccion">
+    <form #formulario="ngForm" autocomplete="off">
+        <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+            <acciones-editar [formAcciones]="formulario" [componentes]="[componentehijo]" class="grid grid-cols-12 col-span-12 gap-1 mb-1"></acciones-editar>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12">
+                    <div class="title_separator">
+                        <i class="material-icons">adjust</i>
+                        <span>Datos del servicio</span>
+                    </div>
+                    <hr />
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label class="f-outputlabel required">Código</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-2">
+                        <input class="!w-full" type="text" pInputText name="pk" [(ngModel)]="registro.pk" maxlength="10" [disabled]="!editable || !registro.esnuevo" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label class="f-outputlabel required">Nombre</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-9">
+                        <input class="!w-full" type="text" pInputText name="nombre" mayusculas [(ngModel)]="registro.nombre" maxlength="80" [disabled]="!editable" autofoco required />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label class="f-outputlabel">Activo?</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-9">
+                        <p-checkbox size="large" name="activo" [(ngModel)]="registro.activo" [binary]="true" [disabled]="!editable"></p-checkbox>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label class="f-outputlabel required">Tipo de servicio</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <input class="!w-full" name="ncomponente" type="text" pInputText [ngModel]="registro.mdatos.ncomponente" [readOnly]="true" />
+                    </div>
+                    <div class="col-span-12 md:col-span-1">
+                        <button pButton type="button" name="lovcomponente" (click)="mostrarLovCompNegocio()" icon="pi pi-directions" class="p-button-rounded" *ngIf="editable">
+                        </button>
+                    </div>
+                    <app-lov-comp-negocio (eventoCliente)=fijarLovCompNegocioSelec($event)></app-lov-comp-negocio>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label class="f-outputlabel required">Descripción</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-9">
+                        <textarea name="desc" variant="filled" class="!w-full" pTextarea [rows]="5" [cols]="30" [(ngModel)]="registro.descripcion" maxlength="200" [disabled]="!editable"
+                            required></textarea>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12">
+                    <div class="title_separator">
+                        <i class="material-icons">adjust</i>
+                        <span>Credenciales</span>
+                    </div>
+                    <hr />
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label class="f-outputlabel required">Url / WSDL</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-9">
+                        <textarea name="url" variant="filled" class="!w-full" pTextarea [rows]="3" [cols]="30" [(ngModel)]="registro.url" maxlength="150" [disabled]="!editable" required></textarea>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label class="f-outputlabel">Usuario</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-5">
+                        <input class="!w-full" type="text" pInputText name="usuario" [(ngModel)]="registro.usuario" maxlength="20" [disabled]="!editable" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label class="f-outputlabel">Contraseña</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-5">
+                        <input class="!w-full" type="password" pInputText name="clave" [(ngModel)]="registro.clave" maxlength="500" [disabled]="!editable" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label class="f-outputlabel">SSL?</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-2">
+                        <p-checkbox size="large" name="ss" [(ngModel)]="registro.ssl" [binary]="true" [disabled]="!editable"></p-checkbox>
+                    </div>
+                    <div class="col-span-12 md:col-span-3">
+                        <label class="f-outputlabel">Credenciales autorización?</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-2">
+                        <p-checkbox size="large" name="fca" [(ngModel)]="registro.fijarcredencialesautoriza" [binary]="true" [disabled]="!editable"></p-checkbox>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label class="f-outputlabel required">Timeout (milis)</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-3">
+                        <input class="!w-full" type="text" pInputText name="timeout" [(ngModel)]="registro.timeout" maxlength="8" entero [disabled]="!editable" required />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label class="f-outputlabel"><i class="material-icons" style="float: left;" *ngIf="registro.carchivocertificado!=null">attach-file</i>Archivo certificado</label>
+
+                    </div>
+                    <div class="col-span-12 md:col-span-5 flex flex-col items-center justify-end">
+                        <p-fileUpload [chooseLabel]="nombreArchivoGeneral || 'Escoger archivo'" [chooseIcon]="!estaVacio(nombreArchivoGeneral) ? 'pi pi-check' : 'pi pi-upload'" class="w-full"
+                            [auto]="true" name="archivocert[]" (onSelect)="onSelectArchivoCert($event)" mode="basic" [uploadLabel]="" maxFileSize="1000000" [disabled]="!editable">
+                        </p-fileUpload>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="col-span-12" *ngIf="esSoap()">
+                <div class="title_separator">
+                    <i class="material-icons">adjust</i>
+                    <span>SOAP</span>
+                </div>
+                <hr />
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6" *ngIf="esSoap()">
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label class="f-outputlabel">Prefijo</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-3">
+                        <input class="!w-full" type="text" pInputText name="prefijo" [(ngModel)]="registro.prefijo" maxlength="5" [disabled]="!editable" required />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label class="f-outputlabel required">Namespace</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-9">
+                        <textarea name="namespace" variant="filled" class="!w-full" pTextarea [rows]="3" [cols]="30" [(ngModel)]="registro.espaciodenombres" maxlength="150" [disabled]="!editable"
+                            required></textarea>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </form>
+
+    <app-srv-encabezados></app-srv-encabezados>
+    <app-srv-metodos></app-srv-metodos>
+    <app-srv-params></app-srv-params>
+    <app-mant-servicios [servicio]="componentehijo" [metodos]="metodos" [parametros]="parametros" [encabezados]="encabezados"></app-mant-servicios>
+</div>

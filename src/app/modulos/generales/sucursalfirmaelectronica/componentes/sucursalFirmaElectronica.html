@@ -1,0 +1,74 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+    </div>
+</div>
+
+<div class="f-contenedor-transaccion">
+    <form #formularioUsuario="ngForm" autocomplete="off">
+        <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 f-filtros grid border border-1 pl-3">
+                <div class="col-span-12 md:col-span-2">
+                    <label for="fsucursal" class="f-outputlabel required">Sucursales</label>
+                </div>
+                <div class="col-span-12 md:col-span-4">
+                    <p-select class="w-full" appendTo="body" name="fsucursal" [options]="lsucursales" [(ngModel)]="mcampos.csucursal" required (ngModelChange)="consultar()"></p-select>
+                </div>
+            </div>
+
+            <div class="col-span-12">
+                <acciones-editar [formAcciones]="formularioUsuario" [componentes]="[componentehijo]" class="grid grid-cols-12 col-span-12 gap-1 mb-1"></acciones-editar>
+            </div>
+
+            <div class="col-span-12">
+                <div class="title_separator">
+                    <i class="material-icons">adjust</i>
+                    <span>Información Firma Electórnica</span>
+                </div>
+                <hr />
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-2">
+                    <label for="fcpersona" class="f-outputlabel required">Persona</label>
+                </div>
+                <div class="col-span-2 md:col-span-1">
+                    <input class="!w-full" name="fcpersona" type="text" pInputText [(ngModel)]="registro.cpersona" required [readOnly]="true" [disabled]="!editable" />
+                </div>
+                <div class="col-span-9 md:col-span-4">
+                    <input class="!w-full" type="text" pInputText name="fnpersona" [(ngModel)]="registro.mdatos.npersona" [readOnly]="true" [disabled]="!editable" />
+                </div>
+                <div class="col-span-1 md:col-span-1">
+                    <button pButton type="button" name="lovpersonas" (click)="mostrarLovPersonas()" icon="pi pi-directions" class="p-button-rounded" autofoco [disabled]="!editable">
+                    </button>
+                </div>
+                <app-lov-personas (eventoCliente)="fijarLovPersonasSelec($event)"></app-lov-personas>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-2">
+                    <label for="fclave" class="f-outputlabel required">Clave</label>
+                </div>
+                <div class="col-span-12 md:col-span-5">
+                    <p-password name="fclave" [(ngModel)]="mcampos.clave" [feedback]="false" [toggleMask]="editable" [disabled]="!editable"></p-password>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-2">
+                    <label class="f-outputlabel required">Archivo certificado</label>
+
+                </div>
+                <div class="col-span-6 md:col-span-4 flex justify-start items-center">
+                    <p-fileUpload [chooseLabel]="archivoFirma?.nombre || 'Escoger archivo'" [chooseIcon]="!estaVacio(archivoFirma?.nombre) ? 'pi pi-check' : 'pi pi-upload'" [auto]="true"
+                        #fileuploadfirma name="archivocert[]" customUpload="true" (uploadHandler)="onSelectArchivoFirma($event)" mode="basic" [uploadLabel]="" maxFileSize="1000000" [auto]="true"
+                        [disabled]="!editable">
+                    </p-fileUpload>
+                    <label class="f-outputtext f-float-left" style="width: initial;">{{archivoFirma.nombre}}</label>
+                </div>
+            </div>
+
+        </div>
+    </form>
+</div>

@@ -1,0 +1,53 @@
+<div class="f-acciones-cabecera grid grid-cols-1">
+    <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+</div>
+
+<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-2 md:col-span-1 p-inputgroup">
+            <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="pk_cpersona" [(ngModel)]="mcampos.cpersona" disabled />
+                <label>Persona</label></p-floatlabel>
+        </div>
+
+        <div class="col-span-10 md:col-span-4 p-inputgroup">
+            <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="npersona" [(ngModel)]="mcampos.npersona" disabled />
+                <label>Nombre</label></p-floatlabel>
+        </div>
+    </div>
+</form>
+
+<p-tabView>
+    <p-tabPanel header="Información general" [selected]="true">
+        <app-persona-natural></app-persona-natural>
+        <app-persona-detalle></app-persona-detalle>
+        <app-persona-empleado></app-persona-empleado>
+        <app-informacion-general [readOnly]="readOnly" [natural]="personaNaturalComponent" [detalle]="personaDetalleComponent" [empleado]="personaEmpleadoComponent"></app-informacion-general>
+    </p-tabPanel>
+    <p-tabPanel header="Comentarios" [disabled]="tran === 80 || !personaDetalleComponent.formvalidado">
+        <app-persona-comentario></app-persona-comentario>
+    </p-tabPanel>
+    <p-tabPanel header="Dirección" [disabled]="tran === 80 || !personaDetalleComponent.formvalidado">
+        <app-persona-direccion></app-persona-direccion>
+    </p-tabPanel>
+    <p-tabPanel header="Referencia personal" [disabled]="tran === 80 || !personaDetalleComponent.formvalidado">
+        <app-persona-ref-personal></app-persona-ref-personal>
+    </p-tabPanel>
+    <p-tabPanel header="Vinculación familiar" [disabled]="tran === 80 || !personaDetalleComponent.formvalidado">
+        <app-persona-vin-familiar></app-persona-vin-familiar>
+    </p-tabPanel>
+    <p-tabPanel header="Experiencia laboral" [disabled]="tran === 80 || !personaDetalleComponent.formvalidado">
+        <app-persona-exp-laboral></app-persona-exp-laboral>
+    </p-tabPanel>
+    <p-tabPanel header="Formación académica" [disabled]="tran === 80 || !personaDetalleComponent.formvalidado">
+        <app-persona-formacion-academica></app-persona-formacion-academica>
+    </p-tabPanel>
+    <p-tabPanel header="Capacitación" [disabled]="tran === 80 || !personaDetalleComponent.formvalidado">
+        <app-persona-capacitacion></app-persona-capacitacion>
+    </p-tabPanel>
+    <p-tabPanel header="Contrato / Cargos" [disabled]="tran === 80 || !personaDetalleComponent.formvalidado">
+        <app-empleado-contrato></app-empleado-contrato>
+    </p-tabPanel>
+    <p-tabPanel header="Vacaciones" [disabled]="tran === 80 || !personaDetalleComponent.formvalidado">
+        <app-persona-vacaciones></app-persona-vacaciones>
+    </p-tabPanel>
+</p-tabView>

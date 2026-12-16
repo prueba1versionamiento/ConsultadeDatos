@@ -1,0 +1,116 @@
+<div class="f-contenedor-transaccion grid grid-cols-12">
+    <div class="grid grid-cols-12 col-span-10 col-start-2">
+        <div class="f-acciones-cabecera col-span-12">
+            <acciones-cabecera [componente]="componentehijo" etiquetaGrabar="Entregar libreta"></acciones-cabecera>
+        </div>
+
+        <form #formFiltros="ngForm" autocomplete="off" class="f-filtros grid grid-cols-12 col-span-12 gap-1shadow shadow-1 justify-center">
+            <div class="col-span-12 gap-1 my-4">
+                <app-lov-oper-vista (eventoOperVista)="fijarLovOperacionVistaSelec($event)" [componentePadre]="componentehijo"></app-lov-oper-vista>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-6 gap-1 justify-center" *ngIf="tran !== 6">
+                <div class="col-span-7 md:col-span-2">
+                    <label for="motivos" class="f-outputlabel required">Motivo</label>
+                </div>
+                <div class="col-span-2 md:col-span-1">
+                    <input class="!w-full" type="text" pInputText id="motiv" name="motiv" [(ngModel)]="mcampos.motivos" [disabled]="true" />
+                </div>
+                <div class="col-span-2 md:col-span-4" *ngIf="tran === 14">
+                    <p-select class="w-full" appendTo="body" id="cmotivos" name="cmotivos" [options]="lmotivos" [(ngModel)]="mcampos.motivos" [filter]="true" filterBy="label"
+                        (onChange)="fijarListaMotivos">
+                    </p-select>
+                </div>
+                <div class="col-span-2 md:col-span-4" *ngIf="tran === 7">
+                    <p-select class="w-full" appendTo="body" id="cmotivossincosto" name="cmotivossincosto" [options]="lmotivossincosto" [(ngModel)]="mcampos.motivos" [filter]="true" filterBy="label"
+                        (onChange)="fijarListaMotivos">
+                    </p-select>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-6 gap-1 justify-center">
+                <div class="col-span-7 md:col-span-5">
+                    <label for="numespecie" class="f-outputlabel required">#Libreta (Especie)</label>
+                </div>
+                <div class="col-span-5 md:col-span-4">
+                    <input class="!w-full" name="numespecie" pInputText [(ngModel)]="rqMantenimiento.numespecie" required entero maxlength="15" [readonly]="grabo" />
+                </div>
+            </div>
+
+        </form>
+
+        <form #formulario="ngForm" autocomplete="off" class="grid grid-cols-12 col-span-12">
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="tran === 7">
+                <div class="col-span-12 md:col-span-2">
+                    <label for="costo" class="f-outputlabel required">Costo libreta</label>
+                </div>
+                <div class="col-span-12 md:col-span-2">
+                    <p-inputgroup>
+                        <p-inputgroup-addon>
+                            <i class="pi pi-dollar"></i>
+                        </p-inputgroup-addon>
+                        <input class="!w-full" type="text" pInputText id="costo" name="costo" [(ngModel)]="rqMantenimiento.monto" required numero [disabled]="true" />
+                    </p-inputgroup>
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="mostrarbtnimpresion">
+                <div class="grid grid-cols-12 col-span-6 gap-1">
+                    <div class="col-span-1">
+                        <button pButton type="button" id="imprimir" name="imprimir" (click)="imprimir()" label="Reimprimir" icon="pi -pi-print" class="f-btn">
+                        </button>
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-6 gap-1" *ngIf="tran===14">
+                    <div class="col-span-12 md:col-span-3">
+                        <label class="f-outputlabel">Solicitud Reposición Libreta</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <app-jasper #vista [componente]="componentehijo" [formulario]="formFiltros" [mostrarexcel]="false" metododescargar="descargarSolicitudLibreta"></app-jasper>
+                    </div>
+                </div>
+            </div>
+        </form>
+
+        <form #formulario="ngForm" autocomplete="off" class="grid grid-cols-12 col-span-12 justify-center">
+            <div class="f-datacontent grid grid-cols-12 col-span-12 md:col-span-7 md:col-start-3">
+                <div class="col-span-12">
+                    <p-table [value]="lregistros" [scrollable]="true">
+                        <ng-template pTemplate="caption">
+                            <div class="text-lg font-bold">Rubros</div>
+                        </ng-template>
+                        <ng-template pTemplate="header">
+                            <tr>
+                                <th>Rubro</th>
+                                <th class="!text-right">Monto</th>
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="body" let-reg>
+                            <tr>
+                                <td>{{reg.nombre}}</td>
+                                <td>
+                                    <p-inputgroup>
+                                        <p-inputgroup-addon>
+                                            <i class="pi pi-dollar"></i>
+                                        </p-inputgroup-addon>
+                                        <input class="!w-full" [name]="reg.nombre" pInputText [(ngModel)]="reg.monto" numero maxlength="10" style="text-align:right" [disabled]="reg.desabilitar"
+                                            (ngModelChange)="sumaTotal()" (keydown.enter)="calculaComision(reg.monto)" />
+                                    </p-inputgroup>
+                                </td>
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="footer">
+                            <tr>
+                                <td class="!text-right">TOTAL: </td>
+                                <td class="!text-right">{{total | number:'1.2-2' }}</td>
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="summary">
+                        </ng-template>
+                    </p-table>
+
+                    <div class="col-span-12"></div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

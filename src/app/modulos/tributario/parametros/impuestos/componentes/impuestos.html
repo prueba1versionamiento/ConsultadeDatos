@@ -1,0 +1,287 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+    </div>
+
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+        <div class="grid grid-cols-12 col-span-10 gap-1 my-4">
+            <div class="col-span-12 md:col-span-2">
+                <label for="ctipoimpuesto" class="f-outputlabel required">Tipo de impuesto</label>
+            </div>
+            <div class="col-span-12 md:col-span-5">
+                <p-select class="w-full" appendTo="body" name="ctipoimpuesto" [options]="ltipoimpuesto" [(ngModel)]="mfiltros.ctipoimpuesto" (onChange)="fijarTipoImpuesto()" [filter]="true"
+                    filterBy="label" required>
+                </p-select>
+            </div>
+        </div>
+    </form>
+
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="col-span-12">
+            <p-table [value]="lregistros">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Impuestos</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true">
+                        <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+
+                    </acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="20" class="!text-right">Código</th>
+                        <th width="180" class="!text-left">Nombre</th>
+                        <th width="30" class="!text-left">Código legal</th>
+                        <th width="30" class="!text-right">Porcentaje</th>
+                        <th width="30" class="!text-right">Valor fijo</th>
+                        <th width="30" class="!text-right">Formulario</th>
+                        <th width="30" class="!text-center">Activo</th>
+                        <th width="70" class="!text-center">Acciones</th>
+                    </tr>
+                    <tr class="f-filtros-tbl">
+                        <th width="20"></th>
+                        <th class="!text-left" width="180">
+                            <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="fnombre" placeholder="Filtro" [(ngModel)]="mfiltros.nombre"
+                                    mayusculas maxlength="20" (keyup.enter)="consultar()" /></p-floatlabel>
+                        </th>
+                        <th class="!text-left" width="30">
+                            <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="fclegal" placeholder="Filtro" [(ngModel)]="mfiltros.clegal"
+                                    mayusculas maxlength="5" (keyup.enter)="consultar()" /></p-floatlabel>
+                        </th>
+                        <th class="!text-left" width="30">
+                            <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="fporcentaje" placeholder="Filtro"
+                                    [(ngModel)]="mfiltros.porcentaje" numero maxlength="5" (keyup.enter)="consultar()" /></p-floatlabel>
+                        </th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td width="20" class="!text-right">{{reg.pk}}</td>
+                        <td width="180" class="!text-left">{{reg.nombre}}</td>
+                        <td width="30" class="!text-left">{{reg.clegal}}</td>
+                        <td width="30" class="!text-right">{{reg.porcentaje}}</td>
+                        <td width="30" class="!text-right">{{reg.valorfijo}}</td>
+                        <td width="30" class="!text-right">{{reg.campoform103}}</td>
+                        <td width="30">
+                            <div class="flex justify-center">
+                                <p-checkbox size="large" [ngModel]="reg.activo" [binary]="true" [disabled]="true"></p-checkbox>
+                            </div>
+                        </td>
+                        <td width="70" class="!text-center">
+                            <div class="flex justify-center">
+                                <acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="summary">
+                    <div class="f-acciones-footer" *ngIf="ins">
+                        <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+                    </div>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>
+
+
+<app-impuesto-cuenta></app-impuesto-cuenta>
+<p-dialog appendTo="body" header="Impuesto" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" [style]="{width: '900px'}">
+    <div class="col-span-12">
+        <app-alert-dialog></app-alert-dialog>
+    </div>
+    <form #formDialogo="ngForm" autocomplete="off">
+        <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="ftipoimpuesto" class="f-outputlabel">Tipo de impuesto:</label>
+                </div>
+                <div class="col-span-12 md:col-span-9">
+                    <input class="!w-full" type="text" pInputText id="ftipoimpuesto" name="ftipoimpuesto" [(ngModel)]="mcampos.ntipoimpuesto" [disabled]="true" />
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="fnombre" class="f-outputlabel required">Nombre del impuesto:</label>
+                </div>
+                <div class="col-span-12 md:col-span-9">
+                    <input class="!w-full" type="text" pInputText id="fnombre" name="fnombre" [(ngModel)]="registro.nombre" required mayusculas maxlength="200" [disabled]="!editable">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="fclegal" class="f-outputlabel required">Código legal:</label>
+                </div>
+                <div class="col-span-12 md:col-span-2">
+                    <input class="!w-full" type="text" pInputText name="fclegal" [(ngModel)]="registro.clegal" required maxlength="4" [disabled]="!editable">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="fvalorfijo" class="f-outputlabel">Valor fijo:</label>
+                </div>
+                <div class="col-span-12 md:col-span-2">
+                    <input class="!w-full" type="text" pInputText name="fvalorfijo" [(ngModel)]="registro.valorfijo" numero maxlength="19" [disabled]="!editable">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="fporcentaje" class="f-outputlabel">Porcentaje:</label>
+                </div>
+                <div class="col-span-12 md:col-span-2">
+                    <input class="!w-full" type="text" pInputText name="fporcentaje" [(ngModel)]="registro.porcentaje" numero maxlength="19" [disabled]="!editable">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="forden" class="f-outputlabel">Orden de presentación:</label>
+                </div>
+                <div class="col-span-12 md:col-span-2">
+                    <input class="!w-full" type="text" pInputText name="forden" [(ngModel)]="registro.ordenpresentacion" entero maxlength="3" [disabled]="!editable">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="factivo" class="f-outputlabel">Activo:</label>
+                </div>
+                <div class="col-span-12 md:col-span-2">
+                    <p-checkbox size="large" name="factivo" [(ngModel)]="registro.activo" [binary]="true"></p-checkbox>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="registro.mdatos.esretencion">
+                <div class="col-span-12 md:col-span-6 lg:col-span-3">
+                    <label for="cimpuestoretiene" class="f-outputlabel">Tipo impuesto retiene:</label>
+                </div>
+                <div class="col-span-12 md:col-span-4">
+                    <p-select class="w-full" appendTo="body" name="cimpuestoretiene" [options]="ltipoimpuestoretencion" [(ngModel)]="registro.ctipoimpuestoretiene" [disabled]="!editable"
+                        [filter]="true" filterBy="label" (onChange)="cambiarNombreTipoPago($event)" appendTo="body"></p-select>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="registro.ctipoimpuesto === 4">
+                <div class="col-span-12 md:col-span-6 lg:col-span-3">
+                    <label for="csustento" class="f-outputlabel required">Tipo pago residente:</label>
+                </div>
+                <div class="col-span-12 md:col-span-9">
+                    <p-select class="w-full" appendTo="body" name="csustento" [options]="ltipopago" [(ngModel)]="registro.ctipopago" [disabled]="!editable" required [filter]="true" filterBy="label"
+                        (onChange)="cambiarNombreTipoPago($event)" appendTo="body"></p-select>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="registro.ctipoimpuesto === 4">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="fdescporc" class="f-outputlabel">Descripción porcentaje:</label>
+                </div>
+                <div class="col-span-12 md:col-span-9">
+                    <input class="!w-full" type="text" pInputText id="fdescporc" name="fdescporc" [(ngModel)]="registro.descporcentaje" mayusculas maxlength="80" [disabled]="!editable">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="seleccionImpuestoEsRetencion">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="fcampoform" class="f-outputlabel">Campo formulario (SRI)</label>
+                </div>
+                <div class="col-span-12 md:col-span-2">
+                    <input class="!w-full" type="text" pInputText id="fcampoform" name="fcampoform" [(ngModel)]="registro.campoform103" mayusculas maxlength="20" [disabled]="!editable">
+                </div>
+            </div>
+            <!-- <div class="col-span-12">
+                <acciones-consulta [componente]="impuestocuentas.componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+            </div> -->
+
+
+            <div class="col-span-12">
+                <div class="title_separator">
+                    <i class="material-icons">adjust</i>
+                    <span>Cuentas contables</span>
+                </div>
+            </div>
+            <div class="col-span-12">
+                <p-table [value]="impuestocuentas.obtenerCuentasImpuesto(registro)" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+                    <ng-template pTemplate="header">
+                        <tr>
+                            <th class="!text-left" width="120">Módulo</th>
+                            <th class="!text-left" width="100">Cuenta</th>
+                            <th class="!text-left">Nombre</th>
+                            <th class="!text-center" width="100">Acciones</th>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-reg>
+                        <tr>
+                            <td class="!text-left" width="120">{{reg.mdatos.nmodulo}}</td>
+                            <td class="!text-left" width="100">{{reg.ccuenta}}</td>
+                            <td class="!text-left">{{reg.mdatos.ncuenta}}</td>
+                            <td class="!text-center" width="100">
+                                <div class="f-table-actions">
+                                    <acciones-reg [componente]="impuestocuentas.componentehijo" [reg]="reg"></acciones-reg>
+                                </div>
+                            </td>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="summary">
+                        <div class="f-acciones-footer" *ngIf="ins">
+                            <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="impuestocuentas.crearNuevo(registro)" label="Agregar cuenta"
+                                class="f-btn f-float-left p-button-warn"></button>
+                        </div>
+                    </ng-template>
+                </p-table>
+            </div>
+        </div>
+
+        <footer>
+            <acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo"></acciones-dialogo>
+        </footer>
+    </form>
+</p-dialog>
+
+
+<p-dialog appendTo="body" header="Cuenta contable" [(visible)]="impuestocuentas.mostrarDialogoGenerico" [modal]="true" position="center" [style]="{width: '650px'}" [draggable]="false">
+    <div class="col-span-12">
+        <app-alert-dialog></app-alert-dialog>
+    </div>
+    <form #formDialogoCuentas="ngForm" autocomplete="off">
+        <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="cmodulo" class="f-outputlabel required">Módulo</label>
+                </div>
+                <div class="col-span-2 md:col-span-1">
+                    <input class="!w-full" name="cmodulo" type="text" pInputText [(ngModel)]="impuestocuentas.registro.pk.cmodulo" [readOnly]="true" required />
+                </div>
+                <div class="col-span-9 md:col-span-7">
+                    <input class="!w-full" type="text" pInputText name="nmodulo" [(ngModel)]="impuestocuentas.registro.mdatos.nmodulo" [readOnly]="true" />
+                </div>
+                <div class="col-span-1 text-right">
+                    <button pButton type="button" name="lovmod" (click)="impuestocuentas.mostrarLovModulo()" icon="pi pi-directions" class="p-button-rounded" autofoco>
+                    </button>
+                </div>
+            </div>
+
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="ctacont" class="f-outputlabel required">Cuenta Contable</label>
+                </div>
+                <div class="col-span-12 md:col-span-3">
+                    <input class="!w-full" type="text" pInputText id="ctacont" name="ctacont" [(ngModel)]="impuestocuentas.registro.ccuenta" required [disabled]="!editable" readonly />
+                </div>
+                <div class="col-span-11 md:col-span-5">
+                    <input class="!w-full" type="text" pInputText id="ncta" name="ncta" [(ngModel)]="impuestocuentas.registro.mdatos.ncuenta" [disabled]="!editable" readonly />
+                </div>
+                <div class="md:col-span-1 text-right">
+                    <button pButton type="button" (click)="impuestocuentas.mostrarLovCuentaContable()" icon="pi pi-directions" class="p-button-rounded" *ngIf="editable"></button>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <acciones-dialogo [formAcciones]="formDialogoCuentas" [componente]="impuestocuentas.componentehijo"></acciones-dialogo>
+        </footer>
+    </form>
+</p-dialog>

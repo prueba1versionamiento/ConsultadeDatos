@@ -1,0 +1,36 @@
+<div class="f-contenedor-transaccion grid grid-cols-12">
+	<div class="f-contenedor-transaccion grid grid-cols-12 col-span-12 md:col-span-10 md:col-start-2">
+
+		<div class="f-acciones-cabecera col-span-12">
+			<acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+		</div>
+
+		<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 col-span-12 gap-1 border border-1 justify-center">
+			<div class="col-span-12 gap-1 my-4">
+				<app-lov-oper-vista (eventoOperVista)="fijarLovOperacionVistaSelec($event)" [componentePadre]="componentehijo"></app-lov-oper-vista>
+			</div>
+
+			<div class="col-span-12 gap-3 mb-2 flex justify-center">
+				<button pButton type="button" name="manejalibreta" (click)="desabilitarLibreta()" [disabled]="!mcampos.manejalibreta" label="Deshabilitar libreta" class="f-btn mr-6">
+					<i class="material-icons mr-2">credit_card</i>
+				</button>
+
+				<button pButton type="button" name="manejahuella" (click)="habilitarHuella()" [disabled]="mcampos.manejahuella" label="Activar huella digital" class="f-btn">
+					<i class="material-icons mr-2">fingerprint</i>
+				</button>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 mt-4" *ngIf="grabo">
+				<div class="col-span-12 md:col-span-6">
+					<label class="f-outputtext">SOLICITUD DE ACTUALIZACIÓN DE DATOS PERSONA</label>
+				</div>
+				<div class="col-span-12 md:col-span-2 flex justify-end">
+					<app-jasper #actdatos [componente]="componentehijo" [mostrarexcel]="false" metododescargar="descargarReporteActDatos" class="!text-right">
+					</app-jasper>
+				</div>
+			</div>
+		</form>
+	</div>
+</div>
+
+<app-enrola-huella></app-enrola-huella>

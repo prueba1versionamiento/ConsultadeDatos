@@ -1,0 +1,81 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-2 mb-1 border border-1">
+		<div class="grid grid-cols-12 col-span-12 md:col-span-8 gap-1 mt-3">
+			<div class="col-span-2 md:col-span-2">
+				<label for="fpersona" class="f-outputlabel required">Filtro por persona</label>
+			</div>
+			<div class="col-span-2 md:col-span-2">
+				<p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" name="fpkcpersonalov" type="text" pInputText [(ngModel)]="mcampos.cpersonalov" required disabled />
+					<label>Código</label></p-floatlabel>
+			</div>
+			<div class="col-span-9 md:col-span-6">
+				<p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="fnpersonalov" [(ngModel)]="mcampos.npersonalov" required disabled />
+					<label>Nombre de Persona</label></p-floatlabel>
+			</div>
+			<div class="col-span-1 md:col-span-1">
+				<button pButton type="button" name="lovpersonas" (click)="mostrarLovPersonas()" icon="pi pi-directions" class="p-button-rounded">
+				</button>
+			</div>
+			<app-lov-personas (eventoCliente)="fijarLovPersonasSelec($event)"></app-lov-personas>
+		</div>
+		<div class="grid grid-cols-12 col-span-12 md:col-span-8 gap-1">
+			<div class="col-span-12 md:col-span-3">
+				<label for="csucursalope" class="f-outputlabel required">Sucursal</label>
+			</div>
+			<div class="col-span-12 md:col-span-4">
+				<p-select class="w-full" appendTo="body" id="csucursalope" name="csucursalope" [options]="lsucursales" [(ngModel)]="cusDocumentoComponent.mcampos.csucursalope"
+					(onChange)="cambiarSucursal($event)" required [filter]="true" filterBy="label"></p-select>
+			</div>
+		</div>
+
+		<div class="grid grid-cols-12 col-span-12 md:col-span-8 gap-1">
+			<div class="col-span-12 md:col-span-3">
+				<label for="cagenciaope" class="f-outputlabel required">Agencia</label>
+			</div>
+			<div class="col-span-12 md:col-span-4">
+				<p-select class="w-full" appendTo="body" id="cagenciaope" name="cagenciaope" [options]="lagencias" [(ngModel)]="cusDocumentoComponent.mcampos.cagenciaope" required [filter]="true"
+					filterBy="label"></p-select>
+			</div>
+		</div>
+
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-2">
+				<label for="tipodocumento" class="f-outputlabel">Tipo de documento</label>
+			</div>
+			<div class="col-span-12 md:col-span-4">
+				<p-select class="w-full" appendTo="body" name="tipodocumento" [options]="ltipodocumentos" [(ngModel)]="cusDocumentoComponent.mcampos.ctipodocumento" [filter]="true" filterBy="label"
+					required></p-select>
+			</div>
+		</div>
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="grid grid-cols-12 col-span-6 gap-1">
+				<div class="col-span-12 md:col-span-4">
+					<label for="finicio" class="f-outputlabel required">Fecha desde</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<p-datepicker appendTo="body" name="finicio" [(ngModel)]="cusDocumentoComponent.mcampos.finicio" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+						[yearRange]="anioactual-100+':'+anioactual" [disabled]="false" [dateFormat]="formatofecha" showButtonBar="true" required></p-datepicker>
+				</div>
+			</div>
+			<div class="grid grid-cols-12 col-span-6 gap-1">
+				<div class="col-span-12 md:col-span-4">
+					<label for="ffin" class="f-outputlabel required">Fecha hasta</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<p-datepicker appendTo="body" name="ffin" [(ngModel)]="cusDocumentoComponent.mcampos.ffin" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+						[yearRange]="anioactual-100+':'+anioactual" [disabled]="false" [dateFormat]="formatofecha" showButtonBar="true" required></p-datepicker>
+				</div>
+			</div>
+		</div>
+
+	</form>
+
+	<div class="col-span-12">
+		<app-cusdocumento></app-cusdocumento>
+	</div>
+
+</div>

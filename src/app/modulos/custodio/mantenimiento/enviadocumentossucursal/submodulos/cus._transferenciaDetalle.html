@@ -1,0 +1,60 @@
+<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+    <div class="col-span-12">
+        <p-table [value]="lregistros" [scrollable]="true" scrollHeight="500px">
+            <ng-template pTemplate="caption">
+                <div class="text-lg font-bold">Documentos que se envian a: {{nusuario}}</div>
+            </ng-template>
+            <ng-template pTemplate="header">
+                <tr>
+                    <th width="150" class="!text-left">Identificación</th>
+                    <th class="!text-left">Nombre Socio</th>
+                    <th width="100" class="!text-right">Monto</th>
+                    <th width="150" class="!text-left">Clase Garantia</th>
+                    <th width="100" class="!text-left">Número Socio</th>
+                    <th width="150" class="!text-left">Estatus</th>
+                    <th width="150" class="!text-left">Número Operación</th>
+                    <th width="150" class="!text-left">Fecha</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-reg>
+                <tr>
+                    <td width="150" class="!text-left">{{reg.mdatos.identificacion}}</td>
+                    <td class="!text-left">{{reg.mdatos.npersona}}</td>
+                    <td width="100" class="!text-right">
+                        @if(esContrato && reg.mdatos.montocontrato !== null && reg.mdatos.montocontrato !== undefined){
+                        {{reg.mdatos.montocontrato | number:'1.2-2'}}
+                        }@else{
+                        {{((reg.mdatos.montooriginal === null || reg.mdatos.montooriginal === undefined ) ? reg.mdatos.montooriginalgarantia : reg.mdatos.montooriginal) | number:'1.2-2' }}
+                        }
+                    </td>
+                    <td width="100" class="!text-right">{{reg.mdatos.lblClaseGarantia}}</td>
+                    <td width="100" class="!text-left">{{reg.mdatos.csocio}}</td>
+                    <td width="150" class="!text-left">{{reg.mdatos.lblEstatus}}</td>
+                    <td width="150" class="!text-left">
+                        @if(esContrato && reg.mdatos.numerocuentacontrato !== null && reg.mdatos.numerocuentacontrato !== undefined){
+                        {{reg.mdatos.numerocuentacontrato}}
+                        }@else{
+                        {{reg.pk.coperacion}}
+                        }
+                    </td>
+                    <td width="150" class="!text-left">{{ integerToFormatoFechaISO(reg.mdatos.fcustodiorecepta)}}</td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="footer">
+                <tr>
+                    <td class="!text-right" colspan="2">Monto Total: </td>
+                    <td class="!text-right">{{totalmonto | number:'1.2-2'}} </td>
+                    <td class="!text-right" colspan="4">Total Documentos Seleccionados: </td>
+                    <td class="!text-right">
+                        <p-inputgroup>
+                            <label for="pk" class="f-outputtext">{{ lregistros.length }}</label>
+                        </p-inputgroup>
+                    </td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="summary">
+            </ng-template>
+        </p-table>
+
+    </div>
+</div>

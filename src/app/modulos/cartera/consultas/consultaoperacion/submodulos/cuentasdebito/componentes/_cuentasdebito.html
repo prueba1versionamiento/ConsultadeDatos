@@ -1,0 +1,29 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-datacontent grid grid-cols-12 gap-1">
+
+        <div class="col-span-12 md:col-span-2"> </div>
+
+        <div class="col-span-12 md:col-span-8">
+            <p-table [value]="lregistros" [scrollable]="true" scrollHeight="350px" dataKey="idreg">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Operaciones vista débito</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="100" class="!text-right">Orden</th>
+                        <th class="!text-left">Operación vista</th>
+                        <th class="!text-left">Monto</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td width="100" class="!text-left">{{reg.pk.secuencia}}</td>
+                        <td class="!text-left">{{reg.coperacionvista}}</td>
+                        <td class="!text-left">{{reg.monto | number:'1.2-2'}}</td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>

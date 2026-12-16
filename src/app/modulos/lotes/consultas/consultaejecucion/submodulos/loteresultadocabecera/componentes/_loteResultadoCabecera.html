@@ -1,0 +1,49 @@
+<div class="f-contenedor-transaccion">
+
+	<div class="grid">
+		<div class="col-span-12">
+			<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+		</div>
+	</div>
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg" selectionMode="single" (onRowSelect)="seleccionaRegistro($event)" [(selection)]="selected">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Log general</div>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="80" class="!text-left">Usuario</th>
+						<th width="70" class="!text-right">Número ejecución</th>
+						<th width="95" class="!text-left">Módulo</th>
+						<th class="!text-left">Tarea</th>
+						<th width="80" class="!text-left">Fecha contable</th>
+						<th width="100" class="!text-left">Fecha de inicio</th>
+						<th width="100" class="!text-left">Fecha fin</th>
+						<th width="50" class="!text-left">Estado</th>
+						<th width="80" class="!text-right">Total</th>
+						<th width="80" class="!text-right">Ejecutados</th>
+						<th width="55" class="!text-right">Error</th>
+						<th width="80" class="!text-right">Éxito</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr [pSelectableRow]="reg">
+						<td width="80" class="!text-left">{{reg.cusuario}}</td>
+						<td width="70" class="!text-right">{{reg.pk.numeroejecucion}}</td>
+						<td width="95" class="!text-left">{{reg.mdatos.nmodulo}}</td>
+						<td class="!text-left">{{reg.mdatos.ntarea}}</td>
+						<td width="80" class="!text-left">{{integerToDate(reg.pk.fproceso) | date: 'yyyy-MM-dd'}}</td>
+						<td width="100" class="!text-left">{{reg.finicio | date: 'yyyy-MM-dd hh:mm:ss'}}</td>
+						<td width="100" class="!text-left">{{reg.ffinalizacion | date: 'yyyy-MM-dd hh:mm:ss'}}</td>
+						<td width="50" class="!text-left">{{reg.mdatos.estatus}}</td>
+						<td width="80" class="!text-right">{{reg.total | number:'1.0-0'}}</td>
+						<td width="80" class="!text-right">{{reg.ejecutados | number:'1.0-0'}}</td>
+						<td width="55" class="!text-right">{{reg.error | number:'1.0-0'}}</td>
+						<td width="80" class="!text-right">{{reg.exito | number:'1.0-0'}}</td>
+					</tr>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>

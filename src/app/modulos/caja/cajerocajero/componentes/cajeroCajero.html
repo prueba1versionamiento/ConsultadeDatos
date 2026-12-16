@@ -1,0 +1,95 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+
+	<div class="grid grid-cols-12">
+		<div class="col-span-12 md:col-span-8 md:col-start-3">
+			<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-7">
+					<div class="col-span-12 md:col-span-2">
+						<label for="fcmoneda" class="f-outputlabel required">Moneda</label>
+					</div>
+					<div class="col-span-12 md:col-span-3">
+						<p-select class="w-full" appendTo="body" id="fcmoneda" name="fcmoneda" [options]="lmonedas" [(ngModel)]="mfiltros.cmoneda" required [filter]="true" filterBy="label"></p-select>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-7">
+					<div class="col-span-12 md:col-span-2">
+						<label for="fcusuario" class="f-outputlabel">Usuario</label>
+					</div>
+					<div class="col-span-2 md:col-span-3">
+						<input class="!w-full" id="fcusuario" name="fcusuario" type="text" pInputText [(ngModel)]="mfiltros.cusuario" [readOnly]="true" />
+					</div>
+					<div class="col-span-9 md:col-span-6">
+						<input class="!w-full" type="text" pInputText name="fnpersona" [(ngModel)]="mcampos.npersona" [readOnly]="true" />
+					</div>
+					<div class="col-span-1 md:col-span-1">
+						<button pButton type="button" id="lovusuario" name="lovusuario" (click)="mostrarLovUsuarios()" icon="pi pi-directions" class="p-button-rounded" autofoco>
+						</button>
+					</div>
+					<app-lov-usuarios (eventoCliente)="fijarLovUsuariosSelec($event)"></app-lov-usuarios>
+				</div>
+			</form>
+
+
+			<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+				<div class="col-span-12">
+					<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" #tbldenomina sortField="pk.cdenominacion">
+						<ng-template pTemplate="caption">
+							<div class="text-lg font-bold">Entrega de Bóveda a cajero.</div>
+						</ng-template>
+
+						<ng-template pTemplate="header">
+							<tr>
+								<th>Denominacion</th>
+								<th class="!text-right">Valor</th>
+								<th class="!text-right">Cantidad</th>
+								<th class="!text-right">Total</th>
+							</tr>
+						</ng-template>
+						<ng-template pTemplate="body" let-reg>
+							<tr>
+								<td>{{reg.mdatos.n_tipodenominacion}}</td>
+								<td class="!text-right">{{reg.valordenominacion}}</td>
+								<td class="!text-right">
+									<input class="!w-full" [name]="reg.pk.cdenominacion" pInputText [(ngModel)]="reg.cantidad" entero maxlength="8" (ngModelChange)="subTotal(reg)" />
+								</td>
+								<td class="!text-right">
+									<p-inputgroup styleClass="px-3">
+										<p-inputgroup-addon>
+											<i class="pi pi-dollar"></i>
+										</p-inputgroup-addon>
+										<div class="p-inputtext p-component text-right">
+											{{reg.total | number:'1.2-2'}}
+										</div>
+									</p-inputgroup>
+								</td>
+							</tr>
+						</ng-template>
+						<ng-template pTemplate="footer">
+							<tr>
+								<td colspan="3" class="!text-right">Total: </td>
+								<td class="!text-right">
+									<p-inputgroup>
+										<p-inputgroup-addon>
+											<i class="pi pi-dollar"></i>
+										</p-inputgroup-addon>
+										<div class="p-inputtext p-component text-right">
+											{{ totalN | number:'1.2-2' }}
+										</div>
+									</p-inputgroup>
+								</td>
+							</tr>
+						</ng-template>
+						<ng-template pTemplate="summary">
+						</ng-template>
+					</p-table>
+
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

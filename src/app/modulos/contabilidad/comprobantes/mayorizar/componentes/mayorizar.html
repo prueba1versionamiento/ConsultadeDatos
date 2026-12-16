@@ -1,0 +1,75 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+    </div>
+
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+        <div class="grid grid-cols-12 gap-1 mb-1 md:col-span-8 lg:col-span-6">
+            <div class="col-span-12 md:col-span-3">
+                <label for="faprini" class="f-outputlabel required">Fecha inicio</label>
+            </div>
+            <div class="col-span-12 md:col-span-3">
+                <p-datepicker name="faprini" [(ngModel)]="faprini" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual"
+                    [dateFormat]="formatofecha" required showButtonBar="true" (onBlur)="cambioFechaIniFin('faprini', 'faprfin', true)"  appendTo="body"></p-datepicker>
+            </div>
+
+            <div class="col-span-12 md:col-span-3">
+                <label for="faprfin" class="f-outputlabel required">Fecha fin</label>
+            </div>
+            <div class="col-span-12 md:col-span-3">
+                <p-datepicker name="faprfin" [(ngModel)]="faprfin" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual"
+                    [dateFormat]="formatofecha" required showButtonBar="true" (onBlur)="cambioFechaIniFin('faprini', 'faprfin', false)"  appendTo="body"></p-datepicker>
+            </div>
+        </div>
+    </form>
+
+    <div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12" style="max-height: 50vh;">
+            <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Comprobantes</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th>Comprobante</th>
+                        <th>Sucursal</th>
+                        <th>Agencia</th>
+                        <th>Fecha Contable</th>
+                        <th>Fecha Aprobación</th>
+                        <th>Comentario</th>
+                        <th>Usuario</th>
+                        <th width="70" class="!text-center">Aprobado</th>
+                        <th width="90" class="!text-left">Fecha Mayorización</th>
+                        <th width="100" class="!text-left">
+                            Mayorizar<p-checkbox size="large" (onChange)="seleccionarTodos($event)" [(ngModel)]="todos" [binary]="true"></p-checkbox>
+                        </th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td>{{reg.pk.ccomprobante}}</td>
+                        <td>{{reg.mdatos.nsucursal}}</td>
+                        <td>{{reg.mdatos.nagencia}}</td>
+                        <td>{{reg.pk.fcontable}}</td>
+                        <td>{{reg.faprueba}}</td>
+                        <td>{{reg.comentario}}</td>
+                        <td>{{reg.cusuario}}</td>
+                        <td width="70">
+                            <div class="flex justify-center">
+                                <p-checkbox size="large" [(ngModel)]="reg.aprobado" [binary]="true" [disabled]="true"></p-checkbox>
+                            </div>
+                        </td>
+                        <td width="90" class="!text-left">{{reg.fmayor}}</td>
+                        <td width="100" class="!text-center">
+                            <div class="flex justify-center">
+                                <p-checkbox size="large" [(ngModel)]="reg.mdatos.mayorizar" [binary]="true"></p-checkbox>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="summary"></ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>

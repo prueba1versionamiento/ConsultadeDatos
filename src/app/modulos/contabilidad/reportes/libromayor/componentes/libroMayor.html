@@ -1,0 +1,138 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+	</div>
+
+
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-1 md:col-span-1 "></div>
+
+			<div class="col-span-10">
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-1"></div>
+					<div class="col-span-12 md:col-span-5">
+						<label for="sucursal" class="f-outputlabel-left">DESDE</label>
+					</div>
+					<div class="col-span-12 md:col-span-5">
+						<label for="sucursal" class="f-outputlabel-left">HASTA</label>
+					</div>
+				</div>
+
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-1">
+						<label for="cuentainicio" class="f-outputlabel required">Cuenta</label>
+					</div>
+					<div class="col-span-12 md:col-span-1">
+						<input class="!w-full" type="text" pInputText id="ctaini" name="ctaini" [(ngModel)]="mcampos.cuentainicio" [disabled]="true" />
+					</div>
+					<div class="col-span-1 md:col-span-4">
+						<button pButton type="button" name="lovcuentasContables" [disabled]="todasLasCuentas" (click)="mostrarlovcuentasContablesIni()" icon="pi pi-directions"
+							class="p-button-rounded"></button>
+					</div>
+					<div class="col-span-12 md:col-span-1">
+						<input class="!w-full" type="text" pInputText name="ctafin" [(ngModel)]="mcampos.cuentafin" [disabled]="true" />
+					</div>
+					<div class="col-span-1 md:col-span-3">
+						<button pButton type="button" name="lovcuentasContables" [disabled]="todasLasCuentas" (click)="mostrarlovcuentasContablesFin()" icon="pi pi-directions"
+							class="p-button-rounded"></button>
+					</div>
+					<div class="col-span-12 md:col-span-1 flex items-center gap-2">
+						<p-checkbox size="large" name="allcuenta" [(ngModel)]="todasLasCuentas" [binary]="true" (onChange)="actualizarTodasCuentas()"></p-checkbox>
+						<label for="chkdatos" class="text-base"> Todos</label>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-1">
+						<label for="fdesde" class="f-outputlabel required">Fecha</label>
+					</div>
+					<div class="col-span-1 md:col-span-2">
+						<p-datepicker id="fdesde" name="fdesde" [(ngModel)]="mcampos.fdesde" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+							[yearRange]="anioactual-100+':'+anioactual" [dateFormat]="formatofecha" required></p-datepicker>
+					</div>
+					<div class="col-span-1 md:col-span-3"> </div>
+					<div class="col-span-1 md:col-span-2">
+						<p-datepicker id="fhasta" name="fhasta" [(ngModel)]="mcampos.fhasta" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+							[yearRange]="anioactual-100+':'+anioactual" [dateFormat]="formatofecha" required [minDate]="mcampos.fdesde"></p-datepicker>
+					</div>
+					<div class="col-span-1 md:col-span-3"> </div>
+				</div>
+
+			</div>
+		</div>
+	</form>
+	<app-lov-cuentas-contables (eventoCuentaContable)="fijarLovCuentasContableSelec($event)"></app-lov-cuentas-contables>
+
+	<div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1 ">
+		<div class="col-span-12">
+			<div class="title_separator">
+				<i class="material-icons">adjust</i> <span>Generar libro mayor, solo comprobantes mayorizados</span>
+			</div>
+			<hr />
+		</div>
+
+		<div class="col-span-2"></div>
+		<div class="col-span-3">
+			<p-fieldset legend="CONSOLIDADO">
+				<div class="col-span-12 md:col-span-8">
+					<app-jasper #repconsolidadomayoriz [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporteConsolidadoMayorizados"></app-jasper>
+				</div>
+			</p-fieldset>
+		</div>
+		<div class="col-span-1"></div>
+		<div class="col-span-4">
+			<p-fieldset legend="POR SUCURSAL">
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label class="f-outputlabel">Sucursal</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<p-select class="w-full" appendTo="body" name="csucmayoriz" [options]="lsucursales" [(ngModel)]="mcampos.csucursallibromayor" [filter]="true" filterBy="label"></p-select>
+					</div>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<app-jasper #repsucursalmayoriz [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporteSucursalMayorizados"></app-jasper>
+				</div>
+
+			</p-fieldset>
+		</div>
+	</div>
+
+	<div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1 ">
+		<div class="col-span-12">
+			<div class="title_separator">
+				<i class="material-icons">adjust</i> <span>Generar libro mayor</span>
+			</div>
+			<hr />
+		</div>
+
+		<div class="col-span-2"></div>
+		<div class="col-span-3">
+			<p-fieldset legend="CONSOLIDADO">
+				<div class="col-span-12 md:col-span-8">
+					<app-jasper #repconsolidado [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporteConsolidado"></app-jasper>
+				</div>
+			</p-fieldset>
+		</div>
+		<div class="col-span-1"></div>
+		<div class="col-span-4">
+			<p-fieldset legend="POR SUCURSAL">
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 u0i-g-nopad">
+					<div class="col-span-12 md:col-span-4">
+						<label class="f-outputlabel">Sucursal</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<p-select class="w-full" appendTo="body" name="csuc" [options]="lsucursales" [(ngModel)]="mcampos.csucursallibromayor" [filter]="true" filterBy="label"></p-select>
+					</div>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<app-jasper #repsucursal [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporteSucursal"></app-jasper>
+				</div>
+
+			</p-fieldset>
+		</div>
+	</div>
+
+</div>

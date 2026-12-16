@@ -1,0 +1,41 @@
+<div class="f-contenedor-transaccion">
+
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="col-span-12">
+            <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Operaciones Unificadas (Incremento Capital)</div>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="90" class="!text-center">Operación</th>
+                        <th class="!text-center">Nombre Precancelación</th>
+                        <th width="70" class="!text-center">Monto</th>
+                        <th width="70" class="!text-center">Plazo</th>
+                        <th width="120" class="!text-center">Fecha Precancelación</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td width="90" class="!text-center">
+                            {{reg.pk.coperacion}}
+                        </td>
+                        <td class="!text-center">
+                            {{reg.mdatos.nprecancelacion}}
+                            {{reg.mdatos.nprecancelacion}}
+                        </td>
+                        <td width="70" class="!text-center">
+                            {{reg.monto}}
+                        <td width="70" class="!text-center">
+                            {{reg.mdatos.plazo }}
+                        </td>
+                        <td width="120" class="!text-center">
+                            {{reg.mdatos.fcancelacion}}
+
+                        </td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>

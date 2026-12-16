@@ -1,0 +1,132 @@
+<div class="f-acciones-cabecera grid grid-cols-1">
+    <acciones-cabecera [componente]="componentehijo" [mostrarRecargar]="false" [esTramite]="true"></acciones-cabecera>
+</div>
+
+<!-- <app-bpm-datos class="f-bpm-data" (eventoFin)="grabarEjecutarBpm($event)"></app-bpm-datos> -->
+<app-tramite-datos class="f-bpm-data" (eventoConsulta)="consultar()" (eventoFin)="grabarEjecutarBpm($event)"></app-tramite-datos>
+
+<p-tabView>
+    <p-tabPanel header="Datos generales" [selected]="true">
+        <app-solicitud></app-solicitud>
+        <app-datos></app-datos>
+        <app-datos-generales [solicitud]="solicitudComponent" [datos]="datosComponent"></app-datos-generales>
+
+        <div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div class="col-span-12">
+                <div class="title_separator">
+                    <i class="material-icons">adjust</i>
+                    <span>Impresión de documentos</span>
+                </div>
+                <hr />
+            </div>
+
+            <div class="col-span-6">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="activo" class="f-outputlabel">Tabla de pagos</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <app-jasper #tblapagos [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporteTablaPagos">
+                    </app-jasper>
+                </div>
+            </div>
+
+            <div class="col-span-6">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="activo" class="f-outputlabel">Pagaré</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <app-jasper #pagare [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReportePagare">
+                    </app-jasper>
+                </div>
+            </div>
+
+            <div class="col-span-6">
+                <div class="col-span-12 md:col-span-3">
+                    <label class="f-outputlabel">Autoriz. Débito</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <app-jasper #authdeb [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporteAuthDebito">
+                    </app-jasper>
+                </div>
+            </div>
+
+            <div class="col-span-6">
+                <div class="col-span-12 md:col-span-3">
+                    <label class="f-outputlabel">Autoriz. Donación</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <app-jasper #authdon [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporteAuthDonacion">
+                    </app-jasper>
+                </div>
+            </div>
+
+            <div class="col-span-6">
+                <div class="col-span-12 md:col-span-3">
+                    <label class="f-outputlabel">Notificación</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <app-jasper #notificacion [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporteNotificacion">
+                    </app-jasper>
+                </div>
+            </div>
+
+            <div class="col-span-6">
+                <div class="col-span-12 md:col-span-3">
+                    <label class="f-outputlabel">Liquidación de crédito</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <app-jasper #liquidacion [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporteLiquidacion">
+                    </app-jasper>
+                </div>
+            </div>
+
+            <div class="col-span-6">
+                <div class="col-span-12 md:col-span-3">
+                    <label class="f-outputlabel">Licitud de Fondos</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <app-jasper #lavado [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporteLavado">
+                    </app-jasper>
+                </div>
+            </div>
+
+            <div class="col-span-6">
+                <div class="col-span-12 md:col-span-3">
+                    <label class="f-outputlabel">Residencia fiscal</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <app-jasper #fiscal [componente]="componentehijo" [mostrarexcel]="false" metododescargar="descargarReporteResidenciaFiscal">
+                    </app-jasper>
+                </div>
+            </div>
+
+            <div class="col-span-6">
+                <div class="col-span-12 md:col-span-3">
+                    <label class="f-outputlabel">Solicitud</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <app-jasper #solicitud [componente]="componentehijo" [mostrarexcel]="false" metododescargar="descargarReporteSolicitud">
+                    </app-jasper>
+                </div>
+            </div>
+        </div>
+    </p-tabPanel>
+    <p-tabPanel header="Cuentas débito">
+        <app-cuentas-debito></app-cuentas-debito>
+    </p-tabPanel>
+    <p-tabPanel header="Tabla de amortización">
+        <app-tabla-amortizacion></app-tabla-amortizacion>
+    </p-tabPanel>
+    <p-tabPanel header="Personas relación">
+        <app-personas-relacion></app-personas-relacion>
+    </p-tabPanel>
+    <p-tabPanel header="Garantías reales / financieras">
+        <app-garantias-relacion [solicitud]="solicitudComponent" [datos]="datosComponent"></app-garantias-relacion>
+    </p-tabPanel>
+    <p-tabPanel header="Gastos de liquidación">
+        <app-gastos-liq></app-gastos-liq>
+    </p-tabPanel>
+    <p-tabPanel header="Seguro">
+        <app-seguros></app-seguros>
+    </p-tabPanel>
+</p-tabView>

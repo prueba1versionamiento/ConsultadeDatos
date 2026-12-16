@@ -1,0 +1,34 @@
+<div class="f-contenedor-transaccion">
+	<div class="grid f-datacontent">
+		<div class="col-span-12">
+			<p-table [value]="listaRegistrosErrores" [scrollable]="true" scrollHeight="350px" dataKey="idreg">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Registro(s) con Error(es)</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th class="!text-left">Secuencia</th>
+						<th class="!text-left">Proveedor</th>
+						<th class="!text-left">Descripción</th>
+						<th class="!text-left">Estado</th>
+						<th class="!text-left">Usuario Registra</th>
+						<th class="!text-left">Observación</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-resp>
+					<tr>
+						<td class="!text-left">{{resp.pk}}</td>
+						<td class="!text-left">{{resp.proveedor}}</td>
+						<td class="!text-left">{{resp.descripcion}}</td>
+						<td class="!text-left">{{resp.estado}}</td>
+						<td class="!text-left">{{resp.usuariocreacion}}</td>
+						<td class="!text-left">{{resp.observacion}}</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary">
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>

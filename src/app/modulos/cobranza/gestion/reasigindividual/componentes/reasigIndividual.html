@@ -1,0 +1,92 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+		<div class="col-span-12 md:col-span-6">
+			<p-fieldset legend="Filtros de búsqueda">
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label class="f-outputlabel">Gestor origen</label>
+					</div>
+					<div class="col-span-2 md:col-span-2">
+						<input class="!w-full" type="text" pInputText name="casesororigen" [(ngModel)]="mfiltros.cpersonaorigen" [readOnly]="true" />
+					</div>
+					<div class="col-span-9 md:col-span-5">
+						<input class="!w-full" type="text" pInputText name="nasesororigen" [(ngModel)]="mcampos.npersonaorigen" [readOnly]="true" />
+					</div>
+					<div class="col-span-1">
+						<button pButton type="button" name="lovasesordestino" (click)="mostrarLovUsuariosOrigen()" icon="pi pi-directions" class="p-button-rounded" class="!text-right"></button>
+						<app-lov-usuarios #asesororigen (eventoCliente)=fijarLovUsuariosOrigenSelec($event)></app-lov-usuarios>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="cope" class="f-outputlabel">Operación</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<input class="!w-full" type="text" pInputText id="cope" name="cope" [(ngModel)]="mfiltros.coperacion" maxlength="20" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="estaactivo" class="f-outputlabel">Sin asignar?</label>
+					</div>
+					<div class="col-span-12 md:col-span-3">
+						<p-checkbox size="large" name="estaactivo" [(ngModel)]="mfiltros.sinasignar" [binary]="true" (change)="cambiaAsignar()"></p-checkbox>
+					</div>
+				</div>
+			</p-fieldset>
+
+			<div class="col-span-11">
+				<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+			</div>
+		</div>
+
+		<div class="col-span-12 md:col-span-6">
+			<p-fieldset legend="Destino">
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12">
+						<label class="f-outputlabel-left required">Gestor destino</label>
+					</div>
+					<div class="col-span-2">
+						<input class="!w-full" name="casesordestino" type="text" pInputText [(ngModel)]="mfiltros.cpersonadestino" [readOnly]="true" />
+					</div>
+					<div class="col-span-9">
+						<input class="!w-full" type="text" pInputText name="nasesordestino" [(ngModel)]="mcampos.npersonadestino" [readOnly]="true" />
+					</div>
+					<div class="col-span-1">
+						<button pButton type="button" name="lovasesordestino" (click)="mostrarLovUsuariosDestino()" icon="pi pi-directions" class="p-button-rounded" class="!text-right"></button>
+						<app-lov-usuarios #asesordestino (eventoCliente)=fijarLovUsuariosDestinoSelec($event)></app-lov-usuarios>
+					</div>
+				</div>
+			</p-fieldset>
+		</div>
+	</form>
+
+	<div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<p-pickList [source]="lregistros" [target]="lasignaciones" sourceHeader="Operaciones" targetHeader="Operaciones gestor destino" dragdrop="true" [sourceStyle]="{'height':'300px'}"
+				[targetStyle]="{'height':'300px'}">
+				<ng-template let-reg pTemplate="item">
+					<div class="f-acciones-footer">
+						<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+							<div class="col-span-4">
+								<div class="f-outputlabel-center">{{reg.nsucursal}}</div>
+							</div>
+							<div class="col-span-3">
+								<div class="f-outputlabel-center">{{reg.coperacion}}</div>
+							</div>
+							<div class="col-span-5">
+								<div class="f-outputlabel-center">{{reg.ngestor}}</div>
+							</div>
+						</div>
+					</div>
+				</ng-template>
+			</p-pickList>
+		</div>
+	</div>
+</div>

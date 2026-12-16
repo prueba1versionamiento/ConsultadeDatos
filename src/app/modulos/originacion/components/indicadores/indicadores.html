@@ -1,0 +1,20 @@
+<div class="indicador-container" *ngIf="datosIndicadores">
+    <div class="indicador-item-tasa">
+        <div class="numero-indicador-tasa p-3" [style]="{ color: datosIndicadores?.tasa?.color }">
+            <span>{{ datosIndicadores?.tasa?.numero }}%</span>
+        </div>
+        <div class="label-indicador-tasa p-3">
+            <span>{{ datosIndicadores?.tasa?.label }}</span>
+        </div>
+    </div>
+    <div class="indicador-item" *ngFor="let indicador of datosIndicadores?.indicadores">
+        <div class="numero-indicador" [style]="{ color: indicador?.color }">
+            <span>{{ indicador?.numero }}</span>
+        </div>
+        <div class="label-indicador">
+            <span>{{ indicador?.label }}</span>
+        </div>
+    </div>
+</div>
+
+

@@ -1,0 +1,17 @@
+<form #formotp="ngForm" style="margin: 0 auto; width: 200px; margin-top: 30px;">
+    <div class="grid">
+        <div class="col-span-12">
+            <span class="md-inputfield">
+                <input class="!w-full" type="password" pInputText name="cseg" [(ngModel)]="cseg" autocomplete="off" required maxlength="12">
+                <label>Clave de seguridad</label>
+            </span>
+        </div>
+
+        <div class="col-span-6">
+            <button type="button" class="w-full" pButton label="Validar Clave" icon="pi pi-user" [disabled]="!formotp.valid" (click)="ejecutaValidacionOtp()"></button>
+        </div>
+        <div class="col-span-6">
+            <button type="button" class="w-full" pButton label="Cancelar" icon="pi pi-trash" (click)="cancelar()" class="f-btn p-button-warn"></button>
+        </div>
+    </div>
+</form>

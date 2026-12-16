@@ -1,0 +1,144 @@
+<form #formDialogoDir="ngForm" autocomplete="off" class="mt-3">
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3" [hidden]="readonly">
+                    <div class="col-span-12">
+                        <button pButton (click)="mostrarLovMapa()" type="button" id="lovmapa" name="lovmapa" icon="pi pi-map-marker" label="Capturar ubicación" class="p-button-rounded"></button>
+                    </div>
+                    <app-lov-mapa #mapa [registroExterno]="registro" tipoCapa="POINT" sridSource="4326" (eventoMapa)="fijarLovMapa($event)"></app-lov-mapa>
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                    <div class="col-span-6">
+                        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                            <div class="col-span-12 md:col-span-4">
+                                <label for="tipodireccioncdetalle" class="f-outputlabel required">Latitud</label>
+                            </div>
+                            <div class="col-span-12 md:col-span-8">
+                                <input class="!w-full" type="text" pInputText id="latitud" name="latitud" [(ngModel)]="mcampos.latitud" [readonly]="true" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-span-6">
+                        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                            <div class="col-span-12 md:col-span-4">
+                                <label for="tipodireccioncdetalle" class="f-outputlabel required">Longitud</label>
+                            </div>
+                            <div class="col-span-12 md:col-span-8">
+                                <input class="!w-full" type="text" pInputText id="longitud" name="longitud" [(ngModel)]="mcampos.longitud" [readonly]="true" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 gap-1 mb-1 col-span-12 md:col-span-3 p-2" *ngIf="!readonly">
+                    <div class="col-span-6">
+                        <p-fileUpload [chooseLabel]="nombreArchivoGeneral || 'Escoger archivo'" [chooseIcon]="!estaVacio(nombreArchivoGeneral) ? 'pi pi-check' : 'pi pi-upload'" [auto]="true"
+                            #fileuploadfoto name="archivos[]" customUpload="true" mode="basic" [multiple]="false" accept=".jpg, .jpeg, .png" (uploadHandler)="onSelectArchivoFoto($event)"
+                            maxFileSize="1000000" [auto]="true" class="f-float-left">
+                        </p-fileUpload>
+                    </div>
+                    <div class="col-span-6">
+                        <label id="lbfotoarchivoname" *ngIf="registro.nombrearchivofoto && registro.nombrearchivofoto !== ''" class="f-outputtext f-float-left" (click)="eliminarFoto()"
+                            pTooltip="CLICK PARA ELIMINAR" tooltipPosition="top"
+                            style="width: initial; background-color: #FBC02D; color: black; height: 28px; border-radius: 25px 25px 25px 25px; padding: 0.6em 1.5em; margin-left: 0.6em; cursor: pointer;">{{
+                            registro.nombrearchivofoto }}</label>
+                        <label *ngIf="!registro.nombrearchivofoto || registro.nombrearchivofoto === ''" class="f-outputtext f-float-left" style="width: initial; padding: 0.6em 1em;">Subir foto</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-2">
+                    <label for="cpaisdir" class="f-outputlabel required">País</label>
+                </div>
+                <div class="col-span-12 md:col-span-1">
+                    <input class="!w-full" id="cpaisdir" name="cpaisdir" type="text" pInputText [(ngModel)]="registro.cpais" [readOnly]="true" />
+                </div>
+                <div class="col-span-10 md:col-span-7">
+                    <input class="!w-full" type="text" pInputText id="npaisdir" name="npaisdir" [(ngModel)]="registro.mdatos.npais" [disabled]="true" />
+                </div>
+                <div class="col-span-1 md:col-span-2">
+                    <button pButton type="button" id="lovpaisesdir" name="lovpaisesdir" (click)="mostrarLovPaises()" icon="pi pi-directions" class="p-button-rounded" [hidden]="readonly">
+                    </button>
+                </div>
+                <app-lov-paises (eventoCliente)="fijarLovPaisesSelec($event)"></app-lov-paises>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="!espaisexterior">
+                <div class="col-span-12 md:col-span-2">
+                    <label for="cprovinciadir" class="f-outputlabel required">Provincia</label>
+                </div>
+                <div class="col-span-12 md:col-span-1">
+                    <input class="!w-full" id="cprovinciadir" name="cprovinciadir" type="text" pInputText [(ngModel)]="registro.cpprovincia" [readOnly]="true" />
+                </div>
+                <div class="col-span-10 md:col-span-7">
+                    <input class="!w-full" type="text" pInputText id="nprovinciadir" name="nprovinciadir" [(ngModel)]="registro.mdatos.nprovincia" [disabled]="true" />
+                </div>
+                <div class="col-span-1 md:col-span-2">
+                    <button pButton type="button" id="lovprovinciasdir" name="lovprovinciasdir" (click)="mostrarLovProvincias()" icon="pi pi-directions" class="p-button-rounded"
+                        [hidden]="readonly"></button>
+                </div>
+                <app-lov-provincias (eventoCliente)="fijarLovProvinciasSelec($event)"></app-lov-provincias>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="!espaisexterior">
+                <div class="col-span-12 md:col-span-2">
+                    <label for="ccantondir" class="f-outputlabel required">Cantón</label>
+                </div>
+                <div class="col-span-12 md:col-span-1">
+                    <input class="!w-full" id="ccantondir" name="ccantondir" type="text" pInputText [(ngModel)]="registro.ccanton" [readOnly]="true" />
+                </div>
+                <div class="col-span-10 md:col-span-7">
+                    <input class="!w-full" type="text" pInputText id="ncantondir" name="ncantondir" [(ngModel)]="registro.mdatos.ncanton" [disabled]="true" />
+                </div>
+                <div class="col-span-1 md:col-span-2">
+                    <button pButton type="button" id="lovcantonesdir" name="lovcantonesdir" (click)="mostrarLovCantones()" icon="pi pi-directions" class="p-button-rounded"
+                        [hidden]="readonly"></button>
+                </div>
+                <app-lov-cantones (eventoCliente)="fijarLovCantonesSelec($event)"></app-lov-cantones>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="!espaisexterior">
+                <div class="col-span-12 md:col-span-2">
+                    <label for="cparroquia" class="f-outputlabel required">Parroquia</label>
+                </div>
+                <div class="col-span-12 md:col-span-1">
+                    <input class="!w-full" id="cparroquia" name="cparroquia" type="text" pInputText [(ngModel)]="registro.cparroquia" [readOnly]="true" />
+                </div>
+                <div class="col-span-10 md:col-span-7">
+                    <input class="!w-full" type="text" pInputText id="nparroquiadir" name="nparroquiadir" [(ngModel)]="registro.mdatos.nparroquia" [disabled]="true" />
+                </div>
+                <div class="col-span-1 md:col-span-2">
+                    <button pButton type="button" id="lovparroquiasdir" name="lovparroquiasdir" (click)="mostrarLovParroquias()" icon="pi pi-directions" class="p-button-rounded"
+                        [hidden]="readonly"></button>
+                </div>
+                <app-lov-parroquias (eventoCliente)="fijarLovParroquiasSelec($event)"></app-lov-parroquias>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-2">
+                    <label for="cciudaddir" class="f-outputlabel required">Ciudad</label>
+                </div>
+                <div class="col-span-12 md:col-span-1">
+                    <input class="!w-full" id="cciudaddir" name="cciudaddir" type="text" pInputText [(ngModel)]="registro.cciudad" [readOnly]="true" />
+                </div>
+                <div class="col-span-10 md:col-span-7">
+                    <input class="!w-full" type="text" pInputText id="nciudaddir" name="nciudaddir" [(ngModel)]="registro.mdatos.nciudad" [disabled]="true" />
+                </div>
+                <div class="col-span-1 md:col-span-2">
+                    <button pButton type="button" id="lovciudadesdir" name="lovciudadesdir" (click)="mostrarLovCiudades()" icon="pi pi-directions" class="p-button-rounded"
+                        [hidden]="readonly"></button>
+                </div>
+                <app-lov-ciudades (eventoCliente)="fijarLovCiudadesSelec($event)"></app-lov-ciudades>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-2">
+                    <label for="direccion" class="f-outputlabel required">Dirección</label>
+                </div>
+                <div class="col-span-12 md:col-span-10">
+                    <textarea variant="filled" class="!w-full" pTextarea name="direccion" [(ngModel)]="registro.direccion" mayusculas maxlength="2000" rows="4" [readOnly]="readonly"></textarea>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>

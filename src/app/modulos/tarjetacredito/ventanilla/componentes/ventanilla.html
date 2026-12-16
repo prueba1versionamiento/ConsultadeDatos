@@ -1,0 +1,46 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 border border-1">
+		<div class="col-span-12 md:col-span-8 md:col-start-3">
+			<div class="col-span-12">
+				<app-lov-operacion-tarjeta (eventoOperTarjeta)="fijarLovOperacionSelec($event)" [componentePadre]="componentehijo"></app-lov-operacion-tarjeta>
+			</div>
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="comentario" class="f-outputlabel">Comentario:</label>
+				</div>
+				<div class="col-span-12 md:col-span-9">
+					<textarea pTextarea variant="filled" class="!w-full" name="comentario" [(ngModel)]="rqMantenimiento.comentario" mayusculas required autofoco maxlength="150" rows="3"></textarea>
+				</div>
+			</div>
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="documento" class="f-outputlabel ">Cuenta:</label>
+				</div>
+				<div class="col-span-12 md:col-span-9">
+					<input class="!w-full" name="documento" type="text" pInputText [(ngModel)]="rqMantenimiento.documento" [readonly]="true" required maxlength="50" />
+				</div>
+			</div>
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="monto" class="f-outputlabel ">Monto:</label>
+				</div>
+				<div class="col-span-12 md:col-span-2">
+					<input class="!w-full" id="monto" name="fvalor" type="text" pInputText [(ngModel)]="monto" numero required maxlength="10" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-3">
+				</div>
+				<div class="col-span-12 md:col-span-6">
+					<app-imprimir class="col-span-12"></app-imprimir>
+				</div>
+				<div class="col-span-12 md:col-span-3">
+				</div>
+			</div>
+		</div>
+	</form>
+</div>

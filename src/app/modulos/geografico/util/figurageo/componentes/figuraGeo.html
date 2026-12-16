@@ -1,0 +1,10 @@
+<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="col-span-12 f-map">
+                <div #mapfigurageo id="mapfigurageo" class="f-map-body" style="width: 100% !important;"></div>
+
+                <div *ngIf="!estaVacio(this.mapaol)" class="f-map-control">
+                        <button pButton type="button" title="Centrar" icon="ui-icon-center-focus-weak" (click)="dibujarElementos()" class="teal-btn"
+                                style="margin-left: 0px; margin-top: 3px;"></button>
+                </div>
+        </div>
+</div>

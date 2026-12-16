@@ -1,0 +1,76 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-5">
+			<div class="col-span-12 md:col-span-3">
+				<label for="fcalculo" class="f-outputlabel">Fecha:</label>
+			</div>
+			<div class="col-span-12 md:col-span-6">
+				<p-datepicker name="fcalculo" [(ngModel)]="mcampos.fcalculo" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual"
+					[dateFormat]="formatofecha" [maxDate]="maxDateValue" showButtonBar="true" required appendTo="body"></p-datepicker>
+			</div>
+		</div>
+	</form>
+
+
+	<div class="col-span-12 flex justify-center my-3" *ngIf="tran == 603 && mod == 11">
+		<div class="w-full md:w-1/2">
+			<div class="flex justify-center">
+				<p-fieldset legend="Intereses por cobrar">
+					<div class="grid">
+						<div class="col-span-12 md:col-span-8">
+							<app-jasper #porcobrar [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporteInteresPorCobrar"></app-jasper>
+						</div>
+					</div>
+				</p-fieldset>
+			</div>
+		</div>
+	</div>
+
+
+	<div class="col-span-12 flex justify-center my-3" *ngIf="tran == 604  && mod == 11">
+		<div class="w-full md:w-1/2">
+			<div class="flex justify-center">
+				<p-fieldset legend="Interes cobrado">
+					<div class="grid">
+						<div class="col-span-12 md:col-span-8">
+							<app-jasper #cobrado [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporteInteresCobrado"></app-jasper>
+						</div>
+					</div>
+				</p-fieldset>
+			</div>
+		</div>
+	</div>
+
+
+	<div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="tran == 610 && mod == 42">
+		<div class="col-span-2"> </div>
+		<div class="col-span-3">
+			<p-fieldset legend="Interes pagado">
+				<div class="grid">
+					<div class="col-span-12 md:col-span-8">
+						<app-jasper #cobrado [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporteInteresPagados"></app-jasper>
+					</div>
+				</div>
+			</p-fieldset>
+		</div>
+	</div>
+
+
+	<div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="tran == 611  && mod == 42">
+		<div class="col-span-2"> </div>
+		<div class="col-span-3">
+			<p-fieldset legend="Intereses por pagar">
+				<div class="grid">
+					<div class="col-span-12 md:col-span-8">
+						<app-jasper #porcobrar [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporteInteresPorPagar"></app-jasper>
+					</div>
+				</div>
+			</p-fieldset>
+		</div>
+	</div>
+
+</div>

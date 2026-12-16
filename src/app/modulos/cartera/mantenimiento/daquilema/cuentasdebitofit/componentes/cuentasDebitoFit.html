@@ -1,0 +1,85 @@
+<div class="f-contenedor-transaccion">
+  <div class="f-acciones-cabecera grid grid-cols-1">
+    <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+  </div>
+
+  <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+    <div class="col-span-12 md:col-span-8">
+      <app-lov-oper-cartera (eventoOperCartera)="fijarLovOperacionCarteraSelec($event)" [componentePadre]="componentehijo"></app-lov-oper-cartera>
+    </div>
+
+  </form>
+
+  <div class="f-datacontent grid grid-cols-12">
+    <div class="col-span-12">
+      <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+        <ng-template pTemplate="caption">
+          <div class="text-lg font-bold">Cuentas débitos</div>
+          <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+        </ng-template>
+        <ng-template pTemplate="header">
+          <tr>
+            <th class="!text-left">Cuenta a la vista</th>
+            <th class="!text-left">Monto</th>
+            <th width="100" class="!text-left">Acciones</th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-reg>
+          <tr>
+            <td class="!text-left">{{reg.coperacionvista}}</td>
+            <td class="!text-left">{{reg.monto | number:'1.2-2'}}</td>
+            <td width="100">
+              <div class="f-table-actions">
+                <acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+              </div>
+            </td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="summary">
+          <div class="f-acciones-footer" *ngIf="ins">
+            <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+          </div>
+        </ng-template>
+      </p-table>
+    </div>
+  </div>
+</div>
+
+
+<p-dialog appendTo="body" header="Operaciones a la vista" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" appendTo="body">
+  <form #formDialogo="ngForm" autocomplete="off">
+    <div class="f-dialogo" style="max-width: 700px">
+      <div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12">
+          <!-- <app-lov-oper-vista (eventoOperVista)="fijarLovOperacionVistaSelec($event)" [componentePadre]="componentehijo"></app-lov-oper-vista> -->
+          <app-lov-cuentas-fit (eventoCuentas)="fijarLovOperacionVistaSelec($event)"></app-lov-cuentas-fit>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+          <div class="col-span-12 md:col-span-4">
+            <label for="monto" class="f-outputlabel">Cuenta:</label>
+          </div>
+          <div class="col-span-12 md:col-span-8">
+            <p-inputgroup>
+              <input class="!w-full" name="fcsolicitudfit" type="text" pInputText [ngModel]="registro.coperacionvista" required [readOnly]="true" />
+              <button pButton type="button" name="lovcuentasahorrofit" (click)="mostrarLovOperacionVista()" icon="pi pi-directions" class="p-button-rounded"></button>
+            </p-inputgroup>
+          </div>
+          <div class="col-span-12 md:col-span-4">
+            <label for="monto" class="f-outputlabel">Monto:</label>
+          </div>
+          <div class="col-span-12 md:col-span-8">
+            <p-iconfield>
+              <p-inputicon class="pi pi-dollar" />
+              <input class="!w-full" type="text" pInputText id="monto" name="monto" [(ngModel)]="registro.monto" numero maxlength="15" [disabled]="!editable" />
+            </p-iconfield>
+          </div>
+        </div>
+
+      </div>
+      <footer>
+        <acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo"></acciones-dialogo>
+      </footer>
+    </div>
+  </form>
+</p-dialog>

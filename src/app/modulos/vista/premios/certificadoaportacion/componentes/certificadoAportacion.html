@@ -1,0 +1,325 @@
+<div class="f-contenedor-transaccion grid grid-cols-12">
+  <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-10 md:col-start-2">
+    <div class="f-acciones-cabecera col-span-12">
+      <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+    </div>
+
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 col-span-12  gap-1 border border-1">
+      <!--<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-5">
+          <label for="registralog" class="f-outputlabel">AFECTA SUCURSAL, AGENCIA DE LA OPERACÓN.?</label>
+        </div>
+        <div class="col-span-12 md:col-span-7">
+          <p-checkbox size="large" name="chmismasuc" [(ngModel)]="afectasucursaloperacion" [binary]="true" (onChange)="refresaSucursal()"></p-checkbox>
+        </div>
+      </div>-->
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="afectasucursaloperacion === false">
+        <div class="col-span-12 md:col-span-2">
+          <label class="f-outputlabel required">Sucursal de Registro</label>
+        </div>
+        <div class="col-span-12 md:col-span-4">
+          <p-select class="w-full" appendTo="body" name="csuc" [options]="lsucursales" [(ngModel)]="rqMantenimiento.csucursalregistro" [filter]="true" filterBy="label" required autofocus></p-select>
+        </div>
+      </div>
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="afectasucursaloperacion === true">
+        <div class="col-span-12">
+          <label for="fcpersona" class="f-outputlabel required">LOS REGISTROS DE PREMIOS EN CERTIFICADOS SE EJECUTAN EN LA SUCURSAL, AGENCIA DE LA OPERACIÓN</label>
+        </div>
+      </div>
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-2">
+          <label for="fcpersona" class="f-outputlabel required">Persona</label>
+        </div>
+        <div class="col-span-2 md:col-span-1">
+          <input class="!w-full" name="cpersona" type="text" pInputText [(ngModel)]="rqMantenimiento.cpersona" required [readOnly]="true" />
+        </div>
+        <div class="col-span-9 md:col-span-2">
+          <input class="!w-full" type="text" pInputText id="identificacion" name="identificacion" [(ngModel)]="rqMantenimiento.identificacion" [readOnly]="true" required />
+        </div>
+        <div class="col-span-9 md:col-span-6">
+          <input class="!w-full" type="text" pInputText id="nombre" name="nombre" [(ngModel)]="rqMantenimiento.nombre" [readOnly]="true" required />
+        </div>
+        <div class="col-span-1">
+          <button pButton type="button" name="lovpersonas" (click)="mostrarLovPersonas()" icon="pi pi-directions" class="p-button-rounded" autofoco>
+          </button>
+        </div>
+        <app-lov-personas #lovpersona (eventoCliente)="fijarLovPersonasSelec($event)"></app-lov-personas>
+      </div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-2">
+          <label for="fcoperacion" class="f-outputlabel required">Operación</label>
+        </div>
+        <div class="col-span-9 md:col-span-6">
+          <!--<input class="!w-full" id="fcoperacion" name="fcoperacion" type="text" pInputText [(ngModel)]="rqMantenimiento.coperacion" (keyup.enter)="consultarDatosOperacion()" required />-->
+          <input class="!w-full" id="fcoperacion" name="fcoperacion" type="text" pInputText [(ngModel)]="rqMantenimiento.coperacion" [readOnly]="true" required />
+        </div>
+        <!--<div class="col-span-2 md:col-span-1">
+          <input class="!w-full" type="text" pInputText id="fcmoneda" name="fcmoneda" [(ngModel)]="mcampos.cmoneda" [readOnly]="true" />
+        </div>-->
+        <div class="col-span-1">
+          <button pButton type="button" id="lovoperacion" name="lovoperacion" (click)="mostrarLovOperacionVista()" icon="pi pi-directions" class="p-button-rounded">
+          </button>
+        </div>
+        <!--<app-lov-operacion-vista (eventoOperVista)="fijarLovOperacionVistaSelec($event)"></app-lov-operacion-vista>-->
+        <app-lov-cuentas-fit (eventoCuentas)="fijarLovOperacionVistaSelec($event)"></app-lov-cuentas-fit>
+      </div>
+      <!--<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-2">
+          <label for="coperacion" class="f-outputlabel required">Operación</label>
+        </div>
+        <div class="col-span-9 md:col-span-3">
+          <input class="!w-full" id="coperacion" name="coperacion" type="text" pInputText [(ngModel)]="rqMantenimiento.coperacion" entero maxlength="15" required />
+        </div>       
+      </div>-->
+      <!--<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-2">
+          <label for="fcpersonagestora" class="f-outputlabel required">Persona Gestora</label>
+        </div>
+        <div class="col-span-2 md:col-span-1">
+          <input class="!w-full" name="cpersonagestor" type="text" pInputText [(ngModel)]="rqMantenimiento.cpersonagestor" required [readOnly]="true" />
+        </div>
+        <div class="col-span-9 md:col-span-2">
+          <input class="!w-full" type="text" pInputText id="identificaciongestor" name="identificaciongestor" [(ngModel)]="rqMantenimiento.identificaciongestor" [readOnly]="true" required />
+        </div>
+        <div class="col-span-9 md:col-span-6">
+          <input class="!w-full" type="text" pInputText id="nombregestor" name="nombregestor" [(ngModel)]="rqMantenimiento.nombregestor" [readOnly]="true" required />
+        </div>
+        <div class="col-span-1">
+          <button pButton type="button" name="lovpersonasgestora" (click)="mostrarLovPersonasGestor()" icon="pi pi-directions" class="p-button-rounded">
+          </button>
+        </div>
+        <app-lov-personas #lovpersonagestor (eventoCliente)="fijarLovPersonasGestoraSelec($event)"></app-lov-personas>
+      </div> -->
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-2">
+          <label for="pkcusuario" class="f-outputlabel">Gestor</label>
+        </div>
+        <div class="col-span-3 md:col-span-1">
+          <input class="!w-full" name="pkcusuario" type="text" pInputText [(ngModel)]="mfiltros.cusuario" [readOnly]="true" />
+        </div>
+        <div class="col-span-7 md:col-span-4">
+          <input class="!w-full" type="text" pInputText name="fusr" [(ngModel)]="mcampos.npersona" [readOnly]="true" />
+        </div>
+        <div class="col-span-2 md:col-span-1">
+          <button pButton type="button" name="lovusr" (click)="mostrarLovUsuarios()" icon="pi pi-directions" class="p-button-rounded f-float-right"></button>
+          <app-lov-usuarios (eventoCliente)="fijarLovUsuariosSelec($event)"></app-lov-usuarios>
+        </div>
+      </div>
+
+      <!--<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-2">
+          <label class="f-outputlabel required">Sucursal de Registro</label>
+        </div>
+        <div class="col-span-12 md:col-span-4">
+         <p-select class="w-full" appendTo="body" class="w-full" appendTo="body"name="csuc" [options]="lsucursales" [(ngModel)]="rqMantenimiento.csucursalregistro" [filter]="true" filterBy="label"  required autofocus></p-select>
+        </div>
+      </div>-->
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+        <div class="col-span-12 md:col-span-4">
+          <label for="csucursaling" class="f-outputlabel">Sucursal</label>
+        </div>
+        <div class="col-span-12 md:col-span-3">
+          <input class="!w-full" type="text" pInputText id="csucursaling" name="csucursaling" [(ngModel)]="rqMantenimiento.csucursalregistro" [disabled]="true" />
+        </div>
+        <div class="col-span-12 md:col-span-5">
+          <input class="!w-full" type="text" pInputText id="nsucursal" name="nsucursal" [(ngModel)]="this.rqMantenimiento.nombresucursal" [disabled]="true" />
+        </div>
+      </div>
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-2">
+          <label class="f-outputlabel required">F. Inicio Contrato</label>
+        </div>
+        <div class="col-span-12 md:col-span-4">
+          <!-- <p-datepicker name="fInicioContra" [(ngModel)]="natural.registro.fnacimiento" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual"
+            [disabled]="!editable" [dateFormat]="formatofecha"  showButtonBar="true" required (onSelect)="natural.componentehijo.calcularEdad()"
+            (onBlur)="natural.componentehijo.calcularEdad()"></p-datepicker>-->
+          <p-datepicker id="finicio" name="finicio" [(ngModel)]="rqMantenimiento.finicio" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual"
+            [dateFormat]="formatofecha" showButtonBar="true" [disabled]="true" required></p-datepicker>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-2">
+          <label class="f-outputlabel required">F. Fin Contrato</label>
+        </div>
+        <div class="col-span-12 md:col-span-4">
+          <!--<p-datepicker name="fFinContra" [(ngModel)]="natural.registro.fnacimiento" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual"
+            [disabled]="!editable" [dateFormat]="formatofecha"  showButtonBar="true" required (onSelect)="natural.componentehijo.calcularEdad()"
+            (onBlur)="natural.componentehijo.calcularEdad()"></p-datepicker>-->
+          <p-datepicker name="ffin" [(ngModel)]="rqMantenimiento.ffin" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual"
+            [dateFormat]="formatofecha" showButtonBar="true" [disabled]="true" required></p-datepicker>
+        </div>
+      </div>
+
+      <!--<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-2">
+          <label for="fconcepto" class="f-outputlabel">Concepto de crédito</label>
+        </div>
+        <div class="col-span-9 md:col-span-1">
+          <input class="!w-full" id="fconcepto" name="fconcepto" type="text" pInputText [(ngModel)]="mcampos.cconcepto" [readOnly]="true" />
+        </div>
+        <div class="col-span-2 md:col-span-8">
+          <input class="!w-full" type="text" pInputText id="fnconcepto" name="fnconcepto" [(ngModel)]="mcampos.nconcepto" [readOnly]="true" />
+        </div>
+        <div class="col-span-1">
+          <button pButton type="button" id="lovconcepto" name="lovconcepto" (click)="mostrarLovConcepto()" icon="pi pi-directions" class="p-button-rounded">
+          </button>
+        </div>
+        <app-lov-concepto (eventoConcepto)="fijarLovConceptoSelec($event)"></app-lov-concepto>
+      </div>-->
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-2">
+          <label for="numerotransaccion" class="f-outputlabel">Número Transacción:</label>
+        </div>
+        <div class="col-span-12 md:col-span-3">
+          <input class="!w-full" type="text" pInputText name="numerotransaccion" [(ngModel)]="rqMantenimiento.numerotransaccion" required maxlength="128" />
+        </div>
+      </div>
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-2">
+          <label for="numespecie" class="f-outputlabel">Número Especie:</label>
+        </div>
+        <div class="col-span-12 md:col-span-3">
+          <input class="!w-full" type="text" pInputText name="numespecie" [(ngModel)]="rqMantenimiento.numespecie" entero required maxlength="8" />
+        </div>
+      </div>
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-2">
+          <label for="comentario" class="f-outputlabel">Tipo Aportación:</label>
+        </div>
+        <div class="col-span-12 md:col-span-3">
+          <p-select class="w-full" appendTo="body" name="tipoaportacion" [options]="ltipoAportacion" [(ngModel)]="rqMantenimiento.tipoaportacion" [filter]="true" filterBy="label"
+            (onChange)="seleccionarMonto($event.value)" required>
+          </p-select>
+        </div>
+      </div>
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-2">
+          <label for="comentario" class="f-outputlabel">Monto:</label>
+        </div>
+        <div class="col-span-12 md:col-span-3">
+          <input class="!w-full" type="text" pInputText id="monto" name="monto" [disabled]="true" [(ngModel)]="rqMantenimiento.monto" entero required maxlength="15" />
+        </div>
+      </div>
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-2">
+          <label for="comentario" class="f-outputlabel">Tipo Premio:</label>
+        </div>
+        <div class="col-span-12 md:col-span-9">
+          <input class="!w-full" type="text" pInputText id="tipopremio" name="tipopremio" [(ngModel)]="rqMantenimiento.tipopremio" required maxlength="100" />
+        </div>
+      </div>
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-2">
+          <label for="comentario" class="f-outputlabel">Valor Premio:</label>
+        </div>
+        <div class="col-span-12 md:col-span-3">
+          <input class="!w-full" type="text" pInputText id="valorpremio" name="valorpremio" [(ngModel)]="rqMantenimiento.valorpremioAux" (ngModelChange)="sumaTotal()" numero required maxlength="20" />
+        </div>
+      </div>
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-2">
+          <label for="comentario" class="f-outputlabel">Detalle código:</label>
+        </div>
+        <div class="col-span-12 md:col-span-9">
+          <input class="!w-full" type="text" pInputText id="detallecodigo" name="detallecodigo" [(ngModel)]="rqMantenimiento.detallecodigo" required maxlength="20" />
+        </div>
+      </div>
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-2">
+          <label for="comentario" class="f-outputlabel">Comentario:</label>
+        </div>
+        <div class="col-span-12 md:col-span-9">
+          <textarea pTextarea variant="filled" class="!w-full" id="comentario" name="comentario" [(ngModel)]="rqMantenimiento.comentario" mayusculas maxlength="150" rows="3"></textarea>
+        </div>
+      </div>
+      <!--<div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="controllavado">
+        <div class="col-span-12">
+          <div class="title_separator f-margin-0">
+            <i class="material-icons">info</i>
+            <span>Licitud de fondos</span>
+          </div>
+          <hr />
+        </div>
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+          <div class="col-span-7 md:col-span-5">
+            <label class="f-outputlabel required">Formulario lleno?</label>
+          </div>
+          <div class="col-span-3 md:col-span-4">
+            <p-checkbox size="large" name="chkfondos" label="" [(ngModel)]="licitudfondos" [binary]="true"></p-checkbox>
+          </div>
+          <div class="col-span-2 md:col-span-3">
+            <app-jasper #lavado [componente]="componentehijo" [formulario]="formFiltros" [mostrarexcel]="false" clasealineacion="f-float-right" metododescargar="descargarReporteLavado"></app-jasper>
+          </div>
+        </div>
+      </div>-->
+    </form>
+
+    <div class="col-span-12">
+      <div class="f-datacontent grid grid-cols-12 gap-1" *ngIf="!estaVacio(mensaje)">
+        <div class="grid grid-cols-12 col-span-7 gap-1">
+          <div class="col-span-12 md:col-span-3">
+            <label class="f-outputlabel">Descargar reporte</label>
+          </div>
+          <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div class="col-span-12 md:col-span-2">
+              <label for="comentario" class="f-outputlabel">Acta:</label>
+            </div>
+            <div class="col-span-12 md:col-span-3">
+              <app-jasper #reporte [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporte" clasealineacion="f-float-right" [mostrarexcel]="false"></app-jasper>
+            </div>
+            <div class="col-span-12 md:col-span-2">
+              <label for="comentario" class="f-outputlabel">Certificado:</label>
+            </div>
+            <div class="col-span-12 md:col-span-3">
+              <app-jasper #reportecertificado [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporteCert" clasealineacion="f-float-right" [mostrarexcel]="false">
+              </app-jasper>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!--<div class="f-datacontent grid grid-cols-12 gap-1">
+      <form #formulario="ngForm" autocomplete="off" class="col-span-12">
+        <div class="grid grid-cols-12 gap-1 mb-2 justify-center">
+          <div class="col-span-12 md:col-span-6">
+            <p-table [value]="lregistros" [scrollable]="true" #tblret>
+              <ng-template pTemplate="caption">
+                <div class="text-lg font-bold">Rubros</div>
+              </ng-template>
+              <ng-template pTemplate="header">
+                <tr>
+                  <th>Rubro</th>
+                  <th class="!text-right">Monto</th>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="body" let-reg>
+                <tr>
+                  <td>{{reg.nombre}}</td>
+                  <td>
+                    <p-inputgroup>
+    <p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+    <input class="!w-full" [name]="reg.nombre" pInputText [(ngModel)]="reg.monto" numero maxlength="10" style="text-align:right" (ngModelChange)="sumaTotal()" />
+</p-inputgroup>
+                  </td>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="footer">
+                <tr>
+                  <td class="!text-right">TOTAL: </td>
+                  <td class="!text-right">{{total | number:'1.2-2' }}</td>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="summary">
+              </ng-template>
+            </p-table>
+          </div>
+        </div>
+      </form>
+    </div> -->
+  </div>
+</div>

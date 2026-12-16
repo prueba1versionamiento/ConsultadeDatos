@@ -1,0 +1,60 @@
+<div class="f-datacontent">
+
+    <div class="col-span-12">
+        <div class="title_separator_bg">
+            <i class="material-icons">label_outline</i>
+            <span>Detalle de la Factura</span>
+        </div>
+    </div>
+
+    <p-dataView #dv [value]="lregistros">
+        <ng-template #list let-detalle>
+            <div class="grid grid-cols-12 gap-1">
+                <div class="col-span-12" *ngFor="let item of detalle; let first = first">
+                    <div class="flex flex-col sm:flex-row sm:items-center p-4 gap-3" [ngClass]="{ 'border-top-1 surface-border': !first }">
+                        <div class="flex flex-col md:flex-row justify-between md:items-center flex-1 gap-4">
+                            <div class="flex flex-row md:flex-col justify-between align-items-start gap-2">
+                                <div>
+                                    <span class="font-medium text-secondary text-sm">{{'Módulo'}}</span>
+                                    <div class="text-lg font-medium text-900 mt-2">{{ item.mdatos.nmodulo }}</div>
+                                </div>
+                            </div>
+                            <div class="flex flex-row md:flex-col justify-between align-items-start gap-2">
+                                <div>
+                                    <span class="font-medium text-secondary text-sm">{{'Categoria' }}</span>
+                                    <div class="text-lg font-medium text-900 mt-2">{{ item.mdatos.ncategoria }}</div>
+                                </div>
+                            </div>
+                            <div class="flex flex-row md:flex-col justify-between align-items-start gap-2">
+                                <div>
+                                    <span class="font-medium text-secondary text-sm">{{'Producto'}}</span>
+                                    <div class="text-lg font-medium text-900 mt-2">{{ item.mdatos.nombre }}</div>
+                                </div>
+                            </div>
+                            <div class="flex flex-row md:flex-col justify-between align-items-start gap-2">
+                                <span class="font-medium text-secondary text-sm">{{ 'Precio - Iva' }}</span>
+                                <span class="text-xl font-semibold text-900">{{ item.mdatos.valordetfac | number:'1.2-2' }}</span>
+                            </div>
+                            <div class="flex flex-row md:flex-col justify-between align-items-start gap-2">
+                                <span class="font-medium text-secondary text-sm">{{ 'Recibido?' }}</span>
+                                <span class="text-xl font-semibold text-900">
+                                    <p-checkbox size="large" [ngModel]="item.recibidoengastosdiferidos" [binary]="true" (onChange)="actualizarRegistro($event, item)"></p-checkbox>
+                                </span>
+                            </div>
+                            <div class="flex flex-row md:flex-col justify-between align-items-start gap-2">
+                                <span class="font-medium text-secondary text-sm">{{ 'Acciones' }}</span>
+                                <span class="text-xl font-semibold text-900">
+                                    <button type="button" class="w-full" pButton (click)="agregarGastoDiferido(item)" icon="pi pi-plus" pTooltip="Agregar Gastos Diferidos" [disabled]="grabo">
+                                    </button>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </ng-template>
+    </p-dataView>
+
+    <app-operacion-gastos-diferidos [factura]="comprobante"></app-operacion-gastos-diferidos>
+
+</div>

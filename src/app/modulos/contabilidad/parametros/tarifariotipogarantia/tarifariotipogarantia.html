@@ -1,0 +1,134 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-6 md:col-span-1">
+				<label for="fctipogar" class="f-outputlabel required">Tipo de garantía</label>
+			</div>
+
+			<div class="col-span-6 md:col-span-1">
+				<input class="!w-full" name="fpk" type="text" pInputText [(ngModel)]="mfiltros.pk_ctipogarantia" required disabled />
+			</div>
+			<div class="col-span-12 md:col-span-4">
+				<p-select class="w-full" appendTo="body" id="fctipogar" name="fctipogar" [options]="ltipogarantia" [(ngModel)]="mfiltros.pk_ctipogarantia" (onChange)="consultar()" [filter]="true"
+					filterBy="label"></p-select>
+			</div>
+		</div>
+	</form>
+
+
+	<div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 my-2">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="350px" [tableStyle]="{'min-width': '80rem'}" dataKey="idreg">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Parámetros</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th style="width:20%" class="!text-left">Código</th>
+						<th class="!text-left">Tipo de garantía</th>
+						<th class="!text-left">Plazo desde</th>
+						<th class="!text-left">Plazo hasta</th>
+						<th class="!text-left">Porcentaje</th>
+						<th style="width:10%" class="!text-center">Acciones</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td class="!text-left">{{reg.pk.csecuencia}}</td>
+						<td class="!text-left">{{reg.mdatos.ntipogarantia}}</td>
+						<td class="!text-left">{{reg.plazodesde}}</td>
+						<td class="!text-left">{{reg.plazohasta}}</td>
+						<td class="!text-left">{{reg.porcentaje}}</td>
+						<td>
+							<div class="f-table-actions text-center">
+								<acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary">
+					<div class="f-acciones-footer" *ngIf="ins">
+						<button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+					</div>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>
+
+
+
+<p-dialog appendTo="body" header="Parámetros" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center">
+	<form #formDialogoProv="ngForm" autocomplete="off">
+		<div class="f-dialogo" style="max-width: 700px">
+			<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+				<div class="grid grid-cols-12 col-span-12 gap-1 my-2">
+					<div class="col-span-12 md:col-span-3">
+						<label for="pkcodigo" class="f-outputlabel required">Código</label>
+					</div>
+					<div class="col-span-12 md:col-span-3">
+						<input class="!w-full" type="text" pInputText id="pkcodigo" name="pkcodigo" [(ngModel)]="registro.pk.csecuencia" autofoco [disabled]="true" mayusculas maxlength="30" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 my-2">
+					<div class="col-span-12 md:col-span-3">
+						<label for="tipogarantia" class="f-outputlabel required">Tipo de garantía</label>
+					</div>
+					<div class="col-span-2 md:col-span-2">
+						<input class="!w-full" name="fpk" type="text" pInputText [(ngModel)]="registro.pk.ctipogarantia" required disabled />
+					</div>
+					<div class="col-span-10 md:col-span-7">
+						<p-select class="w-full" appendTo="body" id="tipogarantia" name="tipogarantia" [options]="ltipogarantia" [(ngModel)]="registro.pk.ctipogarantia" [filter]="true"
+							filterBy="label"></p-select>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 my-2">
+					<div class="col-span-12 md:col-span-3">
+						<label for="plazodesde" class="f-outputlabel">Plazo desde</label>
+					</div>
+					<div class="col-span-12 md:col-span-3">
+						<input class="!w-full" type="text" pInputText id="plazodesde" name="plazodesde" [(ngModel)]="registro.plazodesde" entero [disabled]=" !editable" />
+					</div>
+				</div>
+
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 my-2">
+					<div class="col-span-12 md:col-span-3">
+						<label for="plazohasta" class="f-outputlabel">Plazo hsta</label>
+					</div>
+					<div class="col-span-12 md:col-span-3">
+						<input class="!w-full" type="text" pInputText id="plazohasta" name="plazohasta" [(ngModel)]="registro.plazohasta" entero [disabled]=" !editable" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 my-2">
+					<div class="col-span-12 md:col-span-3">
+						<label for="porcentaje" class="f-outputlabel">Porcentaje</label>
+					</div>
+					<div class="col-span-12 md:col-span-3">
+						<input class="!w-full" type="text" pInputText id="porcentaje" name="porcentaje" [(ngModel)]="registro.porcentaje" numero [disabled]=" !editable" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 items-center">
+					<div class="col-span-12 md:col-span-4">
+						<label for="activodet" class="f-outputlabel">Activo</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<p-checkbox size="large" name="activodet" [(ngModel)]="registro.activo" [binary]="true" [disabled]="!editable"></p-checkbox>
+					</div>
+				</div>
+			</div>
+			<footer>
+				<acciones-dialogo [formAcciones]="formDialogoProv" [componente]="componentehijo"></acciones-dialogo>
+			</footer>
+		</div>
+	</form>
+</p-dialog>

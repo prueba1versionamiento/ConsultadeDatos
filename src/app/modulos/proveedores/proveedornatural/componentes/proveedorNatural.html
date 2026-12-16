@@ -1,0 +1,53 @@
+<div class="f-acciones-cabecera grid grid-cols-1">
+    <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+</div>
+
+<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-2">
+            <label for="fpkcpersona" class="f-outputlabel required">Proveedor natural</label>
+        </div>
+        <div class="col-span-2 md:col-span-1">
+            <input class="!w-full" name="fpkcpersona" type="text" pInputText [(ngModel)]="mcampos.cpersona" required [readOnly]="true" />
+        </div>
+        <div class="col-span-9 md:col-span-4">
+            <input class="!w-full" type="text" pInputText name="fnpersona" [(ngModel)]="mcampos.npersona" [readOnly]="true" />
+        </div>
+        <div class="col-span-1 md:col-span-3">
+            <button pButton type="button" name="lovpersonas" (click)="mostrarLovProveedores()" icon="pi pi-directions" class="p-button-rounded"
+                [disabled]="!estaVacio(personaDetalleComponent.registro.pk.cpersona)" autofoco>
+            </button>
+        </div>
+    </div>
+    <app-lov-proveedores (eventoLov)="fijarLovProveedores($event)"></app-lov-proveedores>
+</form>
+
+<p-tabView>
+    <p-tabPanel header="Información general" [selected]="true">
+        <app-persona-natural></app-persona-natural>
+        <app-persona-detalle></app-persona-detalle>
+        <app-adquisicion-proveedor [detalle]="personaDetalleComponent" [natural]="personaNaturalComponent"></app-adquisicion-proveedor>
+        <app-informacion-general-proveedor [natural]="personaNaturalComponent" [detalle]="personaDetalleComponent" [adquisicion]="adquisicionProveedorComponent"></app-informacion-general-proveedor>
+    </p-tabPanel>
+
+    <p-tabPanel header="Dirección" [disabled]="!personaDetalleComponent.formvalidado">
+        <app-persona-direccion [personadetalle]="personaDetalleComponent"></app-persona-direccion>
+    </p-tabPanel>
+
+    <p-tabPanel header="Información Financiera" [disabled]="!personaDetalleComponent.formvalidado">
+        <app-informacion-financiera-prov [proveedor]="personaDetalleComponent"></app-informacion-financiera-prov>
+    </p-tabPanel>
+
+    <p-tabPanel header="Referencia comercial" [disabled]="!personaDetalleComponent.formvalidado">
+        <app-persona-ref-comercial></app-persona-ref-comercial>
+    </p-tabPanel>
+
+    <p-tabPanel header="Cuentas bancarias del proveedor" [disabled]="!personaDetalleComponent.formvalidado">
+        <app-pago-proveedor [proveedor]="componentehijo"></app-pago-proveedor>
+    </p-tabPanel>
+
+    <p-tabPanel header="Productos por Proveedor" [disabled]="!personaDetalleComponent.formvalidado">
+        <app-productos-proveedor [proveedor]="personaDetalleComponent"></app-productos-proveedor>
+    </p-tabPanel>
+
+</p-tabView>

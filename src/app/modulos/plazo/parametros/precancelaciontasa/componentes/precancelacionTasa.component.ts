@@ -1,0 +1,98 @@
+import { Component, OnInit, AfterViewInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
+import { NgForm } from '@angular/forms';
+import { AppService } from '@cima/libreria/servicios/cima-lib-app.service';
+import { Consulta } from '@cima/libreria/servicios/cima-lib-dto.component';
+import { BaseComponent } from '@cima/libreria/util/componentes/base.component';
+
+@Component({
+  selector: 'app-precan-tasa',
+  templateUrl: 'precancelacionTasa.html',
+  standalone: false
+})
+export class PrecancelacionTasaComponent extends BaseComponent implements OnInit, AfterViewInit {
+
+  @ViewChild('formFiltros', { static: true }) formFiltros: NgForm;
+
+  constructor(router: Router, appService: AppService) {
+    super(router, appService, 'TplaPrecancelacionTasa', 'TASAPRECANCELACION', false, false);
+    this.componentehijo = this;
+  }
+
+  ngOnInit() {
+    super.init(this.formFiltros);
+    this.consultar();  // para ejecutar consultas automaticas.
+  }
+
+  ngAfterViewInit() {
+  }
+
+  crearNuevo() {
+    super.crearNuevo();
+  }
+
+  actualizar() {
+    super.actualizar();
+  }
+
+  eliminar() {
+    super.eliminar();
+  }
+
+  cancelar() {
+    super.cancelar();
+  }
+
+  public selectRegistro(registro: any) {
+    super.selectRegistro(registro);
+  }
+  public ejecutarCons(event) {
+    this.consultar();
+  }
+
+  // Inicia CONSULTA *********************
+  consultar() {
+    this.crearDtoConsulta();
+    super.consultar();
+  }
+
+  public crearDtoConsulta(): Consulta {
+    this.fijarFiltrosConsulta();
+    const consulta = super.crearConsulta(this.entityBean, 'Y', 't.plazodesde', this.mfiltros, this.mfiltrosesp);
+    consulta.cantidad = 20;
+    this.addConsulta(consulta);
+    return consulta;
+  }
+
+  private fijarFiltrosConsulta() {
+  }
+
+  validaFiltrosConsulta(): boolean {
+    return super.validaFiltrosConsulta();
+  }
+
+  /**Se llama automaticamente luego de ejecutar una consulta. */
+  public postQuery(resp: any) {
+    super.postQueryEntityBean(resp);
+  }
+  // Fin CONSULTA *********************
+
+  // Inicia MANTENIMIENTO *********************
+  grabar(): void {
+    this.lmantenimiento = []; // Encerar Mantenimiento
+    this.crearDtoMantenimiento();
+    // para adicionar otros entity bean super.addMantenimientoPorAlias("alias",mantenimiento);  pude ser de otros componentes
+    super.grabar();
+  }
+
+  public crearDtoMantenimiento() {
+    const mantenimiento = super.getMantenimiento(1);
+    super.addMantenimientoPorAlias(this.alias, mantenimiento);
+  }
+
+  public postCommit(resp: any) {
+    super.postCommitEntityBean(resp);
+  }
+
+
+}

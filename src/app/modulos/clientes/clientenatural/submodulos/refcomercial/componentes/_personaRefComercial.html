@@ -1,0 +1,154 @@
+<div class="f-contenedor-transaccion">
+
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="350px" dataKey="idreg">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Referencias Comerciales</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="60" class="!text-right">C&oacute;digo</th>
+						<th class="!text-left">Nombre</th>
+						<th class="!text-left">Celular</th>
+						<th width="100" class="!text-left">Acciones</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td width="60" class="!text-right">{{reg.pk.secuencia}}</td>
+						<td class="!text-left">{{reg.nombre}}</td>
+						<td class="!text-left">{{reg.celular}}</td>
+						<td width="100">
+							<div class="f-table-actions">
+								<acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary">
+					<div class="f-acciones-footer" *ngIf="ins">
+						<button type="button" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+					</div>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>
+
+<p-dialog header="Referencia comercial" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center">
+	<form #formDialogoRefPersonal="ngForm" autocomplete="off">
+		<div class="f-dialogo" style="max-width: 700px">
+			<div class="f-datacontent">
+				<div class="grid grid-cols-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="pksecrefcomer" class="f-outputlabel required">Código</label>
+					</div>
+					<div class="col-span-12 md:col-span-1">
+						<input class="!w-full" type="text" pInputText id="pksecrefcomer" name="pksecrefcomer" [(ngModel)]="registro.pk.secuencia" [disabled]="true" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="nombrerefcom" class="f-outputlabel required">Apellidos y Nombres</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<input class="!w-full" type="text" pInputText id="nombrerefcom" name="nombrerefcom" [(ngModel)]="registro.nombre" maxlength="80" mayusculas required [disabled]="!editable" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="nombreempresa" class="f-outputlabel required">Nombre de la empresa</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<input class="!w-full" type="text" pInputText id="nombreempresa" name="nombreempresa" [(ngModel)]="registro.nombreempresa" maxlength="80" mayusculas required
+							[disabled]="!editable" />
+					</div>
+				</div>
+
+				<!-- <div class="grid grid-cols-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="monto" class="f-outputlabel required">Monto</label>
+					</div>
+					<div class="col-span-12 md:col-span-4">
+						<p-inputgroup>
+    <p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+    <input class="!w-full" type="text" pInputText id="monto" name="monto" [(ngModel)]="registro.monto" maxlength="10" required numero [disabled]="!editable" />
+</p-inputgroup>
+					</div>
+				</div> -->
+
+				<div class="grid grid-cols-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="celrefcom" class="f-outputlabel">Celular</label>
+					</div>
+					<div class="col-span-12 md:col-span-4">
+						<p-inputMask id="celrefcom" name="celrefcom" [(ngModel)]="registro.celular" mask="(999)-999999999" [disabled]="!editable"></p-inputMask>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="telefonofijorefcom" class="f-outputlabel">Telefono fijo</label>
+					</div>
+					<div class="col-span-12 md:col-span-4">
+						<p-inputMask id="telefonofijorefcom" name="telefonofijorefcom" [(ngModel)]="registro.telefonofijo" mask="(99)-9999-999" [disabled]="!editable"></p-inputMask>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="extrefcom" class="f-outputlabel">Extensión</label>
+					</div>
+					<div class="col-span-12 md:col-span-4">
+						<input class="!w-full" type="text" pInputText id="extrefcom" name="extrefcom" [(ngModel)]="registro.extension" maxlength="6" entero [disabled]="!editable" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="dirrefcom" class="f-outputlabel required">Ciudad</label>
+					</div>
+					<div class="col-span-12 md:col-span-9">
+						<textarea type="text" pInputText id="dirrefcom" name="dirrefcom" [(ngModel)]="registro.direccion" required mayusculas maxlength="200" rows="2"
+							[disabled]="!editable"></textarea>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="estaconfirmado" class="f-outputlabel">Está confirmado?</label>
+					</div>
+					<div class="col-span-12 md:col-span-3">
+						<p-checkbox size="large" name="estaconfirmado" [(ngModel)]="registro.estaconfirmado" [binary]="true" [disabled]="!editable"></p-checkbox>
+					</div>
+				</div>
+
+				<!-- <div class="grid grid-cols-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="descrefcom" class="f-outputlabel">Descripción</label>
+					</div>
+					<div class="col-span-12 md:col-span-9">
+						<textarea variant="filled" class="!w-full" pTextarea pInputText id="descrefcom" name="descrefcom" [(ngModel)]="registro.descripcion" mayusculas maxlength="200" rows="6" [disabled]="!editable"></textarea>
+					</div>
+				</div> -->
+
+				<!-- <div class="grid grid-cols-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="esproveedor" class="f-outputlabel">Es proveedor?</label>
+					</div>
+					<div class="col-span-12 md:col-span-3">
+						<p-checkbox size="large" name="esproveedor" [(ngModel)]="registro.esproveedor" [binary]="true" [disabled]="!editable"></p-checkbox>
+					</div>
+				</div> -->
+
+			</div>
+			<footer>
+				<acciones-dialogo [formAcciones]="formDialogoRefPersonal" [componente]="componentehijo"></acciones-dialogo>
+			</footer>
+		</div>
+	</form>
+</p-dialog>

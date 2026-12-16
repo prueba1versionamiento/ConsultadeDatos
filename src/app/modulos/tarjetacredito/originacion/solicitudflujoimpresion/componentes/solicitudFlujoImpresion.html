@@ -1,0 +1,99 @@
+<div class="f-acciones-cabecera grid grid-cols-1">
+    <acciones-cabecera [componente]="componentehijo" [mostrarRecargar]="false"></acciones-cabecera>
+</div>
+
+<app-bpm-datos class="f-bpm-data" (eventoFin)="grabarEjecutarBpm($event)"></app-bpm-datos>
+
+<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1" autocomplete="off">
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-1">
+            <label for="persona" class="f-outputlabel required">Persona</label>
+        </div>
+        <div class="col-span-2 md:col-span-1">
+            <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" name="fpkcpersona" type="text" pInputText [(ngModel)]="mcampos.identificacion" disabled />
+                <label>Identificación</label></p-floatlabel>
+        </div>
+        <div class="col-span-7 md:col-span-4">
+            <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="fnpersona" [(ngModel)]="mcampos.npersona" disabled />
+                <label>Nombre de Persona</label></p-floatlabel>
+        </div>
+        <div class="col-span-12 md:col-span-1">
+            <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="csolicitud" [(ngModel)]="mcampos.csolicitud" disabled />
+                <label>Solicitud</label></p-floatlabel>
+        </div>
+    </div>
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-4">
+            <div class="col-span-12 md:col-span-4">
+                <label for="csuc" class="f-outputlabel required">Sucursal</label>
+            </div>
+            <div class="col-span-12 md:col-span-8">
+                <p-select class="w-full" appendTo="body" id="sucursal" name="sucursal" [options]="lsucursales" [(ngModel)]="solicitudComponent.registro.csucursal" [filter]="true" filterBy="label"
+                    (onChange)="fijarListaAgencias($event.value)" [disabled]="!editable">
+                </p-select>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-4">
+            <div class="col-span-12 md:col-span-4">
+                <label for="csuc" class="f-outputlabel required">Agencia</label>
+            </div>
+            <div class="col-span-12 md:col-span-8">
+                <p-select class="w-full" appendTo="body" id="agencia" name="agencia" [options]="lagencias" [(ngModel)]="solicitudComponent.registro.cagencia" [filter]="true" filterBy="label"
+                    [disabled]="!editable">
+                </p-select>
+            </div>
+        </div>
+    </div>
+</form>
+
+<p-tabView>
+    <p-tabPanel header="Datos generales" [selected]="true">
+        <app-solicitud-tcr></app-solicitud-tcr>
+        <app-datos-generales [solicitud]="solicitudComponent"></app-datos-generales>
+        <app-tarjeta-adicional></app-tarjeta-adicional>
+
+    </p-tabPanel>
+    <p-tabPanel header="Documentos" [selected]="true">
+        <div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div class="col-span-12">
+                <div class="title_separator">
+                    <i class="material-icons">adjust</i>
+                    <span>Impresión de documentos</span>
+                </div>
+                <hr />
+            </div>
+
+            <div class="col-span-6">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="activo" class="f-outputlabel">Pagaré</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <app-jasper #pagare [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReportePagare">
+                    </app-jasper>
+                </div>
+            </div>
+
+            <div class="col-span-6">
+                <div class="col-span-12 md:col-span-3">
+                    <label class="f-outputlabel">Autoriz. Débito</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <app-jasper #authdeb [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporteAuthDebito">
+                    </app-jasper>
+                </div>
+            </div>
+
+            <div class="col-span-6">
+                <div class="col-span-12 md:col-span-3">
+                    <label class="f-outputlabel">Autoriz. Donación</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <app-jasper #authdon [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporteAuthDonacion">
+                    </app-jasper>
+                </div>
+            </div>
+
+        </div>
+    </p-tabPanel>
+</p-tabView>

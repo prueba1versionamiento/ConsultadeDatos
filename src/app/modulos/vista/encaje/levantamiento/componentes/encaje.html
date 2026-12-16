@@ -1,0 +1,68 @@
+<div class="f-contenedor-transaccion grid grid-cols-12">
+  <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-10 md:col-start-2">
+
+    <div class="f-acciones-cabecera col-span-12">
+      <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+    </div>
+
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 col-span-12 gap-1 border border-1">
+      <div class="col-span-12 gap-1 my-4">
+        <app-lov-oper-vista (eventoOperVista)="fijarLovOperacionVistaSelec($event)" [componentePadre]="componentehijo"></app-lov-oper-vista>
+      </div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-2">
+          <label for="bloqueo" class="f-outputlabel required">Monto encaje</label>
+        </div>
+        <div class="col-span-2 md:col-span-2">
+          <input class="!w-full" type="text" pInputText id="montopendiente" name="montopendiente" [(ngModel)]="mcampos.montopendiente" [readOnly]="true" />
+        </div>
+        <div class="col-span-2 md:col-span-7">
+          <input class="!w-full" type="text" pInputText id="comentario" name="comentario" [(ngModel)]="mcampos.comentario" [readOnly]="true" />
+        </div>
+        <div class="col-span-1">
+          <button pButton type="button" id="lovencaje" name="lovencaje" (click)="mostrarLovEncaje()" icon="pi pi-directions" class="p-button-rounded">
+          </button>
+        </div>
+        <app-lov-encaje (eventoEncaje)="fijarLovEncajeSelec($event)"></app-lov-encaje>
+      </div>
+    </form>
+
+    <div class="f-datacontent grid grid-cols-12 col-span-12">
+      <form #formulario="ngForm" autocomplete="off" class="grid grid-cols-12 col-span-12">
+        <div class="f-datacontent grid grid-cols-12 gap-1 mb-2 col-span-12 md:col-span-10 md:col-start-2">
+          <div class="col-span-12">
+            <p-table [value]="lregistros" [scrollable]="true">
+              <ng-template pTemplate="caption">
+                <div class="text-lg font-bold">Rubros</div>
+              </ng-template>
+              <ng-template pTemplate="header">
+                <tr>
+                  <th>Rubro</th>
+                  <th class="!text-right">Monto</th>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="body" let-reg>
+                <tr>
+                  <td>{{reg.nombre}}</td>
+                  <td>
+                    <p-inputgroup>
+                      <p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+                      <input class="!w-full" [name]="reg.nombre" pInputText [(ngModel)]="reg.monto" numero maxlength="10" style="text-align:right" (ngModelChange)="sumaTotal()" />
+                    </p-inputgroup>
+                  </td>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="footer">
+                <tr>
+                  <td class="!text-right">TOTAL: </td>
+                  <td class="!text-right">{{total | number:'1.2-2' }}</td>
+                </tr>
+              </ng-template>
+            </p-table>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

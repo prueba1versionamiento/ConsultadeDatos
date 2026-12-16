@@ -1,0 +1,82 @@
+<div class="f-contenedor-transaccion grid grid-cols-12">
+    <div class="grid grid-cols-12 col-span-10 col-start-2">
+        <div class="f-acciones-cabecera col-span-12">
+            <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+        </div>
+
+        <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 col-span-12 gap-1 border border-1 justify-center">
+            <div class="col-span-12 gap-1 my-4">
+                <app-lov-oper-vista (eventoOperVista)="fijarLovOperacionVistaSelec($event)" [componentePadre]="componentehijo"></app-lov-oper-vista>
+            </div>
+
+            <div class="col-span-3">
+                <div class="col-span-12">
+                    <div class="title_separator f-margin-0">
+                        <i class="material-icons pi pi-user-outline"></i>
+                        <span>Dueño de la cuenta</span>
+                    </div>
+                    <hr />
+                </div>
+                <div class="col-span-12 flex justify-center" *ngIf="marchivosngstr['cfotoduenio'] != undefined">
+                    <img id="cfotoduenio" name="cfotoduenio" [src]="marchivosngstr['cfotoduenio']" height="150" width="150" class="w-auto" />
+                </div>
+            </div>
+
+            <div class="col-span-1"></div>
+
+            <div class="col-span-8 lg:col-span-7">
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12">
+                        <div class="title_separator f-margin-0">
+                            <i class="material-icons">print</i>
+                            <span>Datos de impresión</span>
+                        </div>
+                        <hr />
+                    </div>
+
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-7 md:col-span-5">
+                            <label for="numlinea" class="f-outputlabel required">#Libreta actual</label>
+                        </div>
+                        <div class="col-span-5 md:col-span-7">
+                            <input class="!w-full" id="numespecie" name="numespecie" pInputText [(ngModel)]="numespecie" required entero-l readonly />
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-7 md:col-span-5">
+                            <label for="lado" class="f-outputlabel">Lado</label>
+                        </div>
+                        <div class="col-span-5 md:col-span-7">
+                            <input class="!w-full" id="lado" name="lado" pInputText [(ngModel)]="lado" required readonly />
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-7 md:col-span-5">
+                            <label for="numlinea" class="f-outputlabel required">Prox línea</label>
+                        </div>
+                        <div class="col-span-5 md:col-span-2">
+                            <input class="!w-full" id="numlinea" name="numlinea" pInputText [(ngModel)]="lineaimp" required entero maxlength="2" readonly />
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="tran==18">
+                        <div class="col-span-7 md:col-span-5">
+                            <label for="ultnmovimientos" class="f-outputlabel required">Ult. #N Movimientos</label>
+                        </div>
+                        <div class="col-span-5 md:col-span-2">
+                            <input class="!w-full" id="ultnmovimientos" name="ultnmovimientos" pInputText [(ngModel)]="rqMantenimiento.ultnmovimientos" required entero maxlength="2"
+                                autocomplete="off" />
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </form>
+
+        <div class="col-span-12"></div>
+
+        <app-imprimir class="col-span-12"></app-imprimir>
+    </div>
+</div>

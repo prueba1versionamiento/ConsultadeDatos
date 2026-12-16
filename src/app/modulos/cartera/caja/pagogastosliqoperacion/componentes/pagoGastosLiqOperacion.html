@@ -1,0 +1,73 @@
+<div class="f-contenedor-transaccion">
+  <div class="f-acciones-cabecera grid grid-cols-1">
+    <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+  </div>
+
+  <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 col-span-12 gap-1 mb-1 border border-1 justify-center">
+    <div class="col-span-12 md:col-span-9">
+      <app-lov-oper-cartera (eventoOperCartera)="fijarLovOperacionSelec($event)" [componentePadre]="componentehijo"></app-lov-oper-cartera>
+    </div>
+
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-9" *ngIf="tran === 52">
+      <div class="col-span-12 md:col-span-3">
+        <label for="ccontable" class="f-outputlabel">Cuenta contable</label>
+      </div>
+      <div class="col-span-2 md:col-span-2">
+        <input class="!w-full" name="ccontable" type="text" pInputText [(ngModel)]="rqMantenimiento.ccuenta" [required]="true" [readOnly]="true" />
+      </div>
+      <div class="col-span-6 md:col-span-6">
+        <input class="!w-full" name="nccontable" type="text" pInputText [(ngModel)]="mcampos.ncuenta" [readOnly]="true" />
+      </div>
+
+      <div class="col-span-1 text-right">
+        <button pButton type="button" name="lovcuenta" (click)="mostrarLovCtaContable()" icon="pi pi-directions" class="p-button-rounded"></button>
+        <app-lov-cuentas-contables #ctaActivo (eventoCuentaContable)="fijarLovCtaContable($event)"></app-lov-cuentas-contables>
+      </div>
+    </div>
+    <div class="col-span-12  md:col-span-9" *ngIf="tran === 53">
+      <app-lov-oper-vista (eventoOperVista)="fijarLovOperacionVistaSelec($event)" [componentePadre]="componentehijo"></app-lov-oper-vista>
+    </div>
+  </form>
+
+  <div class="f-datacontent grid grid-cols-12 gap-1">
+    <div class="col-span-12 md:col-start-3 md:col-span-6">
+      <p-table [value]="lregistros" [scrollable]="true">
+        <ng-template pTemplate="caption">
+          <div class="text-lg font-bold">Rubros</div>
+        </ng-template>
+        <ng-template pTemplate="header">
+          <tr>
+            <th>Rubro</th>
+            <th width="70" class="!text-center">Pagar?</th>
+            <th class="!text-right">Monto</th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-reg>
+          <tr>
+            <td>{{reg.mdatos.nrubro}}</td>
+            <td width="70">
+              <div class="flex justify-center">
+                <p-checkbox size="large" [(ngModel)]="reg.mdatos.seleccionado" [binary]="true" (onChange)="actualizarMonto()"></p-checkbox>
+              </div>
+            </td>
+            <td>
+              <p-inputgroup>
+                <p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+                <input class="!w-full" type="text" pInputText [(ngModel)]="reg.monto" numero maxlength="16" style="text-align:right" />
+              </p-inputgroup>
+            </td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="footer">
+          <tr>
+            <td></td>
+            <td class="!text-right">TOTAL: </td>
+            <td class="!text-right">{{mcampos.monto | number:'1.2-2' }}</td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="summary">
+        </ng-template>
+      </p-table>
+    </div>
+  </div>
+</div>

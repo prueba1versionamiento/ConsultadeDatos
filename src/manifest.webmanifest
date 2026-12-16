@@ -1,0 +1,20 @@
+{
+  "name": "zima",
+  "short_name": "zima",
+  "theme_color": "#1976d2",
+  "background_color": "#fafafa",
+  "lang": "es",
+  "display": "fullscreen",
+  "scope": "/",
+  "start_url": "/",
+  "related_applications": [],
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "assets/zima/images/favicon.png",
+      "sizes": "403x365",
+      "type": "image/png",
+      "purpose": "maskable any"
+    }
+  ]
+}

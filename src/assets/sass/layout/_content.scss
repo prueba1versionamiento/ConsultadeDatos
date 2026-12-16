@@ -1,0 +1,8 @@
+.layout-content-wrapper {
+    padding-top: 4rem;
+
+    .layout-content {
+        min-height: calc(100vh - 8rem);
+        padding: 1rem 1rem 0.5rem 1rem;
+    }
+}

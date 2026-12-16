@@ -1,0 +1,276 @@
+<div class="f-contenedor-transaccion">
+  <div class="f-acciones-cabecera grid grid-cols-1">
+    <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+  </div>
+
+  <div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1">
+    <div class="col-span-12" style="max-height: 300px;">
+      <p-table [value]="lregistros" [scrollable]="true" sortField="num" scrollHeight="475px">
+        <ng-template pTemplate="caption">
+          <div class="text-lg font-bold">Agencias</div>
+          <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+        </ng-template>
+        <ng-template pTemplate="header">
+          <tr>
+            <th width="100" class="!text-left">C&oacute;digo</th>
+            <th width="150" class="!text-left">Sucursal</th>
+            <th width="150" class="!text-left">Nombre</th>
+            <th width="200" class="!text-left">Provincia</th>
+            <th width="150" class="!text-left">Canton</th>
+            <th class="!text-left">Dirección</th>
+            <th width="100" class="!text-left">Código SEPS</th>
+            <th width="100" class="!text-right">Acciones</th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-reg>
+          <tr>
+            <td width="100" class="text-left text-sm-left ">
+              {{reg.pk.cagencia}}
+            </td>
+            <td width="150" class="text-left text-sm-left ">
+              {{reg.mdatos.nsucursal}}
+            </td>
+            <td width="150" class="text-left text-sm-left ">
+              {{reg.nombre}}
+            </td>
+            <td width="200" class="text-left text-sm-left ">
+              {{reg.mdatos.nprovincia}}
+            </td>
+            <td width="150" class="text-left text-sm-left ">
+              {{reg.mdatos.ncanton}}
+            </td>
+            <td class="text-left text-sm-left ">
+              {{reg.direccion}}
+            </td>
+            <td width="100" class="text-left text-sm-left ">
+              {{reg.clegal}}
+            </td>
+
+            <td width="100">
+              <div class="f-table-actions text-left text-sm-right">
+                <acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+              </div>
+            </td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="summary">
+          <div class="f-acciones-footer" *ngIf="ins">
+            <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+          </div>
+        </ng-template>
+      </p-table>
+    </div>
+  </div>
+</div>
+
+
+
+<p-dialog appendTo="body" header="Agencia" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center">
+  <form #formDialogoProv="ngForm" autocomplete="off">
+    <div class="f-dialogo" style="max-width: 700px">
+      <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+          <div class="col-span-12 md:col-span-4">
+            <label for="pkcagencia" class="f-outputlabel required">Código</label>
+          </div>
+          <div class="col-span-12 md:col-span-2">
+            <input class="!w-full" type="text" pInputText id="pkcagencia" name="pkcagencia" [(ngModel)]="registro.pk.cagencia" autofoco required entero maxlength="4"
+              [disabled]="!editable || !registro.esnuevo" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+          <div class="col-span-12 md:col-span-4">
+            <label for="sucursal" class="f-outputlabel required">Sucursal</label>
+          </div>
+          <div class="col-span-12 md:col-span-8">
+            <p-select class="w-full" appendTo="body" id="sucursal" name="sucursal" [options]="lsucursales" [(ngModel)]="registro.pk.csucursal"
+              (onChange)="registrarEtiqueta(registro, lsucursales, 'pk.csucursal', 'nsucursal')" required [filter]="true" filterBy="label" [disabled]="!registro.esnuevo"></p-select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+          <div class="col-span-12 md:col-span-4">
+            <label for="nombre" class="f-outputlabel required">Nombre</label>
+          </div>
+          <div class="col-span-12 md:col-span-8">
+            <input class="!w-full" type="text" pInputText id="nombre" name="nombre" [(ngModel)]="registro.nombre" required mayusculas maxlength="60" [disabled]="!editable" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+          <div class="col-span-12 md:col-span-4">
+            <label for="cpais" class="f-outputlabel required">Pais</label>
+          </div>
+          <div class="col-span-2 md:col-span-1">
+            <input class="!w-full" id="cpais" name="cpais" type="text" pInputText [(ngModel)]="registro.cpais" required [readOnly]="true" />
+          </div>
+          <div class="col-span-9 md:col-span-6">
+            <input class="!w-full" type="text" pInputText name="cpaisform" [(ngModel)]="registro.mdatos.npais" [readOnly]="true" />
+          </div>
+          <div class="col-span-1 md:col-span-1">
+            <button pButton type="button" name="lovpaises" (click)="mostrarLovPaises()" icon="pi pi-directions" class="p-button-rounded">
+            </button>
+          </div>
+          <app-lov-paises (eventoCliente)="fijarLovPaisesSelec($event)"></app-lov-paises>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+          <div class="col-span-12 md:col-span-4">
+            <label for="cpprovincia" class="f-outputlabel required">Provincia</label>
+          </div>
+          <div class="col-span-2 md:col-span-1">
+            <input class="!w-full" id="cpprovincia" name="cpprovincia" type="text" pInputText [(ngModel)]="registro.cpprovincia" required [readOnly]="true" />
+          </div>
+          <div class="col-span-9 md:col-span-6">
+            <input class="!w-full" type="text" pInputText name="cprovinciaform" [(ngModel)]="registro.mdatos.nprovincia" [readOnly]="true" />
+          </div>
+          <div class="col-span-1 md:col-span-1">
+            <button pButton type="button" name="lovprovincias" (click)="mostrarLovProvincias()" icon="pi pi-directions" class="p-button-rounded">
+            </button>
+          </div>
+          <app-lov-provincias (eventoCliente)="fijarLovProvinciasSelec($event)"></app-lov-provincias>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+          <div class="col-span-12 md:col-span-4">
+            <label for="ccanton" class="f-outputlabel required">Canton</label>
+          </div>
+          <div class="col-span-2 md:col-span-1">
+            <input class="!w-full" id="ccanton" name="ccanton" type="text" pInputText [(ngModel)]="registro.ccanton" required [readOnly]="true" />
+          </div>
+          <div class="col-span-9 md:col-span-6">
+            <input class="!w-full" type="text" pInputText name="ccantonesform" [(ngModel)]="registro.mdatos.ncanton" [readOnly]="true" />
+          </div>
+          <div class="col-span-1 md:col-span-1">
+            <button pButton type="button" name="lovcantones" (click)="mostrarLovCantones()" icon="pi pi-directions" class="p-button-rounded">
+            </button>
+          </div>
+          <app-lov-cantones (eventoCliente)="fijarLovCantonesSelec($event)"></app-lov-cantones>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+          <div class="col-span-12 md:col-span-4">
+            <label for="cparroquia" class="f-outputlabel required">Parroquia</label>
+          </div>
+          <div class="col-span-2 md:col-span-1">
+            <input class="!w-full" name="cparroquia" type="text" pInputText [(ngModel)]="registro.cparroquia" required [readOnly]="true" />
+          </div>
+          <div class="col-span-9 md:col-span-6">
+            <input class="!w-full" type="text" pInputText name="nparroquia" [(ngModel)]="registro.mdatos.nparroquia" [readOnly]="true" />
+          </div>
+          <div class="col-span-1 md:col-span-1">
+            <button pButton type="button" name="lovparroquia" (click)="mostrarLovParroquias()" icon="pi pi-directions" class="p-button-rounded">
+            </button>
+          </div>
+          <app-lov-parroquias (eventoCliente)="fijarLovParroquiasSelec($event)"></app-lov-parroquias>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+          <div class="col-span-12 md:col-span-4">
+            <label for="direccion" class="f-outputlabel required">Dirección</label>
+          </div>
+          <div class="col-span-12 md:col-span-8">
+            <textarea pTextarea variant="filled" class="!w-full" id="direccion" name="direccion" [(ngModel)]="registro.direccion" required mayusculas maxlength="300" rows="4"
+              [disabled]="!editable"></textarea>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+          <div class="col-span-12 md:col-span-4">
+            <label for="telefono" class="f-outputlabel required">Teléfono</label>
+          </div>
+          <div class="col-span-12 md:col-span-8">
+            <input class="!w-full" type="text" pInputText id="telefono" name="telefono" [(ngModel)]="registro.telefono" required maxlength="20" [disabled]="!editable" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+          <div class="col-span-12 md:col-span-4">
+            <label for="clegal" class="f-outputlabel required">Código legal</label>
+          </div>
+          <div class="col-span-12 md:col-span-2">
+            <input class="!w-full" type="text" pInputText id="clegal" name="clegal" [(ngModel)]="registro.clegal" required entero maxlength="5" [disabled]="!editable" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+          <div class="col-span-12 md:col-span-4">
+            <label for="cestabfact" class="f-outputlabel required">Código establecimiento factura</label>
+          </div>
+          <div class="col-span-12 md:col-span-2">
+            <input class="!w-full" type="text" pInputText id="cestabfact" name="cestabfact" [(ngModel)]="registro.cestablecimiento" required entero maxlength="4" [disabled]="!editable" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+          <div class="col-span-12 md:col-span-4">
+            <label for="cuaf" class="f-outputlabel required">Código UAFE</label>
+          </div>
+          <div class="col-span-12 md:col-span-2">
+            <input class="!w-full" type="text" pInputText id="cuaf" name="cuaf" [(ngModel)]="registro.cuaf" required entero maxlength="10" [disabled]="!editable" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+          <div class="col-span-12 md:col-span-4">
+            <label for="cpersonajefe" class="f-outputlabel required">Jefe de agencia</label>
+          </div>
+          <div class="col-span-2 md:col-span-1">
+            <input class="!w-full" id="cpersonajefe" name="cpersonajefe" type="text" pInputText [(ngModel)]="registro.cpersonajefe" required [readOnly]="true" />
+          </div>
+          <div class="col-span-9 md:col-span-6">
+            <input class="!w-full" type="text" pInputText name="fnpersona" [(ngModel)]="registro.mdatos.npersona" [readOnly]="true" />
+          </div>
+          <div class="col-span-1 md:col-span-1">
+            <button pButton type="button" name="lovpersonas" (click)="mostrarLovPersonas()" icon="pi pi-directions" class="p-button-rounded">
+            </button>
+          </div>
+          <app-lov-personas (eventoCliente)="fijarLovPersonasSelec($event)"></app-lov-personas>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+          <div class="col-span-12 md:col-span-4">
+            <label for="tasasporagencia" class="f-outputlabel required">Tasas por agencia:</label>
+          </div>
+          <div class="col-span-12 md:col-span-8">
+            <p-checkbox size="large" id="tasasporagencia" name="tasasporagencia" [(ngModel)]="registro.tasasporagencia" [binary]="true" [disabled]="!editable">
+            </p-checkbox>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+          <div class="col-span-12 md:col-span-4">
+            <label for="codigopostal" class="f-outputlabel required">Código Postal</label>
+          </div>
+          <div class="col-span-12 md:col-span-2">
+            <input class="!w-full" type="text" pInputText name="codigopostal" [(ngModel)]="registro.codigopostal" minlength="6" maxlength="6" [disabled]="!editable" required />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+          <div class="col-span-12 md:col-span-4">
+            <label for="zonageograficatarjeta" class="f-outputlabel required">Zona Geográfica Tarjeta</label>
+          </div>
+          <div class="col-span-12 md:col-span-2">
+            <input class="!w-full" type="text" pInputText name="zonageograficatarjeta" [(ngModel)]="registro.zonageograficatarjeta" maxlength="3" mayusculas [disabled]="!editable" required />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+          <div class="col-span-12 md:col-span-4">
+            <label for="cprovinciatarjeta" class="f-outputlabel required">Código Provincia Tarjeta</label>
+          </div>
+          <div class="col-span-12 md:col-span-2">
+            <input class="!w-full" type="text" pInputText name="cprovinciatarjeta" [(ngModel)]="registro.cprovinciatarjeta" maxlength="1" mayusculas [disabled]="!editable" required />
+          </div>
+        </div>
+
+      </div>
+      <footer>
+        <acciones-dialogo [formAcciones]="formDialogoProv" [componente]="componentehijo"></acciones-dialogo>
+      </footer>
+    </div>
+  </form>
+</p-dialog>

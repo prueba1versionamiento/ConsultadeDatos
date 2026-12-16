@@ -1,0 +1,298 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+    </div>
+
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="col-span-12">
+            <p-table [value]="lregistros">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Productos</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true">
+                        <button type="button" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+                    </acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th class="!text-right" width="30">Código</th>
+                        <th class="!text-left" width="70">Producto</th>
+                        <th class="!text-left" width="180">Categoría</th>
+                        <th class="!text-left" width="200">Nombre</th>
+                        <th class="!text-center" width="40">Per. Compra</th>
+                        <th class="!text-center" width="40">Per. Venta</th>
+                        <th class="!text-left" width="140">Impuestos en compras</th>
+                        <th class="!text-left" width="70">Estado</th>
+                        <th class="!text-center" width="60">Acciones</th>
+                    </tr>
+                    <tr class="f-filtros-tbl">
+                        <th class="!text-right" width="30">
+                            <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" pInputText name="fcoperacion" placeholder="Filtro" [(ngModel)]="mfiltros.pk" entero
+                                    maxlength="2" autofoco (keyup.enter)="consultar()" /></p-floatlabel>
+                        </th>
+                        <th width="70">
+                            <p-select class="w-full" appendTo="body" id="fsustento" name="fsustento" [options]="ltipoproducto" [(ngModel)]="mfiltros.cproducto" (onChange)="consultar()" [filter]="true"
+                                filterBy="label" appendTo="body">
+                            </p-select>
+                        </th>
+                        <th width="180">
+                            <div class="grid grid-cols-12 gap-1 mb-1 p-nogutter">
+                                <div class="col-span-12 md:col-span-8">
+                                    <input class="!w-full" type="text" pInputText name="ncategoriafiltro" [(ngModel)]="mcampos.ncategoriafiltro" readonly class="text-capitalize" />
+                                </div>
+                                <div class="col-span-2 text-right">
+                                    <button pButton type="button" name="lovcategoriasfiltro" (click)="mostrarLovCategoriaFiltro()" icon="pi pi-directions" class="p-button-rounded">
+                                    </button>
+                                </div>
+                                <div class="col-span-2 text-left">
+                                    <button pButton type="button" name="encerfiltro" (click)="limpiarFiltroCategoria()" icon="pi pi-replay">
+                                    </button>
+                                </div>
+                            </div>
+                        </th>
+                        <th width="200" class="!text-left">
+                            <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" pInputText name="fnombre" placeholder="Filtro" [(ngModel)]="mfiltros.nombre" mayusculas
+                                    maxlength="150" (keyup.enter)="consultar()" /></p-floatlabel>
+                        </th>
+                        <th class="!text-center">
+                            <div class="flex justify-center">
+                                <p-checkbox size="large" [(ngModel)]="mfiltrosigual.permitecompra" [binary]="true" (onChange)="consultar()"></p-checkbox>
+                            </div>
+                        </th>
+                        <th class="!text-center">
+                            <div class="flex justify-center">
+                                <p-checkbox size="large" [(ngModel)]="mfiltrosigual.permiteventa" [binary]="true" (onChange)="consultar()"></p-checkbox>
+                            </div>
+                        </th>
+                        <th width="140"></th>
+                        <th width="70">
+                            <p-select class="w-full" appendTo="body" id="cestatus" name="cestatus" [options]="this.lestados" [(ngModel)]="mfiltrosigual.cestatus" (onChange)="consultar()"
+                                [filter]="true" filterBy="label" appendTo="body">
+                            </p-select>
+                        </th>
+                        <th width="60"></th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td class="!text-right" width="30">{{reg.pk}}</td>
+                        <td class="!text-left" width="70">{{reg.mdatos.nproducto}}</td>
+                        <td class="text-left text-capitalize white-space-nowrap overflow-hidden text-overflow-ellipsis" width="180">
+                            <span pTooltip="{{reg.mdatos.ncategoria}}">{{reg.mdatos.ncategoria}}</span>
+                        </td>
+                        <td class="!text-left" width="200">{{reg.nombre}}</td>
+                        <td>
+                            <div class="flex justify-center">
+                                <p-checkbox size="large" [ngModel]="reg.permitecompra" [binary]="true" [disabled]="true"></p-checkbox>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="flex justify-center">
+                                <p-checkbox size="large" [ngModel]="reg.permiteventa" [binary]="true" [disabled]="true"></p-checkbox>
+                            </div>
+                        </td>
+                        <td class="!text-left" width="140">
+                            <app-listamultiple [litems]="impuestos.obtenerImpuestosPorOperacion(reg.pk, 17)" *ngIf="!estaVacio(reg.pk)" netiqueta="mdatos.etiquetaimpuesto">
+                            </app-listamultiple>
+                        </td>
+                        <td class="!text-left" width="70">{{reg.mdatos.nestado}}</td>
+                        <td class="!text-center" width="60">
+                            <div class="flex justify-center">
+                                <acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="summary">
+                    <div class="f-acciones-footer" *ngIf="ins">
+                        <button type="button" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn mr-1"></button>
+                        <button type="button" pButton icon="pi pi-plus-circle" (click)="crearNuevoGastoDiferido()" label="Nuevo Gasto Diferido" class="f-btn f-float-left p-button-warn"></button>
+                    </div>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>
+
+<app-lov-categorias #lovcategoriasFiltros (eventoLov)="fijarLovCategoriasFiltro($event)"></app-lov-categorias>
+<app-lov-categorias #lovcategorias (eventoLov)="fijarLovCategorias($event)"></app-lov-categorias>
+
+<p-dialog header="Producto" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" [breakpoints]="{'640px': '100vw'}" [style]="{width: '700px'}">
+    <div class="col-span-12">
+        <app-alert-dialog></app-alert-dialog>
+    </div>
+    <form #formDialogo="ngForm" autocomplete="off">
+        <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="pk" class="f-outputlabel required">Código</label>
+                </div>
+                <div class="col-span-12 md:col-span-2">
+                    <input class="!w-full" type="text" pInputText name="pk" [(ngModel)]="registro.pk" entero [disabled]="true" />
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="ncategoria" class="f-outputlabel required">Categoría</label>
+                </div>
+                <div class="col-span-10 md:col-span-8">
+                    <input class="!w-full" type="text" pInputText name="ncategoria" [(ngModel)]="registro.mdatos.ncategoria" readonly required class="text-capitalize" />
+                </div>
+                <div class="col-span-2 md:col-span-1 text-right">
+                    <button pButton type="button" name="lovcategorias" (click)="mostrarLovCategorias()" icon="pi pi-directions" class="p-button-rounded" autofoco>
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="fproducto" class="f-outputlabel">Producto</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <input class="!w-full" type="text" pInputText name="fproducto" [(ngModel)]="registro.mdatos.nproducto" readonly [disabled]="true" />
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="nombre" class="f-outputlabel required">Nombre producto</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <input class="!w-full" type="text" pInputText name="nombre" [(ngModel)]="registro.nombre" required mayusculas maxlength="60" [disabled]="!editable" />
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="estado" class="f-outputlabel">Estado</label>
+                </div>
+                <div class="col-span-12 md:col-span-4">
+                    <p-select class="w-full" appendTo="body" name="estado" [options]="lestados" [(ngModel)]="registro.cestatus" [disabled]="!editable" [filter]="true" filterBy="label"
+                        (onChange)="registrarEtiqueta(registro, lestados, 'cestatus', 'nestado')" appendTo="body"></p-select>
+                </div>
+            </div>
+
+            <div class="col-span-12">
+                <div class="title_separator_bg">
+                    <i class="material-icons">label_outline</i>
+                    <span>Compras</span>
+                </div>
+                <hr />
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="fcompras" class="f-outputlabel">Impuestos en compras</label>
+                </div>
+                <div class="col-span-12 md:col-span-9">
+                    <app-listamultiple [litems]="impuestos.obtenerImpuestosPorOperacion(registro.pk, 17)" netiqueta="mdatos.etiquetaimpuesto" [mostrarCrear]="true" [mostrarEditar]="true"
+                        [mostrarEliminar]="true" (eventoCrear)="mostrarLovImpuestoCompras()" (eventoEditar)="editarImpuesto($event)" (eventoEliminar)="eliminarImpuesto($event)"
+                        *ngIf="!estaVacio(registro.pk)"></app-listamultiple>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 items-center">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="fpercompra" class="f-outputlabel">Permite compra?</label>
+                </div>
+                <div class="col-span-12 md:col-span-2">
+                    <p-checkbox size="large" name="fpercompra" [(ngModel)]="registro.permitecompra" [binary]="true" [disabled]="!editable" (onChange)="cambiaPermiteCompra()"></p-checkbox>
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="ccuentacompra" class="f-outputlabel">Cuenta compra</label>
+                </div>
+                <div class="col-span-2">
+                    <input class="!w-full" name="ccuentacompra" class="!w-full" type="text" pInputText [(ngModel)]="registro.ccuentacompra" [readOnly]="true" />
+                </div>
+                <div class="col-span-6">
+                    <input class="!w-full" name="nccuentacompra" class="!w-full" type="text" pInputText [(ngModel)]="registro.mdatos.ncuentacompra" [readOnly]="true" />
+                </div>
+
+                <div class="col-span-1 text-right">
+                    <button pButton type="button" name="lovctacompra" (click)="mostrarLovCtaCompra()" icon="pi pi-directions" class="p-button-rounded"
+                        [disabled]="!editable || !registro.permitecompra"></button>
+                    <app-lov-cuentas-contables #lovctacompra (eventoCuentaContable)="fijarLovCtaCompra($event)"></app-lov-cuentas-contables>
+                </div>
+            </div>
+
+            <div class="col-span-12">
+                <div class="title_separator_bg">
+                    <i class="material-icons">label_outline</i>
+                    <span>Ventas</span>
+                </div>
+                <hr />
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 items-center">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="permiteventa" class="f-outputlabel">Permite venta?</label>
+                </div>
+                <div class="col-span-12 md:col-span-2">
+                    <p-checkbox size="large" name="permiteventa" [(ngModel)]="registro.permiteventa" [binary]="true" [disabled]="!editable" (onChange)="cambiaPermiteVenta()"></p-checkbox>
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="fventas" class="f-outputlabel">Impuestos en ventas</label>
+                </div>
+                <div class="col-span-12 md:col-span-9">
+                    <app-listamultiple [litems]="impuestos.obtenerImpuestosPorOperacion(registro.pk, 15)" netiqueta="mdatos.etiquetaimpuesto" [mostrarCrear]="true" [mostrarElimnar]="true"
+                        [mostrarEliminar]="true" (eventoCrear)="mostrarLovImpuestoVentas()" (eventoEditar)="editarImpuesto($event)" (eventoEliminar)="eliminarImpuesto($event)"
+                        *ngIf="!estaVacio(registro.pk)"></app-listamultiple>
+                </div>
+            </div>
+            <!-- <div class="grid grid-cols-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="cccuentaventa" class="f-outputlabel">Cuenta costo de venta</label>
+                </div>
+                <div class="col-span-2">
+                    <input class="!w-full" name="cccuentaventa" class="!w-full" type="text" pInputText [(ngModel)]="registro.ccuentacostoventa" [readOnly]="true" />
+                </div>
+                <div class="col-span-6">
+                    <input class="!w-full" name="nccuentaventa" class="!w-full" type="text" pInputText [(ngModel)]="registro.mdatos.nccuentacostoventa" [readOnly]="true" />
+                </div>
+
+                <div class="col-span-1 text-right">
+                    <button pButton type="button" name="lovctagastoventa" (click)="mostrarLovCtaGastoVenta()" icon="pi pi-directions" class="p-button-rounded"
+                        [disabled]="!editable || !registro.permiteventa"></button>
+                    <app-lov-cuentas-contables #lovctagastoventa (eventoCuentaContable)="fijarLovCtaGastoVenta($event)"></app-lov-cuentas-contables>
+                </div>
+            </div> -->
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="cccuentaventa" class="f-outputlabel">Cuenta de venta</label>
+                </div>
+                <div class="col-span-2">
+                    <input class="!w-full" name="cccuentaventa" class="!w-full" type="text" pInputText [(ngModel)]="registro.ccuentaventa" [readOnly]="true" />
+                </div>
+                <div class="col-span-6">
+                    <input class="!w-full" name="nccuentaventa" class="!w-full" type="text" pInputText [(ngModel)]="registro.mdatos.nccuentaventa" [readOnly]="true" />
+                </div>
+
+                <div class="col-span-1 text-right">
+                    <button pButton type="button" name="lovctagastoventa" (click)="mostrarLovCtaGastoVenta()" icon="pi pi-directions" class="p-button-rounded"
+                        [disabled]="!editable || !registro.permiteventa"></button>
+                    <app-lov-cuentas-contables #lovctagastoventa (eventoCuentaContable)="fijarLovCtaGastoVenta($event)"></app-lov-cuentas-contables>
+                </div>
+            </div>
+
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 items-center">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="finventario" class="f-outputlabel">Es inventario?</label>
+                </div>
+                <div class="col-span-12 md:col-span-2">
+                    <p-checkbox size="large" name="finventario" [(ngModel)]="registro.esinventario" [binary]="true" [disabled]="!editable"></p-checkbox>
+                </div>
+            </div>
+        </div>
+        <footer>
+            <acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo"></acciones-dialogo>
+        </footer>
+    </form>
+</p-dialog>
+<app-lov-impuestos #lovCompras (eventoLov)=fijarLovImpuestoComprasSelec($event)></app-lov-impuestos>
+<app-lov-impuestos #lovVentas (eventoLov)=fijarLovImpuestoVentasSelec($event)></app-lov-impuestos>
+<app-productos-impuesto></app-productos-impuesto>

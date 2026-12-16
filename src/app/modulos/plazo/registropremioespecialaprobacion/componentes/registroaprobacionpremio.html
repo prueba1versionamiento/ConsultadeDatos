@@ -1,0 +1,67 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [mostrarGrabar]="true" [componente]="componentehijo"></acciones-cabecera>
+	</div>
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+		<div class="col-span-12 md:col-span-9">
+			<app-lov-oper-plazo (eventoOperPlazo)="fijarLovOperacionPlazoSelec($event)" [componentePadre]="componentehijo"></app-lov-oper-plazo>
+		</div>
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+			<div class="col-span-12 md:col-span-2">
+				<label for="cusuario" class="f-outputlabel required">Agencia</label>
+			</div>
+			<div class="col-span-10 md:col-span-8">
+				<input class="!w-full" type="text" pInputText id="nagencia" name="nagencia" [(ngModel)]="mcampos.nsucursal" [disabled]="true" />
+			</div>
+			<div class="col-span-1 md:col-span-2">
+				<button pButton type="button" (click)="mostrarLovAgencias()" icon="pi pi-directions" class="p-button-rounded" [disabled]="tran === 7 || tran === 10 || tran === 11"></button>
+			</div>
+			<app-lov-agencias (eventoLov)="fijarLovAgenciasSelected($event)"></app-lov-agencias>
+		</div>
+	</form>
+	<div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1">
+
+		<div class="col-span-12" style="max-height: 40vh;">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">PREMIOS REGISTRADOS</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="140" class="!text-left">Coperacion</th>
+						<th width="120" class="!text-left">Módulo</th>
+						<th width="200" class="!text-left">Porcentaje Real</th>
+						<th width="200" class="!text-left">Porcentaje Aplicado</th>
+						<th width="200" class="!text-left">Monto máximo</th>
+						<th width="120" class="!text-left">Estado</th>
+						<th width="75">Acciones</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td width="140" class="!text-left">{{reg.pk.coperacion}}</td>
+						<td width="120" class="!text-left">{{reg.pk.cmodulo}}</td>
+						<td width="200" class="!text-left">{{reg.porcentajereal}}</td>
+						<td width="200" class="!text-left">{{reg.porcentajeaplicado}}</td>
+						<td width="200" class="!text-left">{{reg.montomaximo}}</td>
+						<td width="200" class="!text-left">{{reg.cestatus}}</td>
+						<td width="75" style="padding: 2px !important; display: flex !important; justify-content: center;">
+							<button type="button" class="w-full" pButton icon="pi pi-pencil" (click)="abrirModal(reg)" label="" class="f-btn p-button-secondary"
+								[disabled]="estadoBotonPremio(reg)"></button>
+						</td>
+					</tr>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>
+
+<p-dialog appendTo="body" header="Premio" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center">
+	<div class="f-dialogo" style="max-width: 800px">
+		<div style="display: flex; ">
+			<button type="button" style="margin: 0 .5rem;" pButton icon="pi pi-check" (click)="aprobar()" label="Aprobar" class="f-btn"></button>
+			<button type="button" style="margin: 0 .5rem;" pButton icon="pi pi-times" (click)="negar()" label="Negar" class="f-btn p-button-warn"></button>
+		</div>
+	</div>
+</p-dialog>

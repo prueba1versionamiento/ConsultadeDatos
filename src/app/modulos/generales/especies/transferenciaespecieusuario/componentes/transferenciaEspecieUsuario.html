@@ -1,0 +1,218 @@
+<div class="f-acciones-cabecera grid grid-cols-1">
+    <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+</div>
+
+<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-8">
+            <div class="col-span-12 md:col-span-2">
+                <label for="csuc" class="f-outputlabel">Sucursal</label>
+            </div>
+            <div class="col-span-12 md:col-span-8">
+                <label for="nestado" class="f-outputtext">{{appService.dtoServicios.mradicacion.nsucursal}}</label>
+            </div>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-8">
+            <div class="col-span-12 md:col-span-2">
+                <label for="csuc" class="f-outputlabel">Agencia</label>
+            </div>
+            <div class="col-span-12 md:col-span-8">
+                <label for="nestado" class="f-outputtext">{{appService.dtoServicios.mradicacion.nagencia}}</label>
+            </div>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-8">
+        <div class="col-span-12 md:col-span-2">
+            <label for="fcmodulo" class="f-outputlabel required">Módulo</label>
+        </div>
+        <div class="col-span-2 md:col-span-1">
+            <input class="!w-full" name="fcmod" type="text" pInputText [(ngModel)]="mcampos.cmodulo" required [readOnly]="true" />
+        </div>
+        <div class="col-span-9 md:col-span-8">
+            <input class="!w-full" type="text" pInputText name="fnmod" [(ngModel)]="mcampos.nmodulo" [readOnly]="true" />
+        </div>
+        <div class="col-span-1 text-right">
+            <button pButton type="button" name="lovmod" (click)="mostrarLovModulo()" icon="pi pi-directions" class="p-button-rounded" autofoco>
+            </button>
+        </div>
+        <app-lov-modulos (eventoLov)="fijarLovModulo($event)"></app-lov-modulos>
+    </div>
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-8">
+        <div class="col-span-12 md:col-span-2">
+            <label for="fctipoespecie" class="f-outputlabel">Especies</label>
+        </div>
+        <div class="col-span-12 md:col-span-10">
+            <p-select class="w-full" appendTo="body" name="fctipoespecie" [options]="ltipoespecie" [(ngModel)]="mfiltrosigual.pk_ctipoespecie" required [filter]="true" filterBy="label"
+                [disabled]="!editable" (onChange)="onChangeTipoEspecie($event)">
+            </p-select>
+        </div>
+    </div>
+    <!-- Lov rango especies -->
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-8">
+        <div class="col-span-12 md:col-span-2">
+            <label for="fespecierango" class="f-outputlabel required">Rango especie</label>
+        </div>
+        <div class="col-span-2 md:col-span-1">
+            <input class="!w-full" name="vali" type="text" pInputText [(ngModel)]="mcampos.valorinicial" required [readOnly]="true" />
+        </div>
+        <div class="col-span-9 md:col-span-8">
+            <input class="!w-full" type="text" pInputText name="valf" [(ngModel)]="mcampos.valorfinal" [readOnly]="true" />
+        </div>
+        <div class="col-span-1 text-right">
+            <button pButton type="button" name="lovrangoespeciesagencia" (click)="mostrarLovRangoEspecies()" icon="pi pi-directions" class="p-button-rounded">
+            </button>
+        </div>
+        <app-lov-invent-agencia-especie (eventoLov)=fijarLoveRangoEspecies($event)></app-lov-invent-agencia-especie>
+    </div>
+</form>
+
+<div class="f-datacontent grid grid-cols-12">
+    <div class="col-span-12">
+        <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+            <ng-template pTemplate="caption">
+                <div class="text-lg font-bold">Rango de especies</div>
+                <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+            </ng-template>
+            <ng-template pTemplate="header">
+                <tr>
+                    <th class="!text-left">Usuario envío</th>
+                    <th class="!text-center">Fecha envío</th>
+                    <th class="!text-left">Usuario asignado</th>
+                    <th class="!text-left" width="150">Persona asignada</th>
+                    <th class="!text-right" width="80">Valor inicial</th>
+                    <th class="!text-right" width="80">Valor final</th>
+                    <th class="!text-left">Estado</th>
+                    <th class="!text-center">Fecha recepción</th>
+                    <th class="!text-left">Comentario</th>
+                    <th width="100" class="!text-right">Acciones</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-reg>
+                <tr>
+                    <td class="!text-left">{{reg.cusuariotransfiere}}</td>
+                    <td class="!text-center">{{reg.ftransferencia | date:"yyyy-MM-dd HH:mm:ss"}}</td>
+                    <td class="!text-left">{{reg.cusuarioasignado}}</td>
+                    <td class="!text-left" width="150">{{reg.mdatos.npersona}}</td>
+                    <td class="!text-right" width="80">{{reg.valorinicial}}</td>
+                    <td class="!text-right" width="80">{{reg.valorfinal}}</td>
+                    <td class="!text-left">{{reg.mdatos.nestado}}</td>
+                    <td class="!text-center">{{reg.fresultadotransferencia | date:"yyyy-MM-dd HH:mm:ss"}}</td>
+                    <td class="!text-left">{{reg.observacion}}</td>
+
+                    <td width="100" class="!text-right">
+                        <div class="f-table-actions">
+                            <acciones-reg [componente]="componentehijo" [reg]="reg" [mostrarEditar]="reg.esnuevo" [mostrarEliminar]="reg.esnuevo"></acciones-reg>
+                        </div>
+                    </td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="summary">
+                <div class="f-acciones-footer" *ngIf="ins">
+                    <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+                </div>
+            </ng-template>
+        </p-table>
+    </div>
+</div>
+
+<p-dialog appendTo="body" header="Rango" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" [style]="{width: '600px'}">
+    <div class="col-span-12">
+        <app-alert-dialog></app-alert-dialog>
+    </div>
+
+    <form #formDialogo="ngForm" autocomplete="off">
+        <div class="grid">
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="csuc" class="f-outputlabel">Sucursal</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <label for="nestado" class="f-outputtext">{{appService.dtoServicios.mradicacion.nsucursal}}</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="csuc" class="f-outputlabel">Agencia</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <label for="nestado" class="f-outputtext">{{appService.dtoServicios.mradicacion.nagencia}}</label>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="nespecie" class="f-outputlabel">Usuario transfiere</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <label for="nespecie" class="f-outputlabeltext">{{registro.cusuariotransfiere}}</label>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="cusuarioasignado" class="f-outputlabel">Usuario asignado</label>
+                </div>
+                <div class="col-span-2 md:col-span-2">
+                    <input class="!w-full" name="cusuarioasignado" type="text" pInputText [(ngModel)]="registro.cusuarioasignado" [readOnly]="true" required />
+                </div>
+                <div class="col-span-7 md:col-span-5">
+                    <input class="!w-full" type="text" pInputText name="fusr" [(ngModel)]="registro.mdatos.npersona" [readOnly]="true" required />
+                </div>
+                <div class="col-span-1">
+                    <button pButton type="button" name="lovusr" (click)="mostrarLovUsuarios()" icon="pi pi-directions" class="p-button-rounded" *ngIf="registro.esnuevo">
+                    </button>
+                </div>
+                <app-lov-usuarios (eventoCliente)="fijarLovUsuariosSelec($event)"></app-lov-usuarios>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="valorinicial" class="f-outputlabel required">Valor inicial</label>
+                </div>
+                <div class="col-span-12 md:col-span-4">
+                    <input class="!w-full" type="text" pInputText name="valorinicial" [(ngModel)]="registro.valorinicial" required entero [disabled]="!editable || !registro.esnuevo" />
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="valorfinal" class="f-outputlabel required">Valor final</label>
+                </div>
+                <div class="col-span-12 md:col-span-4">
+                    <input class="!w-full" type="text" pInputText name="valorfinal" [(ngModel)]="registro.valorfinal" required entero [disabled]="!editable || !registro.esnuevo" />
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="nestado" class="f-outputlabel">Estado</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <label for="nestado" class="f-outputlabeltext">{{registro.mdatos.nestado}}</label>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="observacion" class="f-outputlabel">Comentario</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <label for="observacion" class="f-outputlabeltext">{{registro.observacion}}</label>
+                </div>
+            </div>
+        </div>
+        <footer>
+            <acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo" [mostrarConfirmar]="registro.esnuevo"></acciones-dialogo>
+        </footer>
+    </form>
+</p-dialog>

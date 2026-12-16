@@ -1,0 +1,84 @@
+<div class="f-acciones-cabecera grid grid-cols-1">
+	<acciones-cabecera [componente]="componentehijo" etiquetaGrabar="Grabar (F10)"></acciones-cabecera>
+</div>
+<p-tabView>
+	<p-tabPanel header="Datos de Peps Indirectos " [selected]="true">
+		<div class="f-contenedor-transaccion">
+			<form #formularioSentenciados="ngForm" autocomplete="off">
+				<div class="f-datacontent grid grid-cols-12 gap-1">
+					<div class="col-span-12">
+						<acciones-editar [formAcciones]="formularioSentenciados" [componentes]="[componentehijo]"></acciones-editar>
+					</div>
+					<div class="col-span-12">
+						<div class="title_separator_bg">
+							<i class="material-icons">adjust</i>
+							<span>Datos de Pep Indirecto</span>
+						</div>
+						<hr />
+					</div>
+					<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+						<div class="col-span-12 md:col-span-2">
+							<label for="cregistro" class="f-outputlabel required">Persona vinculada</label>
+						</div>
+						<div class="col-span-3 md:col-span-1">
+							<input class="!w-full" id="cregistro" name="cregistro" required="true" type="text" pInputText [ngModel]="registro.identificacionpeps" required [readOnly]="true" />
+						</div>
+						<div class="col-span-8 md:col-span-3">
+							<input class="!w-full" type="text" pInputText id="npersonavinculada" name="npersonavinculada" [(ngModel)]="registro.mdatos.nombrepeps" [readOnly]="true" />
+						</div>
+						<div class="col-span-1 md:col-span-1">
+							<button [disabled]="!editable" pButton type="button" id="lovpersonavinculada" name="lovpersonavinculada" (click)="mostrarLovPersonaVinculada()" icon="pi pi-directions"
+								class="p-button-rounded">
+							</button>
+						</div>
+						<app-lov-personas-peps #lovpersonavinculada (eventoCliente)="fijarLovPersonaVinculadaSelec($event)"></app-lov-personas-peps>
+					</div>
+
+					<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+						<div class="col-span-12 md:col-span-2">
+							<label for="identificacion" class="f-outputlabel">Identificación</label>
+						</div>
+						<div class="col-span-12 md:col-span-4">
+							<input class="!w-full" name="identificacion" id="identificacion" type="text" pInputText [(ngModel)]="registro.pk" required="true" [disabled]="!editable" />
+						</div>
+					</div>
+					<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+						<div class="col-span-12 md:col-span-2">
+							<label for="apellidosnombres" class="f-outputlabel">Nombres completos</label>
+						</div>
+						<div class="col-span-12 md:col-span-4">
+							<input class="!w-full" name="apellidosnombres" id="apellidosnombres" type="text" pInputText required="true" [(ngModel)]="registro.apellidosnombres"
+								[disabled]="!editable" />
+						</div>
+					</div>
+					<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+						<div class="col-span-12 md:col-span-2">
+							<label for="actividad" class="f-outputlabel">Cargo o actividad economicas</label>
+						</div>
+						<div class="col-span-12 md:col-span-4">
+							<input class="!w-full" name="actividad" id="actividad" type="text" pInputText required="true" [(ngModel)]="registro.actividad" [disabled]="!editable" />
+						</div>
+					</div>
+					<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+						<div class="col-span-12 md:col-span-2">
+							<label for="entidad" class="f-outputlabel">Entidad</label>
+						</div>
+						<div class="col-span-2 md:col-span-4">
+							<input class="!w-full" name="entidad" id="entidad" type="text" pInputText [(ngModel)]="registro.entidad" [disabled]="!editable" />
+						</div>
+					</div>
+
+					<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+						<div class="col-span-12 md:col-span-2">
+							<label for="vinculacion" class="f-outputlabel required">Tipo de vinculación</label>
+						</div>
+						<div class="col-span-12 md:col-span-4">
+							<p-select class="w-full" appendTo="body" id="vinculacion" name="vinculacion" [options]="ltipovinculacion" required="true" (onChange)="cambiarTipoVinculacion($event)"
+								[(ngModel)]="registro.ctipovinculacion" required [disabled]="!editable" [filter]="true" filterBy="label"></p-select>
+						</div>
+					</div>
+				</div>
+			</form>
+		</div>
+	</p-tabPanel>
+</p-tabView>

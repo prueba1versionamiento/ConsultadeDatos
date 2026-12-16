@@ -1,0 +1,444 @@
+<div class="f-contenedor-transaccion">
+	<form #formularioUsuario="ngForm" autocomplete="off">
+		<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+			<div *ngIf="mostrareditar" class="col-span-12">
+				<acciones-editar [formAcciones]="formularioUsuario" [componentes]="[componentehijo,juridica.componentehijo,detalle.componentehijo]" class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<button type="button" class="w-full" pButton icon="pi pi-chart-bar" (click)="mostrarDialogoReportes()" label="" [disabled]="estaVacio(this.detalle.registro.pk.cpersona)">
+					</button>
+				</acciones-editar>
+			</div>
+
+
+
+			<div class="col-span-12">
+				<div class="title_separator_bg">
+					<i class="material-icons">adjust</i>
+					<span>Datos de la persona</span>
+				</div>
+				<hr />
+			</div>
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-2">
+						<label for="nombre" class="f-outputlabel required">Razón Social</label>
+					</div>
+					<div class="col-span-12 md:col-span-10">
+						<input class="!w-full" type="text" pInputText id="nombre" name="nombre" [(ngModel)]="detalle.registro.nombre" maxlength="250" required mayusculas
+							[disabled]="!editable || (tran !== 2 && tran !== 11)" autofoco />
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-2">
+						<label for="nombcom" class="f-outputlabel">Nombre comercial</label>
+					</div>
+					<div class="col-span-12 md:col-span-10">
+						<input class="!w-full" type="text" pInputText id="nombcom" name="nombcom" [(ngModel)]="juridica.registro.nombrecomercial" maxlength="250" mayusculas
+							[disabled]="!editable || (tran !== 2 && tran !== 11)" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-6 gap-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="crepresentante" class="f-outputlabel required">Representante legal</label>
+					</div>
+					<div class="col-span-1 md:col-span-2">
+						<input class="!w-full" id="crepresentante" name="crepresentante" type="text" pInputText [(ngModel)]="juridica.registro.cpersonarepresentantelegal" required [readOnly]="true" />
+					</div>
+					<div class="col-span-9 md:col-span-5">
+						<input class="!w-full" type="text" pInputText id="representante" name="representante" [(ngModel)]="juridica.registro.mdatos.nrepresentantelegal" [disabled]="true" />
+					</div>
+					<div class="col-span-1 md:col-span-1">
+						<button pButton type="button" id="lovreplegal" name="lovreplegal" (click)="juridica.componentehijo.mostrarLovRepresentanteLegal()" *ngIf="editable" icon="pi pi-directions"
+							class="p-button-rounded">
+						</button>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-6 gap-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="fnomreplegal" class="f-outputlabel required">F.Nombramiento</label>
+					</div>
+					<div class="col-span-12 md:col-span-4">
+						<p-datepicker id="fnomreplegal" name="fnomreplegal" [(ngModel)]="juridica.registro.fnombramientorepresentante" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+							[yearRange]="anioactual-10+':'+anioactual" [disabled]="!editable" [dateFormat]="formatofecha" showButtonBar="true" required></p-datepicker>
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-6 gap-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="periodorep" class="f-outputlabel required">Periodo de representación</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<input class="!w-full" type="text" pInputText id="periodorep" name="periodorep" [(ngModel)]="juridica.registro.periodo" maxlength="2" required entero [disabled]="!editable" />
+					</div>
+				</div>
+
+
+				<div class="grid grid-cols-12 col-span-6 gap-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="celular" class="f-outputlabel required">Celular</label>
+					</div>
+					<div class="col-span-12 md:col-span-4">
+						<input class="!w-full" type="text" pInputText id="celular" name="celular" [(ngModel)]="detalle.registro.celular" maxlength="10" minlength="10" entero required
+							[disabled]="habilitacionCelular()" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-6 gap-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="cpersonaejecutivo" class="f-outputlabel">Ejecutivo asignado</label>
+					</div>
+					<div class="col-span-1 md:col-span-1">
+						<input class="!w-full" id="cpersonaejecutivo" name="cpersonaejecutivo" type="text" pInputText [(ngModel)]="detalle.registro.cpersonaejecutivo" readonly />
+					</div>
+					<div class="col-span-9 md:col-span-6">
+						<input class="!w-full" type="text" pInputText id="nejecutivo" name="nejecutivo" [(ngModel)]="detalle.registro.mdatos.nejecutivo" [disabled]="true" />
+					</div>
+					<div class="col-span-1 md:col-span-1">
+						<button pButton type="button" id="lovejecutivos" name="lovejecutivos" (click)="detalle.componentehijo.mostrarLovEjecutivo()" *ngIf="editable" icon="pi pi-directions"
+							class="p-button-rounded">
+						</button>
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-6 gap-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="tipoidentificacdetalle" class="f-outputlabel required">Tipo de identificación</label>
+					</div>
+					<div class="col-span-12 md:col-span-6">
+						<p-select class="w-full" appendTo="body" id="tipoidentificacdetalle" name="tipoidentificacdetalle" [options]="detalle.componentehijo.ltipoidentificacion"
+							[(ngModel)]="detalle.registro.tipoidentificacdetalle" required [disabled]="!editable" [filter]="true" filterBy="label"></p-select>
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-6 gap-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="identifiinfgenj" class="f-outputlabel required">Ruc</label>
+					</div>
+					<div class="col-span-12 md:col-span-4">
+						<input class="!w-full" type="text" pInputText id="identifiinfgenj" name="identifiinfgenj" [(ngModel)]="detalle.registro.identificacion" maxlength="13" required entero
+							[disabled]="!editable || (tran !== 2 && tran !== 11)" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-6 gap-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="fconstitucion" class="f-outputlabel required">F.Constitucion</label>
+					</div>
+					<div class="col-span-12 md:col-span-4">
+						<p-datepicker id="fconstitucion" name="fconstitucion" [(ngModel)]="juridica.registro.fconstitucion" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" max
+							[yearRange]="anioactual-60+':'+anioactual" [disabled]="!editable" [dateFormat]="formatofecha" showButtonBar="true" [maxDate]="fechaactual" required></p-datepicker>
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-6 gap-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="fcaducidad" class="f-outputlabel">F.Caducidad</label>
+					</div>
+					<div class="col-span-12 md:col-span-4">
+						<p-datepicker id="fcaducidad" name="fcaducidad" [(ngModel)]="juridica.registro.fcaducidad" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+							[yearRange]="anioactual-1+':'+(anioactual+60)" [disabled]="!editable" [dateFormat]="formatofecha" showButtonBar="true"></p-datepicker>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-6 gap-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="email" class="f-outputlabel required">Email</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<input class="!w-full" type="text" pInputText id="email" name="email" [(ngModel)]="detalle.registro.email" required maxlength="120" [disabled]="habilitacionEmail()" />
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+					<div class="col-span-12 md:col-span-4">
+						<label for="cpais" class="f-outputlabel required">País de constitución</label>
+					</div>
+					<div class="col-span-2 md:col-span-2">
+						<input class="!w-full" name="cpais" type="text" pInputText [(ngModel)]="juridica.registro.cpaisconstitucion" required [disabled]="!editable" [readOnly]="editable" />
+					</div>
+					<div class="col-span-9 md:col-span-5">
+						<input class="!w-full" type="text" pInputText name="npaisconstitucion" [(ngModel)]="juridica.registro.mdatos.npaisconstitucion" [disabled]="true" />
+					</div>
+					<div class="col-span-1 md:col-span-1">
+						<button pButton type="button" name="lovnacionalidades" (click)="juridica.componentehijo.mostrarLovPaises()" *ngIf="editable" icon="pi pi-directions"
+							class="p-button-rounded f-float-right">
+						</button>
+					</div>
+				</div>
+
+				@if(!estaVacio(juridica.registro.cpaisconstitucion) && juridica.registro.cpaisconstitucion != 'EC'){
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+					<div class="col-span-12 md:col-span-4">
+						<label for="codigotin" [ngClass]="tran !== 5 ? 'f-outputlabel required': 'f-outputlabel'">Codigo TIN</label>
+					</div>
+					<div class="col-span-12 md:col-span-4">
+						<input class="!w-full" type="text" pInputText id="codigotin" name="codigotin" [(ngModel)]="detalle.registro.codigotin" maxlength="20" required mayusculas
+							[disabled]="!editable" />
+					</div>
+				</div>
+				}
+
+				@if((!estaVacio(juridica.registro.cpaisconstitucion) && juridica.registro.cpaisconstitucion === 'US')){
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+					<div class="col-span-12 md:col-span-4">
+						<label for="cestatustin" [ngClass]="tran !== 5 ? 'f-outputlabel required': 'f-outputlabel'">Estado TIN</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<p-select class="w-full" appendTo="body" id="cestatustin" name="cestatustin" [options]="detalle.componentehijo.lestatusfacta" [(ngModel)]="detalle.registro.cestatustin"
+							[disabled]="!editable" required [filter]="true" filterBy="label"></p-select>
+					</div>
+				</div>
+				}
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+					<div class="col-span-12 md:col-span-4">
+						<label for="segmento" class="f-outputlabel required">Segmento cliente</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<p-select class="w-full" appendTo="body" id="segmento" name="segmento" [options]="detalle.componentehijo.lsegmento" [(ngModel)]="detalle.registro.segmentopersonacdetalle"
+							[disabled]="!editable || detalle.registro.segmentopersonacdetalle===2 " [filter]="true" filterBy="label" required></p-select>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+					<div class="col-span-12 md:col-span-4">
+						<label for="funestatal" class="f-outputlabel">Funcion estatal</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<p-select class="w-full" appendTo="body" id="funestatal" name="funestatal" [options]="detalle.componentehijo.lfuncionestatal"
+							[(ngModel)]="detalle.registro.funcionestatalcdetalle" [disabled]="!editable" [filter]="true" filterBy="label"></p-select>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+					<div class="col-span-12 md:col-span-4">
+						<label for="zona" class="f-outputlabel required">Zona</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<p-select class="w-full" appendTo="body" id="zona" name="zona" [options]="detalle.componentehijo.lzona" [(ngModel)]="detalle.registro.zonaresidenciacdetalle"
+							[disabled]="!editable" [filter]="true" filterBy="label" required>
+						</p-select>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+					<div class="col-span-12 md:col-span-4">
+						<label for="cactividad" class="f-outputlabel required">Actividad principal</label>
+					</div>
+					<div class="col-span-2 md:col-span-1">
+						<input class="!w-full" id="cactividad" name="cactividad" type="text" pInputText [(ngModel)]="detalle.registro.cactividad" [readonly]="true" required />
+					</div>
+					<div class="col-span-9 md:col-span-6">
+						<input class="!w-full" type="text" pInputText id="nactividadpersona" name="nactividadpersona" [(ngModel)]="detalle.registro.mdatos.nactividadpersona" [disabled]="true" />
+					</div>
+					<div class="col-span-1 md:col-span-1">
+						<button pButton type="button" id="lovactividadpersona" name="lovactividadpersona" (click)="detalle.componentehijo.mostrarLovActividadPersona()" *ngIf="editable"
+							icon="pi pi-directions" class="p-button-rounded">
+						</button>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+					<div class="col-span-12 md:col-span-4">
+						<label for="nseginstit" class="f-outputlabel required">Sector institucional</label>
+					</div>
+					<div class="col-span-11 md:col-span-7">
+						<input class="!w-full" type="text" pInputText name="nseginstit" [(ngModel)]="detalle.registro.mdatos.nsectorinstit" [disabled]="!editable || !registro.esnuevo"
+							[readOnly]="editable" required />
+					</div>
+					<div class="col-span-1">
+						<button pButton type="button" name="lovsectinstit" class="f-float-right" (click)="detalle.componentehijo.mostrarLovSectorInstitucional()" icon="pi pi-directions"
+							class="p-button-rounded" *ngIf="editable && registro.esnuevo"></button>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-6 gap-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="cumpobliga" class="f-outputlabel required">Cumplimiento obligaciones</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<p-select class="w-full" appendTo="body" id="cumpobliga" name="cumpobliga" [options]="juridica.componentehijo.lcumplimiento"
+							[(ngModel)]="juridica.registro.cumplimientoobligaciones" required [disabled]="!editable" [filter]="true" filterBy="label"></p-select>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-6 gap-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="sinfineslucro" class="f-outputlabel">Sin fines de lucro</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<p-checkbox size="large" name="sinfineslucro" [(ngModel)]="juridica.registro.sinfinesdelucro" [binary]="true" [disabled]="!editable"></p-checkbox>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-6 gap-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="nuemroempleados" class="f-outputlabel required">Número de empleados</label>
+					</div>
+					<div class="col-span-12 md:col-span-4">
+						<input class="!w-full" type="text" pInputText id="nuemroempleados" name="nuemroempleados" [(ngModel)]="juridica.registro.nuemroempleados" maxlength="4" entero
+							[disabled]="!editable" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-6 gap-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="cotizabolsa" class="f-outputlabel">Cotiza en bolsa</label>
+					</div>
+					<div class="col-span-12 md:col-span-1">
+						<p-checkbox size="large" name="cotizabolsa" [(ngModel)]="juridica.registro.cotizabolsa" [binary]="true" [disabled]="!editable" (onChange)="onCotizaBolsaClick()"></p-checkbox>
+					</div>
+					@if(juridica.registro.cotizabolsa) {
+						<div class="col-span-12 md:col-span-7">
+							<textarea variant="filled" class="!w-full" pTextarea name="nombremercadocotiza" [(ngModel)]="juridica.registro.nombremercadocotiza" rows="3" mayusculas maxlength="150" required [disabled]="!editable"></textarea>
+						</div>
+					}
+				</div>
+			</div>
+
+			<div class="col-span-12">
+				<div class="title_separator_bg">
+					<i class="material-icons">adjust</i>
+					<span>Datos de registro</span>
+				</div>
+				<hr />
+			</div>
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="grid grid-cols-12 col-span-6 gap-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="fingreso" class="f-outputlabel">F.Ingreso</label>
+					</div>
+					<div class="col-span-12 md:col-span-4">
+						{{detalle.registro.fingreso| date:'yyyy-MM-dd HH:mm:ss'}}
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-6 gap-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="cusuarioing" class="f-outputlabel">Usuario ingr.</label>
+					</div>
+					<div class="col-span-12 md:col-span-4">
+						<input class="!w-full" type="text" pInputText id="cusuarioing" name="cusuarioing" [(ngModel)]="detalle.registro.cusuarioing" [disabled]="true" />
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-6 gap-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="csucursaling" class="f-outputlabel">Sucursal</label>
+					</div>
+					<div class="col-span-12 md:col-span-3">
+						<input class="!w-full" type="text" pInputText id="csucursaling" name="csucursaling" [(ngModel)]="detalle.registro.csucursaling" [disabled]="true" />
+					</div>
+					<div class="col-span-12 md:col-span-5">
+						<input class="!w-full" type="text" pInputText id="nsucursal" name="nsucursal" [(ngModel)]="detalle.registro.mdatos.nsucursal" [disabled]="true" />
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-6 gap-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="cagenciaing" class="f-outputlabel">Agencia</label>
+					</div>
+					<div class="col-span-12 md:col-span-3">
+						<input class="!w-full" type="text" pInputText id="cagenciaing" name="cagenciaing" [(ngModel)]="detalle.registro.csucursaling" [disabled]="true" />
+					</div>
+					<div class="col-span-12 md:col-span-5">
+						<input class="!w-full" type="text" pInputText id="nagencia" name="nagencia" [(ngModel)]="detalle.registro.mdatos.nagencia" [disabled]="true" />
+					</div>
+				</div>
+			</div>
+
+
+			<div class="col-span-12">
+				<div class="title_separator_bg">
+					<i class="material-icons">adjust</i>
+					<span>Datos de socio</span>
+				</div>
+				<hr />
+			</div>
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="!estaVacio(detalle.registro.csocio)">
+				<div class="grid grid-cols-12 col-span-6 gap-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="csocio" class="f-outputlabel">Código de socio</label>
+					</div>
+					<div class="col-span-12 md:col-span-4">
+						<input class="!w-full" type="text" pInputText id="csocio" name="csocio" [(ngModel)]="detalle.registro.csocio" [disabled]="true" />
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-6 gap-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="esrepresentanteasamblea" class="f-outputlabel">Es represent. asamblea?</label>
+					</div>
+					<div class="col-span-12 md:col-span-4">
+						<p-checkbox size="large" id="esrepresentanteasamblea" name="esrepresentanteasamblea" [(ngModel)]="detalle.registro.esrepresentanteasamblea" [binary]="true"
+							[disabled]="!editable">
+						</p-checkbox>
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-6 gap-1">
+					<div class="p-g-12 md:col-span-4">
+						<label for="faprobacionsocio" class="f-outputlabel">Fecha de aprobación</label>
+					</div>
+					<div class="col-span-12 md:col-span-4">
+						<p-datepicker id="faprobacionsocio" name="faprobacionsocio" [(ngModel)]="detalle.registro.faprobacionsocio" [disabled]="!editable || tran!=7" [dateFormat]="formatofecha"
+							[showIcon]="tran==7" showButtonBar="true"></p-datepicker>
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-6 gap-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="numeroactaaprobacion" class="f-outputlabel">Num. acta aprobación</label>
+					</div>
+					<div class="col-span-12 md:col-span-4">
+						<input class="!w-full" type="text" pInputText id="numeroactaaprobacion" name="numeroactaaprobacion" [(ngModel)]="detalle.registro.numeroactaaprobacion"
+							[disabled]="!editable || tran!=7" />
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-6 gap-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="fsalida" class="f-outputlabel">Fecha de salida</label>
+					</div>
+					<div class="col-span-12 md:col-span-4">
+						<p-datepicker id="fsalida" name="fsalida" [(ngModel)]="detalle.registro.fsalida" [disabled]="true" [dateFormat]="formatofecha" showButtonBar="true">
+						</p-datepicker>
+					</div>
+
+				</div>
+			</div>
+
+		</div>
+	</form>
+</div>
+
+<p-dialog appendTo="body" header="Reportes Persona Jurídica" [(visible)]="mostrarDialogoReporte" [modal]="true" position="center" [style]="{width: '1000px'}">
+	<div class="col-span-12">
+		<app-alert-dialog></app-alert-dialog>
+	</div>
+	<form #formDialogo="ngForm" autocomplete="off">
+		<div class="f-datacontent grid grid-cols-12 gap-1">
+			<div class="grid grid-cols-12 col-span-12 gap-1" *ngIf="tran==2 || tran==10 || tran==11">
+				<div class="col-span-12 md:col-span-10">
+					<label class="f-outputtext">FORM. DE AUTO-CERTIFICACIÓN DE RESIDENCIA FISCAL PARA PERSONAS QUE EJERCEN EL CONTROL (REPRESENTANTE LEGAL)</label>
+				</div>
+				<div class="col-span-12 md:col-span-2">
+					<app-jasper #resfiscalcontrol [componente]="componentehijo" [mostrarexcel]="false" metododescargar="descargarReporteResFiscalControl" class="!text-right">
+					</app-jasper>
+				</div>
+			</div>
+			<div class="grid grid-cols-12 col-span-12 gap-1" *ngIf="tran==2 || tran==10 || tran==11">
+				<div class="col-span-12 md:col-span-10">
+					<label class="f-outputtext">FORMULARIO DE AUTO-CERTIFICACIÓN DE RESIDENCIA FISCAL PARA SOCIEDADES</label>
+				</div>
+				<div class="col-span-12 md:col-span-2">
+					<app-jasper #resfiscaljur [componente]="componentehijo" [mostrarexcel]="false" metododescargar="descargarReporteResFiscalSociedades" class="!text-right">
+					</app-jasper>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1" *ngIf="tran==10 || tran==11">
+				<div class="col-span-12 md:col-span-10">
+					<label class="f-outputtext">SOLICITUD DE ACTUALIZACIÓN DE DATOS PERSONA JURÍDICA</label>
+				</div>
+				<div class="col-span-12 md:col-span-2">
+					<app-jasper #actdatosjur [componente]="componentehijo" [mostrarexcel]="false" metododescargar="descargarReporteActDatosJuridica" class="!text-right">
+					</app-jasper>
+				</div>
+			</div>
+
+		</div>
+		<footer>
+			<acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo" [mostrarConfirmar]="false" metodoCancelar="cerrarDialogoReportes"></acciones-dialogo>
+		</footer>
+	</form>
+</p-dialog>

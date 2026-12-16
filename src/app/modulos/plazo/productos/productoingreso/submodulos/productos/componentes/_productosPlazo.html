@@ -1,0 +1,121 @@
+<div class="f-contenedor-transaccion">
+	<form #formularioUsuario="ngForm" autocomplete="off">
+		<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+			<acciones-editar [formAcciones]="formularioUsuario" [componentes]="[componentehijo]" class="grid grid-cols-12 col-span-12 gap-1 mb-1"></acciones-editar>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-2">
+					<label for="nombre" class="f-outputlabel">Nombre</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<input class="!w-full" type="text" pInputText id="nombre" name="nombre" maxlength="100" mayusculas autofocus [(ngModel)]="registro.nombre" [disabled]="!editable" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-4">
+					<label for="basecalculo" class="f-outputlabel required">Base de cálculo</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<p-select class="w-full" appendTo="body" id="basecalculo" name="basecalculo" [options]="lbasecalculo" [(ngModel)]="registro.cbasecalculo" required [disabled]="!editable"
+						[filter]="true" filterBy="label"></p-select>
+				</div>
+			</div>
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-4">
+					<label for="frecuenciainteres" class="f-outputlabel required">Frecuencia</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<p-select class="w-full" appendTo="body" id="frecuenciainteres" name="frecuenciainteres" [options]="lfrecuenciainteres" [(ngModel)]="registro.cfrecuecia" required
+						[disabled]="!editable" [filter]="true" filterBy="label">
+					</p-select>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-2">
+					<label for="mantnumero" class="f-outputlabel">Mantiene número en renovación</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<p-checkbox size="large" id="mantnumero" name="mantnumero" [(ngModel)]="registro.mantienenumero" [binary]="true" [disabled]="!editable"></p-checkbox>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-2">
+					<label for="manttasa" class="f-outputlabel">Mantiene tasa en renovación</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<p-checkbox size="large" id="manttasa" name="manttasa" [(ngModel)]="registro.mantienetasa" [binary]="true" [disabled]="!editable"></p-checkbox>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-2">
+					<label for="precancela" class="f-outputlabel">Permite precancelación</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<p-checkbox size="large" id="precancela" name="precancela" [(ngModel)]="registro.permiteprecancelacion" [binary]="true" [disabled]="!editable"></p-checkbox>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-2">
+					<label for="intanticipado" class="f-outputlabel">Interés anticipado</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<p-checkbox size="large" id="intanticipado" name="intanticipado" [(ngModel)]="registro.interesanticipado" [binary]="true" [disabled]="!editable"></p-checkbox>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-2">
+					<label for="plazomin" class="f-outputlabel">Plazo mínimo</label>
+				</div>
+				<div class="col-span-12 md:col-span-1">
+					<input class="!w-full" type="text" pInputText id="plazomin" name="plazomin" maxlength="4" entero [(ngModel)]="registro.plazominimo" [disabled]="!editable" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-2">
+					<label for="plazomax" class="f-outputlabel">Plazo máximo</label>
+				</div>
+				<div class="col-span-12 md:col-span-1">
+					<input class="!w-full" type="text" pInputText id="plazomax" name="plazomax" maxlength="4" entero [(ngModel)]="registro.plazomaximo" [disabled]="!editable" />
+				</div>
+			</div>
+
+
+			<div class="grid grid-cols-12 col-span-6 gap-1">
+				<div class="col-span-12 md:col-span-6">
+					<label for="menoredad" class="f-outputlabel">Menor de edad:</label>
+				</div>
+				<div class="col-span-12 md:col-span-6">
+					<p-checkbox size="large" id="menoredad" name="menoredad" [(ngModel)]="registro.menoredad" [binary]="true" [disabled]="!editable"></p-checkbox>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="grid grid-cols-12 col-span-6 gap-1">
+					<div class="col-span-12 md:col-span-6">
+						<label for="edadmin" class="f-outputlabel ">Edad mínima:</label>
+					</div>
+					<div class="col-span-12 md:col-span-6">
+						<input class="!w-full" type="text" pInputText id="edadmin" name="edadmin" [(ngModel)]="registro.edadminima" entero maxlength="2" [disabled]="!editable" />
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-6 gap-1">
+					<div class="col-span-12 md:col-span-6">
+						<label for="edadmax" class="f-outputlabel ">Edad máxima:</label>
+					</div>
+					<div class="col-span-12 md:col-span-6">
+						<input class="!w-full" type="text" pInputText id="edadmax" name="edadmax" [(ngModel)]="registro.edadmaxima" entero maxlength="2" [disabled]="!editable" />
+					</div>
+				</div>
+			</div>
+
+		</div>
+	</form>
+
+</div>

@@ -1,0 +1,19 @@
+<div class="f-contenedor-transaccion">
+
+  <div class="f-acciones-cabecera grid grid-cols-1">
+    <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+  </div>
+
+  <form #formFiltros="ngForm" class="f-filtros border border-1">
+    <app-lov-empleado-cargo (eventoCargo)="fijarLovCargoEmpleadoSelec($event)"></app-lov-empleado-cargo>
+  </form>
+
+  <form #formularioPersona="ngForm" autocomplete="off">
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+      <div class="col-span-12">
+        <app-docs-transaccion [componenteprincipal]="componentehijo"></app-docs-transaccion>
+      </div>
+    </div>
+  </form>
+
+</div>

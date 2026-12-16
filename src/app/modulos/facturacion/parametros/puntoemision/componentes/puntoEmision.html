@@ -1,0 +1,149 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+    </div>
+
+    <div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12" style="max-height: 300px;">
+            <p-table [value]="lregistros" [scrollable]="true" sortField="num" scrollHeight="475px">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Agencias</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th class="!text-right">Código</th>
+                        <th class="!text-right">Sucursal</th>
+                        <th class="!text-right">Agencia</th>
+                        <th class="!text-right">Numero Punto Emision</th>
+                        <th class="!text-right">Tipo Documento</th>
+                        <th class="!text-right">Activo</th>
+                        <th class="!text-right">Numero Documento Actual</th>
+                        <th class="!text-right">Acciones</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td class="text-left text-sm-right">
+                            {{reg.pk.cpuntoemision}}
+                        </td>
+                        <td class="text-left text-sm-right">
+                            {{ reg.mdatos.csucursal}}
+                        </td>
+                        <td class="text-left text-sm-right">
+                            {{ reg.mdatos.cagencia}}
+                        </td>
+
+                        <td class="text-left text-sm-right">
+                            {{reg.numpuntoemision}}
+                        </td>
+
+                        <td class="text-left text-sm-right">
+                            {{ reg.mdatos.tipodoccdet}}
+                        </td>
+                        <td class="text-left text-sm-right">
+                            <p-checkbox size="large" [ngModel]="reg.activo" [binary]="true" [disabled]="true"></p-checkbox>
+                        </td>
+                        <td class="text-left text-sm-right">
+                            {{ reg.numdocumentoactual}}
+                        </td>
+                        <td width="100">
+                            <div class="f-table-actions text-left text-sm-right">
+                                <acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="summary">
+                    <div class="f-acciones-footer" *ngIf="ins">
+                        <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+                    </div>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>
+
+
+<p-dialog appendTo="body" header="Punto de Emision" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" [style]="{width: '600px'}" [modal]="true" position="center"
+    [style]="{width: '700px'} " [contentStyle]="{'overflow':'visible'}">
+    <form #formDialogo="ngForm" autocomplete="off">
+        <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="cpuntoemision" class="f-outputlabel required">Punto de Emision</label>
+                </div>
+                <div class="col-span-12 md:col-span-2">
+                    <input class="!w-full" type="text" pInputText name="cpuntoemision" [(ngModel)]="registro.pk.cpuntoemision" required mayusculas maxlength="2"
+                        [disabled]="!editable || !registro.esnuevo" />
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="csucursal" class="f-outputlabel">Sucursal</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <p-select class="w-full" appendTo="body" id="csucursal" name="csucursal" [options]="lsucursales" [(ngModel)]="registro.csucursal" [filter]="true" filterBy="label"
+                        (onChange)="fijarListaAgencias($event.value)" [disabled]="!editable">
+                    </p-select>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="cagencia" class="f-outputlabel">Agencia</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <p-select class="w-full" appendTo="body" id="cagencia" name="cagencia" [options]="lagencias" [(ngModel)]="registro.cagencia" [filter]="true" filterBy="label"
+                        [disabled]="!editable">
+                    </p-select>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="numpuntoemision" class="f-outputlabel required">Numero Punto Emision</label>
+                </div>
+                <div class="col-span-12 md:col-span-2">
+                    <input class="!w-full" type="text" pInputText name="numpuntoemision" [(ngModel)]="registro.numpuntoemision" required mayusculas maxlength="2"
+                        [disabled]="!editable || !registro.esnuevo" />
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="tdocumento" class="f-outputlabel">Tipo Documento</label>
+                </div>
+                <div class="col-span-12 md:col-span-4">
+                    <p-select class="w-full" appendTo="body" name="tdocumento" [options]="ltdoc" [(ngModel)]="registro.tipodoccdet" required
+                        (onChange)="registrarEtiqueta(registro, ltdoc, 'tipodoccdet', 'tipodoccdet')" [disabled]="!editable" [filter]="true" filterBy="label"></p-select>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="activo" class="f-outputlabel required">Activo</label>
+                </div>
+                <div class="col-span-12 md:col-span-2">
+                    <p-checkbox size="large" name="activo" [(ngModel)]="registro.activo" [binary]="true" [disabled]="!editable"></p-checkbox>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="numdocumentoactual" class="f-outputlabel required">Numero Documento Actual</label>
+                </div>
+                <div class="col-span-12 md:col-span-2">
+                    <input class="!w-full" type="text" pInputText name="numdocumentoactual" [(ngModel)]="registro.numdocumentoactual" required mayusculas maxlength="9"
+                        [disabled]="!editable || !registro.esnuevo" />
+                </div>
+            </div>
+        </div>
+        <footer>
+            <acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo"></acciones-dialogo>
+        </footer>
+    </form>
+</p-dialog>

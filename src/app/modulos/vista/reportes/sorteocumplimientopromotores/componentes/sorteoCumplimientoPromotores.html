@@ -1,0 +1,39 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+    </div>
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 mb-1 border border-1 justify-center">
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div class="col-span-12 md:col-span-2">
+                <label for="codsorteo" class="f-outputlabel required">Código sorteo</label>
+            </div>
+            <div class="col-span-12 md:col-span-1">
+                <input class="!w-full" type="text" pInputText id="sini" name="sini" [(ngModel)]="mcampos.sorteo" [disabled]="true" />
+            </div>
+            <div class="col-span-12 md:col-span-3">
+                <p-select class="w-full" appendTo="body" id="codsorteo" name="codsorteo" [options]="lcodsorteo" [(ngModel)]="mcampos.sorteo" [filter]="true" filterBy="label" required>
+                </p-select>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div class="col-span-12 md:col-span-2">
+                <label for="nventas" class="f-outputlabel required">Mes de corte:</label>
+            </div>
+            <div class="col-span-12 md:col-span-4">
+                <p-datepicker appendTo="body" name="fcorte" [(ngModel)]="mfiltros.messeleccionado" [showIcon]="true" view="month" dateFormat="mm/yy"></p-datepicker>
+            </div>
+        </div>
+    </form>
+
+    <div class="f-datacontent grid grid-cols-12 gap-1">
+        <div class="grid grid-cols-12 col-span-12 md:col-span-6 md:col-start-4 gap-1">
+            <div class="col-span-12 md:col-span-3">
+                <label class="f-outputlabel">Descarga Reporte</label>
+            </div>
+            <div class="col-span-12 md:col-span-8">
+                <app-jasper #vista [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporte"></app-jasper>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,139 @@
+<div class="f-contenedor-transaccion grid grid-cols-12 col-span-12 gap-1 mb-1">
+	<div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Rubros</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="80" class="!text-right">Módulo</th>
+						<th width="80" class="!text-right">Transacción</th>
+						<th class="!text-left">Nombre transacción</th>
+						<th width="80" class="!text-right">Código rubro</th>
+						<th width="150" class="!text-left">Código saldo</th>
+						<th class="!text-left">Saldo</th>
+						<th width="130" class="!text-center">Calcula valores?</th>
+						<th width="100" class="!text-left">Acciones</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td width="80" class="!text-right">{{reg.pk.cmodulo}}</td>
+						<td width="80" class="!text-right">{{reg.pk.ctransaccion}}</td>
+						<td class="!text-left">{{reg.mdatos.ntransaccion}}</td>
+						<td width="80" class="!text-right">{{reg.pk.crubro}}</td>
+						<td width="150" class="!text-left">{{reg.mdatos.csaldo}}</td>
+						<td class="!text-left">{{reg.mdatos.nsaldo}}</td>
+						<td width="130">
+							<div class="flex justify-center">
+								<p-checkbox size="large" [ngModel]="reg.calculavalores" [binary]="true" [disabled]="true"></p-checkbox>
+							</div>
+						</td>
+						<td width="100">
+							<div class="f-table-actions">
+								<acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary">
+					<div class="f-acciones-footer" *ngIf="ins">
+						<button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+					</div>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>
+
+
+<p-dialog appendTo="body" header="Rubro" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center">
+	<form #formDialogoRubroTran="ngForm" autocomplete="off">
+		<div class="f-dialogo" style="max-width: 700px">
+			<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="cmodulo" class="f-outputlabel required">Módulo</label>
+					</div>
+					<div class="col-span-9 md:col-span-8">
+						<input class="!w-full" id="cmodulo" name="cmodulo" type="text" pInputText [(ngModel)]="registro.pk.cmodulo" [readOnly]="true" />
+					</div>
+
+					<div class="col-span-12 md:col-span-4">
+						<label for="cmodulo" class="f-outputlabel required">Transacción</label>
+					</div>
+					<div class="col-span-9 md:col-span-8">
+						<input class="!w-full" id="ctransaccion" name="ctransaccion" type="text" pInputText [(ngModel)]="registro.pk.ctransaccion" [readOnly]="true" />
+					</div>
+
+					<div class="col-span-12 md:col-span-4">
+						<label for="cmodulo" class="f-outputlabel required">Nombre transacción</label>
+					</div>
+					<div class="col-span-9 md:col-span-8">
+						<input class="!w-full" id="ntransaccion" name="ntransaccion" type="text" pInputText [(ngModel)]="registro.mdatos.ntransaccion" [readOnly]="true" />
+					</div>
+
+					<div class="col-span-12 md:col-span-4">
+						<label for="cmodulo" class="f-outputlabel required">Código rubro</label>
+					</div>
+					<div class="col-span-9 md:col-span-8">
+						<input class="!w-full" id="crubro" name="crubro" type="text" pInputText [(ngModel)]="registro.pk.crubro" [readOnly]="true" />
+					</div>
+
+					<div class="col-span-12 md:col-span-4">
+						<label for="cmodulo" class="f-outputlabel required">Código saldo</label>
+					</div>
+					<div class="col-span-9 md:col-span-8">
+						<input class="!w-full" id="csaldo" name="csaldo" type="text" pInputText [(ngModel)]="registro.mdatos.csaldo" [readOnly]="true" />
+					</div>
+
+					<div class="col-span-12 md:col-span-4">
+						<label for="cmodulo" class="f-outputlabel required">Saldo</label>
+					</div>
+					<div class="col-span-9 md:col-span-7">
+						<input class="!w-full" id="nsaldo" name="nsaldo" type="text" pInputText [(ngModel)]="registro.mdatos.nsaldo" [readOnly]="true" />
+					</div>
+
+					<div class="col-span-1">
+						<button pButton type="button" id="lovconcepto" name="lovconcepto" (click)="mostrarLovRubroTransaccion()" icon="pi pi-directions" class="p-button-rounded" class="f-float-left">
+						</button>
+					</div>
+					<app-lov-rubrotransaccion (eventoRetornoLov)=fijarLovRubroTransaccionSelec($event)></app-lov-rubrotransaccion>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="crubropantalla" class="f-outputlabel required">Rubro pantalla</label>
+					</div>
+					<div class="col-span-12 md:col-span-2">
+						<input class="!w-full" type="text" pInputText id="crubropantalla" name="crubropantalla" [(ngModel)]="registro.crubropantalla" required entero maxlength="3"
+							[disabled]="!editable" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="rubromontobase" class="f-outputlabel ">Rubro monto base</label>
+					</div>
+					<div class="col-span-12 md:col-span-2">
+						<input class="!w-full" type="text" pInputText id="rubromontobase" name="rubromontobase" [(ngModel)]="registro.rubromontobase" entero maxlength="3" [disabled]="!editable" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="calculavalores" class="f-outputlabel ">Calcula valores?</label>
+					</div>
+					<div class="col-span-12 md:col-span-2">
+						<p-checkbox size="large" name="calculavalores" [(ngModel)]="registro.calculavalores" [binary]="true" [disabled]="!editable"></p-checkbox>
+					</div>
+				</div>
+			</div>
+			<footer>
+				<acciones-dialogo [formAcciones]="formDialogoRubroTran" [componente]="componentehijo"></acciones-dialogo>
+			</footer>
+		</div>
+	</form>
+</p-dialog>

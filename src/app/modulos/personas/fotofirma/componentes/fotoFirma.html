@@ -1,0 +1,134 @@
+<div class="f-contenedor-transaccion">
+  <div class="f-acciones-cabecera grid grid-cols-1">
+    <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+  </div>
+
+
+  <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 border border-1">
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+      <div class="col-span-12 md:col-span-2">
+        <label for="fcpersona" class="f-outputlabel required">Persona</label>
+      </div>
+      <div class="col-span-3 md:col-span-1">
+        <input class="!w-full" name="fcpersona" type="text" pInputText [ngModel]="registro.pk.cpersona" required [readOnly]="true" />
+      </div>
+      <div class="col-span-8 md:col-span-3">
+        <input class="!w-full" type="text" pInputText id="npersona" name="npersona" [(ngModel)]="registro.nombre" [readOnly]="true" />
+      </div>
+      <div class="col-span-1 md:col-span-3">
+        <button pButton type="button" id="lovpersona" name="lovpersona" (click)="mostrarLovPersona()" icon="pi pi-directions" class="p-button-rounded" autofoco>
+        </button>
+      </div>
+      <app-lov-personas (eventoCliente)="fijarLovPersonaSelec($event)"></app-lov-personas>
+    </div>
+  </form>
+
+
+  <form #formularioPersona="ngForm" autocomplete="off">
+    <div class="f-datacontent grid grid-cols-12 gap-1">
+      <!-- <acciones-editar [formAcciones]="formularioPersona" [componentes]="[componentehijo]" class="grid grid-cols-12 col-span-12 gap-1 mb-1"></acciones-editar> -->
+      <div class="col-span-12">
+        <div class="title_separator">
+          <i class="material-icons">adjust</i>
+          <span>Información de la persona</span>
+        </div>
+        <hr />
+      </div>
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-2">
+          <label for="identificacion" class="f-outputlabel required">Identificación</label>
+        </div>
+        <div class="col-span-12 md:col-span-4">
+          <input class="!w-full" type="text" pInputText id="identificacion" name="identificacion" [(ngModel)]="registro.identificacion" required [readOnly]="true" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-2">
+          <label for="nombre" class="f-outputlabel required">Nombre</label>
+        </div>
+        <div class="col-span-12 md:col-span-4">
+          <input class="!w-full" type="text" pInputText id="nombre" name="nombre" [(ngModel)]="registro.nombre" required [readOnly]="true" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-2">
+          <label for="email" class="f-outputlabel required">Email</label>
+        </div>
+        <div class="col-span-12 md:col-span-4">
+          <input class="!w-full" type="text" pInputText id="email" name="email" [(ngModel)]="registro.email" [readOnly]="true" />
+        </div>
+      </div>
+
+      <!-- <div class="col-span-12">
+        <div class="title_separator">
+          <i class="material-icons">adjust</i>
+          <span>Fotos de la persona</span>
+        </div>
+        <hr />
+      </div>
+      <div class="col-span-6">
+        <div class="col-span-12 md:col-span-4">
+          <label for="archivofirma" class="f-outputlabel required">Foto firma</label>
+        </div>
+        <div class="col-span-12 md:col-span-8" *ngIf="marchivosngstr['carchivofirma'] != undefined">
+          <img id="archivofirma" name="archivofirma" [src]="marchivosngstr['carchivofirma']" height="150" width="200" />
+        </div>
+        <div class="col-span-4"></div>
+        <div class="col-span-3">
+          <p-fileUpload [chooseLabel]="nombreArchivoGeneral || 'Escoger archivo'" [chooseIcon]="!estaVacio(nombreArchivoGeneral) ? 'pi pi-check' : 'pi pi-upload'"[auto]="true"  id="uploadarchivofirma" name="fotos[]" mode="basic" (onSelect)="onSelectArchivoFirma($event)" class="upload-hidden" accept="image/*" [uploadLabel]="" [maxFileSize]="1000000"
+            *ngIf="editable" chooseLabel="Escoger imagen firma">
+          </p-fileUpload>
+        </div>
+      </div>
+
+      <div class="col-span-6">
+        <div class="col-span-12 md:col-span-4">
+          <label for="archivofoto" class="f-outputlabel required">Foto perfil</label>
+        </div>
+        <div class="col-span-12 md:col-span-8" *ngIf="marchivosngstr['carchivofoto'] != undefined">
+          <img id="archivofoto" name="archivofoto" [src]="marchivosngstr['carchivofoto']" height="150" width="150" />
+        </div>
+
+        <div class="col-span-12 md:col-span-4"></div>
+        <div class="col-span-6 md:col-span-4">
+          <p-fileUpload [chooseLabel]="nombreArchivoGeneral || 'Escoger archivo'" [chooseIcon]="!estaVacio(nombreArchivoGeneral) ? 'pi pi-check' : 'pi pi-upload'"[auto]="true"  id="uploadarchivofoto" name="fotos[]" mode="basic" (onSelect)="onSelectArchivoFoto($event)" class="upload-hidden" accept="image/*" [uploadLabel]="" [maxFileSize]="1000000"
+            *ngIf="editable" chooseLabel="Escoger imagen foto">
+          </p-fileUpload>
+        </div>
+
+        <div class="col-span-12"></div>
+        <div class="col-span-12 md:col-span-4"></div>
+        <div class="col-span-6 md:col-span-4">
+          <button pButton type="button" label="Webcam" style="" class="" icon="pi pi-comments" (click)="mostrarCamaraFotoPerfil()" *ngIf="editable"></button>
+        </div>
+      </div> -->
+
+      <div class="col-span-12">
+        <app-docs-carga-transaccion [componenteprincipal]="componentehijo" [rutasDocumentos]="this.inicializarRutasPrueba()"></app-docs-carga-transaccion>
+      </div>
+    </div>
+  </form>
+
+
+  <p-dialog appendTo="body" header="Webcam" [(visible)]="mostrarDialogoFotoPerfil" [modal]="true" position="center" [closable]="false">
+    <div class="f-dialogo" style="max-width: 500px">
+      <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+          <div class="col-span-12">
+            <label class="f-outputlabel required">Foto de perfil</label>
+          </div>
+          <div class="col-span-12">
+            <app-camara></app-camara>
+          </div>
+          <div class="col-span-12">
+            <span [hidden]="!camaraComponent.showVideo"><button pButton type="button" label="Aceptar foto" class="f-btn" icon="fa fa-photo" (click)="obtenerCamaraFotoPerfil()"></button></span>
+            <button pButton type="button" label="Cancelar" class="f-btn p-button-warn" icon="fa fa-photo" (click)="cancelarCamara()"></button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </p-dialog>
+</div>

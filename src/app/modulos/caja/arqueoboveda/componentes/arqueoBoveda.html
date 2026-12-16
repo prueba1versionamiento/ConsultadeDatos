@@ -1,0 +1,237 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="tran !== 54"></acciones-cabecera>
+    </div>
+
+    <div class="grid grid-cols-12">
+        <div class="col-span-12 md:col-span-8 md:col-start-3">
+
+            <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-2">
+                        <label for="fcmoneda" class="f-outputlabel required">Moneda</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-2">
+                        <p-select class="w-full" appendTo="body" id="fcmoneda" name="fcmoneda" [options]="lmonedas" [(ngModel)]="mfiltros.cmoneda" required [filter]="true" filterBy="label"></p-select>
+                    </div>
+                </div>
+            </form>
+
+            <div class="f-datacontent grid grid-cols-12 gap-1 mb-1" *ngIf="mostrardenomina">
+                <div class="col-span-12">
+                    <p-table [value]="ldenominaciones" [scrollable]="true" scrollHeight="350px" #tbldenomina sortField="pk.cdenominacion">
+                        <ng-template pTemplate="caption">
+                            <div class="text-lg font-bold">Declaración de efectivo para el arqueo de bóveda</div>
+                        </ng-template>
+                        <ng-template pTemplate="header">
+                            <tr>
+                                <th width="200">Denominación</th>
+                                <th width="80">Valor</th>
+                                <th width="80">Cantidad</th>
+                                <th width="80">Total</th>
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="body" let-reg>
+                            <tr>
+                                <td width="200">{{reg.mdatos.n_tipodenominacion}}</td>
+                                <td width="80" class="!text-right">{{reg.valordenominacion}}</td>
+                                <td width="80" class="!text-right"><input class="!w-full" type="text" pInputText [(ngModel)]="reg.cantidad" entero maxlength="8" (ngModelChange)="subTotal(reg)" /></td>
+                                <td width="80" class="!text-right">
+                                    <p-inputgroup styleClass="px-3">
+                                        <p-inputgroup-addon>
+                                            <i class="pi pi-dollar"></i>
+                                        </p-inputgroup-addon>
+                                        <div class="p-inputtext p-component text-right">
+                                            {{reg.total | number:'1.2-2'}}
+                                        </div>
+                                    </p-inputgroup>
+                                </td>
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="footer">
+                            <tr>
+                                <td width="200"></td>
+                                <td width="80"></td>
+                                <td width="80" class="!text-right">Total:</td>
+                                <td width="80" class="!text-right">
+                                    <p-inputgroup>
+                                        <p-inputgroup-addon>
+                                            <i class="pi pi-dollar"></i>
+                                        </p-inputgroup-addon>
+                                        <div class="p-inputtext p-component text-right">
+                                            {{totalDenomina | number:'1.2-2' }}
+                                        </div>
+                                    </p-inputgroup>
+                                </td>
+                            </tr>
+                        </ng-template>
+                    </p-table>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1"></div>
+                <div class="col-span-2"></div>
+                <div class="col-span-4">
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-6 md:col-span-6">
+                            <label for="cusuaut" class="f-outputlabel required">Usuario autorizador:</label>
+                        </div>
+                        <div class="col-span-6 md:col-span-6">
+                            <input class="!w-full" id="cusuaut" name="cusuaut" type="text" pInputText [(ngModel)]="usuarioArqueo" required mayusculas maxlength="20" />
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-6 md:col-span-6">
+                            <label for="clausu" class="f-outputlabel required">Clave de usuario:</label>
+                        </div>
+                        <div class="col-span-6 md:col-span-6">
+                            <input class="!w-full" id="clausu" name="clausu" type="password" pInputText [(ngModel)]="passWordArqueo" required maxlength="20" (keyup.enter)="ejecutarArqueo()" />
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-6 md:col-span-6">
+                            <button type="button" class="w-full" pButton label="Ejecutar arqueo" icon="pi pi-user" (click)="ejecutarArqueo()"></button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="mostrartrans">
+                <div class="col-span-12">
+                    <div class="title_separator f-margin-0">
+                        <i class="material-icons pi pi-user-outline"></i> <span>Detalle de Ingresos / Egresos</span>
+                    </div>
+                    <hr />
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-1">
+                        <label for="boveda" class="f-outputlabel">Saldo Boveda:</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-2">
+                        <input class="!w-full" id="boveda" name="boveda" type="text" pInputText required [ngModel]="totBoveda" [readOnly]="true" numero />
+                    </div>
+                    <div class="col-span-12 md:col-span-1" *ngIf="tran === 54">
+                        <label for="declarado" class="f-outputlabel">Declarado:</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-2" *ngIf="tran === 54">
+                        <input class="!w-full" id="declarado" name="declarado" type="text" pInputText required [ngModel]="totalDenomina" [readOnly]="true" numero />
+                    </div>
+                    <div class="col-span-12 md:col-span-1">
+                        <label for="sobrante" class="f-outputlabel ">Sobrante:</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-2">
+                        <input class="!w-full" id="sobrante" name="sobrante" type="text" pInputText required [ngModel]="totSobrante" [readOnly]="true" numero />
+                    </div>
+                    <div class="col-span-12 md:col-span-1">
+                        <label for="faltante" class="f-outputlabel ">Faltante:</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-2">
+                        <input class="!w-full" id="faltante" name="faltante" type="text" pInputText required [ngModel]="totFaltante" [readOnly]="true" numero />
+                    </div>
+                </div>
+
+                <div class="col-span-12">
+                    <p-table [value]="lmovingresos" [scrollable]="true" scrollHeight="350px" sortField="monto">
+                        <ng-template pTemplate="caption">
+                            <div class="text-lg font-bold">INGRESOS</div>
+                        </ng-template>
+                        <ng-template pTemplate="header">
+                            <tr>
+                                <th class="!text-center">Módulo</th>
+                                <th class="!text-center">Transacción</th>
+                                <th width="80" class="!text-right">Rubro</th>
+                                <th width="80" class="!text-right">Cantidad</th>
+                                <th width="80" class="!text-right">Total</th>
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="body" let-reg>
+                            <tr>
+                                <td class="!text-center">{{reg.nmodulo}}</td>
+                                <td class="!text-center">{{reg.ntransaccion}}</td>
+                                <td width="80" class="!text-right">{{reg.crubro}}</td>
+                                <td width="80" class="!text-right">{{reg.cantidad}}</td>
+                                <td width="80" class="!text-right">{{ reg.monto | number:'1.2-2'}}</td>
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="footer">
+                            <tr>
+                                <td colspan="4" class="!text-right">Total:</td>
+                                <td width="80" class="!text-right">{{ totIngreso }}</td>
+                            </tr>
+                        </ng-template>
+                    </p-table>
+                </div>
+
+                <div class="col-span-12">
+                    <p-table [value]="lmovegresos" [scrollable]="true" scrollHeight="350px" sortField="monto">
+                        <ng-template pTemplate="caption">
+                            <div class="text-lg font-bold">EGRESOS</div>
+                        </ng-template>
+                        <ng-template pTemplate="header">
+                            <tr>
+                                <th class="!text-center">Módulo</th>
+                                <th class="!text-center">Transacción</th>
+                                <th width="80" class="!text-right">Rubro</th>
+                                <th width="80" class="!text-right">Cantidad</th>
+                                <th width="80" class="!text-right">Total</th>
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="body" let-reg>
+                            <tr>
+                                <td class="!text-center">{{reg.nmodulo}}</td>
+                                <td class="!text-center">{{reg.ntransaccion}}</td>
+                                <td width="80" class="!text-right">{{reg.crubro}}</td>
+                                <td width="80" class="!text-right">{{reg.cantidad}}</td>
+                                <td width="80" class="!text-right">{{ reg.monto | number:'1.2-2'}}</td>
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="footer">
+                            <tr>
+                                <td colspan="4" class="!text-right">Total:</td>
+                                <td width="80" class="!text-right">{{ totEgreso }}</td>
+                            </tr>
+                        </ng-template>
+                    </p-table>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 flex justify-center gap-1 mb-1">
+                    <div class="grid grid-cols-12 col-span-8 gap-1">
+                        <div class="col-span-6 md:col-span-3">
+                            <label for="comentario" class="f-outputlabel">Comentario:</label>
+                        </div>
+                        <div class="col-span-6 md:col-span-9">
+                            <textarea variant="filled" class="!w-full" pTextarea id="comentario" name="comentario" rows="3" [(ngModel)]="comentario" maxlength="300"></textarea>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-12 col-span-4 gap-1">
+                        <div class="col-span-12">
+                            <button type="button" class="w-full" pButton label="Guardar comentario" icon="pi pi-save" *ngIf="mostrarbotoncomentario" (click)="guardarComentario()"></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="f-datacontent grid grid-cols-12 gap-1">
+                <div class="grid grid-cols-12 col-span-6 gap-1" *ngIf="mostrarjasper && tran == 53">
+                    <div class="col-span-12 md:col-span-3">
+                        <label class="f-outputlabel">Descargar reporte</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8 flex justify-end">
+                        <app-jasper #reptransacefe [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporte"></app-jasper>
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-6 gap-1" *ngIf="mostrarjasperarqueo && tran == 154">
+                    <div class="col-span-12 md:col-span-3">
+                        <label class="f-outputlabel">Arqueo Boveda</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8 flex justify-end">
+                        <app-jasper #reptransacefe [componente]="componentehijo" [formulario]="formFiltros" metododescargar="arqueoBoveda" [mostrarexcel]="false"></app-jasper>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

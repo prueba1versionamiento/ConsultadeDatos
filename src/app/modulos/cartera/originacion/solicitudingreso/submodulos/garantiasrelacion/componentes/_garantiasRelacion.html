@@ -1,0 +1,200 @@
+<div class="f-contenedor-transaccion">
+
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-2">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="350px" dataKey="idreg">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Garantías reales / financieras</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="120" class="!text-left">Operación</th>
+						<th class="!text-left">Tipo garantía</th>
+						<th class="!text-left">Tipo bien</th>
+						<th class="!text-left">Monto garantía</th>
+						<th class="!text-right">Porcentaje Cobertura</th>
+						<th class="!text-right">Monto cobertura</th>
+
+						@if(datos && datos.registro.tienegarantiafogeps){
+						<th class="!text-right">Monto FOGEPS</th>
+						}
+						<th class="!text-right">Orden</th>
+						<th width="100" class="!text-left">Acciones</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td width="120" class="!text-left">{{reg.pk.coperaciongarantia}}</td>
+						<td class="!text-left">{{reg.mdatos.ntipogarantia}}</td>
+						<td class="!text-left">{{reg.mdatos.ntipobien}}</td>
+						<td class="!text-left">{{reg.mdatos.montooriginal | number:'1.2-2'}}</td>
+						<td class="!text-right">{{reg.porcentajecobertura | number:'1.2-2'}}</td>
+						<td class="!text-right">{{reg.montocobertura | number:'1.2-2'}}</td>
+
+						@if(datos && datos.registro.tienegarantiafogeps){
+						<td class="!text-right">{{datos.registro.montofogeps | number:'1.2-2'}}</td>
+						}
+
+						<td class="!text-right">{{reg.orden}}</td>
+						<td width="100">
+							<div class="f-table-actions">
+								<acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary">
+					<div class="f-acciones-footer" *ngIf="ins">
+						<button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Agregar" class="f-btn f-float-left p-button-warn"></button>
+					</div>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>
+
+<p-dialog appendTo="body" header="Garantías relacionadas" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center">
+	<div class="col-span-12">
+		<app-alert-dialog></app-alert-dialog>
+	</div>
+
+	<form #formDialogoGar="ngForm" autocomplete="off">
+		<div class="f-dialogo" style="max-width: 700px">
+			<div class="f-datacontent grid grid-cols-12 gap-1">
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="operacion" class="f-outputlabel required">Garantía</label>
+					</div>
+					<div class="col-span-12 md:col-span-3">
+						<input class="!w-full" type="text" pInputText name="operacion" maxlength="10" required [(ngModel)]="registro.pk.coperaciongarantia" [disabled]="true" />
+					</div>
+					<div class="col-span-12 md:col-span-1">
+						<button pButton type="button" name="lovoperacion" (click)="mostrarLovOperacion()" icon="pi pi-directions" class="p-button-rounded"></button>
+					</div>
+					<app-lov-operacion-gar (eventoOperCartera)="fijarLovOperacionSelec($event)"></app-lov-operacion-gar>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="tipogar" class="f-outputlabel required">Tipo garantía</label>
+					</div>
+					<div class="col-span-12 md:col-span-9">
+						<input class="!w-full" type="text" pInputText name="tipogar" [(ngModel)]="registro.mdatos.ntipogarantia" required [readOnly]="true" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="tipobien" class="f-outputlabel required">Tipo de bien</label>
+					</div>
+					<div class="col-span-12 md:col-span-9">
+						<input class="!w-full" type="text" pInputText name="tipobien" [(ngModel)]="registro.mdatos.ntipobien" required [readOnly]="true" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="montooriginal" class="f-outputlabel required">Monto</label>
+					</div>
+					<div class="col-span-12 md:col-span-4">
+						<input class="!w-full" type="text" pInputText name="montooriginal" [(ngModel)]="registro.mdatos.montooriginal" required [readOnly]="true" />
+					</div>
+				</div>
+
+				<div *ngIf="registro.mdatos.ctipogarantia === 'A16'" class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="porcentajecoberturafogeps" class="f-outputlabel required">Porcentaje cobertura fogeps</label>
+					</div>
+					<div class="col-span-12 md:col-span-4">
+						<p-select class="w-full" appendTo="body" name="porcentajecoberturafogeps" [options]="lcoberturagarantiacobro" [(ngModel)]="datos.registro.coberturafogeps"
+							[disabled]="!editable || !registro.esnuevo" (onChange)="calcularMontoFogeps()" optionLabel="label" optionValue="value" placeholder="Seleccione" required>
+						</p-select>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="orden" class="f-outputlabel required">Orden</label>
+					</div>
+					<div class="col-span-12 md:col-span-2">
+						<input class="!w-full" type="text" pInputText name="orden" [(ngModel)]="registro.orden" required entero maxlength="2" [readOnly]="true" />
+					</div>
+				</div>
+
+				<ng-container *ngIf="!this.estaVacio(this.mcampos.esvehivulo) && this.mcampos.esvehivulo">
+					<div class="col-span-12">
+						<div class="title_separator">
+							<i class="material-icons">adjust</i>
+							<span>Información adicional</span>
+						</div>
+						<hr />
+					</div>
+
+					<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+
+
+						<div class="grid grid-cols-12 col-span-6 gap-1">
+							<div class="col-span-12 md:col-span-6">
+								<label for="ntipovehiculo" class="f-outputlabel required">Tipo Vehículos</label>
+							</div>
+							<div class="col-span-12 md:col-span-6">
+								<input class="!w-full" type="text" pInputText name="ntipovehiculo" [(ngModel)]="registro.mdatos.ntipovehiculo" [readOnly]="true" />
+							</div>
+						</div>
+
+						<div class="grid grid-cols-12 col-span-6 gap-1">
+							<div class="col-span-12 md:col-span-6">
+								<label for="nmarca" class="f-outputlabel required">Marca de Vehículo</label>
+							</div>
+							<div class="col-span-12 md:col-span-6">
+								<input class="!w-full" type="text" pInputText name="nmarca" [(ngModel)]="registro.mdatos.nmarca" [readOnly]="true" />
+							</div>
+						</div>
+
+						<div class="grid grid-cols-12 col-span-6 gap-1">
+							<div class="col-span-12 md:col-span-6">
+								<label for="nmodelo" class="f-outputlabel required">Modelo de Vehículo</label>
+							</div>
+							<div class="col-span-12 md:col-span-6">
+								<input class="!w-full" type="text" pInputText name="nmodelo" [(ngModel)]="registro.mdatos.nmodelo" [readOnly]="true" />
+							</div>
+						</div>
+
+						<div class="grid grid-cols-12 col-span-6 gap-1">
+							<div class="col-span-12 md:col-span-6">
+								<label for="placa" class="f-outputlabel required">Placa</label>
+							</div>
+							<div class="col-span-12 md:col-span-6">
+								<input class="!w-full" type="text" pInputText name="placa" [(ngModel)]="registro.mdatos.nplaca" [readOnly]="true" />
+							</div>
+						</div>
+
+
+						<div class="grid grid-cols-12 col-span-6 gap-1">
+							<div class="col-span-12 md:col-span-6">
+								<label for="numerochasis" class="f-outputlabel required">Número chasis</label>
+							</div>
+							<div class="col-span-12 md:col-span-6">
+								<input class="!w-full" type="text" pInputText name="numerochasis" [(ngModel)]="registro.mdatos.nnumerochasis" [readOnly]="true" />
+							</div>
+						</div>
+
+						<div class="grid grid-cols-12 col-span-6 gap-1">
+							<div class="col-span-12 md:col-span-6">
+								<label for="aniofabrica" class="f-outputlabel required">Año fabricación</label>
+							</div>
+							<div class="col-span-12 md:col-span-6">
+								<input class="!w-full" type="text" pInputText name="aniofabrica" [(ngModel)]="registro.mdatos.aniofabrica" [readOnly]="true" />
+							</div>
+						</div>
+					</div>
+				</ng-container>
+
+			</div>
+			<footer>
+				<acciones-dialogo [formAcciones]="formDialogoGar" [componente]="componentehijo"></acciones-dialogo>
+			</footer>
+		</div>
+	</form>
+</p-dialog>

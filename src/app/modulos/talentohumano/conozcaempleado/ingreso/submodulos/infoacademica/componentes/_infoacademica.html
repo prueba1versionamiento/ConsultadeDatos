@@ -1,0 +1,367 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="col-span-12">
+            <div class="title_separator_bg">
+                <i class="material-icons">label_outline</i>
+                <span>Información académica</span>
+            </div>
+            <hr />
+        </div>
+    </div>
+    <p-accordion [multiple]="true">
+        <p-accordionTab header="Secundaria" [selected]="true" class="text-base">
+            <div class="f-contenedor-transaccion">
+                <div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12" style="max-height: 500px;">
+                        <p-table [value]="obtenerLista('SEC')" [scrollable]="true" scrollHeight="475px">
+                            <ng-template pTemplate="header">
+
+                                <tr>
+                                    <th class="!text-left">N.</th>
+                                    <th class="!text-left">Institución</th>
+                                    <th class="!text-left">Título Obtenido</th>
+                                    <th width="100" class="!text-left">Acciones</th>
+                                </tr>
+                            </ng-template>
+                            <ng-template pTemplate="body" let-reg let-index="rowIndex">
+                                <tr>
+                                    <td class="!text-left">{{index +1}}</td>
+                                    <td class="!text-left">{{reg.institucion}}</td>
+                                    <td class="!text-left">{{reg.titulo}}</td>
+                                    <td width="100">
+                                        <div class="f-table-actions">
+                                            <acciones-reg [componente]="componentehijo" [reg]="reg" [mostrarVisualizar]="true"></acciones-reg>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </ng-template>
+                            <ng-template pTemplate="summary">
+                                <div class="f-acciones-footer" *ngIf="ins">
+                                    <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="NuevoRegistro('SEC')" label="Nuevo"
+                                        class="f-btn f-float-left p-button-warn"></button>
+                                </div>
+                            </ng-template>
+                        </p-table>
+                    </div>
+                </div>
+            </div>
+        </p-accordionTab>
+        <p-accordionTab header="Superior" class="text-base" [selected]="todosSeleccionados">
+            <div class="f-contenedor-transaccion">
+                <div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12" style="max-height: 500px;">
+                        <p-table [value]="obtenerLista('SUP')" [scrollable]="true" scrollHeight="475px">
+                            <ng-template pTemplate="header">
+                                <tr>
+                                    <th class="!text-left">N.</th>
+                                    <th class="!text-left">Universidad o institución</th>
+                                    <th class="!text-left">Facultad</th>
+                                    <th class="!text-left">Especialidad</th>
+                                    <th class="!text-left">Título Obtenido</th>
+                                    <th class="!text-left">Estado</th>
+                                    <th width="100" class="!text-left">Acciones</th>
+                                </tr>
+                            </ng-template>
+                            <ng-template pTemplate="body" let-reg let-index="rowIndex">
+                                <tr>
+                                    <td class="!text-left">{{index +1}}</td>
+                                    <td class="!text-left">{{reg.institucion}}</td>
+                                    <td class="!text-left">{{reg.facultad}}</td>
+                                    <td class="!text-left">{{reg.especialidad}}</td>
+                                    <td class="!text-left">{{reg.titulo}}</td>
+                                    <td class="!text-left">{{reg.mdatos.mestadocdetalle}}</td>
+                                    <td width="100">
+                                        <div class="f-table-actions">
+                                            <acciones-reg [componente]="componentehijo" [reg]="reg" [mostrarVisualizar]="true"></acciones-reg>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </ng-template>
+                            <ng-template pTemplate="summary">
+                                <div class="f-acciones-footer" *ngIf="ins">
+                                    <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="NuevoRegistro('SUP')" label="Nuevo"
+                                        class="f-btn f-float-left p-button-warn"></button>
+                                </div>
+                            </ng-template>
+                        </p-table>
+                    </div>
+                </div>
+            </div>
+        </p-accordionTab>
+
+        <p-accordionTab header="Estudios de postgrado" class="text-base" [selected]="todosSeleccionados">
+            <div class="f-contenedor-transaccion">
+                <div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12" style="max-height: 500px;">
+                        <p-table [value]="obtenerLista('POS')" [scrollable]="true" scrollHeight="475px">
+                            <ng-template pTemplate="header">
+                                <tr>
+                                    <th class="!text-left">N.</th>
+                                    <th class="!text-left">Universidad o institución</th>
+                                    <th class="!text-left">Facultad</th>
+                                    <th class="!text-left">Especialidad</th>
+                                    <th class="!text-left">Título Obtenido</th>
+                                    <th class="!text-left">Estado</th>
+                                    <th width="100" class="!text-left">Acciones</th>
+                                </tr>
+                            </ng-template>
+                            <ng-template pTemplate="body" let-reg let-index="rowIndex">
+                                <tr>
+                                    <td class="!text-left">{{index +1}}</td>
+                                    <td class="!text-left">{{reg.institucion}}</td>
+                                    <td class="!text-left">{{reg.facultad}}</td>
+                                    <td class="!text-left">{{reg.especialidad}}</td>
+                                    <td class="!text-left">{{reg.titulo}}</td>
+                                    <td class="!text-left">{{reg.mdatos.mestadocdetalle}}</td>
+                                    <td width="100">
+                                        <div class="f-table-actions">
+                                            <acciones-reg [componente]="componentehijo" [reg]="reg" [mostrarVisualizar]="true"></acciones-reg>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </ng-template>
+                            <ng-template pTemplate="summary">
+                                <div class="f-acciones-footer" *ngIf="ins">
+                                    <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="NuevoRegistro('POS')" label="Nuevo"
+                                        class="f-btn f-float-left p-button-warn"></button>
+                                </div>
+                            </ng-template>
+                        </p-table>
+                    </div>
+                </div>
+            </div>
+        </p-accordionTab>
+
+        <p-accordionTab header="Estudios actuales" class="text-base" [selected]="todosSeleccionados">
+            <div class="f-contenedor-transaccion">
+                <div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12" style="max-height: 500px;">
+                        <p-table [value]="obtenerLista('ACT')" [scrollable]="true" scrollHeight="475px">
+                            <ng-template pTemplate="header">
+                                <tr>
+                                    <th class="!text-left">N.</th>
+                                    <th class="!text-left">Universidad o institución</th>
+                                    <th class="!text-left">Facultad</th>
+                                    <th class="!text-left">Especialidad</th>
+                                    <th class="!text-left">Título Obtenido</th>
+                                    <th class="!text-left">Nivel Actual</th>
+                                    <th width="100" class="!text-left">Acciones</th>
+                                </tr>
+                            </ng-template>
+                            <ng-template pTemplate="body" let-reg let-index="rowIndex">
+                                <tr>
+                                    <td class="!text-left">{{index +1}}</td>
+                                    <td class="!text-left">{{reg.institucion}}</td>
+                                    <td class="!text-left">{{reg.facultad}}</td>
+                                    <td class="!text-left">{{reg.especialidad}}</td>
+                                    <td class="!text-left">{{reg.titulo}}</td>
+                                    <td class="!text-left">{{reg.nivelactual}}</td>
+                                    <td width="100">
+                                        <div class="f-table-actions">
+                                            <acciones-reg [componente]="componentehijo" [reg]="reg" [mostrarVisualizar]="true"></acciones-reg>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </ng-template>
+                            <ng-template pTemplate="summary">
+                                <div class="f-acciones-footer" *ngIf="ins">
+                                    <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="NuevoRegistro('ACT')" label="Nuevo"
+                                        class="f-btn f-float-left p-button-warn"></button>
+                                </div>
+                            </ng-template>
+                        </p-table>
+                    </div>
+                </div>
+            </div>
+        </p-accordionTab>
+
+        <p-accordionTab header="Instrucción informal" class="text-base" [selected]="todosSeleccionados">
+            <div class="f-contenedor-transaccion">
+                <div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12" style="max-height: 500px;">
+                        <p-table [value]="obtenerLista('INF')" [scrollable]="true" scrollHeight="475px">
+                            <ng-template pTemplate="header">
+                                <tr>
+                                    <th class="!text-left">N.</th>
+                                    <th class="!text-left">Universidad o institución</th>
+                                    <th class="!text-left">Tema</th>
+                                    <th class="!text-left">Duración</th>
+                                    <th class="!text-left">Fecha</th>
+                                    <th width="100" class="!text-left">Acciones</th>
+                                </tr>
+                            </ng-template>
+                            <ng-template pTemplate="body" let-reg let-index="rowIndex">
+                                <tr>
+                                    <td class="!text-left">{{index +1}}</td>
+                                    <td class="!text-left">{{reg.institucion}}</td>
+                                    <td class="!text-left">{{reg.tema}}</td>
+                                    <td class="!text-left">{{reg.duracion}}</td>
+                                    <td class="!text-left">{{integerToFormatoFechaISO(reg.finstruccion)}}</td>
+                                    <td width="100">
+                                        <div class="f-table-actions">
+                                            <acciones-reg [componente]="componentehijo" [reg]="reg" [mostrarVisualizar]="true"></acciones-reg>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </ng-template>
+                            <ng-template pTemplate="summary">
+                                <div class="f-acciones-footer" *ngIf="ins">
+                                    <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="NuevoRegistro('INF')" label="Nuevo"
+                                        class="f-btn f-float-left p-button-warn"></button>
+                                </div>
+                            </ng-template>
+                        </p-table>
+                    </div>
+                </div>
+            </div>
+        </p-accordionTab>
+
+    </p-accordion>
+</div>
+
+
+<p-dialog appendTo="body" header="Información académica" [(visible)]="mostrarDialogoGenerico" [modal]="true" [style]="{width: '750px'}" [contentStyle]="{'overflow':'visible'}">
+    <form #formInfoAcademica="ngForm" autocomplete="off">
+        <div class="f-dialogo">
+            <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="institucion" class="f-outputlabel required">
+                            {{ registro.tiponivelestudiocdetalle != 'SEC' && registro.tiponivelestudiocdetalle != 'INF' ? 'Universidad o institución': 'Institución' }}
+                        </label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <textarea variant="filled" class="!w-full" pTextarea name="institucion" [(ngModel)]="registro.institucion" rows="2" maxlength="150" mayusculas required
+                            [disabled]="!editable"></textarea>
+                    </div>
+                </div>
+
+                <ng-container *ngIf="registro.tiponivelestudiocdetalle == 'INF'">
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="finstruccion" class="f-outputlabel">Fecha de inicio</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <p-datepicker name="finstruccion" [(ngModel)]="registro.mdatos.finstruccion" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+                                [yearRange]="(anioactual-20)+':'+anioactual" [maxDate]="fechaactual" [disabled]="!editable" [dateFormat]="formatofecha" showButtonBar="true" required></p-datepicker>
+                        </div>
+                    </div>
+                </ng-container>
+
+                <ng-container *ngIf="registro.tiponivelestudiocdetalle != 'SEC' && registro.tiponivelestudiocdetalle != 'INF'">
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="facultad" class="f-outputlabel required">Facultad</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <input class="!w-full" type="text" pInputText name="facultad" [(ngModel)]="registro.facultad" maxlength="50" mayusculas required [disabled]="!editable" />
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="especialidad" class="f-outputlabel required">Especialidad</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <input class="!w-full" type="text" pInputText name="especialidad" [(ngModel)]="registro.especialidad" maxlength="50" mayusculas required [disabled]="!editable" />
+                        </div>
+                    </div>
+                </ng-container>
+
+                <ng-container *ngIf="registro.tiponivelestudiocdetalle != 'SEC' && registro.tiponivelestudiocdetalle != 'ACT' && registro.tiponivelestudiocdetalle != 'INF'">
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="tipopasivocdetalle" class="f-outputlabel required">Estado</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <p-select class="w-full" appendTo="body" name="tipopasivocdetalle" [options]="lestadoAcademico" [(ngModel)]="registro.estadocdetalle" required [disabled]="!editable"
+                                (onChange)="actualizarRegistro($event,registro)">
+                            </p-select>
+                        </div>
+                    </div>
+                </ng-container>
+
+                <ng-container *ngIf="registro.tiponivelestudiocdetalle == 'ACT' && registro.tiponivelestudiocdetalle != 'INF'">
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="nivelactual" class="f-outputlabel required">Nivel Actual</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <input class="!w-full" type="text" pInputText name="nivelactual" [(ngModel)]="registro.nivelactual" maxlength="50" mayusculas required [disabled]="!editable" />
+                        </div>
+                    </div>
+                </ng-container>
+
+                <ng-container *ngIf="registro.tiponivelestudiocdetalle != 'SEC' && registro.tiponivelestudiocdetalle != 'ACT' && registro.tiponivelestudiocdetalle != 'INF'">
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="aniosalida" class="f-outputlabel required">Año De Salida</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <input class="!w-full" type="text" pInputText name="aniosalida" [(ngModel)]="registro.aniosalida" maxlength="4" entero required [disabled]="!editable" />
+                        </div>
+                    </div>
+                </ng-container>
+
+                <ng-container *ngIf="registro.tiponivelestudiocdetalle != 'INF'">
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="titulo" class="f-outputlabel required">Título Obtenido</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <textarea variant="filled" class="!w-full" pTextarea name="titulo" [(ngModel)]="registro.titulo" rows="2" maxlength="150" mayusculas required
+                                [disabled]="!editable"></textarea>
+                        </div>
+                    </div>
+                </ng-container>
+
+                <ng-container *ngIf="registro.tiponivelestudiocdetalle != 'SEC' && registro.tiponivelestudiocdetalle != 'INF'">
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="tiempograduado" class="f-outputlabel required">Tiempo De Graduado</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <input class="!w-full" type="text" pInputText name="tiempograduado" [(ngModel)]="registro.tiempograduado" maxlength="10" mayusculas required [disabled]="!editable" />
+                        </div>
+                    </div>
+                </ng-container>
+
+                <ng-container *ngIf="registro.tiponivelestudiocdetalle == 'ACT' && registro.tiponivelestudiocdetalle != 'INF'">
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="horarioclases" class="f-outputlabel required">Horario De Clases</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <input class="!w-full" type="text" pInputText name="horarioclases" [(ngModel)]="registro.horarioclases" maxlength="50" mayusculas required [disabled]="!editable" />
+                        </div>
+                    </div>
+                </ng-container>
+
+                <ng-container *ngIf="registro.tiponivelestudiocdetalle == 'INF'">
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="tema" class="f-outputlabel required">Tema</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <input class="!w-full" type="text" pInputText name="tema" [(ngModel)]="registro.tema" maxlength="250" mayusculas required [disabled]="!editable" />
+                        </div>
+                    </div>
+                </ng-container>
+
+                <ng-container *ngIf="registro.tiponivelestudiocdetalle == 'INF'">
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="duracion" class="f-outputlabel required">Duración</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <input class="!w-full" type="text" pInputText name="duracion" [(ngModel)]="registro.duracion" maxlength="50" mayusculas required [disabled]="!editable" />
+                        </div>
+                    </div>
+                </ng-container>
+            </div>
+            <footer>
+                <acciones-dialogo [formAcciones]="formInfoAcademica" [componente]="componentehijo"></acciones-dialogo>
+            </footer>
+        </div>
+    </form>
+</p-dialog>

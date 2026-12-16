@@ -1,0 +1,192 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-3">
+				<label for="farreglopago" class="f-outputlabel">Tipo de arreglo de pago</label>
+			</div>
+			<div class="col-span-12 md:col-span-3">
+				<p-select class="w-full" appendTo="body" id="farreglopago" name="farreglopago" [options]="ltipoarreglopago" (onChange)="consultar()" [(ngModel)]="mfiltros.pk_ctipoarreglopago"
+					[filter]="true" filterBy="label"></p-select>
+			</div>
+		</div>
+	</form>
+
+
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Listado de calificaciones por tipo de arreglo de pago</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="120" class="!text-left">Cod. rubro</th>
+						<th class="!text-left">Rubro</th>
+						<th width="120" class="!text-left">Cod. rubro</th>
+						<th class="!text-left">Rubro destino</th>
+						<th width="100" class="!text-center">Pago obligatorio</th>
+						<th width="100" class="!text-center">Pago obligatorio alivio financiero</th>
+						<th width="100" class="!text-center">Pago obligatorio antes desembolso</th>
+						<th width="100" class="!text-center">Contabiliza cobro y nueva tabla</th>
+						<th width="100" class="!text-center">Reversa valores</th>
+						<th width="100" class="!text-left">Acciones</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td width="120" class="!text-left">{{reg.pk.csaldo}}</td>
+						<td class="!text-left">{{reg.mdatos.nsaldo}}</td>
+						<td width="120" class="!text-left">{{reg.csaldodestino}}</td>
+						<td class="!text-left">{{reg.mdatos.nsaldodestino}}</td>
+						<td width="100">
+							<div class="flex justify-center">
+								<p-checkbox size="large" [ngModel]="reg.pagoobligatorio" [binary]="true" [disabled]="true"></p-checkbox>
+							</div>
+						</td>
+						<td width="100">
+							<div class="flex justify-center">
+								<p-checkbox size="large" [ngModel]="reg.pagoobligatorioaliviofinan" [binary]="true" [disabled]="true"></p-checkbox>
+							</div>
+						</td>
+						<td width="100">
+							<div class="flex justify-center">
+								<p-checkbox size="large" [ngModel]="reg.pagoobligatoriodesembolso" [binary]="true" [disabled]="true"></p-checkbox>
+							</div>
+						</td>
+						<td width="100">
+							<div class="flex justify-center">
+								<p-checkbox size="large" [ngModel]="reg.contabilizaencobroytabla" [binary]="true" [disabled]="true"></p-checkbox>
+							</div>
+						</td>
+						<td width="100">
+							<div class="flex justify-center">
+								<p-checkbox size="large" [ngModel]="reg.reversar" [binary]="true" [disabled]="true"></p-checkbox>
+							</div>
+						</td>
+						<td width="100">
+							<div class="f-table-actions">
+								<acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary">
+					<div class="f-acciones-footer" *ngIf="ins">
+						<button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+					</div>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>
+
+
+
+<app-lov-saldo #saldo (eventoTmonsaldo)="fijarLovSaldoSelec($event)"></app-lov-saldo>
+<app-lov-saldo #saldodestino (eventoTmonsaldo)="fijarLovSaldoDestinoSelec($event)"></app-lov-saldo>
+
+<p-dialog appendTo="body" header="Definición rubro" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" [style]="{width: '700px'}">
+	<form #formDialogoProv="ngForm" autocomplete="off">
+		<div class="f-dialogo">
+			<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="pk" class="f-outputlabel required">Tipo de arreglo pago</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<p-select class="w-full" appendTo="body" id="pkarreglopago" name="pkarreglopago" [options]="ltipoarreglopago" [(ngModel)]="registro.pk.ctipoarreglopago" [filter]="true"
+							filterBy="label" [disabled]="true"></p-select>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="pkcsaldo" class="f-outputlabel required">Rubro</label>
+					</div>
+					<div class="col-span-2 md:col-span-2">
+						<input class="!w-full" id="pkcsaldo" name="pkcsaldo" type="text" pInputText [(ngModel)]="registro.pk.csaldo" required [readOnly]="true" />
+					</div>
+					<div class="col-span-9 md:col-span-5">
+						<input class="!w-full" type="text" pInputText id="nsaldo" name="nsaldo" [(ngModel)]="registro.mdatos.nsaldo" [readOnly]="true" />
+					</div>
+					<div class="col-span-1 md:col-span-1">
+						<button pButton type="button" id="lovsaldo" name="lovsaldo" [disabled]="!editable || !registro.esnuevo" (click)="mostrarlovsaldo()" icon="pi pi-directions"
+							class="p-button-rounded"></button>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="saldodestino" class="f-outputlabel required">Rubro destino</label>
+					</div>
+					<div class="col-span-2 md:col-span-2">
+						<input class="!w-full" id="saldodestino" name="saldodestino" type="text" pInputText [(ngModel)]="registro.csaldodestino" required [readOnly]="true" />
+					</div>
+					<div class="col-span-9 md:col-span-5">
+						<input class="!w-full" type="text" pInputText id="nsaldodestino" name="nsaldodestino" [(ngModel)]="registro.mdatos.nsaldodestino" [readOnly]="true" />
+					</div>
+					<div class="col-span-1 md:col-span-1">
+						<button pButton type="button" id="lovsaldod" name="lovsaldod" [disabled]="!editable" (click)="mostrarlovsaldodestino()" icon="pi pi-directions"
+							class="p-button-rounded"></button>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="pagobli" class="f-outputlabel required">Pago obligatorio?</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<p-checkbox size="large" name="pagobli" [(ngModel)]="registro.pagoobligatorio" [binary]="true" [disabled]="!editable"></p-checkbox>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="pagoblialivfinan" class="f-outputlabel required">Pago obligatorio alivio financiero</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<p-checkbox size="large" name="pagoblialivfinan" [(ngModel)]="registro.pagoobligatorioaliviofinan" [binary]="true" [disabled]="!editable"></p-checkbox>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="pagoantesdesembolso" class="f-outputlabel required">Pago obligatorio antes desembolso</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<p-checkbox size="large" name="pagoantesdesembolso" [(ngModel)]="registro.pagoobligatoriodesembolso" [binary]="true" [disabled]="!editable"></p-checkbox>
+					</div>
+				</div>
+
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="contabcob" class="f-outputlabel required">Contabiliza cobro y nueva tabla</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<p-checkbox size="large" name="contabcob" [(ngModel)]="registro.contabilizaencobroytabla" [binary]="true" [disabled]="!editable">
+						</p-checkbox>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="reversar" class="f-outputlabel required">Reversar valores?</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<p-checkbox size="large" name="reversar" [(ngModel)]="registro.reversar" [binary]="true" [disabled]="!editable"></p-checkbox>
+					</div>
+				</div>
+			</div>
+			<footer>
+				<acciones-dialogo [formAcciones]="formDialogoProv" [componente]="componentehijo"></acciones-dialogo>
+			</footer>
+		</div>
+	</form>
+</p-dialog>

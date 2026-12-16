@@ -1,0 +1,145 @@
+@for(item of msgs; track item.id){
+<p-message [severity]="item.severity" [text]="limitarPalabras(item.summary)" closable></p-message>
+}
+<label for="float-input" style="float: right; position: relative; right: 55px; top: -45px; color: #ffffff;" (click)="mostrarMensajes = true" *ngIf="msgs.length>1">Ver más...</label>
+
+<p-toast></p-toast>
+
+<p-dialog appendTo="body" header="Información de Sesión" [(visible)]="muestraAlerta.mostrarlogout" [style]="{width: '300px'}" [closable]="false" [modal]="true">
+    <div class="grid">
+        <div class="col-span-12">{{muestraAlerta.msg}}</div>
+    </div>
+    <div class="grid">
+        <div class="col-span-12">
+            <button pButton type="button" label="Ok" class="f-btn" icon="pi pi-arrow-right" (click)="recargar()"> </button>
+        </div>
+    </div>
+</p-dialog>
+
+<p-dialog [draggable]="false" header="Información de Sesión" [(visible)]="muestraAlerta.mostrarAlertaCaducidad" [style]="{width: '300px'}" [closable]="false" [modal]="true">
+    <div class="grid grid-cols-12 mb-4">
+        <div class="col-span-12">{{muestraAlerta.msg}} : {{appService.dtoServicios.countTimer}}</div>
+    </div>
+    <div class="grid grid-cols-12 gap-2">
+        <div class="col-span-6">
+            <button pButton type="button" label="Permanecer" class="f-btn" icon="pi pi-arrow-right" (click)="mantenerSesion()">
+            </button>
+        </div>
+        <div class="col-span-6">
+            <button pButton type="button" label="Salir" class="f-btn red-btn" icon="pi pi-arrow-right" (click)="appService.salir()"> </button>
+        </div>
+    </div>
+</p-dialog>
+
+<p-dialog [draggable]="false" header="Mensaje" [(visible)]="muestraAlerta.mostrarmsg" [modal]="true" [style]="{ width: '650px' }">
+    <div class="p-4 max-h-[70vh] overflow-y-auto" [innerHTML]="msgSanitizado"></div>
+</p-dialog>
+
+<p-dialog appendTo="body" header="Información del usuario" [(visible)]="appService.muestraUserInfo" [style]="{'max-width':'500px'}" position="center">
+    <div class="grid" *ngIf="!(appService.validarotp || appService.cambiopassword) && dtoServicios.mradicacion!=null">
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div class="col-span-4 text-left">
+                <label class="f-outputtext text-right f-bold">NOMBRE:</label>
+            </div>
+            <div class="col-span-8 text-left">
+                <label class="f-outputtext text-right-normal">{{dtoServicios.mradicacion.np}}</label>
+            </div>
+        </div>
+
+        <div class="col-span-8">
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-6 text-left">
+                    <label class="f-outputtext text-right f-bold">SUCURSAL:</label>
+                </div>
+                <div class="col-span-6 text-left">
+                    <label class="f-outputtext">{{dtoServicios.mradicacion.nsucursal}}</label>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-6 text-left">
+                    <label class="f-outputtext text-right f-bold">AGENCIA:</label>
+                </div>
+                <div class="col-span-6 text-left">
+                    <label class="f-outputtext">{{dtoServicios.mradicacion.nagencia}}</label>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-6 text-left">
+                    <label class="f-outputtext text-right f-bold">FECHA DE TRABAJO:</label>
+                </div>
+                <div class="col-span-6 text-left">
+                    <label class="f-outputtext">{{integerToFormatoFecha(dtoServicios.mradicacion.ftrabajo)}}</label>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-6 text-left">
+                    <label class="f-outputtext text-right f-bold">FECHA CONTABLE:</label>
+                </div>
+                <div class="col-span-6 text-left">
+                    <label class="f-outputtext">{{integerToFormatoFecha(dtoServicios.mradicacion.fcontable)}}</label>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-6 text-left">
+                    <label class="f-outputtext text-right f-bold">TIEMPO DE SESIÓN:</label>
+                </div>
+                <div class="col-span-6 text-left">
+                    <label class="f-outputtext">{{dtoServicios.mradicacion.ts}} (min)</label>
+                </div>
+            </div>
+        </div>
+    </div>
+</p-dialog>
+
+<p-dialog appendTo="body" appendTo="body" header="Búsqueda de transacciones" [(visible)]="appService.muestraBusqueda" [modal]="true" [style]="{'width':'60vw'}" position="center" appendTo="body"
+    (onShow)="esDialogAbierto=true" (onHide)="esDialogAbierto=false">
+    <div class="f-datacontent">
+        <div class="grid grid-cols-12 gap-1 mb-2">
+            <div class="col-span-12 md:col-span-3">
+                <label for="nombre">Nombre:</label>
+            </div>
+            <div class="col-span-12 md:col-span-9">
+                <input class="!w-full" class="!w-full" class="w-full" pInputText name="nombre" [(ngModel)]="appService.nbusqueda" (keyup.enter)="appService.buscarTransaccion()" mayusculas
+                    maxlength="60" [autofocus]="esDialogAbierto" autocomplete="off" />
+            </div>
+        </div>
+    </div>
+
+    <div class="grid" *ngIf="!(appService.validarotp || appService.cambiopassword)">
+        <div class="col-span-12">
+            <p-table [value]="appService.rBusqueda" [scrollable]="true" selectionMode="single"
+                (onRowSelect)="appService.cargarPaginaBusqueda($event.data.path, $event.data.menuconfig); appService.muestraBusqueda=false;" scrollHeight="475px">
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="100" class="!text-left">Transacción</th>
+                        <th class="!text-left">Ruta</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr [pSelectableRow]="reg">
+                        <td width="150" class="!text-left">{{reg.menuconfig.mod + '-' + reg.menuconfig.tran}}</td>
+                        <td class="!text-left">{{reg.ruta}}</td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</p-dialog>
+
+
+<p-dialog appendTo="body" header="Mensajes" [(visible)]="mostrarMensajes" [style]="{width: '300px'}" [closable]="true" [modal]="true">
+    <div class="grid">
+        <div class="col-span-12">
+            @for(item of msgs; track item.id){
+            <p-message [severity]="item.severity" [closable]="false">
+                <span innerHtml="{{item.summary}}"></span>
+                <span innerHtml="{{item.detail}}"></span>
+            </p-message>
+            }
+        </div>
+    </div>
+</p-dialog>

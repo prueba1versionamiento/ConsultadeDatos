@@ -1,0 +1,84 @@
+<div class="f-acciones-cabecera grid grid-cols-1">
+    <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+</div>
+
+<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+    <div class="grid grid-cols-12 col-span-12 gap-1 my-4">
+        <div class="col-span-12 md:col-span-2">
+            <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" name="ccomprobante" type="text" pInputText [(ngModel)]="mcampos.cordencompra" required disabled />
+                <label>Número de orden</label></p-floatlabel>
+        </div>
+        <div class="col-span-12 md:col-span-6">
+            <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="Fnproveedor" [(ngModel)]="mcampos.nproveedor" disabled />
+                <label>Proveedor</label></p-floatlabel>
+        </div>
+        <div class="col-span-12 md:col-span-1">
+            <button pButton type="button" name="lovactivo" (click)="mostrarLovOrdenCompra()" icon="pi pi-directions" class="p-button-rounded" autofoco></button>
+        </div>
+        <app-lov-orden-compra (eventoLov)="fijarLovOrdenCompra($event)"></app-lov-orden-compra>
+    </div>
+</form>
+
+<div class="col-span-12">
+    <app-persona-natural></app-persona-natural>
+    <app-persona-detalle></app-persona-detalle>
+    <app-adquisicion-proveedor></app-adquisicion-proveedor>
+
+    <app-informacion-general-proveedor [detalle]="personaDetalleComponent" [adquisicion]="adquisicionProveedorComponent" [orden]="orden" [ingresoordencompra]="componentehijo">
+    </app-informacion-general-proveedor>
+
+    <app-orden-compra [ingresoordencompra]="componentehijo"></app-orden-compra>
+</div>
+
+
+<p-tabView>
+    <p-tabPanel header="Detalle del Comprobante">
+        <app-orden-detalle [ingresoordencompra]="componentehijo"></app-orden-detalle>
+
+        <div class="grid grid-cols-12 gap-1 mb-2">
+            <div class="col-span-8">
+                <p-tabView>
+                    <p-tabPanel header="Retención">
+                        <app-retencion></app-retencion>
+                        <app-retencion-consolidado [ingresoordencompra]="componentehijo"></app-retencion-consolidado>
+                        <app-retencion-detalle [ingresoordencompra]="componentehijo"></app-retencion-detalle>
+                    </p-tabPanel>
+                </p-tabView>
+            </div>
+
+            <div class="col-span-4">
+                <p-tabView>
+                    <p-tabPanel header="Totales">
+                        <div class="grid grid-cols-12 gap-1 mb-2">
+                            <div class="col-span-5 text-right"></div>
+
+                            <div class="col-span-4 text-right">
+                            </div>
+                            <div class="col-span-3 text-right">
+                                Calculado
+                            </div>
+                        </div>
+                        <p-dataView #dv [value]="detalle.ltotalimpuestos" layout="grid" emptyMessage="">
+                            <ng-template let-items #grid>
+                                <div class="grid grid-cols-12 gap-1 mb-2" *ngFor="let reg of items">
+                                    <div class="col-span-5 text-right"></div>
+
+                                    <div class="col-span-4 text-right">
+                                        {{reg.nombre}}
+                                    </div>
+                                    <div class="col-span-3 text-right">
+                                        {{reg.valorpresentacion | number:'1.2-2'}}
+                                    </div>
+                                </div>
+                            </ng-template>
+                        </p-dataView>
+                    </p-tabPanel>
+                </p-tabView>
+            </div>
+        </div>
+    </p-tabPanel>
+
+    <p-tabPanel header="Registro de anticipos" [selected]="true">
+        <app-registra-anticipo [ingresoordencompra]="componentehijo"></app-registra-anticipo>
+    </p-tabPanel>
+</p-tabView>

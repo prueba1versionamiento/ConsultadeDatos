@@ -1,0 +1,98 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Garantías por producto</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="150" class="!text-right">Cod. Garantía</th>
+						<th class="!text-left">Nombre</th>
+						<th width="70" class="!text-center">Activo?</th>
+						<th width="90" class="!text-center">Seguro incendio?</th>
+						<th width="120" class="!text-right">Factor cálculo</th>
+						<th width="100" class="!text-left">Acciones</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td width="150" class="!text-right">{{reg.pk.ctipogarantia}}</td>
+						<td class="!text-left">
+							<p-select class="w-full" appendTo="body" [options]="ltiposgarantia" [ngModel]="reg.pk.ctipogarantia" [disabled]="true"></p-select>
+						</td>
+						<td width="70">
+							<div class="flex justify-center">
+								<p-checkbox size="large" [ngModel]="reg.activo" [binary]="true" [disabled]="true"></p-checkbox>
+							</div>
+						</td>
+						<td width="90">
+							<div class="flex justify-center">
+								<p-checkbox size="large" [ngModel]="reg.calculaseguroincendio" [binary]="true" [disabled]="true"></p-checkbox>
+							</div>
+						</td>
+						<td width="120" class="!text-right">{{reg.factorcalculo}}</td>
+						<td width="100">
+							<div class="f-table-actions">
+								<acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary">
+					<div class="f-acciones-footer" *ngIf="ins">
+						<button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+					</div>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>
+
+
+
+<p-dialog appendTo="body" header="Garantía" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center">
+	<form #formDialogoGarP="ngForm" autocomplete="off">
+		<div class="f-dialogo" style="max-width: 600px">
+			<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-5">
+						<label for="cgarpermitida" class="f-outputlabel required">Código de garantía</label>
+					</div>
+					<div class="col-span-12 md:col-span-6">
+						<p-select class="w-full" appendTo="body" name="cgarpermitida" [options]="ltiposgarantia" [(ngModel)]="registro.pk.ctipogarantia" required [filter]="true" filterBy="label"
+							appendTo="body"></p-select>
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-5">
+						<label for="cgaractivo" class="f-outputlabel">Activo</label>
+					</div>
+					<div class="col-span-12 md:col-span-2">
+						<p-checkbox size="large" name="cgaractivo" [(ngModel)]="registro.activo" [binary]="true"></p-checkbox>
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-5">
+						<label for="calcsegincend" class="f-outputlabel">Calcula seguro incendio</label>
+					</div>
+					<div class="col-span-12 md:col-span-2">
+						<p-checkbox size="large" name="calcsegincend" [(ngModel)]="registro.calculaseguroincendio" [binary]="true"></p-checkbox>
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-5">
+						<label for="factcalc" class="f-outputlabel">Factor cálculo</label>
+					</div>
+					<div class="col-span-12 md:col-span-3">
+						<input class="!w-full" type="text" pInputText name="factcalc" [(ngModel)]="registro.factorcalculo" maxlength="17" />
+					</div>
+				</div>
+			</div>
+			<footer>
+				<acciones-dialogo [formAcciones]="formDialogoGarP" [componente]="componentehijo"></acciones-dialogo>
+			</footer>
+		</div>
+	</form>
+</p-dialog>

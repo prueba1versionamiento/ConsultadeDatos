@@ -1,0 +1,89 @@
+<div class="col-span-12">
+    <app-alert-dialog></app-alert-dialog>
+</div>
+<div class="f-contenedor-transaccion">
+    <form #formularioSolicitud="ngForm" autocomplete="off">
+        <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="fcproducto" class="f-outputlabel required">Producto</label>
+                </div>
+                <div class="col-span-2 md:col-span-1">
+                    <input class="!w-full" type="text" pInputText id="fcproducto" name="fcproducto1" required [(ngModel)]="solicitud.registro.cproducto" entero required autofoco maxlength="5"
+                        [disabled]="true" />
+                </div>
+                <div class="col-span-10 md:col-span-7">
+                    <p-select class="w-full" appendTo="body" id="fcproducto" name="fcproducto2" [options]="solicitud.lproducto" [(ngModel)]="solicitud.registro.cproducto"
+                        (onChange)="solicitud.cambiarTipoProducto($event)" required [filter]="true" filterBy="label"></p-select>
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="fctipoproducto" class="f-outputlabel required">Tipo Producto</label>
+                </div>
+                <div class="col-span-2 md:col-span-1">
+                    <input class="!w-full" type="text" pInputText id="fctipoproducto" name="fctipoproducto1" required [(ngModel)]="solicitud.registro.ctipoproducto" entero required maxlength="5"
+                        [disabled]="true" />
+                </div>
+                <div class="col-span-10 md:col-span-7">
+                    <p-select class="w-full" appendTo="body" id="fctipoproducto" name="fctipoproducto2" [options]="solicitud.ltipoproducto" [(ngModel)]="solicitud.registro.ctipoproducto"
+                        (onChange)="solicitud.mostrar($event)" required [filter]="true" filterBy="label"></p-select>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="frecuenciainteres" class="f-outputlabel required">Frecuencia interés</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <p-select class="w-full" appendTo="body" id="frecuenciainteres" name="frecuenciainteres" [options]="solicitud.lfrecuenciainteres" [(ngModel)]="solicitud.registro.cfrecuecia"
+                        required (onChange)="solicitud.actualizaFrecuencia()" [filter]="true" filterBy="label" [disabled]="!solicitud.registro.cproducto"></p-select>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6"></div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6" *ngIf="false">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="tasanominal" class="f-outputlabel">Tasa nominal</label>
+                </div>
+                <div class="col-span-6 md:col-span-4">
+                    <p-inputgroup>
+                        <p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+                        <input class="!w-full" type="text" pInputText id="tasanominal" name="tasanominal" maxlength="5" numero [(ngModel)]="solicitud.registro.tasa"
+                            [disabled]="!solicitud.registro.cproducto" />
+                    </p-inputgroup>
+                </div>
+                <div class="col-span-6 md:col-span-4">
+                    <button pButton type="button" name="refrecatasa" id="refrecatasa" label="TASA ORIGINAL" style="margin-bottom:10px" class="f-btn blue-grey-btn" icon="pi pi-refresh"
+                        (click)="solicitud.calcularTasa()" [disabled]="!solicitud.registro.cproducto"> </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-4 gap-1">
+                <div class="col-span-12">
+                    <label for="plazo" class="f-outputlabel required-opc">Plazo (días)</label>
+                </div>
+                <div class="col-span-12">
+                    <input class="!w-full" type="text" pInputText id="plazo" name="plazo" maxlength="4" entero [required]="true" [(ngModel)]="solicitud.registro.plazo" autocomplete="off"
+                        (ngModelChange)="solicitud.calcularCuotas()" [disabled]="!solicitud.registro.cproducto" />
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-8 gap-1">
+                <div class="col-span-12">
+                    <label for="monto" class="f-outputlabel required-opc">Monto</label>
+                </div>
+                <div class="col-span-12">
+                    <p-inputgroup>
+                        <p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+                        <input class="!w-full" type="text" pInputText id="efect" name="efect" maxlength="15" numero [(ngModel)]="solicitud.registro.efectivo" (ngModelChange)="solicitud.sumarMontos()"
+                            [disabled]="!solicitud.registro.cproducto" autocomplete="off" />
+                    </p-inputgroup>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+<app-solicitud></app-solicitud>

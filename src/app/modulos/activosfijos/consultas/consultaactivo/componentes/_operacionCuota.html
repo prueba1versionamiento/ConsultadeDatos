@@ -1,0 +1,91 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-datacontent">
+        <div class="grid grid-cols-12 gap-1 mb-1">
+
+            <div class="col-span-12 mb-1">
+                <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true">
+                </acciones-consulta>
+            </div>
+
+            <div class="col-span-12">
+                <p-table [value]="lregistros" [scrollable]="true" dataKey="idreg" scrollHeight="475px">
+                    <ng-template pTemplate="header">
+                        <tr>
+                            <th width="50" class="!text-left">No.Cuota</th>
+                            <th width="100" class="!text-right">Fecha a depreciar</th>
+                            <th width="90" class="!text-right">Monto a depreciar</th>
+                            <th width="90" class="!text-right">Depreciación acumulada</th>
+                            <th width="90" class="!text-right">Saldo pendiente depreciación</th>
+                            <th width="100" class="!text-right">Fecha depreciación</th>
+                            <th width="70" class="!text-center">Depreciado?</th>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-reg>
+                        <tr>
+                            <td width="50" class="!text-left">{{reg.pk.numcuota}}</td>
+                            <td width="100" class="!text-right">{{integerToFormatoFechaISO(reg.fdepreciacion)}}</td>
+                            <td width="90" class="!text-right">{{reg.valordepreciacion | number:'1.2-2'}}</td>
+                            <td width="90" class="!text-right">{{reg.depreciacionacumulada | number:'1.2-2'}}</td>
+                            <td width="90" class="!text-right">{{reg.saldoadepreciar | number:'1.2-2'}}</td>
+                            <td width="100" class="!text-right">{{integerToFormatoFechaISO(reg.fproceso)}}</td>
+                            <td width="70">
+                                <div class="flex justify-center">
+                                    <p-checkbox size="large" [ngModel]="reg.fproceso!=null ? true : false" [binary]="true" [disabled]="true"></p-checkbox>
+                                </div>
+                            </td>
+                        </tr>
+                    </ng-template>
+                </p-table>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<p-dialog appendTo="body" header="Item de catálogo" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center">
+    <form #formDialogoRol="ngForm" autocomplete="off">
+        <div class="f-dialogo" style="max-width: 700px">
+            <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="pkcdetalle" class="f-outputlabel required">Código Detalle</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-3">
+                        <input class="!w-full" type="text" pInputText id="pkcdetalle" name="pkcdetalle" [(ngModel)]="registro.pk.cdetalle" autofoco required mayusculas maxlength="6"
+                            [disabled]="!editable || !registro.esnuevo" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="nombre" class="f-outputlabel required">Nombre:</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <input class="!w-full" type="text" pInputText id="nombre" name="nombre" [(ngModel)]="registro.nombre" required mayusculas maxlength="100" [disabled]="!editable" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label class="f-outputlabel">Código legal</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <input class="!w-full" type="text" pInputText name="clegal" [(ngModel)]="registro.clegal" maxlength="30" [disabled]="!editable" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 items-center">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="activodet" class="f-outputlabel">Activo?</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <p-checkbox size="large" name="activodet" [(ngModel)]="registro.activo" [binary]="true" [disabled]="!editable"></p-checkbox>
+                    </div>
+                </div>
+            </div>
+            <footer>
+                <acciones-dialogo [formAcciones]="formDialogoRol" [componente]="componentehijo"></acciones-dialogo>
+            </footer>
+        </div>
+    </form>
+</p-dialog>

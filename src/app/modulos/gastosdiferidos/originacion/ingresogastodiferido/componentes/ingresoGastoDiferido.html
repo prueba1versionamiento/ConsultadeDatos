@@ -1,0 +1,11 @@
+<div class="f-acciones-cabecera grid grid-cols-1">
+    <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+</div>
+
+<app-ope-activo></app-ope-activo>
+
+<p-tabView>
+    <p-tabPanel header="Tabla de amortización" [selected]="true" leftIcon="fa fa-table">
+        <app-ope-cuota></app-ope-cuota>
+    </p-tabPanel>
+</p-tabView>

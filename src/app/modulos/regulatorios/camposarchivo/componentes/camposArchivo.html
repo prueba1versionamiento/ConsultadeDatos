@@ -1,0 +1,163 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-2">
+				<label for="pkcusuario" class="f-outputlabel">Estructura</label>
+			</div>
+			<div class="col-span-2 md:col-span-1">
+				<input class="!w-full" id="entidad" name="entidad" type="text" pInputText [(ngModel)]="mfiltros.pk_centidad" [readOnly]="true" />
+			</div>
+			<div class="col-span-9 md:col-span-1">
+				<input class="!w-full" type="text" pInputText id="codigo" name="codigo" [(ngModel)]="mfiltros.pk_cestructura" [readOnly]="true" />
+			</div>
+			<div class="col-span-9 md:col-span-4">
+				<input class="!w-full" type="text" pInputText id="nombre" name="nombre" [(ngModel)]="mcampos.nombre" [readOnly]="true" />
+			</div>
+			<div class="col-span-1 md:col-span-1">
+				<button pButton type="button" id="lovusuario" name="lovusuario" (click)="mostrarLovDefEstructuras()" icon="pi pi-directions" class="p-button-rounded">
+				</button>
+			</div>
+			<app-lov-definicion-estructuras (eventoCliente)="fijarLovDefEstructurasSelec($event)"></app-lov-definicion-estructuras>
+		</div>
+	</form>
+
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Campos por archivo</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="70" class="!text-left">Estructura</th>
+						<th width="140" class="!text-left">Código de campo</th>
+						<th class="!text-left">Nombre</th>
+						<th width="70" class="!text-left">Atributo</th>
+						<th width="75" class="!text-left">Tipo de dato</th>
+						<th width="150" class="!text-left">Formato fecha</th>
+						<th width="70" class="!text-center">Requerido?</th>
+						<th width="100" class="!text-left">Acciones</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td width="70" class="!text-left">{{reg.pk.cestructura}}</td>
+						<td width="140" class="!text-left">{{reg.pk.ccampo}}</td>
+						<td class="!text-left">{{reg.nombre}}</td>
+						<td width="70" class="!text-left">{{reg.atributo}}</td>
+						<td width="75" class="!text-left">{{reg.mdatos.nombretipodato}}</td>
+						<td width="150" class="!text-left">{{reg.formatofecha}}</td>
+						<td width="70">
+							<div class="flex justify-center">
+								<p-checkbox size="large" [ngModel]="reg.requerido" [binary]="true" [disabled]="true"></p-checkbox>
+							</div>
+						</td>
+						<td width="100">
+							<div class="f-table-actions">
+								<acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary">
+					<div class="f-acciones-footer" *ngIf="ins">
+						<button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+					</div>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>
+
+<p-dialog appendTo="body" header="Campo" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" [contentStyle]="{'height': '350px'}">
+	<form #formDialogoDefinicionEstructuras="ngForm" autocomplete="off">
+		<div class="f-dialogo" style="max-width: 600px">
+			<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="pkcentidad" class="f-outputlabel required">Entidad</label>
+					</div>
+					<div class="col-span-12 md:col-span-1">
+						<input class="!w-full" type="text" pInputText id="pkcentidad" name="pkcentidad" [(ngModel)]="mfiltros.pk_centidad" required maxlength="6" [disabled]="true" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="pkcestructura" class="f-outputlabel required">Código de estructura</label>
+					</div>
+					<div class="col-span-12 md:col-span-1">
+						<input class="!w-full" type="text" pInputText id="pkcestructura" name="pkcestructura" [(ngModel)]="mfiltros.pk_cestructura" required maxlength="4" [disabled]="true" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="campo" class="f-outputlabel required">Código de campo</label>
+					</div>
+					<div class="col-span-12 md:col-span-1">
+						<input class="!w-full" type="text" pInputText id="campo" name="campo" [(ngModel)]="registro.pk.ccampo" required entero maxlength="2"
+							[disabled]="!editable || !registro.esnuevo" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="nombre" class="f-outputlabel required">Nombre</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<input class="!w-full" type="text" pInputText id="nombre" name="nombre" [(ngModel)]="registro.nombre" required mayusculas maxlength="80" [disabled]="!editable" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="atributo" class="f-outputlabel required">Atributo</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<input class="!w-full" type="text" pInputText id="atributo" name="atributo" [(ngModel)]="registro.atributo" required maxlength="30" [disabled]="!editable" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="tipodato" class="f-outputlabel">Tipo de dato</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<p-select class="w-full" appendTo="body" id="tipodato" name="tipodato" [options]="ltipodato" [(ngModel)]="registro.tipodato" (onChange)="cambiarTipoDato($event)"
+							[disabled]="!editable" [filter]="true" filterBy="label">
+						</p-select>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="requerido" class="f-outputlabel">Requerido</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<p-select class="w-full" appendTo="body" id="requerido" name="requerido" [options]="lrequerido" [(ngModel)]="registro.requerido" (onChange)="cambiarRequerido($event)"
+							[disabled]="!editable" [filter]="true" filterBy="label"></p-select>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="formato" class="f-outputlabel">Formato fecha</label>
+					</div>
+					<div class="col-span-12 md:col-span-4">
+						<input class="!w-full" type="text" pInputText id="formato" name="formato" [(ngModel)]="registro.formatofecha" maxlength="23" [disabled]="!editable" />
+					</div>
+				</div>
+
+			</div>
+			<footer>
+				<acciones-dialogo [formAcciones]="formDialogoDefinicionEstructuras" [componente]="componentehijo"></acciones-dialogo>
+			</footer>
+		</div>
+	</form>
+</p-dialog>

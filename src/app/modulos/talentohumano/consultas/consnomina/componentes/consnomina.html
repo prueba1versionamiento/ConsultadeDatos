@@ -1,0 +1,146 @@
+<div class="f-contenedor-transaccion">
+
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+	</div>
+
+	<form #formularioUsuario="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+		<div class="f-datacontent  col-span-12 md:col-span-10">
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="tran === 56">
+					<div class="col-span-12 md:col-span-1">
+						<label for="sucursal" class="f-outputlabel required">Sucursal</label>
+					</div>
+					<div class="col-span-12 md:col-span-3">
+						<p-select class="w-full" appendTo="body" name="sucursal" [options]="lsucursales" [(ngModel)]="mcampos.csucursalselect" [disabled]="sucursalTodos" [filter]="true"
+							filterBy="label">
+						</p-select>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-3">
+						<div class="col-span-12 md:col-span-6">
+							<label for="fcanio" class="f-outputlabel required">Año</label>
+						</div>
+						<div class="col-span-12 md:col-span-6">
+							<input class="!w-full" type="text" pInputText name="fcanio" entero autofocus [(ngModel)]="mcampos.anionomina" maxlength="4" [disabled]="true" />
+						</div>
+					</div>
+					<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-3">
+						<div class="col-span-12 md:col-span-6">
+							<label for="fcmes" class="f-outputlabel required">Mes</label>
+						</div>
+						<div class="col-span-12 md:col-span-6">
+							<p-select class="w-full" appendTo="body" name="fcmes" [options]="lmes" [(ngModel)]="mcampos.mesnomina" required [disabled]="!editable" [filter]="true"
+								filterBy="label"></p-select>
+						</div>
+					</div>
+
+					<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-5">
+						<div class="col-span-12 md:col-span-4">
+							<label for="fctiponomina" class="f-outputlabel">Tipo Nomina</label>
+						</div>
+						<div class="col-span-12 md:col-span-8">
+							<p-select class="w-full" appendTo="body" name="fctiponomina" [options]="ltiponomina" [(ngModel)]="mcampos.ctiponomina" required [disabled]="!editable" [filter]="true"
+								filterBy="label"></p-select>
+						</div>
+					</div>
+					<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 sm:col-span-1">
+						<div class="col-span-12 md:col-span-1">
+							<button pButton type="button" name="btnlovperiodo" (click)="mostrarLovNomina()" icon="pi pi-directions" class="p-button-rounded">
+							</button>
+						</div>
+						<app-lov-nomina #lovnomina (eventoCliente)="fijarLovNominaSelec($event)"></app-lov-nomina>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-3">
+						<div class="col-span-12 md:col-span-8">
+							<label for="cerrada" class="f-outputlabel">Cerrada</label>
+						</div>
+						<div class="col-span-12 md:col-span-2 flex items-center">
+							<p-checkbox size="large" name="cerrada" [(ngModel)]="mcampos.cerrada" [binary]="true" [disabled]="!editable"></p-checkbox>
+						</div>
+					</div>
+
+					<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-3">
+						<div class="col-span-12 md:col-span-8">
+							<label for="pagada" class="f-outputlabel">Pagada</label>
+						</div>
+						<div class="col-span-12 md:col-span-2 flex items-center">
+							<p-checkbox size="large" name="pagada" [(ngModel)]="mcampos.pagada" [binary]="true" [disabled]="!editable"></p-checkbox>
+						</div>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-2">
+						<label for="descripcion" class="f-outputlabel">Descripción</label>
+					</div>
+					<div class="col-span-12 md:col-span-10">
+						<textarea name="descripcion" variant="filled" class="!w-full" pTextarea [rows]="2" [cols]="30" [(ngModel)]="mcampos.descripcion" maxlength="200" mayusculas
+							[disabled]="!editable"></textarea>
+					</div>
+				</div>
+
+			</div>
+
+		</div>
+	</form>
+</div>
+
+<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+	<div class="col-span-12" style="max-height: 450px;">
+		<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px">
+			<ng-template pTemplate="caption">
+				<div class="text-lg font-bold">Nómina General</div>
+				<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+			</ng-template>
+			<ng-template pTemplate="header">
+				<tr>
+					<th class="!text-right" width="100">Identificación</th>
+					<th class="!text-left" width="250">Nombre</th>
+					<th class="!text-right" width="80">Dias Trab.</th>
+					<th class="!text-right" width="80">Sueldo</th>
+					<th class="!text-right" width="80">Bonificación</th>
+					<th class="!text-right" width="80">Movilización</th>
+					<th class="!text-right" width="80">Horas Extras</th>
+					<th class="!text-right" width="80">Fondo Reserva</th>
+					<th class="!text-right" width="80">Décimo Tercero</th>
+					<th class="!text-right" width="80">Décimo Cuarto</th>
+					<th class="!text-right" width="80">Aporte Personal</th>
+					<th class="!text-right" width="80">Retención</th>
+					<th class="!text-right" width="80">Atrasos</th>
+					<th class="!text-right" width="80">Multas</th>
+					<th class="!text-right" width="80">Maternidad</th>
+					<th class="!text-right" width="80">Enfermedad</th>
+				</tr>
+			</ng-template>
+			<ng-template pTemplate="body" let-reg>
+				<tr>
+					<td class="!text-right" width="100">{{reg.identificacion}}</td>
+					<td class="!text-left" width="250">{{reg.npersona}}</td>
+					<td class="!text-right" width="80">{{reg.diastrabajados}}</td>
+					<td class="!text-right" width="80">{{ reg.sueldo | number:'1.2-2' }}</td>
+					<td class="!text-right" width="80">{{ reg.bonificacion == null ? 0 : reg.bonificacion | number:'1.2-2' }}</td>
+					<td class="!text-right" width="80">{{ reg.movilizacion == null ? 0 : reg.movilizacion | number:'1.2-2' }}</td>
+					<td class="!text-right" width="80">{{ reg.horasextras == null ? 0 : reg.horasextras | number:'1.2-2' }}</td>
+					<td class="!text-right" width="80">{{ reg.fondoreserva == null ? 0 : reg.fondoreserva | number:'1.2-2' }}</td>
+					<td class="!text-right" width="80">{{ reg.decimotercero == null ? 0 : reg.decimotercero | number:'1.2-2' }}</td>
+					<td class="!text-right" width="80">{{ reg.decimocuarto == null ? 0 : reg.decimocuarto | number:'1.2-2' }}</td>
+					<td class="!text-right" width="80">{{ reg.aportepersonal == null ? 0 : reg.aportepersonal | number:'1.2-2' }}</td>
+					<td class="!text-right" width="80">{{ reg.retencion == null ? 0 : reg.retencion | number:'1.2-2' }}</td>
+					<td class="!text-right" width="80">{{ reg.atrasos == null ? 0 : reg.atrasos | number:'1.2-2' }}</td>
+					<td class="!text-right" width="80">{{ reg.multas == null ? 0 : reg.multas | number:'1.2-2' }}</td>
+					<td class="!text-right" width="80">{{ reg.maternidad == null ? 0 : reg.maternidad | number:'1.2-2' }}</td>
+					<td class="!text-right" width="80">{{ reg.enfermedad == null ? 0 : reg.enfermedad | number:'1.2-2' }}</td>
+				</tr>
+			</ng-template>
+			<ng-template pTemplate="summary">
+			</ng-template>
+		</p-table>
+	</div>
+</div>

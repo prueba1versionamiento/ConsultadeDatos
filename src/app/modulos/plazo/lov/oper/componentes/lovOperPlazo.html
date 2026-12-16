@@ -1,0 +1,85 @@
+<div class="grid grid-cols-12 col-span-12 gap-2 mb-2 items-center" *ngIf="mostrardatos">
+    <div class="col-span-12 md:col-span-2">
+        <p-floatlabel class="md-inputfield md-inputfield-fill">
+            <input class="!w-full" name="fcoperpla" type="text" pInputText [(ngModel)]="mcampos.coperacionplazo" (keyup.enter)="consultarDatosOperacionPlazo()" required pAutoFocus [autofocus]="true"
+                [disabled]="!buscarporcuenta || isDisableCoperacion" />
+            <label for="fcoperpla">Operación plazo</label>
+        </p-floatlabel>
+    </div>
+    <div class="col-span-12 md:col-span-1 my-5 md:my-1">
+        <p-floatlabel class="md-inputfield md-inputfield-fill">
+            <input class="!w-full" type="text" pInputText name="fmonpla" [(ngModel)]="mcampos.cmoneda" disabled />
+            <label for="fmonpla">Moneda</label>
+        </p-floatlabel>
+    </div>
+    <div class="col-span-12 md:col-span-2 p-inputgroup flex justify-end gap-1">
+        <p-floatlabel class="md-inputfield md-inputfield-fill flex-1">
+            <input class="!w-full" type="text" pInputText name="fidentipla" [(ngModel)]="mcampos.identificacion" disabled />
+            <label for="fidentipla">Identificación</label>
+        </p-floatlabel>
+        <button pButton type="button" id="lovoperacionpla" name="lovoperacion" (click)="mostrarLovOperacionPlazo()" icon="pi pi-search" *ngIf="!isDisableCoperacion"></button>
+    </div>
+    <div class="col-span-12 md:col-span-1 my-5 md:my-1">
+        <p-floatlabel class="md-inputfield md-inputfield-fill">
+            <input class="!w-full" type="text" pInputText name="fcodper" [(ngModel)]="mcampos.cpersona" disabled />
+            <label for="fcodper">Código</label>
+        </p-floatlabel>
+    </div>
+    <div class="my-5 md:my-1" [ngClass]="digdocumentos ? 'col-span-12 md:col-span-4': 'col-span-12 md:col-span-6'">
+        <p-floatlabel class="md-inputfield md-inputfield-fill">
+            <input class="!w-full" type="text" pInputText name="fnompla" [(ngModel)]="mcampos.npersona" disabled />
+            <label for="fnompla">Cliente</label>
+        </p-floatlabel>
+    </div>
+
+    <div class="col-span-12 md:col-span-2 my-5 md:my-1 flex items-center gap-2" *ngIf="digdocumentos">
+        <p-checkbox size="large" id="digdocumentos" name="digdocumentos" [(ngModel)]="mcampos.firmadigital" [binary]="true" [disabled]="true" />
+        <label for="digdocumentos" class="!-top-4">Dig. Documentos</label>
+    </div>
+
+    <div class="col-span-12">
+    </div>
+</div>
+
+<app-lov-personas (eventoCliente)="fijarLovPersonasSelec($event)"></app-lov-personas>
+<p-dialog appendTo="body" header="Lista Operaciones" [(visible)]="displayLov" [style]="{width: '900px'}" [draggable]="false" position="top" (onShow)="activarfocus()">
+    <div class="f-datacontent">
+        <div class="col-span-12" style="max-height: 250px;">
+            <p-table [value]="lregistros" [scrollable]="true" selectionMode="single" (onRowSelect)="seleccionaRegistro($event)" dataKey="coperacion" scrollHeight="475px">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Certificados de depósito a plazo fijo</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="120" class="!text-left">Número Operación</th>
+                        <th width="70" class="!text-left">Moneda</th>
+                        <th width="70" class="!text-left">Estado</th>
+                        <th class="!text-left">Producto</th>
+                        <th class="!text-left">Tipo de producto</th>
+                        <th class="!text-left">Monto</th>
+                    </tr>
+                    <tr>
+                        <th width="120"><input class="!w-full" type="text" pInputText name="fpk" placeholder="Filtro" [(ngModel)]="mfiltros.pk" [autofocus]="activefocus" entero maxlength="15"
+                                (keyup.enter)="consultar()" />
+                        </th>
+                        <th width="70"></th>
+                        <th width="70"></th>
+                        <th></th>
+                        <th></th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr [pSelectableRow]="reg">
+                        <td width="120" class="!text-left">{{reg.coperacion}}</td>
+                        <td width="70" class="!text-left">{{reg.nmoneda}}</td>
+                        <td width="70" class="!text-left">{{reg.cestatus}}</td>
+                        <td class="!text-left">{{reg.nproducto}}</td>
+                        <td class="!text-left">{{reg.ntipoproducto}}</td>
+                        <td class="!text-left">{{reg.monto}}</td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</p-dialog>

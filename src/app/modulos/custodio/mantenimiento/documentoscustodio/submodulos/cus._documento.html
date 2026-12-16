@@ -1,0 +1,34 @@
+<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+    <div class="col-span-12">
+        <p-table [value]="lregistros" [scrollable]="true" scrollHeight="500px" dataKey="idreg">
+            <ng-template pTemplate="caption">
+                <div class="text-lg font-bold">Documentos</div>
+                <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+            </ng-template>
+
+            <ng-template pTemplate="header">
+                <tr>
+                    <th width="120" class="!text-left">Número Operación</th>
+                    <th width="100" class="!text-left">Número Socio</th>
+                    <th width="100" class="!text-left">Identificación</th>
+                    <th width="200" class="!text-left">Nombre Socio</th>
+                    <th width="80" class="!text-left">Fecha</th>
+                    <th width="250" class="!text-left">Observación estado documento</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-i="rowIndex" let-reg>
+                <tr>
+                    <td width="120" class="!text-left">{{reg.pk.cdocumento}}</td>
+                    <td width="100" class="!text-left">{{reg.mdatos.csocio}}</td>
+                    <td width="100" class="!text-left">{{reg.mdatos.identificacion}}</td>
+                    <td width="200" class="!text-left">{{reg.mdatos.npersona}}</td>
+                    <td width="80" class="!text-left">{{ integerToFormatoFechaISO(reg.fcustodiorecepta)}}</td>
+                    <td width="250" class="!text-left">
+                        <textarea variant="filled" class="!w-full" pTextarea name="{{reg.idreg}}-obs" [(ngModel)]="reg.obsestadodocumento" rows="2" mayusculas maxlength="300"></textarea>
+                    </td>
+                </tr>
+            </ng-template>
+        </p-table>
+
+    </div>
+</div>

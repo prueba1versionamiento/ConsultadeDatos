@@ -1,0 +1,171 @@
+<div class="f-contenedor-transaccion">
+	<form #formularioUsuario="ngForm" autocomplete="off">
+		<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+			<acciones-editar [formAcciones]="formularioUsuario" [componentes]="[componentehijo,juridica.componentehijo,detalle.componentehijo,emisor.componentehijo]"
+				class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			</acciones-editar>
+
+
+			<div class="col-span-12">
+				<div class="title_separator_bg">
+					<i class="material-icons">adjust</i>
+					<span>Datos de la persona</span>
+				</div>
+				<hr />
+			</div>
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="grid grid-cols-12 col-span-6 gap-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="nombre" class="f-outputlabel required">Nombre</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<input class="!w-full" type="text" pInputText id="nombre" name="nombre" [(ngModel)]="detalle.registro.nombre" maxlength="100" required mayusculas [disabled]="!editable"
+							autofoco />
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-6 gap-1">
+				</div>
+
+				<div class="grid grid-cols-12 col-span-6 gap-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="crepresentante" class="f-outputlabel required">Representante legal</label>
+					</div>
+					<div class="col-span-1 md:col-span-1">
+						<input class="!w-full" id="crepresentante" name="crepresentante" type="text" pInputText [(ngModel)]="juridica.registro.cpersonarepresentantelegal" required [readOnly]="true"
+							[disabled]="!editable" />
+					</div>
+					<div class="col-span-9 md:col-span-6">
+						<input class="!w-full" type="text" pInputText id="representante" name="representante" [(ngModel)]="juridica.registro.mdatos.nrepresentantelegal" [readOnly]="true"
+							[disabled]="!editable" />
+					</div>
+					<div class="col-span-1 md:col-span-1">
+						<button pButton type="button" id="lovreplegal" name="lovreplegal" (click)="juridica.componentehijo.mostrarLovRepresentanteLegal()" *ngIf="editable" icon="pi pi-directions"
+							class="p-button-rounded">
+						</button>
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-6 gap-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="cpersonaejecutivo" class="f-outputlabel">Ejecutivo asignado</label>
+					</div>
+					<div class="col-span-1 md:col-span-1">
+						<input class="!w-full" id="cpersonaejecutivo" name="cpersonaejecutivo" type="text" pInputText [(ngModel)]="detalle.registro.cpersonaejecutivo" readonly
+							[disabled]="!editable" />
+					</div>
+					<div class="col-span-9 md:col-span-6">
+						<input class="!w-full" type="text" pInputText id="nejecutivo" name="nejecutivo" [(ngModel)]="detalle.registro.mdatos.nejecutivo" [disabled]="true" readonly
+							[disabled]="!editable" />
+					</div>
+					<div class="col-span-1 md:col-span-1">
+						<button pButton type="button" id="lovejecutivos" name="lovejecutivos" (click)="detalle.componentehijo.mostrarLovEjecutivo()" *ngIf="editable" icon="pi pi-directions"
+							class="p-button-rounded">
+						</button>
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-6 gap-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="email" class="f-outputlabel required">Email</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<input class="!w-full" type="text" pInputText id="email" name="email" [(ngModel)]="detalle.registro.email" required maxlength="120" [disabled]="!editable" />
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-6 gap-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="tipoidentificacdetalle" class="f-outputlabel required">Tipo de identificación</label>
+					</div>
+					<div class="col-span-12 md:col-span-6">
+						<p-select class="w-full" appendTo="body" id="tipoidentificacdetalle" name="tipoidentificacdetalle" [options]="detalle.componentehijo.ltipoidentificacion"
+							[(ngModel)]="detalle.registro.tipoidentificacdetalle" required [disabled]="!editable" [filter]="true" filterBy="label"></p-select>
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-6 gap-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="identifiinfgenj" class="f-outputlabel required">Ruc</label>
+					</div>
+					<div class="col-span-12 md:col-span-4">
+						<input class="!w-full" type="text" pInputText id="identifiinfgenj" name="identifiinfgenj" [(ngModel)]="detalle.registro.identificacion" maxlength="13" required entero
+							[disabled]="!editable" />
+					</div>
+				</div>
+			</div>
+
+
+
+			<div class="col-span-12">
+				<div class="title_separator_bg">
+					<i class="material-icons">adjust</i>
+					<span>Datos de emisor</span>
+				</div>
+				<hr />
+			</div>
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="grid grid-cols-12 col-span-6 gap-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="tipoemisor" class="f-outputlabel required">Tipo de emisor</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<p-select class="w-full" appendTo="body" name="tipoemisor" [options]="emisor.componentehijo.ltipo" [(ngModel)]="emisor.registro.ctipoemisor" required [disabled]="!editable"
+							[filter]="true" filterBy="label">
+						</p-select>
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-6 gap-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="clasificaemisor" class="f-outputlabel required">Clasificación emisor</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<p-select class="w-full" appendTo="body" name="clasificaemisor" [options]="emisor.componentehijo.lclasificacion" [(ngModel)]="emisor.registro.cclasificacionemisor" required
+							[disabled]="!editable" [filter]="true" filterBy="label">
+						</p-select>
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-6 gap-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="emiactivo" class="f-outputlabel">Activo</label>
+					</div>
+					<div class="col-span-12 md:col-span-4">
+						<p-checkbox size="large" id="emiactivo" name="emiactivo" [(ngModel)]="emisor.registro.activo" [binary]="true" [disabled]="!editable"></p-checkbox>
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-6 gap-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="eminacional" class="f-outputlabel">Es emisor nacional</label>
+					</div>
+					<div class="col-span-12 md:col-span-4">
+						<p-checkbox size="large" id="emiactivo" name="eminacional" [(ngModel)]="emisor.registro.esemisornacional" [binary]="true"
+							(onChange)="emisor.componentehijo.enceraEntidadFinanciera()" [disabled]="!editable"></p-checkbox>
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-6 gap-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="cpaisemisor" class="f-outputlabel">País</label>
+					</div>
+					<div class="col-span-1 md:col-span-1">
+						<input class="!w-full" id="cpaisemisor" name="cpaisemisor" type="text" pInputText [(ngModel)]="emisor.registro.cpais" readonly [disabled]="!editable" />
+					</div>
+					<div class="col-span-9 md:col-span-6">
+						<input class="!w-full" type="text" pInputText id="npais" name="npais" [(ngModel)]="emisor.registro.mdatos.npais" readonly [disabled]="!editable" />
+					</div>
+					<div class="col-span-1 md:col-span-1">
+						<button pButton type="button" id="lovcpaisemisor" name="lovcpaisemisor" (click)="emisor.componentehijo.mostrarLovPaises()" *ngIf="editable" icon="pi pi-directions"
+							class="p-button-rounded">
+						</button>
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-6 gap-1" *ngIf="!emisor.registro.esemisornacional">
+					<div class="col-span-12 md:col-span-4">
+						<label for="centidadexterna" class="f-outputlabel required">Entidad externa</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<p-select class="w-full" appendTo="body" name="centidadexterna" [options]="emisor.componentehijo.lentidadexterna" [(ngModel)]="emisor.registro.centidadfinanexterior" required
+							[disabled]="!editable" [filter]="true" filterBy="label">
+						</p-select>
+					</div>
+				</div>
+
+			</div>
+
+		</div>
+	</form>
+</div>

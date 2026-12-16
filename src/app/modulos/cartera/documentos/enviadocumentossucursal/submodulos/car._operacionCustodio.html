@@ -1,0 +1,53 @@
+<div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="tran == 61">
+    <div class="col-span-12">
+        <p-table [value]="lregistrosConsulta" [scrollable]="true" scrollHeight="500px">
+            <ng-template pTemplate="caption">
+                <div class="text-lg font-bold">Pagares a enviar</div>
+                <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+            </ng-template>
+
+            <ng-template pTemplate="header">
+                <tr>
+                    <th width="150" class="!text-left">Identificación</th>
+                    <th class="!text-left">Nombre Socio</th>
+                    <th width="100" class="!text-right">Monto</th>
+                    <th width="100" class="!text-right">Clase Garantia</th>
+                    <th width="100" class="!text-left">Estatus</th>
+                    <th width="100" class="!text-left">Número Socio</th>
+                    <th width="100" class="!text-left">Número Operación</th>
+                    <th width="100" class="!text-left">Fecha</th>
+                    <th width="100" class="!text-center">
+                        <div class="flex justify-center flex-row">
+                            Para enviar <p-checkbox size="large" (onChange)="seleccionarTodos()" [(ngModel)]="todos" [binary]="true" class="ml-2"></p-checkbox>
+                        </div>
+                    </th>
+                    <th width="200" class="!text-left">Observación Rechazo</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-reg>
+                <tr>
+                    <td width="150" class="!text-left">{{reg.mdatos.identificacion}}</td>
+                    <td class="!text-left">{{reg.mdatos.npersona}}</td>
+                    <td width="100" class="!text-right">{{reg.mdatos.monto | number:'1.2-2'}}</td>
+                    <td width="100" class="!text-right">{{ mostrarLabelTabla(reg.mdatos.clasegarantiacdetalle, lclasegarantia) }}</td>
+                    <td width="100" class="!text-right">@if(mod===37){{{reg.mdatos.cestatus}}}@else{{{ mostrarLabelTabla(reg.mdatos.cestatus, lestatus) }}}</td>
+                    <td width="100" class="!text-left">{{reg.mdatos.csocio}}</td>
+                    <td width="100" class="!text-left">@if(mod===37 ){{{reg.mdatos.numerocuenta}}}@else{{{reg.pk.coperacion}}}</td>
+                    <td width="100" class="!text-left">{{ integerToFormatoFechaISO(reg.mdatos.faprobacion)}}</td>
+                    <td width="100" class="!text-center">
+                        <div class="flex justify-center">
+                            <p-checkbox size="large" [(ngModel)]="reg.mdatos.enviasucursal" [binary]="true" (onChange)="enviarRegistro(reg)"></p-checkbox>
+                        </div>
+                    </td>
+                    <td width="200" class="!text-left">
+                        <textarea variant="filled" class="!w-full" pTextarea [(ngModel)]=" reg.mdatos.observacionrechazo" mayusculas maxlength="300" cols="5" [autoResize]="true" rows="2"
+                            [disabled]="true"></textarea>
+                    </td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="summary">
+            </ng-template>
+        </p-table>
+
+    </div>
+</div>

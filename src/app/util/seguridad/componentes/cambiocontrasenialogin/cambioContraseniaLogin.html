@@ -1,0 +1,99 @@
+<div class="pages-body login-page flex flex-col">
+    <div class="mx-auto mb-auto" style="max-width: 800px; margin-top: 5em !important;">
+        <div class="flex flex-col">
+            <div style="height:20px">
+                <app-alert></app-alert>
+            </div>
+        </div>
+
+        <div class="card flex flex-col" style="box-shadow: 0 0 10px 0 #fff;">
+            <form #formularioUsuario="ngForm" autocomplete="off">
+                <div class="f-datacontent">
+                    <div class="col-span-12 card-header bg-primary">
+                        <img class="mx-auto mb-6 mt-6" src="./assets/images/logoBlanco.png" alt="Logo Blanco" style="height: 6rem !important;">
+                    </div>
+                    <div class="col-span-12 text-left">
+                        <div class="title_separator">
+                            <i class="material-icons">adjust</i>
+                            <span>POLÍTICA DE SEGURIDAD</span>
+                        </div>
+                        <hr />
+                    </div>
+                    <div class="col-span-12 gap-1 mb-2">
+                        <ol class="list-decimal pl-12 space-y-1">
+                            <li class="!text-left">La contraseña debe tener mínimo [{{ politica.longitud }}] caracter(es)</li>
+                            <li class="!text-left">La contraseña debe tener mínimo [{{ politica.especiales}}] caracter(es) especial(es)</li>
+                            <li class="!text-left">La contraseña debe tener mínimo [{{ politica.numeros }}] número(s)</li>
+                            <li class="!text-left">La contraseña debe tener mínimo [{{ politica.mayusculas }}] mayúscula(s)</li>
+                            <li class="!text-left">La contraseña debe tener mínimo [{{ politica.minusculas }}] minúscula(s)</li>
+                            <li class="!text-left">No debe ser igual a las últimas [{{ politica.repeticiones }}] contraseñas</li>
+                            <li class="!text-left">No use los siguientes caracteres (tildes, Ñ-ñ)</li>
+                        </ol>
+                    </div>
+
+                    <div class="col-span-12 text-left">
+                        <div class="title_separator">
+                            <i class="material-icons">adjust</i>
+                            <span>Credenciales</span>
+                        </div>
+                        <hr />
+                    </div>
+                    <div class="grid grid-cols-12 gap-1 mb-2">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="cusuario" class="f-outputlabel required">Username:</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-2">
+                            <input class="!w-full" type="text" pInputText name="cusuario" [(ngModel)]="usuario.cusuario" required mayusculas autofocus maxlength="20" [disabled]="true" />
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-12 gap-1 mb-2">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="sobrenombre" class="f-outputlabel required">Alias:</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-2">
+                            <input class="!w-full" type="text" pInputText name="sobrenombre" [(ngModel)]="usuario.sobrenombre" maxlength="30" [disabled]="true" required />
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-12 gap-1 mb-2">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="anteriorcon" class="f-outputlabel required">Password Anterior</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-2">
+                            <input class="!w-full" name='anteriorcon' type="password" pInputText [(ngModel)]="mcampos.anteriorcon" autocomplete="off" required maxlength="12" />
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-12 gap-1 mb-2">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="nuevacon" class="f-outputlabel required">Nuevo password</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-2">
+                            <input class="!w-full" name='nuevacon' type="password" pInputText [(ngModel)]="mcampos.nuevacon" autocomplete="off" required maxlength="12" />
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-12 gap-1 mb-2">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="confirmarcon" class="f-outputlabel required">Confirmar nuevo password</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-2">
+                            <input class="!w-full" name='confirmarcon' type="password" pInputText [(ngModel)]="mcampos.confirmarcon" autocomplete="off" required maxlength="12" />
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-12 gap-1 mb-2">
+                        <div class="col-span-6">
+                            <button pButton type="button" name="grabar" label="Cambiar" style="margin-bottom:10px" class="f-btn" icon="pi pi-save" [disabled]="!formularioUsuario.valid"
+                                (click)="grabar()"></button>
+                        </div>
+                        <div class="col-span-6 flex justify-end">
+                            <button pButton type="button" name="cancelar" label="Cancelar" style="margin-bottom:10px" icon="pi pi-trash" (click)="cancelarCambio()"
+                                class="f-btn p-button-warn"></button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

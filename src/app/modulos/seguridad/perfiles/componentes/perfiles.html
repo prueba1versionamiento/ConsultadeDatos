@@ -1,0 +1,168 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+    </div>
+
+
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+        <div class="grid grid-cols-12 col-span-12 md:col-span-8 gap-1 mb-1">
+            <div class="col-span-12 md:col-span-2">
+                <label for="fcanal" class="f-outputlabel required">Canal</label>
+            </div>
+            <div class="col-span-12 md:col-span-4">
+                <p-select class="w-full" appendTo="body" name="fcanal" [options]="lcanales" [(ngModel)]="mfiltrosigual.ccanal" (onChange)="cambiarCanal($event)" autofoco required [filter]="true"
+                    filterBy="label"></p-select>
+            </div>
+        </div>
+    </form>
+
+
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="col-span-12">
+            <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Perfiles</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="60" class="!text-left">C&oacute;digo</th>
+                        <th class="!text-left">Nombre</th>
+                        <th width="70" class="!text-center">Activo</th>
+                        <th width="70" class="!text-center">Control efectivo</th>
+                        <th width="100" class="!text-center">Icono</th>
+                        <th width="100" class="!text-left">Acciones</th>
+                    </tr>
+                    <tr>
+                        <th class="!text-right"><input class="!w-full" type="text" pInputText name="fcrol" [(ngModel)]="mfiltros.pk_crol" entero maxlength="3" autofoco
+                                (keyup.enter)="ejecutarCons($event)" /></th>
+                        <th class="!text-left"><input class="!w-full" type="text" pInputText name="fnombre" [(ngModel)]="mfiltros.nombre" mayusculas maxlength="60"
+                                (keyup.enter)="ejecutarCons($event)" /></th>
+                        <th></th>
+                        <th></th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td width="60" class="!text-left">{{reg.pk.crol}}</td>
+                        <td class="!text-left">{{reg.nombre}}</td>
+                        <td width="70">
+                            <div class="flex justify-center">
+                                <p-checkbox size="large" [ngModel]="reg.activo" [binary]="true" [disabled]="true"></p-checkbox>
+                            </div>
+                        </td>
+                        <td width="70">
+                            <div class="flex justify-center">
+                                <p-checkbox size="large" [ngModel]="reg.controlaefectivo" [binary]="true" [disabled]="true"></p-checkbox>
+                            </div>
+                        </td>
+                        <td width="100" class="!text-left">{{reg.icono}}</td>
+
+                        <td width="100">
+                            <div class="f-table-actions">
+                                <acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="summary">
+                    <div class="f-acciones-footer" *ngIf="ins">
+                        <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+                    </div>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>
+
+
+
+<p-dialog appendTo="body" header="Perfil" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center">
+    <form #formDialogoProv="ngForm" autocomplete="off">
+        <div class="f-dialogo" style="max-width: 700px">
+            <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="crol" class="f-outputlabel required">Código</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-3">
+                        <input class="!w-full" type="text" pInputText id="crol" name="crol" [(ngModel)]="registro.pk.crol" autofoco required entero maxlength="3" [disabled]="true" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="canal" class="f-outputlabel required">Canal</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-4">
+                        <p-select class="w-full" appendTo="body" name="canal" [options]="lcanales" [(ngModel)]="registro.ccanal" [disabled]="true" [filter]="true" filterBy="label"></p-select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="nombre" class="f-outputlabel required">Nombre</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <input class="!w-full" type="text" pInputText name="nombre" [(ngModel)]="registro.nombre" required mayusculas maxlength="100" [disabled]="!editable" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="estaactivo" class="f-outputlabel">Activo</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-3">
+                        <p-checkbox size="large" name="estaactivo" [(ngModel)]="registro.activo" [binary]="true" [disabled]="!editable"></p-checkbox>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="controlefectivo" class="f-outputlabel">Control efectivo</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-3">
+                        <p-checkbox size="large" name="controlefectivo" [(ngModel)]="registro.controlaefectivo" [binary]="true" [disabled]="!editable"></p-checkbox>
+                    </div>
+                </div>
+
+                <div class="col-span-12">
+                    <div class="title_separator">
+                        <i class="material-icons">adjust</i>
+                        <span>Icono</span>
+                    </div>
+                    <hr />
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="icon" class="f-outputlabel">Clase icono</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-3">
+                        <input class="!w-full" type="text" pInputText name="icon" [(ngModel)]="registro.icono" maxlength="30" [disabled]="!editable" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="color" class="f-outputlabel">Color</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-3">
+                        <p-colorPicker name="color" [(ngModel)]="registro.color" [disabled]="!editable" appendTo="body"></p-colorPicker>
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="observacion" class="f-outputlabel">Observación</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <textarea pTextarea variant="filled" class="!w-full" id="observacion" name="observacion" [(ngModel)]="registro.observacion" rows="4" mayusculas maxlength="400"
+                            [required]="esActualizacion"></textarea>
+                    </div>
+                </div>
+            </div>
+            <footer>
+                <acciones-dialogo [formAcciones]="formDialogoProv" [componente]="componentehijo"></acciones-dialogo>
+            </footer>
+        </div>
+    </form>
+</p-dialog>

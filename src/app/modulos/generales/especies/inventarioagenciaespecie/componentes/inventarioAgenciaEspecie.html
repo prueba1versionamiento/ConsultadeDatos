@@ -1,0 +1,176 @@
+<div class="f-acciones-cabecera grid grid-cols-1">
+    <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+</div>
+
+<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-8">
+        <div class="col-span-12 md:col-span-2">
+            <label for="csuc" class="f-outputlabel">Sucursal</label>
+        </div>
+        <div class="col-span-12 md:col-span-5">
+            <p-select class="w-full" appendTo="body" name="sucursal" [options]="lsucursales" [(ngModel)]="mfiltrosigual.pk_csucursal" required [filter]="true" filterBy="label"
+                (onChange)="fijarListaAgencias($event.value)" autofoco>
+            </p-select>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-8">
+        <div class="col-span-12 md:col-span-2">
+            <label for="csuc" class="f-outputlabel">Agencia</label>
+        </div>
+        <div class="col-span-12 md:col-span-5">
+            <p-select class="w-full" appendTo="body" name="agencia" [options]="lagencias" [(ngModel)]="mfiltrosigual.pk_cagencia" required [filter]="true" filterBy="label">
+            </p-select>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-8">
+        <div class="col-span-12 md:col-span-2">
+            <label for="fcmodulo" class="f-outputlabel required">Módulo</label>
+        </div>
+        <div class="col-span-2 md:col-span-1">
+            <input class="!w-full" name="fcmod" type="text" pInputText [(ngModel)]="mcampos.cmodulo" required [readOnly]="true" />
+        </div>
+        <div class="col-span-9 md:col-span-4">
+            <input class="!w-full" type="text" pInputText name="fnmod" [(ngModel)]="mcampos.nmodulo" [readOnly]="true" />
+        </div>
+        <div class="col-span-1 text-right">
+            <button pButton type="button" name="lovmod" (click)="mostrarLovModulo()" icon="pi pi-directions" class="p-button-rounded" autofoco>
+            </button>
+        </div>
+        <app-lov-modulos (eventoLov)=fijarLovModulo($event)></app-lov-modulos>
+    </div>
+
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1"></div>
+
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-8">
+        <div class="col-span-12 md:col-span-2">
+            <label for="fctipoespecie" class="f-outputlabel">Tipo de especie</label>
+        </div>
+        <div class="col-span-12 md:col-span-5">
+            <p-select class="w-full" appendTo="body" name="fctipoespecie" [options]="ltipoespecie" [(ngModel)]="mfiltrosigual.pk_ctipoespecie" required [filter]="true" filterBy="label"
+                (onChange)="consultar()">
+            </p-select>
+        </div>
+    </div>
+</form>
+
+<div class="f-datacontent grid grid-cols-12">
+    <div class="col-span-12">
+        <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+            <ng-template pTemplate="caption">
+                <div class="text-lg font-bold">Rango de especies</div>
+                <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+            </ng-template>
+            <ng-template pTemplate="header">
+                <tr>
+                    <th class="!text-left">Especie</th>
+                    <th class="!text-right">Valor inicial</th>
+                    <th class="!text-right">Valor final</th>
+                    <th class="!text-right">Total rango</th>
+                    <th class="!text-right">Total usados</th>
+                    <th class="!text-right">Total anulados</th>
+                    <th class="!text-right">Total dispobiles</th>
+                    <th width="100" class="!text-right">Acciones</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-reg>
+                <tr>
+                    <td class="!text-left">{{reg.mdatos.ntipoespecie}}</td>
+                    <td class="!text-right">{{reg.valorinicial}}</td>
+                    <td class="!text-right">{{reg.valorfinal}}</td>
+                    <td class="!text-right">{{reg.totalrango}}</td>
+                    <td class="!text-right">{{reg.totalusados}}</td>
+                    <td class="!text-right">{{reg.totalanulados}}</td>
+                    <td class="!text-right">{{reg.totalrango-reg.totalusados-reg.totalanulados}}</td>
+                    <td width="100" class="!text-right">
+                        <div class="f-table-actions">
+                            <acciones-reg [componente]="componentehijo" [reg]="reg" [mostrarEditar]="reg.esnuevo" [mostrarEliminar]="reg.esnuevo"></acciones-reg>
+                        </div>
+                    </td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="summary" *ngIf="ins">
+                <div class="f-acciones-footer">
+                    <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+                </div>
+            </ng-template>
+        </p-table>
+    </div>
+</div>
+
+<p-dialog appendTo="body" header="Rango" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" [style]="{width: '600px'}">
+    <div class="col-span-12">
+        <app-alert-dialog></app-alert-dialog>
+    </div>
+
+    <form #formDialogo="ngForm" autocomplete="off">
+        <div class="grid">
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="nespecie" class="f-outputlabel">Tipo especie</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <label for="nespecie" class="f-outputtext">{{registro.mdatos.ntipoespecie}}</label>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="valorinicial" class="f-outputlabel required">Valor inicial</label>
+                </div>
+                <div class="col-span-12 md:col-span-4">
+                    <input class="!w-full" type="text" pInputText name="valorinicial" [(ngModel)]="registro.valorinicial" required entero [disabled]="!editable || !registro.esnuevo" autofoco />
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="valorfinal" class="f-outputlabel required">Valor final</label>
+                </div>
+                <div class="col-span-12 md:col-span-4">
+                    <input class="!w-full" type="text" pInputText name="valorfinal" [(ngModel)]="registro.valorfinal" required entero [disabled]="!editable || !registro.esnuevo" />
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="!registro.esnuevo">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="totalrango" class="f-outputlabel">Total rango</label>
+                </div>
+                <div class="col-span-12 md:col-span-4">
+                    <label for="totalrango" class="f-outputtext">{{registro.totalrango}}</label>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="!registro.esnuevo">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="totalusados" class="f-outputlabel">Total usados</label>
+                </div>
+                <div class="col-span-12 md:col-span-4">
+                    <label for="totalusados" class="f-outputtext">{{registro.totalusados}}</label>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="!registro.esnuevo">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="totalanulados" class="f-outputlabel">Total anulados</label>
+                </div>
+                <div class="col-span-12 md:col-span-4">
+                    <label for="totalanulados" class="f-outputtext">{{registro.totalanulados}}</label>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="!registro.esnuevo">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="totaldisponibles" class="f-outputlabel">Total disponibles</label>
+                </div>
+                <div class="col-span-12 md:col-span-4">
+                    <label for="totaldisponibles" class="f-outputtext">{{registro.totalrango-registro.totalusados-registro.totalanulados}}</label>
+                </div>
+            </div>
+        </div>
+        <footer>
+            <acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo"></acciones-dialogo>
+        </footer>
+    </form>
+</p-dialog>

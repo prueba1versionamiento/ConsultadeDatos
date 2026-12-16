@@ -1,0 +1,59 @@
+<div class="col-span-12 md:col-span-2"></div>
+<div class="f-contenedor-transaccion col-span-12 md:col-span-11">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+	<form #formFiltros="ngForm" class="f-filtros grid border border-1 justify-center md:col-span-8">
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<app-lov-oper-cartera (eventoOperCartera)="fijarLovOperacionCarteraSelec($event)" [componentePadre]="componentehijo"></app-lov-oper-cartera>
+		</div>
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-2">
+				<label for="valor" class="f-outputlabel required"> Valor a pagar:</label>
+			</div>
+			<div class="col-span-12 md:col-span-2">
+				<p-inputgroup>
+					<p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+					<input class="!w-full" id="valor" name="valor" type="text" pInputText [ngModel]="mcampos.valor" numero [disabled]="true" />
+				</p-inputgroup>
+			</div>
+		</div>
+
+	</form>
+
+	<div class="f-datacontent grid grid-cols-12 gap-1">
+		<div class="col-span-12 md:col-span-8">
+			<p-table [value]="lregistros" [scrollable]="true" #tblpago>
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Rubros</div>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th>Rubro</th>
+						<th class="!text-right">Monto</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td>{{reg.nombre}}</td>
+						<td>
+							<p-inputgroup>
+								<p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+								<input class="!w-full" type="text" pInputText [(ngModel)]="reg.monto" numero maxlength="10" style="text-align:right" (ngModelChange)="actualizarMonto()" />
+							</p-inputgroup>
+						</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="footer">
+					<tr>
+						<td class="!text-right">TOTAL: </td>
+						<td class="!text-right">{{rqMantenimiento.monto | number:'1.2-2' }}</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary">
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>

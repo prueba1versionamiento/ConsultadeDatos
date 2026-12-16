@@ -1,0 +1,29 @@
+<p-dialog appendTo="body" header="{{tituloDialog}}" [(visible)]="mostrarDialogoGenerico" styleClass="f-dialog-viewer" [style]="{width: '70vw', 'height': '70vh'}" [maximizable]="true">
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <p-fileUpload [chooseLabel]="nombreArchivoGeneral || 'Escoger archivo'" [chooseIcon]="!estaVacio(nombreArchivoGeneral) ? 'pi pi-check' : 'pi pi-upload'" [auto]="true" name="fotos[]"
+            mode="basic" (onSelect)="listenerUpload($event)" class="upload-hidden" accept="image/*, application/pdf, .doc, .docx, .xls,  xslx" [uploadLabel]="" [maxFileSize]="1000000">
+        </p-fileUpload>
+
+        <div class="col-span-12">
+            <i class="material-icons f-docs-icons-viewer" style="margin-right: 3px;" (click)="previous()">rotate-left</i>
+            <i class="material-icons f-docs-icons-viewer" style="margin-right: 3px;" (click)="next()">rotate_right</i>
+            <i class="material-icons f-docs-icons-viewer" style="margin-left: 15px;" *ngIf="mostrarDescargar" (click)="descargarDocumento()">cloud_download</i>
+        </div>
+        <div class="col-span-12">
+            <pdf-viewer [(src)]="pdfSrc" [(page)]="page" [rotation]="rotacion" [show-all]="true" [render-text]="true" [autoresize]="true" [stick-to-page]="true" style="width: 100%; height: 80vh;">
+            </pdf-viewer>
+        </div>
+    </div>
+    <footer>
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div>
+                <button type="button" name="acc_conf" pButton icon="pi pi-check-circle" (click)="aceptar()" [label]="tituloEjecutar" class="f-btn" *ngIf="mostrarEjecutar && !estaVacio(pdfBase64)">
+                </button>
+            </div>
+            <div>
+                <button type="button" class="w-full" pButton icon="pi pi-times-circle" (click)="cancelar()" label="Cerrar" class="f-btn p-button-warn">
+                </button>
+            </div>
+        </div>
+    </footer>
+</p-dialog>

@@ -1,0 +1,39 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo" etiquetaGrabar="Reasignar"></acciones-cabecera>
+    </div>
+
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+        <div class="grid grid-cols-12 col-span-8 gap-1">
+            <div class="col-span-12 md:col-span-3">
+                <label class="f-outputlabel">Asesor actual</label>
+            </div>
+            <div class="col-span-3 md:col-span-1">
+                <input class="!w-full" name="casesoractual" type="text" pInputText [(ngModel)]="mcampos.cusuarioactual" [readOnly]="true" />
+            </div>
+            <div class="col-span-8 md:col-span-7">
+                <input class="!w-full" type="text" pInputText name="nasesoractual" [(ngModel)]="mcampos.npersonaactual" [readOnly]="true" />
+            </div>
+            <div class="col-span-1 md:col-span-1">
+                <button pButton type="button" name="lovasesoractual" (click)="mostrarLovUsuariosActual()" icon="pi pi-directions" class="p-button-rounded" class="!text-right" autofoco></button>
+                <app-lov-usuarios #asesoractual (eventoCliente)=fijarLovUsuariosActualSelec($event)></app-lov-usuarios>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-8 gap-1">
+            <div class="col-span-12 md:col-span-3">
+                <label class="f-outputlabel">Asesor a reasignar</label>
+            </div>
+            <div class="col-span-3 md:col-span-1">
+                <input class="!w-full" name="casesordestino" type="text" pInputText [(ngModel)]="mcampos.cusuariodestino" [readOnly]="true" />
+            </div>
+            <div class="col-span-8 md:col-span-7">
+                <input class="!w-full" type="text" pInputText name="nasesordestino" [(ngModel)]="mcampos.npersonadestino" [readOnly]="true" />
+            </div>
+            <div class="col-span-1 md:col-span-1">
+                <button pButton type="button" name="lovasesordestino" (click)="mostrarLovUsuariosDestino()" icon="pi pi-directions" class="p-button-rounded" class="!text-right"></button>
+                <app-lov-usuarios #asesordestino (eventoCliente)=fijarLovUsuariosDestinoSelec($event)></app-lov-usuarios>
+            </div>
+        </div>
+    </form>
+</div>

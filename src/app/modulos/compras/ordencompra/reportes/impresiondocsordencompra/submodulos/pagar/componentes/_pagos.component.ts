@@ -1,0 +1,166 @@
+import { SelectItem, ConfirmationService } from 'primeng/api';
+import { Component, OnInit, AfterViewInit, ViewChild, Output, EventEmitter, Input } from '@angular/core';
+import { Router } from '@angular/router';
+import { AppService } from '@cima/libreria/servicios/cima-lib-app.service';
+import { AlertService } from '@cima/libreria/servicios/cima-lib-alert.service';
+import { CimaUtil } from '@cima/libreria/util/componentes/cima-util.component';
+import { Consulta } from '@cima/libreria/servicios/cima-lib-dto.component';
+import { BaseComponent } from '@cima/libreria/util/componentes/base.component';
+import { JasperComponent } from '@cima/util/componentes/jasper/componentes/jasper.component';
+import { SharedModule } from '@cima/util/shared/shared.module';
+import { JasperModule } from '@cima/util/componentes/jasper/jasper.module';
+
+@Component({
+    selector: 'app-pagos',
+    templateUrl: '_pagos.html',
+    standalone: true,
+    imports: [SharedModule, JasperModule]
+})
+export class PagosComponent extends BaseComponent implements OnInit, AfterViewInit {
+
+    @Input()
+    ingresoordencompra: any;
+
+    @ViewChild('reportevista', { static: false })
+    public jaspervista: JasperComponent;
+
+    @ViewChild('reporteabncos', { static: false })
+    public jasperbancos: JasperComponent;
+
+    public lestadopago: SelectItem[] = [{ label: '...', value: null }];
+
+    mostrarDialogoCuentaBancaria = false;
+
+    mostrarDialogoCheque = false;
+
+    totalAPagar = 0;
+
+    totalPagado = 0;
+
+    totalPendiente = 0;
+
+    constructor(router: Router, appService: AppService, private confirmationService: ConfirmationService, public alertService: AlertService) {
+        super(router, appService, 'TadqPago', 'REGISTROPAGOS', false, false);
+        this.componentehijo = this;
+    }
+
+    ngOnInit(): void {
+        super.init();
+    }
+
+    ngAfterViewInit(): void {
+    }
+
+    crearNuevo() {
+        //
+    }
+
+    actualizar() {
+        super.actualizar();
+    }
+
+    eliminar() {
+        //
+    }
+
+    cancelar() {
+        super.cancelar();
+        this.mostrarDialogoCuentaBancaria = false;
+        this.mostrarDialogoCheque = false;
+    }
+
+    public selectRegistro(registro: any) {
+        super.selectRegistro(registro);
+
+        if (this.registro.ctipopago == 1 || this.registro.ctipopago == 2 || this.registro.ctipopago == 5) {
+            this.mostrarDialogoCuentaBancaria = true;
+        } else if (this.registro.ctipopago == 3) {
+            this.mostrarDialogoCheque = true;
+        }
+    }
+
+    consultar() {
+        this.lconsulta = [];
+        this.crearDtoConsulta();
+        super.consultar();
+    }
+
+    public crearDtoConsulta(): Consulta {
+        this.fijarFiltrosConsulta();
+        const consulta = super.crearConsulta(this.entityBean, 'Y', 'fingreso', this.mfiltros, this.mfiltrosesp, this.mfiltrosigual);
+        consulta.addSubquery('TgenCatalogoDetalle', 'nombre', 'ntipocuenta', 'i.pk.ccatalogo = t.tipocuentaccatalogo and i.pk.cdetalle = t.tipocuentacdetalle');
+        consulta.addSubquery('TadqTipoPago', 'nombre', 'ntipopago', 'i.pk = t.ctipopago');
+        consulta.addSubquery('TadqEstadoPago', 'nombre', 'nestadopago', 'i.pk = t.cestadopago');
+        consulta.addSubquery('TcajBanco', 'nombre', 'nbancoorigen', 'i.pk = t.cbancoorigen');
+        consulta.addSubquery('TcomSpiParticipantes', 'nombre', 'nbancodestino', 'i.pk = t.cbancodestino');
+        consulta.cantidad = 50;
+        this.addConsulta(consulta);
+        return consulta;
+    }
+
+    public fijarFiltrosConsulta() {
+        this.mfiltros.pk_ccompania = this.appService.dtoServicios.mradicacion.ccompania;
+    }
+
+    validaFiltrosConsulta(): boolean {
+        return super.validaFiltrosConsulta();
+    }
+
+    public postQuery(resp: any) {
+        super.postQueryEntityBean(resp);
+        this.crearnuevoRegistro();
+        this.sumaTotalPagos();
+    }
+
+    grabar(): void {
+        //
+    }
+
+    public postCommit(resp: any, dtoext = null) {
+        super.postCommitEntityBean(resp, dtoext);
+
+        if (resp.cod == 'OK') {
+            this.alertService.mostrarAlerta('PAGO REALIZADO CON ÉXITO', true);
+            this.ingresoordencompra.consultar();
+        }
+    }
+
+    sumaTotalPagos() {
+        this.totalAPagar = 0;
+        this.totalPagado = 0;
+        for (const item of this.lregistros) {
+            if (item.cestadopago == 'ANU' || item.cestadopago == 'RCH') {
+                continue;
+            }
+            if (!this.estaVacio(this.registro.idreg) && this.registro.idreg == item.idreg) {
+                continue;
+            }
+            if (item.cestadopago == 'PAG' || item.cestadopago == 'DVG') {
+                this.totalPagado += item.monto;
+            } else {
+                this.totalAPagar += item.monto;
+            }
+        }
+
+        this.totalPendiente = CimaUtil.redondear(this.ingresoordencompra.orden.registro.totalapagar - this.totalPagado - this.totalAPagar);
+    }
+
+    public descargarReporteVista(reg): void {
+        this.jaspervista.nombreArchivo = 'REPORTE-NOTA-CREDITO-VISTA-' + reg.mensaje;
+
+        this.jaspervista.nombreReporteJasper = '5/notacreditodebito_indv.jasper';
+        this.jaspervista.parametros.nreporte = 'PAGO ' + reg.mdatos.ntipopago;
+        this.jaspervista.parametros.mensaje = reg.mensaje;
+        // this.jaspervista.parametros.debito = reg.d > 0 ? 1 : 0;
+        this.jaspervista.generaReporteCore();
+    }
+
+    public descargarReporteBancos(reg): void {
+        this.jasperbancos.nombreArchivo = 'REPORTE-NOTA-DEBITO-BANCOS' + reg.mensaje;
+
+        this.jasperbancos.nombreReporteJasper = '5/notacreditodebito_indv_bancos.jasper';
+        this.jasperbancos.parametros.nreporte = reg.mdatos.ntipopago;
+        this.jasperbancos.parametros.mensaje = reg.mensaje;
+        this.jasperbancos.generaReporteCore();
+    }
+}

@@ -1,0 +1,62 @@
+<div class="f-acciones-cabecera grid grid-cols-1">
+    <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+</div>
+
+<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-9">
+        <div class="col-span-12 md:col-span-2">
+            <label for="csuc" class="f-outputlabel">Sucursal</label>
+        </div>
+        <div class="col-span-12 md:col-span-5">
+            <p-select class="w-full" appendTo="body" id="sucinicio" name="sucinicio" [options]="lsucursales" [(ngModel)]="mcampos.sucinicio" required [filter]="true" filterBy="label"
+                (onChange)="fijarListaAgencias($event.value)"></p-select>
+        </div>
+    </div>
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-9">
+        <div class="col-span-12 md:col-span-2">
+            <label for="csuc" class="f-outputlabel">Agencia</label>
+        </div>
+        <div class="col-span-12 md:col-span-5">
+            <p-select class="w-full" appendTo="body" id="ageinicio" name="ageinicio" [options]="lagencias" [(ngModel)]="mcampos.ageinicio" required [filter]="true" filterBy="label"></p-select>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-9">
+        <div class="col-span-12 md:col-span-2">
+            <label for="fcmodulo" class="f-outputlabel required">Módulo</label>
+        </div>
+        <div class="col-span-12 md:col-span-5">
+            <p-select class="w-full" appendTo="body" name="estado" [options]="lmodulosfiltrado" [(ngModel)]="mcampos.cmodulo" required [filter]="true" filterBy="label"
+                (onChange)="consultarRangos()"></p-select>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-9">
+        <div class="col-span-12 md:col-span-2">
+            <label for="fcrango" class="f-outputlabel required">Rango especie</label>
+        </div>
+        <div class="col-span-12 md:col-span-5">
+            <p-select class="w-full" appendTo="body" name="fcrango" [options]="lagenciarangos" [(ngModel)]="mcampos.rango" required [filter]="true" filterBy="label"
+                (onChange)="consultarUsuarioRangos()" [disabled]="estaVacio(mcampos.cmodulo)"></p-select>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-9">
+        <div class="col-span-12 md:col-span-2">
+            <label for="fcusuario" class="f-outputlabel required">Usuario</label>
+        </div>
+        <div class="col-span-12 md:col-span-7">
+            <p-select class="w-full" appendTo="body" name="fcusuario" [options]="lusuariorango" [(ngModel)]="mcampos.cusuarioespecie" [filter]="true" filterBy="label"
+                [disabled]="estaVacio(mcampos.cmodulo)"></p-select>
+        </div>
+    </div>
+</form>
+
+<div class="col-span-12 flex justify-center my-3">
+    <div class="!text-right">
+        <label class="f-outputlabel">Visualizar Reportes</label>
+    </div>
+    <div class="!text-left">
+        <app-jasper #especies [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporte"></app-jasper>
+    </div>
+</div>

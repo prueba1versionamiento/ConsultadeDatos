@@ -1,0 +1,97 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-2">
+				<label for="fpkcpersona" class="f-outputlabel required">Persona</label>
+			</div>
+			<div class="col-span-2 md:col-span-1">
+				<input class="!w-full" name="fpkcpersona" type="text" pInputText [(ngModel)]="mfiltrosigual.pk_cpersona" required [readOnly]="true" />
+			</div>
+			<div class="col-span-9 md:col-span-4">
+				<input class="!w-full" type="text" pInputText name="fnpersona" [(ngModel)]="mcampos.npersona" [readOnly]="true" />
+			</div>
+			<div class="col-span-1 md:col-span-3">
+				<button pButton type="button" name="lovpersonas" (click)="mostrarLovPersonas()" icon="pi pi-directions" class="p-button-rounded" autofoco>
+				</button>
+			</div>
+			<app-lov-personas (eventoCliente)="fijarLovPersonasSelec($event)"></app-lov-personas>
+			<app-lov-vinculaciones (eventoVinculaciones)="fijarViculacionesSelec($event)"></app-lov-vinculaciones>
+
+		</div>
+	</form>
+
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-2">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="400px" dataKey="pk">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Autorizaciones de vinculaciones</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="50" class="!text-left"></th>
+						<th width="100" class="!text-left">Tipo causal</th>
+						<th width="100" class="!text-left">Solicitud</th>
+						<th width="100" class="!text-left">Operacion</th>
+						<th width="100" class="!text-left">Tipo vinculacion familiar</th>
+						<th width="120" class="!text-left">Familiar</th>
+						<th width="90" class="!text-left">Fecha Ingreso</th>
+						<th width="100" class="!text-left">Estado</th>
+						<th width="90" class="!text-left">Fecha Vencimiento</th>
+						<th width="90" class="!text-left">Fecha Autorización</th>
+						<th width="90" class="!text-left">Fecha Negación</th>
+						<th width="150" class="!text-left">Descripción</th>
+						<th width="90">Acciones</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg let-expanded="expanded">
+					<tr>
+						<td width="50" class="!text-left">
+							<p-button type="button" pRipple [pRowToggler]="proceso" [text]="true" [rounded]="true" [plain]="true" [icon]="expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'" />
+						</td>
+						<td width="100" class="!text-left">{{reg.mdatos.ntipocausal}}</td>
+						<td width="100" class="!text-left">{{reg.mdatos.csolicitud}}</td>
+						<td width="100" class="!text-left">{{reg.mdatos.coperacion}}</td>
+						<td width="100" class="!text-left">{{reg.mdatos.nvinculacionfamiliar}}</td>
+						<td width="120" class="!text-left">{{reg.mdatos.npersonafamiliar}}</td>
+						<td width="90" class="!text-left">{{reg.fingreso | date: 'yyyy-MM-dd hh:mm:ss'}}</td>
+						<td width="100" class="!text-left">{{reg.mdatos.nestado}}</td>
+						<td width="90" class="!text-left">{{integerToFormatoFechaISO(reg.fvencimiento)}}</td>
+						<td width="90" class="!text-left">{{reg.fautoriza | date: 'yyyy-MM-dd hh:mm:ss'}}</td>
+						<td width="90" class="!text-left">{{reg.fniega | date: 'yyyy-MM-dd hh:mm:ss'}}</td>
+						<td width="150" class="!text-left">{{reg.descripcion}}</td>
+
+						<td width="90">
+							<div class="f-table-actions">
+								<button pButton type="button" name="lovvinculaciones" (click)="mostrarLovVinculaciones(reg)" icon="pi pi-pencil" iconPos="left"
+									class="p-button-raised p-button-rounded"></button>
+
+
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+				<ng-template #expandedrow let-reg>
+					<tr>
+						<td [attr.colspan]="6">
+							<div class="grid" style="font-size:12px;padding:20px">
+								<div class="col-span-12">
+									<div class="grid">
+										<div class="col-span-12">
+											<b>Tipo causal vinculacion:</b> {{reg.mdatos.ncausalvinculacion}}
+										</div>
+
+									</div>
+								</div>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>

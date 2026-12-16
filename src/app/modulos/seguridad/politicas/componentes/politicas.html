@@ -1,0 +1,127 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-3">
+				<label for="fcanal" class="f-outputlabel">Canal</label>
+			</div>
+			<div class="col-span-12 md:col-span-4">
+				<p-select class="w-full" appendTo="body" [options]="lcanales" (onChange)="cambiarCanal($event)" required [filter]="true" filterBy="label"></p-select>
+			</div>
+		</div>
+	</form>
+
+	<form #formularioPolitica="ngForm" autocomplete="off">
+		<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+			<acciones-editar [formAcciones]="formularioPolitica" [componentes]="[componentehijo]" class="grid grid-cols-12 col-span-12 gap-1 mb-1"></acciones-editar>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="longitud" class="f-outputlabel required">Longitud de la clave:</label>
+				</div>
+				<div class="col-span-12 md:col-span-2">
+					<input class="!w-full" type="text" pInputText id="longitud" name="longitud" [(ngModel)]="registro.longitud" autofoco required entero maxlength="3" [disabled]="!editable" />
+				</div>
+			</div>
+
+			<!-- 			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1"> -->
+			<!-- 				<div class="col-span-12 md:col-span-3"> -->
+			<!-- 					<label for="diasvalidez" class="f-outputlabel required">Días validez:</label> -->
+			<!-- 				</div> -->
+			<!-- 				<div class="col-span-12 md:col-span-2"> -->
+			<!-- 					<input class="!w-full" type="text" pInputText id="diasvalidez" name="diasvalidez"  -->
+			<!-- 						[(ngModel)]="registro.diasvalidez" autofoco required entero -->
+			<!-- 						maxlength="4" [disabled]="!editable" /> -->
+			<!-- 				</div> -->
+			<!-- 			</div> -->
+
+			<!-- 			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1"> -->
+			<!-- 				<div class="col-span-12 md:col-span-3"> -->
+			<!-- 					<label for="diasmsgvalidez" class="f-outputlabel">Días invalidez:</label> -->
+			<!-- 				</div> -->
+			<!-- 				<div class="col-span-12 md:col-span-2"> -->
+			<!-- 					<input class="!w-full" type="text" pInputText id="diasmsgvalidez" name="diasmsgvalidez"  -->
+			<!-- 						[(ngModel)]="registro.diasmensajedeinvalidez" autofoco required entero -->
+			<!-- 						maxlength="2" [disabled]="!editable" /> -->
+			<!-- 				</div> -->
+			<!-- 			</div> -->
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="numintentos" class="f-outputlabel required">Num. intentos para bloqueo:</label>
+				</div>
+				<div class="col-span-12 md:col-span-2">
+					<input class="!w-full" type="text" pInputText id="intentos" name="intentos" [(ngModel)]="registro.intentos" autofoco required entero maxlength="1" [disabled]="!editable" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="repeticiones" class="f-outputlabel required">Num. password históricos:</label>
+				</div>
+				<div class="col-span-12 md:col-span-2">
+					<input class="!w-full" type="text" pInputText id="repeticiones" name="repeticiones" [(ngModel)]="registro.repeticiones" autofoco required entero maxlength="3"
+						[disabled]="!editable" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="numeros" class="f-outputlabel required">Cant. numeros:</label>
+				</div>
+				<div class="col-span-12 md:col-span-2">
+					<input class="!w-full" type="text" pInputText id="numeros" name="numeros" [(ngModel)]="registro.numeros" autofoco required entero maxlength="3" [disabled]="!editable" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="especiales" class="f-outputlabel required">Cant. especiales:</label>
+				</div>
+				<div class="col-span-12 md:col-span-2">
+					<input class="!w-full" type="text" pInputText id="especiales" name="especiales" [(ngModel)]="registro.especiales" autofoco required entero maxlength="2" [disabled]="!editable" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="minusculas" class="f-outputlabel required">Cant. minúsculas:</label>
+				</div>
+				<div class="col-span-12 md:col-span-2">
+					<input class="!w-full" type="text" pInputText id="minusculas" name="minusculas" [(ngModel)]="registro.minusculas" autofoco required entero maxlength="2" [disabled]="!editable" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="mayusculas" class="f-outputlabel required">Cant. mayúsculas:</label>
+				</div>
+				<div class="col-span-12 md:col-span-2">
+					<input class="!w-full" type="text" pInputText id="mayusculas" name="mayusculas" [(ngModel)]="registro.mayusculas" autofoco required entero maxlength="2" [disabled]="!editable" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="tiemposesion" class="f-outputlabel required">Tiempo de sesión (min):</label>
+				</div>
+				<div class="col-span-12 md:col-span-2">
+					<input class="!w-full" type="text" pInputText id="tiemposesion" name="tiemposesion" [(ngModel)]="registro.tiemposesion" autofoco required entero maxlength="3"
+						[disabled]="!editable" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="mfiltros.pk_ccanal=='OFI'">
+				<div class="col-span-12 md:col-span-3">
+					<label for="tiempotoken" class="f-outputlabel required">Tiempo regeneración tóken (min):</label>
+				</div>
+				<div class="col-span-12 md:col-span-2">
+					<input class="!w-full" type="text" pInputText name="tiempotoken" [(ngModel)]="registro.tiemporegeneratoken" autofoco required entero maxlength="2" [disabled]="!editable" />
+				</div>
+			</div>
+
+		</div>
+	</form>
+</div>

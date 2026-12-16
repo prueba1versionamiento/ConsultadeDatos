@@ -1,0 +1,10 @@
+<div class="f-acciones-cabecera grid grid-cols-1">
+    <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+</div>
+
+<ng-container *ngIf="expression; then thenTemplate;"></ng-container>
+<ng-template #thenTemplate>
+    <div class="flex justify-center">
+        <app-ol-mapa #mapa [zoom]="10" [height]="" [width]="850" [referenciaCentral]="referenciaLocal" [geojsonObject]="geojson"></app-ol-mapa>
+    </div>
+</ng-template>

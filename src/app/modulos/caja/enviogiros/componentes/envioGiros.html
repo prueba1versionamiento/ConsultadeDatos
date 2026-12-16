@@ -1,0 +1,143 @@
+<div class="f-contenedor-transaccion">
+  <div class="f-acciones-cabecera grid grid-cols-1">
+    <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+  </div>
+  <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 border border-1">
+    <div class="col-span-12 md:col-span-8 md:col-start-3">
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-2">
+        <div class="col-span-12 md:col-span-2"><label for="fpkcpersona" class="f-outputlabel required">Remitente</label>
+        </div>
+        <div class="col-span-2 md:col-span-1">
+          <input class="!w-full" name="fpkcpersona" type="text" pInputText [(ngModel)]="registro.cpersonremitente" required [readOnly]="true" />
+        </div>
+        <div class="col-span-9 md:col-span-8">
+          <input class="!w-full" type="text" pInputText name="fnpersona" [(ngModel)]="mcampos.npersona" [readOnly]="true" />
+        </div>
+        <div class="col-span-12 md:col-span-1">
+          <button pButton type="button" name="lovpersonas" (click)="mostrarLovPersonas()" icon="pi pi-directions" class="p-button-rounded" autofoco>
+          </button>
+        </div>
+      </div>
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-2">
+        <div class="col-span-12 md:col-span-2">
+          <label for="fdocumento" class="f-outputlabel required">Documento</label>
+        </div>
+        <div class="col-span-12 md:col-span-9">
+          <input class="!w-full" id="fdocumento" name="fdocumento" type="text" pInputText [(ngModel)]="registro.documento" mayusculas required maxlength="20" />
+        </div>
+        <div class="col-span-12 md:col-span-1"></div>
+      </div>
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-2">
+        <div class="col-span-12 md:col-span-2">
+          <label for="fnbeneficiario" class="f-outputlabel required">Beneficiario</label>
+        </div>
+        <div class="col-span-12 md:col-span-9">
+          <input class="!w-full" id="fnbeneficiario" name="fnbeneficiario" type="text" pInputText [(ngModel)]="registro.beneficiario" mayusculas required />
+        </div>
+        <div class="col-span-12 md:col-span-1"></div>
+      </div>
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-2">
+        <div class="col-span-12 md:col-span-2">
+          <label for="fcdestino" class="f-outputlabel required">Destino</label>
+        </div>
+        <div class="col-span-12 md:col-span-9">
+          <p-select class="w-full" appendTo="body" id="fcdestino" name="fcdestino" [options]="ldestino" [(ngModel)]="registro.cdestino" required [filter]="true" filterBy="label"></p-select>
+        </div>
+        <div class="col-span-12 md:col-span-1"></div>
+      </div>
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-2" *ngIf="tran!==1036">
+        <div class="col-span-7 md:col-span-2">
+          <label for="val" class="f-outputlabel required">Valor del giro</label>
+        </div>
+        <div class="col-span-5 md:col-span-9">
+          <input class="!w-full" name="val" type="text" pInputText [(ngModel)]="registro.valor" numero required />
+        </div>
+        <div class="col-span-12 md:col-span-1"></div>
+      </div>
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-2" *ngIf="tran===1036">
+        <div class="col-span-7 md:col-span-2">
+          <label for="val" class="f-outputlabel required">Valor total de giro</label>
+        </div>
+        <div class="col-span-5 md:col-span-9">
+          <input class="!w-full" name="val" type="text" pInputText [(ngModel)]="registro.valor" numero required />
+        </div>
+        <div class="col-span-12 md:col-span-1"></div>
+      </div>
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-2">
+        <div class="col-span-12 md:col-span-2">
+          <label for="cpais" class="f-outputlabel required">País de envío</label>
+        </div>
+        <div class="col-span-12 md:col-span-1">
+          <input class="!w-full" id="cpaisins" name="cpaisins" type="text" pInputText [(ngModel)]="registro.cpaisbeneficiario" required [readOnly]="true" />
+        </div>
+        <div class="col-span-12 md:col-span-8">
+          <input class="!w-full" type="text" pInputText id="npaisins" name="npaisins" [(ngModel)]="registro.mdatos.npais" [readOnly]="true" />
+        </div>
+        <div class="col-span-12 md:col-span-1">
+          <button pButton type="button" id="lovpaisesins" name="lovpaisesins" (click)="mostrarLovPaises()" icon="pi pi-directions" class="p-button-rounded f-float-right">
+          </button>
+          <app-lov-paises (eventoCliente)=fijarLovPaisesSelec($event)></app-lov-paises>
+        </div>
+      </div>
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-2">
+        <div class="col-span-12 md:col-span-2">
+          <label for="cremesadora" class="f-outputlabel required">Remesadora</label>
+        </div>
+        <div class="col-span-12 md:col-span-1">
+          <input class="!w-full" id="cremesadora" name="cremesadora" type="text" pInputText [(ngModel)]="registro.cremesadora" required [readOnly]="true" />
+        </div>
+        <div class="col-span-12 md:col-span-8">
+          <input class="!w-full" type="text" pInputText id="nremesadora" name="nremesadora" [(ngModel)]="registro.mdatos.nremesadora" [readOnly]="true" />
+        </div>
+        <div class="col-span-12 md:col-span-1">
+          <button pButton type="button" id="lovremesadora" name="lovremesadora" (click)="mostrarLovRemesadoras()" icon="pi pi-directions" class="p-button-rounded f-float-right">
+          </button>
+          <app-lov-remesadoras (eventoRemesadora)=fijarLoRemesadorasSelec($event)></app-lov-remesadoras>
+        </div>
+      </div>
+    </div>
+  </form>
+
+  <app-lov-personas #LovPersonasComponent (eventoCliente)="fijarLovPersonasSelec($event)"></app-lov-personas>
+
+
+  <div class="grid grid-cols-12 col-span-12 gap-1 mb-2" *ngIf="registro.cdestino && registro.valor && tran!==1036">
+    <div class="col-span-12 md:col-span-8 md:col-start-3">
+      <button pButton type="button" name="calcular" label="Calcular comisión" class="f-btn" (click)="calcularComision()">
+      </button>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-12 gap-1 mb-1 justify-center" *ngIf="mostrartabla">
+    <div class="col-span-12 md:col-span-6 md:col-start-4  justify-center">
+      <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="col-span-12">
+          <p-table [value]="lcomisiones" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+            <ng-template pTemplate="caption">
+              <div class="text-lg font-bold">Cobro comisiones</div>
+            </ng-template>
+            <ng-template pTemplate="header">
+              <tr>
+                <th width="90" class="!text-right">Comisión</th>
+                <th width="90" class="!text-right">IVA</th>
+                <th width="90" class="!text-right">ISD</th>
+                <th width="90" class="!text-right">TOTAL</th>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-reg>
+              <tr>
+                <td width="90" class="!text-right">{{reg.comision}}</td>
+                <td width="90" class="!text-right">{{reg.iva}}</td>
+                <td width="90" class="!text-right">{{reg.isd}}</td>
+                <td width="90" class="!text-right">{{ registro.mdatos.sumacomisiones | number:'1.2-2' }}</td>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="summary"></ng-template>
+          </p-table>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>

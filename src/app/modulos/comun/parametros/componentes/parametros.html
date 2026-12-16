@@ -1,0 +1,116 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+	<div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 my-2">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="350px" [tableStyle]="{'min-width': '80rem'}" dataKey="idreg">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Parámetros</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th style="width:20%" class="!text-left">Código</th>
+						<th style="width:30%" class="!text-left">Nombre</th>
+						<th style="width:20%" class="!text-left">Valor Texto</th>
+						<th style="width:20%" class="!text-right">Valor Numérico</th>
+						<th style="width:10%" class="!text-center">Acciones</th>
+					</tr>
+					<tr>
+						<th><input class="!w-full" type="text" pInputText name="fcmodulo" [(ngModel)]="mfiltros.pk_codigo" mayusculas maxlength="30" autofoco (keyup.enter)="ejecutarCons($event)" />
+						</th>
+						<th><input class="!w-full" type="text" pInputText name="fnombre" [(ngModel)]="mfiltros.nombre" mayusculas maxlength="100" (keyup.enter)="ejecutarCons($event)" /></th>
+						<th></th>
+						<th></th>
+						<th></th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td class="!text-left">{{reg.pk.codigo}}</td>
+						<td class="!text-left">{{reg.nombre}}</td>
+						<td class="!text-left">{{reg.texto}}</td>
+						<td class="!text-right">{{reg.numero}}</td>
+						<td>
+							<div class="f-table-actions text-center">
+								<acciones-reg (click)="mostrarObservacion()" [componente]="componentehijo" [reg]="reg"></acciones-reg>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary">
+					<div class="f-acciones-footer" *ngIf="ins">
+						<button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+					</div>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>
+
+
+
+<p-dialog appendTo="body" header="Parámetros" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center">
+	<form #formDialogoProv="ngForm" autocomplete="off">
+		<div class="f-dialogo" style="max-width: 700px">
+			<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+				<div class="grid grid-cols-12 col-span-12 gap-1 my-2">
+					<div class="col-span-12 md:col-span-2">
+						<label for="pkcodigo" class="f-outputlabel required">Código</label>
+					</div>
+					<div class="col-span-12 md:col-span-3">
+						<input class="!w-full" type="text" pInputText id="pkcodigo" name="pkcodigo" [(ngModel)]="registro.pk.codigo" autofoco required mayusculas maxlength="30"
+							[disabled]="!editable" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 my-2">
+					<div class="col-span-12 md:col-span-2">
+						<label for="nombre" class="f-outputlabel required">Nombre</label>
+					</div>
+					<div class="col-span-12 md:col-span-10 ">
+						<input class="!w-full" type="text" pInputText id="nombre" name="nombre" [(ngModel)]="registro.nombre" required mayusculas maxlength="100" [disabled]="!editable" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 my-2">
+					<div class="col-span-12 md:col-span-2">
+						<label for="texto" class="f-outputlabel">Texto</label>
+					</div>
+					<div class="col-span-12 md:col-span-10 ">
+						@if ((tran === 80 && mod === 7) || (tran === 300 && mod === 5) ) {
+						<textarea class="!w-full" pInputTextarea id="texto" name="texto" [(ngModel)]="registro.texto" mayusculas maxlength="500" rows="4" [disabled]="!editable"></textarea>
+						} @else {
+						<input class="!w-full" type="text" pInputText id="texto" name="texto" [(ngModel)]="registro.texto" mayusculas [maxlength]="(tran === 14 && mod === 0) ? 500 : 50"
+							[disabled]="!editable" />
+						}
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 my-2">
+					<div class="col-span-12 md:col-span-2">
+						<label for="numero" class="f-outputlabel">Número</label>
+					</div>
+					<div class="col-span-12 md:col-span-10 ">
+						<input class="!w-full" type="text" pInputText id="numero" name="numero" [(ngModel)]="registro.numero" numero maxlength="50" [disabled]="!editable" />
+					</div>
+				</div>
+
+				<div *ngIf="mostrar" class="grid grid-cols-12 col-span-12 gap-1 my-2">
+					<div class="col-span-12 md:col-span-2">
+						<label for="observacion" class="f-outputlabel">Observación</label>
+					</div>
+					<div class="col-span-12 md:col-span-10 ">
+						<input class="!w-full" type="text" pInputText id="observacion" name="observacion" ng-valid [(ngModel)]="observacionTplazoP" mayusculas maxlength="200" [disabled]="!editable" />
+					</div>
+				</div>
+
+			</div>
+			<footer>
+				<acciones-dialogo [formAcciones]="formDialogoProv" [componente]="componentehijo"></acciones-dialogo>
+			</footer>
+		</div>
+	</form>
+</p-dialog>

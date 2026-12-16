@@ -1,0 +1,175 @@
+<div class="f-acciones-cabecera grid grid-cols-1">
+  <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+</div>
+
+<div class="f-contenedor-transaccion grid grid-cols-12 gap-1 mb-2 justify-center">
+  <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-10 md:col-start-2">
+
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 col-span-12 border border-1">
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-5">
+          <label for="registralog" class="f-outputlabel">AFECTA SUCURSAL, AGENCIA DE LA OPERACÓN.?</label>
+        </div>
+        <div class="col-span-12 md:col-span-7">
+          <p-checkbox size="large" name="chmismasuc" [(ngModel)]="afectasucursaloperacion" [binary]="true" (onChange)="refresaSucursal()" [disabled]="habilitarsucursal"></p-checkbox>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="afectasucursaloperacion === false">
+        <div class="col-span-12 md:col-span-2">
+          <label class="f-outputlabel required">Sucursal de Registro</label>
+        </div>
+        <div class="col-span-12 md:col-span-4">
+          <p-select class="w-full" appendTo="body" name="csuc" [options]="lsucursales" [(ngModel)]="rqMantenimiento.csucursalregistro" [filter]="true" filterBy="label" required autofocus
+            [disabled]="habilitarsucursal" (ngModelChange)="validarRubroAgencia(mcampos.cconcepto)"></p-select>
+        </div>
+      </div>
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="afectasucursaloperacion === true">
+        <div class="col-span-12">
+          <label for="fcpersona" class="f-outputlabel required">LAS NOTAS DE CRÉDITO SE EJECUTAN EN LA SUCURSAL, AGENCIA DE LA OPERACIÓN</label>
+        </div>
+      </div>
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-2">
+          <label for="fcpersona" class="f-outputlabel required">Persona</label>
+        </div>
+        <div class="col-span-2 md:col-span-1">
+          <input class="!w-full" name="fcpersona" type="text" pInputText [(ngModel)]="mcampos.cpersona" required [readOnly]="true" />
+        </div>
+        <div class="col-span-9 md:col-span-2">
+          <input class="!w-full" type="text" pInputText id="fidenti" name="fidenti" [(ngModel)]="mcampos.identificacion" [readOnly]="true" />
+        </div>
+        <div class="col-span-9 md:col-span-6">
+          <input class="!w-full" type="text" pInputText name="fnpersona" [(ngModel)]="mcampos.npersona" [readOnly]="true" />
+        </div>
+        <div class="col-span-1">
+          <button pButton type="button" name="lovpersonas" (click)="mostrarLovPersonas()" icon="pi pi-directions" class="p-button-rounded" autofoco>
+          </button>
+        </div>
+        <app-lov-personas (eventoCliente)="fijarLovPersonasSelec($event)"></app-lov-personas>
+      </div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-2">
+          <label for="fcoperacion" class="f-outputlabel required">Operación</label>
+        </div>
+        <div class="col-span-9 md:col-span-8">
+          <input class="!w-full" id="fcoperacion" name="fcoperacion" type="text" pInputText [(ngModel)]="mcampos.coperacionvista" (keyup.enter)="consultarDatosOperacion()"
+            [disabled]="habilitarEdicionCOperacion()" required />
+        </div>
+        <div class="col-span-2 md:col-span-1">
+          <input class="!w-full" type="text" pInputText id="fcmoneda" name="fcmoneda" [(ngModel)]="mcampos.cmoneda" [readOnly]="true" />
+        </div>
+        <div class="col-span-1">
+          <button pButton type="button" id="lovoperacion" name="lovoperacion" (click)="mostrarLovOperacionVista()" icon="pi pi-directions" class="p-button-rounded">
+          </button>
+        </div>
+        <app-lov-operacion-vista (eventoOperVista)="fijarLovOperacionVistaSelec($event)"></app-lov-operacion-vista>
+      </div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-2">
+          <label for="fconcepto" class="f-outputlabel">Concepto de crédito</label>
+        </div>
+        <div class="col-span-9 md:col-span-1">
+          <input class="!w-full" id="fconcepto" name="fconcepto" type="text" pInputText [(ngModel)]="mcampos.cconcepto" [readOnly]="true" />
+        </div>
+        <div class="col-span-2 md:col-span-8">
+          <input class="!w-full" type="text" pInputText id="fnconcepto" name="fnconcepto" [(ngModel)]="mcampos.nconcepto" [readOnly]="true" />
+        </div>
+        <div class="col-span-1">
+          <button pButton type="button" id="lovconcepto" name="lovconcepto" (click)="mostrarLovConcepto()" icon="pi pi-directions" class="p-button-rounded">
+          </button>
+        </div>
+        <app-lov-concepto (eventoConcepto)="fijarLovConceptoSelec($event)"></app-lov-concepto>
+      </div>
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-2">
+          <label for="documento" class="f-outputlabel">Documento:</label>
+        </div>
+        <div class="col-span-12 md:col-span-9">
+          <input class="!w-full" type="text" pInputText name="documento" [(ngModel)]="rqMantenimiento.documento" required maxlength="15" />
+        </div>
+      </div>
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-2">
+          <label for="comentario" class="f-outputlabel">Comentario:</label>
+        </div>
+        <div class="col-span-12 md:col-span-9">
+          <textarea pTextarea variant="filled" class="!w-full" name="comentario" [(ngModel)]="rqMantenimiento.comentario" mayusculas maxlength="500" rows="3"></textarea>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="controllavado">
+        <div class="col-span-12">
+          <div class="title_separator f-margin-0">
+            <i class="material-icons">info</i>
+            <span>Licitud de fondos</span>
+          </div>
+          <hr />
+        </div>
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+          <div class="col-span-7 md:col-span-5">
+            <label class="f-outputlabel required">Formulario lleno?</label>
+          </div>
+          <div class="col-span-3 md:col-span-4">
+            <p-checkbox size="large" name="chkfondos" label="" [(ngModel)]="licitudfondos" [binary]="true"></p-checkbox>
+          </div>
+          <div class="col-span-2 md:col-span-3">
+            <app-jasper #lavado [componente]="componentehijo" [formulario]="formFiltros" [mostrarexcel]="false" clasealineacion="f-float-right" metododescargar="descargarReporteLavado"></app-jasper>
+          </div>
+        </div>
+      </div>
+    </form>
+
+    <div class="grid grid-cols-12 col-span-12">
+      <div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1 justify-center" *ngIf="!estaVacio(mensaje)">
+        <div class="grid grid-cols-12 col-span-12 md:col-span-7 md:col-start-4 gap-1">
+          <div class="col-span-12 md:col-span-3">
+            <label class="f-outputlabel">Descargar reporte</label>
+          </div>
+          <div class="col-span-12 md:col-span-6 flex justify-end">
+            <app-jasper #reporte [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporte" clasealineacion="f-float-right"></app-jasper>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="f-datacontent grid grid-cols-12 col-span-12">
+      <form #formulario="ngForm" autocomplete="off" class="grid grid-cols-12 col-span-12 md:col-span-10 md:col-start-2 gap-1">
+        <div class="col-span-12">
+          <p-table [value]="lregistros" [scrollable]="true" #tblret>
+            <ng-template pTemplate="caption">
+              <div class="text-lg font-bold">Rubros</div>
+            </ng-template>
+            <ng-template pTemplate="header">
+              <tr>
+                <th>Rubro</th>
+                <th class="!text-right">Monto</th>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-reg>
+              <tr>
+                <td>{{reg.nombre}}</td>
+                <td>
+                  <p-inputgroup>
+                    <p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+                    <input class="!w-full" [name]="reg.nombre" pInputText [(ngModel)]="reg.monto" numero maxlength="11" style="text-align:right" (ngModelChange)="sumaTotal()" />
+                  </p-inputgroup>
+                </td>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="footer">
+              <tr>
+                <td class="!text-right">TOTAL: </td>
+                <td class="!text-right">{{total | number:'1.2-2' }}</td>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="summary">
+            </ng-template>
+          </p-table>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

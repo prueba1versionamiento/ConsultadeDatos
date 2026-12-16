@@ -1,0 +1,170 @@
+<!--<div class="f-acciones-cabecera grid grid-cols-1">
+	<acciones-cabecera [componente]="componentehijo" [mostrarRecargar]="false"></acciones-cabecera>
+</div>-->
+<div class="f-acciones-cabecera grid grid-cols-1">
+	<acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="iniciosolicitud"></acciones-cabecera>
+</div>
+<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+	<div class="col-span-12 md:col-span-9">
+		<app-lov-oper-plazo (eventoOperPlazo)="fijarLovOperacionPlazoSelec($event)" [componentePadre]="componentehijo"></app-lov-oper-plazo>
+	</div>
+
+</form>
+
+<p-dialog appendTo="body" header="ADVERTENCIA" [(visible)]="mostrararAdvertenciaPremio" [modal]="true" position="center" [style]="{width: '600px'}">
+	<div class="!text-center">LA OPERACÍON APLICA PARA PREMIO</div>
+</p-dialog>
+<p-dialog appendTo="body" header="DEFINIR EL PORCENTAJE DEL PREMIO A APLICAR" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" [style]="{width: '800px'}" [closeOnEscape]="false"
+	[closable]="false">
+	<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+		<app-alert-dialog></app-alert-dialog>
+	</div>
+	<form #formDialogo="ngForm">
+		<div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="grid grid-cols-12 col-span-6 gap-1">
+				<div class="col-span-12 md:col-span-6">
+					<label class="f-outputlabel">Porcentaje del premio (%)</label>
+				</div>
+				<div class="col-span-12 md:col-span-6">
+					<input class="!w-full" type="text" pInputText id="porcentajeAplicado" name="porcentajeAplicado" maxlength="5" [max]="porcentajePremioReal" numero
+						[(ngModel)]="porcentajePremioAplicado" />
+				</div>
+			</div>
+			<div class=" grid grid-cols-12 col-span-6 gap-1">
+				<div class="col-span-12 md:col-span-7">
+					<label class="f-outputlabel"> Porcentaje del premio máximo (%)</label>
+				</div>
+				<div class="col-span-12 md:col-span-5">
+					<input class="!w-full" type="text" pInputText id="porcentajePremioReal" name="porcentajePremioReal" maxlength="5" numero disabled [value]="porcentajePremioReal" />
+				</div>
+			</div>
+
+			<div class=" grid grid-cols-12 col-span-6 gap-1">
+				<div class="col-span-12 md:col-span-6">
+					<label class="f-outputlabel"> Valor del premio</label>
+				</div>
+				<div class="col-span-12 md:col-span-6">
+					<input class="!w-full" type="text" pInputText id="valorPremio" name="valorPremio" disabled numero disabled [value]="((porcentajePremioAplicado/100)*montoPDF).toFixed(2)" />
+				</div>
+			</div>
+			<div class=" grid grid-cols-12 col-span-6 gap-1">
+				<div class="col-span-12 md:col-span-7">
+					<label class="f-outputlabel"> Valor de la operación</label>
+				</div>
+				<div class="col-span-12 md:col-span-5">
+					<input class="!w-full" type="text" pInputText id="montoDpf" name="montoPDF" disabled numero disabled [value]="montoPDF" />
+				</div>
+			</div>
+		</div>
+		<footer>
+			<acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo" metodoActualizar="agregarPremio" metodoCancelar="cerrarModalPremio"></acciones-dialogo>
+		</footer>
+	</form>
+</p-dialog>
+<p-tabView>
+	<p-tabPanel header="Datos generales" [selected]="true">
+		<app-solicitud></app-solicitud>
+		<!--<app-debitos></app-debitos>-->
+		<app-datos-generales [solicitud]="solicitudComponent"></app-datos-generales>
+		<app-tabla-amortizacion [mostraracciones]="false"></app-tabla-amortizacion>
+
+		<div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="mostrarimpresiondoc">
+			<div class="col-span-12">
+				<div class="title_separator">
+					<i class="material-icons">adjust</i>
+					<span>Impresión de documentos</span>
+				</div>
+				<hr />
+			</div>
+
+			<div class="grid grid-cols-12 col-span-6 gap-1">
+				<div class="col-span-12 md:col-span-3">
+					<label class="f-outputlabel">Tabla de pagos</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<app-jasper #tblapagos [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporteTablaPagos">
+					</app-jasper>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-6 gap-1">
+				<div class="col-span-12 md:col-span-3">
+					<label class="f-outputlabel">Certificado de depósito</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<app-jasper #certdep [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporteCertificado">
+					</app-jasper>
+				</div>
+			</div>
+
+
+			<div class="grid grid-cols-12 col-span-6 gap-1" style="display: none;">
+				<div class="col-span-12 md:col-span-3">
+					<label class="f-outputlabel">Residencia fiscal</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<app-jasper #fiscal [componente]="componentehijo" [mostrarexcel]="false" metododescargar="descargarReporteResidenciaFiscal">
+					</app-jasper>
+				</div>
+			</div>
+
+
+			<div class="grid  col-span-6" *ngIf="mostrarLicitudFondos">
+				<div class="col-span-12 md:col-span-3">
+					<label class="f-outputlabel">Licitud de fondos</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<app-jasper #lavado [componente]="componentehijo" [mostrarexcel]="false" metododescargar="descargarReporteLicitudFondos">
+					</app-jasper>
+				</div>
+			</div>
+			<div class=" grid grid-cols-12 col-span-6 gap-1">
+				<div class="col-span-12 md:col-span-3">
+					<label class="f-outputlabel"> Especie</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<app-jasper #fiscal [componente]="componentehijo" [mostrarexcel]="false" metododescargar="descargarImpresionEspecie">
+					</app-jasper>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-6 gap-1">
+				<div class="col-span-12 md:col-span-3">
+					<label class="f-outputlabel">Documento CRS</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<app-jasper [componente]="componentehijo" [mostrarexcel]="false" metododescargar="descargarReporteCRS"></app-jasper>
+				</div>
+			</div>
+		</div>
+
+		<div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="mostrarBotonPremio">
+			<div class="col-span-12">
+				<div class="title_separator">
+					<i class="material-icons">adjust</i>
+					<span>Premio por Operación</span>
+				</div>
+				<hr />
+			</div>
+			<div class="grid grid-cols-12 col-span-6 gap-1">
+				<div class="col-span-12 md:col-span-3">
+					<label class="f-outputlabel">Aplicar Premio</label>
+				</div>
+				<div class=" grid grid-cols-12 gap-1 mb-1 md:col-span-7">
+					<p-checkbox size="large" name="aplicarPremio" (onChange)="mostraModalPremio()" [(ngModel)]="aplicaPremio" [binary]="true"></p-checkbox>
+				</div>
+			</div>
+			<app-premio style="display: none;"></app-premio>
+		</div>
+	</p-tabPanel>
+	<!--<p-tabPanel header="Forma pago">
+		<app-forma-pago></app-forma-pago>
+	</p-tabPanel>
+	<p-tabPanel header="Personas relación">
+		<app-personas-relacion></app-personas-relacion>
+	</p-tabPanel>
+	<p-tabPanel header="Documentos">
+		<app-docs-transaccion [componenteprincipal]="componentehijo.solicitudComponent" [mostrarSubir]="true" [mostrarDescargar]="true" [mostrarVer]="true"></app-docs-transaccion>
+	</p-tabPanel>
+	-->
+</p-tabView>

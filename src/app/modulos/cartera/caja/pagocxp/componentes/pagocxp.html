@@ -1,0 +1,49 @@
+<div class="col-span-12 md:col-span-2"></div>
+<div class="f-contenedor-transaccion col-span-12 md:col-span-11">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+	<form #formFiltros="ngForm" class="f-filtros grid border border-1 justify-center md:col-span-8">
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-3">
+				<label for="fcpersona" class="f-outputlabel required">Persona:</label>
+			</div>
+			<div class="col-span-12 md:col-span-1">
+				<input class="!w-full" name="fcpersona" type="text" pInputText required [ngModel]="mcampos.cpersona" [disabled]="true" />
+			</div>
+			<div class="col-span-12 md:col-span-6">
+				<input class="!w-full" type="text" pInputText id="npersona" name="npersona" [(ngModel)]="mcampos.nombre" [disabled]="true" />
+			</div>
+			<div class="col-span-12 md:col-span-1">
+				<button pButton type="button" id="lovpersona" name="lovpersona" (click)="mostrarLovPersona()" icon="pi pi-directions" class="p-button-rounded" autofoco></button>
+			</div>
+			<app-lov-personas (eventoCliente)="fijarLovPersonaSelec($event)"></app-lov-personas>
+		</div>
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-3">
+				<label for="operacion" class="f-outputlabel required">Operaci&oacute;n:</label>
+			</div>
+			<div class="col-span-12 md:col-span-7">
+				<input class="!w-full" type="text" pInputText id="operacion" name="operacion" maxlength="10" required [(ngModel)]="mcampos.coperacion" [disabled]="true" />
+			</div>
+			<div class="col-span-12 md:col-span-1">
+				<button pButton type="button" id="lovoperacion" name="lovoperacion" (click)="mostrarLovOperacion()" icon="pi pi-directions" class="p-button-rounded"></button>
+			</div>
+			<app-lov-operacion-cartera (eventoOperCartera)="fijarLovOperacionSelec($event)"></app-lov-operacion-cartera>
+		</div>
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-3">
+				<label for="valor" class="f-outputlabel required"> Valor a pagar:</label>
+			</div>
+			<div class="col-span-12 md:col-span-3">
+				<p-inputgroup>
+					<p-inputgroup-addon>
+						<i class="pi pi-dollar"></i>
+					</p-inputgroup-addon>
+					<input class="!w-full" id="valor" name="valor" type="text" pInputText [(ngModel)]="rqMantenimiento.monto" required numero [disabled]="true" />
+				</p-inputgroup>
+			</div>
+		</div>
+	</form>
+</div>

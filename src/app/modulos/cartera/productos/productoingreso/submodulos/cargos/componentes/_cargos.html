@@ -1,0 +1,138 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Cargos</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="100" class="!text-left">Moneda</th>
+						<th class="!text-left">Cod. Rubro</th>
+						<th class="!text-left">Rubro</th>
+						<th class="!text-right">Monto desde</th>
+						<th class="!text-right">Monto hasta</th>
+						<th class="!text-right">Valor</th>
+						<th width="70" class="!text-center">Es valor anual?</th>
+						<th width="70" class="!text-center">Activo?</th>
+						<th width="100" class="!text-left">Acciones</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td width="100" class="!text-left">{{reg.pk.cmoneda}}</td>
+						<td class="!text-left">{{reg.pk.csaldo}}</td>
+						<td class="!text-left">
+							<p-select class="w-full" appendTo="body" name="carcsaldot" [options]="lsaldo" [(ngModel)]="reg.pk.csaldo" required [filter]="false" [disabled]="true"></p-select>
+						</td>
+						<td class="!text-right">{{reg.montodesde | number:'1.2-2'}}</td>
+						<td class="!text-right">{{reg.montohasta | number:'1.2-2'}}</td>
+						<td class="!text-right">{{reg.valor | number:'1.2-2'}}</td>
+						<td width="70">
+							<div class="flex justify-center">
+								<p-checkbox size="large" [ngModel]="reg.esvaloranual" [binary]="true" [disabled]="true"></p-checkbox>
+							</div>
+						</td>
+						<td width="70">
+							<div class="flex justify-center">
+								<p-checkbox size="large" [ngModel]="reg.activo" [binary]="true" [disabled]="true"></p-checkbox>
+							</div>
+						</td>
+						<td width="100">
+							<div class="f-table-actions">
+								<acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary">
+					<div class="f-acciones-footer" *ngIf="ins">
+						<button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+					</div>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>
+
+
+
+<p-dialog appendTo="body" header="Gastos de liquidación" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center">
+	<form #formDialogoCargos="ngForm" autocomplete="off">
+		<div class="f-dialogo" style="max-width: 700px">
+			<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-2">
+						<label for="carcmoneda" class="f-outputlabel required">Moneda</label>
+					</div>
+					<div class="col-span-12 md:col-span-6">
+						<p-select class="w-full" appendTo="body" name="carcmoneda" [options]="lmoneda" [(ngModel)]="registro.pk.cmoneda" required [filter]="true" filterBy="label"></p-select>
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-2">
+						<label for="carcsaldo" class="f-outputlabel required">Saldo</label>
+					</div>
+					<div class="col-span-12 md:col-span-6">
+						<p-select class="w-full" appendTo="body" name="carcsaldo" [options]="lsaldo" [(ngModel)]="registro.pk.csaldo" required [filter]="true" filterBy="label"></p-select>
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-2">
+						<label for="carmontodesde" class="f-outputlabel">Monto desde</label>
+					</div>
+					<div class="col-span-12 md:col-span-4">
+						<p-inputgroup>
+							<p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+							<input class="!w-full" type="text" pInputText name="carmontodesde" [(ngModel)]="registro.montodesde" numero maxlength="19" [disabled]="!editable && !registro.esnuevo" />
+						</p-inputgroup>
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-2">
+						<label for="carmontohasta" class="f-outputlabel">Monto hasta</label>
+					</div>
+					<div class="col-span-12 md:col-span-4">
+						<p-inputgroup>
+							<p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+							<input class="!w-full" type="text" pInputText name="carmontohasta" [(ngModel)]="registro.montohasta" numero maxlength="19" [disabled]="!editable && !registro.esnuevo" />
+						</p-inputgroup>
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-2">
+						<label for="carvalor" class="f-outputlabel">Valor</label>
+					</div>
+					<div class="col-span-12 md:col-span-4">
+						<p-inputgroup>
+							<p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+							<input class="!w-full" type="text" pInputText name="carvalor" [(ngModel)]="registro.valor" numero maxlength="19" [disabled]="!editable && !registro.esnuevo" />
+						</p-inputgroup>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-2">
+						<label for="caractivo" class="f-outputlabel">Activo</label>
+					</div>
+					<div class="col-span-12 md:col-span-2">
+						<p-checkbox size="large" name="caractivo" [(ngModel)]="registro.activo" [binary]="true"></p-checkbox>
+					</div>
+				</div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-2">
+						<label for="caresvalanual" class="f-outputlabel">Es valor anual</label>
+					</div>
+					<div class="col-span-12 md:col-span-2">
+						<p-checkbox size="large" name="caresvalanual" [(ngModel)]="registro.esvaloranual" [binary]="true"></p-checkbox>
+					</div>
+				</div>
+
+			</div>
+			<footer>
+				<acciones-dialogo [formAcciones]="formDialogoCargos" [componente]="componentehijo"></acciones-dialogo>
+			</footer>
+		</div>
+	</form>
+</p-dialog>

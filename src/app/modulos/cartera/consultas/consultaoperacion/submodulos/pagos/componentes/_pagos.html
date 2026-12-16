@@ -1,0 +1,84 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-datacontent grid grid-cols-12 gap-1">
+        <div class="col-span-12 md:col-span-1"> </div>
+
+        <div class="col-span-12 md:col-span-10 md:col-start-2">
+            <p-table [value]="lconsolidado" [columns]="lheadercols" [scrollable]="true" dataKey="mensaje">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold"></div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="false" [siguiente]="false"></acciones-consulta>
+
+                    <div class="f-acciones-cab-tabla">
+                        <app-jasper #repcons [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporteConsolidado" etiqueta="Consolidado:"></app-jasper>
+                        <app-jasper #repdet [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporteDetallado" etiqueta="Detallado:"></app-jasper>
+                    </div>
+                </ng-template>
+                <ng-template pTemplate="header" let-columns>
+                    <tr>
+                        <th width="40"></th>
+                        <th *ngFor="let col of columns" width="{{col.width}}" class="{{col.class == 'f-right' ? 'text-right' : 'text-left'}}">
+                            {{col.header}}
+                        </th>
+                    </tr>
+                </ng-template>
+                <ng-template #body let-reg let-columns="columns" let-expanded="expanded">
+                    <tr>
+                        <td width="40">
+                            <p-button type="button" pRipple [pRowToggler]="reg" [text]="true" [rounded]="true" [plain]="true" [icon]="expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'" />
+                        </td>
+                        <td *ngFor="let col of columns" width="{{col.width}}" class="{{col.class == 'f-right' ? 'text-right' : 'text-left'}}">
+                            <span *ngIf="col.dt!=='number'">{{reg[col.field]}}</span>
+                            <span *ngIf="col.dt==='number'">{{reg[col.field] | number:'1.2-2'}}</span>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template #expandedrow let-reg>
+                    <tr>
+                        <td [attr.colspan]="lheadercols.length+1">
+                            <div style="width: 80%; margin: 0 auto;">
+                                <p-table [value]="reg.ldetalle" [scrollable]="true">
+                                    <ng-template pTemplate="header">
+                    <tr>
+                        <th width="60" class="!text-left">No. Cuota</th>
+                        <th width="120" class="!text-left">Sucursal</th>
+                        <th width="80" class="!text-left">Canal</th>
+                        <th width="150" class="!text-left">Rubro</th>
+                        <th width="80" class="!text-right">Monto</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-regdet>
+                    <tr>
+                        <td width="60" class="!text-left">{{regdet.numcuota}}</td>
+                        <td width="120" class="!text-left">{{regdet.nsucursal}}</td>
+                        <td width="80" class="!text-left">{{regdet.ncanal}}</td>
+                        <td width="150" class="!text-left">{{regdet.nsaldo}}</td>
+                        <td width="80" class="!text-right">{{regdet.monto | number:'1.2-2'}}</td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="footer">
+                    <tr>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td width="150" class="!text-right">Total:</td>
+                        <td width="80" class="!text-right">{{reg.totaldetalle | number:'1.2-2'}}</td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+        </td>
+        </tr>
+        </ng-template>
+        <ng-template pTemplate="footer" let-columns>
+            <tr>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td class="!text-right">Total Pagado:</td>
+                <td class="!text-right">{{totalpago | number:'1.2-2'}}</td>
+            </tr>
+        </ng-template>
+        </p-table>
+    </div>
+</div>
+</div>

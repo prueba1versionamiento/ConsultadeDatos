@@ -1,0 +1,12 @@
+<div class="f-acciones-cabecera grid grid-cols-1">
+	<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+</div>
+
+<p-tabView>
+	<p-tabPanel header="Información general" [selected]="true">
+		<app-persona-natural></app-persona-natural>
+		<app-persona-detalle></app-persona-detalle>
+		<app-informacion-general [natural]="personaNaturalComponent" [detalle]="personaDetalleComponent" [identificacion]="identificacion"
+			[tipoIdentificacion]="tipoIdentificacion"></app-informacion-general>
+	</p-tabPanel>
+</p-tabView>

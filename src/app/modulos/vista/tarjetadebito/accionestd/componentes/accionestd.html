@@ -1,0 +1,23 @@
+<div class="f-contenedor-transaccion grid grid-cols-12 gap-1">
+    <div class="f-contenedor-transaccion grid grid-cols-12 col-span-12 md:col-span-10 md:col-start-2 gap-1">
+
+        <div class="f-acciones-cabecera col-span-12">
+            <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+        </div>
+        <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 col-span-12 gap-1 border border-1" autocomplete="off">
+
+            <div class="col-span-12 md:col-span-3">
+                <div class="col-span-12 gap-1 p-md-2">
+                    <label class="f-outputlabel required">Seleccione tarjeta de débito</label>
+                </div>
+            </div>
+            <app-lov-tarjetadebito-vista (eventoTarjetadebito)="fijarLovTarjetadebitoVistaSelec($event)" [componentePadre]="componentehijo" class="col-span-12 my-4"></app-lov-tarjetadebito-vista>
+            <div class="col-span-12 md:col-span-3">
+                <label class="f-outputlabel">Observación</label>
+            </div>
+            <div class="col-span-12 md:col-span-9">
+                <textarea [(ngModel)]="mcampos.observacion" variant="filled" rows="5" cols="30" pTextarea [disabled]="true" class="!w-full"></textarea>
+            </div>
+        </form>
+    </div>
+</div>

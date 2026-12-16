@@ -1,0 +1,296 @@
+<div class="f-acciones-cabecera grid grid-cols-1">
+  <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+</div>
+
+<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+
+  <app-lov-personas (eventoCliente)="fijarLovPersonasSelec($event)"></app-lov-personas>
+
+  <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+    <div class="col-span-12 md:col-span-2">
+      <label class="f-outputlabel required">Tipo identificación:</label>
+    </div>
+    <div class="col-span-12 md:col-span-2">
+      <p-select class="w-full" appendTo="body" name="ftipoident" [options]="ltipoidentificacion" [(ngModel)]="tipoidentificacion" required [filter]="true" filterBy="label"></p-select>
+    </div>
+  </div>
+
+  @if(tipoidentificacion ==='C'){
+  <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+    <div class="col-span-12 md:col-span-2">
+      <label for="fregcivil" class="f-outputlabel required">Registro civil</label>
+    </div>
+    <div class="col-span-1 md:col-span-3">
+      <button pButton type="button" name="lovpersonas" (click)="mostrarLovRegCivil()" icon="pi pi-directions" class="p-button-rounded" autofoco>
+      </button>
+    </div>
+  </div>
+  }
+
+  @if(tipoidentificacion ==='E'){
+  <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+    <div class="col-span-7 md:col-span-2">
+      <label class="f-outputlabel required">Buscar por:</label>
+    </div>
+    <div class="col-span-12 gap-1 mb-1 md:col-span-3">
+      <p-selectButton [unselectable]="true" styleClass="!w-full" style="width: 100% !important;" class="w-full" name="tipoconsulta" [options]="ltipoconsulta" [(ngModel)]="filtroseleccionado"
+        optionValue="value"></p-selectButton>
+    </div>
+  </div>
+
+  @if(filtroseleccionado){
+  <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+    <div class="col-span-7 md:col-span-2">
+      <label class="f-outputlabel required">Pasaporte/RUC</label>
+    </div>
+    <div class="col-span-5 md:col-span-3">
+      <input class="!w-full" name="mfidentificacion" type="text" pInputText [(ngModel)]="mcampos.identificacion" mayusculas autocomplete="off" />
+    </div>
+    <div class="col-span-12 md:col-span-3">
+      <button pButton type="button" id="mfbuscar" name="mfbuscar" (click)="consultar()" icon="pi pi-search"></button>
+    </div>
+  </div>
+  }@else{
+  <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+    <div class="col-span-12 md:col-span-2">
+      <label for="mfapellidopaternosculas" class="f-outputlabel required">Apellido paterno:</label>
+    </div>
+    <div class="col-span-1 md:col-span-3">
+      <input class="!w-full" type="text" pInputText name="mfapellidopaternosculas" [(ngModel)]="mcampos.apellidopaterno" mayusculas [disabled]=" !editable" autocomplete="off" />
+    </div>
+  </div>
+
+  <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+    <div class="col-span-12 md:col-span-2">
+      <label for="mfapellidomaterno" class="f-outputlabel required">Apellido materno:</label>
+    </div>
+    <div class="col-span-1 md:col-span-3">
+      <input class="!w-full" type="text" pInputText name="mfapellidomaterno" [(ngModel)]="mcampos.apellidomaterno" mayusculas [disabled]="!editable" autocomplete="off" />
+    </div>
+  </div>
+
+  <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+    <div class="col-span-12 md:col-span-2">
+      <label for="mfprimernombre" class="f-outputlabel required">Primer nombre:</label>
+    </div>
+    <div class="col-span-1 md:col-span-3">
+      <input class="!w-full" type="text" pInputText name="mfprimernombre" [(ngModel)]="mcampos.primernombre" mayusculas [disabled]="!editable" autocomplete="off" />
+    </div>
+  </div>
+
+  <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+    <div class="col-span-12 md:col-span-2">
+      <label for="mfsegundonombre" class="f-outputlabel required">Segundo nombre:</label>
+    </div>
+    <div class="col-span-1 md:col-span-3">
+      <input class="!w-full" type="text" pInputText name="mfsegundonombre" [(ngModel)]="mcampos.segundonombre" mayusculas [disabled]="!editable" autocomplete="off" />
+    </div>
+
+    <div class="col-span-12 md:col-span-3">
+      <button pButton type="button" id="mfbuscar" name="mfbuscar" (click)="consultar()" icon="pi pi-search"></button>
+    </div>
+  </div>
+  }
+  }
+
+  <app-lov-regcivil (eventoLov)="fijarLovRegCivil($event)"></app-lov-regcivil>
+</form>
+
+<p-tabView>
+  <p-tabPanel header="Información general" [selected]="true">
+    <app-persona-natural></app-persona-natural>
+    <app-persona-detalle></app-persona-detalle>
+    <app-informacion-general [natural]="personaNaturalComponent" [detalle]="personaDetalleComponent"></app-informacion-general>
+  </p-tabPanel>
+  <p-tabPanel header="Listas de control">
+    <form #formularioUsuario="ngForm" autocomplete="off">
+      <div class="f-datacontent grid grid-cols-12 gap-1">
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+          <div class="col-span-12 md:col-span-4">
+            <label for="perps" class="f-outputlabel required">Peps</label>
+          </div>
+          <div class="col-span-4 md:col-span-2">
+            <input class="!w-full" type="text" pInputText id="perps" name="perps" [(ngModel)]="mcampos.esPerps" [disabled]="true" />
+          </div>
+          @if(mcampos.esPerps =='SI'){
+          <div class="col-span-8 md:col-span-6 flex content-center flex-wrap">
+            <label class="f-outputlabel required">Validar con la unidad de cumplimiento.</label>
+          </div>
+          }
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+          <div class="col-span-12 md:col-span-4">
+            <label for="perpsind" class="f-outputlabel required">Peps indirecto</label>
+          </div>
+          <div class="col-span-4 md:col-span-2">
+            <input class="!w-full" type="text" pInputText id="perpsind" name="perpsind" [(ngModel)]="mcampos.esPerpsind" [disabled]="true" />
+          </div>
+          @if(mcampos.esPerpsind =='SI'){
+          <div class="col-span-8 md:col-span-6 flex content-center flex-wrap">
+            <label class="f-outputlabel required">Validar con la unidad de cumplimiento.</label>
+          </div>
+          }
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+          <div class="col-span-12 md:col-span-4">
+            <label for="sentenciados" class="f-outputlabel required">Sentenciado</label>
+          </div>
+          <div class="col-span-4 md:col-span-2">
+            <input class="!w-full" type="text" pInputText id="sentenciados" name="sentenciados" [(ngModel)]="mcampos.esSentenciados" [disabled]="true" />
+          </div>
+          @if(mcampos.esSentenciados =='SI'){
+          <div class="col-span-8 md:col-span-6 flex content-center flex-wrap">
+            <label class="f-outputlabel required">Validar con la unidad de cumplimiento.</label>
+          </div>
+          }
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+          <div class="col-span-12 md:col-span-4">
+            <label for="homonimos" class="f-outputlabel required">Homónimo</label>
+          </div>
+          <div class="col-span-4 md:col-span-2">
+            <input class="!w-full" type="text" pInputText id="homonimos" name="homonimos" [(ngModel)]="mcampos.esHomonimos" [disabled]="true" />
+          </div>
+          @if(mcampos.esHomonimos =='SI'){
+          <div class="col-span-8 md:col-span-6 flex content-center flex-wrap">
+            <label class="f-outputlabel required">Validar con la unidad de cumplimiento.</label>
+          </div>
+          }
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+          <div class="col-span-12 md:col-span-4">
+            <label for="empresaFantasma" class="f-outputlabel required">Empresa fantasma</label>
+          </div>
+          <div class="col-span-4 md:col-span-2">
+            <input class="!w-full" type="text" pInputText id="empresaFantasma" name="empresaFantasma" [(ngModel)]="mcampos.esEmpresaFantasma" [disabled]="true" />
+          </div>
+          @if(mcampos.esEmpresaFantasma =='SI'){
+          <div class="col-span-8 md:col-span-6 flex content-center flex-wrap">
+            <label class="f-outputlabel required">Validar con la unidad de cumplimiento.</label>
+          </div>
+          }
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+          <div class="col-span-12 md:col-span-4">
+            <label for="coactivas" class="f-outputlabel required">Coactivos</label>
+          </div>
+          <div class="col-span-4 md:col-span-2">
+            <input class="!w-full" type="text" pInputText id="coactivas" name="coactivas" [(ngModel)]="mcampos.esCoactivos" [disabled]="true" />
+          </div>
+          @if(mcampos.esCoactivos =='SI'){
+          <div class="col-span-8 md:col-span-6 flex content-center flex-wrap">
+            <label class="f-outputlabel required">Validar el apartado de comentarios o con el área Legal - Reporta juicios vigentes/histórico</label>
+          </div>
+          }
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+          <div class="col-span-12 md:col-span-4">
+            <label for="vinculado" class="f-outputlabel required">Vinculados</label>
+          </div>
+          <div class="col-span-4 md:col-span-2">
+            <input class="!w-full" type="text" pInputText id="vunculado" name="vinculado" [(ngModel)]="mcampos.tieneVinculado" [disabled]="true" />
+          </div>
+          @if(mcampos.tieneVinculado =='SI'){
+          <div class="col-span-8 md:col-span-6 flex content-center flex-wrap">
+            <label class="f-outputlabel required">No puede acceder a créditos.</label>
+          </div>
+          }
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+          <div class="col-span-12 md:col-span-4">
+            <label for="reportados" class="f-outputlabel required">Reportados</label>
+          </div>
+          <div class="col-span-4 md:col-span-2">
+            <input class="!w-full" type="text" pInputText id="reportados" name="reportados" [(ngModel)]="mcampos.esReportados" [disabled]="true" />
+          </div>
+          @if(mcampos.esReportados =='SI'){
+          <div class="col-span-8 md:col-span-6 flex content-center flex-wrap">
+            <label class="f-outputlabel required">Validar con la unidad de cumplimiento.</label>
+          </div>
+          }
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+          <div class="col-span-12 md:col-span-4">
+            <label for="onu" class="f-outputlabel required">ONU</label>
+          </div>
+          <div class="col-span-4 md:col-span-2">
+            <input class="!w-full" type="text" pInputText id="onu" name="onu" [(ngModel)]="mcampos.esonu" [disabled]="true" />
+          </div>
+          @if(mcampos.esonu =='SI'){
+          <div class="col-span-8 md:col-span-6 flex content-center flex-wrap">
+            <label class="f-outputlabel required">Validar con la unidad de cumplimiento.</label>
+          </div>
+          }
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+          <div class="col-span-12 md:col-span-4">
+            <label for="ofac" class="f-outputlabel required">OFAC</label>
+          </div>
+          <div class="col-span-4 md:col-span-2">
+            <input class="!w-full" type="text" pInputText id="ofac" name="ofac" [(ngModel)]="mcampos.esofac" [disabled]="true" />
+          </div>
+          @if(mcampos.esofac =='SI'){
+          <div class="col-span-8 md:col-span-6 flex content-center flex-wrap">
+            <label class="f-outputlabel required">Validar con la unidad de cumplimiento.</label>
+          </div>
+          }
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+          <div class="col-span-12 md:col-span-4">
+            <label for="gafi" class="f-outputlabel required">GAFI</label>
+          </div>
+          <div class="col-span-4 md:col-span-2">
+            <input class="!w-full" type="text" pInputText id="gafi" name="gafi" [(ngModel)]="mcampos.esgafi" [disabled]="true" />
+          </div>
+          @if(mcampos.esgafi =='SI'){
+          <div class="col-span-8 md:col-span-6 flex content-center flex-wrap">
+            <label class="f-outputlabel required">Validar con la unidad de cumplimiento.</label>
+          </div>
+          }
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+          <div class="col-span-12 md:col-span-4">
+            <label for="paraisofiscal" class="f-outputlabel required">Paraísos fiscales</label>
+          </div>
+          <div class="col-span-4 md:col-span-2">
+            <input class="!w-full" type="text" pInputText id="paraisofiscal" name="paraisofiscal" [(ngModel)]="mcampos.esparaisofiscal" [disabled]="true" />
+          </div>
+          @if(mcampos.esparaisofiscal =='SI'){
+          <div class="col-span-8 md:col-span-6 flex content-center flex-wrap">
+            <label class="f-outputlabel required">Validar con la unidad de cumplimiento.</label>
+          </div>
+          }
+        </div>
+      </div>
+    </form>
+  </p-tabPanel>
+</p-tabView>
+
+<p-fieldset *ngIf="mostrarDialogoReporte" legend="REPORTES">
+  <form #formDialogo="ngForm" autocomplete="off">
+    <div class="f-datacontent grid grid-cols-12 gap-1">
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-10 md:col-start-2">
+          <label class="f-outputtext">{{consultalistascontrol ? 'REPORTE LISTAS DE CONTROL' : 'FICHA REGISTRO CIVIL'}}</label>
+        </div>
+        <div class="col-span-12 md:col-span-2 flex justify-end">
+          <app-jasper #repregciv [componente]="componentehijo" [mostrarexcel]="false" metododescargar="descargarReporteRegistroCivil" class="!text-right">
+          </app-jasper>
+        </div>
+      </div>
+    </div>
+  </form>
+</p-fieldset>
+
+<valida-listas-negras (registroevent)="registrarVerificacionListasNegras($event)" [componente]="componentehijo"></valida-listas-negras>

@@ -1,0 +1,163 @@
+<div class="f-contenedor-transaccion">
+  <div class="f-acciones-cabecera grid grid-cols-1">
+    <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+  </div>
+
+
+  <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+      <div class="col-span-12 md:col-span-2">
+        <label for="fpkcmoneda" class="f-outputlabel required">Moneda</label>
+      </div>
+      <div class="col-span-12 md:col-span-5">
+        <p-select class="w-full" appendTo="body" id="fpkcmoneda" name="fpkcmoneda" [options]="lmonedas" [(ngModel)]="mfiltros.pk_cmoneda" required (onChange)="consultar()" [filter]="true"
+          filterBy="label"></p-select>
+      </div>
+    </div>
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+      <div class="col-span-12 md:col-span-2">
+        <label for="fctiposaldo" class="f-outputlabel">Rubro</label>
+      </div>
+      <div class="col-span-12 md:col-span-3">
+        <input class="!w-full" type="text" pInputText id="fctiposaldo" name="fctiposaldo" [(ngModel)]="mfiltros.pk_csaldo" mayusculas autofoco maxlength="30" />
+      </div>
+    </div>
+  </form>
+
+
+  <div class="f-datacontent grid grid-cols-12">
+    <div class="col-span-12">
+      <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px">
+        <ng-template pTemplate="caption">
+          <div class="text-lg font-bold">Módulos</div>
+          <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+        </ng-template>
+        <ng-template pTemplate="header">
+          <tr>
+            <th class="!text-left" width="120">Rubro</th>
+            <th class="!text-left">Nombre</th>
+            <th class="!text-left" width="100">Moneda cargo</th>
+            <th class="!text-left" width="120">Impuesto iva</th>
+            <th class="!text-right" width="100">Porcentaje</th>
+            <th class="!text-right" width="100">Mínimo</th>
+            <th class="!text-right" width="100">Máximo</th>
+            <th class="!text-right" width="100"></th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-reg>
+          <tr>
+            <td width="120" class="!text-left">{{reg.pk.csaldo}}</td>
+            <td class="!text-left">{{reg.mdatos.nsaldo}}</td>
+            <td width="100" class="!text-left">{{reg.cmonedacargo}}</td>
+            <td width="120" class="!text-left">{{reg.mdatos.niva}}</td>
+
+            <td width="100" class="!text-right">{{ reg.porcentaje | number:'1.2-2'}}</td>
+            <td width="100" class="!text-right">{{ reg.valorminimo | number:'1.2-2'}}</td>
+            <td width="100" class="!text-right">{{ reg.valormaximo | number:'1.2-2'}}</td>
+
+            <td width="100">
+              <div class="f-table-actions">
+                <acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+              </div>
+            </td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="summary">
+          <div class="f-acciones-footer" *ngIf="ins">
+            <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+          </div>
+        </ng-template>
+      </p-table>
+    </div>
+  </div>
+</div>
+
+<app-lov-impuesto #iva (eventoLovImpuesto)="fijarLovIva($event)"></app-lov-impuesto>
+
+<p-dialog appendTo="body" header="Cargo" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center">
+  <form #formDialogo="ngForm" autocomplete="off">
+    <div class="f-dialogo" style="max-width: 700px">
+      <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+          <div class="col-span-12 md:col-span-3">
+            <label for="csaldo" class="f-outputlabel required">Rubro</label>
+          </div>
+          <div class="col-span-2 md:col-span-2">
+            <input class="!w-full" id="csaldo" name="csaldo" type="text" pInputText [(ngModel)]="registro.pk.csaldo" required [readOnly]="true" />
+          </div>
+          <div class="col-span-9 md:col-span-5">
+            <input class="!w-full" type="text" pInputText id="nombre" name="nombre" [(ngModel)]="registro.mdatos.nsaldo" [readOnly]="true" />
+          </div>
+          <div class="col-span-1 md:col-span-2">
+            <button pButton type="button" id="lovsaldo" name="lovsaldo" (click)="mostrarLovSaldo()" icon="pi pi-directions" class="p-button-rounded"></button>
+          </div>
+          <app-lov-saldo (eventoCliente)="fijarLovSaldoSelec($event)"></app-lov-saldo>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+          <div class="col-span-12 md:col-span-3">
+            <label for="cmoncargo" class="f-outputlabel required">Moneda del cargo</label>
+          </div>
+          <div class="col-span-12 md:col-span-5">
+            <p-select class="w-full" appendTo="body" id="cmoncargo" name="cmoncargo" [options]="lmonedas" [(ngModel)]="registro.cmonedacargo" required [filter]="true" filterBy="label"></p-select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+          <div class="col-span-12 md:col-span-3">
+            <label for="civa" class="f-outputlabel required">IVA</label>
+          </div>
+          <div class="col-span-1">
+            <input class="!w-full" name="civa" type="text" pInputText [(ngModel)]="registro.cimpuestoiva" [readOnly]="true" required class="!text-right" />
+          </div>
+          <div class="col-span-3">
+            <input class="!w-full" type="text" pInputText name="niva" [(ngModel)]="registro.mdatos.niva" [readOnly]="true" />
+          </div>
+          <div class="col-span-1">
+            <button pButton type="button" name="loviva" (click)="mostrarLovIva()" icon="pi pi-directions" class="p-button-rounded f-float-right"></button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+          <div class="col-span-12 md:col-span-3">
+            <label for="porcentaje" class="f-outputlabel required-opc">Porcentaje</label>
+          </div>
+          <div class="col-span-12 md:col-span-2">
+            <p-inputgroup>
+              <p-inputgroup-addon><i class="pi">%</i></p-inputgroup-addon>
+              <input class="!w-full" type="text" pInputText id="porcentaje" name="porcentaje" [(ngModel)]="registro.porcentaje" numero maxlength="6" [disabled]="!editable" />
+            </p-inputgroup>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+          <div class="col-span-12 md:col-span-3">
+            <label for="valmin" class="f-outputlabel required-opc">Valor mínimo</label>
+          </div>
+          <div class="col-span-12 md:col-span-2">
+            <p-inputgroup>
+              <p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+              <input class="!w-full" type="text" pInputText id="valmin" name="valmin" [(ngModel)]="registro.valorminimo" numero maxlength="8" [disabled]="!editable" />
+            </p-inputgroup>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+          <div class="col-span-12 md:col-span-3">
+            <label for="valmax" class="f-outputlabel required-opc">Valor máximo</label>
+          </div>
+          <div class="col-span-12 md:col-span-2">
+            <p-inputgroup>
+              <p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+              <input class="!w-full" type="text" pInputText id="valmax" name="valmax" [(ngModel)]="registro.valormaximo" numero maxlength="8" [disabled]="!editable" />
+            </p-inputgroup>
+          </div>
+        </div>
+
+      </div>
+      <footer>
+        <acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo"></acciones-dialogo>
+      </footer>
+    </div>
+  </form>
+</p-dialog>

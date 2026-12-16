@@ -1,0 +1,98 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+    </div>
+
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1 ">
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div class="col-span-12 md:col-span-2">
+                <label for="finicio" class="f-outputlabel font-semibold text-lg">Fecha Inicio:</label>
+            </div>
+            <div class="col-span-12 md:col-span-3">
+                <p-datepicker name="finicio" [(ngModel)]="mcampos.finicio" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual"
+                    [dateFormat]="formatofecha" [maxDate]="fechaactual" showButtonBar="true" required></p-datepicker>
+            </div>
+            <div class="col-span-12 md:col-span-2">
+                <label for="ffin" class="f-outputlabel font-semibold text-lg">Fecha Fin:</label>
+            </div>
+            <div class="col-span-12 md:col-span-3">
+                <p-datepicker name="ffin" [minDate]="mcampos.finicio" [maxDate]="fechaactual" [(ngModel)]="mcampos.ffin" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+                    [yearRange]="anioactual-100+':'+anioactual" [dateFormat]="formatofecha" showButtonBar="true" required></p-datepicker>
+            </div>
+        </div>
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div class="col-span-12 md:col-span-2 lg:col-span-2">
+                <label for="motivos" class="f-outputlabel required font-semibold text-lg">Tipo Retiro:</label>
+            </div>
+            <div class="col-span-12 md:col-span-8 lg:col-span-8">
+                <p-select class="w-full" appendTo="body" id="motivos" name="motivos" [options]="ltiporetiro" [(ngModel)]="mcampos.tretiro" [filter]="true" filterBy="label" required
+                    (onChange)="fijaTipoRetiro()">
+                </p-select>
+            </div>
+        </div>
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div class="col-span-12 md:col-span-2 lg:col-span-2">
+                <label for="fpkcpersona" class="f-outputlabel font-semibold text-lg">Socio</label>
+            </div>
+            <div class="col-span-1 md:col-span-1 lg:col-span-1">
+                <input class="!w-full" name="fpkcpersona" type="text" pInputText [(ngModel)]="mcampos.cpersona" [readOnly]="true" />
+            </div>
+            <div class="col-span-6 md:col-span-7 lg:col-span-7">
+                <input class="!w-full" type="text" pInputText name="fnpersona" [(ngModel)]="mcampos.npersona" [readOnly]="true" />
+            </div>
+            <div class="col-span-1 md:col-span-1  lg:col-span-1">
+                <button pButton type="button" name="lovpersonas" (click)="mostrarLovPersonas()" icon="pi pi-directions" class="p-button-rounded" autofoco>
+                </button>
+            </div>
+        </div>
+        <app-lov-personas (eventoCliente)="fijarLovPersonasSelec($event)"></app-lov-personas>
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div class="col-span-12 md:col-span-2 lg:col-span-2">
+                <label for="estsolicitud" class="f-outputlabel required font-semibold text-lg">Estado solicitud:</label>
+            </div>
+            <div class="col-span-12 md:col-span-8 lg:col-span-8">
+                <p-select class="w-full" appendTo="body" id="estsolicitud" name="estsolicitud" [options]="lestadosolicitud" [(ngModel)]="mcampos.estsolicitud" [filter]="true">
+                </p-select>
+            </div>
+        </div>
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div class="col-span-12 md:col-span-2">
+                <label for="nusuario" class="f-outputlabel font-semibold text-lg">Usuario:</label>
+            </div>
+            <div class="col-span-12 flex md:col-span-3">
+                <input class="!w-full" type="text" pInputText id="nusuario" name="nusuario" [(ngModel)]="mcampos.nusuario" [disabled]="true" />
+                &nbsp;&nbsp;
+                <button pButton type="button" (click)="mostrarLovUsuarios()" icon="pi pi-directions" class="p-button-rounded"></button>
+            </div>
+            <div class="col-span-12 md:col-span-2" *ngIf="appService.crol === '64' else elseTemplate">
+                <label for="nagencia" class="f-outputlabel font-semibold text-lg">Agencia:</label>
+            </div>
+            <div class="col-span-12 flex md:col-span-3" *ngIf="appService.crol === '64'">
+                <input class="!w-full" type="text" pInputText id="nagencia" name="nagencia" [(ngModel)]="mcampos.nsucursal" [disabled]="true" />
+                &nbsp;&nbsp;
+                <button pButton type="button" (click)="mostrarLovAgencias()" icon="pi pi-directions" class="p-button-rounded"></button>
+            </div>
+            <ng-template #elseTemplate>
+                <div class="col-span-12 md:col-span-1"></div>
+                <div class="col-span-12 flex md:col-span-3"></div>
+            </ng-template>
+        </div>
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 items-center justify-around">
+            <div class="col-span-12 md:col-span-2">
+                <button pButton type="button" (click)="consultar()" icon="pi pi-search" class="p-button-rounded" [label]="'Buscar'"></button>
+            </div>
+        </div>
+        <app-lov-usuarios (eventoCliente)="fijarLovUsuarioSelected($event)"></app-lov-usuarios>
+        <app-lov-agencias (eventoLov)="fijarLovAgenciasSelected($event)"></app-lov-agencias>
+    </form>
+    <div class="col-span-12" *ngIf="totalregistro> 0">
+        <app-jasper #reportegeneral [mostrarexcel]="true" [mostrarpdf]="true" [componente]="componentehijo" [formulario]="formFiltros" metododescargar="generateJasperRetiroSocio"
+            clasealineacion="f-float-right">
+        </app-jasper>
+    </div>
+    <div class="border border-1 p-3 mt-3" *ngIf="this.mcampos.tretiro">
+        <div class="title_separator_bg w-full text-center p-2 border-round mb-4 font-semibold">LISTA DE RESULTADOS</div>
+        <app-reporte-table-retirosocio [lregistros]="lregistros" [lheaders]="lheadersTable" (changePageRightEvent)="consultaRight()" [totalRegistros]="totalregistro" [rowsPagination]="totalpagination"
+            (changePageLeftEvent)="consultaLeft()"></app-reporte-table-retirosocio>
+    </div>
+</div>

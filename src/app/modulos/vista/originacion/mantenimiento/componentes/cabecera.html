@@ -1,0 +1,16 @@
+<div class="f-acciones-cabecera grid grid-cols-1">
+	<acciones-cabecera [componente]="componentehijo" [mostrarRecargar]="false"></acciones-cabecera>
+</div>
+
+<app-bpm-datos class="f-bpm-data" (eventoFin)="grabarEjecutarBpm($event)"></app-bpm-datos>
+
+
+<p-tabView>
+	<p-tabPanel header="Datos generales" [selected]="true">
+		<app-solicitud [condicionGiro]="condicionGiroComponent"></app-solicitud>
+		<app-condiciongiro></app-condiciongiro>
+	</p-tabPanel>
+	<p-tabPanel header="Firmantes">
+		<app-firmantes></app-firmantes>
+	</p-tabPanel>
+</p-tabView>

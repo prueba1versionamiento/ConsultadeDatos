@@ -1,0 +1,144 @@
+<div class="f-contenedor-transaccion">
+
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-2">
+				<label for="fcper" class="f-outputlabel required">Persona</label>
+			</div>
+			<div class="col-span-12 md:col-span-1">
+				<input class="!w-full" id="fcper" name="fcper" type="text" pInputText [ngModel]="mcampos.cpersona" [disabled]="true" />
+			</div>
+			<div class="col-span-12 md:col-span-3">
+				<input class="!w-full" type="text" pInputText id="npersona" name="npersona" [(ngModel)]="mcampos.npersona" required [disabled]="true" />
+			</div>
+			<div class="col-span-12 md:col-span-3">
+				<button pButton type="button" id="lovpersona" name="lovpersona" (click)="mostrarLovUsuarioa()" icon="pi pi-directions" class="p-button-rounded">
+				</button>
+			</div>
+			<app-lov-personas (eventoCliente)="fijarLovPersonaSelec($event)"></app-lov-personas>
+			<app-lov-usuarios (eventoCliente)="fijarLovUsuario($event)"></app-lov-usuarios>
+		</div>
+	</form>
+
+	<form #formularioUsuario="ngForm" autocomplete="off">
+		<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+			<div class="col-span-12">
+				<div class="title_separator">
+					<i class="material-icons">adjust</i>
+					<span>Información del Usuario</span>
+				</div>
+				<hr />
+			</div>
+			<acciones-editar [formAcciones]="formularioUsuario" [componentes]="[componentehijo]" class="grid grid-cols-12 col-span-12 gap-1 mb-1"></acciones-editar>
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="cuser" class="f-outputlabel required">Username:</label>
+				</div>
+				<div class="col-span-12 md:col-span-2">
+					<input class="!w-full" type="text" pInputText id="cuser" name="cuser" [(ngModel)]="registro.pk.cusuario" autofoco required mayusculas maxlength="20" [disabled]="true" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="sobrenomb" class="f-outputlabel required">Alias:</label>
+				</div>
+				<div class="col-span-12 md:col-span-2">
+					<input class="!w-full" type="text" pInputText id="sobrenomb" name="sobrenomb" [(ngModel)]="registro.sobrenombre" maxlength="30" [disabled]="true" autofoco required />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="idioma" class="f-outputlabel required">Idioma</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<p-select class="w-full" appendTo="body" id="idioma" name="idioma" [options]="lidiomas" [(ngModel)]="registro.cidioma" [disabled]="true" required [filter]="true"
+						filterBy="label"></p-select>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="canal" class="f-outputlabel required">Canal</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<p-select class="w-full" appendTo="body" id="canal" name="canal" [options]="lcanales" [(ngModel)]="registro.ccanal" [disabled]="true" required [filter]="true"
+						filterBy="label"></p-select>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="area" class="f-outputlabel required">Área</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<p-select class="w-full" appendTo="body" id="area" name="area" [options]="lareas" [(ngModel)]="registro.carea" [disabled]="true" required [filter]="true"
+						filterBy="label"></p-select>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="sucursal" class="f-outputlabel required">Sucursal</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<p-select class="w-full" appendTo="body" id="sucursal" name="sucursal" [options]="lsucursales" [(ngModel)]="registro.csucursal" [disabled]="true" required [filter]="true"
+						filterBy="label"></p-select>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="agencia" class="f-outputlabel required">Agencia</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<p-select class="w-full" appendTo="body" id="agencia" name="agencia" [options]="lagencias" [(ngModel)]="registro.cagencia" [disabled]="true" required [filter]="true"
+						filterBy="label"></p-select>
+				</div>
+			</div>
+
+			<!--<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="esusuariobpm" class="f-outputlabel">Es Usuario Bpm ?</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<p-checkbox size="large" id="esusuariobpm" name="esusuariobpm" [(ngModel)]="registro.usuariobpm" [binary]="true" [disabled]="true"></p-checkbox>
+				</div>
+			</div>-->
+
+
+
+			<div class="col-span-12">
+				<div class="title_separator">
+					<i class="material-icons">adjust</i>
+					<span>Credenciales</span>
+				</div>
+				<hr />
+			</div>
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="nuevacon" class="f-outputlabel required">Password Temporal</label>
+				</div>
+				<div class="col-span-12 md:col-span-2">
+					<input class="!w-full" id='nuevacon' name='nuevacon' type="password" pInputText [(ngModel)]="mcampos.nuevacon" autocomplete="off" required maxlength="12" [disabled]="!editable" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="confirmarcon" class="f-outputlabel required">Confirmar Password Temporal</label>
+				</div>
+				<div class="col-span-12 md:col-span-2">
+					<input class="!w-full" id='confirmarcon' name='confirmarcon' type="password" pInputText [(ngModel)]="mcampos.confirmarcon" autocomplete="off" required maxlength="12"
+						[disabled]="!editable" />
+				</div>
+			</div>
+
+		</div>
+	</form>
+</div>

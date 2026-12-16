@@ -1,0 +1,180 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+    </div>
+
+
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-5">
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="filterpkcmodulo" class="f-outputlabel required">M&oacute;dulo</label>
+                </div>
+                <div class="col-span-1 md:col-span-1">
+                    <input class="!w-full" name="filterpkcmodulo" type="text" pInputText [(ngModel)]="mfiltros.pk_cmodulo" [readOnly]="true" [disabled]="!editable" />
+                </div>
+                <div class="col-span-9 md:col-span-7">
+                    <input class="!w-full" type="text" pInputText name="filterpknmodulo" [(ngModel)]="mcampos.nmodulo" [readOnly]="editable" />
+                </div>
+                <div class="col-span-1 md:col-span-1">
+                    <button pButton type="button" name="filterlovmod" (click)="mostrarLovModuloFilter()" icon="pi pi-directions" class="p-button-rounded"></button>
+                </div>
+                <app-lov-modulos #modulofilter (eventoLov)=fijarLovModuloSelecFilter($event)></app-lov-modulos>
+            </div>
+
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="filterpkctransaccion" class="f-outputlabel required">Transacci&oacute;n</label>
+                </div>
+                <div class="col-span-1 md:col-span-1">
+                    <input class="!w-full" type="text" pInputText name="filterpkctransaccion" [(ngModel)]="mfiltros.pk_ctransaccion" [readOnly]="true" [disabled]="!editable" />
+                </div>
+                <div class="col-span-9 md:col-span-7">
+                    <input class="!w-full" type="text" pInputText name="filterntransaccion" [(ngModel)]="mcampos.ntransaccion" [readOnly]="true" />
+                </div>
+                <div class="col-span-1 md:col-span-1">
+                    <button pButton type="button" name="filterlovtransacciones" (click)="mostrarLovTransaccionfilter()" icon="pi pi-directions" class="p-button-rounded"
+                        [disabled]="!editable || verificarModuloFilter()"></button>
+                    <app-lov-enviarsentinel #transaccionfilter (eventoTransaccion)=fijarLovTransaccionesFilter($event)></app-lov-enviarsentinel>
+                </div>
+            </div>
+        </div>
+    </form>
+
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="col-span-12">
+            <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Transacciones a enviar al sistema de monitoreo Sentinel.</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="100" class="!text-left">M&oacute;dulo</th>
+                        <th class="!text-left">Transacci&oacute;n</th>
+                        <th class="!text-left">Rubro</th>
+                        <th class="!text-left">Concepto</th>
+                        <th width="100" class="!text-left">Acciones</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td width="100" class="!text-left">{{reg.mdatos.nmodulo}}</td>
+                        <td class="!text-left">{{reg.mdatos.ntransaccion}}</td>
+                        <td class="!text-left">{{reg.mdatos.nsaldo}}</td>
+                        <td class="!text-left">{{reg.mdatos.nconcepto}}</td>
+                        <td width="100">
+                            <div class="f-table-actions">
+                                <acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="summary">
+                    <div class="f-acciones-footer" *ngIf="ins">
+                        <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+                    </div>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>
+
+
+
+<p-dialog appendTo="body" header="Transacciones a enviar al sistema de monitoreo Sentinel" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center">
+    <form #formDialogoEstatus="ngForm" autocomplete="off">
+        <div class="f-dialogo" style="max-width: 800px">
+            <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="pkcmodulo" class="f-outputlabel required">M&oacute;dulo</label>
+                    </div>
+                    <div class="col-span-1 md:col-span-1">
+                        <input class="!w-full" name="pkcmodulo" type="text" pInputText [(ngModel)]="registro.pk.cmodulo" [readOnly]="true" required [disabled]="!editable" />
+                    </div>
+                    <div class="col-span-9 md:col-span-7">
+                        <input class="!w-full" type="text" pInputText name="pknmodulo" [(ngModel)]="registro.mdatos.nmodulo" [readOnly]="editable" />
+                    </div>
+                    <div class="col-span-1 md:col-span-1">
+                        <button pButton type="button" name="lovmod" (click)="mostrarLovModulo()" icon="pi pi-directions" class="p-button-rounded"></button>
+                    </div>
+                    <app-lov-modulos #moduloselect (eventoLov)=fijarLovModuloSelec($event)></app-lov-modulos>
+                </div>
+
+
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="pkctransaccion" class="f-outputlabel required">Transacci&oacute;n</label>
+                    </div>
+                    <div class="col-span-1 md:col-span-1">
+                        <input class="!w-full" type="text" pInputText name="pkctransaccion" [(ngModel)]="registro.pk.ctransaccion" [readOnly]="true" required [disabled]="!editable" />
+                    </div>
+                    <div class="col-span-9 md:col-span-7">
+                        <input class="!w-full" type="text" pInputText name="ntransaccion" [(ngModel)]="registro.mdatos.ntransaccion" [readOnly]="true" />
+                    </div>
+                    <div class="col-span-1 md:col-span-1">
+                        <button pButton type="button" name="lovtransacciones" (click)="mostrarLovTransacciones()" icon="pi pi-directions" class="p-button-rounded"
+                            [disabled]="!editable || verificarModulo()"></button>
+                        <app-lov-enviarsentinel #transaccionselect (eventoTransaccion)=fijarLovTransaccionesSelec($event)></app-lov-enviarsentinel>
+                    </div>
+                </div>
+
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="crubro" class="f-outputlabel required">Rubro</label>
+                    </div>
+                    <div class="col-span-1 md:col-span-1">
+                        <input class="!w-full" type="text" pInputText name="crubro" [(ngModel)]="registro.pk.crubro" [readOnly]="true" required [disabled]="!editable" />
+                    </div>
+                    <div class="col-span-9 md:col-span-7">
+                        <input class="!w-full" type="text" pInputText name="nrubro" [(ngModel)]="registro.mdatos.nsaldo" [readOnly]="true" />
+                    </div>
+                    <div class="col-span-1 md:col-span-1">
+                        <button pButton type="button" id="lovrubro" name="lovrubro" (click)="mostrarLovRubroTransaccion()" icon="pi pi-directions" class="p-button-rounded" class="f-float-left"
+                            [disabled]="!editable || (verificarModulo() || verificarTran())"></button>
+                        <app-lov-rubrotransaccion (eventoRetornoLov)=fijarLovRubroTransaccionSelec($event) [disabledFilter]="true"></app-lov-rubrotransaccion>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="fconcepto" class="f-outputlabel required">Concepto</label>
+                    </div>
+                    <div class="col-span-9 md:col-span-1">
+                        <input class="!w-full" id="fconcepto" name="fconcepto" type="text" pInputText [(ngModel)]="registro.cconcepto" [readOnly]="true"
+                            [required]="registro.mdatos.nvalidarrubroconcepto" />
+                    </div>
+                    <div class="col-span-2 md:col-span-7">
+                        <input class="!w-full" type="text" pInputText id="fnconcepto" name="fnconcepto" [(ngModel)]="registro.mdatos.nconcepto" [readOnly]="true" />
+                    </div>
+                    <div class="col-span-1">
+                        <button pButton type="button" id="lovconcepto" name="lovconcepto" (click)="mostrarLovConcepto()" icon="pi pi-directions" class="p-button-rounded"
+                            [disabled]="!editable || (verificarModulo() || verificarTran() ||  verificarRubro()) || !registro.mdatos.nvalidarrubroconcepto"></button>
+                    </div>
+                    <app-lov-rubromapeoconcepto (eventoRetornoLov)="fijarLovConceptoSelec($event)" [disabledFilter]="true"></app-lov-rubromapeoconcepto>
+                </div>
+
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                        <div class="col-span-12 md:col-span-6">
+                            <label for="activo" class="f-outputlabel">Activo</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-6">
+                            <p-checkbox size="large" name="activo" [(ngModel)]="registro.activo" [binary]="true" [disabled]="!editable"></p-checkbox>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <footer>
+                <acciones-dialogo [formAcciones]="formDialogoEstatus" [componente]="componentehijo"></acciones-dialogo>
+            </footer>
+        </div>
+    </form>
+</p-dialog>

@@ -1,0 +1,114 @@
+<div class="f-contenedor-transaccion">
+    <div class="col-span-12">
+        <app-alert-dialog> </app-alert-dialog>
+    </div>
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <!-- TODO: LOGICA PARA LOS REQUISITOS DE POLITICAS DEL TRAMITE   -->
+        <div class="col-span-12">
+            <p-card styleClass="shadow-6">
+                <div class="title_separator text-center text-xl mb-1">
+                    <i class="material-icons">shield</i>
+                    <span>Políticas del Tramite</span>
+                </div>
+                @if(lpoliticas.length > 0 && accordionState){
+                <p-accordion class="w-full" [activeIndex]="0">
+                    @for (gruposItem of lGruposTramitesPoliticas; track gruposItem;) {
+                    @if(getPoliticasPorGrupo(gruposItem).length >0){
+                    <p-accordionTab>
+                        <ng-template pTemplate="header">
+                            <p-chip [label]="gruposItem.nombre">
+                            </p-chip>
+                        </ng-template>
+                        <p-table [value]="getPoliticasPorGrupo(gruposItem)" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+                            <ng-template pTemplate="header" let-columns>
+                                <tr>
+                                    <th style="width:8%">Siglas</th>
+                                    <th style="width:35%">Política</th>
+                                    <th class="!text-center" style="width:5%">Requerido</th>
+                                    <th class="!text-center" style="width:5%">Requiere verificación</th>
+                                    <th class="!text-center" style="width:5%">Permite excepción</th>
+                                    <th style="width:25%">Comentario Política</th>
+                                    <th class="!text-center" style="width:5%">Verificado</th>
+                                </tr>
+                            </ng-template>
+                            <ng-template pTemplate="body" let-item let-columns="columns" let-index="rowIndex">
+                                <tr>
+                                    <td>
+                                        {{item.mdatos['siglas']}}
+                                    </td>
+                                    <td>
+                                        {{item.mdatos['npolitica']}}
+                                    </td>
+                                    <td>
+                                        <div class="flex justify-center">
+                                            <p-checkbox size="large" [(ngModel)]="item.requerido" [binary]="true" [disabled]="true"></p-checkbox>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="flex justify-center">
+                                            <p-checkbox size="large" [(ngModel)]="item.requiereverificacion" [binary]="true" [disabled]="true"></p-checkbox>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="flex justify-center">
+                                            <p-checkbox size="large" [(ngModel)]="item.mdatos.permiteexcepcion" [binary]="true" [disabled]="true"></p-checkbox>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <textarea variant="filled" class="!w-full" pTextarea name="comentario" [(ngModel)]="item.comentario" mayusculas cols="30"
+                                            [required]="item.esdocumentoinvalido == true"></textarea>
+                                    </td>
+                                    <td class="!text-center">
+                                        @if(item.requiereverificacion){
+                                        <p-checkbox size="large" [(ngModel)]="item.verificado" [binary]="true" [disabled]="item.mdatos.automatico"></p-checkbox>
+                                        }
+                                    </td>
+
+                                </tr>
+                            </ng-template>
+                        </p-table>
+                    </p-accordionTab>
+                    }
+                    }
+                </p-accordion>
+                }
+            </p-card>
+        </div>
+        <!-- TODO: LOGICA PARA LOS DOCUMENTOS DE POLITICAS DEL TRAMITE   -->
+        <div class="col-span-12">
+            <p-card styleClass="shadow-6">
+                <div class="title_separator text-center text-xl mb-1">
+                    <i class="material-icons">insert_drive_file</i>
+                    <span>Documentos del Tramite</span>
+                </div>
+                @if(lrequisitos.length > 0 && accordionState){
+                <p-tabView [(activeIndex)]="activeTabIndex" (onChange)="getOptions($event)">
+                    <!--DIVISION DE DOCUMENTOS TIPO DE REQUISITO  -->
+                    <p-tabPanel *ngFor="let tab of tabsTramiteRequisitos; let tabindex = index" [header]="tab.title">
+
+                        <!-- SOLO SE MUESTRA SI LOS DOCUMENTOS NO PERTENECEN AL TITULAR DE LA SOLICITUD-->
+                        @if(tab.ccatalogodetalle != cdetalleprincipal){
+                        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 my-1">
+                            <div class="col-span-12 md:col-span-4 lg:col-span-1">
+                                <label for="metodo" class="f-outputlabel required">Persona</label>
+                            </div>
+                            <div class="col-span-2 md:col-span-4 lg:col-span-2">
+                                <input class="!w-full" id="fpkcpersona" name="fpkcpersona" type="text" pInputText [(ngModel)]="cpersonaDinamica" [readOnly]="true" />
+                            </div>
+                            <div class="col-span-12 md:col-span-4 lg:col-span-4">
+                                <p-select class="w-full" appendTo="body" name="metodo" [options]="lopcionesDinamica" [(ngModel)]="cpersonaDinamica" [filter]="true" filterBy="label" appendTo="body"
+                                    (onChange)="fijarCpersona($event,tab.ccatalogodetalle,tabindex)"></p-select>
+                            </div>
+                        </div>
+                        }
+                        <!-- ACORDION DOCUMENTOS -->
+                        <tabs-docs-requisitos #docstramites [ccatalogodetalle]="tab.ccatalogodetalle" [cpersonaDinamica]="cpersonaDinamica" [indextabdocs]="tabindex" [solicitudReg]="solicitudReg"
+                            [tramitetarea]="tramitetarea" [tbpmtarearequisito]="false" [estadoAcordion]="accordionState"></tabs-docs-requisitos>
+                    </p-tabPanel>
+                </p-tabView>
+                }
+            </p-card>
+        </div>
+
+    </div>
+</div>

@@ -1,0 +1,82 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera col-span-12 flex w-full justify-end">
+		<acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+	</div>
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+		<div class="col-span-12 flex justify-center mb-4">
+			<div class="w-full md:w-1/3">
+				<p-selectButton [unselectable]="true" styleClass="!w-full" style="width: 100% !important;" name="ftiposeleccion" [options]="tipoSeleccion" [(ngModel)]="ctipoSeleccion"
+					(onChange)="cambioTipoSeleccion()">
+				</p-selectButton>
+			</div>
+		</div>
+
+		<div class="col-span-4">
+			<div class="col-span-12">
+				<p-floatlabel class="md-inputfield md-inputfield-fill"><p-select class="w-full" appendTo="body" name="fsucursal" [options]="lsucursales" [(ngModel)]="mfiltrosigual.csucursal"
+						[disabled]="ctipoSeleccion!=1" [filter]="true" filterBy="label"> </p-select>
+					<label>Sucursal</label></p-floatlabel>
+			</div>
+			<br>
+			<div class="col-span-12">
+				<p-floatlabel class="md-inputfield md-inputfield-fill"><p-select class="w-full" appendTo="body" name="farea" [options]="lareas" [(ngModel)]="mfiltrosigual.carea"
+						[disabled]="ctipoSeleccion!=1" [filter]="true" filterBy="label" (onChange)="consultarCargos()">
+					</p-select>
+					<label>Área</label></p-floatlabel>
+			</div>
+			<br>
+			<div class=" col-span-12">
+				<p-floatlabel class="md-inputfield md-inputfield-fill"><p-select class="w-full" appendTo="body" name="cargo" [options]="lcargos" [(ngModel)]="mfiltrosigual.ccargo"
+						[disabled]="ctipoSeleccion!=1" [filter]="true" filterBy="label">
+					</p-select>
+					<label>Cargos</label></p-floatlabel>
+			</div>
+		</div>
+	</form>
+
+	<div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<app-jasper [componente]="componentehijo" [formulario]="formFiltros" [mostrarVisorDialogo]="true" metododescargar="descargarReporte" [clasealineacion]="'f-float-left'"> </app-jasper>
+		</div>
+	</div>
+
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Activos</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true" *ngIf="ctipoSeleccion==1">
+					</acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="80" class="!text-left">Sucursal</th>
+						<th width="100" class="!text-left">Area</th>
+						<th width="70" class="!text-right">Código de Activo</th>
+						<th width="120" class="!text-left">Clase</th>
+						<th width="200" class="!text-left">Nombre</th>
+						<th width="70" class="!text-left">Estado</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td width="80" class="!text-left">{{reg.mdatos.nsucursal}}</td>
+						<td width="100" class="!text-left">{{reg.mdatos.narea}}</td>
+						<td width="70" class="!text-right">{{reg.pk}}</td>
+						<td width="120" class="!text-left">{{reg.mdatos.nclase}}</td>
+						<td width="200" class="!text-left">{{reg.nombre}}</td>
+						<td width="70" class="!text-left">{{reg.mdatos.nestado}}</td>
+
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary">
+					<div class="f-acciones-footer" *ngIf="ctipoSeleccion!=1">
+						<button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="mostrarLovActivos()" label="Agregar" class="f-btn f-float-left p-button-warn"></button>
+					</div>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>
+
+<app-lov-activos (eventoLov)="fijarLovActivoSelec($event)"></app-lov-activos>

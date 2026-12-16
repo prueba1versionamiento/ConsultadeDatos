@@ -1,0 +1,22 @@
+<form #formFiltros="ngForm" class="f-filtros grid border border-1" *ngIf="!personaDetalle.registro.esnuevo">
+    <div class="grid grid-cols-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-2">
+            <label for="fpkcpersona" class="f-outputlabel required">Proveedor natural</label>
+        </div>
+        <div class="col-span-2 md:col-span-1">
+            <input class="!w-full" name="fpkcpersona" type="text" pInputText [(ngModel)]="mcampos.cpersona" [readOnly]="true" />
+        </div>
+        <div class="col-span-9 md:col-span-4">
+            <input class="!w-full" type="text" pInputText name="fnpersona" [(ngModel)]="mcampos.npersona" [readOnly]="true" />
+        </div>
+    </div>
+</form>
+
+<p-tabView>
+    <p-tabPanel header="Información general" [selected]="true">
+        <app-persona-natural></app-persona-natural>
+        <app-persona-detalle></app-persona-detalle>
+        <app-persona-cliente [detalle]="personaDetalle"></app-persona-cliente>
+        <app-informacion-general-cliente [natural]="personaNatural" [detalle]="personaDetalle" [cliente]="personaCliente"></app-informacion-general-cliente>
+    </p-tabPanel>
+</p-tabView>

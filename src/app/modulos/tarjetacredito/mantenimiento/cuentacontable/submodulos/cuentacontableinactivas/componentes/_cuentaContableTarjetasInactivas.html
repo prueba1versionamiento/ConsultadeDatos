@@ -1,0 +1,71 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-datacontent col-span-12">
+        <p-table #dt1 [value]="lregistrorefact" [scrollable]="true" scrollHeight="350px">
+            <ng-template pTemplate="caption">
+                <div class="text-lg font-bold">
+                    Lista Cuenta Contable Movimiento Tarjeta
+                </div>
+            </ng-template>
+            <ng-template pTemplate="header">
+                <tr>
+                    <th width="40" class="p-text-left" pSortableColumn="pk.codigotransaccion">
+                        Cod. Transacción
+                        <p-sortIcon field="pk.codigotransaccion"></p-sortIcon>
+                    </th>
+                    <th width="30" class="p-text-left">Débito</th>
+                    <th width="200" class="p-text-left" pSortableColumn="descripcion">
+                        Descripción
+                        <p-sortIcon field="descripcion"></p-sortIcon>
+                    </th>
+                    <th width="70" class="p-text-left">C. Débito</th>
+                    <th width="70" class="p-text-left">C. Crédito</th>
+                    <th width="70" class="p-text-left">OC. Débito</th>
+                    <th width="70" class="p-text-left">OC. Crédito</th>
+                    <th width="80" class="p-text-left">Acciones</th>
+                </tr>
+                <tr>
+                    <th>
+                        <input class="!w-full" pInputText type="text" (input)="dt1.filter($event.target.value, 'pk.codigotransaccion', 'contains')" [value]="dt1.filters['pk.codigotransaccion']?.value"
+                            placeholder="Buscar" class="p-column-filter" />
+                    </th>
+                    <th></th>
+                    <th>
+                        <input class="!w-full" pInputText type="text" (input)="dt1.filter($event.target.value, 'descripcion', 'contains')" [value]="dt1.filters['descripcion']?.value"
+                            placeholder="Buscar por descripción" class="p-column-filter" />
+                    </th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-reg let-index="rowIndex">
+                <tr>
+                    <td width="40" class="p-text-left">
+                        {{reg.pk.codigotransaccion}}
+                    </td>
+                    <td width="30" class="p-text-left">
+                        <p-checkbox size="large" [(ngModel)]="reg.pk.tiporegistro" [binary]="true" disabled></p-checkbox>
+                    </td>
+                    <td width="200" class="p-text-left">{{reg.descripcion}}</td>
+                    <td width="70" class="p-text-left">{{reg.cuentadebito}}</td>
+                    <td width="70" class="p-text-left">
+                        {{reg.cuentacredito}}
+                    </td>
+                    <td width="70" class="p-text-left">
+                        {{reg.ocuentadebito}}
+                    </td>
+                    <td width="70" class="p-text-left">
+                        {{reg.ocuentacredito}}
+                    </td>
+                    <td width="80">
+                        <div class="f-table-actions">
+                            <button (click)="confirm(reg,index)" pButton icon="pi pi-check"></button>
+                        </div>
+                    </td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </div>
+</div>

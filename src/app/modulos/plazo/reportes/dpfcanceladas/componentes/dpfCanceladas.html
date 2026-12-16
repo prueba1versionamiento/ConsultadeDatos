@@ -1,0 +1,101 @@
+<div class="f-contenedor-transaccion grid grid-cols-12">
+    <div class="f-acciones-cabecera col-span-12 flex w-full justify-end">
+        <acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+    </div>
+    <div class="col-span-12 flex justify-center">
+        <div class="w-full md:w-10/12">
+            <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+                <div class="grid grid-cols-12 col-span-12 gap-1 my-2" *ngIf="tran === 608">
+
+
+                    <div class="col-span-12 md:col-span-10" *ngIf="permitirTodo">
+                        <div class="grid grid-cols-12 col-span-12 gap-1 my-2">
+                            <div class="col-span-12 md:col-span-1">
+                                <label for="sucinicio" class="f-outputlabel ">Sucursal</label>
+                            </div>
+                            <div class="col-span-12 md:col-span-1">
+                                <input class="!w-full" type="text" pInputText id="sini" name="sini" [(ngModel)]="mcampos.sucinicio" [disabled]="true" />
+                            </div>
+                            <div class="col-span-12 md:col-span-5">
+                                <p-select class="w-full" appendTo="body" id="sucinicio" name="sucinicio" [options]="lsucursales" [(ngModel)]="mcampos.sucinicio" [disabled]="todasLasSucursales"
+                                    [filter]="true" filterBy="label" (onChange)="fijarListaAgencias($event.value)"></p-select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-12 col-span-12 gap-1 my-2">
+                            <div class="col-span-12 md:col-span-1">
+                                <label for="ageinicio" class="f-outputlabel ">Agencia</label>
+                            </div>
+                            <div class="col-span-12 md:col-span-1">
+                                <input class="!w-full" type="text" pInputText id="aini" name="aini" [(ngModel)]="mcampos.ageinicio" [disabled]="true" />
+                            </div>
+                            <div class="col-span-12 md:col-span-5">
+                                <p-select class="w-full" appendTo="body" id="ageinicio" name="ageinicio" [options]="lagencias" [(ngModel)]="mcampos.ageinicio" [disabled]="todasLasSucursales"
+                                    [filter]="true" filterBy="label"></p-select>
+                            </div>
+                            <div class="col-span-12 md:col-span-2"></div>
+                        </div>
+
+                        <div class="grid grid-cols-12 col-span-12 gap-1 my-2 md:col-span-6">
+                            <div class="col-span-12 md:col-span-1">
+                                <label for="fcpersona" class="f-outputlabel">Asesor:</label>
+                            </div>
+                            <div class="col-span-12 md:col-span-1">
+                                <input class="!w-full" name="fcpersona" type="text" pInputText [ngModel]="mfiltros.cpersona" [readOnly]="true" />
+                            </div>
+                            <div class="col-span-12 md:col-span-8">
+                                <input class="!w-full" type="text" pInputText name="npersona" [(ngModel)]="mcampos.npersona" [disabled]="true" />
+                            </div>
+                            <div class="col-span-12 md:col-span-1">
+                                <button pButton type="button" name="lovpersona" (click)="mostrarLovPersona()" icon="pi pi-directions" class="p-button-rounded f-float-right"></button>
+                            </div>
+                            <app-lov-personas (eventoCliente)="fijarLovPersonaSelec($event)"></app-lov-personas>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 my-2">
+                    <div class="col-span-12 md:col-span-1">
+                        <label for="anio" class="f-outputlabel required">Año:</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-3">
+                        <input class="!w-full" type="text" pInputText name="anio" id="anio" [(ngModel)]="mcampos.anio" required entero maxlength="4">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 my-2">
+                    <div class="col-span-12 md:col-span-1">
+                        <label for="mes" class="f-outputlabel">Mes:</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-3">
+                        <input class="!w-full" name="mes" pInputText id="mes" [(ngModel)]="mcampos.mes" entero maxlength="2">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 my-2">
+                    <div class="col-span-12 md:col-span-1">
+                        <label for="dia" class="f-outputlabel">Día:</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-3">
+                        <input class="!w-full" name="dia" pInputText id="dia" [(ngModel)]="mcampos.dia" entero maxlength="2">
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="col-span-12 flex justify-center my-3">
+        <div class="w-full md:w-1/2">
+            <div class="flex justify-center">
+                <div class="col-span-2">
+                    <label class="f-outputlabel">Descargue aquí su reporte</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <app-jasper #plazo [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporte"></app-jasper>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>

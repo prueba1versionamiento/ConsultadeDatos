@@ -1,0 +1,87 @@
+<form #formFiltrosLovVista="ngForm" autocomplete="off">
+	<div class="grid grid-cols-12 my-3">
+		<div class="col-span-12 md:col-span-2">
+			<p-floatlabel class="md-inputfield md-inputfield-fill">
+				<input class="!w-full" name="ftarjeta" type="text" pInputText [(ngModel)]="mcampos.maskedNumber" required disabled />
+				<label>Nro. tarjeta</label>
+			</p-floatlabel>
+		</div>
+		<div class="col-span-12 md:col-span-1 p-inputgroup">
+			<p-floatlabel class="md-inputfield md-inputfield-fill">
+				<input class="!w-full" type="text" pInputText name="festado" [(ngModel)]="mcampos.stateDetail" disabled />
+				<label>Estado</label>
+			</p-floatlabel>
+		</div>
+		<div class="col-span-12 md:col-span-2">
+			<p-floatlabel class="md-inputfield md-inputfield-fill">
+				<input class="!w-full" type="text" pInputText name="fcuenta" [(ngModel)]="mcampos.accounts" disabled />
+				<label>Nro. cuenta</label>
+			</p-floatlabel>
+		</div>
+		<div class="col-span-12 md:col-span-2 flex items-start gap-2">
+			<p-floatlabel class="md-inputfield md-inputfield-fill flex-1">
+				<input class="!w-full" type="text" pInputText name="fidenti" [(ngModel)]="mcampos.identificacion" disabled />
+				<label>Identificación</label>
+			</p-floatlabel>
+
+			<button pButton type="button" id="lovtarjetadebito" name="lovtarjetadebito" (click)="mostrarLovTarjetadebito()" icon="pi pi-search"></button>
+
+		</div>
+		<div class="col-span-12 md:col-span-1">
+			<p-floatlabel class="md-inputfield md-inputfield-fill">
+				<input class="!w-full" type="text" pInputText name="fcpersona" [(ngModel)]="mcampos.cpersona" disabled />
+				<label>Codigo</label>
+			</p-floatlabel>
+		</div>
+		<div class="col-span-12 md:col-span-4">
+			<p-floatlabel class="md-inputfield md-inputfield-fill">
+				<input class="!w-full" type="text" pInputText name="fnom" [(ngModel)]="mcampos.npersona" disabled />
+				<label>Cliente</label>
+			</p-floatlabel>
+		</div>
+	</div>
+</form>
+
+<app-lov-personas #lovper (eventoCliente)="fijarLovPersonasSelec($event)"></app-lov-personas>
+
+<p-dialog appendTo="body" header="Lista tarjetas de débito" [(visible)]="displayLov" [style]="{width: '1000px'}" [draggable]="false" position="top" *ngIf="displayLov">
+	<div class="col-span-12">
+		<app-alert-dialog></app-alert-dialog>
+	</div>
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" selectionMode="single" (onRowSelect)="seleccionaRegistro($event)" dataKey="id" scrollable="true" scrollHeight="550px">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Tarjetas de débito</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="70">Id.</th>
+						<th width="130">Nro. tarjeta</th>
+						<th width="100">Estado</th>
+						<th width="100">Nro. cuenta</th>
+						<th width="70">¿Puede bloquear?</th>
+						<th width="70">¿Puede Activar?</th>
+						<th width="70">¿Puede Anular?</th>
+						<th width="70">¿Puede Cambiar Pin?</th>
+						<th width="130">Observacion</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr [pSelectableRow]="reg">
+						<td width="70">{{reg.id}}</td>
+						<td width="130">{{reg.maskedNumber}}</td>
+						<td width="100">{{reg.stateDetail}}</td>
+						<td width="100">{{reg.accounts[0]}}</td>
+						<td width="70">{{reg.puedeBloquear==1?'SI':'NO'}}</td>
+						<td width="70">{{reg.puedeActivar==1?'SI':'NO'}}</td>
+						<td width="70">{{reg.puedeAnular==1?'SI':'NO'}}</td>
+						<td width="70">{{reg.puedeCambiarPin==1?'SI':'NO'}}</td>
+						<td width="130">{{reg.observacion}}</td>
+					</tr>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</p-dialog>

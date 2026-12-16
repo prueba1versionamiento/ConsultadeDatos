@@ -1,0 +1,98 @@
+<div class="f-acciones-cabecera grid grid-cols-1">
+	<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+</div>
+
+<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1" autocomplete="off">
+	<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+		<div class="col-span-12 md:col-span-2">
+			<label for="fcpersona" class="f-outputlabel required">Modelo:</label>
+		</div>
+		<div class="col-span-1 md:col-span-1">
+			<input class="!w-full" id="fcmodelo" name="fcmodelo" type="text" pInputText [ngModel]="mcampos.cmodelo" [disabled]="true" />
+		</div>
+		<div class="col-span-10 md:col-span-3">
+			<input class="!w-full" type="text" pInputText id="nmodelo" name="nmodelo" [(ngModel)]="mcampos.nmodelo" required [disabled]="true" />
+		</div>
+		<div class="col-span-1">
+			<button pButton type="button" id="lovmodelo" name="lovmodelo" (click)="mostrarLovDocModelo()" icon="pi pi-directions" class="p-button-rounded">
+			</button>
+		</div>
+		<app-lov-doc-modelo (eventoCliente)=fijarLovDocModeloSelec($event)></app-lov-doc-modelo>
+	</div>
+</form>
+
+<div class="f-contenedor-transaccion">
+	<form #formularioDocs="ngForm" autocomplete="off">
+		<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+			<acciones-editar [formAcciones]="formularioDocs" [componentes]="[componentehijo]" class="grid grid-cols-12 col-span-12 gap-1 mb-1"></acciones-editar>
+
+			<div class="col-span-12">
+				<div class="title_separator">
+					<i class="material-icons">adjust</i>
+					<span>Datos del modelo</span>
+				</div>
+				<hr />
+			</div>
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-4">
+				<div class="col-span-12 md:col-span-6">
+					<label for="pk" class="f-outputlabel required">Código</label>
+				</div>
+				<div class="col-span-12 md:col-span-6">
+					<input class="!w-full" type="text" pInputText id="pk" name="pk" [(ngModel)]="registro.pk" [disabled]="true" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-8">
+				<div class="col-span-12 md:col-span-3">
+					<label for="nombre" class="f-outputlabel required">Nombre</label>
+				</div>
+				<div class="col-span-12 md:col-span-3">
+					<input class="!w-full" type="text" pInputText name="nombre" mayusculas [(ngModel)]="registro.nombre" maxlength="80" [disabled]="!editable" autofoco required />
+				</div>
+
+				<div class="col-span-12 md:col-span-3">
+					<label for="siglas" class="f-outputlabel required">Siglas</label>
+				</div>
+				<div class="col-span-12 md:col-span-3">
+					<input class="!w-full" type="text" pInputText name="siglas" mayusculas [(ngModel)]="registro.siglas" maxlength="3" [disabled]="!editable" required />
+				</div>
+			</div>
+
+			<div class="col-span-12">
+				<div class="title_separator">
+					<i class="material-icons">adjust</i>
+					<span>Alfresco</span>
+				</div>
+				<hr />
+			</div>
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-4">
+				<div class="col-span-12 md:col-span-6">
+					<label for="alfcmodelo" class="f-outputlabel required">Código de modelo</label>
+				</div>
+				<div class="col-span-12 md:col-span-6">
+					<input class="!w-full" type="text" pInputText id="alfcmodelo" name="alfcmodelo" [(ngModel)]="registro.alfcmodelo" maxlength="50" [disabled]="!editable" required />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-8">
+				<div class="col-span-12 md:col-span-3">
+					<label for="carpeta" class="f-outputlabel required">Código de carpeta</label>
+				</div>
+				<div class="col-span-12 md:col-span-3">
+					<input class="!w-full" type="text" pInputText id="carpeta" name="carpeta" [(ngModel)]="registro.carpeta" maxlength="100" [disabled]="!editable" required />
+				</div>
+
+				<div class="col-span-12 md:col-span-3">
+					<label for="esadministrable" class="f-outputlabel">Es administrable?</label>
+				</div>
+				<div class="col-span-12 md:col-span-3">
+					<p-checkbox size="large" name="esadministrable" [(ngModel)]="registro.esadministrable" [binary]="true" [disabled]="!editable"></p-checkbox>
+				</div>
+			</div>
+		</div>
+	</form>
+
+	<app-doc-tipodocumento></app-doc-tipodocumento>
+	<app-doc-tipodocumentocampo></app-doc-tipodocumentocampo>
+	<app-doc-manttipodocumento [docTipoDocumento]="docTipoDocumento" [docTipoDocumentoCampo]="docTipoDocumentoCampo"></app-doc-manttipodocumento>
+</div>

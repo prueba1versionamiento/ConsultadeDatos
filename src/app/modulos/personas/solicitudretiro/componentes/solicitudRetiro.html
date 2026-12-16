@@ -1,0 +1,262 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+    </div>
+
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 items-center">
+            <div class="col-span-12 md:col-span-1 lg:col-span-1 ml-2">
+                <label for="fpkcpersona" class="f-outputlabel required font-semibold">Persona</label>
+            </div>
+            <div class="col-span-5 md:col-span-3 lg:col-span-3">
+                <input class="!w-full" name="fpkcpersona" type="text" pInputText [(ngModel)]="mcampos.cpersona" [readOnly]="true" />
+            </div>
+            <div class="col-span-6 md:col-span-6 lg:col-span-6">
+                <input class="!w-full" type="text" pInputText name="fnpersona" [(ngModel)]="mcampos.npersona" required [readOnly]="true" />
+            </div>
+            <div class="col-span-1 md:col-span-1 lg:col-span-1">
+                <button pButton type="button" name="lovpersonas" (click)="mostrarLovPersona()" icon="pi pi-directions" class="p-button-rounded" autofoco></button>
+            </div>
+        </div>
+        <app-lov-personas #lovPersonas (eventoCliente)="fijarLovPersonaSelec($event)"></app-lov-personas>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 items-center">
+            <div class="col-span-12 md:col-span-1 lg:col-span-1 ml-2">
+                <label for="motivos" class="f-outputlabel required font-semibold">Tipo retiro</label>
+            </div>
+            <div class="col-span-12 md:col-span-9 lg:col-span-9">
+                <p-select class="w-full" appendTo="body" id="motivos" name="motivos" [options]="ltiporetiro" [(ngModel)]="mcampos.tretiro" [filter]="true" filterBy="label" required
+                    (onChange)="fijaTipoRetiro()">
+                </p-select>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 items-center">
+            <div class="col-span-12 md:col-span-1 lg:col-span-1 ml-2">
+                <label for="motivos" class="f-outputlabel required font-semibold">Motivo retiro</label>
+            </div>
+            <div class="col-span-2 md:col-span-3 lg:col-span-3">
+                <input class="!w-full" type="text" pInputText id="motiv" name="motiv" [(ngModel)]="mcampos.motivos" [readOnly]="true" />
+            </div>
+            <div class="col-span-10 md:col-span-6 lg:col-span-6">
+                <p-select class="w-full" appendTo="body" id="motivos" name="motivos" [options]="lmotivos" [(ngModel)]="mcampos.motivos" [filter]="true" filterBy="label" (onChange)="cargarCuenta()">
+                </p-select>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 items-center" *ngIf="mcampos.tretiro == 2">
+            <div class="col-span-12 flex items-center gap-1 justify-start ml-3">
+                <p-checkbox size="large" name="isbeneficiario" [binary]="true" [(ngModel)]="mcampos.isbeneficiario" inputId="isbeneficiario" (onChange)="isBeneficiario()"></p-checkbox>
+                <label for="isbeneficiario">¿Tiene Beneficiario?</label>
+            </div>
+        </div>
+
+    </form>
+
+    <div class="f-datacontent grid grid-cols-12 gap-1 ">
+
+        <div class="grid grid-cols-12 col-span-6 gap-1" *ngIf="grabo && tran === 33 && tiporetiroTransExitosaAnterior === '2'">
+
+            <div class="col-span-12 md:col-span-3" *ngIf="grabo && !mcampos.isbeneficiario">
+                <label class="f-outputlabel">Solicitud Retiro Cierre de Cuenta</label>
+            </div>
+            <div class="col-span-12 md:col-span-8" *ngIf="grabo && !mcampos.isbeneficiario">
+                <app-jasper #reporteCierreCuenta [componente]="componentehijo" [formulario]="formFiltros" [mostrarexcel]="false" metododescargar="descargarReporteCierreCuenta"></app-jasper>
+            </div>
+            <div class="col-span-12 md:col-span-3" *ngIf="grabo && mcampos.isbeneficiario">
+                <label class="f-outputlabel">Solicitud Cierre cuenta(Benefeciario)</label>
+            </div>
+            <div class="col-span-12 md:col-span-3" *ngIf="grabo && mcampos.isbeneficiario">
+                <app-jasper #reporteCierreCuentaBenef [componente]="componentehijo" [formulario]="formFiltros" [mostrarexcel]="false" metododescargar="descargarReporteBenf"></app-jasper>
+            </div>
+        </div>
+        <div class="grid grid-cols-12 col-span-6 gap-1" *ngIf="grabo && tran === 33 && tiporetiroTransExitosaAnterior === '1'">
+
+            <div class="col-span-12 md:col-span-3">
+                <label class="f-outputlabel">Solicitud Retiro Socio</label>
+            </div>
+            <div class="col-span-12 md:col-span-3">
+                <app-jasper #reporteRetiroSocio [componente]="componentehijo" [formulario]="formFiltros" [mostrarexcel]="false" metododescargar="descargarReporte"></app-jasper>
+            </div>
+
+        </div>
+    </div>
+</div>
+<p-dialog appendTo="body" header="Lista de Cuentas" [(visible)]="isVisibleLovOperaciones" position="center" [modal]="true" [resizable]="false">
+    <div class="col-span-12">
+        <app-alert-dialog></app-alert-dialog>
+    </div>
+    <p-table [value]="loperacioncuenta" [scrollable]="true" selectionMode="single" dataKey="pk" scrollHeight="475px">
+        <ng-template pTemplate="caption">
+            <div class="text-lg font-bold">Operaciones a la Vista - Cierre cuenta</div>
+        </ng-template>
+        <ng-template pTemplate="header">
+            <tr>
+                <th width="120">Número Operación</th>
+                <th width="70">Moneda</th>
+                <th width="150">Producto</th>
+                <th width="180">Tipo de producto</th>
+                <th width="70">Estado</th>
+                <th></th>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-reg>
+            <tr>
+                <td width="120">{{reg.pk}}</td>
+                <td width="70">{{reg.mdatos.nmoneda}}</td>
+                <td width="150">{{reg.mdatos.nproducto}}</td>
+                <td width="180">{{reg.mdatos.ntipoproducto}}</td>
+                <td width="70">{{reg.cestatus}}</td>
+                <td>
+                    <div class="flex justify-center">
+                        <p-checkbox size="large" name="selCuenta" [(ngModel)]="reg.isseleccionado" [binary]="true" (onChange)="seleccionarCuentasCierre(reg)"></p-checkbox>
+                    </div>
+                </td>
+            </tr>
+        </ng-template>
+    </p-table>
+    <ng-template pTemplate="footer">
+        <p-button icon="pi pi-check" (click)="confirmarCuentaACerrar()" label="Aceptar" styleClass="p-button-text"></p-button>
+    </ng-template>
+</p-dialog>
+
+<p-dialog appendTo="body" header="Lista de Cuentas" [(visible)]="isVisibleLovOperacionesCuenta" position="center" [modal]="true" [resizable]="false">
+    <div class="col-span-12">
+        <app-alert-dialog></app-alert-dialog>
+    </div>
+    <p-table [value]="loperacioncuenta" [scrollable]="true" selectionMode="single" dataKey="pk" scrollHeight="475px">
+        <ng-template pTemplate="caption">
+            <div class="text-lg font-bold">Operaciones a la Vista - Retiro Socio</div>
+        </ng-template>
+        <ng-template pTemplate="header">
+            <tr>
+                <th width="120">Número Operación</th>
+                <th width="70">Moneda</th>
+                <th width="150">Producto</th>
+                <th width="180">Tipo de producto</th>
+                <th width="70">Estado</th>
+                <th></th>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-reg>
+            <tr>
+                <td width="120">{{reg.pk}}</td>
+                <td width="70">{{reg.mdatos.nmoneda}}</td>
+                <td width="150">{{reg.mdatos.nproducto}}</td>
+                <td width="180">{{reg.mdatos.ntipoproducto}}</td>
+                <td width="70">{{reg.cestatus}}</td>
+                <td>
+                    <div class="flex justify-center">
+                        <p-checkbox size="large" name="selCuenta" [(ngModel)]="reg.isseleccionado" [binary]="true" (onChange)="seleccionarCuenta(reg)"></p-checkbox>
+                    </div>
+                </td>
+            </tr>
+        </ng-template>
+    </p-table>
+    <ng-template pTemplate="footer">
+        <p-button icon="pi pi-check" (click)="confirmarOperacionAcreditacion()" label="Aceptar" styleClass="p-button-text"></p-button>
+    </ng-template>
+</p-dialog>
+
+<p-dialog appendTo="body" header="Beneficiario de {{mcampos.npersona | titlecase }}" [(visible)]="isVisibleDialogBenef" position="center" [modal]="true" [resizable]="false" [closable]="true"
+    [breakpoints]="{'960px': '75vw'}" [style]="{width: '50vw'}">
+    <div class="col-span-12">
+        <app-alert-dialog></app-alert-dialog>
+    </div>
+
+    <div class="grid grid-cols-12 gap-1 mb-2 items-center">
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 items-center">
+            <div class="col-span-12 md:col-span-3 lg:col-span-3">
+                <label for="cpersonabeneficiarialabel" class="f-outputlabel required font-semibold">Persona Beneficiaria</label>
+            </div>
+            <div class="col-span-10 md:col-span-8 lg:col-span-8">
+                <input class="!w-full" type="text" pInputText name="npersonabeneficiaria" [(ngModel)]="mcampos.npersonabeneficiaria" [readOnly]="true" />
+            </div>
+            <div class="col-span-1 md:col-span-1 lg:col-span-1">
+                <button pButton type="button" name="lovPersonasBeneficiario" (click)="mostrarLovPersonaBeneficiario()" icon="pi pi-directions" class="p-button-rounded" autofoco></button>
+            </div>
+        </div>
+        <app-lov-personas #lovPersonasBeneficiario (eventoCliente)="fijarLovPersonaSelecBeneficiario($event)" (eventoFinConsulta)="finConsultaLovPersona($event)"></app-lov-personas>
+        <div class="col-span-3 md:col-span-3 lg:col-span-3" *ngIf="false">
+            <p-button icon="pi pi-check" (click)="cargarCuentaBeneficiario()" label="Cargar Cuenta" styleClass="p-button-text"></p-button>
+        </div>
+        <div class="col-span-12">
+            <p-table [value]="loperacioncuenta" [scrollable]="true" selectionMode="single" dataKey="pk" scrollHeight="475px" *ngIf="false">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Lista de Cuentas beneficiario</div>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="120">Número Operación</th>
+                        <th width="70">Moneda</th>
+                        <th width="150">Producto</th>
+                        <th width="180">Tipo de producto</th>
+                        <th width="70">Estado</th>
+                        <th></th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td width="120">{{reg.pk}}</td>
+                        <td width="70">{{reg.mdatos.nmoneda}}</td>
+                        <td width="150">{{reg.mdatos.nproducto}}</td>
+                        <td width="180">{{reg.mdatos.ntipoproducto}}</td>
+                        <td width="70">{{reg.cestatus}}</td>
+                        <td>
+                            <div class="flex justify-center">
+                                <p-checkbox size="large" name="selCuenta" [(ngModel)]="reg.isseleccionado" [binary]="true" (onChange)="confirmarBeneficiario(reg)"></p-checkbox>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+
+    <div *ngIf="isMostrarFormBenef" class="grid grid-cols-12 gap-1">
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 items-center">
+            <div class="col-span-12 md:col-span-3 lg:col-span-3">
+                <label for="lnpbeneficiaria" class="font-semibold">Primer Nombre</label>
+            </div>
+            <div class="col-span-12 md:col-span-9 lg:col-span-9">
+                <input class="!w-full" name="npbeneficiaria" type="text" pInputText [(ngModel)]="mcampos.npbeneficiaria" minlength="3" required />
+            </div>
+        </div>
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 items-center">
+            <div class="col-span-12 md:col-span-3 lg:col-span-3">
+                <label for="lnsbeneficiaria" class="font-semibold">Segundo Nombre</label>
+            </div>
+            <div class="col-span-12 md:col-span-9 lg:col-span-9">
+                <input class="!w-full" name="nsbeneficiaria" type="text" pInputText [(ngModel)]="mcampos.nsbeneficiaria" minlength="3" />
+            </div>
+        </div>
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 items-center">
+            <div class="col-span-12 md:col-span-3 lg:col-span-3">
+                <label for="lapbeneficiaria" class="font-semibold">Primer Apellido</label>
+            </div>
+            <div class="col-span-12 md:col-span-9 lg:col-span-9">
+                <input class="!w-full" name="apbeneficiaria" type="text" pInputText [(ngModel)]="mcampos.apbeneficiaria" minlength="3" required />
+            </div>
+        </div>
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 items-center">
+            <div class="col-span-12 md:col-span-3 lg:col-span-3">
+                <label for="lasbeneficiaria" class="font-semibold">Segundo Apellido</label>
+            </div>
+            <div class="col-span-12 md:col-span-9 lg:col-span-9">
+                <input class="!w-full" name="asbeneficiaria" type="text" pInputText [(ngModel)]="mcampos.asbeneficiaria" minlength="3" />
+            </div>
+        </div>
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 items-center">
+            <div class="col-span-12 md:col-span-3 lg:col-span-3">
+                <label for="lidentificacionbeneficiaria" class="font-semibold">Identificacion</label>
+            </div>
+            <div class="col-span-12 md:col-span-9 lg:col-span-9">
+                <input class="!w-full" name="identificacionbeneficiaria" type="text" pInputText [(ngModel)]="mcampos.identificacionbeneficiaria" minlength="10" maxlength="13" />
+            </div>
+        </div>
+    </div>
+
+    <ng-template pTemplate="footer">
+        <p-button icon="pi pi-check" (click)="confirmarOperacionBeneficiario()" label="Aceptar" styleClass="p-button-text"></p-button>
+    </ng-template>
+</p-dialog>

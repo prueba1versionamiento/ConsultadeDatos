@@ -1,0 +1,46 @@
+<button type="button" class="w-full" pButton icon="pi pi-undo" [label]="etiqueta" (click)="reversarTransaccion(reg)" class="f-btn"> </button>
+
+<p-dialog appendTo="body" #dialogreversocaja header="Clave de Autorización" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" styleClass="w-10/12 md:w-1/2 lg:w-1/4">
+    <div class="col-span-12">
+        <div class="text-left mb-3">
+            <p>{{message}}</p>
+        </div>
+    </div>
+    <form #formAutorizacion="ngForm" class="grid grid-cols-12 gap-1" (ngSubmit)="onSubmit()">
+        @if(solicitarClave){
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div class="col-span-12">
+                <label for="usuario" class="required">Usuario</label>
+            </div>
+            <div class="col-span-12 md:col-span-9">
+                <input class="!w-full" id="usuario" type="text" pInputText name="usuario" [(ngModel)]="usuario" required readonly />
+            </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12">
+            <div class="col-span-12">
+                <label for="clave" class="required">Clave</label>
+            </div>
+            <div class="col-span-12 md:col-span-9">
+                <input class="!w-full" id="clave" type="password" pInputText name="clave" [(ngModel)]="password" required autofocus maxlength="20" />
+            </div>
+        </div>
+        }
+        <div class="grid grid-cols-12 col-span-12">
+            <div class="col-span-12">
+                <label for="descripcion" class="required">Descripción</label>
+            </div>
+            <div class="col-span-12">
+                <textarea id="descripcion" rows="5" variant="filled" class="!w-full" pTextarea name="descripcion" [(ngModel)]="descripcion" required maxlength="248" mayusculas></textarea>
+            </div>
+        </div>
+
+        <footer class="col-span-12 flex justify-end gap-2 py-3">
+            <button pButton type="submit" label="Sí" icon="pi pi-check" [disabled]="formAutorizacion.invalid">
+            </button>
+
+            <button pButton type="button" label="No" icon="pi pi-times" class="f-btn" (click)="mostrarDialogoGenerico = false">
+            </button>
+        </footer>
+    </form>
+</p-dialog>

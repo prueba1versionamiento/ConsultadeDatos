@@ -1,0 +1,63 @@
+<div class="f-contenedor-transaccion">
+  <form #formularioUsuario="ngForm" autocomplete="off">
+    <div *ngIf="mostrardatos" class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+      <div class="col-span-12">
+        <acciones-editar [formAcciones]="formularioUsuario" [componentes]="[componentehijo,promotor.componentehijo]" (onchange)="mostrarMensaje()" class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        </acciones-editar>
+      </div>
+
+      <div class="col-span-12">
+        <div class="title_separator_bg">
+          <i class="material-icons">label_outline</i>
+          <span>Datos del funcionario</span>
+        </div>
+        <hr />
+      </div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+        <div class="col-span-12 md:col-span-4">
+          <label for="nombre" class="f-outputlabel required">Nombre</label>
+        </div>
+        <div class="col-span-12 md:col-span-8">
+          <input class="!w-full" type="text" pInputText id="nombre" name="nombre" [(ngModel)]="promotor.registro.mdatos.nombre" maxlength="200" mayusculas [disabled]="true" />
+        </div>
+      </div>
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6"></div>
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+        <div class="col-span-12 md:col-span-4">
+          <label for="identiinfgen" class="f-outputlabel required">Identificación</label>
+        </div>
+        <div class="col-span-12 md:col-span-4">
+          <input class="!w-full" type="text" pInputText id="identiinfgen" name="identiinfgen" [(ngModel)]="promotor.registro.mdatos.identificacion" maxlength="13" [disabled]="true" />
+        </div>
+      </div>
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6"></div>
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+        <div class="col-span-12 md:col-span-4">
+          <label for="csucursaling" class="f-outputlabel">Sucursal</label>
+        </div>
+        <div class="col-span-12 md:col-span-8">
+          <input class="!w-full" type="text" pInputText id="nsucursal" name="nsucursal" [(ngModel)]="promotor.registro.mdatos.nsucursal" [disabled]="true" />
+        </div>
+      </div>
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6"></div>
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+        <div class="col-span-12 md:col-span-4">
+          <label for="email" class="f-outputlabel">Cargo</label>
+        </div>
+        <div class="col-span-12 md:col-span-8">
+          <input class="!w-full" type="text" pInputText id="cargo" name="cargo" [(ngModel)]="promotor.registro.mdatos.ncargo" maxlength="120" [disabled]="true" />
+        </div>
+      </div>
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6"></div>
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+        <div class="col-span-12 md:col-span-4">
+          <label for="extension" class="f-outputlabel required">Extensión</label>
+        </div>
+        <div class="col-span-12 md:col-span-2">
+          <input class="!w-full" type="text" pInputText id="extension" name="extension" [(ngModel)]="promotor.registro.nextension" entero maxlength="6" [disabled]="!editable || (tran !== 37)" />
+        </div>
+      </div>
+    </div>
+  </form>
+</div>

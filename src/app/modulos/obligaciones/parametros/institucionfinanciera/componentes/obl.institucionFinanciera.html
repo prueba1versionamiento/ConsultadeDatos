@@ -1,0 +1,113 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+	<div class="f-datacontent">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+				<ng-template pTemplate="caption">
+					<div class="text-xl font-bold p-table-title">Instituciones Financieras</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="100" class="!text-left">C&oacute;digo</th>
+						<th class="!text-left">Nombre</th>
+						<th width="150">Identificación</th>
+						<th width="150">País</th>
+						<th width="100" class="!text-left">Acciones</th>
+					</tr>
+					<tr>
+						<th class="!text-left"><input class="w-full" type="text" pInputText name="fcestadosol" [(ngModel)]="mfiltros.pk" mayusculas maxlength="1" autofoco
+								(keyup.enter)="ejecutarCons($event)" />
+						</th>
+						<th class="!text-left"><input class="w-full" type="text" pInputText name="fnombre" [(ngModel)]="mfiltros.nombre" mayusculas maxlength="60"
+								(keyup.enter)="ejecutarCons($event)" /></th>
+						<th></th>
+						<th></th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td width="100" class="!text-left">{{reg.pk}}</td>
+						<td class="!text-left">{{reg.nombre}}</td>
+						<td class="!text-left">{{reg.identificacion}}</td>
+						<td class="!text-left">{{reg.mdatos.npais}}</td>
+						<td width="100">
+							<div class="f-table-actions">
+								<acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary">
+					<div class="f-acciones-footer" *ngIf="ins">
+						<button class="w-full" type="button" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+					</div>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>
+
+
+
+<p-dialog [draggable]="false" header="Institucion Financiera" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" appendTo="body">
+	<form #formDialogo="ngForm" autocomplete="off">
+		<div class="f-dialogo" style="max-width: 700px">
+			<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+
+				<div class="col-span-12 md:col-span-3">
+					<label for="pk" class="f-outputlabel required">Código</label>
+				</div>
+				<div class="col-span-12 md:col-span-9">
+					<input class="w-full" type="text" pInputText id="pk" name="pk" [(ngModel)]="registro.pk" autofoco required mayusculas maxlength="4" [disabled]="true" />
+				</div>
+
+				<div class="col-span-12 md:col-span-3">
+					<label for="nombre" class="f-outputlabel required">Nombre:</label>
+				</div>
+				<div class="col-span-12 md:col-span-9">
+					<input class="w-full" type="text" pInputText id="nombre" name="nombre" [(ngModel)]="registro.nombre" required mayusculas maxlength="100"
+						[disabled]="!editable && !registro.esnuevo" />
+				</div>
+				<div class="col-span-12 md:col-span-3">
+					<label for="tipoidentificacdetalle" class="f-outputlabel required">Tipo de identificación:</label>
+				</div>
+				<div class="col-span-12 md:col-span-9">
+					<p-select class="w-full" appendTo="body" name="tipoidentificacdetalle" [options]="tipoidentificacion" [(ngModel)]="registro.tipoidentificacdetalle"
+						[disabled]="!editable && !registro.esnuevo" [filter]="true" filterBy="label" required />
+				</div>
+				<div class="col-span-12 md:col-span-3">
+					<label for="identificacion" class="f-outputlabel required">Identificación:</label>
+				</div>
+				<div class="col-span-12 md:col-span-9">
+					<input class="w-full" type="text" pInputText id="identificacion" name="identificacion" [(ngModel)]="registro.identificacion" required maxlength="15"
+						[disabled]="!editable && !registro.esnuevo" />
+				</div>
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="cpais" class="f-outputlabel required">País</label>
+					</div>
+					<div class="col-span-1">
+						<input class="w-full" name="cpais" type="text" pInputText [(ngModel)]="registro.cpais" [required]="editable" [readOnly]="true" />
+					</div>
+					<div class="col-span-10 md:col-span-7">
+						<input class="w-full" type="text" pInputText name="npais" [(ngModel)]="registro.mdatos.npais" [disabled]="true" />
+					</div>
+					<div class="col-span-1">
+						<button pButton type="button" name="lovpaises" (click)="mostrarLovPaises()" icon="pi pi-directions" class="p-button-rounded f-float-right" *ngIf="editable">
+						</button>
+					</div>
+				</div>
+			</div>
+
+			<footer>
+				<acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo"></acciones-dialogo>
+			</footer>
+		</div>
+	</form>
+</p-dialog>
+
+<app-lov-paises (eventoCliente)=fijarLovPaisesSelec($event)></app-lov-paises>

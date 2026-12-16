@@ -1,0 +1,138 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+    </div>
+
+    <div class="f-datacontent col-span-12">
+        <p-table #dt1 [value]="lregistros" [scrollable]="true" scrollHeight="350px">
+            <ng-template pTemplate="caption">
+                <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+            </ng-template>
+            <ng-template pTemplate="header">
+                <tr>
+                    <!-- <th
+                        width="40"
+                        class="p-text-left"
+                        pSortableColumn="pk.codigotransaccion"
+                    >
+                        Cod. Catalogo
+                        <p-sortIcon field="pk.codigotransaccion"></p-sortIcon>
+                    </th> -->
+                    <th width="30" class="p-text-left">Periodo Desde</th>
+                    <th width="30" class="p-text-left">Periodo Hasta</th>
+                    <th width="30" class="p-text-left">Fecha Pago</th>
+                    <th width="30" class="p-text-left">Año</th>
+                    <th width="30" class="p-text-left">Mes</th>
+                    <th width="80" class="p-text-left">Acciones</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-reg>
+                <tr>
+                    <td width="100" class="p-text-left">
+                        {{ reg.periododesde | date:'yyyy-MM-dd'}}
+                    </td>
+                    <td width="100" class="p-text-left">
+                        {{reg.periodohasta | date:'yyyy-MM-dd'}}
+                    </td>
+                    <td width="100" class="p-text-left">
+                        {{reg.fechapago | date:'yyyy-MM-dd'}}
+                    </td>
+                    <td width="70" class="p-text-left">{{reg.anio}}</td>
+                    <td width="70" class="p-text-left">{{reg.mes}}</td>
+                    <td width="80">
+                        <div class="f-table-actions">
+                            <acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+                        </div>
+                    </td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="summary">
+                <div class="f-acciones-footer" *ngIf="ins">
+                    <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+                </div>
+            </ng-template>
+        </p-table>
+    </div>
+</div>
+
+<p-dialog appendTo="body" header="Corte Estado de Cuenta" [(visible)]="mostrarDialogoGenerico" [style]="{width: '800px' , height: '500px'}" [draggable]="false" position="center">
+    <form #formDialogoCatalogo="ngForm" autocomplete="off">
+        <div class="f-dialogo" style="max-width: 800px">
+            <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-2">
+                        <label for="periododesde" class="f-outputlabel" required>Periodo Desde</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-3">
+                        <p-datepicker  appendTo="body" name="periododesde" inputId="pdesde" [(ngModel)]="registro.periododesde" [showIcon]="true" [monthNavigator]="true" required
+                            [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual" [dateFormat]="formatofecha" showButtonBar="true" [readonlyInput]="true">
+                        </p-datepicker>
+
+                        <!-- <input class="!w-full" class="!w-full"
+                            type="text"
+                            pInputText
+                            id="periododesde"
+                            required
+                            name="desde"
+                            [(ngModel)]="registro.periododesde"
+                            [disabled]="habilitar"
+                            maxlength="32"
+                        /> -->
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-2">
+                        <label for="periodohasta" class="f-outputlabel" required>Periodo Hasta</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-3">
+                        <p-datepicker  appendTo="body" name="periodohasta" inputId="phasta" [(ngModel)]="registro.periodohasta" required [showIcon]="true" [monthNavigator]="true"
+                            [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual" [dateFormat]="formatofecha" showButtonBar="true" [readonlyInput]="true">
+                        </p-datepicker>
+
+                        <!-- <input class="!w-full" class="!w-full"
+                            type="text"
+                            pInputText
+                            id="periodohasta"
+                            required
+                            name="hasta"
+                            [(ngModel)]="registro.periodohasta"
+                            [disabled]="!editable"
+                        /> -->
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-2">
+                        <label for="fechapago" class="f-outputlabel">Fecha Pago</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-3">
+                        <p-datepicker  appendTo="body" name="fpago" inputId="fechapago" [(ngModel)]="registro.fechapago" [showIcon]="true" required [monthNavigator]="true" [yearNavigator]="true"
+                            [yearRange]="anioactual-100+':'+anioactual" [dateFormat]="formatofecha" [readonlyInput]="true">
+                        </p-datepicker>
+                        <!-- [placeholder]="muestrafechaAux" -->
+                        <!-- <input class="!w-full" class="!w-full"
+                            type="text"
+                            pInputText
+                            id="fechapago"
+                            name="fpago"
+                            required
+                            [(ngModel)]="registro.fechapago"
+                            [disabled]="!editable"
+                        /> -->
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-2">
+                        <label for="corteobservacion" class="f-outputlabel">Observacion</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-10">
+                        <textarea type="text" variant="filled" class="!w-full" pTextarea id="corteobservacion" name="observacion" maxlength="100" rows="10" cols="40" [(ngModel)]="registro.observacion"
+                            [disabled]="!editable"></textarea>
+                    </div>
+                </div>
+            </div>
+            <footer>
+                <acciones-dialogo [formAcciones]="formDialogoCatalogo" [componente]="componentehijo"></acciones-dialogo>
+            </footer>
+        </div>
+    </form>
+</p-dialog>

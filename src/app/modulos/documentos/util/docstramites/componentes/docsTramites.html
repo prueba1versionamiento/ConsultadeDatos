@@ -1,0 +1,224 @@
+<div class="f-contenedor-transaccion">
+    <div class="col-span-12">
+        <p-dataView [value]="lregistros" [rows]="2">
+            <ng-template #list let-items>
+                <ng-container *ngFor="let item of items">
+                    <!--COMPONENTES PRINCIPALES EVALUAR SI ES SOLO SUBIR ARCHIVO O LA CONFIGURACION NORMAL-->
+                    @if(uploadOnlyDoc) {
+                    <!--  {{cdocumentotarea}}  PARA VISUALIZAR LA PARAMETRIZACION-->
+                    <ng-container *ngIf="subirGestor; else soloreporte">
+                        <div class="grid grid-cols-12 col-span-12 gap-1 my-2 md:col-span-8">
+                            <div class="col-span-6 flex items-center justify-start">
+                                <label class="!text-left">{{labelReporte}}</label>
+                            </div>
+
+                            @if(!reemisionFinalizada) {
+                            <div class="col-span-6 text-right flex flex-col items-center justify-end">
+                                <p-fileUpload [chooseLabel]="nombreArchivoGeneral || 'Subir Archivo'" [chooseIcon]="!estaVacio(nombreArchivoGeneral) ? 'pi pi-check' : 'pi pi-upload'" [auto]="true"
+                                    #fileUpload name="fotos[]" mode="basic" (onSelect)="listenerUpload($event, item)" class="upload-hidden" accept="application/pdf" [uploadLabel]=""
+                                    styleClass="nowrapfile" [pTooltip]="tooltipdoc">
+                                </p-fileUpload>
+                            </div>
+                            }
+
+                            @if(reemisionFinalizada) {
+                            <div class="col-span-6 text-right flex items-center justify-end">
+                                <i class="material-icons cursor-pointer" (click)="descargarDocumento(item)"
+                                    *ngIf="(componenteprincipal.docdown || mostrarDescargar) && presentarBotonVisor(item)">cloud_download</i>
+
+                                <i class="material-icons cursor-pointer" (click)="visualizarDocumento(item)" style="margin-left: 10px;"
+                                    *ngIf="(componenteprincipal.docview || mostrarVer) && presentarBotonVisor(item)">remove_red_eye</i>
+                            </div>
+                            }
+                            <!-- EN ESTE CASO NO SE REQUIERE LA IMPRESION PERO SI LOS DATOS DEL METODO DESCARGA-->
+                            <div [hidden]="true">
+                                <app-jasper #jasperDocsTramites [componente]="componentehijo" [mostrarexcel]="mostrarExcel" metododescargar="generarReporteJasper">
+                                </app-jasper>
+                            </div>
+                        </div>
+                    </ng-container>
+                    } @else {
+                    <ng-container *ngIf="reemision; else sinreemision">
+                        <!-- VERIFICAMOS SI SE PUEDE SUBIR AL GESTOR O NO -->
+                        <ng-container *ngIf="subirGestor; else soloreporte">
+                            <div class="grid grid-cols-12 col-span-12 gap-1 my-2">
+                                <div class="col-span-6 flex items-center justify-start">
+                                    <label class="!text-left">{{labelReporte}}</label>
+                                </div>
+                                <ng-container *ngIf="firma; else subirreporte">
+                                    <div class="col-span-6 text-right flex items-center justify-start" *ngIf="!reemisionFinalizada">
+                                        <button pButton type="submit" name="generarReporte" icon="f-pdf" class="f-btn mr-2" (click)="crearReporte(item)" [disabled]="disabledButtonPDF">
+                                        </button>
+                                    </div>
+                                    <div *ngIf="reemisionFinalizada">
+                                        <ng-container *ngTemplateOutlet="botonesvistadescarga"></ng-container>
+                                    </div>
+                                </ng-container>
+                                <ng-template #subirreporte>
+                                    <div class="col-span-6 text-right flex items-center justify-start" *ngIf="!reemisionFinalizada">
+                                        <div class="flex flex-col items-center justify-end">
+                                            <p-fileUpload [chooseLabel]="nombreArchivoGeneral || 'Subir Archivo'" [chooseIcon]="!estaVacio(nombreArchivoGeneral) ? 'pi pi-check' : 'pi pi-upload'"
+                                                [auto]="true" #fileUpload name="fotos[]" mode="basic" (onSelect)="listenerUpload($event, item)" class="upload-hidden" accept="application/pdf"
+                                                [uploadLabel]="" [disabled]="jasperDocs?.disabledUploadPDF??true" styleClass="nowrapfile" [pTooltip]="tooltipdoc">
+                                            </p-fileUpload>
+                                            <small *ngIf="!estaVacio(nombreArchivoGeneral)">
+                                                {{ nombreArchivoGeneral }}
+                                            </small>
+                                        </div>
+                                        <ng-container *ngTemplateOutlet="generaReporte"></ng-container>
+                                    </div>
+                                    <div *ngIf="reemisionFinalizada">
+                                        <ng-container *ngTemplateOutlet="botonesvistadescarga"></ng-container>
+                                    </div>
+                                </ng-template>
+                            </div>
+                        </ng-container>
+                    </ng-container>
+
+                    <ng-template #sinreemision>
+                        <!-- MUESTRA LOS BOTONES DE FIRMADO Y FIRMA MANUAL -->
+                        <ng-container *ngIf="subirGestor; else soloreporte">
+                            <div class="grid grid-cols-12 gap-1 my-2">
+                                <div class="col-span-6 flex items-center justify-start">
+                                    <label class="!text-left">{{labelReporte}}</label>
+                                </div>
+
+
+                                <!-- SOLO LECTURA Y DESCARGA DE ARCHIVOS -->
+                                <ng-container *ngIf="readOnlyDoc; else doctramites">
+                                    <ng-container *ngTemplateOutlet="botonesvistadescarga"></ng-container>
+                                </ng-container>
+
+                                <!-- CASO EN EL QUE SE REQUIERE LA FUNCONALIDAD TOTAL -->
+                                <ng-template #doctramites>
+                                    <!--SE EJECUTA EL FIRMA ELECTRONICA DEL DOCUMENTO-->
+                                    <ng-container *ngIf="firma; else descargareporte">
+                                        <div class="col-span-6 text-right flex items-center justify-start" *ngIf="!presentarBotonVisor(item) && (componenteprincipal.docup || mostrarSubir)">
+                                            <button pButton type="submit" name="generarReporte" icon="f-pdf" class="f-btn mr-2" (click)="crearReporte(item)" [disabled]="disabledButtonPDF">
+                                            </button>
+                                        </div>
+                                        <ng-container *ngTemplateOutlet="botonesvistadescarga"></ng-container>
+                                    </ng-container>
+
+                                    <!-- MUESTRA EL BOTON DE SUBIR ARCHIVO ES DECIR FIRMA MANUALES-->
+                                    <ng-template #descargareporte>
+                                        <div class="col-span-6 text-right flex items-center justify-start" *ngIf="!presentarBotonVisor(item) && (componenteprincipal.docup || mostrarSubir)">
+                                            <div class="flex flex-col items-center justify-end">
+                                                <p-fileUpload [chooseLabel]="nombreArchivoGeneral || 'Subir Archivo'" [chooseIcon]="!estaVacio(nombreArchivoGeneral) ? 'pi pi-check' : 'pi pi-upload'"
+                                                    [auto]="true" #fileUpload name="fotos[]" mode="basic" (onSelect)="listenerUpload($event, item)" class="upload-hidden" accept="application/pdf"
+                                                    [uploadLabel]="" [disabled]="jasperDocs?.disabledUploadPDF??true" styleClass="nowrapfile" [pTooltip]="tooltipdoc">
+                                                </p-fileUpload>
+                                                <small *ngIf="!estaVacio(nombreArchivoGeneral)">
+                                                    {{ nombreArchivoGeneral }}
+                                                </small>
+                                            </div>
+                                            <ng-container *ngTemplateOutlet="generaReporte"></ng-container>
+                                        </div>
+                                        <ng-container *ngTemplateOutlet="botonesvistadescarga"></ng-container>
+                                    </ng-template>
+                                </ng-template>
+                            </div>
+                        </ng-container>
+                    </ng-template>
+                    }
+                    <!-- COMPONENETES SECUNDARIOS -->
+                    <!-- SOLO MUESTRA EL BOTON DE DESCARGA DE REPORTE-->
+                    <ng-template #soloreporte>
+                        <div class="grid grid-cols-12 gap-1 my-2">
+                            <div class="col-span-6 flex items-center justify-start">
+                                <label class="!text-left">{{labelReporte}}</label>
+                            </div>
+                            <div class="col-span-6 text-right flex items-center justify-start">
+                                <ng-container *ngIf="firma; else reportedescarga">
+                                    <app-jasper #jasperDocsTramites [componente]="componentehijo" [mostrarexcel]="mostrarExcel" metododescargar="generarjasperreport"></app-jasper>
+                                </ng-container>
+
+                                <ng-template #reportedescarga>
+                                    <ng-container *ngTemplateOutlet="generaReporte"></ng-container>
+                                </ng-template>
+                            </div>
+                        </div>
+                    </ng-template>
+
+                    <!-- BOTONES PARA VER DESCARGAR DOCUMENTOS-->
+                    <ng-template #botonesvistadescarga>
+                        <div class="col-span-6 text-right flex items-center justify-start">
+                            <i class="material-icons cursor-pointer" (click)="descargarDocumento(item)"
+                                *ngIf="(componenteprincipal.docdown || mostrarDescargar) && presentarBotonVisor(item)">cloud_download</i>
+
+                            <i class="material-icons cursor-pointer" (click)="visualizarDocumento(item)" style="margin-left: 10px;"
+                                *ngIf="(componenteprincipal.docview || mostrarVer) && presentarBotonVisor(item)">remove_red_eye</i>
+
+                            <label class="!text-left" *ngIf="readOnlyDoc && !presentarBotonVisor(item)">{{mensaje}}</label>
+                        </div>
+                    </ng-template>
+
+                    <!--BOTON DESCARGA DE REPORTES-->
+                    <ng-template #generaReporte>
+                        <div class="mx-1">
+                            <app-jasper #jasperDocsTramites [componente]="componentehijo" [mostrarexcel]="mostrarExcel" metododescargar="generarReporteJasper">
+                            </app-jasper>
+                        </div>
+                    </ng-template>
+                </ng-container>
+            </ng-template>
+        </p-dataView>
+    </div>
+</div>
+
+
+<p-dialog appendTo="body" header="Especie" [(visible)]="mostrarDialogoEspecie" [modal]="true" position="center" [style]="{width: '500px'}" appendTo="body">
+    <div class="col-span-12">
+        <app-alert-dialog></app-alert-dialog>
+    </div>
+
+    <form #formDialogoEspecie="ngForm" autocomplete="off">
+        <div class="grid">
+            <div class="grid grid-cols-12 gap-1 mb-2">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="numespecie" class="f-outputlabel required">No de especie</label>
+                </div>
+                <div class="col-span-12 md:col-span-4">
+                    <input class="!w-full" type="text" pInputText name="numespecie" [(ngModel)]="rqMantenimiento.numespecie" required entero maxlength="15" autofoco />
+                </div>
+            </div>
+            <div class="col-span-12"></div>
+            <div class="col-span-12"></div>
+        </div>
+        <footer>
+            <div class="col-span-12 text-center">
+                <button type="button" name="jasperbtnespecie" pButton icon="pi pi-check-circle" (click)="ejecutaGeneraReporteCoreEspecie()" label="Generar" class="f-btn"
+                    [disabled]="!formDialogoEspecie.valid">
+                </button>
+            </div>
+        </footer>
+    </form>
+</p-dialog>
+
+
+
+<p-dialog appendTo="body" header="Visor" [(visible)]="mostrarDialogoVisor" styleClass="f-dialog-viewer" [style]="{width: '100%', height: '100%'}" position="top" [maximizable]="true" appendTo="body"
+    (onHide)="cancelar()">
+    <div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12">
+            <i class="pi pi-replay cursor-pointer" style="margin-right: 3px;" (click)="previous()"></i>
+            <i class="pi pi-refresh" style="margin-right: 3px;" (click)="next()"></i>
+        </div>
+        <div class="col-span-12">
+            <pdf-viewer [src]="pdfSrc" [page]="page" [rotation]="rotacion" [original-size]="true" [show-all]="true" [render-text]="true" style="width: 100%; height: 80vh;">
+            </pdf-viewer>
+        </div>
+    </div>
+    @if(mostrarFooter){
+    <div class="flex justify-center flex-wrap">
+        <i class="flex items-center justify-center m-2 font-medium text-base" for="cope">Subir Archivo</i>
+    </div>
+    <div class="flex justify-center flex-wrap">
+        <button type="button" class="w-full" pButton icon="pi pi-check-circle" (click)="ejecutarMantenimiento()" label="Confirmar" class="w-auto mx-2 text-base custom-button-icon"></button>
+        <button type="button" class="w-full" pButton icon="pi pi-times-circle" (click)="cancelar()" label="Cancelar" class="w-auto mx-2 text-base custom-button-icon"> </button>
+    </div>
+    }
+</p-dialog>
+
+<!-- Se instancia el componente que comprime pdf -->
+<app-compression-pdf (eventoCompresionPdf)="llenarArchivoPdfComprimido($event)"></app-compression-pdf>

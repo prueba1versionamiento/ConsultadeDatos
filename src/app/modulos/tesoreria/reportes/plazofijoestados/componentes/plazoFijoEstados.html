@@ -1,0 +1,52 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+    </div>
+
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 col-span-12 gap-1 mb-1 border border-1">
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-5">
+            <div class="col-span-12 md:col-span-3">
+                <label for="finicio" class="f-outputlabel">Fecha inicio:</label>
+            </div>
+            <div class="col-span-12 md:col-span-6">
+                <p-datepicker name="finicio" [(ngModel)]="mcampos.finicio" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual"
+                    [dateFormat]="formatofecha" [maxDate]="fcontable" showButtonBar="true" (onSelect)="calcularFecha()" required appendTo="body"></p-datepicker>
+            </div>
+        </div>
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-5">
+            <div class="col-span-12 md:col-span-3">
+                <label for="ffin" class="f-outputlabel">Fecha fin:</label>
+            </div>
+            <div class="col-span-12 md:col-span-6">
+                <p-datepicker name="ffin" [(ngModel)]="mcampos.ffin" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual"
+                    [dateFormat]="formatofecha" [maxDate]="fechaCalculada" [minDate]="mcampos.finicio" showButtonBar="true" required appendTo="body"></p-datepicker>
+            </div>
+        </div>
+    </form>
+
+    <div class="col-span-12 flex justify-center my-3">
+        <div class="w-full md:w-1/2">
+            <div class="flex justify-center gap-3">
+                <div class="col-span-12 md:col-span-3 sm:col-span-6">
+                    <p-fieldset legend="Pazo Fijo vigente" styleClass="w-[350px] mx-auto">
+                        <form #formPlazoVig="ngForm">
+                            <div class="col-span-12 text-center">
+                                <app-jasper #reporteVigente [componente]="componentehijo" [formulario]="formPlazoVig" metododescargar="descargarReportePlazoFijoVigente"> </app-jasper>
+                            </div>
+                        </form>
+                    </p-fieldset>
+                </div>
+
+                <div class="col-span-12 md:col-span-3 sm:col-span-6">
+                    <p-fieldset legend="Pazo Fijo Cancelado" styleClass="w-[350px] mx-auto">
+                        <form #formPlazoCan="ngForm">
+                            <div class="col-span-12 text-center">
+                                <app-jasper #reporteCancelado [componente]="componentehijo" [formulario]="formPlazoCan" metododescargar="descargarReportePlazoFijoCancelado"> </app-jasper>
+                            </div>
+                        </form>
+                    </p-fieldset>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,43 @@
+<div>
+    <p-timeline [value]="timelinedata" align="alternate">
+        <ng-template pTemplate="content" let-data>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 p-2">
+                    <span class="date-text text-bold">{{ data.date }}</span>
+                </div>
+                <div class="col-span-12 p-2">
+                    <span class="name-text">{{ data.npersona }}</span>
+                </div>
+                <div class="grid grid-cols-12 gap-1 mb-1 md:col-span-6 container" *ngFor="let actividad of data.actividades">
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-2 justify-center items-center section-card">
+                        <span class="col-span-12 text-center">{{ actividad.nproducto }}</span>
+                        <div *ngIf="actividad.monto" class="card-container-detail">
+                            <div class="shadow-1 card-item-detail">
+                                <span class="!text-center">Monto</span>
+                                <span class="!text-center">{{ actividad.monto | currency }}</span>
+                            </div>
+                            <div class="shadow-1 card-item-detail">
+                                <span class="!text-center">Plazo</span>
+                                <span class="!text-center">{{ actividad.plazo }} días</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-2 justify-center items-center shadow-6 tactividad-card mt-1" [style]="{ 'background-color': actividad.color }">
+                        <span class="!text-center">{{ actividad.status }}</span>
+                    </div>
+                    <div class="item-float-rigth">
+                        <span class="status fallido" *ngIf="actividad.fallido"></span>
+                    </div>
+                </div>
+                <div class="m-3" style="width: 100%;" *ngIf="data.observacion && data.observacion !== ''">
+                    <div class="grid grid-cols-12 gap-1 mb-2 justify-center items-center shadow-6 p-2" style="border-radius: 10px 10px 10px 10px;">
+                        <p class="obs-text">{{ data.observacion }}</p>
+                    </div>
+                </div>
+                <div class="col-span-12 justify-start items-center m-2">
+                    <p><span class="text-bold">ASESOR: </span>{{ data.nusuario }}</p>
+                </div>
+            </div>
+        </ng-template>
+    </p-timeline>
+</div>

@@ -1,0 +1,388 @@
+<div class="f-contenedor-transaccion">
+    <form #formularioSolicitud="ngForm" autocomplete="off">
+        <div class="f-datacontent grid grid-cols-12 gap-1">
+            <acciones-editar [formAcciones]="formularioSolicitud" [componentes]="[componentehijo,solicitud.componentehijo]" class="grid grid-cols-12 col-span-12 gap-1 mb-1"></acciones-editar>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="fcproducto" class="f-outputlabel required">Producto</label>
+                </div>
+                <div class="col-span-2 md:col-span-1">
+                    <input class="!w-full" type="text" pInputText id="fcproducto" name="fcproducto" [(ngModel)]="solicitud.registro.cproducto" entero required autofoco maxlength="5"
+                        [disabled]="true" />
+                </div>
+                <div class="col-span-10 md:col-span-7">
+                    <p-select class="w-full" appendTo="body" id="fcproducto" name="fcproducto" [options]="solicitud.lproducto" [(ngModel)]="solicitud.registro.cproducto"
+                        (onChange)="solicitud.cambiarTipoProducto($event)" required [disabled]="true" [filter]="true" filterBy="label"></p-select>
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="fctipoproducto" class="f-outputlabel required">Tipo Producto</label>
+                </div>
+                <div class="col-span-2 md:col-span-1">
+                    <input class="!w-full" type="text" pInputText id="fctipoproducto" name="fctipoproducto" [(ngModel)]="solicitud.registro.ctipoproducto" entero required maxlength="5"
+                        [disabled]="true" />
+                </div>
+                <div class="col-span-10 md:col-span-7">
+                    <p-select class="w-full" appendTo="body" id="fctipoproducto" name="fctipoproducto" [options]="solicitud.ltipoproducto" [(ngModel)]="solicitud.registro.ctipoproducto"
+                        (onChange)="solicitud.mostrar($event)" required [disabled]="true" [filter]="true" filterBy="label"></p-select>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="frecuenciainteres" class="f-outputlabel required">Frecuencia interés</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <p-select class="w-full" appendTo="body" id="frecuenciainteres" name="frecuenciainteres" [options]="solicitud.lfrecuenciainteres" [(ngModel)]="solicitud.registro.cfrecuecia"
+                        required [disabled]="!editable" (onChange)="solicitud.actualizaFrecuencia()" [filter]="true" filterBy="label"></p-select>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="basecalculo" class="f-outputlabel required">Base de cálculo</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <p-select class="w-full" appendTo="body" id="basecalculo" name="basecalculo" [options]="solicitud.lbasecalculo" [(ngModel)]="solicitud.registro.cbasecalculo" required
+                        [disabled]="true" [filter]="true" filterBy="label">
+                    </p-select>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="tablaamortizacion" class="f-outputlabel required">Tabla de amortización</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <p-select class="w-full" appendTo="body" id="tablaamortizacion" name="tablaamortizacion" [options]="solicitud.ltablaamortizacion" [(ngModel)]="solicitud.registro.ctabla" required
+                        [disabled]="true" [filter]="true" filterBy="label"></p-select>
+                </div>
+            </div>
+
+            <div class="col-span-12"></div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="tasanominal" class="f-outputlabel">Tasa nominal</label>
+                </div>
+                <div class="col-span-12 md:col-span-4">
+                    <p-inputgroup>
+                        <p-inputgroup-addon>
+                            <i class="pi pi-dollar"></i>
+                        </p-inputgroup-addon>
+                        <input class="!w-full" type="text" pInputText id="tasanominal" name="tasanominal" maxlength="5" numero [(ngModel)]="solicitud.registro.tasa" [disabled]="true" />
+                    </p-inputgroup>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="numerocuotas" class="f-outputlabel required-opc">Número cuotas</label>
+                </div>
+                <div class="col-span-12 md:col-span-4">
+                    <input class="!w-full" type="text" pInputText id="numerocuotas" name="numerocuotas" maxlength="3" entero [required]="true" [(ngModel)]="solicitud.registro.numerocuotas"
+                        [disabled]="true" autocomplete="off" />
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="plazo" class="f-outputlabel required-opc">Plazo</label>
+                </div>
+                <div class="col-span-12 md:col-span-4">
+                    <input class="!w-full" type="text" pInputText id="plazo" name="plazo" maxlength="4" entero [required]="true" [(ngModel)]="solicitud.registro.plazo" [disabled]="true"
+                        autocomplete="off" (ngModelChange)="solicitud.calcularCuotas()" />
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="diapago" class="f-outputlabel">Día de pago</label>
+                </div>
+                <div class="col-span-12 md:col-span-4">
+                    <input class="!w-full" type="text" pInputText id="diapago" name="diapago" maxlength="2" entero [(ngModel)]="solicitud.registro.diapago" [disabled]="true" />
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="finiciopago" class="f-outputlabel">Fecha inicio de pagos</label>
+                </div>
+                <div class="col-span-12 md:col-span-4">
+                    <p-datepicker id="finiciopago" name="finiciopago" [(ngModel)]="solicitud.registro.mdatos.finiciopagos" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+                        [yearRange]="anioactual-100+':'+anioactual" [disabled]="true" [dateFormat]="formatofecha" showButtonBar="true"></p-datepicker>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="capitalizaencorte" class="f-outputlabel">Interés anticipado</label>
+                </div>
+                <div class="col-span-12 md:col-span-4">
+                    <p-checkbox size="large" id="capitalizaencorte" name="capitalizaencorte" [(ngModel)]="solicitud.registro.interesanticipado" [binary]="true" [disabled]="!editable"></p-checkbox>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="renovaaut" class="f-outputlabel">Renovación automática</label>
+                </div>
+                <div class="col-span-12 md:col-span-4">
+                    <p-checkbox size="large" id="renovaaut" name="renovaaut" [(ngModel)]="solicitud.registro.renovable" [binary]="true" [disabled]="true"></p-checkbox>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="capitalizaint" class="f-outputlabel">Capitaliza interés en renovación</label>
+                </div>
+                <div class="col-span-12 md:col-span-4">
+                    <p-checkbox size="large" id="capitalizaint" name="capitalizaint" [(ngModel)]="solicitud.registro.capitalizaintereses" [binary]="true" [disabled]="true"></p-checkbox>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                @if(solicitud.registro.mdatos.ntipopersona === 'N'){
+                <div class="col-span-12 md:col-span-4">
+                    <label for="firmadigital" class="f-outputlabel required">Digitalizar documentos?</label>
+                </div>
+                <div class="col-span-12 md:col-span-4">
+                    <p-checkbox size="large" name="firmadigital" [(ngModel)]="solicitud.registro.firmadigital" [binary]="true" [disabled]="!editable || !digitalizarDocumentos"></p-checkbox>
+                </div>
+                }
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="capfreelance" class="f-outputlabel">Cap Freelance</label>
+                </div>
+                <div class="col-span-12 md:col-span-4">
+                    <p-checkbox size="large" id="capfreelance" name="capfreelance" [(ngModel)]="solicitud.registro.mdatos.capfreelance" [binary]="true" [disabled]="!editable"></p-checkbox>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label class="f-outputlabel">Asesor de Captaciones</label>
+                </div>
+                <div class="col-span-2 md:col-span-2">
+                    <input class="!w-full" name="cusuarioejecutivo" type="text" pInputText [(ngModel)]="solicitud.registro.cusuarioejecutivo" [disabled]="true" [disabled]="true" />
+                </div>
+                <div class="col-span-9 md:col-span-5">
+                    <input class="!w-full" type="text" pInputText name="nejecutivo" [(ngModel)]="solicitud.registro.mdatos.nejecutivo" [disabled]="true" />
+                </div>
+                <div class="col-span-1 md:col-span-1">
+                    <button pButton type="button" (click)="solicitud.componentehijo.mostrarLovEjecutivo()" *ngIf="editable && verificarSolicitud(solicitud.registro)" icon="pi pi-directions"
+                        class="p-button-rounded f-float-right">
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6" *ngIf="solicitud.registro.monto >= 5000">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="origfond" class="f-outputlabel required">Origen de fondos</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <textarea variant="filled" class="!w-full" pTextarea name="origfond" [(ngModel)]="solicitud.registro.origenfondos" rows="3" mayusculas required maxlength="300" minlength="25"
+                        [disabled]="!editable"></textarea>
+                </div>
+            </div>
+
+            <div class="col-span-12"></div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 items-start">
+                <div class="grid grid-cols-12 col-span-12 md:col-span-6 gap-1">
+                    <div class="col-span-12">
+                        <div class="title_separator">
+                            <i class="material-icons">adjust</i>
+                            <span class="required">Montos</span>
+                        </div>
+                        <hr />
+                    </div>
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="efect" class="f-outputlabel">Efectivo</label>
+                        </div>
+                        <div class="col-span-1 md:col-span-4"></div>
+                        <div class="col-span-11 md:col-span-4">
+                            <p-inputgroup>
+                                <p-inputgroup-addon>
+                                    <i class="pi pi-dollar"></i>
+                                </p-inputgroup-addon>
+                                <input class="!w-full" type="text" pInputText id="efect" name="efect" maxlength="15" numero [(ngModel)]="solicitud.registro.efectivo" (keyup)="solicitud.sumarMontos()"
+                                    [disabled]="true" />
+                            </p-inputgroup>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="cheq" class="f-outputlabel">Cheques</label>
+                        </div>
+                        <div class="col-span-1 md:col-span-4"></div>
+                        <div class="col-span-11 md:col-span-4">
+                            <p-inputgroup>
+                                <p-inputgroup-addon>
+                                    <i class="pi pi-dollar"></i>
+                                </p-inputgroup-addon>
+                                <input class="!w-full" type="text" pInputText id="cheq" name="cheq" maxlength="15" numero [(ngModel)]="solicitud.registro.cheques" (keyup)="solicitud.sumarMontos()"
+                                    [disabled]="true" />
+                            </p-inputgroup>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="deb" class="f-outputlabel">Débito</label>
+                        </div>
+                        <div class="col-span-1 md:col-span-4"></div>
+                        <div class="col-span-11 md:col-span-4">
+                            <p-inputgroup>
+                                <p-inputgroup-addon>
+                                    <i class="pi pi-dollar"></i>
+                                </p-inputgroup-addon>
+                                <input class="!w-full" type="text" pInputText id="deb" name="deb" maxlength="15" numero [(ngModel)]="solicitud.registro.debito" (keyup)="solicitud.sumarMontos()"
+                                    [disabled]="true" />
+                            </p-inputgroup>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="renov" class="f-outputlabel">Renovación</label>
+                        </div>
+                        <div class="col-span-1 md:col-span-4"></div>
+                        <div class="col-span-11 md:col-span-4">
+                            <p-inputgroup>
+                                <p-inputgroup-addon>
+                                    <i class="pi pi-dollar"></i>
+                                </p-inputgroup-addon>
+                                <input class="!w-full" type="text" pInputText id="renov" name="renov" maxlength="15" numero [(ngModel)]="solicitud.registro.renovacion" [disabled]="true" />
+                            </p-inputgroup>
+                        </div>
+                    </div>
+
+                    <div class="col-span-12">
+                        <hr />
+                    </div>
+                    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="tot" class="f-outputlabel">MONTO TOTAL</label>
+                        </div>
+                        <div class="col-span-1 md:col-span-4"></div>
+                        <div class="col-span-11 md:col-span-4">
+                            <p-inputgroup>
+                                <p-inputgroup-addon>
+                                    <i class="pi pi-dollar"></i>
+                                </p-inputgroup-addon>
+                                <input class="!w-full" type="text" pInputText id="tot" name="tot" maxlength="15" numero required [(ngModel)]="solicitud.registro.monto" [disabled]="true" />
+                            </p-inputgroup>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 md:col-span-6 gap-1">
+                    <div class="col-span-12">
+                        <div class="title_separator">
+                            <i class="material-icons">adjust</i>
+                            <span>Detalle de Débito</span>
+                        </div>
+                        <hr />
+                    </div>
+                    <div class="col-span-12">
+                        <p-table [value]="debitos.lregistros" [scrollable]="true" scrollHeight="350px" dataKey="idreg">
+                            <ng-template pTemplate="header">
+                                <tr>
+                                    <th width="100" class="!text-right">Monto</th>
+                                    <th class="!text-left">Cuenta vista</th>
+                                    <th class="!text-left">Cuenta contable</th>
+                                    <th width="100" class="!text-left">Acciones</th>
+                                </tr>
+                            </ng-template>
+                            <ng-template pTemplate="body" let-reg>
+                                <tr>
+                                    <td width="100" class="!text-right">{{reg.valor | number:'1.2-2'}}</td>
+                                    <td class="!text-left">{{reg.coperacionvista}}</td>
+                                    <td class="!text-left">{{reg.ccuenta}}</td>
+                                    <td width="100">
+                                        <div class="f-table-actions">
+                                            <acciones-reg [componente]="debitos.componentehijo" [reg]="reg" *ngIf="editable"></acciones-reg>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </ng-template>
+                            <ng-template pTemplate="summary">
+                                <div class="f-acciones-footer" *ngIf="ins && editable && solicitud.registro.debito>0">
+                                    <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="debitos.crearNuevo()" label="Agrega detalle"
+                                        class="f-btn f-float-left p-button-warn"></button>
+                                </div>
+                            </ng-template>
+                        </p-table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+<app-lov-operacion-vista (eventoOperVista)="fijarLovOperacionSelec($event)"></app-lov-operacion-vista>
+
+<p-dialog appendTo="body" header="Débito" [(visible)]="debitos.mostrarDialogoGenerico" [style]="{width: '600px'}" [modal]="true" position="center">
+    <form #formDialogo="ngForm" autocomplete="off">
+        <div class="f-dialogo">
+            <div class="f-datacontent grid grid-cols-12 gap-1">
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="pk" class="f-outputlabel required">Tipo de débito</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <p-select class="w-full" appendTo="body" name="debito" [options]="debitos.ltiposdebito" [(ngModel)]="debitos.registro.debito"
+                            (onChange)="registrarEtiqueta(debitos.registro.debito, debitos.ltiposdebito, 'debito', 'ntipodebito'); debitos.enceraCamposDebitos();" required [disabled]="!editable"
+                            [filter]="true" filterBy="label"></p-select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="debitos.registro.debito=='C'">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="ccuenta" class="f-outputlabel required">Cuenta contable</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-4">
+                        <input class="!w-full" type="text" pInputText name="ccuenta" [(ngModel)]="debitos.registro.ccuenta" required entero maxlength="15" [disabled]="!editable" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="debitos.registro.debito=='V'">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="lovopervista" class="f-outputlabel required">Cuenta vista</label>
+                    </div>
+                    <div class="col-span-10 md:col-span-7">
+                        <input class="!w-full" type="text" pInputText name="lovopervista" maxlength="10" required [(ngModel)]="debitos.registro.coperacionvista" [disabled]="true" />
+                    </div>
+                    <div class="col-span-2 md:col-span-1 text-right">
+                        <button pButton type="button" name="lovoperacionvista" (click)="mostrarLovOperacionVista()" *ngIf="editable" icon="pi pi-directions" class="p-button-rounded" autofoco></button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="nombre" class="f-outputlabel required">Monto</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-4">
+                        <p-inputgroup>
+                            <p-inputgroup-addon>
+                                <i class="pi pi-dollar"></i>
+                            </p-inputgroup-addon>
+                            <input class="!w-full" type="text" pInputText name="monto" [(ngModel)]="debitos.registro.valor" required numero maxlength="15" [disabled]="!editable" />
+                        </p-inputgroup>
+                    </div>
+                </div>
+
+            </div>
+            <footer>
+                <acciones-dialogo [formAcciones]="formDialogo" [componente]="debitos.componentehijo"></acciones-dialogo>
+            </footer>
+        </div>
+    </form>
+</p-dialog>

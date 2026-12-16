@@ -1,0 +1,177 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 col-span-12 gap-1 mb-1 border border-1">
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-11">
+			<div class="col-span-1">
+				<p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" id="fcpersona" name="fcpersona" type="text" pInputText [ngModel]="mcampos.cpersona" [readOnly]="true"
+						required />
+					<label>Persona</label></p-floatlabel>
+			</div>
+			<div class="col-span-12 md:col-span-2">
+				<p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" name="fidenti" type="text" pInputText [ngModel]="mcampos.identificacion" [readOnly]="true" />
+					<label>Identificación</label></p-floatlabel>
+			</div>
+			<div class="col-span-12 md:col-span-4">
+				<p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText id="npersona" name="npersona" [(ngModel)]="mcampos.npersona" [disabled]="true" />
+					<label>Nombre</label></p-floatlabel>
+			</div>
+
+			<div class="col-span-12 md:col-span-1">
+				<button pButton type="button" id="lovpersona" name="lovpersona" (click)="mostrarLovPersona()" icon="pi pi-directions" class="p-button-rounded f-float-right"></button>
+			</div>
+
+			<div class="col-span-12 md:col-span-1">
+				<p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="csolicitud" [(ngModel)]="mcampos.csolicitud" disabled />
+					<label>Solicitud</label></p-floatlabel>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-3">
+				<div class="col-span-12 flex items-center gap-2">
+					<p-checkbox size="large" name="digdocumentos" [(ngModel)]="mcampos.firmadigital" [binary]="true" [disabled]="true">
+					</p-checkbox>
+					<label for="digdocumentos" class="text-base"> Dig. Documentos</label>
+				</div>
+			</div>
+
+			<app-lov-personas (eventoCliente)="fijarLovPersonaSelec($event)"></app-lov-personas>
+		</div>
+	</form>
+
+	<div class="grid">
+		<div class="f-datacontent col-span-4">
+			<!--div class="col-span-2"> </div>
+			<div class="col-span-8">
+				<p-fieldset legend="Imprimir Solicitudes adicionales">
+					<div class="grid">
+						<div class="col-span-12 md:col-span-8" *ngIf="activarImpresion">
+							<app-jasper #solicitud [componente]="componentehijo" [formulario]="formFiltros" [mostrarexcel]="false" metododescargar="descargarReporteSolicitud"></app-jasper>
+						</div>
+					</div>
+				</p-fieldset>
+			</div-->
+			<app-docs-tramites #solicitudesReporte metododescargar="descargarNuevoReporteSolicitud" [cdocumentotarea]="cdocumentoSolicitudes" [csolicitud]="mcampos.csolicitud" [estarjeta]="estarjeta"
+				[componenteprincipal]="componentehijo" [labelReporte]="'Imprimir Solicitudes adicionales'" *ngIf="mcampos.csolicitud" [validacionAdional]="mcampos.firmadigital"
+				[porcentajeCompresion]="porcentajeCompresion"></app-docs-tramites>
+		</div>
+
+		<div class="f-datacontent col-span-4">
+			<!--div class="col-span-2"> </div>
+			<div class="col-span-8">
+				<p-fieldset legend="Imprimir Tarjeta habiente">
+					<div class="grid">
+						<div class="col-span-12 md:col-span-8" *ngIf="activarImpresion">
+							<app-jasper #habiente [componente]="componentehijo" [formulario]="formFiltros" [mostrarexcel]="false" metododescargar="descargarReporteTarjetaHabiente"></app-jasper>
+						</div>
+					</div>
+				</p-fieldset>
+			</div-->
+			<app-docs-tramites #habienteReporte metododescargar="descargarNuevoReporteTarjetaHabiente" [cdocumentotarea]="cdocumentoHabiente" [csolicitud]="mcampos.csolicitud" [estarjeta]="estarjeta"
+				[componenteprincipal]="componentehijo" [labelReporte]="'Imprimir Tarjeta habiente'" *ngIf="mcampos.csolicitud" [validacionAdional]="mcampos.firmadigital"
+				[porcentajeCompresion]="porcentajeCompresion"></app-docs-tramites>
+		</div>
+
+		<div class="f-datacontent col-span-4">
+			<!--div class="col-span-2"> </div>
+			<div class="col-span-8">
+				<p-fieldset legend="Imprimir Solicitud tarjeta" *ngIf="activarImpresion">
+					<div class="grid">
+						<div class="col-span-12 md:col-span-8">
+							<app-jasper #solicitudtarjeta [componente]="componentehijo" [formulario]="formFiltros" [mostrarexcel]="false" metododescargar="descargarReporteSolicitudTarjeta">
+							</app-jasper>
+						</div>
+					</div>
+				</p-fieldset>
+			</div-->
+			<app-docs-tramites #solicitudTarjetaReporte metododescargar="descargarNuevoReporteSolicitudTarjeta" [cdocumentotarea]="cdocumentoSolicitudTarjeta" [csolicitud]="mcampos.csolicitud"
+				[estarjeta]="estarjeta" [componenteprincipal]="componentehijo" [labelReporte]="'Imprimir Solicitud tarjeta'" *ngIf="mcampos.csolicitud" [validacionAdional]="mcampos.firmadigital"
+				[porcentajeCompresion]="porcentajeCompresion"></app-docs-tramites>
+		</div>
+	</div>
+
+	<div class="grid">
+		<div class="f-datacontent col-span-4" *ngIf="mcampos.segurodesgravamen">
+			<!--div class="col-span-2"> </div>
+			<div class="col-span-8">
+				<p-fieldset legend="Imprimir Solicitud Seguro de Desgravamen">
+					<div class="grid">
+						<div class="col-span-12 md:col-span-8" *ngIf="activarImpresion">
+							<app-jasper #segurodesgravamen [componente]="componentehijo" [formulario]="formFiltros" [mostrarexcel]="false" metododescargar="descargarReporteSeguroDesgravamen">
+							</app-jasper>
+						</div>
+					</div>
+				</p-fieldset>
+			</div-->
+			<app-docs-tramites #seguroReporte metododescargar="mostrarCuestionario" [cdocumentotarea]="cdocumentoSeguro" [csolicitud]="mcampos.csolicitud" [estarjeta]="estarjeta"
+				[componenteprincipal]="componentehijo" [labelReporte]="'Imprimir Solicitud Seguro de Desgravamen'" *ngIf="mcampos.csolicitud" [validacionAdional]="mcampos.firmadigital"
+				[porcentajeCompresion]="porcentajeCompresion"></app-docs-tramites>
+		</div>
+
+		<div class="f-datacontent col-span-4" *ngIf="activarImpresion">
+			<!--div class="col-span-2"> </div>
+			<div class="col-span-8">
+				<p-fieldset legend="Imprimir Contrato de Emisión y Uso de Tarjeta de Crédito (Original / Copia)">
+					<div class="grid">
+						<div class="col-span-6 md:col-span-3" *ngIf="activarImpresion">
+							<app-jasper #contratotarjeta [componente]="componentehijo" [formulario]="formFiltros" [mostrarexcel]="false" metododescargar="descargarReporteContrato">
+							</app-jasper>
+						</div>
+						<div class="col-span-6 md:col-span-3" *ngIf="activarImpresion">
+							<app-jasper #copiacontratotarjeta [componente]="componentehijo" [formulario]="formFiltros" [mostrarexcel]="false" metododescargar="descargarReporteCopiaContrato">
+							</app-jasper>
+						</div>
+					</div>
+				</p-fieldset>
+			</div-->
+			<app-docs-tramites #contratoReporte metododescargarJasper="descargarNuevoReporteContrato" [cdocumentotarea]="cdocumentoContratoOriginal" [csolicitud]="mcampos.csolicitud"
+				[estarjeta]="estarjeta" [componenteprincipal]="componentehijo" [firma]="false" [labelReporte]="'Imprimir Contrato de Emisión y Uso de Tarjeta de Crédito (Original)'"
+				*ngIf="mcampos.csolicitud" [validacionAdional]="mcampos.firmadigital" [porcentajeCompresion]="porcentajeCompresion"></app-docs-tramites>
+
+		</div>
+		<div class="f-datacontent col-span-4" *ngIf="activarImpresion">
+			<app-docs-tramites #contratoCopiaReporte metododescargarJasper="descargarNuevoReporteCopiaContrato" [cdocumentotarea]="cdocumentoContratoCopia" [csolicitud]="mcampos.csolicitud"
+				[estarjeta]="estarjeta" [componenteprincipal]="componentehijo" [firma]="false" [labelReporte]="'Imprimir Contrato de Emisión y Uso de Tarjeta de Crédito (Copia)'"
+				*ngIf="mcampos.csolicitud" [validacionAdional]="mcampos.firmadigital" [porcentajeCompresion]="porcentajeCompresion"></app-docs-tramites>
+		</div>
+
+		<div class="f-datacontent col-span-4">
+			<!--div class="col-span-2"> </div>
+			<div class="col-span-8">
+				<p-fieldset legend="Imprimir Comprobante de entrega de tarjeta">
+					<div class="grid">
+						<div class="col-span-6 md:col-span-3" *ngIf="activarImpresion">
+							<app-jasper #comprobanteentrega [componente]="componentehijo" [formulario]="formFiltros" [mostrarexcel]="false" metododescargar="descargarReporteComprobanteEntrega">
+							</app-jasper>
+						</div>
+					</div>
+				</p-fieldset>
+			</div-->
+			<app-docs-tramites #comprobanteReporte metododescargarJasper="descargarNuevoReporteComprobanteEntrega" [cdocumentotarea]="cdocumentoComprobante" [csolicitud]="mcampos.csolicitud"
+				[estarjeta]="estarjeta" [componenteprincipal]="componentehijo" [firma]="false" [labelReporte]="'Imprimir Comprobante de entrega de tarjeta'" *ngIf="mcampos.csolicitud"
+				[validacionAdional]="mcampos.firmadigital" [porcentajeCompresion]="porcentajeCompresion"></app-docs-tramites>
+		</div>
+
+		<div class="f-datacontent col-span-4">
+			<!--div class="col-span-2"> </div>
+			<div class="col-span-8">
+				<p-fieldset legend="Imprimir Tarifario">
+					<div class="grid">
+						<div class="col-span-6 md:col-span-3" *ngIf="activarImpresion">
+							<app-jasper #tarifario [componente]="componentehijo" [formulario]="formFiltros" [mostrarexcel]="false" metododescargar="descargarReporteTarifario">
+							</app-jasper>
+						</div>
+					</div>
+				</p-fieldset>
+			</div-->
+			<app-docs-tramites #tarifarioReporte metododescargar="descargarNuevoReporteTarifario" [cdocumentotarea]="cdocumentoTarifario" [csolicitud]="mcampos.csolicitud" [estarjeta]="estarjeta"
+				[componenteprincipal]="componentehijo" [labelReporte]="'Imprimir Tarifario'" *ngIf="mcampos.csolicitud" [validacionAdional]="mcampos.firmadigital"
+				[porcentajeCompresion]="porcentajeCompresion"></app-docs-tramites>
+		</div>
+
+	</div>
+
+</div>
+
+<app-cuestionario-seg-tarjeta (eventcuestionario)="ejecutarReporteSeguro($event)"></app-cuestionario-seg-tarjeta>

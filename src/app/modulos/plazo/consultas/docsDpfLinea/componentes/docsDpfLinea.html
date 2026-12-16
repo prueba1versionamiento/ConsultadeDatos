@@ -1,0 +1,47 @@
+<div class="f-contenedor-transaccion grid grid-cols-12">
+  <div class="col-span-12 flex justify-start">
+    <div class="w-full">
+      <div class="f-acciones-cabecera flex w-full justify-end">
+        <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+      </div>
+
+
+      <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+        <div class="grid grid-cols-12 col-span-12">
+          <div class="col-span-12 md:col-span-10">
+            <app-lov-oper-plazo (eventoOperPlazo)="fijarLovOperacionPlazoSelec($event)" [componentePadre]="componentehijo">
+            </app-lov-oper-plazo>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+<div class="f-contenedor-transaccion">
+  <form #formularioPersona="ngForm" autocomplete="off">
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+
+      <div class="col-span-12">
+        <app-docs-tramites #documentCertificadoDpfComponent [cdocumentotarea]="cdocumentotareaCertificadoDpf" [esplazo]="true" [coperacion]="coperacionDocs" [componenteprincipal]="componentehijo"
+          [readOnlyDoc]="true" [esdigital]="true" [mensaje]="mensajeVacio" [labelReporte]="'Certificado DPF'" *ngIf="coperacionDocs" [porcentajeCompresion]="porcentajeCompresion"></app-docs-tramites>
+      </div>
+
+      <div class="col-span-12">
+        <app-docs-tramites #documentBiometriaDpfComponent [cdocumentotarea]="cdocumentotareaBiometriaDpf" [esplazo]="true" [coperacion]="coperacionDocs" [componenteprincipal]="componentehijo"
+          [readOnlyDoc]="true" [esdigital]="true" [mensaje]="mensajeVacio" [labelReporte]="'Biometría DPF'" *ngIf="coperacionDocs" [porcentajeCompresion]="porcentajeCompresion"></app-docs-tramites>
+      </div>
+
+      <div class="col-span-12">
+        <app-docs-tramites #documentContratoDpfComponent [cdocumentotarea]="cdocumentotareaContratoDpf" [esplazo]="true" [coperacion]="coperacionDocs" [componenteprincipal]="componentehijo"
+          [readOnlyDoc]="true" [esdigital]="true" [mensaje]="mensajeVacio" [labelReporte]="'Contrato DPF'" *ngIf="coperacionDocs" [porcentajeCompresion]="porcentajeCompresion"></app-docs-tramites>
+      </div>
+
+      <div class="col-span-12">
+        <app-docs-tramites #documentLicitudDpfComponent [cdocumentotarea]="cdocumentotareaLicitudDpf" [esplazo]="true" [coperacion]="coperacionDocs" [componenteprincipal]="componentehijo"
+          [readOnlyDoc]="true" [esdigital]="true" [mensaje]="mensajeVacio" [labelReporte]="'Licitud de fondos DPF'" *ngIf="coperacionDocs"
+          [porcentajeCompresion]="porcentajeCompresion"></app-docs-tramites>
+      </div>
+    </div>
+  </form>
+
+</div>

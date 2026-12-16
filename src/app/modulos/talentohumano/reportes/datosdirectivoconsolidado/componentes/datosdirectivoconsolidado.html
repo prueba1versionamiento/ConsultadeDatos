@@ -1,0 +1,33 @@
+<div class="f-contenedor-transaccion">
+  <div class="f-acciones-cabecera grid grid-cols-1">
+    <acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+  </div>
+  <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+      <div class="col-span-12 md:col-span-10 md:col-start-2">
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+          <div class="col-span-12 md:col-span-2">
+            <label for="fdesde" class="f-outputlabel required">Fecha registro SEPS</label>
+          </div>
+          <div class="col-span-12 md:col-span-2">
+            <p-datepicker id="fdesde" name="fdesde" [(ngModel)]="mcampos.fdesde" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual"
+              [dateFormat]="formatofecha" required  appendTo="body"></p-datepicker>
+          </div>
+          <div class="col-span-1 md:col-span-1"> </div>
+        </div>
+
+
+      </div>
+    </div>
+  </form>
+
+  <div class="col-span-12 flex justify-center my-3">
+    <div class="!text-right">
+      <label class="f-outputlabel">Reporte:</label>
+    </div>
+    <div class="!text-left">
+      <app-jasper #directivo [componente]="componentehijo" [formulario]="formFiltros" metododescargar="reporteInfDirectivos" clasealineacion="f-center"></app-jasper>
+    </div>
+  </div>
+</div>

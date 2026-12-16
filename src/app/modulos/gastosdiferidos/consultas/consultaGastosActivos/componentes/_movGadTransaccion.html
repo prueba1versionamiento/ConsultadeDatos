@@ -1,0 +1,106 @@
+<div class="f-contenedor-transaccion">
+
+    @if(tran != 17){
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+    </div>
+    }
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+        <div class="col-span-12 md:col-span-8">
+            <div class="col-span-12 md:col-span-4 my-4">
+                <p-floatlabel class="md-inputfield md-inputfield-fill">
+                    <p-datepicker name="fdesde" [(ngModel)]="mcampos.fcontable" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual"
+                        [dateFormat]="formatofecha" showButtonBar="true">
+                    </p-datepicker>
+                    <label>Fecha contable</label>
+                </p-floatlabel>
+            </div>
+        </div>
+    </form>
+</div>
+
+<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+    <div class="col-span-12 mb-1">
+        <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"> </acciones-consulta>
+    </div>
+
+    <div class="col-span-12">
+        <p-table [value]="lregistros" [scrollable]="true" scrollHeight="350px" dataKey="idreg">
+            <ng-template pTemplate="header">
+                <tr>
+                    <th width="120" class="!text-left">Código Activo</th>
+                    <th width="80" class="!text-right">Módulo</th>
+                    <th width="80" class="!text-right">Transacción</th>
+                    <th class="!text-left">Nombre</th>
+                    <th width="150" class="!text-left">Fecha</th>
+                    <th width="120" class="!text-right">Monto</th>
+                    <th width="80" class="!text-center">Acciones</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-reg>
+                <tr>
+                    <td width="120" class="!text-left">{{reg.pk.coperacion}}</td>
+                    <td width="80" class="!text-right">{{reg.cmodulo}}</td>
+                    <td width="80" class="!text-right">{{reg.ctransaccion}}</td>
+                    <td class="!text-left">{{reg.mdatos.ntransaccion}}</td>
+                    <td width="150" class="!text-left">{{ reg.freal | fechaentero}}</td>
+                    <td width="120" class="!text-right">{{ reg.monto | number:'1.2-2'}}</td>
+                    <td width="80">
+                        <div class="flex justify-center">
+                            <button type="button" class="w-full" pButton (click)="consultaMovimientos(reg)" icon="pi pi-search"> </button>
+                        </div>
+                    </td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </div>
+</div>
+
+<p-dialog appendTo="body" header="Movimientos" [(visible)]="mostrarDialogoMovContable" [style]="{width: '1200px'}" position="center">
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="col-span-12">
+            <p-table [value]="lmovimientos" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Movimientos contables.</div>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="80" class="!text-left">Operación</th>
+                        <th class="!text-left">Producto</th>
+                        <th width="60" class="!text-right">Módulo</th>
+                        <th width="80" class="!text-right">Transacción</th>
+                        <th class="!text-left">Nombre</th>
+                        <th width="70" class="!text-left">Código rubro</th>
+                        <th width="100" class="!text-left">Rubro</th>
+                        <th width="90" class="!text-left">Cuenta contable</th>
+                        <th class="!text-left">Sucursal Afectación</th>
+                        <th width="80" class="!text-right">Débito</th>
+                        <th width="80" class="!text-right">Crédito</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td width="80" class="!text-left">{{reg.coperacion}}</td>
+                        <td class="!text-left">{{reg.nproducto}}</td>
+                        <td width="60" class="!text-right">{{reg.mod}}</td>
+                        <td width="80" class="!text-right">{{reg.tran}}</td>
+                        <td class="!text-right">{{reg.ntran}}</td>
+                        <td width="70" class="!text-left">{{reg.rubro}}</td>
+                        <td width="100" class="!text-left">{{reg.csaldo}}</td>
+                        <td width="90" class="!text-left">{{reg.cuenta}}</td>
+                        <td class="!text-left">{{reg.nsuctransf}}</td>
+                        <td width="80" class="!text-right">{{ reg.debito | number:'1.2-2'}} </td>
+                        <td width="80" class="!text-right">{{ reg.credito | number:'1.2-2'}} </td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+
+    </div>
+    <footer>
+        <div class="col-span-12 mb-1">
+            <button type="button" class="w-full" pButton icon="pi pi-times-circle" (click)="cerrarDialogoMovContable()" label="Cerrar" class="p-button-warn f-btn"> </button>
+        </div>
+    </footer>
+
+</p-dialog>

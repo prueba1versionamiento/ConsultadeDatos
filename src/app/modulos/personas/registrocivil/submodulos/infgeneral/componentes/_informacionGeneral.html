@@ -1,0 +1,80 @@
+<div class="f-contenedor-transaccion">
+  <form #formularioUsuario="ngForm" autocomplete="off">
+    <div class="f-datacontent grid grid-cols-12 gap-1">
+      <div *ngIf="mostrareditar" class="col-span-12">
+        <acciones-editar [formAcciones]="formularioUsuario" [componentes]="[componentehijo,natural.componentehijo,detalle.componentehijo]">
+          <button type="button" class="w-full" pButton icon="pi pi-chart-bar" (click)="mostrarDialogoReportes()" label="" [disabled]="estaVacio(this.detalle.registro.pk.cpersona)">
+          </button>
+        </acciones-editar>
+      </div>
+
+      <div class="col-span-12">
+        <div class="title_separator_bg">
+          <i class="material-icons">label_outline</i>
+          <span>Datos de la persona</span>
+        </div>
+        <hr />
+      </div>
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+        <div class="col-span-12 md:col-span-4">
+          <label for="apellidopaterno" class="f-outputlabel required">Apellido paterno</label>
+        </div>
+        <div class="col-span-12 md:col-span-8">
+          <input class="!w-full" type="text" pInputText id="apellidopaterno" name="apellidopaterno" [(ngModel)]="natural.registro.apellidopaterno" maxlength="30" required mayusculas
+            [disabled]="!editable || (tran !== 1 && tran !== 5 && tran !== 9)" autofoco />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+        <div class="col-span-12 md:col-span-4">
+          <label for="apellidomaterno" class="f-outputlabel">Apellido materno</label>
+        </div>
+        <div class="col-span-12 md:col-span-8">
+          <input class="!w-full" type="text" pInputText id="apellidomaterno" name="apellidomaterno" [(ngModel)]="natural.registro.apellidomaterno" maxlength="30" mayusculas
+            [disabled]="!editable || (tran !== 1 && tran !== 5 && tran !== 9)" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+        <div class="col-span-12 md:col-span-4">
+          <label for="primernombre" class="f-outputlabel required">Primer nombre</label>
+        </div>
+        <div class="col-span-12 md:col-span-8">
+          <input class="!w-full" type="text" pInputText id="primernombre" name="primernombre" [(ngModel)]="natural.registro.primernombre" maxlength="30" required mayusculas
+            [disabled]="!editable  || (tran !== 1 && tran !== 5 && tran !== 9)" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+        <div class="col-span-12 md:col-span-4">
+          <label for="segundonombre" class="f-outputlabel">Segundo nombre</label>
+        </div>
+        <div class="col-span-12 md:col-span-8">
+          <input class="!w-full" type="text" pInputText id="segundonombre" name="segundonombre" [(ngModel)]="natural.registro.segundonombre" maxlength="30" mayusculas
+            [disabled]="!editable  || (tran !== 1 && tran !== 5 && tran !== 9)" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+        <div class="col-span-12 md:col-span-4">
+          <label for="identiinfgen" class="f-outputlabel required">Identificación</label>
+        </div>
+        <div class="col-span-12 md:col-span-4">
+          <input class="!w-full" type="text" pInputText id="identiinfgen" name="identiinfgen" [(ngModel)]="detalle.registro.identificacion" maxlength="13" required
+            [disabled]="!editable  || (tran !== 1 && tran !== 5 && tran !== 9)" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+        <div class="col-span-12 md:col-span-4">
+          <label for="coddactilar" class="f-outputlabel">Código dactilar</label>
+        </div>
+        <div class="col-span-12 md:col-span-8">
+          <input class="!w-full" type="text" pInputText id="coddactilar" name="coddactilar" [(ngModel)]="natural.registro.codigodactilar" maxlength="10" mayusculas
+            [disabled]="!editable || (tran !== 1 && tran !== 5 && tran !== 9)" />
+        </div>
+      </div>
+
+    </div>
+  </form>
+</div>

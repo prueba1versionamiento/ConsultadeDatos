@@ -1,0 +1,466 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera col-span-12">
+        <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+    </div>
+    <div class="f-datacontent grid grid-cols-12 col-span-12 gap-1">
+        <div class="grid grid-cols-12 col-span-12 gap-1">
+            <div class="col-span-12 mb-2">
+                <label class="f-outputlabel">Fecha Inicio Contrato</label>
+            </div>
+            <div class="col-span-12 md:col-span-2">
+                <label for="finicioDesde" class="f-outputlabel-left block mb-1">DESDE</label>
+                <p-datepicker id="finicioDesde" name="finicioDesde" [(ngModel)]="mcampos.finicioDesde" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+                    [yearRange]="anioactual-100+':'+anioactual" [dateFormat]="formatofecha">
+                </p-datepicker>
+            </div>
+            <div class="col-span-12 md:col-span-2">
+                <label for="finicioHasta" class="f-outputlabel-left block mb-1">HASTA</label>
+                <p-datepicker id="finicioHasta" name="finicioHasta" [(ngModel)]="mcampos.finicioHasta" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+                    [yearRange]="anioactual-100+':'+anioactual" [dateFormat]="formatofecha" [minDate]="mcampos.finicioDesde">
+                </p-datepicker>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1">
+            <div class="col-span-12 mb-2">
+                <label class="f-outputlabel">Fecha Fin Contrato</label>
+            </div>
+            <div class="col-span-12 md:col-span-2">
+                <label for="ffinDesde" class="f-outputlabel-left block mb-1">DESDE</label>
+                <p-datepicker id="ffinDesde" name="ffinDesde" [(ngModel)]="mcampos.ffinDesde" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+                    [yearRange]="anioactual-100+':'+anioactual" [dateFormat]="formatofecha">
+                </p-datepicker>
+            </div>
+            <div class="col-span-12 md:col-span-2">
+                <label for="ffinHasta" class="f-outputlabel-left block mb-1">HASTA</label>
+                <p-datepicker id="ffinHasta" name="ffinHasta" [(ngModel)]="mcampos.ffinHasta" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+                    [yearRange]="anioactual-100+':'+anioactual" [dateFormat]="formatofecha" [minDate]="mcampos.ffinDesde">
+                </p-datepicker>
+            </div>
+        </div>
+        <div class="col-span-12" style="max-height: 400px;">
+            <p-table [value]="lregistros" [scrollable]="true" scrollHeight="flex" dataKey="idreg">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Proveedores Contrato</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th id="nombre" width="70" class="!text-left">Nombre proveedor</th>
+                        <th id="identificacion" width="70" class="!text-left">Identificación proveedor</th>
+                        <th id="tipoContrato" width="70" class="!text-left">Tipo Contrato</th>
+                        <th id="objetoContrato" width="70" class="!text-left">Objeto Contrato</th>
+                        <th id="finicio" width="30" class="!text-center">Fecha Inicio</th>
+                        <th id="ffin" width="30" class="!text-center">Fecha Fin</th>
+                        <th id="diasRestantes" width="25" class="!text-center">Días Restantes</th>
+                        <th id="acciones" width="80" class="!text-center"> Acciones</th>
+                    </tr>
+                    <tr class="f-filtros-tbl">
+                        <th></th>
+                        <th>
+                            <p-columnFilter type="text" field="mdatos.providentificacion" placeholder="Identificación" ariaLabel="Filtro de indentificación" />
+                        </th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr [style.background-color]="reg.activo? 'transparent':'#ffcccc'">
+                        <td width="40" class="!text-left">{{reg.mdatos.nproveedor}}</td>
+                        <td width="70" class="!text-left">{{reg.mdatos.providentificacion}}</td>
+                        <td width="70" class="!text-left">{{reg.detalletipo}} </td>
+                        <td width="70" class="!text-left">{{reg.objeto}} </td>
+                        <td width="30" class="!text-left">{{integerToFormatoFecha(reg.finicio)}} </td>
+                        <td width="30" class="!text-left">{{integerToFormatoFecha(reg.ffin)}} </td>
+                        <td width="25" class="!text-center"> <ng-container *ngIf="calcularDiasContrato(reg.ffin) as diasContrato">
+                                <p-tag [value]="diasContrato.dias" [severity]="diasContrato.severity" [style]="{ 'min-width': '80px', 'max-width': '80px', 'text-align': 'center','font-size': '10px' }"
+                                    [styleClass]="'p-tag-' + diasContrato.severity" [rounded]="true" />
+                            </ng-container>
+                        </td>
+                        <td width="80" class="!text-center">
+                            <div class="f-table-actions">
+                                <acciones-reg [componente]="componentehijo" [reg]="reg" [mostrarEliminar]="false"></acciones-reg>
+                                <button type="button" pButton icon="pi pi-trash" (click)="eliminarRegistro(reg)" class="p-button-danger p-button-rounded" title="Eliminar"
+                                    [disabled]="desabilitarBotones">
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="summary">
+                    <div class="f-acciones-footer" *ngIf="ins">
+                        <button type="button" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+                    </div>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>
+
+
+
+<p-dialog appendTo="body" header="{{titulo}}" [(visible)]="mostrarDialogoGenerico" [modal]="true" [breakpoints]="{'960px': '75vw', '640px': '100vw'}" [style]="{width: '85vw'}" position="top">
+    <div class="sticky top-0 z-10 bg-white border-b border-gray-200 p-3" role="alert">
+        @for(item of msgserror; track item.id){
+        <p-message [severity]="item.severity" [text]="item.summary" closable class="mb-2"></p-message>
+        }
+    </div>
+    <form #formDialogo="ngForm" autocomplete="off">
+        <div class="f-datacontent grid">
+
+            <!-- SECCIÓN 1: INFORMACIÓN BÁSICA -->
+            <div class="col-span-12">
+                <div class="title_separator_bg">
+                    <i class="material-icons">business</i>
+                    <span>Información Básica del Contrato</span>
+                </div>
+                <hr />
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1">
+                <!-- Columna Izquierda -->
+                <div class="col-span-12 md:col-span-6">
+                    <!-- Proveedor -->
+                    <div class="field grid mb-3">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="cproveedor" class="f-outputlabel required">Proveedor:</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <div class="grid">
+                                <div class="col-span-3 pr-1">
+                                    <input class="!w-full" name="cproveedor" type="text" pInputText [(ngModel)]="registro.mdatos.pk_cpersona" [readOnly]="editable" placeholder="Código" />
+                                </div>
+                                <div class="col-span-7 pr-1">
+                                    <input class="!w-full" type="text" pInputText name="nproveedor" [(ngModel)]="registro.mdatos.nproveedor" [readOnly]="editable" placeholder="Nombre proveedor" />
+                                </div>
+                                <div class="col-span-2">
+                                    <button pButton type="button" name="lovpersonas" (click)="mostrarLovProveedor()" icon="pi pi-search" class="p-button-outlined p-button-sm w-full"></button>
+                                </div>
+                            </div>
+                            <app-lov-proveedor #lovProveedor (eventoLov)="fijarLovProveedorSelec($event)"></app-lov-proveedor>
+                        </div>
+                    </div>
+                    <!-- Representante Legal -->
+                    <div class="field grid mb-3">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="frepresentantelegal" class="f-outputlabel required">Representante Legal:</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <input class="!w-full" type="text" pInputText id="frepresentantelegal" name="frepresentantelegal" [(ngModel)]="registro.mdatos.proveedorrepresentantelegal" mayusculas
+                                [disabled]="!editable" [readOnly]="editable" maxlength="250" styleClass="w-full" />
+                        </div>
+                    </div>
+                    <!-- Contrato Indefinido -->
+                    <div class="field grid mb-3">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="contratoIndefinido" class="f-outputlabel required">Contrato Indefinido:</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <p-checkbox size="large" name="contratoindefinido" [(ngModel)]="registro.contratoindefinido" (onChange)="contratoFecha($event)" [binary]="true"
+                                [disabled]="!editable"></p-checkbox>
+                        </div>
+                    </div>
+                    <!-- Fechas -->
+                    <div class="field grid mb-3">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="finicio" class="f-outputlabel required">Fecha Inicio:</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <p-datepicker name="finicio" [(ngModel)]="registro.mdatos.finicio" [showIcon]="true" [yearRange]="(anioactual-20)+':'+anioactual" [dateFormat]="formatofecha"
+                                (onSelect)="onFInicioSeleccionada()" styleClass="w-full" required>
+                            </p-datepicker>
+                        </div>
+                    </div>
+
+                    <div class="field grid mb-3" *ngIf="!registro.contratoindefinido">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="ffin" class="f-outputlabel required">Fecha Fin:</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <p-datepicker name="ffin" [(ngModel)]="registro.mdatos.ffin" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="(anioactual-20)+':'+anioactual"
+                                [dateFormat]="formatofecha" showButtonBar="true" (onSelect)="onFFinSeleccionada()" styleClass="w-full" required>
+                            </p-datepicker>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha -->
+                <div class="col-span-12 md:col-span-6">
+                    <!-- Dropdowns de Configuración -->
+                    <div class="field grid mb-3">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="tipoContrato" class="f-outputlabel required">Tipo Contrato:</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <p-select class="w-full" appendTo="body" name="tipoContrato" [options]="ltipoContrato" [(ngModel)]="registro.ccatalogodetalletipo" required [filter]="true" filterBy="label"
+                                (onShow)="onTipoContratoSelect($event)" placeholder="Seleccione tipo" styleClass="w-full">
+                            </p-select>
+                        </div>
+                    </div>
+
+                    <div class="field grid mb-3">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="estadoContrato" class="f-outputlabel required">Estado:</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <p-select class="w-full" appendTo="body" name="estadoContrato" [options]="lestadoContrato" [(ngModel)]="registro.ccatalogodetalleestado" required [filter]="true"
+                                filterBy="label" (onShow)="onEstadoContratoSelect($event)" placeholder="Seleccione estado" styleClass="w-full">
+                            </p-select>
+                        </div>
+                    </div>
+
+                    <div class="field grid mb-3">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="vigenciaContrato" class="f-outputlabel required">Vigencia:</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <p-select class="w-full" appendTo="body" name="vigenciaContrato" [options]="lvigenciaContrato" [(ngModel)]="registro.ccatalogodetalleestadovigencia" required
+                                [filter]="true" filterBy="label" (onShow)="onEstadoVigenciaContratoSelect($event)" placeholder="Seleccione vigencia" styleClass="w-full">
+                            </p-select>
+                        </div>
+                    </div>
+
+                    <div class="field grid mb-3">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="segmentoContrato" class="f-outputlabel required">Segmento:</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <p-select class="w-full" appendTo="body" name="segmentoContrato" [options]="lsegmentoContrato" [(ngModel)]="registro.ccatalogodetallesegmento" required [filter]="true"
+                                filterBy="label" (onShow)="onSegmentoContratoSelect($event)" placeholder="Seleccione segmento" styleClass="w-full">
+                            </p-select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECCIÓN 2: DATOS FINANCIEROS -->
+            <div class="col-span-12 mt-4">
+                <div class="title_separator_bg">
+                    <i class="material-icons">attach_money</i>
+                    <span>Datos Financieros</span>
+                </div>
+                <hr />
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1">
+                <div class="col-span-12 md:col-span-6">
+                    <div class="field grid mb-3">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="fmonto" class="f-outputlabel required">Monto:</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8">
+                            <input class="!w-full" type="text" pInputText numero id="fmonto" name="fmonto" [(ngModel)]="registro.monto" mayusculas [disabled]="!editable" required maxlength="250"
+                                styleClass="w-full" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-span-12 md:col-span-6">
+                    <div class="field grid mb-3">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="aplicaIva" class="f-outputlabel required">Aplica IVA:</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8 flex items-center">
+                            <p-checkbox size="large" name="aplicaIva" [(ngModel)]="registro.iva" [binary]="true" [disabled]="!editable"></p-checkbox>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECCIÓN 3: DESCRIPCIÓN DEL CONTRATO -->
+            <div class="col-span-12 mt-4">
+                <div class="title_separator_bg">
+                    <i class="material-icons">description</i>
+                    <span>Descripción del Contrato</span>
+                </div>
+                <hr />
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1">
+                <div class="col-span-12">
+                    <div class="field grid mb-3">
+                        <div class="col-span-12 md:col-span-2">
+                            <label for="detalletipo" class="f-outputlabel required">Detalle tipo:</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-10">
+                            <textarea type="text" pInputText id="detalletipo" name="detalletipo" [(ngModel)]="registro.detalletipo" required maxlength="400" rows="2" [disabled]="!editable"
+                                placeholder="Describa el tipo de contrato" styleClass="w-full"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="field grid mb-3">
+                        <div class="col-span-12 md:col-span-2">
+                            <label for="objeto" class="f-outputlabel required">Objeto:</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-10">
+                            <textarea type="text" pInputText id="objeto" name="objeto" [(ngModel)]="registro.objeto" required maxlength="400" rows="3" [disabled]="!editable"
+                                placeholder="Describa el objeto del contrato" styleClass="w-full"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="field grid mb-3">
+                        <div class="col-span-12 md:col-span-2">
+                            <label for="observacion" class="f-outputlabel required">Observación:</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-10">
+                            <textarea type="text" pInputText id="observacion" name="observacion" [(ngModel)]="registro.observacion" required maxlength="400" rows="2" [disabled]="!editable"
+                                placeholder="Observaciones adicionales" styleClass="w-full"></textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-span-12 md:col-span-4">
+                    <div class="field grid mb-3">
+                        <div class="col-span-12">
+                            <label for="numinforme" class="f-outputlabel required">Número de informe:</label>
+                        </div>
+                        <div class="col-span-12">
+                            <textarea type="text" pInputText id="numinforme" name="numinforme" [(ngModel)]="registro.numinforme" maxlength="100" rows="3" [disabled]="!editable"
+                                placeholder="Describa el número de informe" styleClass="w-full"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-span-12 md:col-span-4">
+                    <div class="field grid mb-3">
+                        <div class="col-span-12">
+                            <label for="numcalificacion" class="f-outputlabel required">Número de calificación:</label>
+                        </div>
+                        <div class="col-span-12">
+                            <textarea type="text" pInputText id="numcalificacion" name="numcalificacion" [(ngModel)]="registro.numcalificacion" maxlength="100" rows="3" [disabled]="!editable"
+                                placeholder="Describa el número de calificación" styleClass="w-full"></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECCIÓN 4: CONDICIONES DEL CONTRATO -->
+            <div class="col-span-12 mt-4">
+                <div class="title_separator_bg">
+                    <i class="material-icons">gavel</i>
+                    <span>Condiciones del Contrato</span>
+                </div>
+                <hr />
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1">
+                <div class="col-span-12 md:col-span-4">
+                    <div class="field grid mb-3">
+                        <div class="col-span-12">
+                            <label for="formapago" class="f-outputlabel required">Forma de pago:</label>
+                        </div>
+                        <div class="col-span-12">
+                            <textarea type="text" pInputText id="formapago" name="formapago" [(ngModel)]="registro.formapago" required maxlength="400" rows="3" [disabled]="!editable"
+                                placeholder="Describa la forma de pago" styleClass="w-full"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-span-12 md:col-span-4">
+                    <div class="field grid mb-3">
+                        <div class="col-span-12">
+                            <label for="garantia" class="f-outputlabel required">Garantía:</label>
+                        </div>
+                        <div class="col-span-12">
+                            <textarea type="text" pInputText id="garantia" name="garantia" [(ngModel)]="registro.garantia" required maxlength="400" rows="3" [disabled]="!editable"
+                                placeholder="Describa las garantías" styleClass="w-full"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-span-12 md:col-span-4">
+                    <div class="field grid mb-3">
+                        <div class="col-span-12">
+                            <label for="nivelaprobacion" class="f-outputlabel required">Nivel Aprobación:</label>
+                        </div>
+                        <div class="col-span-12">
+                            <textarea type="text" pInputText id="nivelaprobacion" name="nivelaprobacion" [(ngModel)]="registro.nivelaprobacion" required maxlength="400" rows="3" [disabled]="!editable"
+                                placeholder="Nivel de aprobación requerido" styleClass="w-full"></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECCIÓN 5: CONFIGURACIONES ADICIONALES -->
+            <div class="col-span-12 mt-4">
+                <div class="title_separator_bg">
+                    <i class="material-icons">settings</i>
+                    <span>Configuraciones Adicionales</span>
+                </div>
+                <hr />
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1">
+                <div class="col-span-12 md:col-span-6">
+                    <div class="field grid mb-3">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="adendaContrato" class="f-outputlabel required">Adenda Contrato:</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8 flex items-center">
+                            <p-checkbox size="large" name="adendaContrato" [(ngModel)]="registro.adendacontrato" [binary]="true" [disabled]="!editable"></p-checkbox>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-span-12 md:col-span-6">
+                    <div class="field grid mb-3">
+                        <div class="col-span-12 md:col-span-4">
+                            <label for="calificacionSeps" class="f-outputlabel required">Calificación SEPS:</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-8 flex items-center">
+                            <p-checkbox size="large" name="calificacionSeps" [(ngModel)]="registro.calificacionseps" [binary]="true" [disabled]="!editable"></p-checkbox>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1">
+                <div class="col-span-12">
+                    <div class="field grid mb-3">
+                        <div class="col-span-12 md:col-span-2">
+                            <label for="acuerdoconfidencial" class="f-outputlabel required">Acuerdo Confidencial:</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-10">
+                            <p-checkbox size="large" name="acuerdoconfidencial" [(ngModel)]="registro.acuerdoconfidencial" [binary]="true" [disabled]="!editable"></p-checkbox>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECCIÓN 6: ADMINISTRADOR DEL CONTRATO -->
+            <div class="col-span-12 mt-4">
+                <div class="title_separator_bg">
+                    <i class="material-icons">person</i>
+                    <span>Administrador del Contrato</span>
+                </div>
+                <hr />
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1">
+                <div class="col-span-12">
+                    <div class="field grid mb-3">
+                        <div class="col-span-12 md:col-span-2">
+                            <label for="cpersonaadministrador" class="f-outputlabel required">Administrador:</label>
+                        </div>
+                        <div class="col-span-12 md:col-span-10">
+                            <div class="grid">
+                                <div class="col-span-3 pr-1">
+                                    <input class="!w-full" name="cpersonaadministrador" type="text" pInputText [(ngModel)]="registro.cpersonaadministrador" [readOnly]="editable"
+                                        placeholder="Código" />
+                                </div>
+                                <div class="col-span-7 pr-1">
+                                    <input class="!w-full" type="text" pInputText name="nombreadministrador" [(ngModel)]="registro.mdatos.nombreadministrador" [readOnly]="editable"
+                                        placeholder="Nombre administrador" />
+                                </div>
+                                <div class="col-span-2">
+                                    <button pButton type="button" name="lovcargo" (click)="mostrarLovFuncionario()" icon="pi pi-search" class="p-button-outlined p-button-sm w-full"></button>
+                                </div>
+                            </div>
+                            <app-lov-empleado-cargo (eventoCargo)="fijarLovCargoEmpleadoSelec($event)" [esCargoActivo]="true" [esEmpleado]="true"></app-lov-empleado-cargo>
+                            <app-lov-empleado #lovFuncionarios (eventoLov)="fijarLovFuncionarioSelec($event)"></app-lov-empleado>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <footer>
+            <acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo"></acciones-dialogo>
+        </footer>
+    </form>
+</p-dialog>

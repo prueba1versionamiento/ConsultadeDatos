@@ -1,0 +1,41 @@
+<p-dialog appendTo="body" header="Lista departamentos" [(visible)]="displayLov" [style]="{width: '600px'}" [draggable]="false" position="top" appendTo="body" (onShow)="activarfocus()">
+
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12 ">
+			<p-table [value]="lregistros" [scrollable]="true" selectionMode="single" (onRowSelect)="seleccionaRegistro($event)" dataKey="idreg" scrollHeight="475px">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Departamentos</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="90" class="!text-right">Código</th>
+						<th class="!text-left">Nombre</th>
+						<th class="!text-center">Activo?</th>
+					</tr>
+					<tr>
+						<th width="90" class="!text-right">
+							<p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="fcdepartamento" placeholder="Filtro"
+									[(ngModel)]="mfiltros.pk_cdepartamento" [autofocus]="activefocus" entero maxlength="9" (keyup.enter)="consultar()" /></p-floatlabel>
+						</th>
+						<th class="!text-left">
+							<p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="nombre" [(ngModel)]="mfiltros.nombre" placeholder="Filtro"
+									mayusculas maxlength="100" (keyup.enter)="consultar()" /></p-floatlabel>
+						</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr [pSelectableRow]="reg">
+						<td width="90" class="!text-right">{{reg.pk.cdepartamento}}</td>
+						<td class="!text-left">{{reg.nombre}}</td>
+						<td>
+							<div class="flex justify-center">
+								<p-checkbox size="large" [ngModel]="reg.activo" [binary]="true" [disabled]="true"></p-checkbox>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</p-dialog>

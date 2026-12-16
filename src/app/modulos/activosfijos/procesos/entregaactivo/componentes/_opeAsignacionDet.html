@@ -1,0 +1,152 @@
+<div class="f-contenedor-transaccion">
+    <form #formAsignacionDet="ngForm" autocomplete="off">
+        <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+
+            <div class="col-span-12">
+                <div class="title_separator">
+                    <i class="material-icons">adjust</i>
+                    <span>Activos a asignar</span>
+                </div>
+                <hr />
+            </div>
+
+            <div class="col-span-12">
+                <p-table [value]="lregistros" dataKey="idreg" [tableStyle]="{ 'min-width': '50rem' }">
+                    <ng-template pTemplate="header">
+                        <tr>
+                            <th width="100" class="!text-left">Código de Activo</th>
+                            <th width="200" class="!text-left">Nombre</th>
+                            <th width="120" class="!text-left">Tipo</th>
+                            <th width="90" class="!text-right">Valor</th>
+                            <th width="70" class="!text-right">Orden</th>
+                            <th width="150" class="!text-left">Estado entrega</th>
+                            <th width="150" class="!text-left">Disponibilidad</th>
+                            <th width="150" class="!text-left">Observación</th>
+                            <th width="90" class="!text-left">Opción</th>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-i="rowIndex" let-reg>
+                        <tr>
+                            <td width="100" class="!text-left">{{reg.pk.coperacion}}</td>
+                            <td width="200" class="!text-left">{{reg.mdatos.nactivo}}</td>
+                            <td width="120" class="!text-left">{{reg.mdatos.ntipo}}</td>
+                            <td width="90" class="!text-right">{{reg.mdatos.valor | number:'1.2-2'}}</td>
+                            <td width="70" class="!text-left">
+                                <input class="!w-full" type="text" pInputText name="{{reg.idreg}}-orden" [(ngModel)]="reg.orden" required entero maxlength="2" />
+                            </td>
+                            <td width="150" class="!text-left">
+                                <p-select class="w-full" appendTo="body" name="{{reg.idreg}}-estado" [options]="lestadosConservacion" [(ngModel)]="reg.estconserventregacdetalle" [disabled]="!editable"
+                                    required [filter]="true" filterBy="label" appendTo="body">
+                                </p-select>
+                            </td>
+                            <td width="150" class="!text-left">
+                                <p-select class="w-full" appendTo="body" name="{{reg.idreg}}-disponibilidad" [options]="lestadosDisponibilidad" [(ngModel)]="reg.disposicioncdetalle"
+                                    [disabled]="!editable" required [filter]="true" filterBy="label" appendTo="body">
+                                </p-select>
+                            </td>
+                            <td width="200" class="!text-left">
+                                <textarea variant="filled" class="!w-full" pTextarea name="{{reg.idreg}}-obs" [(ngModel)]="reg.obsentrega" rows="2" maxlength="150"></textarea>
+                            </td>
+
+                            <td width="90">
+                                <div class="f-table-actions flex gap-1 justify-start">
+                                    <button type="button" pbutton="" icon="pi pi-search" title="Consultar Rechazos" class="p-button-info p-button-rounded p-button p-component p-button-icon-only"
+                                        (click)="consultarRechazos(reg)">
+                                        <span class="pi pi-search"></span>
+                                    </button>
+                                    <button type="button" pbutton="" icon="pi pi-trash" title="Eliminar" class="p-button-danger p-button-rounded p-button p-component p-button-icon-only"
+                                        (click)="eliminarRegistro(i)">
+                                        <span class="pi pi-trash"></span>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="summary">
+                        <div class="f-acciones-footer" *ngIf="ins">
+                            <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="mostrarLovActivos()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+                        </div>
+                    </ng-template>
+                </p-table>
+            </div>
+
+        </div>
+    </form>
+</div>
+
+<app-lov-activos (eventoLov)="fijarLovActivoSelec($event)"></app-lov-activos>
+
+
+<p-dialog appendTo="body" header="Activo" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center">
+    <form #formDialogoRol="ngForm" autocomplete="off">
+        <div class="f-dialogo" style="max-width: 700px">
+            <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="nombre" class="f-outputlabel required">Nombre:</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <input class="!w-full" type="text" pInputText name="nombre" [(ngModel)]="registro.mdatos.nactivo" [disabled]="true" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="nombre" class="f-outputlabel required">Nombre:</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <input class="!w-full" type="text" pInputText name="nombre" [(ngModel)]="registro.nombre" required mayusculas maxlength="100" [disabled]="!editable" />
+                    </div>
+                </div>
+
+            </div>
+            <footer>
+                <acciones-dialogo [formAcciones]="formDialogoRol" [componente]="componentehijo"></acciones-dialogo>
+            </footer>
+        </div>
+    </form>
+</p-dialog>
+
+
+<p-dialog appendTo="body" header="Historial de Rechazos del Activo" [(visible)]="mostrarDialogoRechazos" [style]="{width: '900px'}" [modal]="true" position="center">
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="col-span-12">
+            <p-table [value]="lrechazos" [scrollable]="true" scrollHeight="300px" dataKey="idreg">
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="70" class="!text-left">Asignación</th>
+                        <th width="110" class="!text-right">Fecha Entrega</th>
+                        <th width="240" class="!text-left">Funcionario</th>
+                        <th width="140" class="!text-left">Cargo</th>
+                        <th width="150" class="!text-left">Obs. Entrega</th>
+                        <th width="80" class="!text-left">Recepción</th>
+                        <th width="110" class="!text-right">Fecha Rechazo</th>
+                        <th width="250" class="!text-left">Obs. Rechazo</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td width="70" class="!text-left">{{reg.pk.casignacion}}</td>
+                        <td width="110" class="!text-right">{{integerToFormatoFechaISO(reg.mdatos.fentrega)}}</td>
+                        <td width="240" class="!text-left">{{reg.mdatos.nombrefuncionario}}</td>
+                        <td width="140" class="!text-left">{{reg.mdatos.cargo}}</td>
+                        <td width="150" class="!text-left">{{reg.obsentrega}}</td>
+                        <td width="80" class="!text-left">{{reg.crecepcion}}</td>
+                        <td width="110" class="!text-right">{{integerToFormatoFechaISO(reg.mdatos.frecibe)}}</td>
+                        <td width="250" class="!text-left">{{reg.obsrecibe}}</td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="emptymessage">
+                    <tr>
+                        <td colspan="8" class="text-center p-3">No existen registros de rechazos para este activo.</td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+    <footer>
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <button type="button" class="w-full" pButton icon="pi pi-times-circle" (click)="cerrarDialogoRechazos()" label="Cerrar" class="p-button-warn f-btn"> </button>
+        </div>
+    </footer>
+</p-dialog>

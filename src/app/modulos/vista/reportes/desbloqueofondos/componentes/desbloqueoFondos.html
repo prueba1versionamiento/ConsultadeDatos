@@ -1,0 +1,49 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+    </div>
+
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+
+        <div class="col-span-12 md:col-span-8" *ngIf="tran === 622">
+            <div class="col-span-12 mb-1">
+                <div class="title_separator f-margin-0">
+                    <i class="material-icons">info</i>
+                    <span>Fecha de Desbloqueo</span>
+                </div>
+                <hr />
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="fdesde" class="f-outputlabel required">Fecha desde:</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <p-datepicker appendTo="body" name="fdesde" [(ngModel)]="mfiltros.finicio" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+                        [yearRange]="anioactual-100+':'+anioactual" [dateFormat]="formatofecha" [maxDate]="mfiltros.ffin" required showButtonBar="true"></p-datepicker>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="fnombre" class="f-outputlabel required">Fecha hasta:</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <p-datepicker appendTo="body" name="ffin" [(ngModel)]="mfiltros.ffin" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual"
+                        [dateFormat]="formatofecha" [minDate]="mfiltros.finicio" required showButtonBar="true"></p-datepicker>
+                </div>
+            </div>
+        </div>
+    </form>
+
+    <div class="f-datacontent grid grid-cols-12 gap-1" *ngIf="tran === 622">
+        <div class="grid grid-cols-12 col-span-12 md:col-span-6 md:col-start-4 gap-1">
+            <div class="col-span-12 md:col-span-3">
+                <label class="f-outputlabel">Visualizar Reporte</label>
+            </div>
+            <div class="col-span-12 md:col-span-8">
+                <app-jasper #vista [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporte"></app-jasper>
+            </div>
+        </div>
+    </div>
+
+</div>

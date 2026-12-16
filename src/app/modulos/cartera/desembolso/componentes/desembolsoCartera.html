@@ -1,0 +1,273 @@
+<div class="f-acciones-cabecera grid grid-cols-1">
+    <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+</div>
+
+<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+    <div class="col-span-12 gap-1 mb-2 mt-3">
+        <app-lov-oper-cartera (eventoOperCartera)="fijarLovOperacionCarteraSelec($event)" [componentePadre]="componentehijo"></app-lov-oper-cartera>
+    </div>
+</form>
+
+<div class="f-datacontent grid grid-cols-12 gap-1">
+
+    <div class="grid grid-cols-12 col-span-6 gap-1">
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div class="col-span-12 md:col-span-4">
+                <label for="monto" class="f-outputlabel"> Monto:</label>
+            </div>
+            <div class="col-span-12 md:col-span-3">
+                <p-inputgroup>
+                    <p-inputgroup-addon>
+                        <i class="pi pi-dollar"></i>
+                    </p-inputgroup-addon>
+                    <input class="!w-full" id="monto" name="monto" type="text" pInputText [ngModel]="mcampos.monto" numero [readOnly]="true" />
+                </p-inputgroup>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div class="col-span-12 md:col-span-4">
+                <label for="gastofinan" class="f-outputlabel"> &nbsp; &nbsp; - Gastos financiados:</label>
+            </div>
+            <div class="col-span-12 md:col-span-3">
+                <p-inputgroup>
+                    <p-inputgroup-addon>
+                        <i class="pi pi-dollar"></i>
+                    </p-inputgroup-addon>
+                    <input class="!w-full" id="gastofinan" name="gastofinan" type="text" pInputText [ngModel]="mcampos.gastosFinanciados" numero [readOnly]="true" />
+                </p-inputgroup>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div class="col-span-12 md:col-span-4">
+                <label for="descuento" class="f-outputlabel"> &nbsp; &nbsp; - Descuento gastos:</label>
+            </div>
+            <div class="col-span-12 md:col-span-3">
+                <p-inputgroup>
+                    <p-inputgroup-addon>
+                        <i class="pi pi-dollar"></i>
+                    </p-inputgroup-addon>
+                    <input class="!w-full" id="descuento" name="descuento" type="text" pInputText [ngModel]="mcampos.descuento" numero [readOnly]="true" />
+                </p-inputgroup>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div class="col-span-12 md:col-span-4">
+                <label for="arrpag" class="f-outputlabel"> &nbsp; &nbsp; - Descuento arreglo pagos:</label>
+            </div>
+            <div class="col-span-12 md:col-span-3">
+                <p-inputgroup>
+                    <p-inputgroup-addon>
+                        <i class="pi pi-dollar"></i>
+                    </p-inputgroup-addon>
+                    <input class="!w-full" id="arrpag" name="arrpag" type="text" pInputText [ngModel]="mcampos.arreglopagos" numero [readOnly]="true" />
+                </p-inputgroup>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div class="col-span-12 md:col-span-4">
+                <label for="montodesembolsar" class="f-outputlabel"> Monto a desembolsar:</label>
+            </div>
+            <div class="col-span-12 md:col-span-3">
+                <p-inputgroup>
+                    <p-inputgroup-addon>
+                        <i class="pi pi-dollar"></i>
+                    </p-inputgroup-addon>
+                    <input class="!w-full" id="montodesembolsar" name="montodesembolsar" type="text" pInputText [ngModel]="mcampos.montodesembolsar" numero [readOnly]="true" />
+                </p-inputgroup>
+            </div>
+        </div>
+
+        @if (mcampos.asistenciamedica > 0) {
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div class="col-span-12 md:col-span-4">
+                <label for="asistenciamedica" class="f-outputlabel"> Monto de seguro de asistencia médica</label>
+            </div>
+            <div class="col-span-12 md:col-span-3">
+                <p-inputgroup>
+                    <p-inputgroup-addon>
+                        <i class="pi pi-dollar"></i>
+                    </p-inputgroup-addon>
+                    <input class="!w-full" id="asistenciamedica" name="asistenciamedica" type="text" pInputText [ngModel]="mcampos.asistenciamedica" numero [readOnly]="true" />
+                </p-inputgroup>
+            </div>
+        </div>
+        }
+
+        @if (!estaVacio(mcampos.fogeps) && mcampos.fogeps > 0) {
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div class="col-span-12 md:col-span-4">
+                <label for="montofogeps" class="f-outputlabel"> Monto FOGEPS</label>
+            </div>
+            <div class="col-span-12 md:col-span-3">
+                <p-inputgroup>
+                    <p-inputgroup-addon>
+                        <i class="pi pi-dollar"></i>
+                    </p-inputgroup-addon>
+                    <input class="!w-full" id="montofogeps" name="montofogeps" type="text" pInputText [ngModel]="mcampos.fogeps" numero [readOnly]="true" />
+                </p-inputgroup>
+            </div>
+        </div>
+        }
+
+    </div>
+
+    <div class="grid grid-cols-12 col-span-6 gap-1 content-start">
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div class="col-span-12 md:col-span-4">
+                <label for="montocaja" class="f-outputlabel"> Desembolso en caja:</label>
+            </div>
+            <div class="col-span-12 md:col-span-3">
+                <p-inputgroup>
+                    <p-inputgroup-addon>
+                        <i class="pi pi-dollar"></i>
+                    </p-inputgroup-addon>
+                    <input class="!w-full" id="montocaja" name="montocaja" type="text" pInputText [ngModel]="desembolsoCaja.caja" numero [readOnly]="true" />
+                </p-inputgroup>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div class="col-span-12 md:col-span-4">
+                <label for="montoctas" class="f-outputlabel"> Desembolso en cuentas:</label>
+            </div>
+            <div class="col-span-12 md:col-span-3">
+                <p-inputgroup>
+                    <p-inputgroup-addon>
+                        <i class="pi pi-dollar"></i>
+                    </p-inputgroup-addon>
+                    <input class="!w-full" id="montoctas" name="montoctas" type="text" pInputText [ngModel]="desembolsoCuenta.cuentas" numero [readOnly]="true" />
+                </p-inputgroup>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div class="col-span-12 md:col-span-4">
+                <label for="montodif" class="f-outputlabel"> Diferencia:</label>
+            </div>
+            <div class="col-span-12 md:col-span-3">
+                <p-inputgroup>
+                    <p-inputgroup-addon>
+                        <i class="pi pi-dollar"></i>
+                    </p-inputgroup-addon>
+                    <input class="!w-full" id="montodif" name="montodif" type="text" pInputText [ngModel]="calculaDiferencia()" numero [readOnly]="true" />
+                </p-inputgroup>
+            </div>
+        </div>
+        <div *ngIf="listaoperacion.length>0 ? true:false" class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div class="col-span-12" style="background-color: #727176; color: azure"> Datos precancelación de crédito</div>
+            <div class="col-span-12 md:col-span-6">
+                <label><b>Operacion <br> precancelar : </b> {{opeprecancelacion.coperacion}}</label>
+            </div>
+            <div class="col-span-12 md:col-span-5">
+                <label><b>Saldo: </b>{{opeprecancelacion.saldo}}</label>
+                <p-button label="" icon="pi pi-directions" iconPos="left" (click)="mostrarModalOperaciones()"></p-button>
+            </div>
+            <div class="col-span-12 md:col-span-1">
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="f-datacontent grid grid-cols-12 gap-1">
+    <div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12">
+            <div class="title_separator">
+                <i class="material-icons">adjust</i>
+                <span>Instrucción Operativa</span>
+            </div>
+            <hr />
+        </div>
+    </div>
+    <div class="col-span-12">
+        <textarea variant="filled" class="!w-full" pTextarea id="instruccionoperativa" name="instruccionoperativa" [(ngModel)]="mcampos.instruccionoperativa" [readOnly]="true"
+            maxLength="200"></textarea>
+    </div>
+</div>
+
+<p-dialog appendTo="body" header="Seleccione la operación a precancelar" [(visible)]="mostrarDialogoOperaciones" [modal]="true" [draggable]="false" position="top">
+    @for(item of msgserror; track item.id){
+    <p-message [severity]="item.severity" [text]="item.summary" closable class="mb-2"></p-message>
+    }
+    <div class="f-dialogo" style="max-width: 700px">
+        <div class="f-datacontent">
+            <div class="col-span-12">
+                <p-table [value]="listaoperacion" styleClass="p-datatable-gridlines" responsiveLayout="scroll">
+                    <ng-template pTemplate="caption">
+                        LISTA DE OPERACIONES ANTERIORES
+                    </ng-template>
+                    <ng-template pTemplate="header">
+                        <tr>
+                            <th>Operación</th>
+                            <th>Fecha Vigencia</th>
+                            <th>Fecha Vencimiento</th>
+                            <th class="!text-right">Monto</th>
+                            <th>Saldo</th>
+                            <th>Seleccionar</th>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-operacion>
+                        <tr>
+                            <td>{{operacion.coperacion}}</td>
+                            <td>{{integerToFormatoFechaISO(operacion.fvigencia)}}</td>
+                            <td>{{integerToFormatoFechaISO(operacion.fvencimiento)}}</td>
+                            <td>{{operacion.monto}}</td>
+                            <td>{{operacion.saldo}}</td>
+                            <td class="!text-center">
+                                <p-radiobutton size="large" [inputId]="operacion.coperacion" name="operacion" [value]="operacion" [(ngModel)]="operacionSeleccionado"
+                                    (click)="seleccinarOperaprecancelacion(operacion)">
+                                </p-radiobutton>
+                            </td>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="summary">
+                        <div class="f-acciones-footer">
+                            <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="mostrarDialogoOperaciones=false " label="Cerrar"
+                                class="f-btn f-float-left p-button-warn"></button>
+                        </div>
+                    </ng-template>
+                </p-table>
+            </div>
+        </div>
+    </div>
+</p-dialog>
+
+<div class="f-datacontent grid grid-cols-12 gap-1" *ngIf="tieneboletos">
+    <div class="f-datacontent grid grid-cols-12 col-span-8 gap-1">
+        <div class="col-span-12">
+            <div class="title_separator">
+                <i class="material-icons">adjust</i>
+                <span>Impresión de documentos sorteo</span>
+            </div>
+            <hr />
+        </div>
+    </div>
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-6">
+            <app-docs-tramites #sorteoComponente metododescargar="descargarNuevoReporteTransferencia" [cdocumentotarea]="cdocumentoSorteo" [coperacion]="mcampos.coperacion" [escartera]="escartera"
+                [componenteprincipal]="componentehijo" [labelReporte]="'Transferencia Sorteo'" *ngIf="consultaDocs" [validacionAdional]="mcampos.firmadigital"
+                [porcentajeCompresion]="porcentajeCompresion"></app-docs-tramites>
+        </div>
+
+        <div class="col-span-12 md:col-span-6">
+            <app-docs-tramites #boletoComponente metododescargar="descargarNuevoReporteBoletos" [cdocumentotarea]="cdocumentoBoleto" [coperacion]="mcampos.coperacion" [escartera]="escartera"
+                [componenteprincipal]="componentehijo" [labelReporte]="'Cupón Boleto'" *ngIf="consultaDocs" [validacionAdional]="mcampos.firmadigital"
+                [porcentajeCompresion]="porcentajeCompresion"></app-docs-tramites>
+        </div>
+    </div>
+</div>
+
+
+<div class="grid grid-cols-12 gap-1 mb-2">
+    <div class="col-span-12">
+        <app-desembolso-cuenta></app-desembolso-cuenta>
+    </div>
+    <div class="col-span-12 md:col-span-6" [style.visibility]="'hidden'">
+        <app-desembolso-caja></app-desembolso-caja>
+    </div>
+
+</div>

@@ -1,0 +1,36 @@
+<p-dialog appendTo="body" header="Lista de detalle factura" [(visible)]="displayLov" [style]="{width: '900px'}" [draggable]="false" position="top" appendTo="body">
+	<div class="col-span-12">
+		<app-alert-dialog></app-alert-dialog>
+	</div>
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12 ">
+			<p-table [value]="lregistros" [scrollable]="true" selectionMode="single" (onRowSelect)="seleccionaRegistro($event)" dataKey="idreg" scrollHeight="475px">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Detalle</div>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="70" class="!text-left">Categoría</th>
+						<th width="120" class="!text-left">Nombre</th>
+						<th width="40" class="!text-right">Cantidad</th>
+						<th width="50" class="!text-right">Precio unitario</th>
+						<th width="50" class="!text-right">Descuento</th>
+						<th width="50" class="!text-right">Subtotal</th>
+						<th width="50" class="!text-right">Total</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr [pSelectableRow]="reg">
+						<td width="70" class="!text-left">{{reg.mdatos.ncategoria}}</td>
+						<td width="120" class="!text-left">{{reg.mdatos.nombre}}</td>
+						<td width="40" class="!text-right">{{reg.cantidad}}</td>
+						<td width="50" class="!text-right">{{reg.preciounitario}}</td>
+						<td width="50" class="!text-right">{{reg.descuento}}</td>
+						<td width="50" class="!text-right">{{reg.subtotal}}</td>
+						<td width="50" class="!text-right">{{reg.total}}</td>
+					</tr>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</p-dialog>

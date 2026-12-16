@@ -1,0 +1,104 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12" style="max-height: 500px;">
+            <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Muebles y enseres</div>
+                    <ng-container *ngIf="tran != 1021">
+                        <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                    </ng-container>
+                </ng-template>
+
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th class="!text-left">N.</th>
+                        <th class="!text-left">País</th>
+                        <th class="!text-left">Descripcion</th>
+                        <th class="text-text">Valor estimado</th>
+                        <th width="100" class="!text-left">Acciones</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg let-index="rowIndex">
+                    <tr>
+                        <td class="!text-left">{{index+1}}</td>
+                        <td class="!text-left">{{reg.mdatos.npais}}</td>
+                        <td class="!text-left">{{reg.descripcion}}</td>
+                        <td class="!text-right" width="150">{{reg.avaluo | number:'1.2-2'}}</td>
+                        <td width="100">
+                            <div class="f-table-actions">
+                                <acciones-reg [componente]="componentehijo" [reg]="reg" [mostrarVisualizar]="true"></acciones-reg>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="footer">
+                    <tr>
+                        <td></td>
+                        <td></td>
+                        <td style="text-align: right">Total:</td>
+                        <td>
+                            <p-inputgroup>
+                                <p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+                                <input class="!w-full" type="text" pInputText [(ngModel)]="totaleMuebles" numero [readOnly]="true" />
+                            </p-inputgroup>
+                        </td>
+                        <td width="100"></td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="summary">
+                    <div class="f-acciones-footer" *ngIf="ins">
+                        <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+                    </div>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>
+
+<p-dialog appendTo="body" header="Muebles enseres" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="centcol-span-12 md:col-span-8er">
+    <form #formDialogoRefPersonal="ngForm" autocomplete="off">
+        <div class="f-dialogo" style="max-width: 500px;">
+            <div class="f-datacontent grid">
+
+                <div class="grid grid-cols-12 col-span-12 gap-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="cpais" class="f-outputlabel required">Pais
+                        </label>
+                    </div>
+                    <div class="col-span-2">
+                        <input class="!w-full" name="cpais" type="text" pInputText [(ngModel)]="registro.cpais" required [disabled]="!editable" [readOnly]="editable" />
+                    </div>
+                    <div class="col-span-9 md:col-span-5">
+                        <input class="!w-full" type="text" pInputText name="npais" [(ngModel)]="registro.mdatos.npais" [disabled]="true" />
+                    </div>
+                    <div class="col-span-1">
+                        <button pButton type="button" name="lovpais" (click)="mostrarLovPais()" *ngIf="editable" icon="pi pi-directions" class="p-button-rounded f-float-right">
+                        </button>
+                    </div>
+                </div>
+                <app-lov-paises (eventoCliente)="fijarLovPais($event)"></app-lov-paises>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="marca" class="f-outputlabel required">Descripcion</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <input class="!w-full" type="text" pInputText name="marca" [(ngModel)]="registro.descripcion" maxlength="50" mayusculas required [disabled]="!editable" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="valor" class="f-outputlabel required">Valor estimado</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <input class="!w-full" type="text" pInputText name="valor" [(ngModel)]="registro.avaluo" maxlength="12" numero required [disabled]="!editable" />
+                    </div>
+                </div>
+            </div>
+            <footer>
+                <acciones-dialogo [formAcciones]="formDialogoRefPersonal" [componente]="componentehijo"></acciones-dialogo>
+            </footer>
+        </div>
+    </form>
+</p-dialog>

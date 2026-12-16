@@ -1,0 +1,33 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+    </div>
+
+
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div class="col-span-12 md:col-span-2">
+                <label for="fdesde" class="f-outputlabel required">Fecha Corte</label>
+            </div>
+            <div class="col-span-1 md:col-span-2">
+                <p-datepicker name="fdesde" [(ngModel)]="mcampos.fproceso" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual"
+                    [dateFormat]="formatofecha" required showButtonBar="true"  appendTo="body"></p-datepicker>
+            </div>
+        </div>
+
+    </form>
+
+    <div class="col-span-12 flex justify-center my-3">
+        <div class="w-full md:w-1/2">
+            <div class="flex justify-center">
+                <div class="col-span-2">
+                    <label class="f-outputlabel">Descargar reporte</label>
+                </div>
+                <div class="col-span-10">
+                    <app-jasper #estructurarml [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporteRml" clasealineacion="!text-center"></app-jasper>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

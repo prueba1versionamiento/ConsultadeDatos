@@ -1,0 +1,88 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+	</div>
+
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+		<div class="col-span-12 md:col-span-9 col-nopad">
+			<app-lov-oper-cartera (eventoOperCartera)="fijarLovOperacionCarteraSelec($event)" [componentePadre]="componentehijo">
+			</app-lov-oper-cartera>
+		</div>
+		<div class="col-span-12 md:col-span-2 col-nopad"> </div>
+
+	</form>
+
+	<div class="f-datacontent">
+		<div class="col-span-12 col-nopad">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Etapas legal</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="100" class="!text-left">Operación</th>
+						<th width="120" class="!text-left">Usuario ingreso</th>
+						<th width="120" class="!text-left">Fecha presentación demanda</th>
+						<th width="100" class="!text-left">Código de proceso</th>
+						<th class=" !text-left">Abogado</th>
+						<th class="!text-left">Descrición</th>
+						<th width="100" class="!text-left">Acciones</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td width="100" class="!text-left">{{ reg.pk}}</td>
+						<td width="120" class="!text-left">{{ reg.cusuarioing}}</td>
+						<td width="120" class="!text-left">{{ integerToFormatoFechaISO(reg.fpresentaciondemanda)}}</td>
+						<td width="100" class="!text-left">{{ reg.codproceso}}</td>
+						<td class="!text-left">{{reg.mdatos.nabogado}}</td>
+						<td class="!text-left">{{reg.comentario}}</td>
+						<td width="100">
+							<div class="f-table-actions">
+								<acciones-reg [componente]="componentehijo" [reg]="reg" [mostrarEliminar]="false"></acciones-reg>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>
+
+
+
+<p-dialog [draggable]="false" header="Operación en legal" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" [style]="{width: '800px'}">
+	<form #formDialogo="ngForm" autocomplete="off">
+		<div class="f-datacontent">
+			<div class="grid grid-cols-12 gap-1 mb-2">
+				<div class="col-span-12 md:col-span-3">
+					<label for="coperacion" class="f-outputlabel required">Operación</label>
+				</div>
+				<div class="col-span-12 md:col-span-4">
+					<input class="!w-full" type="text" pInputText name="coperacion" [(ngModel)]="registro.pk" required mayusculas maxlength="60" [disabled]="true" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-2">
+				<div class="col-span-12 md:col-span-3">
+					<label for="fpkcpersona" class="f-outputlabel required">Abogado</label>
+				</div>
+				<div class="col-span-2 md:col-span-1">
+					<input class="!w-full" name="cpersona" type="text" pInputText [(ngModel)]="registro.cpersonaabogado" required [readOnly]="true" />
+				</div>
+				<div class="col-span-9 md:col-span-5">
+					<input class="!w-full" type="text" pInputText name="nabogado" [(ngModel)]="registro.mdatos.nabogado" [readOnly]="true" />
+				</div>
+				<div class="col-span-1 md:col-span-1">
+					<button pButton type="button" name="lovpersonas" (click)="mostrarLovPersonas()" icon="pi pi-directions" autofoco>
+					</button>
+				</div>
+				<app-lov-personas (eventoCliente)="fijarLovPersonasSelec($event)"></app-lov-personas>
+			</div>
+		</div>
+		<footer>
+			<acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo" [mostrarConfirmar]="false"></acciones-dialogo>
+		</footer>
+	</form>
+</p-dialog>

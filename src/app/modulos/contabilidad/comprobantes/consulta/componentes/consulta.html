@@ -1,0 +1,136 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+    </div>
+
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-8">
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="sucursal" class="f-outputlabel">Sucursal de Registro</label>
+                </div>
+                <div class="col-span-12 md:col-span-3">
+                    <p-select class="w-full" appendTo="body" name="sucursal" [options]="lsuculov" [(ngModel)]="mfiltrosigual.csucursal" [filter]="true" filterBy="label"></p-select>
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="fini" class="f-outputlabel">Fecha Inicio</label>
+                </div>
+                <div class="col-span-12 md:col-span-3">
+                    <p-datepicker name="fini" [(ngModel)]="fini" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual"
+                        [dateFormat]="formatofecha" showButtonBar="true" (onBlur)="cambioFechaIniFin('fini', 'ffin', true)"></p-datepicker>
+                </div>
+
+                <div class="col-span-12 md:col-span-3">
+                    <label for="ffin" class="f-outputlabel">Fecha Fin</label>
+                </div>
+                <div class="col-span-12 md:col-span-3">
+                    <p-datepicker name="ffin" [(ngModel)]="ffin" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual"
+                        [dateFormat]="formatofecha" showButtonBar="true" (onBlur)="cambioFechaIniFin('fini', 'ffin', false)"></p-datepicker>
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="fpk" class="f-outputlabel">Código de comprobante</label>
+                </div>
+                <div class="col-span-12 md:col-span-3">
+                    <input class="!w-full" type="text" pInputText name="fpk" [(ngModel)]="mfiltrosigual.pk_ccomprobante" autofoco mayusculas maxlength="20" />
+                </div>
+                <div class="col-span-12 md:col-span-3">
+                    <label for="fcusu" class="f-outputlabel">Usuario Ingreso</label>
+                </div>
+                <div class="col-span-12 md:col-span-3">
+                    <input class="!w-full" type="text" pInputText name="fcusu" [(ngModel)]="mfiltrosigual.cusuario" mayusculas maxlength="20" />
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="fautomat" class="f-outputlabel">Automático?</label>
+                </div>
+                <div class="col-span-12 md:col-span-1">
+                    <p-checkbox size="large" name="fautomat" [(ngModel)]="mfiltrosigual.automatico" [binary]="true"></p-checkbox>
+                </div>
+
+                <div class="col-span-12 md:col-span-3">
+                    <label for="faprobado" class="f-outputlabel">Aprobado?</label>
+                </div>
+                <div class="col-span-12 md:col-span-1">
+                    <p-checkbox size="large" name="faprobado" [(ngModel)]="mfiltrosigual.aprobado" [binary]="true"></p-checkbox>
+                </div>
+
+                <div class="col-span-12 md:col-span-3">
+                    <label for="fanulado" class="f-outputlabel">Anulado?</label>
+                </div>
+                <div class="col-span-12 md:col-span-1">
+                    <p-checkbox size="large" name="fanulado" [(ngModel)]="mfiltrosigual.anulado" [binary]="true"></p-checkbox>
+                </div>
+            </div>
+        </div>
+    </form>
+
+    <div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12" style="max-height: 50vh;">
+            <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Comprobantes Contables</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="100" class="!text-left">Sucursal</th>
+                        <th width="90" class="!text-left">Código</th>
+                        <th width="90" class="!text-left">Fecha Contable</th>
+                        <th width="120" class="!text-left">Plantilla</th>
+                        <th width="250" class="!text-left">Comentario</th>
+                        <th width="90" class="!text-left">Usuario</th>
+                        <th width="75" class="!text-center">Automatico</th>
+                        <th width="70" class="!text-center">Aprobado</th>
+                        <th width="70" class="!text-center">Anulado</th>
+                        <th width="90" class="!text-left">Fecha Mayorización</th>
+                        <th width="100" class="!text-center"></th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td width="100" class="!text-left">{{reg.mdatos.nsucursal}}</td>
+                        <td width="90" class="!text-left">{{reg.pk.ccomprobante}}</td>
+                        <td width="90" class="!text-left">{{reg.pk.fcontable}}</td>
+                        <td width="120" class="!text-left">{{reg.mdatos.nplantilla}}</td>
+                        <td width="250" class="!text-left">{{reg.comentario}}</td>
+                        <td width="90" class="!text-left">{{reg.cusuario}}</td>
+                        <td width="75">
+                            <div class="flex justify-center">
+                                <p-checkbox size="large" [(ngModel)]="reg.automatico" [binary]="true" [disabled]="true"></p-checkbox>
+                            </div>
+                        </td>
+                        <td width="70">
+                            <div class="flex justify-center">
+                                <p-checkbox size="large" [(ngModel)]="reg.aprobado" [binary]="true" [disabled]="true"></p-checkbox>
+                            </div>
+                        </td>
+                        <td width="70">
+                            <div class="flex justify-center">
+                                <p-checkbox size="large" [(ngModel)]="reg.anulado" [binary]="true" [disabled]="true"></p-checkbox>
+                            </div>
+                        </td>
+                        <td width="90" class="!text-left">{{reg.fmayor}}</td>
+                        <td width="100" class="!text-center">
+                            <div class="f-table-actions">
+                                <acciones-reg [componente]="componentehijo" [reg]="reg" [mostrarEditar]="false" [mostrarEliminar]="false"></acciones-reg>
+                                <button type="button" class="w-full" pButton (click)="descargarReporte(reg)" title="descargar" icon="f-pdf" class="f-btn p-button-rounded"> </button>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>
+
+<app-jasper #repcomprobante [componente]="componentehijo" [formulario]="formFiltros" [mostrarpdf]="false" [mostrarexcel]="false"></app-jasper>
+
+<p-dialog appendTo="body" header="Asientos" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" [style]="{width: '900px'}">
+    <app-detalle #detalle></app-detalle>
+</p-dialog>

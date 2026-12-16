@@ -1,0 +1,28 @@
+<div class="f-contenedor-transaccion">
+  <div class="f-acciones-cabecera grid grid-cols-1">
+    <acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+  </div>
+
+  <div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1">
+    <form #formDialogo="ngForm" autocomplete="off" class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+      <div class="f-datacontent col-span-6 md:col-start-2">
+        <div class="grid grid-cols-12 col-span-12 gap-1 py-2">
+          <div class="col-span-12 md:col-span-3">
+            <label for="fcierre" class="f-outputlabel required">{{etiqueta}}</label>
+          </div>
+          <div class="col-span-12 md:col-span-3">
+            <p-datepicker name="fcierre" [(ngModel)]="registro.mdatos.fcierre" [readonlyInput]="true" [dateFormat]="formatofecha" [maxDate]="registro.mdatos.fcierre"
+              [minDate]="registro.mdatos.fcierre" showButtonBar="true" required  appendTo="body"></p-datepicker>
+          </div>
+        </div>
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+          <div class="col-span-4 p-offset-4">
+            <button pButton type="button" name="grabar" id="grabar" [label]="label" style="margin-bottom:10px" class="f-btn" icon="pi pi-save" (click)="grabar()">
+            </button>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+
+</div>

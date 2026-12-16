@@ -1,0 +1,147 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+    </div>
+
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+        <div class="grid grid-cols-12 col-span-12 md:col-span-8 md:col-start-3 gap-1">
+            <div class="col-span-12 md:col-span-2">
+                <label for="fcagencia" class="f-outputlabel required">Agencia</label>
+            </div>
+            <div class="col-span-2 md:col-span-4">
+                <input class="!w-full" name="fcsucursal" type="text" pInputText [(ngModel)]="mcampos.nsucursal" required [readOnly]="true" />
+            </div>
+            <div class="col-span-9 md:col-span-4">
+                <input class="!w-full" type="text" pInputText name="fcagencia" [(ngModel)]="mcampos.nagencia" [readOnly]="true" />
+            </div>
+            <div class="col-span-1">
+                <button pButton type="button" (click)="mostrarLovAgencia()" class="f-float-right" icon="pi pi-directions" class="p-button-rounded" autofoco>
+                </button>
+            </div>
+            <app-lov-agencias (eventoLov)="fijarLovAgencias($event)"></app-lov-agencias>
+        </div>
+    </form>
+</div>
+
+<div class="f-contenedor-transaccion">
+    <form #formularioUsuario="ngForm" autocomplete="off">
+        <div class="f-datacontent grid grid-cols-12 gap-1">
+            <div class="col-span-12 md:col-span-8 md:col-start-3">
+                <div class="col-span-12">
+                    <acciones-editar [formAcciones]="formularioUsuario" [componentes]="[componentehijo]"></acciones-editar>
+                </div>
+
+                <div class="col-span-12">
+                    <div class="title_separator">
+                        <i class="material-icons">adjust</i>
+                        <span>Información de Agencia</span>
+                    </div>
+                    <hr />
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="sucursal" class="f-outputlabel required">Sucursal</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-5">
+                        <p-select class="w-full" appendTo="body" id="sucursal" name="sucursal" [options]="lsucursales" [(ngModel)]="registro.pk.csucursal"
+                            (onChange)="registrarEtiqueta(registro, lsucursales, 'pk.csucursal', 'nsucursal')" required [filter]="true" filterBy="label" [disabled]="true"></p-select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="agennombre" class="f-outputlabel required">Nombre</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-5">
+                        <input class="!w-full" type="text" pInputText name="agennombre" [(ngModel)]="registro.nombre" required mayusculas maxlength="60" [disabled]="true" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="cpais" class="f-outputlabel required">Pais</label>
+                    </div>
+                    <div class="col-span-2 md:col-span-1">
+                        <input class="!w-full" id="cpais" name="cpais" type="text" pInputText [(ngModel)]="registro.cpais" required [readOnly]="true" [disabled]="true" />
+                    </div>
+                    <div class="col-span-9 md:col-span-4">
+                        <input class="!w-full" type="text" pInputText name="cpaisform" [(ngModel)]="registro.mdatos.npais" [readOnly]="true" [disabled]="true" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="cpprovincia" class="f-outputlabel required">Provincia</label>
+                    </div>
+                    <div class="col-span-2 md:col-span-1">
+                        <input class="!w-full" id="cpprovincia" name="cpprovincia" type="text" pInputText [(ngModel)]="registro.cpprovincia" required [readOnly]="true" [disabled]="true" />
+                    </div>
+                    <div class="col-span-9 md:col-span-4">
+                        <input class="!w-full" type="text" pInputText name="cprovinciaform" [(ngModel)]="registro.mdatos.nprovincia" [readOnly]="true" [disabled]="true" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="ccanton" class="f-outputlabel required">Canton</label>
+                    </div>
+                    <div class="col-span-2 md:col-span-1">
+                        <input class="!w-full" id="ccanton" name="ccanton" type="text" pInputText [(ngModel)]="registro.ccanton" required [readOnly]="true" [disabled]="true" />
+                    </div>
+                    <div class="col-span-9 md:col-span-4">
+                        <input class="!w-full" type="text" pInputText name="ccantonesform" [(ngModel)]="registro.mdatos.ncanton" [readOnly]="true" [disabled]="true" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="cparroquia" class="f-outputlabel required">Parroquia</label>
+                    </div>
+                    <div class="col-span-2 md:col-span-1">
+                        <input class="!w-full" name="cparroquia" type="text" pInputText [(ngModel)]="registro.cparroquia" required [readOnly]="true" [disabled]="true" />
+                    </div>
+                    <div class="col-span-9 md:col-span-4">
+                        <input class="!w-full" type="text" pInputText name="nparroquia" [(ngModel)]="registro.mdatos.nparroquia" [readOnly]="true" [disabled]="true" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="direccion" class="f-outputlabel required">Dirección</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-5">
+                        <textarea pTextarea variant="filled" class="!w-full" id="direccion" name="direccion" [(ngModel)]="registro.direccion" required mayusculas maxlength="300" rows="4"
+                            [disabled]="!editable"></textarea>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="telefono" class="f-outputlabel required">Teléfono</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-5">
+                        <input class="!w-full" type="text" pInputText id="telefono" name="telefono" [(ngModel)]="registro.telefono" required maxlength="20" [disabled]="!editable" />
+                    </div>
+                </div>
+
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="cestabfact" class="f-outputlabel required">Número de establecimiento (SRI)</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-1">
+                        <input class="!w-full" type="text" pInputText id="cestabfact" name="cestabfact" [(ngModel)]="registro.cestablecimiento" required entero minlength="3" maxlength="3"
+                            [disabled]="!editable" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+
+    <div class="f-datacontent grid grid-cols-12 gap-1">
+        <div class="col-span-12 md:col-span-8 md:col-start-3">
+            <app-punto-emision [establecimiento]="componentehijo"></app-punto-emision>
+        </div>
+    </div>
+</div>

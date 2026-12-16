@@ -1,0 +1,73 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-datacontent grid grid-cols-12 gap-1">
+        <div class="col-span-12 md:col-span-10 md:col-start-2" *ngIf="esmayoredad">
+            <p-table [value]="obtenerCotitulares()" [scrollable]="true" scrollHeight="350px" dataKey="idreg">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Cotitular</div>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th class="!text-left">Persona</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td class="text-left text-sm-left">{{reg.mdatos.npersona}}</td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="summary">
+                </ng-template>
+            </p-table>
+        </div>
+
+        <div class="col-span-12"></div>
+        <div class="col-span-12"></div>
+        <div class="col-span-12"></div>
+
+        <div class="col-span-12 md:col-span-10 md:col-start-2" *ngIf="!esmayoredad">
+            <p-table [value]="obtenerTutores()" [scrollable]="true" scrollHeight="350px" dataKey="idreg">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Tutor</div>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th class="!text-left">Persona</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td class="text-left text-sm-left">
+                            {{reg.mdatos.npersona}}
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="summary">
+                </ng-template>
+            </p-table>
+        </div>
+
+        <div class="col-span-12"></div>
+
+        <div class="col-span-12 md:col-span-10 md:col-start-2" *ngIf="tipopersona==='N'">
+            <p-table [value]="obtenerBeneficiarios()" [scrollable]="true" scrollHeight="350px" dataKey="idreg">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Beneficiario</div>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th class="!text-left">Persona</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td class="text-left text-sm-left">
+                            {{reg.mdatos.npersona}}
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="summary">
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>

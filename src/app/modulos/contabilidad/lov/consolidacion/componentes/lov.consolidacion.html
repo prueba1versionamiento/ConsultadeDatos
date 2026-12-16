@@ -1,0 +1,40 @@
+<p-dialog appendTo="body" header="Cuentas Contables" [(visible)]="displayLov" [style]="{width: '800px'}" [draggable]="false" position="top" appendTo="body" (onShow)="activarfocus()">
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="col-span-12 ">
+            <p-table [value]="lregistros" [scrollable]="true" selectionMode="single" (onRowSelect)="seleccionaRegistro($event)" dataKey="pk">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Consolidación Cuentas Contable</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="200">Cuenta Consolidación</th>
+                        <th width="200">Cuenta Origen</th>
+                        <th width="200">Nombre Cuenta Consolidado</th>
+                        <th width="200">Nombre Cuenta Origen</th>
+                        <th width="150">Sucursal</th>
+                    </tr>
+                    <tr>
+                        <th width="200"><input class="!w-full" type="text" pInputText name="fccuentaconsolidacion" #fccuentaconsolidacion placeholder="Filtro"
+                                [(ngModel)]="mfiltros.ccuentaconsolidacion" [autofocus]="activefocus" maxlength="10" (keyup.enter)="ejecutarCons($event)" autocomplete="off" />
+                        </th>
+                        <th width="200"><input class="!w-full" type="text" pInputText name="fccuentaorigen" #fccuentaorigen placeholder="Filtro" [(ngModel)]="mfiltros.ccuentaorigen" maxlength="10"
+                                (keyup.enter)="ejecutarCons($event)" autocomplete="off" /></th>
+                        <th width="200"></th>
+                        <th width="200"></th>
+                        <th width="150"></th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr [pSelectableRow]="reg">
+                        <td width="200" class="!text-left">{{reg.ccuentaconsolidacion}}</td>
+                        <td width="200" class="!text-left">{{reg.ccuentaorigen}}</td>
+                        <td width="200" class="!text-left">{{reg.mdatos.ncuentacons}}</td>
+                        <td width="200" class="!text-left">{{reg.mdatos.ncuentaorigen}}</td>
+                        <td width="150" class="!text-left">{{reg.mdatos.nsucursal}}</td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</p-dialog>

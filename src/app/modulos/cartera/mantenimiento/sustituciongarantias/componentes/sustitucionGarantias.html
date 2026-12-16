@@ -1,0 +1,24 @@
+<div class="f-acciones-cabecera grid grid-cols-1">
+    <acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="!grabo"></acciones-cabecera>
+</div>
+
+<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+    <div class="col-span-12 md:col-span-9">
+        <app-lov-oper-cartera (eventoOperCartera)="fijarLovOperacionCarteraSelec($event)" [componentePadre]="componentehijo"></app-lov-oper-cartera>
+    </div>
+</form>
+
+<p-tabView>
+    <p-tabPanel header="Datos generales" [selected]="true">
+        <app-solicitud></app-solicitud>
+        <app-datos-generales [solicitud]="operacion"></app-datos-generales>
+    </p-tabPanel>
+    <p-tabPanel header="Gar. personales" headerStyleClass="f-tab-allow-hidden"
+        [disabled]="!(estaVacio(operacion.registro.cclasegarantia) || operacion.registro.cclasegarantia=='GP' || operacion.registro.cclasegarantia=='GT' || operacion.registro.cclasegarantia=='CO' || operacion.registro.cclasegarantia=='GC')">
+        <app-personas-rel [operacion]="operacion"></app-personas-rel>
+    </p-tabPanel>
+    <p-tabPanel header="Gar. reales" headerStyleClass="f-tab-allow-hidden"
+        [disabled]="!(estaVacio(operacion.registro.cclasegarantia) || operacion.registro.cclasegarantia=='GR' || operacion.registro.cclasegarantia=='GT')">
+        <app-garantias-ope [operacion]="operacion"></app-garantias-ope>
+    </p-tabPanel>
+</p-tabView>

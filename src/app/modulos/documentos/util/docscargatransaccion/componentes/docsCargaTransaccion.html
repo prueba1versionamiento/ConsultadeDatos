@@ -1,0 +1,109 @@
+@if(!mostrarDocsProceso){
+<div class="f-contenedor-transaccion">
+    <div class="col-span-12">
+        <p-dataView [value]="lregistros" [rows]="5" [emptyMessage]=mensajeNotFoundResults>
+            <p-header>Lista de Documentos</p-header>
+            <ng-template let-items #list>
+                <div class="grid grid-cols-12 gap-1 mb-2" *ngFor="let item of items; let first = first; trackBy: trackById">
+                    <div class="grid grid-cols-12 col-span-9 gap-1">
+                        <div class="grid grid-cols-12 col-span-8 gap-1">
+                            <div class="grid grid-cols-12 col-span-12 gap-1">
+                                <div class="col-span-4">
+                                    <label class="p-outputlabel f-bold"><strong>Tipo de documento</strong></label>
+                                </div>
+                                <div class="col-span-8">
+                                    <label class="p-outputtext f-bold"><strong>{{item?.mdatos?.ntipodocumento}}</strong></label>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                                <div class="col-span-4">
+                                    <label class="p-outputlabel f-bold">Modelo de documento</label>
+                                </div>
+                                <div class="col-span-8">
+                                    <label class="p-outputtext">{{item?.mdatos?.nmodelo}}</label>
+                                </div>
+                            </div>
+
+                            @if(esRequerido){
+                            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                                <div class="col-span-4">
+                                    <label class="p-outputlabel f-bold">Archivo Requerido</label>
+                                </div>
+                                <div class="col-span-8">
+                                    <p-checkbox size="large" [(ngModel)]="item.esobligatorio" [binary]="true" [disabled]="true"></p-checkbox>
+                                </div>
+                            </div>
+                            }
+
+                            @if(mod === 3 && tran === 30 && obtenerDiasVigencia(item) !== 0 && (item.carchivo !== null || item.xpaths3 !== null)){
+                            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                                <div class="col-span-4">
+                                    <label class="p-outputlabel f-bold">Vigencia</label>
+                                </div>
+                                <div class="col-span-8">
+                                    <label class="p-outputtext f-bold" [style.color]="obtenerEstadoVigencia(item).color">
+                                        {{ obtenerEstadoVigencia(item).mensaje }}
+                                    </label>
+                                </div>
+                            </div>
+                            }
+
+                            @if(mod === 3 && tran === 30 && [83,172,173,174,175,176].includes(item.csecuenciaparam)){
+                            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                                <div class="col-span-4">
+                                    <label class="p-outputlabel f-bold">Página externa</label>
+                                </div>
+                                <div class="col-span-8">
+                                    <a [href]="item?.mdatos?.urlexterna" target="_blank" rel="noopener" class="text-blue-600 underline hover:text-blue-800">
+                                        {{ item?.mdatos?.urlexterna }}
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                                <div class="col-span-4">
+                                    <label class="p-outputlabel f-bold">Descripción</label>
+                                </div>
+                                <div class="col-span-8">
+                                    <textarea variant="filled" class="!w-full" pTextarea name="descripcion" [(ngModel)]="item.descripcion" maxlength="500" rows="1"></textarea>
+                                </div>
+                            </div>
+                            }
+
+                            @if(item.requiereverificacion){
+                            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                                <div class="col-span-4">
+                                    <label class="p-outputlabel f-bold">Requiere verificación</label>
+                                </div>
+                                <div class="col-span-8">
+                                    <p-checkbox size="large" [(ngModel)]="item.requiereverificacion" [binary]="true" [disabled]="true"></p-checkbox>
+                                </div>
+                            </div>
+                            }
+                        </div>
+                        <div class="grid grid-cols-12 col-span-4 gap-1">
+                            @if(item.requiereverificacion){
+                            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                                <div class="col-span-10">
+                                    <label class="p-outputlabel">Verificar</label>
+                                </div>
+                                <div class="col-span-2">
+                                    <p-checkbox size="large" [(ngModel)]="item.estaverificado" [binary]="true" [disabled]="false"></p-checkbox>
+                                </div>
+                            </div>
+                            }
+                        </div>
+                    </div>
+                    <div class="col-span-3">
+                        <app-docs-compresion-pdf [porcentajeCompresion]="getPorcentajeCompresion()" [item]="item" [componenteprincipal]="componenteprincipal" [aliasprincipal]="alias"
+                            [valoridrelacionado]="valoridrelacionado" [lAlfrescoDocuments]="lAlfrescoDocuments" [mostrarOcultarBotonPorLista]="mostrarOcultarBotonPorLista"
+                            [mostrarSubir]="mostrarSubir" [mostrarDescargar]="mostrarDescargar" [mostrarVer]="mostrarVer" [generarReporte]="generarReporte" [disabledButtonPDF]="disabledButtonPDF"
+                            [mostrarConfirmacion]="mostrarConfirmacion" (genReporte)="crearReporte()" (ejecutaMantenimientoDocumento)="ejecutaMantenimientoDocumento($event, compresionDocs)"
+                            (ejecutaPostCommitDocumento)="ejecutaPostCommitDocumento($event)" #compresionDocs></app-docs-compresion-pdf>
+                    </div>
+                </div>
+            </ng-template>
+        </p-dataView>
+    </div>
+</div>
+}

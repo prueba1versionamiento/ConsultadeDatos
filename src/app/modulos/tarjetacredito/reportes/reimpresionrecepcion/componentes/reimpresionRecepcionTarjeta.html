@@ -1,0 +1,74 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+    </div>
+
+    <div class="grid grid-cols-12">
+        <div class="col-span-12 md:col-span-8 md:col-start-3">
+            <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-2">
+                        <label for="fcusuario" class="f-outputlabel">Transferencia</label>
+                    </div>
+                    <div class="col-span-2 md:col-span-3">
+                        <input class="!w-full" id="fcusuario" name="fcusuario" type="text" pInputText [(ngModel)]="mcampos.nombreSucursalOrigen" [readOnly]="true" />
+                    </div>
+                    <div class="col-span-9 md:col-span-4">
+                        <input class="!w-full" type="text" pInputText name="fnpersona" [(ngModel)]="mcampos.nombreAgenciaOrigen" [readOnly]="true" />
+                    </div>
+                    <div class="col-span-1 md:col-span-1">
+                        <button pButton type="button" id="lovusuario" name="lovusuario" (click)="mostrarLovCajaTransferencia()" icon="pi pi-directions" class="p-button-rounded" autofoco></button>
+                    </div>
+                    <app-lov-tarketa-transaccion (eventoCliente)="fijarLovCajaTransferenciaSelec($event)">
+                    </app-lov-tarketa-transaccion>
+                </div>
+                <div class="col-span-1 text-center">
+                    <!-- <div class="col-span-3 text-center"> -->
+                    <app-jasper *ngIf="mostrarReporte" [componente]="componentehijo" [formulario]="formFiltros" [mostrarVisorDialogo]="true" [mostrarexcel]="false" metododescargar="descargarReporte">
+                    </app-jasper>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="grid grid-cols-12">
+        <div class="col-span-12 md:col-span-8 md:col-start-3">
+
+            <div class="f-datacontent grid grid-cols-12 gap-1">
+                <div class="col-span-12">
+                    <p-table [value]="lregistros" [scrollable]="true" scrollHeight="500px">
+                        <ng-template pTemplate="caption">
+                            <div class="text-lg font-bold">Tarjetas que receptaste.</div>
+                        </ng-template>
+
+                        <ng-template pTemplate="header">
+                            <tr>
+                                <th width="150" class="p-text-left">Código</th>
+                                <th width="150" class="p-text-left">Nombre tarjeta</th>
+                                <th class="p-text-right">Número Tarjeta</th>
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="body" let-reg>
+                            <tr>
+                                <td width="150" class="p-text-left">{{reg.pk?.coperacion}}</td>
+                                <td width="150" class="p-text-left">{{reg.mdatos.nombretarjeta}}</td>
+                                <td class="p-text-right">{{reg.mdatos.numerotarjeta | ofuscarTarjeta: '4-11'}}</td>
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="footer">
+                            <tr>
+                                <td colspan="2" class="p-text-right">Total: </td>
+                                <td class="p-text-right">
+                                    <p-inputgroup>
+                                        <label for="pk" class="f-outputtext">{{ lregistros.length }}</label>
+                                    </p-inputgroup>
+                                </td>
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="summary">
+                        </ng-template>
+                    </p-table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

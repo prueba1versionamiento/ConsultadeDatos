@@ -1,0 +1,138 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+    </div>
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 mb-1 border border-1 justify-center">
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-10" #lovTransferencias>
+            <div class="col-span-12 md:col-span-2">
+                <label for="fcusuario" class="f-outputlabel">Transferencia</label>
+            </div>
+            <div class="col-span-2 md:col-span-2">
+                <input class="!w-full" id="fcusuario" name="fcusuario" type="text" pInputText [(ngModel)]="mcampos.nombreSucursalOrigen" [readOnly]="true" />
+            </div>
+            <div class="col-span-9 md:col-span-4">
+                <input class="!w-full" type="text" pInputText name="fnpersona" [(ngModel)]="mcampos.nombreAgenciaOrigen" [readOnly]="true" />
+            </div>
+            <div class="col-span-1 md:col-span-1">
+                <button pButton type="button" id="lovdocumento" name="lovdocumento" (click)="mostrarLovDocumentoTransferencia()" icon="pi pi-directions" class="p-button-rounded" autofoco></button>
+            </div>
+            <app-lov-doc-transferencia (eventoCliente)="fijarLovDocumentoTransferenciaSelec($event)"></app-lov-doc-transferencia>
+        </div>
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-10">
+            <div class="col-span-12 md:col-span-2">
+                <label for="pkcusuarioanterior" class="f-outputlabel">Usuario Anterior</label>
+            </div>
+            <div class="col-span-2 md:col-span-1">
+                <input class="!w-full" name="pkcusuarioanterior" type="text" pInputText [(ngModel)]="mcampos.cusuariodestino" [readOnly]="true" />
+            </div>
+            <div class="col-span-9 md:col-span-5">
+                <input class="!w-full" type="text" pInputText name="fusranterior" [(ngModel)]="mcampos.npersonadestino" [readOnly]="true" />
+            </div>
+        </div>
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-10" *ngIf="tran != 13 && mod != 43 else mostrarUsuarioFuncionario">
+            <div class="col-span-12 md:col-span-2">
+                <label for="pkcusuarionuevo" class="f-outputlabel">Usuario Nuevo</label>
+            </div>
+            <div class="col-span-2 md:col-span-1">
+                <input class="!w-full" name="pkcusuarionuevo" type="text" pInputText [(ngModel)]="personaCustodioComponente.registro.cusuario" [readOnly]="true" />
+            </div>
+            <div class="col-span-9 md:col-span-5">
+                <input class="!w-full" type="text" pInputText name="fusrnuevo" [(ngModel)]="personaCustodioComponente.registro.mdatos.npersona" [readOnly]="true" />
+            </div>
+        </div>
+        <ng-template #mostrarUsuarioFuncionario>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-10">
+                <div class="col-span-12 md:col-span-2">
+                    <label for="cusuario" class="f-outputlabel required">Usuario al que reasigna</label>
+                </div>
+                <div class="col-span-2 md:col-span-1">
+                    <input class="!w-full" name="cusuario" type="text" pInputText [(ngModel)]="usuario.cusuario" [readOnly]="true" />
+                </div>
+                <div class="col-span-9 md:col-span-5">
+                    <input class="!w-full" type="text" pInputText name="usunombre" [(ngModel)]="usuario.npersona" [readOnly]="true" />
+                </div>
+                <div class="col-span-1 md:col-span-1">
+                    <button pButton type="button" id="lovusuario" name="lovusuario" (click)="mostrarLovUsuarios()" icon="pi pi-directions" class="p-button-rounded">
+                    </button>
+                </div>
+                <app-lov-usuarios (eventoCliente)="fijarLovUsuariosSelec($event)"></app-lov-usuarios>
+            </div>
+        </ng-template>
+        <div class="grid grid-cols-12 gap-1 mb-1 md:col-span-10 " style="display: none;" #fechas>
+            <div class="grid grid-cols-12 col-span-6 gap-1">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="finicio" class="f-outputlabel required">Fecha desde</label>
+                </div>
+                <div class="col-span-12 md:col-span-4">
+                    <p-datepicker appendTo="body" name="finicio" [(ngModel)]="mcampos.finicio" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+                        [yearRange]="anioactual-100+':'+anioactual" [disabled]="false" [dateFormat]="formatofecha" showButtonBar="true" required></p-datepicker>
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-6 gap-1">
+                <div class="col-span-10 md:col-span-3">
+                    <label for="ffin" class="f-outputlabel required">Fecha hasta</label>
+                </div>
+                <div class="col-span-12 md:col-span-4">
+                    <p-datepicker appendTo="body" name="ffin" [(ngModel)]="mcampos.ffin" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual"
+                        [disabled]="false" [dateFormat]="formatofecha" showButtonBar="true" required></p-datepicker>
+                </div>
+            </div>
+        </div>
+    </form>
+
+    <div class="f-datacontent grid grid-cols-12 gap-1" #tablaDocReasignados>
+        <div class="col-span-12">
+            <p-table [value]="lregistros" [scrollable]="true" scrollHeight="500px" sortField="mdatos.csocio">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Documentos que serán reasignados</div>
+                </ng-template>
+
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="100" class="!text-left">Código Operación</th>
+                        <th width="100" class="!text-left">Número Socio</th>
+                        <th width="150" class="!text-left">Nombre Documento</th>
+                        <th width="150" class="!text-left">Identificación</th>
+                        <th class="!text-left">Nombre Socio</th>
+                        <th width="150" class="!text-left">Sucursal Origen</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td width="100" class="!text-left">
+                            @if(esContrato){
+                            {{reg.mdatos.numerocuentacontrato}}
+                            }@else{
+                            {{reg.pk?.coperacion}}
+                            }
+                        </td>
+                        <td width="100" class="!text-left">{{reg.mdatos.csocio}}</td>
+                        <td width="150" class="!text-left">{{reg.mdatos.ndocumento}}</td>
+                        <td width="150" class="!text-left">{{reg.mdatos.identificacion}}</td>
+                        <td class="!text-left">{{reg.mdatos.npersona}}</td>
+                        <td width="150" class="!text-left">{{reg.mdatos.nsucursal}}</td>
+                    </tr>
+                </ng-template>
+
+                @if(mod === 43 && tran === 22){
+                <ng-template pTemplate="footer">
+                    <tr>
+                        <td class="!text-left" colspan="2">Monto Total: </td>
+                        <td class="!text-left">{{totalmonto | number:'1.2-2'}} </td>
+                        <td class="!text-right" colspan="2">Total Documentos Seleccionados: </td>
+                        <td class="!text-right">
+                            <p-inputgroup>
+                                <label for="pk" class="f-outputtext">{{ lregistros.length }}</label>
+                            </p-inputgroup>
+                        </td>
+                    </tr>
+                </ng-template>
+                }
+                <ng-template pTemplate="summary">
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>
+
+<app-persona-custodio></app-persona-custodio>

@@ -1,0 +1,260 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera col-span-12">
+        <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+    </div>
+
+
+    <form #formFiltros="ngForm" class="f-filtros grid border border-1">
+        <div class="grid grid-cols-12 gap-1 mb-1 col-span-12 md:col-span-6">
+            <div class="col-span-12 md:col-span-2 ">
+                <label for="fcanal" class="f-outputlabel required">Canal</label>
+            </div>
+            <div class="col-span-12 md:col-span-6">
+                <p-select class="w-full" appendTo="body" name="fcanal" [options]="lcanales" [(ngModel)]="mcampos.ccanal" (onChange)="consultarPerfiles()" required [filter]="true" filterBy="label"
+                    class="!w-full"></p-select>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-12 gap-1 mb-1 col-span-12 md:col-span-6">
+            <div class="col-span-12 md:col-span-2">
+                <label for="fpkcrol" class="f-outputlabel required">Perfiles</label>
+            </div>
+            <div class="col-span-12 md:col-span-6">
+                <p-select class="w-full" appendTo="body" name="fpkcrol" [options]="lperfiles" [(ngModel)]="mfiltrosigual.pk_crol" required (onChange)="consultar()" [filter]="true" filterBy="label"
+                    class="!w-full"></p-select>
+            </div>
+        </div>
+    </form>
+
+
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1 col-span-12">
+        <div class="col-span-12">
+            <p-treeTable [value]="root" selectionMode="single" [(selection)]="nodoSeleccionado" dataKey="reg.pk.copcion">
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="150">Código</th>
+                        <th width="65" class="!text-right">Activo</th>
+                        <th width="90" class="!text-right">Mostrar menú</th>
+                        <th class="!text-left">Nombre</th>
+                        <th width="90" class="!text-right">Orden</th>
+                        <th width="130">Acciones</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-rowNode let-data="rowData">
+                    <tr [ttRow]="rowNode" [ttSelectableRow]="rowNode">
+                        <td width="150">
+                            <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
+                            {{data.reg.pk.copcion}}
+                        </td>
+                        <td width="65" class="!text-right">
+                            <p-checkbox size="large" [(ngModel)]="data.reg.activo" [binary]="true" [disabled]="true" [hidden]="data.nombre=='ROOT'"></p-checkbox>
+                        </td>
+                        <td width="90" class="!text-right">
+                            <p-checkbox size="large" [(ngModel)]="data.reg.mostrarenmenu" [binary]="true" [disabled]="true" [hidden]="data.nombre=='ROOT'"></p-checkbox>
+                        </td>
+                        <td class="!text-left"><span [className]="!data.reg.mdatos.eshoja? '':''">{{data.nombre}}</span></td>
+                        <td width="90" class="!text-right">{{data.reg.orden}}</td>
+                        <td width="130" class="!text-right">
+                            <div class="f-table-actions">
+                                <app-acciones-arbol [componente]="componentehijo" [nodo]="rowNode"></app-acciones-arbol>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+            </p-treeTable>
+        </div>
+
+    </div>
+</div>
+
+<app-rol-tran-item></app-rol-tran-item>
+<app-lov-transacciones (eventoTransaccion)=fijarLovTransaccionesSelec($event)></app-lov-transacciones>
+
+<p-dialog header="Menú" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" styleClass="w-[90%] md:w-[40%]">
+    <form #formDialogoProv="ngForm" autocomplete="off">
+        <div class="f-dialogo">
+            <div class="f-datacontent grid grid-cols-12 gap-1 mb-1 col-span-12">
+
+                <div class="grid grid-cols-12 gap-1 mb-1 col-span-12">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="tipoitem" class="f-outputlabel required">Tipo nodo</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-9">
+                        <p-selectButton name="tipoitem" [options]="tiposmenu" [(ngModel)]="registro.mdatos.eshoja" [disabled]="!editable || !registro.esnuevo"></p-selectButton>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 gap-1 mb-1 col-span-12" *ngIf="!registro.mdatos.eshoja">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="nombre" class="f-outputlabel required">Nombre</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <input class="!w-full" type="text" pInputText name="nombre" [(ngModel)]="registro.nombre" required mayusculas maxlength="60" autofoco [disabled]="!editable" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 gap-1 mb-1 col-span-12" *ngIf="registro.mdatos.eshoja">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="cmodulo" class="f-outputlabel required">Transacción</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-1">
+                        <input class="!w-full" type="text" pInputText name="cmodulo" [(ngModel)]="registro.cmodulo" required [readOnly]="true" />
+                    </div>
+                    <div class="col-span-12 md:col-span-1">
+                        <input class="!w-full" type="text" pInputText name="ctransaccion" [(ngModel)]="registro.ctransaccion" [readOnly]="true" />
+                    </div>
+                    <div class="col-span-12 md:col-span-6">
+                        <input class="!w-full" type="text" pInputText name="nombre" [(ngModel)]="registro.mdatos.ntransaccion" [readOnly]="true" class="!w-full" />
+                    </div>
+                    <div class="col-span-1 md:col-span-1">
+                        <button pButton type="button" name="lovtransacciones" (click)="mostrarLovTransacciones()" icon="pi pi-directions" class="p-button-rounded"
+                            [disabled]="!editable || !registro.esnuevo"></button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 gap-1 mb-1 col-span-12">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="orden" class="f-outputlabel required">Orden</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-1">
+                        <input class="!w-full" type="text" pInputText name="orden" [(ngModel)]="registro.orden" required entero maxlength="2" [disabled]="!editable" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 gap-1 mb-1 col-span-12">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="activo" class="f-outputlabel">Activo?</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <p-checkbox size="large" name="activo" [(ngModel)]="registro.activo" [binary]="true" [disabled]="!editable"></p-checkbox>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 gap-1 mb-1 col-span-12">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="mostrarenmenu" class="f-outputlabel">Mostrar en menú?</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <p-checkbox size="large" name="mostrarenmenu" [(ngModel)]="registro.mostrarenmenu" [binary]="true" [disabled]="!editable"></p-checkbox>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 gap-1 mb-1 col-span-12">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="icon" class="f-outputlabel">Clase icono</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-3">
+                        <input class="!w-full" type="text" pInputText name="icon" [(ngModel)]="registro.icono" maxlength="30" [disabled]="!editable" />
+                    </div>
+                </div>
+
+                <div class="col-span-12"></div>
+                <div class="col-span-12"></div>
+
+
+
+                <div class="col-span-12" *ngIf="registro.mdatos.eshoja">
+                    <div class="title_separator_bg">
+                        <i class="material-icons">label_outline</i>
+                        <span>Permisos transacción</span>
+                    </div>
+                    <hr />
+                </div>
+                <div class="grid grid-cols-12 gap-1 mb-1 col-span-4" *ngIf="registro.mdatos.eshoja">
+                    <div class="col-span-12 md:col-span-6">
+                        <label for="crear" class="f-outputlabel">Crear?</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-6">
+                        <p-checkbox size="large" name="crear" [(ngModel)]="registro.crear" [binary]="true" [disabled]="!editable" (onChange)="cambiaCrear($event)"></p-checkbox>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 gap-1 mb-1 col-span-4" *ngIf="registro.mdatos.eshoja">
+                    <div class="col-span-12 md:col-span-6">
+                        <label for="editar" class="f-outputlabel">Editar?</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-6">
+                        <p-checkbox size="large" name="editar" [(ngModel)]="registro.editar" [binary]="true" [disabled]="!editable" (onChange)="cambiaEditar($event)"></p-checkbox>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 gap-1 mb-1 col-span-4" *ngIf="registro.mdatos.eshoja">
+                    <div class="col-span-12 md:col-span-6">
+                        <label for="eliminar" class="f-outputlabel">Eliminar?</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-6">
+                        <p-checkbox size="large" name="eliminar" [(ngModel)]="registro.eliminar" [binary]="true" [disabled]="!editable"></p-checkbox>
+                    </div>
+                </div>
+
+
+
+                <div class="col-span-12" *ngIf="registro.mdatos.eshoja">
+                    <div class="title_separator_bg">
+                        <i class="material-icons">label_outline</i>
+                        <span>Permisos documentos transacción</span>
+                    </div>
+                    <hr />
+                </div>
+                <div class="grid grid-cols-12 gap-1 mb-1 col-span-4" *ngIf="registro.mdatos.eshoja">
+                    <div class="col-span-12 md:col-span-6">
+                        <label for="mostrardoc" class="f-outputlabel">Visualizar?</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-6">
+                        <p-checkbox size="large" name="mostrardoc" [(ngModel)]="registro.mostrardoc" [binary]="true" [disabled]="!editable" (onChange)="cambiaCrear($event)"></p-checkbox>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 gap-1 mb-1 col-span-4" *ngIf="registro.mdatos.eshoja">
+                    <div class="col-span-12 md:col-span-6">
+                        <label for="subirdoc" class="f-outputlabel">Cargar?</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-6">
+                        <p-checkbox size="large" name="subirdoc" [(ngModel)]="registro.subirdoc" [binary]="true" [disabled]="!editable" (onChange)="cambiaEditar($event)"></p-checkbox>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 gap-1 mb-1 col-span-4" *ngIf="registro.mdatos.eshoja">
+                    <div class="col-span-12 md:col-span-6">
+                        <label for="descargadoc" class="f-outputlabel">Descargar?</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-6">
+                        <p-checkbox size="large" name="descargadoc" [(ngModel)]="registro.descargadoc" [binary]="true" [disabled]="!editable"></p-checkbox>
+                    </div>
+                </div>
+
+
+                <div class="col-span-12" *ngIf="registro.mdatos.eshoja">
+                    <div class="title_separator">
+                        <i class="material-icons">adjust</i>
+                        <span>Otros permisos de pantalla</span>
+                    </div>
+                    <hr />
+                </div>
+                <div class="col-span-12">
+                    <p-table [value]="tranitem.obtnerLista()" [scrollable]="true" scrollHeight="350px">
+                        <ng-template pTemplate="header">
+                            <tr>
+                                <th width="100">Código</th>
+                                <th>Nombre</th>
+                                <th width="80">Permitir?</th>
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="body" let-reg>
+                            <tr>
+                                <td width="100">{{reg.pk.citem}}</td>
+                                <td>{{reg.mdatos.nitem}}</td>
+                                <td width="80">
+                                    <p-checkbox size="large" name="{{reg.pk.citem}}" [(ngModel)]="reg.activo" [binary]="true"></p-checkbox>
+                                </td>
+                            </tr>
+                        </ng-template>
+                    </p-table>
+                </div>
+            </div>
+            <footer>
+                <acciones-dialogo [formAcciones]="formDialogoProv" [componente]="componentehijo"></acciones-dialogo>
+            </footer>
+        </div>
+    </form>
+</p-dialog>

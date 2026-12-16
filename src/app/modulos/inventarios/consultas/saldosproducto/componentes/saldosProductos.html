@@ -1,0 +1,89 @@
+<div class="f-contenedor-transaccion">
+  <div class="f-acciones-cabecera grid grid-cols-1">
+    <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+  </div>
+  <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+    <div class="col-span-12">
+      <app-lov-oper-inventario (eventoOperInventario)="fijarLovOperacionInventarioSelec($event)" [componentePadre]="componentehijo"></app-lov-oper-inventario>
+    </div>
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-8">
+      <div class="col-span-12 md:col-span-2">
+        <label for="pkcbodega" class="f-outputlabel required">Bodega</label>
+      </div>
+      <div class="col-span-12 md:col-span-5">
+        <p-select class="w-full" appendTo="body" name="pkcbodega" [options]="lbodega" [(ngModel)]="mcampos.cbodega" required [filter]="true" filterBy="label" appendTo="body"></p-select>
+      </div>
+      <div class="col-span-12 md:col-span-3">
+        <app-jasper [componente]="componentehijo" [formulario]="formFiltros" [mostrarVisorDialogo]="true" metododescargar="descargarReporte">
+        </app-jasper>
+      </div>
+    </div>
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-8">
+      <div class="grid grid-cols-12 col-span-6 gap-1">
+        <div class="col-span-12 md:col-span-4">
+          <label for="finicio" class="f-outputlabel required">Fecha desde</label>
+        </div>
+        <div class="col-span-12 md:col-span-6">
+          <p-datepicker appendTo="body" name="fdesde" [(ngModel)]="mcampos.finicio" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual"
+            [dateFormat]="formatofecha" [maxDate]="mcampos.ffin" required showButtonBar="true"></p-datepicker>
+        </div>
+      </div>
+      <div class="grid grid-cols-12 col-span-6 gap-1">
+        <div class="col-span-12 md:col-span-4">
+          <label for="ffin" class="f-outputlabel required">Fecha hasta</label>
+        </div>
+        <div class="col-span-12 md:col-span-6">
+          <p-datepicker appendTo="body" name="ffin" [(ngModel)]="mcampos.ffin" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual"
+            [dateFormat]="formatofecha" [minDate]="mcampos.finicio" required showButtonBar="true"></p-datepicker>
+        </div>
+      </div>
+    </div>
+  </form>
+
+  <div class="f-datacontent grid grid-cols-12">
+    <div class="col-span-12">
+      <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+        <ng-template pTemplate="caption">
+          <div class="text-lg font-bold">Kardex</div>
+          <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+        </ng-template>
+        <ng-template pTemplate="header">
+          <tr>
+            <th width="80" class="!text-left">Fecha Contable</th>
+            <th class="!text-left">Descripción</th>
+            <th width="100" class="!text-right">Cantidad compra</th>
+            <th width="100" class="!text-right">Costo unitario compra</th>
+            <th width="100" class="!text-right">Costo total compra</th>
+            <th width="100" class="!text-right">Cantidad venta</th>
+            <th width="100" class="!text-right">Costo unitario venta</th>
+            <th width="100" class="!text-right">Costo total venta</th>
+            <th width="100" class="!text-right">Saldo cantidad</th>
+            <th width="100" class="!text-right">Saldo costo unitario</th>
+            <th width="100" class="!text-right">Saldo costo total</th>
+            <!-- <th width="100" class="!text-right">Acciones</th> -->
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-reg>
+          <tr>
+            <td width="80" class="!text-left">{{integerToDate(reg.fcontable) | date:"yyyy-MM-dd"}}</td>
+            <td class="!text-left">{{reg.descripcion}}</td>
+            <td width="100" class="!text-right">{{reg.cantidadcompra}}</td>
+            <td width="100" class="!text-right">{{reg.costounitariocompra | number:'1.7-7'}}</td>
+            <td width="100" class="!text-right">{{reg.costototalcompra | number:'1.2-2'}}</td>
+            <td width="100" class="!text-right">{{reg.cantidadventa}}</td>
+            <td width="100" class="!text-right">{{reg.costounitarioventa | number:'1.7-7'}}</td>
+            <td width="100" class="!text-right">{{reg.costototalventa | number:'1.2-2'}}</td>
+            <td width="100" class="!text-right">{{reg.scantidad}}</td>
+            <td width="100" class="!text-right">{{reg.scostounitario | number:'1.7-7'}}</td>
+            <td width="100" class="!text-right">{{reg.scostototal | number:'1.2-2'}}</td>
+            <!-- <td width="100">
+              <div class="f-table-actions">
+                <acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+              </div>
+            </td> -->
+          </tr>
+        </ng-template>
+      </p-table>
+    </div>
+  </div>
+</div>

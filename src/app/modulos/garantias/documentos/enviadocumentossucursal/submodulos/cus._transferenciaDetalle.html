@@ -1,0 +1,42 @@
+<div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1">
+    <div class="col-span-11" style="max-height: 500px;">
+        <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px">
+            <ng-template pTemplate="caption">
+                <div class="text-lg font-bold">Documentos al custodio: {{nusuario}}</div>
+            </ng-template>
+            <ng-template pTemplate="header">
+                <tr>
+                    <th width="150" class="!text-left">Identificación</th>
+                    <th class="!text-left">Nombre Socio</th>
+                    <th width="100" class="!text-right" *ngIf="tran == 165">Monto</th>
+                    <th width="100" class="!text-left">Número Socio</th>
+                    <th width="150" class="!text-left">Número Operación</th>
+                    <th width="150" class="!text-left">Fecha</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-reg>
+                <tr>
+                    <td width="150" class="!text-left">{{reg.mdatos.identificacion}}</td>
+                    <td class="!text-left">{{reg.mdatos.npersona}}</td>
+                    <td width="100" class="!text-right" *ngIf="tran == 165">{{reg.mdatos.monto | number:'1.2-2'}}</td>
+                    <td width="100" class="!text-left">{{reg.mdatos.csocio}}</td>
+                    <td width="150" class="!text-left">{{reg.pk.coperacion}}</td>
+                    <td width="150" class="!text-left">{{ tran == 165 ? integerToFormatoFechaISO(reg.mdatos.faprobacion) : integerToFormatoFechaISO(reg.mdatos.freceptafunc)}}</td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="footer">
+                <tr>
+                    <td colspan="{{ tran == 165 ? 3 : 2}}" class="!text-right">Total: </td>
+                    <td class="!text-right">
+                        <p-inputgroup>
+                            <label for="pk" class="f-outputtext">{{ lregistros.length }}</label>
+                        </p-inputgroup>
+                    </td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="summary">
+            </ng-template>
+        </p-table>
+
+    </div>
+</div>

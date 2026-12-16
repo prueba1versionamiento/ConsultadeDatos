@@ -1,0 +1,38 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" sortField="num">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Tabla de amortización</div>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<!-- <th class="!text-center">Número</th> -->
+						<th class="!text-center">Fecha inicial</th>
+						<th class="!text-center">Fecha de vencimiento</th>
+						<th class="!text-center">Dias</th>
+						<th class="!text-right">Capital</th>
+						<th class="!text-right">Interés</th>
+						<!-- <th class="!text-right">Valor cuota</th> -->
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<!-- <td class="!text-center">{{reg.num}}</td> -->
+						<td class="!text-right">{{reg.fini}}</td>
+						<td class="!text-center">
+							<span *ngIf="reg.ven" style="color: red;">{{reg.fven}}</span>
+							<span *ngIf="!reg.ven">{{reg.fven}}</span>
+						</td>
+						<td class="!text-center">{{reg.dias}}</td>
+						<td class="!text-right">{{ reg.cap | number:'1.2-2'}} </td>
+						<td class="!text-right">{{ reg.int | number:'1.2-2'}}</td>
+						<!-- <td class="!text-right">{{ reg.valcuo | number:'1.2-2'}}</td> -->
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary">
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>

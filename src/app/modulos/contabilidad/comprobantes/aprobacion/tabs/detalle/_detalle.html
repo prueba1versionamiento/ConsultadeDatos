@@ -1,0 +1,53 @@
+<div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1">
+    <div class="col-span-12" style="max-height: 40vh;">
+        <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px">
+            <ng-template pTemplate="caption">
+                <div class="text-lg font-bold">Asientos contables</div>
+            </ng-template>
+            <ng-template pTemplate="header">
+                <tr>
+                    <th class="!text-left">Cuenta</th>
+                    <th class="!text-left">Nombre Cuenta</th>
+                    <th class="!text-left">Sucursal Afectación</th>
+                    <th class="!text-left">Comentario</th>
+                    <th class="!text-left" width="90">Moneda</th>
+                    <th class="!text-right" width="120">Débito</th>
+                    <th class="!text-right" width="120">Crédito</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-reg>
+                <tr>
+                    <td class="!text-left">{{reg.ccuenta}}</td>
+                    <td class="!text-left">{{reg.mdatos.ncuenta}}</td>
+                    <td class="!text-left">{{reg.mdatos.nsucursaltransf}}</td>
+                    <td class="!text-left">{{reg.comentario}}</td>
+                    <td class="!text-left" width="90">{{reg.cmoneda}}</td>
+                    <td class="!text-right" width="120">
+                        <div *ngIf="reg.debito">
+                            <p-inputgroup>
+                                <p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+                                <input class="!w-full" type="text" pInputText [(ngModel)]="reg.monto" numero maxlength="8" disabled style="text-align:right" />
+                            </p-inputgroup>
+                        </div>
+                    </td>
+                    <td class="!text-right" width="120">
+                        <div *ngIf="!reg.debito">
+                            <p-inputgroup>
+                                <p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+                                <input class="!w-full" type="text" pInputText [(ngModel)]="reg.monto" numero maxlength="8" disabled style="text-align:right" />
+                            </p-inputgroup>
+                        </div>
+                    </td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="footer">
+                <tr>
+                    <td colspan="3" style="text-align:right">TOTAL: </td>
+                    <td width="90" class="!text-right">{{ sumadeb | number:'1.2-2'}}</td>
+                    <td width="120" class="!text-right">{{ sumacred | number:'1.2-2'}}</td>
+                    <td width="120" class="!text-right">DIF: {{ dif | number:'1.2-2'}}</td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </div>
+</div>

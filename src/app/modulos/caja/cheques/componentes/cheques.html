@@ -1,0 +1,75 @@
+<p-dialog appendTo="body" header="Detalle de cheques" [(visible)]="mostrarCheques" styleClass="w-[90%] md:w-[70%]" [modal]="true" (onHide)="activarEvento()">
+
+  <div class="col-span-12 mb-1">
+    <app-alert-dialog></app-alert-dialog>
+  </div>
+
+  <div class="f-datacontent grid grid-cols-12">
+    <div class="col-span-12">
+      <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" #tblcheques>
+        <ng-template pTemplate="caption">
+          <div class="text-lg font-bold">Cheques locales</div>
+        </ng-template>
+        <ng-template pTemplate="header">
+          <tr>
+            <th>Banco</th>
+            <th>Cuenta del cheque</th>
+            <th class="!text-right">Número cheque</th>
+            <th class="!text-right" width="140">Valor</th>
+            <th width="50"></th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-reg>
+          <tr>
+            <td class="!text-left">
+              <p-select class="w-full" appendTo="body" name="moneda" [options]="lbancos" [(ngModel)]="reg.rutatransito" required [filter]="true" filterBy="label" appendTo="body"></p-select>
+            </td>
+            <td class="!text-left">
+              <p-inputgroup>
+                <input class="!w-full" [name]="reg.cuentaduenacheque" pInputText [(ngModel)]="reg.cuentaduenacheque" maxlength="13" />
+              </p-inputgroup>
+            </td>
+            <td class="!text-right">
+              <p-inputgroup>
+                <input class="!w-full" [name]="reg.numerocheque" pInputText [(ngModel)]="reg.numerocheque" entero maxlength="13" />
+              </p-inputgroup>
+            </td>
+            <td width="140" class="!text-right">
+              <p-inputgroup>
+                <i class="pi pi-dollar"></i>
+                <input class="!w-full" [name]="reg.valorcheque" pInputText [(ngModel)]="reg.valorcheque" numero maxlength="12" (ngModelChange)="sumar()" (keyup.enter)="crearNuevo()" />
+              </p-inputgroup>
+            </td>
+            <td width="50">
+              <div class="f-table-actions">
+                <acciones-reg [componente]="componentehijo" [reg]="reg" [mostrarEditar]="false"></acciones-reg>
+              </div>
+            </td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="footer">
+          <tr>
+            <td></td>
+            <td></td>
+            <td class="!text-right">TOTAL: </td>
+            <td class="!text-right !px-0" width="140">
+              <p-inputgroup>
+                <p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+                <div class="p-inputtext p-component text-right">
+                  {{total | number:'1.2-2' }}
+                </div>
+              </p-inputgroup>
+            </td>
+            <td width="50"></td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="summary">
+          <div class="f-acciones-footer" *ngIf="ins">
+            <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+            <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="actualizar()" label="Confirmar" class="f-btn f-float-left"></button>
+          </div>
+        </ng-template>
+      </p-table>
+    </div>
+  </div>
+</p-dialog>

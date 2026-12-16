@@ -1,0 +1,120 @@
+<div class="f-acciones-cabecera grid grid-cols-1">
+  <acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+</div>
+
+<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+  <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-8">
+    <div class="col-span-12 md:col-span-3">
+      <label for="fcpersona" class="f-outputlabel required">Persona</label>
+    </div>
+    <div class="col-span-1">
+      <input class="!w-full" name="fcpersona" type="text" pInputText [ngModel]="mfiltros.cpersona" required [readOnly]="true" />
+    </div>
+    <div class="col-span-10 md:col-span-7">
+      <input class="!w-full" type="text" pInputText id="npersona" name="npersona" [(ngModel)]="mcampos.nombre" [readOnly]="true" />
+    </div>
+    <div class="col-span-1">
+      <button pButton type="button" id="lovpersona" name="lovpersona" (click)="mostrarLovPersona()" icon="pi pi-directions" class="p-button-rounded" autofoco></button>
+    </div>
+    <app-lov-personas (eventoCliente)="fijarLovPersonaSelec($event)"></app-lov-personas>
+  </div>
+</form>
+
+<p-tabView>
+  <p-tabPanel header="Indice de atraso del cliente">
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+      <div class="col-span-12" *ngIf="lindiceatraso.length > 0">
+        <p-dataView #dv [value]="lindiceatraso" emptyMessage="">
+          <ng-template let-lope #list let-lindiceatraso>
+            <div class="col-span-12" *ngFor="let lope of lindiceatraso">
+              <p-table [value]="lope" [scrollable]="true" scrollHeight="450px" sortField="numcuota">
+                <ng-template pTemplate="caption">
+                  OPERACIÓN: {{ !estaVacio(lope[0])? lope[0].coperacion:""}}
+                </ng-template>
+                <ng-template pTemplate="header">
+                  <tr>
+                    <th width="105" class="!text-left">Operación</th>
+                    <th width="80" class="!text-right">Núm.Cuota</th>
+                    <th width="100" class="!text-right">Fecha inicial</th>
+                    <th width="100" class="!text-right">Fecha de vencimiento</th>
+                    <th width="100" class="!text-right">Fecha de pago</th>
+                    <th width="55" class="!text-center">Estado</th>
+                    <th class="!text-right">Capital</th>
+                    <th class="!text-right">Interés</th>
+                    <th class="!text-right">Mora</th>
+                    <th class="!text-right">Otros</th>
+                    <th class="!text-right">Total</th>
+                    <th class="!text-right">Días atraso</th>
+                  </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                  <tr>
+                    <td width="105" class="!text-left">{{reg.coperacion}}</td>
+                    <td width="80" class="!text-right">{{reg.numcuota}}</td>
+                    <td width="100" class="!text-right">{{reg.finicio}}</td>
+                    <td width="100" class="!text-right">{{reg.fvencimiento}}</td>
+                    <td width="100" class="!text-right">{{reg.fpago}}</td>
+                    <td width="55" class="!text-center">{{reg.cestatus}}</td>
+                    <td class="!text-right">{{ reg.capital | number:'1.2-2'}} </td>
+                    <td class="!text-right">{{ reg.interes | number:'1.2-2'}}</td>
+                    <td class="!text-right">{{ reg.mora | number:'1.2-2'}}</td>
+                    <td class="!text-right">{{ reg.otros | number:'1.2-2'}}</td>
+                    <td class="!text-right">{{ reg.total | number:'1.2-2'}}</td>
+                    <td class="!text-right">{{ reg.diasven}}</td>
+                  </tr>
+                </ng-template>
+                <ng-template pTemplate="footer">
+                  <tr>
+                    <td colspan="10" class="!text-right">Indice de atraso: </td>
+                    <td class="!text-right">{{ calculaIndice(lope) }}</td>
+                  </tr>
+                </ng-template>
+              </p-table>
+            </div>
+            <div class="col-span-12"></div>
+          </ng-template>
+        </p-dataView>
+      </div>
+    </div>
+  </p-tabPanel>
+
+  <p-tabPanel header="Préstamos Garante">
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+      <div class="col-span-12">
+        <p-table [value]="lprestamosgarante" [scrollable]="true" scrollHeight="350px">
+          <ng-template pTemplate="caption">
+            <div class="text-lg font-bold">Préstamos Garante</div>
+            <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+          </ng-template>
+          <ng-template pTemplate="header">
+            <tr>
+              <th width="100" class="!text-left">Relacion</th>
+              <th class="!text-left">Cliente</th>
+              <th width="100" class="!text-left">Identificación</th>
+              <th width="100" class="!text-left">Operación</th>
+              <th width="100" class="!text-right">Monto</th>
+              <th width="100" class="!text-left">Fecha Liquidación</th>
+              <th width="100" class="!text-left">Estado</th>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="body" let-reg>
+            <tr>
+              <td width="100" class="!text-left">{{reg.nr}}</td>
+              <td class="!text-left">{{reg.np}}</td>
+              <td width="100" class="!text-left">{{reg.identificacion}}</td>
+              <td width="100" class="!text-left">{{reg.coperacion}}</td>
+              <td width="100" class="!text-right">{{reg.monto | number:'1.2-2'}}</td>
+              <td width="100" class="!text-left">{{integerToFormatoFechaISO(reg.faprobacion)}}</td>
+              <td width="100" class="!text-left">{{reg.nestado}}</td>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="summary">
+            <div class="f-acciones-footer" *ngIf="ins">
+              <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+            </div>
+          </ng-template>
+        </p-table>
+      </div>
+    </div>
+  </p-tabPanel>
+</p-tabView>

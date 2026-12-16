@@ -1,0 +1,83 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+	</div>
+
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+		<div class="col-span-12 md:col-span-9 col-nopad">
+			<app-lov-oper-cartera (eventoOperCartera)="fijarLovOperacionCarteraSelec($event)" [componentePadre]="componentehijo">
+			</app-lov-oper-cartera>
+		</div>
+
+		<div class="grid grid-cols-12 gap-1 mb-1 md:col-span-8 col-nopad">
+			<div class="col-span-12 md:col-span-3">
+				<label for="pkcusuario" class="f-outputlabel">Abogado</label>
+			</div>
+			<div class="col-span-2 md:col-span-1">
+				<input class="!w-full" name="pkcusuario" type="text" pInputText [(ngModel)]="mcampos.cusuario" [readOnly]="true" />
+			</div>
+			<div class="col-span-9 md:col-span-5">
+				<input class="!w-full" type="text" pInputText id="fusr" name="fusr" [(ngModel)]="mcampos.npersona" [readOnly]="true" />
+			</div>
+			<div class="col-span-1 md:col-span-1">
+				<button pButton type="button" name="lovusr" (click)="mostrarLovUsuarios()" icon="pi pi-directions" class="p-button-rounded"></button>
+				<app-lov-usuarios (eventoCliente)="fijarLovUsuariosSelec($event)"></app-lov-usuarios>
+			</div>
+		</div>
+
+		<div class="grid grid-cols-12 gap-1 mb-1 md:col-span-8 col-nopad">
+			<div class="col-span-12 md:col-span-3">
+				<label for="codproceso" class="f-outputlabel required">Código de proceso:</label>
+			</div>
+			<div class="col-span-12 md:col-span-4">
+				<p-inputMask name="codproceso" mask="99999-9999-99999" [(ngModel)]="rqMantenimiento.codproceso" required maxlength="16" [disabled]="grabo" [autoClear]="true"></p-inputMask>
+			</div>
+		</div>
+
+		<div class="grid grid-cols-12 gap-1 mb-1 md:col-span-8 col-nopad">
+			<div class="col-span-12 md:col-span-3">
+				<label for="fingresodemanda" class="f-outputlabel required">Fecha de Ingreso de la Demanda:</label>
+			</div>
+			<div class="col-span-12 md:col-span-4">
+				<p-datepicker name="fingresodemanda" [(ngModel)]="mcampos.fpresentaciondemanda" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+					[maxDate]="mcampos.fpresentaciondemanda" [yearRange]="(anioactual-1)+':'+(anioactual+1)" [disabled]="!editable" [dateFormat]="formatofecha" showButtonBar="true" required
+					[disabled]="grabo">
+				</p-datepicker>
+			</div>
+		</div>
+		<div class="grid grid-cols-12 gap-1 mb-1 md:col-span-8 col-nopad">
+			<div class="col-span-12 md:col-span-3">
+				<label for="fproceso" class="f-outputlabel required">Fecha de Último Impulso Procesal:</label>
+			</div>
+			<div class="col-span-12 md:col-span-4">
+				<p-datepicker name="fproceso" [(ngModel)]="mcampos.fproceso" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="(anioactual-1)+':'+(anioactual+1)"
+					[maxDate]="mcampos.fproceso" [yearRange]="(anioactual-1)+':'+(anioactual+1)" [disabled]="!editable" [dateFormat]="formatofecha" showButtonBar="true" required [disabled]="grabo">
+				</p-datepicker>
+			</div>
+		</div>
+		<div class="grid grid-cols-12 gap-1 mb-1 md:col-span-8 col-nopad">
+			<div class="col-span-12 md:col-span-3">
+				<label for="estadoJudicial" class="f-outputlabel required">Estado Judicial:</label>
+			</div>
+			<div class="col-span-12 md:col-span-8">
+				<p-select class="w-full" appendTo="body" id="estadoprocesal" name="estadoprocesal" [options]="lestadoprocesal" [(ngModel)]="mcampos.estadojudicial" [filter]="true" filterBy="label"
+					required></p-select>
+			</div>
+		</div>
+		<div class="grid grid-cols-12 gap-1 mb-1 md:col-span-8 col-nopad">
+			<div class="col-span-12 md:col-span-3">
+				<label for="comentario" class="f-outputlabel required">Comentario:</label>
+			</div>
+			<div class="col-span-12 md:col-span-8">
+				<textarea pTextarea variant="filled" class="!w-full" name="comentario" [(ngModel)]="rqMantenimiento.comentariodemanda" mayusculas maxlength="300" rows="3"
+					[disabled]="grabo"></textarea>
+			</div>
+		</div>
+
+		<div class="grid grid-cols-12 gap-1 mb-1 md:col-span-8 col-nopad">
+			<div class="col-span-2">
+				<button pButton type="button" name="calcular" (click)="grabar()" label="Procesar" class="f-btn green-btn" *ngIf="!grabo"></button>
+			</div>
+		</div>
+	</form>
+</div>

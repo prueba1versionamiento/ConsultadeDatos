@@ -1,0 +1,128 @@
+<div class="f-acciones-cabecera grid grid-cols-1">
+	<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+</div>
+
+<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+	<div class="col-span-12 gap-1 mb-2">
+		<app-lov-oper-cartera (eventoOperCartera)="fijarLovOperacionCarteraSelec($event)" [componentePadre]="componentehijo"></app-lov-oper-cartera>
+	</div>
+	<div class="grid grid-cols-subgrid col-span-12 gap-1" *ngIf="mcampos.montodesembolsar !== 0">
+		<div class="col-span-3">
+			<p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" name="fcsolicitudfit" type="text" pInputText [ngModel]="mcampos.ccuenta" required [readOnly]="true" />
+				<label>Cuenta ahorro fit</label></p-floatlabel>
+		</div>
+		<div class="col-span-1">
+			<button pButton type="button" name="lovcuentasahorrofit" (click)="mostrarLovCuentas()" icon="pi pi-directions" class="p-button-rounded"></button>
+		</div>
+		<app-lov-cuentas-fit (eventoCuentas)="fijarLovCuentasSelec($event)"></app-lov-cuentas-fit>
+	</div>
+</form>
+
+<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+	<div class="col-span-6 md:col-span-6">
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-4">
+				<label for="monto" class="f-outputlabel"> Monto:</label>
+			</div>
+			<div class="col-span-12 md:col-span-3">
+				<p-inputgroup>
+					<p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+					<input class="!w-full" id="monto" name="monto" type="text" pInputText [ngModel]="mcampos.monto" numero [readOnly]="true" />
+				</p-inputgroup>
+			</div>
+		</div>
+
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-4">
+				<label for="gastofinan" class="f-outputlabel"> &nbsp; &nbsp; - Gastos financiados:</label>
+			</div>
+			<div class="col-span-12 md:col-span-3">
+				<p-inputgroup>
+					<p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+					<input class="!w-full" id="gastofinan" name="gastofinan" type="text" pInputText [ngModel]="mcampos.gastosFinanciados" numero [readOnly]="true" />
+				</p-inputgroup>
+			</div>
+		</div>
+
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-4">
+				<label for="descuento" class="f-outputlabel"> &nbsp; &nbsp; - Descuento gastos:</label>
+			</div>
+			<div class="col-span-12 md:col-span-3">
+				<p-inputgroup>
+					<p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+					<input class="!w-full" id="descuento" name="descuento" type="text" pInputText [ngModel]="mcampos.descuento" numero [readOnly]="true" />
+				</p-inputgroup>
+			</div>
+		</div>
+
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-4">
+				<label for="arrpag" class="f-outputlabel"> &nbsp; &nbsp; - Descuento arreglo pagos:</label>
+			</div>
+			<div class="col-span-12 md:col-span-3">
+				<p-inputgroup>
+					<p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+					<input class="!w-full" id="arrpag" name="arrpag" type="text" pInputText [ngModel]="mcampos.arreglopagos" numero [readOnly]="true" />
+				</p-inputgroup>
+			</div>
+		</div>
+
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-4">
+				<label for="montodesembolsar" class="f-outputlabel"> Monto a desembolsar:</label>
+			</div>
+			<div class="col-span-12 md:col-span-3">
+				<p-inputgroup>
+					<p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+					<input class="!w-full" id="montodesembolsar" name="montodesembolsar" type="text" pInputText [ngModel]="mcampos.montodesembolsar" numero [readOnly]="true" />
+				</p-inputgroup>
+			</div>
+		</div>
+	</div>
+
+	<div class="grid grid-cols-12 col-span-6 gap-1">
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-4">
+				<label for="montocaja" class="f-outputlabel"> Desembolso en caja:</label>
+			</div>
+			<div class="col-span-12 md:col-span-3">
+				<p-inputgroup>
+					<p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+					<input class="!w-full" id="montocaja" name="montocaja" type="text" pInputText [ngModel]="desembolsoCaja.caja" numero [readOnly]="true" />
+				</p-inputgroup>
+			</div>
+		</div>
+
+		<!-- <div class="col-span-12">
+			<div class="col-span-12 md:col-span-4">
+				<label for="montoctas" class="f-outputlabel"> Desembolso en cuentas:</label>
+			</div>
+			<div class="col-span-12 md:col-span-3">
+				<p-inputgroup>
+					<p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+					<input class="!w-full" id="montoctas" name="montoctas" type="text" pInputText [ngModel]="desembolsoCuenta.cuentas" numero [readOnly]="true" />
+				</p-inputgroup>
+			</div>
+		</div> -->
+
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-4">
+				<label for="montodif" class="f-outputlabel"> Diferencia:</label>
+			</div>
+			<div class="col-span-12 md:col-span-3">
+				<p-inputgroup>
+					<p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+					<input class="!w-full" id="montodif" name="montodif" type="text" pInputText [ngModel]="calculaDiferencia()" numero [readOnly]="true" />
+				</p-inputgroup>
+			</div>
+		</div>
+
+	</div>
+
+	<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+		<div class="col-span-12 md:col-span-6">
+			<app-desembolso-caja-fit></app-desembolso-caja-fit>
+		</div>
+	</div>
+</div>

@@ -1,0 +1,106 @@
+<div class="f-contenedor-transaccion">
+  <div class="f-acciones-cabecera grid grid-cols-1">
+    <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+  </div>
+  <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+
+    <div class="col-span-6">
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-3">
+          <label for="sucursal" class="f-outputlabel">Sucursal</label>
+        </div>
+        <div class="col-span-12 md:col-span-8">
+          <p-select class="w-full" appendTo="body" name="sucursal" [options]="lsucursales" [(ngModel)]="mcampos.csucurssal" required [filter]="true" (onChange)="consultarCatalogBancos()">
+          </p-select>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-span-12"></div>
+    <div class="col-span-6">
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-3">
+          <label for="cbanco" class="f-outputlabel required">Banco</label>
+        </div>
+        <div class="col-span-12 md:col-span-8">
+          <p-select class="w-full" appendTo="body" name="cbanco" [options]="ltipobancos" [(ngModel)]="mcampos.cbanco" required [disabled]="grabo || ltipobancos.length == 0" [filter]="true"
+            (onChange)="consultarCuentas()">
+          </p-select>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-span-12"></div>
+
+    <div class="col-span-6">
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-3">
+          <label for="numerocuenta" class="f-outputlabel required">Número de cuenta</label>
+        </div>
+        <div class="col-span-12 md:col-span-8">
+          <p-select class="w-full" appendTo="body" name="numerocuenta" [options]="ltipobancoscuentas" [(ngModel)]="mcampos.numerocuenta" required [disabled]="grabo || ltipobancoscuentas.length==0"
+            [filter]="true" (onChange)="obtenercuentacontable()">
+          </p-select>
+        </div>
+
+      </div>
+    </div>
+    <div class="col-span-12"></div>
+
+    <div class="col-span-6">
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-3">
+          <label for="fechaconciliacion" class="f-outputlabel required">Fecha</label>
+        </div>
+        <div class="col-span-12 md:col-span-8">
+          <p-select class="w-full" appendTo="body" name="fechaconciliacion" [options]="ltipofechas" [(ngModel)]="mcampos.fechaconciliacion" required [disabled]="grabo || ltipobancoscuentas.length==0"
+            [filter]="true">
+          </p-select>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="col-span-12 pull-rigth" style="display: contents;" *ngIf="esconsulta">
+      <app-jasper #reporteConciliacion [componente]="componentehijo" [mostrarexcel]="false" metododescargar="descargarReporteConciliacion" style="margin-top: 0px;position: absolute;right: 45px;">
+      </app-jasper>
+    </div>
+
+    <!-- boton para ejecutar la conciliacion automatica -->
+    <div class="col-span-12 md:col-span-6" *ngIf="!esconsulta">
+      @if(tran != 521){
+      <button type="button" class="w-full" pButton icon="pi pi-search" (click)="ejecutarConciliacionAutomatica()" class="f-btn" label="Conciliación automática" style="margin-left:10px">
+      </button>
+      <button type="button" class="w-full" pButton icon="pi pi-check" (click)="cerrarConciliacion()" class="f-btn" label="Cerrar conciliación" style="margin-left:10px">
+      </button>
+      }@else{
+      <button type="button" class="w-full" pButton icon="pi pi-search" (click)="consultarConciliacionesDepositosNoIdentificados()" class="f-btn" label="Consultar" style="margin-left:10px">
+      </button>
+      <button type="button" class="w-full" pButton icon="pi pi-check" (click)="registroDepositoNoIdentificado()" class="f-btn" label="Registrar depósitos no identificados" style="margin-left:10px">
+      </button>
+      }
+    </div>
+    <!-- boton para ejecutar la consulta -->
+    <div class="col-span-12 md:col-span-6" *ngIf="esconsulta">
+      <button type="button" class="w-full" pButton icon="pi pi-search" (click)="consultarConciliaciones()" class="f-btn" label="Consultar" style="margin-left:10px">
+      </button>
+    </div>
+  </form>
+
+  @if(tran != 521){
+  <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+    <div class="col-span-12 md:col-span-6">
+      <app-conciliacion-banco-detalle [ejecutarconsulta]="ejecucionAutomatica" [esconsulta]="esconsulta"></app-conciliacion-banco-detalle>
+    </div>
+    <div class="col-span-12 md:col-span-6">
+      <app-movimiento-bancos [ejecutarconsulta]="ejecucionAutomatica" [esconsulta]="esconsulta"></app-movimiento-bancos>
+    </div>
+  </div>
+  }@else{
+  <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+    <div class="col-span-12">
+      <app-conciliacion-banco-detalle [ejecutarconsulta]="ejecucionAutomatica" [esconsulta]="esconsulta"></app-conciliacion-banco-detalle>
+    </div>
+  </div>
+  }
+</div>

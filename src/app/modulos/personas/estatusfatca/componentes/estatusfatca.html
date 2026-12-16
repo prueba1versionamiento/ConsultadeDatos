@@ -1,0 +1,106 @@
+<div class="f-contenedor-transaccion">
+  <div class="f-acciones-cabecera grid grid-cols-1">
+    <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+  </div>
+
+  <div class="f-datacontent grid grid-cols-12 gap-1 mb-2">
+    <div class="col-span-12">
+      <p-table [value]="lregistros" [scrollable]="true" scrollHeight="350px" dataKey="idreg">
+        <ng-template pTemplate="caption">
+          <div class="text-lg font-bold">Canales</div>
+          <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+        </ng-template>
+        <ng-template pTemplate="header">
+          <tr>
+            <th width="60" class="!text-left">Código</th>
+            <th width="60" class="!text-left">Tipo persona</th>
+            <th class="!text-left">Nombre</th>
+            <th width="70" class="!text-center">Activo</th>
+            <th width="100" class="!text-left">Acciones</th>
+          </tr>
+          <tr>
+            <th width="60"><input class="!w-full" type="text" pInputText name="fcanal" [(ngModel)]="mfiltros.pk" mayusculas maxlength="3" autofoco (keyup.enter)="consultar()" />
+            </th>
+            <th width="60"></th>
+            <th><input class="!w-full" type="text" pInputText name="fnombre" [(ngModel)]="mfiltros.nombre" mayusculas maxlength="60" (keyup.enter)="consultar()" /></th>
+            <th width="70"></th>
+            <th width="100"></th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-reg>
+          <tr>
+            <td width="60" class="!text-left">{{reg.pk.cestatustin}}</td>
+            <td width="60" class="!text-left">{{reg.pk.tipodepersona}}</td>
+            <td class="!text-left">{{reg.nombre}}</td>
+            <td width="70">
+              <div class="flex justify-center">
+                <p-checkbox size="large" [ngModel]="reg.activo" [binary]="true" [disabled]="true"></p-checkbox>
+              </div>
+            </td>
+            <td width="100">
+              <div class="f-table-actions">
+                <acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+              </div>
+            </td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="summary">
+          <div class="f-acciones-footer" *ngIf="ins">
+            <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+          </div>
+        </ng-template>
+      </p-table>
+    </div>
+  </div>
+</div>
+
+
+
+<p-dialog appendTo="body" header="Canal" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" [baseZIndex]="1">
+  <form #formDialogo="ngForm" autocomplete="false">
+    <div class="f-dialogo" style="max-width: 700px">
+      <div class="f-datacontent grid grid-cols-12 gap-1">
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+          <div class="col-span-12 md:col-span-3">
+            <label for="tipoitem" class="f-outputlabel required">Tipo Categoría</label>
+          </div>
+          <div class="col-span-12 md:col-span-9">
+            <p-selectButton [unselectable]="true" styleClass="!w-full" style="width: 100% !important;" name="tipodepersona" [options]="ltipopersona" [(ngModel)]="registro.pk.tipodepersona"
+              [disabled]="!editable || !registro.esnuevo">
+            </p-selectButton>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+          <div class="col-span-12 md:col-span-4">
+            <label for="pkcestatustin" class="f-outputlabel required">Código</label>
+          </div>
+          <div class="col-span-12 md:col-span-3">
+            <input class="!w-full" type="text" pInputText name="pkcestatustin" [(ngModel)]="registro.pk.cestatustin" autofoco required mayusculas maxlength="2"
+              [disabled]="!editable || !registro.esnuevo" />
+          </div>
+        </div>
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+          <div class="col-span-12 md:col-span-4">
+            <label for="nombre" class="f-outputlabel required">Nombre</label>
+          </div>
+          <div class="col-span-12 md:col-span-8">
+            <input class="!w-full" type="text" pInputText id="nombre" name="nombre" [(ngModel)]="registro.nombre" required mayusculas maxlength="200" [disabled]="!editable" />
+          </div>
+        </div>
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+          <div class="col-span-12 md:col-span-4">
+            <label for="activo" class="f-outputlabel">Activo?</label>
+          </div>
+          <div class="col-span-12 md:col-span-8">
+            <p-checkbox size="large" name="activo" [(ngModel)]="registro.activo" [binary]="true" [disabled]="!editable"></p-checkbox>
+          </div>
+        </div>
+      </div>
+      <footer>
+        <acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo"></acciones-dialogo>
+      </footer>
+    </div>
+  </form>
+</p-dialog>

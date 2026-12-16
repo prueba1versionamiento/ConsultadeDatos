@@ -1,0 +1,42 @@
+<p-dialog appendTo="body" header="Lista de productos de gastos diferidos" [(visible)]="displayLov" [style]="{width: '60vw'}" [draggable]="false" position="top" appendTo="body">
+    <div class="col-span-12">
+        <app-alert-dialog> </app-alert-dialog>
+    </div>
+
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="col-span-12 ">
+            <p-table [value]="lregistros" [scrollable]="true" selectionMode="single" (onRowSelect)="seleccionaRegistro($event)" dataKey="idreg" scrollHeight="475px">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Productos gastos diferidos</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th class="!text-left" width="200">Categoria</th>
+                        <th class="!text-left" width="90">Tipo</th>
+                        <th class="!text-left" width="200">Nombre</th>
+                        <th class="!text-left" width="100">Impuestos</th>
+                    </tr>
+                    <tr class="f-filtros-tbl">
+                        <th class="!text-left" width="200"></th>
+                        <th class="!text-left" width="90"></th>
+                        <th class="!text-left" width="200">
+                            <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="nombre" [(ngModel)]="mfiltros.nombre" placeholder="Filtro"
+                                    maxlength="150" mayusculas (keyup.enter)="consultar()" /></p-floatlabel>
+                        </th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr [pSelectableRow]="reg">
+                        <td class="!text-left" width="200">{{reg.ncategoria}}</td>
+                        <td class="!text-left" width="90">{{reg.ntipo}}</td>
+                        <td class="!text-left" width="200">{{reg.nombre}}</td>
+                        <td width="100" class="!text-left">
+                            <app-listamultiple [litems]="reg.limpuestos"></app-listamultiple>
+                        </td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</p-dialog>

@@ -1,0 +1,156 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [mostrarGrabar]="mostrarGrabar" [componente]="componentehijo"></acciones-cabecera>
+	</div>
+	<!--
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-8">
+			<div class="col-span-1">
+				<p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" id="fcpersona" name="fcpersona" type="text" pInputText [ngModel]="mfiltros.cpersona" [readOnly]="true" required />
+					<label>Persona</label></p-floatlabel>
+			</div>
+			<div class="col-span-12 md:col-span-2">
+				<p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" name="fidenti" type="text" pInputText [ngModel]="mcampos.identificacion" [readOnly]="true" />
+					<label>Identificación</label></p-floatlabel>
+			</div>
+			<div class="col-span-12 md:col-span-5">
+				<p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText id="npersona" name="npersona" [(ngModel)]="mcampos.npersona" [disabled]="true" />
+					<label>Nombre</label></p-floatlabel>
+			</div>
+
+			<div class="col-span-12 md:col-span-1">
+				<button pButton type="button" id="lovpersona" name="lovpersona" (click)="mostrarLovPersona()" icon="pi pi-directions" class="p-button-rounded" class="f-float-right"></button>
+			</div>
+			<app-lov-personas (eventoCliente)="fijarLovPersonaSelec($event)"></app-lov-personas>
+		</div>
+
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-8">
+			<div class="col-span-12 md:col-span-3">
+				<label for="fcoperacion" class="f-outputlabel required">Operación</label>
+			</div>
+			<div class="col-span-2 md:col-span-1">
+				<input class="!w-full" type="text" pInputText id="fcmoneda" name="fcmoneda" [(ngModel)]="mcampos.cmoneda" [readOnly]="true" required />
+			</div>
+			<div class="col-span-9 md:col-span-7">
+				<input class="!w-full" id="fcoperacion" name="fcoperacion" type="text" pInputText [(ngModel)]="mcampos.coperacion" [readOnly]="true" />
+			</div>
+			<div class="col-span-12 md:col-span-1">
+				<button pButton type="button" id="lovoperacion" name="lovoperacion" (click)="mostrarLovOperacion()" icon="pi pi-directions" class="p-button-rounded" class="f-float-right">
+				</button>
+			</div>
+			<app-lov-operacion-plazo (eventoOperPlazo)="fijarLovOperacionSelec($event)"></app-lov-operacion-plazo>
+		</div>
+	</form>-->
+
+
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+		<div class="col-span-12 md:col-span-9">
+			<app-lov-oper-plazo (eventoOperPlazo)="fijarLovOperacionPlazoSelec($event)" [componentePadre]="componentehijo"></app-lov-oper-plazo>
+		</div>
+	</form>
+
+
+	<form #formularioUsuario="ngForm">
+		<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+			<acciones-editar [formAcciones]="formularioUsuario" [componentes]="[componentehijo]" class="grid grid-cols-12 col-span-12 gap-1 mb-1"></acciones-editar>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-2">
+					<label for="cestatus" class="f-outputlabel">Estado</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<p-select class="w-full" appendTo="body" id="cestatus" (onChange)="actualizarEstado()" name="cestatus" [options]="lestados" [(ngModel)]="registro.cestatus" [filter]="true"
+						filterBy="label" [disabled]="!editable"></p-select>
+				</div>
+			</div>
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-2">
+					<label for="porcentajeaplicado" class="f-outputlabel">Porcentaje Premio</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<input class="!w-full" type="text" pInputText id="porcentajeaplicado" name="porcentajeaplicado" (keyup)="actualizarValorPremio()" [max]="registro.porcentajereal"
+						[(ngModel)]="registro.porcentajeaplicado" maxlength="5" numero autofocus [disabled]="!editable" />
+				</div>
+			</div>
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-2">
+					<label for="montomaximo" class="f-outputlabel">Monto Máximo</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<input class="!w-full" type="text" pInputText id="montomaximo" name="montomaximo" maxlength="10" [(ngModel)]="registro.montomaximo" disabled />
+				</div>
+			</div>
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-2">
+					<label for="montomaximo" class="f-outputlabel">Monto Premio</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<input class="!w-full" type="text" pInputText id="valorpremio" name="valorpremio" maxlength="10" [value]="montoPDF.toFixed(2)" disabled />
+				</div>
+			</div>
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-2">
+					<label for="ffactura" class="f-outputlabel">Fecha</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<p-datepicker appendTo="body" name="fdesde" [(ngModel)]="ffactura" [maxDate]="fechaactual" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+						[yearRange]="anioactual-50+':'+anioactual" [dateFormat]="formatofecha" [disabled]="!editable"></p-datepicker>
+				</div>
+			</div>
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-2">
+					<label for="numerocomprobante" class="f-outputlabel">Número Comprobante</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<input class="!w-full" type="text" pInputText id="numerocomprobante" name="numerocomprobante" maxlength="30" [(ngModel)]="registro.numerocomprobante" mayusculas autofocus
+						[disabled]="!editable" />
+				</div>
+			</div>
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-2">
+					<label for="numerofactura" class="f-outputlabel">Número Factura</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<input class="!w-full" type="text" pInputText id="numerofactura" name="numerofactura" maxlength="30" [(ngModel)]="registro.numerofactura" mayusculas autofocus
+						[disabled]="!editable" />
+				</div>
+			</div>
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+				<div class="col-span-12 md:col-span-2">
+					<label for="montofactura" class="f-outputlabel">Monto Factura</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<input class="!w-full" type="text" pInputText id="montofactura" name="montofactura" [(ngModel)]="registro.montofactura"
+						[max]="((registro.porcentajeaplicado/100)*montoPDF).toFixed(2)" numero maxlength="10" autofocus [disabled]="!editable" [required]="obligatorioFActura" />
+				</div>
+			</div>
+			<div class="grid grid-cols-12 col-span-6 gap-1">
+				<div class="col-span-12 md:col-span-4">
+					<label for="cpersonaproveedor" class="f-outputlabel required">Proveedor</label>
+				</div>
+				<div class="col-span-1 md:col-span-1">
+					<input class="!w-full" id="cpersonaproveedor" name="cpersonaproveedor" type="text" pInputText [(ngModel)]="registro.cpersonaproveedor" [required]="obligatorioFActura"
+						[readOnly]="true" />
+				</div>
+				<div class="col-span-9 md:col-span-6">
+					<input class="!w-full" type="text" pInputText id="nombreProveedor" name="nombreProveedor" [(ngModel)]="registro.mdatos.nProveedor" [disabled]="true" />
+				</div>
+				<div class="col-span-1 md:col-span-1">
+					<button pButton type="button" id="lovproveedor" name="lovproveedor" (click)="mostrarLovPreoveedores()" icon="pi pi-directions" class="p-button-rounded" class="f-float-right"
+						[disabled]="!editable"></button>
+				</div>
+				<app-lov-proveedor (eventoLov)="FijarlovProveedor($event)"></app-lov-proveedor>
+			</div>
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-2">
+					<label for="descripcion" class="f-outputlabel">Descripción</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<textarea pTextarea variant="filled" class="!w-full" id="descripcion" name="descripcion" [(ngModel)]="registro.descripcion" maxlength="255" mayusculas autofocus
+						[disabled]="!editable"></textarea>
+				</div>
+			</div>
+		</div>
+	</form>
+	<app-jasper #plazo style="display: none;" [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporte"></app-jasper>
+</div>

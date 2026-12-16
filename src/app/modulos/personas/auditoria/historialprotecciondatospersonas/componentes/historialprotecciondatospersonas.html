@@ -1,0 +1,163 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+    </div>
+
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+            <div class="col-span-12 md:col-span-4">
+                <label for="ffinicio" class="f-outputlabel">Fecha de inicio</label>
+            </div>
+            <div class="col-span-12 md:col-span-4">
+                <p-datepicker name="ffinicio" [(ngModel)]="mcampos.finicio" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="(anioactual-5)+':'+anioactual"
+                    [dateFormat]="formatofecha" showButtonBar="true" required (onSelect)="validarFechamaximo()" [maxDate]="fechaactual"></p-datepicker>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+            <div class="col-span-12 md:col-span-4">
+                <label for="ffinicio" class="f-outputlabel">Fecha fin</label>
+            </div>
+            <div class="col-span-12 md:col-span-4">
+                <p-datepicker name="ffin" [(ngModel)]="mcampos.ffin" [showIcon]="true" READon [monthNavigator]="true" [yearNavigator]="true" [yearRange]="(anioactual-5)+':'+anioactual"
+                    [dateFormat]="formatofecha" showButtonBar="true" required [minDate]="mcampos.finicio" [maxDate]="fechafinMax" (onSelect)="validarFechamaximo()"></p-datepicker>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div class="col-span-12 md:col-span-2">
+                <label for="fcsucursal" class="f-outputlabel">Campos sensibles</label>
+            </div>
+            <div class="col-span-12 md:col-span-8">
+                <p-multiselect name="sensibles" [options]="lcampos" [(ngModel)]="lcamposseleccionados" optionLabel="ncampo" placeholder="Selecccione" [maxSelectedLabels]="3" styleClass="w-full"
+                    (onSelectAllChange)="toggleSelectAll($event)" (onFocus)="validaFechasIguales()" class="multiselect-custom-virtual-scroll" [virtualScroll]="true" [virtualScrollItemSize]="43"
+                    required [selectAll]="selectAll" />
+            </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+            <div class="col-span-12 md:col-span-4">
+                <label for="fcsucursal" class="f-outputlabel">Sucursal</label>
+            </div>
+            <div class="col-span-12 md:col-span-8">
+                <p-select class="w-full" appendTo="body" name="fcsucursal" [options]="lsucursales" [(ngModel)]="mcampos.csucursal" [filter]="true" filterBy="label"
+                    (onChange)="fijarListaAgencias($event.value)"></p-select>
+            </div>
+        </div>
+
+        <div class="col-span-12"></div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+            <div class="col-span-12 md:col-span-4">
+                <label for="fcagencia" class="f-outputlabel">Agencia</label>
+            </div>
+            <div class="col-span-12 md:col-span-8">
+                <p-select class="w-full" appendTo="body" name="fcagencia" [options]="lagencias" [(ngModel)]="mcampos.cagencia" [filter]="true" filterBy="label" (onChange)="validarFechamaximo()">
+                </p-select>
+            </div>
+        </div>
+
+        <div class="col-span-12"></div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div class="col-span-12 md:col-span-2">
+                <label for="pkcusuario" class="f-outputlabel">Usuario</label>
+            </div>
+            <div class="col-span-2 md:col-span-1">
+                <input class="!w-full" name="pkcusuario" type="text" pInputText [(ngModel)]="mcampos.cusuario" [readOnly]="true" />
+            </div>
+            <div class="col-span-9 md:col-span-6">
+                <input class="!w-full" type="text" pInputText id="fusr" name="fusr" [(ngModel)]="mcampos.npersona" [readOnly]="true" />
+            </div>
+            <div class="col-span-1 md:col-span-1">
+                <button pButton type="button" name="lovusr" (click)="mostrarLovUsuarios()" icon="pi pi-directions" class="p-button-rounded"></button>
+                <app-lov-usuarios (eventoCliente)="fijarLovUsuariosSelec($event)"></app-lov-usuarios>
+            </div>
+        </div>
+        <div class="grid grid-cols-12 gap-1 mb-1 col-span-12">
+            <div class="col-span-12 md:col-span-2">
+                <label for="fpkcpersona" class="f-outputlabel">Persona</label>
+            </div>
+            <div class="col-span-2 md:col-span-1">
+                <input class="!w-full" name="fpkcpersona" type="text" pInputText [(ngModel)]="mcampos.cpersona" [readOnly]="true" />
+            </div>
+            <div class="col-span-9 md:col-span-6">
+                <input class="!w-full" type="text" pInputText name="fnpersona" [(ngModel)]="mcampos.npersona1" [readOnly]="true" />
+            </div>
+            <div class="col-span-1 md:col-span-1">
+                <button pButton type="button" name="lovpersonas" (click)="mostrarLovPersonas()" icon="pi pi-directions" class="p-button-rounded"></button>
+            </div>
+            <app-lov-personas (eventoCliente)="fijarLovPersonasSelec($event)"></app-lov-personas>
+        </div>
+
+        <div class="grid grid-cols-12 gap-1 mb-1 col-span-12">
+            <div class="col-span-12 md:col-span-2">
+                <label for="fctipo" class="f-outputlabel">Tipo</label>
+            </div>
+            <div class="col-span-12 md:col-span-10 md:col-start-2">
+                <p-select class="w-full" appendTo="body" name="fctipo" [options]="ltipo" [(ngModel)]="mcampos.ctipo" [filter]="true" filterBy="label">
+                </p-select>
+            </div>
+        </div>
+    </form>
+
+    <div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12">
+            <p-table [value]="lregistros" [scrollable]="true" scrollHeight="350px" dataKey="idreg">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Historial</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true">
+                        <app-jasper #repAudit [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporte">
+                        </app-jasper>
+                    </acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th class="!text-left" width="120">Fecha</th>
+                        <th class="!text-center" width="60">Cod Persona</th>
+                        <th class="!text-left" width="90">Identificación</th>
+                        <th class="!text-left" width="200">Nombres</th>
+                        <th class="!text-left" width="120">Campo</th>
+                        <th class="!text-left" width="250">Valor anterior</th>
+                        <th class="!text-left" width="250">Valor nuevo</th>
+                        <th class="!text-left" width="250">Descripcion Valor Nuevo</th>
+                        <th class="!text-left" width="70">Usuario</th>
+                        <th class="!text-left" width="90">Tipo</th>
+                        <th class="!text-left" width="150">Sucursal</th>
+                        <th class="!text-left" width="70">Menor de Edad</th>
+                    </tr>
+                    <tr class="f-filtros-tbl"></tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td class="!text-left" width="120">
+                            {{reg.fecha | fechaentero:'datetime'}}
+                        </td>
+                        <td class="!text-center" width="60">
+                            {{reg.cpersona}}
+                        </td>
+                        <td class="!text-left" width="90">
+                            {{reg.identificacion}}
+                        </td>
+                        <td class="!text-left" width="200">{{reg.nombres}}</td>
+                        <td class="!text-left" width="120">{{reg.campo}}</td>
+                        <td class="!text-left" width="250">{{reg.va}}</td>
+                        <td class="!text-left" width="250">{{reg.vn}}</td>
+                        <td class="!text-left" width="250">{{reg.etiqueta}}</td>
+                        <td class="!text-right" width="70">
+                            {{reg.cusuario}}
+                        </td>
+                        <td class="!text-left" width="90">{{reg.tipo}}</td>
+                        <td class="!text-left" width="150">
+                            {{reg.nsucursal}}
+                        </td>
+                        <td class="!text-left" width="70">
+                            {{reg.menoredad}}
+                        </td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>

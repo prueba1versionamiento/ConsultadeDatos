@@ -1,0 +1,221 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+    </div>
+
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-8">
+            <div class="col-span-12 md:col-span-3">
+                <label for="fcpersona" class="f-outputlabel">Persona:</label>
+            </div>
+            <div class="col-span-12 md:col-span-1">
+                <input class="!w-full" name="fcpersona" type="text" pInputText [ngModel]="mfiltros.cpersona" [readOnly]="true" required />
+            </div>
+            <div class="col-span-12 md:col-span-7">
+                <input class="!w-full" type="text" pInputText id="npersona" name="npersona" [(ngModel)]="mcampos.npersona" [disabled]="true" />
+            </div>
+            <div class="col-span-12 md:col-span-1">
+                <button pButton type="button" id="lovpersona" name="lovpersona" (click)="mostrarLovPersona()" icon="pi pi-directions" class="p-button-rounded f-float-right"></button>
+            </div>
+            <app-lov-personas (eventoCliente)="fijarLovPersonaSelec($event)"></app-lov-personas>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-8">
+            <div class="col-span-12 md:col-span-3">
+                <label for="fcoperacion" class="f-outputlabel required">Operación</label>
+            </div>
+            <div class="col-span-2 md:col-span-1">
+                <input class="!w-full" type="text" pInputText id="fcmoneda" name="fcmoneda" [(ngModel)]="mcampos.cmoneda" [readOnly]="true" required />
+            </div>
+            <div class="col-span-9 md:col-span-7">
+                <input class="!w-full" id="fcoperacion" name="fcoperacion" type="text" pInputText [(ngModel)]="mcampos.coperacion" [readOnly]="true" />
+            </div>
+            <div class="col-span-12 md:col-span-1">
+                <button pButton type="button" id="lovoperacion" name="lovoperacion" (click)="mostrarLovOperacion()" icon="pi pi-directions" class="p-button-rounded f-float-right">
+                </button>
+            </div>
+            <app-lov-operacion-cartera (eventoOperCartera)="fijarLovOperacionSelec($event)"></app-lov-operacion-cartera>
+        </div>
+
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-8">
+            <div class="col-span-12 md:col-span-3">
+                <label for="fcoperacion" class="f-outputlabel required">Dig. Documentos</label>
+            </div>
+            <div class="col-span-2 md:col-span-1">
+                <p-checkbox size="large" name="firmadigital" [(ngModel)]="mcampos.firmadigital" [binary]="true" [disabled]="true"></p-checkbox>
+            </div>
+        </div>
+
+    </form>
+
+    <p-tabView>
+        <p-tabPanel header="Documentos General" [selected]="true" *ngIf="mostrarTabDocsGeneral">
+            <div class="f-datacontent grid grid-cols-12 gap-1">
+                @if(verificarReporteApertura(repTablaPagos)) {
+                <div class="col-span-12 md:col-span-6">
+                    <app-docs-tramites #tablapagos metododescargarJasper="descargarNuevoReporteTablaPagos" [cdocumentotarea]="cdocumentoCarteraTablaPagos" [coperacion]="mcampos.coperacion"
+                        [escartera]="escartera" [componenteprincipal]="componentehijo" [labelReporte]="'Tabla de pagos'" *ngIf="mcampos.coperacion" [validacionAdional]="mcampos.firmadigital"
+                        [readOnlyDoc]="true" [firma]="false" [porcentajeCompresion]="porcentajeCompresion" [mostrarDescargar]="mostrarDescargar"></app-docs-tramites>
+                </div>
+                }
+
+                @if(verificarReporteApertura(repPagare) && !verPagareDos) {
+                <div class="col-span-12 md:col-span-6">
+                    <app-docs-tramites #pagareComponente metododescargarJasper="descargarNuevoReportePagare" [cdocumentotarea]="cdocumentoCarteraPagare" [coperacion]="mcampos.coperacion"
+                        [escartera]="escartera" [componenteprincipal]="componentehijo" [firma]="false" [labelReporte]="'Pagaré'" *ngIf="mcampos.coperacion" [validacionAdional]="mcampos.firmadigital"
+                        [readOnlyDoc]="true" [porcentajeCompresion]="porcentajeCompresion" [mostrarDescargar]="mostrarDescargar"></app-docs-tramites>
+                </div>
+                }
+
+                @if(verificarReporteApertura(repPagareDos) && verPagareDos) {
+                <div class="col-span-12 md:col-span-6">
+                    <app-docs-tramites #pagaredosComponente metododescargarJasper="descargarNuevoReportePagareDos" [cdocumentotarea]="cdocumentoCarteraPagareDos" [coperacion]="mcampos.coperacion"
+                        [escartera]="escartera" [componenteprincipal]="componentehijo" [firma]="false" [labelReporte]="'Pagaré'" *ngIf="mcampos.coperacion" [validacionAdional]="mcampos.firmadigital"
+                        [readOnlyDoc]="true" [porcentajeCompresion]="porcentajeCompresion" [mostrarDescargar]="mostrarDescargar"></app-docs-tramites>
+                </div>
+                }
+
+                @if(verificarReporteApertura(repSorteo) && tieneboletos) {
+                <div class="col-span-12 md:col-span-6">
+                    <app-docs-tramites #sorteoComponente metododescargar="descargarNuevoReporteTransferencia" [cdocumentotarea]="cdocumentoSorteo" [coperacion]="mcampos.coperacion"
+                        [escartera]="escartera" [componenteprincipal]="componentehijo" [labelReporte]="'Transferencia Sorteo'" *ngIf="mcampos.coperacion" [validacionAdional]="mcampos.firmadigital"
+                        [readOnlyDoc]="true" [porcentajeCompresion]="porcentajeCompresion" [mostrarDescargar]="mostrarDescargar"></app-docs-tramites>
+                </div>
+                }
+
+                @if(verificarReporteApertura(repBoleto) && tieneboletos) {
+                <div class="col-span-12 md:col-span-6" *ngIf="tieneboletos">
+                    <app-docs-tramites #boletoComponente metododescargar="descargarNuevoReporteBoletos" [cdocumentotarea]="cdocumentoBoleto" [coperacion]="mcampos.coperacion" [escartera]="escartera"
+                        [componenteprincipal]="componentehijo" [labelReporte]="'Cupón Boleto'" *ngIf="mcampos.coperacion" [validacionAdional]="mcampos.firmadigital" [readOnlyDoc]="true"
+                        [porcentajeCompresion]="porcentajeCompresion" [mostrarDescargar]="mostrarDescargar"></app-docs-tramites>
+                </div>
+                }
+
+                @if(verificarReporteApertura(repLiquidacion)) {
+                <div class="col-span-12 md:col-span-6">
+                    <app-docs-tramites #liquidacionComponente metododescargarJasper="descargarNuevoReporteLiquidacion" [cdocumentotarea]="cdocumentoCarteraLiquidacion"
+                        [coperacion]="mcampos.coperacion" [escartera]="escartera" [componenteprincipal]="componentehijo" [labelReporte]="'Liquidación de crédito'" *ngIf="mcampos.coperacion"
+                        [validacionAdional]="mcampos.firmadigital" [readOnlyDoc]="true" [firma]="false" [porcentajeCompresion]="porcentajeCompresion"
+                        [mostrarDescargar]="mostrarDescargar"></app-docs-tramites>
+                </div>
+                }
+
+                @if(verificarReporteApertura(repSolicitudNatural,mcampos.tipoPersona)) {
+                <div class="col-span-12 md:col-span-6">
+                    <app-docs-tramites #solicitudComponente metododescargar="descargarNuevoReporteSolicitud" [cdocumentotarea]="cdocumentoCarteraSolicitud" [coperacion]="mcampos.coperacion"
+                        [escartera]="escartera" [componenteprincipal]="componentehijo" [labelReporte]="'Solictud de Crédito'" *ngIf="mcampos.coperacion" [validacionAdional]="mcampos.firmadigital"
+                        [readOnlyDoc]="true" [porcentajeCompresion]="porcentajeCompresion" [mostrarDescargar]="mostrarDescargar"></app-docs-tramites>
+                </div>
+                }@else if(verificarReporteApertura(repSolicitudJuridico,mcampos.tipoPersona)) {
+                <div class="col-span-12 md:col-span-6">
+                    <app-docs-tramites #solicitudComponente metododescargar="descargarNuevoReporteSolicitud" [cdocumentotarea]="cdocumentoCarteraSolicitud" [coperacion]="mcampos.coperacion"
+                        [escartera]="escartera" [componenteprincipal]="componentehijo" [labelReporte]="'Solictud de Crédito'" *ngIf="mcampos.coperacion" [validacionAdional]="mcampos.firmadigital"
+                        [readOnlyDoc]="true" [porcentajeCompresion]="porcentajeCompresion" [mostrarDescargar]="mostrarDescargar"></app-docs-tramites>
+                </div>
+                }
+
+                @if(verificarReporteApertura(repLicitud) && mostrarLicitudFondos) {
+                <div class="col-span-12 md:col-span-6">
+                    <app-docs-tramites #licitudComponente metododescargar="descargarNuevoReporteLavado" [cdocumentotarea]="cdocumentoCarteraLicitud" [coperacion]="mcampos.coperacion"
+                        [escartera]="escartera" [componenteprincipal]="componentehijo" [labelReporte]="'Licitud de Fondos'" *ngIf="mcampos.coperacion" [validacionAdional]="mcampos.firmadigital"
+                        [readOnlyDoc]="true" [porcentajeCompresion]="porcentajeCompresion" [mostrarDescargar]="mostrarDescargar"></app-docs-tramites>
+                </div>
+                }
+
+                @if(verificarReporteApertura(repContrato) && existeAhorroProgramado){
+                <div class="col-span-12 md:col-span-6">
+                    <app-docs-tramites #contratoComponente metododescargar="descargarNuevoReporteAhoProgramado" [cdocumentotarea]="cdocumentoCarteraContrato" [coperacion]="mcampos.coperacion"
+                        [escartera]="escartera" [componenteprincipal]="componentehijo" [labelReporte]="'Contrato Ahorro Programado'" *ngIf="mcampos.coperacion"
+                        [validacionAdional]="mcampos.firmadigital" [readOnlyDoc]="true" [porcentajeCompresion]="porcentajeCompresion" [mostrarDescargar]="mostrarDescargar"></app-docs-tramites>
+                </div>
+                }
+
+                @if(verificarReporteApertura(repCarteraSeguro) && segurodesgrabamen){
+                <div class="col-span-12 md:col-span-6">
+                    <app-docs-tramites #seguroComponente metododescargar="mostrarCuestionario" [cdocumentotarea]="cdocumentoCarteraSeguro" [coperacion]="mcampos.coperacion" [escartera]="escartera"
+                        [componenteprincipal]="componentehijo" [labelReporte]="'Seguro de Desgravamen'" *ngIf="mcampos.coperacion" [validacionAdional]="mcampos.firmadigital" [readOnlyDoc]="true"
+                        [porcentajeCompresion]="porcentajeCompresion" [mostrarDescargar]="mostrarDescargar"></app-docs-tramites>
+                </div>
+                }
+
+                @if(verificarReporteApertura(repCDP,mcampos.tipoPersona)){
+                <div class="col-span-12 md:col-span-6">
+                    <app-docs-tramites #tratamientoDatosComponente metododescargar="descargarNuevoReporteTratamientoDeDatos" [cdocumentotarea]="cdocumentotareaCDP" [cpersona]="mfiltros.cpersona"
+                        [ctarea]="ctareaCDP" [componenteprincipal]="componentehijo" [labelReporte]="'Tratamiento de datos personales'" *ngIf="mfiltros.cpersona && mcampos.coperacion"
+                        [validacionAdional]="mcampos.firmadigital" [readOnlyDoc]="true" [porcentajeCompresion]="porcentajeCompresion" [mostrarDescargar]="mostrarDescargar"></app-docs-tramites>
+                </div>
+                }
+
+                @if(verificarReporteApertura(repAsistenciaMedica) && asistenciamedica){
+                <div class="col-span-12 md:col-span-6">
+                    <app-docs-tramites #asistenciamedicaComponente metododescargarJasper="descargarReporteAsistenciaMedica" [cdocumentotarea]="cdocumentoAsistenciaMedica"
+                        [coperacion]="mcampos.coperacion" [escartera]="escartera" [componenteprincipal]="componentehijo" [labelReporte]="'Seguro de asistencia médica'" *ngIf="mcampos.coperacion"
+                        [validacionAdional]="mcampos.firmadigital" [readOnlyDoc]="true" [firma]="false" [porcentajeCompresion]="porcentajeCompresion"
+                        [mostrarDescargar]="mostrarDescargar"></app-docs-tramites>
+                </div>
+                }
+
+                @if(imprimirScore){
+                <div class="col-span-12 md:col-span-6">
+                    <div class="f-datacontent grid">
+                        <div class="grid grid-cols-12 gap-1 my-2">
+                            <div class="col-span-6 flex items-center justify-start">
+                                <label>Solicitud score</label>
+                            </div>
+                            <div class="col-span-6 text-left flex items-center justify-start">
+                                <app-jasper #score [componente]="componentehijo" [mostrarexcel]="false" metododescargar="descargarReportesScore"></app-jasper>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                }
+
+                @if(verificarReporteApertura(repAceptaObligacion) && tienegarantiafogeps) {
+                <div class="col-span-12 md:col-span-6">
+                    <app-docs-tramites #aceptaObligacionComponente metododescargarJasper="descargarReporteAceptacionObligacion" [cdocumentotarea]="cdocumentoCarteraAceptacionObligacion"
+                        [coperacion]="mcampos.coperacion" [escartera]="escartera" [componenteprincipal]="componentehijo" [labelReporte]="'Contrato de Aceptación de obligaciones FOGEPS'"
+                        *ngIf="mcampos.coperacion" [validacionAdional]="mcampos.firmadigital" [firma]="false" [readOnlyDoc]="true" [porcentajeCompresion]="porcentajeCompresion"
+                        [mostrarDescargar]="mostrarDescargar"></app-docs-tramites>
+                </div>
+                }
+
+                @if(verificarReporteApertura(repNotaDebito) && tienegarantiafogeps) {
+                <div class="col-span-12 md:col-span-6">
+                    <app-docs-tramites #notaDebitoComponente metododescargar="descargarReporteNotaDebito" [cdocumentotarea]="cdocumentoCarteraNotaDebito" [coperacion]="mcampos.coperacion"
+                        [escartera]="escartera" [componenteprincipal]="componentehijo" [labelReporte]="'Autorización Nota de débito FOGEPS'" *ngIf="mcampos.coperacion"
+                        [validacionAdional]="mcampos.firmadigital" [readOnlyDoc]="true" [porcentajeCompresion]="porcentajeCompresion" [mostrarDescargar]="mostrarDescargar"></app-docs-tramites>
+                </div>
+                }
+            </div>
+        </p-tabPanel>
+        <p-tabPanel header="Documentos Flujo" [selected]="!this.mostrarTabDocsGeneral ? true : false" [disabled]="!this.mcampos.csolicitud">
+            <app-descargar-docs-tramite></app-descargar-docs-tramite>
+        </p-tabPanel>
+    </p-tabView>
+</div>
+
+<p-dialog appendTo="body" header="Reportes Tratamiento de Datos - Firmantes" [(visible)]="mostrarDialogoReporte" [modal]="true" position="center" [style]="{width: '600px'}">
+    <div class="col-span-12 gap-1 mb-2">
+        <app-alert-dialog></app-alert-dialog>
+    </div>
+    <form #formDialogo="ngForm" autocomplete="off">
+        <div class="f-datacontent col-span-12 gap-1 mb-2">
+            <table>
+                <tbody>
+                    <tr *ngFor="let reg of elementosCoincidentes">
+                        <td class="!text-left">{{reg.pnombre}}</td>
+                        <td class="!text-center" width="100">{{reg.nrelacion}}</td>
+                        <td class="!text-right" width="150"><button pButton (click)="descargarReporteTratamientoDeDatos(reg)" icon="f-pdf"></button></td>
+                    </tr>
+                </tbody>
+            </table>
+            <app-jasper #tratdatos class="pointer-events-none hidden" [componente]="componentehijo" [mostrarexcel]="false">
+            </app-jasper>
+        </div>
+    </form>
+    <footer>
+        <acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo" [mostrarConfirmar]="false" metodoCancelar="cerrarDialogoReportes"></acciones-dialogo>
+    </footer>
+</p-dialog>
+<app-cuestionario-seg-desgravamen (eventcuestionario)="ejecutarReporteSeguro($event)"></app-cuestionario-seg-desgravamen>

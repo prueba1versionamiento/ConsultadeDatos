@@ -1,0 +1,13 @@
+<span *ngIf="componente.ins && mostrarCrear && !(nodo?.node?.data?.reg?.mdatos?.eshoja || nodo?.nodea?.data?.reg?.eshoja)">
+    <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevoRegistro()" class="p-button-warn p-button-rounded" style="margin: 0px 1px;"></button>
+</span>
+<span *ngIf="!componente.editable && !esRoot">
+    <button type="button" class="w-full" pButton (click)="selectRegistro()" icon="pi pi-search" class="p-button-rounded" style="margin: 0px 1px;"></button>
+</span>
+<span *ngIf="componente.editable && mostrarEditar && !esRoot">
+    <button type="button" class="w-full" pButton (click)="selectRegistro()" icon="pi pi-pencil" class="p-button-rounded" style="margin: 0px 1px;"></button>
+</span>
+<span *ngIf="componente.del && mostrarEliminar && !esRoot">
+    <button type="button" class="w-full" pButton icon="pi pi-trash" (click)="eliminarRegistro()" class="p-button-danger p-button-rounded" style="margin: 0px 1px;">
+    </button>
+</span>

@@ -1,0 +1,35 @@
+<div class="f-acciones-cabecera grid grid-cols-1">
+	<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+</div>
+
+<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+	<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+		<div class="col-span-12 md:col-span-2">
+			<label for="fccanal" class="f-outputlabel required">Canal</label>
+		</div>
+		<div class="col-span-12 md:col-span-3">
+			<p-select class="w-full" appendTo="body" id="fccanal" name="fccanal" [options]="lcanales" [(ngModel)]="mfiltros.pk_ccanal" required [filter]="true" filterBy="label" autofoco></p-select>
+		</div>
+	</div>
+
+	<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+		<div class="col-span-12 md:col-span-2">
+			<label for="fcconsulta" class="f-outputlabel">Código consulta</label>
+		</div>
+		<div class="col-span-11 md:col-span-3">
+			<input class="!w-full" type="text" pInputText id="fcconsulta" name="fcconsulta" [(ngModel)]="mfiltros.pk_cconsulta" mayusculas maxlength="30" />
+		</div>
+		<div class="col-span-1 md:col-span-1">
+			<acciones-consulta [componente]="componentehijo" [anterior]="false" [siguiente]="false"></acciones-consulta>
+		</div>
+	</div>
+</form>
+
+<p-tabView>
+	<p-tabPanel header="Componentes por código" [selected]="true">
+		<app-cod-consulta></app-cod-consulta>
+	</p-tabPanel>
+	<p-tabPanel header="Permisos a transacciones por código" lazy=true>
+		<app-tran-consulta></app-tran-consulta>
+	</p-tabPanel>
+</p-tabView>

@@ -1,0 +1,56 @@
+<p-dialog appendTo="body" header="Lista de transferencias" [(visible)]="displayLov" [style]="{width: '600px'}" [draggable]="false" position="top">
+	<div class="col-span-12">
+		<app-alert-dialog> </app-alert-dialog>
+	</div>
+	<div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="mostrarSucursal">
+		<div class="col-span-12 md:col-span-3">
+			<label for="fsuc" class="f-outputlabel">Sucursal</label>
+		</div>
+		<div class="col-span-11 md:col-span-5">
+			<p-select class="w-full" appendTo="body" name="fsuc" [options]="lsucursales" [(ngModel)]="mfiltros.csucursalorigen" [filter]="true" filterBy="label" required appendTo="body">
+			</p-select>
+		</div>
+	</div>
+	<div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="mostrarTipoDocumento">
+		<div class="col-span-12 md:col-span-3">
+			<label for="tipodocumento" class="f-outputlabel">Tipo de documento</label>
+		</div>
+		<div class="col-span-12 md:col-span-5">
+			<p-select class="w-full" appendTo="body" name="tipodocumento" [options]="ltipodocumentos" [(ngModel)]="mcampos.ctipodocumento" [filter]="true" filterBy="label" required
+				appendTo="body"></p-select>
+		</div>
+	</div>
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12 ">
+			<p-table [value]="lregistros" [scrollable]="true" selectionMode="single" (onRowSelect)="seleccionaRegistro($event)" dataKey="idreg" scrollHeight="475px">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Transferencias</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th class="p-text-left" *ngIf="lregistros.length > 0 ? lregistros[0].nombreSucursalOrigen != null : true">Sucursal origen</th>
+						<th class="p-text-left" *ngIf="lregistros.length > 0 ? lregistros[0].nombreAgenciaOrigen != null : true">Agencia origen</th>
+						<th class="p-text-left">Usuario Origen</th>
+						<th class="p-text-left">Estado</th>
+						<th class="p-text-left">Fecha Ingreso</th>
+						<th class="p-text-right">Total Documentos</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr [pSelectableRow]="reg">
+						<td class="p-text-left" *ngIf="lregistros.length > 0 ? lregistros[0].nombreSucursalOrigen != null : true">
+							{{reg.nombreSucursalOrigen}}</td>
+						<td class="p-text-left" *ngIf="lregistros.length > 0 ? lregistros[0].nombreAgenciaOrigen != null : true">
+							{{reg.nombreAgenciaOrigen}}</td>
+						<td class="p-text-left">{{reg.cusuarioorigen}}</td>
+						<td class="p-text-left">{{reg.estatus}}</td>
+						<td class="p-text-left">{{integerToFormatoFecha(reg.fingreso)}}</td>
+						<td class="p-text-right">{{reg.totaldocumentos}}</td>
+					</tr>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+
+</p-dialog>

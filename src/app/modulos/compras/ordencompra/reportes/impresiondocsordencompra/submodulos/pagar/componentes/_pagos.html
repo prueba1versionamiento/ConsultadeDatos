@@ -1,0 +1,389 @@
+<div class="grid grid-cols-12 gap-1 mb-2 justify-center">
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="grid grid-cols-12 col-span-2 gap-1">
+            <div class="col-span-12">
+                <label for="total" class="f-outputlabel required">Total factura</label>
+            </div>
+            <div class="col-span-12">
+                <label for="total" class="f-outputtext">{{ingresoordencompra.orden.registro.total | number:'1.2-2'}}</label>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-2 gap-1">
+            <div class="col-span-12">
+                <label for="totalapagar" class="f-outputlabel required">Total a pagar</label>
+            </div>
+            <div class="col-span-12">
+                <label for="totalapagar" class="f-outputtext">{{ingresoordencompra.orden.registro.totalapagar | number:'1.2-2'}}</label>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-2 gap-1">
+            <div class="col-span-12">
+                <label for="totalabonado" class="f-outputlabel required">Pagado</label>
+            </div>
+            <div class="col-span-12">
+                <label for="totalabonado" class="f-outputtext">{{ingresoordencompra.orden.registro.totalabonado | number:'1.2-2'}}</label>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-2 gap-1">
+            <div class="col-span-12">
+                <label for="totalPendiente" class="f-outputlabel required">Pendiente</label>
+            </div>
+            <div class="col-span-12">
+                <label for="totalPendiente" class="f-outputtext">{{ingresoordencompra.orden.registro.totalapagar - ingresoordencompra.orden.registro.totalabonado |
+                    number:'1.2-2'}}</label>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-span-12">
+        <p-table [value]="lregistros" [scrollable]="true" scrollHeight="400px">
+            <ng-template pTemplate="header">
+                <tr>
+                    <th width="30" class="!text-left">Código</th>
+                    <th width="120" class="!text-left">Tipo pago</th>
+                    <th width="80" class="!text-left">Fecha ingreso</th>
+                    <th width="80" class="!text-left">Banco origen</th>
+                    <th width="80" class="!text-left">Cuenta origen</th>
+                    <th width="80" class="!text-left">Banco destino</th>
+                    <th width="80" class="!text-left">Cuenta destino</th>
+                    <th width="80" class="!text-left">Tipo Cuenta</th>
+                    <th width="50" class="!text-right">Monto</th>
+                    <th width="80" class="!text-left">Estado</th>
+                    <th width="110" class="!text-right">Acciones</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-reg>
+                <tr>
+                    <td width="30" class="!text-left">{{reg.pk}}</td>
+                    <td width="120" class="!text-left">{{reg.mdatos.ntipopago}}</td>
+                    <td width="80" class="!text-left">{{reg.fingreso | fechaentero}}</td>
+                    <td width="80" class="!text-left">{{reg.mdatos.nbancoorigen}} </td>
+                    <td width="80" class="!text-left">{{reg.cuentabancoorg}}</td>
+                    <td width="80" class="!text-left">{{reg.mdatos.nbancodestino}} </td>
+                    <td width="80" class="!text-left">{{reg.cuentabancodest}}</td>
+                    <td width="80" class="!text-left">{{reg.mdatos.ntipocuenta}}</td>
+                    <td width="50" class="!text-right">{{reg.monto | number:'1.2-2'}}</td>
+                    <td width="80" class="!text-left">{{reg.mdatos.nestadopago}}</td>
+                    <td width="120" class="!text-right">
+                        <div class="f-table-actions">
+                            <acciones-reg [componente]="componentehijo" [reg]="reg" [mostrarEditar]="false" [mostrarEliminar]="false">
+                                <button pButton type="submit" name="reportepdf" icon="f-pdf" class="f-btn" *ngIf="['PAG','DVG'].includes(reg.cestadopago) && [2].includes(reg.ctipopago)"
+                                    (click)="descargarReporteVista(reg)"></button>
+
+                                <button pButton type="submit" name="reportepdf" icon="f-pdf" class="f-btn" *ngIf="['PAG','DVG'].includes(reg.cestadopago) && ![2].includes(reg.ctipopago)"
+                                    (click)="descargarReporteBancos(reg)"></button>
+                            </acciones-reg>
+                        </div>
+                    </td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="footer">
+                <tr>
+                    <td colspan="7" style="min-width:560px" class="!text-right">Total:</td>
+                    <td width="80" class="!text-right">
+                        <label class="p-pr-3">{{(totalPagado + this.totalAPagar) | number: '1.2-2'}}</label>
+                    </td>
+                    <td width="80"></td>
+                    <td width="120"></td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </div>
+</div>
+
+<app-jasper #reportevista [componente]="componentehijo" [mostrarexcel]="false" [mostrarpdf]="false"></app-jasper>
+<app-jasper #reporteabncos [componente]="componentehijo" [mostrarexcel]="false" [mostrarpdf]="false"></app-jasper>
+
+<p-dialog appendTo="body" header="Pago transferencia" [(visible)]="mostrarDialogoCuentaBancaria" [modal]="true" position="center" [style]="{width: '40vw'}">
+    <div class="col-span-12">
+        <app-alert-dialog></app-alert-dialog>
+    </div>
+    <form #formDialogo="ngForm" autocomplete="off">
+        <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="ntipopago" class="f-outputlabel required">Tipo pago</label>
+                </div>
+                <div class="col-span-12 md:col-span-9">
+                    <label for="ntipopago" class="f-outputtext">{{registro.mdatos.ntipopago}}</label>
+                </div>
+            </div>
+
+            <div class="col-span-12" *ngIf="[1,5].includes(registro.ctipopago)">
+                <div class="title_separator">
+                    <i class="material-icons">label_outline</i>
+                    <span>Origen</span>
+                </div>
+                <hr />
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="[1,5].includes(registro.ctipopago)">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="cbancoorigen" class="f-outputlabel required">Banco origen</label>
+                </div>
+                <div class="col-span-12 md:col-span-9">
+                    <label for="cbancoorigen" class="f-outputtext">{{registro.mdatos.nbancoorigen}}</label>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="[1,5].includes(registro.ctipopago)">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="cuentabancoorg" class="f-outputlabel required">Cuenta banco origen</label>
+                </div>
+                <div class="col-span-12 md:col-span-9">
+                    <label for="cuentabancoorg" class="f-outputtext">{{registro.cuentabancoorg}}</label>
+                </div>
+            </div>
+
+            <div class="col-span-12" *ngIf="[1,5].includes(registro.ctipopago)">
+                <div class="title_separator">
+                    <i class="material-icons">label_outline</i>
+                    <span>Destino</span>
+                </div>
+                <hr />
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="nbancodestino" class="f-outputlabel required">Banco destino</label>
+                </div>
+                <div class="col-span-12 md:col-span-9">
+                    <label for="nbancodestino" class="f-outputtext">{{registro.mdatos.nbancodestino}}</label>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="ntipocuenta" class="f-outputlabel reqiured">Tipo cuenta destino</label>
+                </div>
+                <div class="col-span-12 md:col-span-9">
+                    <label for="ntipocuenta" class="f-outputtext">{{registro.mdatos.ntipocuenta}}</label>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="cuentabancodest" class="f-outputlabel required">Cuenta banco destino</label>
+                </div>
+                <div class="col-span-12 md:col-span-9">
+                    <label for="cuentabancodest" class="f-outputtext">{{registro.cuentabancodest}}</label>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="monto" class="f-outputlabel required">Monto</label>
+                </div>
+                <div class="col-span-12 md:col-span-3">
+                    <label for="monto" class="f-outputtext">{{registro.monto | number:'1.2-2'}}</label>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="fingreso" class="f-outputlabel required">Fecha ingreso</label>
+                </div>
+                <div class="col-span-12 md:col-span-3">
+                    <label for="fingreso" class="f-outputtext">{{registro.fingreso}}</label>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="cuentabanco" class="f-outputlabel required">Usuario ingreso</label>
+                </div>
+                <div class="col-span-12 md:col-span-3">
+                    <label for="cuentabanco" class="f-outputtext">{{registro.cusuarioing}}</label>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="cuentabanco" class="f-outputlabel required">Estado</label>
+                </div>
+                <div class="col-span-12 md:col-span-3">
+                    <label for="cuentabanco" class="f-outputtext">{{registro.mdatos.nestadopago}}</label>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="registro.cestadopago=='PAG'">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="fpago" class="f-outputlabel required">Fecha de pago</label>
+                </div>
+                <div class="col-span-12 md:col-span-3">
+                    <label for="fpago" class="f-outputtext">{{registro.fpago | fechaentero}}</label>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="registro.cestadopago=='PAG'">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="cusuariopago" class="f-outputlabel required">Usuario pago</label>
+                </div>
+                <div class="col-span-12 md:col-span-3">
+                    <label for="cusuariopago" class="f-outputtext">{{registro.cusuariopago}}</label>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="registro.cestadopago=='ANU'">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="fanulacion" class="f-outputlabel required">Fecha de anulación</label>
+                </div>
+                <div class="col-span-12 md:col-span-3">
+                    <label for="fanulacion" class="f-outputtext">{{registro.fanulacion | fechaentero}}</label>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="registro.cestadopago=='PAG'">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="cusuarioanula" class="f-outputlabel required">Usuario anula</label>
+                </div>
+                <div class="col-span-12 md:col-span-3">
+                    <label for="cusuarioanula" class="f-outputtext">{{registro.cusuarioanula}}</label>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="registro.esanticipo != 0">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="monto" class="f-outputlabel">Comentario</label>
+                </div>
+                <div class="col-span-6 md:col-span-9">
+                    <label for="comentario" class="f-outputtext">{{registro.comentario | uppercase}}</label>
+                </div>
+            </div>
+        </div>
+        <footer>
+            <acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo"></acciones-dialogo>
+        </footer>
+    </form>
+</p-dialog>
+
+
+<p-dialog appendTo="body" header="Pago en cheque" [(visible)]="mostrarDialogoCheque" [modal]="true" position="center" [style]="{width: '40vw'}">
+    <div class="col-span-12">
+        <app-alert-dialog></app-alert-dialog>
+    </div>
+    <form #formDialogo="ngForm" autocomplete="off">
+        <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="ntipopago" class="f-outputlabel required">Tipo pago</label>
+                </div>
+                <div class="col-span-12 md:col-span-9">
+                    <label for="ntipopago" class="f-outputtext">{{registro.mdatos.ntipopago}}</label>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="ntipocuenta" class="f-outputlabel reqiured">Tipo cuenta</label>
+                </div>
+                <div class="col-span-12 md:col-span-9">
+                    <label for="ntipocuenta" class="f-outputtext">{{registro.mdatos.ntipocuenta}}</label>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="nbancoorg" class="f-outputlabel required">Banco origen</label>
+                </div>
+                <div class="col-span-12 md:col-span-9">
+                    <label for="nbancoorg" class="f-outputtext">{{registro.mdatos.nbancoorigen}}</label>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="cuentabancoorg" class="f-outputlabel required">Cuenta banco origen</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <label for="cuentabancoorg" class="f-outputtext">{{registro.cuentabancoorg}}</label>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="numcheque" class="f-outputlabel required">No. cheque</label>
+                </div>
+                <div class="col-span-12 md:col-span-3">
+                    <label for="cuentabanco" class="f-outputtext">{{registro.numcheque}}</label>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="monto" class="f-outputlabel required">Monto</label>
+                </div>
+                <div class="col-span-12 md:col-span-3">
+                    <label for="monto" class="f-outputtext">{{registro.monto | number:'1.2-2'}}</label>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="fdescripcion" class="f-outputlabel">Descripción</label>
+                </div>
+                <div class="col-span-12 md:col-span-9">
+                    <textarea variant="filled" class="!w-full" pTextarea name="descripcion" [(ngModel)]="registro.descripcion" rows="3" [disabled]="true"></textarea>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="cuentabanco" class="f-outputlabel required">Estado</label>
+                </div>
+                <div class="col-span-12 md:col-span-3">
+                    <label for="cuentabanco" class="f-outputtext">{{registro.mdatos.nestadopago}}</label>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="registro.cestadopago=='PAG'">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="fpago" class="f-outputlabel required">Fecha de pago</label>
+                </div>
+                <div class="col-span-12 md:col-span-3">
+                    <label for="fpago" class="f-outputtext">{{registro.fpago | fechaentero}}</label>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="registro.cestadopago=='PAG'">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="cusuariopago" class="f-outputlabel required">Usuario pago</label>
+                </div>
+                <div class="col-span-12 md:col-span-3">
+                    <label for="cusuariopago" class="f-outputtext">{{registro.cusuariopago}}</label>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="registro.cestadopago=='ANU'">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="fanulacion" class="f-outputlabel required">Fecha de anulación</label>
+                </div>
+                <div class="col-span-12 md:col-span-3">
+                    <label for="fanulacion" class="f-outputtext">{{registro.fanulacion | fechaentero}}</label>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="registro.cestadopago=='ANU'">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="cusuarioanula" class="f-outputlabel required">Usuario anula</label>
+                </div>
+                <div class="col-span-12 md:col-span-3">
+                    <label for="cusuarioanula" class="f-outputtext">{{registro.cusuarioanula}}</label>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="registro.esanticipo != 0">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="monto" class="f-outputlabel">Comentario</label>
+                </div>
+                <div class="col-span-6 md:col-span-9">
+                    <label for="comentario" class="f-outputtext">{{registro.comentario | uppercase}}</label>
+                </div>
+            </div>
+        </div>
+        <footer>
+            <acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo"></acciones-dialogo>
+        </footer>
+    </form>
+</p-dialog>

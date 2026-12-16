@@ -1,0 +1,43 @@
+<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+    <div class="col-span-12">
+        <p-table [value]="lregistros" [scrollable]="true" scrollHeight="500px">
+            <ng-template pTemplate="caption">
+                <div class="text-lg font-bold">Productos que se entregan a la bodega: {{mcampos.nbodegadestino}}</div>
+            </ng-template>
+
+            <ng-template pTemplate="header">
+                <tr>
+                    <th width="80" class="!text-left">Código</th>
+                    <th class="!text-left">Nombre Producto</th>
+                    <th width="120" class="!text-right">Precio unitario</th>
+                    <th width="80" class="!text-right">Cantidad</th>
+                    <th width="80" class="!text-right">Total</th>
+                    <!-- <th width="100" class="!text-right">Cantidad Envia</th> -->
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-reg>
+                <tr>
+                    <td width="80" class="!text-left">{{reg.pk.coperacion}}</td>
+                    <td class="!text-left">{{reg.mdatos.nombre}}</td>
+                    <td width="120" class="!text-right">{{reg.costounitario | number:'1.7-7'}}</td>
+                    <td width="80" class="!text-right">{{reg.cantidad}}</td>
+                    <td width="80" class="!text-right">{{reg.costototal | number:'1.2-2'}}</td>
+                    <!-- <td width="100" class="!text-right">{{reg.mdatos.cantidadenvia}}</td> -->
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="footer">
+                <tr>
+                    <td colspan="4" class="!text-right">Total Registros: </td>
+                    <td class="!text-right">
+                        <p-inputgroup>
+                            <label for="pk" class="f-outputtext">{{ lregistros.length }}</label>
+                        </p-inputgroup>
+                    </td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="summary">
+            </ng-template>
+        </p-table>
+
+    </div>
+</div>

@@ -1,0 +1,82 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-7">
+			<div class="col-span-12 gap-1 mb-2">
+				<app-lov-oper-cartera (eventoOperCartera)="fijarLovOperacionCarteraSelec($event)" [componentePadre]="componentehijo"></app-lov-oper-cartera>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1">
+				<div class="col-span-12 md:col-span-3">
+					<label for="efectivo" class="f-outputlabel"> Efectivo:</label>
+				</div>
+				<div class="col-span-12 md:col-span-2">
+					<p-inputgroup>
+						<p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+						<input class="!w-full" id="efectivo" name="efectivo" type="text" pInputText [ngModel]="mcampos.efectivo" numero [disabled]="true" />
+					</p-inputgroup>
+				</div>
+			</div>
+			<div class="grid grid-cols-12 col-span-12 gap-1">
+				<!--div class="col-span-12 md:col-span-3">
+				<label for="cheques" class="f-outputlabel"> Cheques:</label>
+			</div>
+			<div class="col-span-12 md:col-span-2">
+				<p-inputgroup>
+					<p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+					<input class="!w-full" id="cheques" name="cheques" type="text" pInputText [ngModel]="mcampos.cheques" numero [disabled]="true" />
+				</p-inputgroup>
+			</div-->
+				<div class="grid grid-cols-12 col-span-12 gap-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="credito" class="f-outputlabel"> Crédito cuentas:</label>
+					</div>
+					<div class="col-span-12 md:col-span-2">
+						<p-inputgroup>
+							<p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+							<input class="!w-full" id="credito" name="credito" type="text" pInputText [ngModel]="mcampos.credito" numero [disabled]="true" />
+						</p-inputgroup>
+					</div>
+				</div>
+			</div>
+		</div>
+	</form>
+
+	<div class="f-datacontent justify-center">
+		<div class="col-span-12 md:col-span-8 lg:col-span-6">
+			<p-table [value]="lregistros" [scrollable]="true">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Desembolso en caja</div>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th>Rubro</th>
+						<th class="!text-right">Monto</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td>{{reg.nombre}}</td>
+						<td>
+							<p-inputgroup>
+								<p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+								<input class="!w-full" [name]="reg.nombre" pInputText [(ngModel)]="reg.monto" numero maxlength="10" style="text-align:right" [disabled]="true" />
+							</p-inputgroup>
+						</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="footer">
+					<tr>
+						<td class="!text-right">TOTAL: </td>
+						<td class="!text-right">{{rqMantenimiento.monto | number:'1.2-2' }}</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary">
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>

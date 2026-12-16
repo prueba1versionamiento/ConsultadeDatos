@@ -1,0 +1,128 @@
+<div class="f-contenedor-transaccion">
+
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+				<ng-template pTemplate="caption">
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="130" class="!text-left">Entidad Financiera</th>
+						<th class="!text-left">Tipo Cuenta</th>
+						<th width="130" class="!text-left">Moneda</th>
+						<th width="100" class="!text-left">Pais</th>
+						<th class="!text-left">SALDO</th>
+						<th> Acciones</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td width="130" class="!text-left">
+							{{reg.mdatos.nentidadfinanciera}}
+						</td>
+						<td class="!text-left">{{reg.mdatos.ntipcuenta}}</td>
+						<td width="130" class="!text-left">{{reg.mdatos.nmoneda}}</td>
+						<td width="130" class="!text-left">{{reg.mdatos.npais}}</td>
+						<td class="!text-left">{{reg.saldo | currency }}</td>
+						<td width="100">
+							<div class="f-table-actions">
+								<acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary">
+					<div class="f-acciones-footer" *ngIf="ins">
+						<button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+					</div>
+				</ng-template>
+			</p-table>
+		</div>
+
+	</div>
+	<app-lov-catalogos-detalle (eventoCliente)="fijarLovCatalogos($event)"></app-lov-catalogos-detalle>
+	<p-dialog appendTo="body" header="Detalle Financiero" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" [style]="{width: '1200px'}">
+		<app-alert-dialog></app-alert-dialog>
+		<form #formDetFinanciero="ngForm" autocomplete="off">
+			<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+						<div class="col-span-12 md:col-span-3">
+							<label for="cpaisdir" class="f-outputlabel required">Entidad Financiera
+							</label>
+						</div>
+						<div class="col-span-12 md:col-span-2">
+							<input class="!w-full" id="entidadfincdetalle" name="entidadfincdetalle" type="text" pInputText [(ngModel)]="registro.entidadfincdetalle" required [readOnly]="true" />
+						</div>
+						<div class="col-span-12 md:col-span-5">
+							<input class="!w-full" id="nentidadfinanciera" name="nentidadfinanciera" type="text" pInputText [(ngModel)]="registro.mdatos.nentidadfinanciera" [disabled]="true" />
+						</div>
+						<div class="col-span-12 md:col-span-1">
+							<button pButton type="button" id="loventidadfin" name="loventidadfin" (click)="mostrarLovCatalogo(entidadfinccatalogo)" icon="pi pi-directions" class="p-button-rounded"
+								*ngIf="editable">
+							</button>
+						</div>
+					</div>
+
+					<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+						<div class="col-span-12 md:col-span-3">
+							<label for="cpaisdir" class="f-outputlabel required">Tipo de Cuenta
+							</label>
+						</div>
+
+						<div class="col-span-12 md:col-span-2">
+							<input class="!w-full" id="tipocuentacdetalle" name="tipocuentacdetalle" type="text" pInputText [(ngModel)]="registro.tipocuentacdetalle" required [readOnly]="true" />
+						</div>
+						<div class="col-span-12 md:col-span-5">
+							<input class="!w-full" id="ntipcuenta" name="ntipcuenta" type="text" pInputText [(ngModel)]="registro.mdatos.ntipcuenta" [disabled]="true" />
+						</div>
+						<div class="col-span-12 md:col-span-1">
+							<button pButton type="button" id="loventidadfin" name="loventidadfin" (click)="mostrarLovCatalogo(tipocuentaccatalogo)" icon="pi pi-directions" class="p-button-rounded"
+								*ngIf="editable">
+							</button>
+						</div>
+					</div>
+					<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+						<div class="col-span-12 md:col-span-3">
+							<label for="cpaisdir" class="f-outputlabel required">Moneda
+							</label>
+						</div>
+						<div class="col-span-12 md:col-span-6">
+							<p-select class="w-full" appendTo="body" id="lmoneda" name="lmoneda" [options]="lmoneda" [(ngModel)]="registro.cmoneda" required [filter]="true" filterBy="label"
+								[disabled]="!editable" (onChange)="changeMoneda($event)"></p-select>
+						</div>
+					</div>
+					<app-lov-paises (eventoCliente)=fijarLovPais($event)></app-lov-paises>
+					<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+						<div class="col-span-12 md:col-span-3">
+							<label for="cpais" class="f-outputlabel required">Pais
+							</label>
+						</div>
+						<div class="col-span-2 md:col-span-2">
+							<input class="!w-full" name="cpais" type="text" pInputText [(ngModel)]="registro.cpais" required [disabled]="!editable" [readOnly]="editable" />
+						</div>
+						<div class="col-span-9 md:col-span-5">
+							<input class="!w-full" type="text" pInputText name="npais" [(ngModel)]="registro.mdatos.npais" [disabled]="true" />
+						</div>
+						<div class="col-span-1 md:col-span-1">
+							<button pButton type="button" name="lovpais" (click)="mostrarLovPais()" *ngIf="editable" icon="pi pi-directions" class="p-button-rounded f-float-right">
+							</button>
+						</div>
+					</div>
+					<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+						<div class="col-span-12 md:col-span-3">
+							<label for="saldo" class="f-outputlabel required">Saldo
+							</label>
+						</div>
+						<div class="col-span-12 md:col-span-6">
+							<p-inputNumber [(ngModel)]="registro.saldo" inputId="saldo" name="saldo" mode="currency" currency="USD" locale="en-US">
+							</p-inputNumber>
+						</div>
+					</div>
+				</div>
+			</div>
+			<acciones-dialogo [formAcciones]="formDetFinanciero" [componente]="componentehijo"></acciones-dialogo>
+		</form>
+	</p-dialog>
+</div>

@@ -1,0 +1,96 @@
+<div class="f-contenedor-transaccion grid grid-cols-12">
+    <div class="col-span-12">
+        <acciones-cabecera [componente]="componentehijo" metodoGrabar="grabarComprobante">
+            <p-button [raised]="true" label="Validar y Grabar" icon="pi pi-save" (click)="validarComprobante()" />
+        </acciones-cabecera>
+        <app-jasper #tblapagos [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporte" clasealineacion="f-float-right" [grid]="true"></app-jasper>
+    </div>
+</div>
+<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-2 border border-1">
+
+    <div class="grid grid-cols-12 col-span-12 sm:col-span-4 gap-1">
+        <div class="col-span-12 md:col-span-5">
+            <label for="sucursal" class="f-outputlabel required">Sucursal registro</label>
+        </div>
+        <div class="col-span-12 md:col-span-7">
+            <p-select class="w-full" appendTo="body" name="sucursal" [options]="lsucursales" [(ngModel)]="comprobanteComponent.registro.csucursal" required [filter]="true" filterBy="label"
+                (onChange)="fijarListaAgencias($event.value)" [disabled]="!editable || grabocomp"></p-select>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-12 col-span-12 sm:col-span-4 gap-1">
+        <div class="col-span-12 md:col-span-4">
+            <label for="fecha" class="f-outputlabel required">Fecha Contable</label>
+        </div>
+        <div class="col-span-12 md:col-span-8">
+            <p-datepicker fluid appendTo="body" styleClass="!w-full" name="fcontable" [(ngModel)]="comprobanteComponent.registro.mdatos.pk.fcontable" [showIcon]="true" [monthNavigator]="true"
+                [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual" [disabled]="!editable || grabocomp" [dateFormat]="formatofecha" required showButtonBar="true"></p-datepicker>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-12 col-span-12 sm:col-span-4">
+        <div class="col-span-12 md:col-span-5">
+            <label for="ccomprobante" class="f-outputlabel">Us.Ingreso</label>
+        </div>
+        <div class="col-span-12 md:col-span-7">
+            <input class="!w-full" type="text" pInputText name="cusuarioing" [(ngModel)]="comprobanteComponent.registro.cusuario" maxlength="20" [readOnly]="true" />
+        </div>
+    </div>
+
+    <div class="grid grid-cols-12 col-span-12 sm:col-span-4">
+        <div class="col-span-12 md:col-span-4">
+            <label for="agencia" class="f-outputlabel required">Agencia registro</label>
+        </div>
+        <div class="col-span-12 md:col-span-8">
+            <p-select class="w-full" appendTo="body" name="agencia" [options]="lagencias" [(ngModel)]="comprobanteComponent.registro.cagencia" required [filter]="true" filterBy="label"
+                [disabled]="!editable || grabocomp"></p-select>
+        </div>
+    </div>
+    <div class="grid grid-cols-12 col-span-12 sm:col-span-4">
+        <div class="col-span-12 md:col-span-4">
+            <label for="fpnombre" class="f-outputlabel">Plantilla</label>
+        </div>
+        <div class="col-span-9 md:col-span-1">
+            <button pButton type="button" name="lovplantillasComprobante" (click)="mostrarlovplantillasComprobante()" icon="pi pi-directions" class="p-button-rounded"
+                *ngIf="!(!editable || grabocomp)"></button>
+        </div>
+        <div class="col-span-9 md:col-span-5">
+            <input class="!w-full" type="text" pInputText name="fcplantilla" [(ngModel)]="comprobanteComponent.registro.cplantilla" [readOnly]="true" />
+        </div>
+        <div class="col-span-1 md:col-span-2">
+            <input class="!w-full" type="text" pInputText name="fpnombre" [(ngModel)]="comprobanteComponent.registro.mdatos.nplantilla" [readOnly]="true" />
+        </div>
+        <app-lov-plantillas-comprobante (eventoCliente)="fijarLovPlantillasComprobante($event)"></app-lov-plantillas-comprobante>
+    </div>
+
+    <div class="grid grid-cols-12 col-span-12 sm:col-span-4">
+        <div class="col-span-12 md:col-span-5">
+            <label for="ccomprobante" class="f-outputlabel">No.Comprobante</label>
+        </div>
+        <div class="grid grid-cols-12 gap-1 col-span-12 md:col-span-7">
+            <div class="col-span-12 md:col-span-10">
+                <input class="!w-full" type="text" pInputText name="ccomprobante" [(ngModel)]="comprobanteComponent.mfiltros.pk_ccomprobante" maxlength="20" [readOnly]="true" />
+            </div>
+
+            <div class="col-span-1 md:col-span-2 flex justify-end">
+                <button pButton type="button" id="lovcomprobantes" name="lovcomprobantes" (click)="mostrarlovcomprobantes()" icon="pi pi-directions" class="p-button-rounded"></button>
+            </div>
+            <app-lov-comprobantes (eventoCliente)="fijarLovComprobantesSelec($event)"></app-lov-comprobantes>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-2">
+        <div class="col-span-12">
+            <label for="comentario" class="f-outputlabel-normal-center required">Comentario</label>
+        </div>
+        <div class="col-span-12">
+            <textarea variant="filled" class="!w-full" pTextarea name="comentario" [(ngModel)]="comprobanteComponent.registro.comentario" required mayusculas maxlength="500" rows="4"
+                [disabled]="!editable"></textarea>
+        </div>
+    </div>
+</form>
+
+
+<app-comprobante></app-comprobante>
+
+<app-detalle></app-detalle>

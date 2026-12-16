@@ -1,0 +1,173 @@
+<app-cargo-organizacional-core [componenteprincipal]="componentehijo"></app-cargo-organizacional-core>
+<div class="f-contenedor-transaccion">
+
+    <form #formFiltros="ngForm" class="f-filtros grid border border-1 " autocomplete="off">
+        <div class="col-span-12 flex" style="justify-content: space-between;">
+            <button pButton type="button" label="Previsualizar" class="mr-2 f-btn" icon="pi pi-search" (click)="previsualizar()"></button>
+            @if (mcampos.filtroseleccionado == "P") {
+            <button pButton type="button" label="Aprobar todo" class="mr-2 f-btn" icon="pi pi-check-circle" (click)="aprobarTodo()"></button>
+            <button pButton type="button" label="Sincronicar estados activos a talento humano" class="mr-2  f-btn" icon="pi pi-undo" (click)="sincronizarEstadosActivos()"></button>
+            }
+        </div>
+        <div class="grid grid-cols-12 col-span-7 gap-1">
+            <div class="col-span-3 md:col-span-3">
+                <label for="activo" class="f-outputlabel">Activo?</label>
+            </div>
+            <div class="col-span-3 md:col-span-6">
+                <p-selectButton [unselectable]="true" styleClass="!w-full" style="width: 100% !important;" name="factivo" [options]="lactivos" [(ngModel)]="mcampos.filtroseleccionado"
+                    (onChange)="consultar()"></p-selectButton>
+            </div>
+        </div>
+    </form>
+
+    <div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12">
+            <p-treeTable [value]="root" selectionMode="single" [(selection)]="nodoSeleccionado" dataKey="reg.pk.carea" styleClass="p-treetable-gridlines">
+                <ng-template pTemplate="caption">
+                    <!-- <div class="text-lg font-bold"></div> -->
+                    <!-- <acciones-consulta [componente]="componentehijo" [anterior]="false" [siguiente]="false"></acciones-consulta> -->
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="150" class="text-500">Orden</th>
+                        <th width="120" class="text-right text-500">Tipo</th>
+                        <th class="text-left text-500">Nombre</th>
+                        <th width="60" class="text-center text-500">Por Aprobar</th>
+                        <th width="60" class="text-center text-500">Activo</th>
+                        <th width="60" class="text-center text-500">Activo en Procesos</th>
+                        <th width="150" class="text-500">Acciones</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-rowNode let-data="rowData">
+                    <tr [ttRow]="rowNode" [ttSelectableRow]="rowNode">
+                        <td>
+                            <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
+                            {{data.reg.orden}}
+                        </td>
+                        <td class="!text-right">
+                            <span *ngIf="data.reg.pk.carea>=0">
+                                <span class="p-button p-button-icon-only p-button-outlined ml-1 mb-1"
+                                    style="height: 1.5rem; width: 100%;background-color: {{data.reg.mdatos.bgcolor}};color: {{data.reg.mdatos.txtcolor}};">
+                                    {{data.reg.mdatos.ntipoarea}}</span>
+                            </span>
+                        </td>
+                        <td class="!text-left">{{data.nombre}}</td>
+                        <td class="!text-center">
+                            <p-checkbox size="large" [(ngModel)]="data.reg.aprobadoth" [binary]="true" [disabled]="true" *ngIf="data.reg.pk.carea>=0"></p-checkbox>
+                        </td>
+                        <td class="!text-center">
+                            <p-checkbox size="large" [(ngModel)]="data.reg.activo" [binary]="true" [disabled]="true" *ngIf="data.reg.pk.carea>=0"></p-checkbox>
+                        </td>
+                        <td class="!text-center">
+                            <p-checkbox size="large" [(ngModel)]="data.reg.activoenprocesos" [binary]="true" [disabled]="true" *ngIf="data.reg.pk.carea>=0"></p-checkbox>
+                        </td>
+                        <td class="!text-right">
+                            <div class="f-table-actions">
+                                <button *ngIf="data.reg.pk.carea>=0" type="button" pButton icon="pi pi-plus" (click)="cargoOrg.seleccionaRegistroArea(data)" class="p-button-secondary p-button-rounded"
+                                    style="margin: 0px 1px;">
+                                </button>
+                                <app-acciones-arbol [componente]="componentehijo" [nodo]="rowNode" [mostrarEditar]="data.reg.pk.carea>=0"></app-acciones-arbol>
+
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+            </p-treeTable>
+        </div>
+    </div>
+</div>
+
+<app-lov-areas (eventoLov)=fijarLovArea($event)></app-lov-areas>
+
+<p-dialog appendTo="body" header="" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center">
+    <form #formDialogoProv="ngForm" autocomplete="off">
+        <div class="f-dialogo" style="max-width: 650px">
+            <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="carea" class="f-outputlabel">Código</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-3">
+                        <label class="f-outputtext">{{registro.pk.carea}}</label>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="nombre" class="f-outputlabel required">Nombre</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-9">
+                        <input class="!w-full" type="text" pInputText name="nombre" [(ngModel)]="registro.nombre" required mayusculas maxlength="60" [disabled]="!editable || tran == 18" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="tipoitem" class="f-outputlabel required">Tipo</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-6">
+                        <p-select class="w-full" appendTo="body" name="tipoitem" [options]="ltipoarea" [(ngModel)]="registro.ctipoarea" [disabled]="!editable || tran == 18"
+                            (onChange)="registrarEtiqueta(registro, ltipoarea, 'ctipoarea', 'ntipoarea', 'pk', 'nombre');" required optionLabel="nombre" optionValue="pk" [filter]="true"
+                            filterBy="nombre" appendTo="body"></p-select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="orden" class="f-outputlabel required">Orden</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-1">
+                        <input class="!w-full" type="text" pInputText name="orden" [(ngModel)]="registro.orden" required entero maxlength="2" [disabled]="!editable || tran == 18" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="activo" class="f-outputlabel">Activo?</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <p-checkbox size="large" name="activo" [(ngModel)]="registro.activo" [binary]="true" [disabled]="!editable || tran == 18"></p-checkbox>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="aprobadoth" class="f-outputlabel">Aprobar?</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <p-checkbox size="large" name="aprobadoth" [(ngModel)]="registro.aprobadoth" [binary]="true" [disabled]="!editable"></p-checkbox>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="registro.pk.carea!=-1">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="careapadre" class="f-outputlabel required">Área padre</label>
+                    </div>
+                    <div class="col-span-2 md:col-span-1">
+                        <input class="!w-full" type="text" pInputText name="careapadre" [(ngModel)]="registro.careapadre" [readOnly]="true" />
+                    </div>
+                    <div class="col-span-8 md:col-span-6">
+                        <input class="!w-full" type="text" pInputText name="nareapadre" [(ngModel)]="registro.mdatos.nareapadre" [readOnly]="true" />
+                    </div>
+                    <div class="col-span-2 md:col-span-2">
+                        <button pButton type="button" name="lovtransacciones" (click)="mostrarLovArea()" icon="pi pi-directions" class="p-button-rounded" [disabled]="!editable || tran == 18"></button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </form>
+    <footer>
+        <acciones-dialogo [formAcciones]="formDialogoProv" [componente]="componentehijo"></acciones-dialogo>
+    </footer>
+</p-dialog>
+
+<p-dialog appendTo="body" header="Diagrama" [(visible)]="mostrarDialogoDiagrama" [modal]="true" position="center" [breakpoints]="{'960px': '75vw', '640px': '100vw'}"
+    [style]="{width: '100%', height:'100%'}" appendTo="body">
+    <div class="col-span-12">
+        <app-cons-organizacional></app-cons-organizacional>
+    </div>
+    <footer>
+        <button type="button" class="w-full" pButton icon="pi pi-check-circle" (click)="mostrarDialogoDiagrama=false" label="Cerrar" class="f-btn p-button-warn mr-5"></button>
+    </footer>
+</p-dialog>

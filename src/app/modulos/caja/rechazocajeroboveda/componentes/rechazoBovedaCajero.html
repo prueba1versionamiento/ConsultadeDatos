@@ -1,0 +1,105 @@
+<div class="f-contenedor-transaccion col-span-12 md:col-span-10 md:col-start-2">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+	<div class="grid grid-cols-12">
+		<div class="col-span-12 md:col-span-8 md:col-start-3">
+			<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-2">
+						<label for="fcusuario" class="f-outputlabel">Usuario</label>
+					</div>
+					<div class="col-span-2 md:col-span-3">
+						<input class="!w-full" id="fcusuarioorigen" name="fcusuarioorigen" type="text" pInputText [(ngModel)]="mcampos.cusuarioorigen" [readOnly]="true" />
+					</div>
+					<div class="col-span-12 md:col-span-1"></div>
+					<div class="col-span-12 md:col-span-2">
+						<label for="fcusuario" class="f-outputlabel">Fecha</label>
+					</div>
+					<div class="col-span-9 md:col-span-3">
+						{{integerToFormatoFecha(mcampos.ftrabajo)}}
+					</div>
+					<div class="col-span-1 md:col-span-1">
+						<button pButton type="button" id="lovusuario" name="lovusuario" (click)="mostrarLovCajaTransferencia()" icon="pi pi-directions" class="p-button-rounded" autofoco>
+						</button>
+					</div>
+					<app-lov-caja-transaccion (eventoCliente)="fijarLovCajaTransferenciaSelec($event)"></app-lov-caja-transaccion>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-2">
+						<label for="comentario" class="f-outputlabel">Comentario de rechazo</label>
+					</div>
+					<div class="col-span-12 md:col-span-10">
+						<textarea variant="filled" class="!w-full" pTextarea name="comentario" [(ngModel)]="mcampos.comentario" mayusculas maxlength="400" rows="6" required></textarea>
+					</div>
+				</div>
+			</form>
+
+			<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+				<div class="col-span-12">
+					<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" #tbldenomina sortField="pk.cdenominacion">
+						<ng-template pTemplate="caption">
+							<div class="text-lg font-bold">Recepción de cajero a bóveda.</div>
+						</ng-template>
+
+						<ng-template pTemplate="header">
+							<tr>
+								<th>Denominacion</th>
+								<th class="!text-right">Valor</th>
+								<th class="!text-right">Cantidad</th>
+								<th class="!text-right">Total</th>
+							</tr>
+						</ng-template>
+						<ng-template pTemplate="body" let-reg>
+							<tr>
+								<td>{{reg.mdatos.n_tipodenominacion}}</td>
+								<td class="!text-right">{{reg.valordenominacion}}</td>
+								<td class="!text-right">{{reg.cantidad}}</td>
+								<td class="!text-right">
+									<p-inputgroup styleClass="px-3">
+										<p-inputgroup-addon>
+											<i class="pi pi-dollar"></i>
+										</p-inputgroup-addon>
+										<div class="p-inputtext p-component text-right">
+											{{reg.total | number:'1.2-2'}}
+										</div>
+									</p-inputgroup>
+								</td>
+							</tr>
+						</ng-template>
+						<ng-template pTemplate="footer">
+							<tr>
+								<td colspan="3" class="!text-right">Total: </td>
+								<td class="!text-right">
+									<p-inputgroup>
+										<p-inputgroup-addon>
+											<i class="pi pi-dollar"></i>
+										</p-inputgroup-addon>
+										<div class="p-inputtext p-component text-right">
+											{{ totalN | number:'1.2-2' }}
+										</div>
+									</p-inputgroup>
+								</td>
+							</tr>
+						</ng-template>
+						<ng-template pTemplate="summary">
+						</ng-template>
+					</p-table>
+
+				</div>
+			</div>
+
+			<div class="f-datacontent grid grid-cols-12 gap-1" *ngIf="tran === 123">
+				<div class="grid grid-cols-12 col-span-6 gap-1">
+					<div class="col-span-12 md:col-span-3">
+						<label class="f-outputlabel">Descargar reporte</label>
+					</div>
+					<div class="col-span-12 md:col-span-8">
+						<app-jasper #reptransacefe [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporte"></app-jasper>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

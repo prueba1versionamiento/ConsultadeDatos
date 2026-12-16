@@ -1,0 +1,201 @@
+<div class="f-contenedor-transaccion">
+  <div class="f-acciones-cabecera grid grid-cols-1">
+    <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+  </div>
+
+  <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+    <div class="col-span-12">
+      <p-table [value]="lregistros" [scrollable]="true" dataKey="idreg">
+        <ng-template pTemplate="caption">
+          <div class="text-lg font-bold">Mantenimiento Empleados</div>
+          <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+        </ng-template>
+        <ng-template pTemplate="header">
+          <tr>
+            <th class="!text-right">Código</th>
+            <th class="!text-left">Nombre</th>
+            <th class="!text-center">Discapacidad</th>
+            <th class="!text-center">Carnet Discapacidad</th>
+            <th class="!text-center">% Discapacidad</th>
+            <th class="!text-center">Tipo sangre</th>
+            <th class="!text-center">Licencia</th>
+            <th class="!text-center">Enfermedad</th>
+            <th class="!text-center">Hijos</th>
+            <th class="!text-center">Acciones</th>
+          </tr>
+          <tr class="f-filtros-tbl">
+            <th class="!text-right">
+              <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="fcempleado" placeholder="Filtro" [(ngModel)]="mfiltros.pk" entero maxlength="2"
+                  autofoco (keyup.enter)="consultar()" /></p-floatlabel>
+            </th>
+            <th class="!text-left">
+              <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="fusuario" placeholder="Filtro" [(ngModel)]="mfiltros.cusuarioing" mayusculas
+                  maxlength="60" (keyup.enter)="consultar()" /></p-floatlabel>
+            </th>
+            <th></th>
+            <th></th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-reg>
+          <tr>
+            <td class="text-left text-sm-center">
+              {{reg.pk.cpersona}}
+            </td>
+            <td class="text-left text-sm-center">
+              {{reg.cusuarioing}}
+            </td>
+            <td class="text-left text-sm-center">
+              {{reg.mdatos.ctipodiscapacidaddetalle}}
+            </td>
+            <td class="text-left text-sm-center">
+              {{reg.carnetdiscapacitado}}
+            </td>
+            <td class="text-left text-sm-center">
+              {{reg.porcentajediscapacidad}}
+            </td>
+            <td class="text-left text-sm-center">
+              {{reg.mdatos.ctiposangredetalle}}
+            </td>
+            <td class="text-left text-sm-center">
+              {{reg.ctipolicenciadetalle}}
+            </td>
+            <td class="text-left text-sm-center">
+              {{reg.nombreennfermedad}}
+            </td>
+            <td class="text-left text-sm-center">
+              {{reg.numerohijos}}
+            </td>
+
+            <td class="!text-center">
+              <div class="f-table-actions">
+                <acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+              </div>
+            </td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="summary">
+          <div class="f-acciones-footer" *ngIf="ins">
+            <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+          </div>
+        </ng-template>
+      </p-table>
+    </div>
+  </div>
+</div>
+
+
+
+<p-dialog appendTo="body" header="Mantenimiento Empleado" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" [style]="{width: '700px'} " [contentStyle]="{'overflow':'visible'}">
+  <form #formDialogo="ngForm" autocomplete="off">
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-3">
+          <label for="pk_cpersona" class="f-outputlabel">Persona</label>
+        </div>
+        <div class="col-span-2 md:col-span-1">
+          <input class="!w-full" id="pk_cpersona" name="pk_cpersona" type="text" pInputText [(ngModel)]="registro.pk.cpersona" required [disabled]="!editable || !registro.esnuevo" />
+        </div>
+        <div class="col-span-9 md:col-span-6">
+          <input class="!w-full" type="text" pInputText name="npersona" [(ngModel)]="registro.mdatos.npersona" [readOnly]="true" [disabled]="!editable || !registro.esnuevo" />
+        </div>
+        <div class="col-span-1 md:col-span-1">
+          <button pButton type="button" name="lovpersonas" (click)="mostrarLovPersonas()" icon="pi pi-directions" class="p-button-rounded" [disabled]="!editable || !registro.esnuevo">
+          </button>
+        </div>
+        <app-lov-personas (eventoCliente)="fijarLovPersonasSelec($event)"></app-lov-personas>
+      </div>
+
+
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-3">
+          <label for="discapacidad" class="f-outputlabel">Discapacidad</label>
+        </div>
+        <div class="col-span-12 md:col-span-9">
+          <p-checkbox size="large" name="discapacidad" [(ngModel)]="registro.tienediscapacidad" [binary]="true" [disabled]="!editable"></p-checkbox>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-3">
+          <label for="tdiscapacidad" class="f-outputlabel">Tipo Discapacidad</label>
+        </div>
+        <div class="col-span-12 md:col-span-4">
+          <p-select class="w-full" appendTo="body" name="tipodisca" [options]="ltipodiscapacidad" [(ngModel)]="registro.ctipodiscapacidaddetalle" required
+            (onChange)="registrarEtiqueta(registro, ltipodiscapacidad, 'ctipodiscapacidaddetalle', 'ctipodiscapacidaddetalle')" [disabled]="!editable" [filter]="true" filterBy="label"></p-select>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+          <div class="col-span-12 md:col-span-3">
+            <label for="pordisca" class="f-outputlabel required">Porcentaje</label>
+          </div>
+          <div class="col-span-12 md:col-span-1">
+            <input class="!w-full" type="text" pInputText name="pordisca" [(ngModel)]="registro.porcentajediscapacidad" required maxlength="3" [disabled]="!editable" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+          <div class="col-span-12 md:col-span-3">
+            <label for="carnet" class="f-outputlabel required">Carnet</label>
+          </div>
+          <div class="col-span-12 md:col-span-3">
+            <input class="!w-full" type="text" pInputText name="carnet" [(ngModel)]="registro.carnetdiscapacitado" required maxlength="12" [disabled]="!editable" />
+          </div>
+        </div>
+
+
+      </div>
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-3">
+          <label for="tsangre" class="f-outputlabel">Tipo Sangre</label>
+        </div>
+        <div class="col-span-12 md:col-span-2">
+          <p-select class="w-full" appendTo="body" name="tiposangre" [options]="ltiposangre" [(ngModel)]="registro.ctiposangredetalle" required
+            (onChange)="registrarEtiqueta(registro, ltiposangre, 'ctiposangredetalle', 'ctiposangredetalle')" [disabled]="!editable" [filter]="true" filterBy="label"></p-select>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-3">
+          <label for="licencia" class="f-outputlabel required">Licencia</label>
+        </div>
+        <div class="col-span-12 md:col-span-9">
+          <p-select class="w-full" appendTo="body" name="tipolicencia" [options]="ltipolicencia" [(ngModel)]="registro.ctipolicenciadetalle" required
+            (onChange)="registrarEtiqueta(registro, ltipolicencia, 'ctipolicenciadetalle', 'ntipolicencia')" [disabled]="!editable" [filter]="true" filterBy="label"></p-select>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-3">
+          <label for="enfermedadc" class="f-outputlabel">Enfermedad Catastrofica</label>
+        </div>
+        <div class="col-span-12 md:col-span-9">
+          <p-checkbox size="large" name="enfermedadc" [(ngModel)]="registro.tieneenfermedadcatastrofica" [binary]="true" [disabled]="!editable"></p-checkbox>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-3">
+          <label for="enfercatas" class="f-outputlabel required">Enfermedad Catastrofica</label>
+        </div>
+        <div class="col-span-12 md:col-span-9">
+          <input class="!w-full" type="text" pInputText name="enfercatas" [(ngModel)]="registro.nombreennfermedad" mayusculas maxlength="40" [disabled]="!editable" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-3">
+          <label for="hijos" class="f-outputlabel required">Hijos</label>
+        </div>
+        <div class="col-span-12 md:col-span-1">
+          <input class="!w-full" type="text" pInputText name="hijos" [(ngModel)]="registro.numerohijos" mayusculas maxlength="3" [disabled]="!editable" />
+        </div>
+      </div>
+
+    </div>
+    <footer>
+      <acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo"></acciones-dialogo>
+    </footer>
+  </form>
+</p-dialog>

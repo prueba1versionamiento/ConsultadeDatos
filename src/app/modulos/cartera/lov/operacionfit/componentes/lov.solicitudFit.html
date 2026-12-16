@@ -1,0 +1,38 @@
+<p-dialog appendTo="body" header="Sincronización microscore" [(visible)]="displayLov" [style]="{width: '800px'}" [draggable]="false" position="top" (onShow)="activarfocus()">
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12 ">
+			<p-table [value]="lregistros" [scrollable]="true" selectionMode="single" (onRowSelect)="seleccionaRegistro($event)" dataKey="csolicitud" scrollHeight="475px">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Solicitudes Fitbank</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="120">Número solicitud</th>
+						<th width="70">Moneda</th>
+						<th width="70">Estatus</th>
+						<th>Producto</th>
+						<th>Tipo de producto</th>
+					</tr>
+					<tr>
+						<th width="120"><input class="!w-full" type="text" pInputText name="fpk" placeholder="Filtro" [(ngModel)]="mfiltros.pk" [autofocus]="activefocus" entero maxlength="15" />
+						</th>
+						<th width="70"></th>
+						<th width="70"></th>
+						<th></th>
+						<th></th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr [pSelectableRow]="reg">
+						<td width="120">{{reg.csolicitud}}</td>
+						<td width="70">{{reg.nmoneda}}</td>
+						<td width="70">{{reg.cestatus}}</td>
+						<td>{{reg.nproducto}}</td>
+						<td>{{reg.ntipoproducto}}</td>
+					</tr>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</p-dialog>

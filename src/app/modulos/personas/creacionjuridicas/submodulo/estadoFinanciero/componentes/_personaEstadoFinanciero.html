@@ -1,0 +1,339 @@
+<div class="f-contenedor-transaccion">
+    <app-lov-catalogos-detalle (eventoCliente)="fijarLovCatalogosBalance($event)"></app-lov-catalogos-detalle>
+    <form #formFiltros="ngForm" class="card border border-1" *ngIf="esJuridicio" style="height: 110px">
+        <div class="grid grid-cols-12 gap-1 mb-2">
+            <div class="col-span-12 md:col-span-2 lg:col-span-2">
+                <label for="aniobalance" class="f-outputlabel font-semibold">Año</label>
+            </div>
+            <div class="col-span-12 md:col-span-2 lg:col-span-2">
+                <p-datepicker [(ngModel)]="mcampos.aniobalance" name="aniobalance" view="year" dateFormat="yy" [minDate]="minDate" [maxDate]="maxDate" [showIcon]="true" [readonlyInput]="true"
+                    [touchUI]="true" (onSelect)="validarMesesBalance(mcampos.aniobalance)" />
+            </div>
+
+            <div class="col-span-12 md:col-span-2 lg:col-span-2">
+                <label for="mescdetalle" class="f-outputlabel font-semibold">Mes</label>
+            </div>
+            <div class="col-span-12 md:col-span-2 lg:col-span-2">
+                <p-select class="w-full" appendTo="body" name="mescdetalle" [(ngModel)]="mcampos.mescdetalle" [options]="lmes" [filter]="true" filterBy="label" />
+            </div>
+            <div class="col-span-12 md:col-span-4 lg:col-span-4">
+                <button type="button" class="!w-auto" pButton icon="pi pi-search" label="Buscar" class="f-btn" (click)="buscarPorAnioyMes()"></button>
+            </div>
+        </div>
+    </form>
+    <br />
+    <div class="card border border-1">
+        <div class="grid grid-cols-12 gap-2">
+            <div class="col-span-12 md:col-span-5 lg:col-span-5">
+                <h2 class="!text-4xl font-bold">Activo</h2>
+                <div *ngFor="let catNivel of lcatNivelActivo; let i=index">
+                    <div *ngIf="catNivel.mdatos.tienehijo === 0">
+                        <p-table [value]="refactListaBalanceActivos(catNivel.pk)" [scrollable]="true">
+                            <ng-template pTemplate="caption">
+                                <div class="flex justify-between flex-wrap">
+                                    <div class="flex items-center justify-center text-lg font-bold">{{catNivel.nombre}}</div>
+                                    <button type="button" class="!w-auto" pButton icon="pi pi-plus-circle" (click)="mostrarLovCatalogoDetalle(catNivel.pk)" label="Agregar"
+                                        class="flex items-center justify-center f-btn f-float-right p-button-warn"></button>
+                                </div>
+                            </ng-template>
+
+                            <ng-template pTemplate="body" let-reg>
+                                <tr>
+                                    <td>{{reg.mdatos.cuenta}}</td>
+                                    <td>
+                                        <p-inputgroup>
+                                            <p-inputgroup-addon>
+                                                <i class="pi pi-dollar"></i>
+                                            </p-inputgroup-addon>
+                                            <input class="!w-full" type="text" id="monto_{{i}}" name="monto_{{i}}" type="text" pInputText [(ngModel)]="reg.monto" numero [maxlength]="19"
+                                                (ngModelChange)="validarBalanceWithoutMessage()" />
+                                        </p-inputgroup>
+                                    </td>
+                                    <!-- <td>
+                                        <textarea variant="filled" class="w-full"  pinputtextarea
+                                                    [(ngModel)]="reg.descripcion"
+                                                    rows="3"
+                                                    mayusculas
+                                        ></textarea>
+                                    </td> -->
+                                    <td width="50">
+                                        <div class="f-table-actions">
+                                            <acciones-reg [componente]="componentehijo" [reg]="reg" [mostrarEditar]="false"></acciones-reg>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </ng-template>
+                            <ng-template pTemplate="footer">
+                                <tr>
+                                    <td style="text-align: right">Total:</td>
+                                    <td>
+                                        <p-inputgroup>
+                                            <p-inputgroup-addon>
+                                                <i class="pi pi-dollar"></i>
+                                            </p-inputgroup-addon>
+                                            <input class="!w-full" pInputText type="text" numero [readOnly]="true" [value]="calcularTotalTabla('ACT', catNivel.pk)" />
+                                        </p-inputgroup>
+                                    </td>
+                                    <td></td>
+                                    <td width="50"></td>
+                                </tr>
+                            </ng-template>
+                        </p-table>
+                    </div>
+                    <div *ngIf="catNivel.mdatos.tienehijo === 1">
+                        <p-table [value]="refactListaBalanceConHijo(catNivel.lhijo, catNivel.pk)" [scrollable]="true" sortField="financieroccatalogo" sortMode="single" dataKey="financieroccatalogo"
+                            rowGroupMode="subheader" groupRowsBy="financieroccatalogo">
+                            <ng-template pTemplate="caption">
+                                <div class="flex justify-between flex-wrap">
+                                    <div class="flex items-center justify-center text-lg font-bold">{{catNivel.nombre}}</div>
+                                    <button type="button" class="!w-auto" pButton icon="pi pi-plus-circle" (click)="mostrarLovCatalogoDetalle(catNivel.pk)" label="Agregar"
+                                        class="flex items-center justify-center f-btn f-float-right p-button-warn"></button>
+                                </div>
+                            </ng-template>
+                            <ng-template pTemplate="groupheader" let-reg let-rowIndex="rowIndex" let-expanded="expanded">
+                                <tr>
+                                    <td colspan="4">
+                                        <div class="flex flex-row flex-wrap justify-between">
+                                            <p-button type="button" pRipple [pRowToggler]="reg" [text]="true" [rounded]="true" [plain]="true"
+                                                [icon]="expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'" />
+                                            <span class="flex items-center justify-center text-bold p-ml-2">{{ reg.mdatos.cuentaPadre }}
+                                            </span>
+                                            <button *ngIf="reg.financieroccatalogo != catNivel.pk" type="button" pButton icon="pi pi-plus-circle"
+                                                (click)="mostrarLovCatalogoDetalle(reg.financieroccatalogo)" label="Agregar"
+                                                class="flex items-center justify-center f-btn f-float-right p-button-warn ml-3"></button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </ng-template>
+                            <ng-template #expandedrow let-reg>
+                                <tr *ngIf="reg.mdatos.cuenta">
+                                    <td>{{reg.mdatos.cuenta}}</td>
+                                    <td>
+                                        <p-inputgroup>
+                                            <p-inputgroup-addon>
+                                                <i class="pi pi-dollar"></i>
+                                            </p-inputgroup-addon>
+                                            <input class="!w-full" id="monto_{{i}}" name="monto_{{i}}" type="text" pInputText [(ngModel)]="reg.monto" numero [maxlength]="19"
+                                                (ngModelChange)="validarBalanceWithoutMessage()" />
+                                        </p-inputgroup>
+                                    </td>
+                                    <td width="50">
+                                        <div class="f-table-actions">
+                                            <acciones-reg [componente]="componentehijo" [reg]="reg" [mostrarEditar]="false"></acciones-reg>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </ng-template>
+                            <ng-template pTemplate="footer">
+                                <tr>
+                                    <td style="text-align: right">Total:</td>
+                                    <td>
+                                        <p-inputgroup>
+                                            <p-inputgroup-addon>
+                                                <i class="pi pi-dollar"></i>
+                                            </p-inputgroup-addon>
+                                            <input class="!w-full" pInputText type="text" numero [readOnly]="true" [value]="calcularTotalTabla('ACT', catNivel.pk)" />
+                                        </p-inputgroup>
+                                    </td>
+                                    <td></td>
+                                    <td width="50"></td>
+                                </tr>
+                            </ng-template>
+                        </p-table>
+                    </div>
+
+                </div>
+                <br />
+                <br />
+                <div class="flex flex-row-reverse flex-wrap">
+                    <p-inputgroup>
+                        <p-inputgroup-addon>
+                            <i class="pi pi-dollar"></i>
+                        </p-inputgroup-addon>
+                        <input class="!w-full" type="text" pInputText [(ngModel)]="totalesEstadoFinanciero.activo.total" numero [readOnly]="true" />
+                    </p-inputgroup>
+                    <span class="p-inputgroup-addon">TOTAL ACTIVO</span>
+                </div>
+            </div>
+            <div class="col-span-12 hidden md:col-span-2 sm:block lg:col-span-2">
+                <p-divider layout="vertical" class="mr-0"></p-divider>
+            </div>
+            <div class="col-span-12 md:col-span-5 lg:col-span-5">
+                <h2 class="!text-4xl font-bold">Pasivo</h2>
+                <div *ngFor="let catNivel of lcatNivelPasivo; let i=index">
+                    <div *ngIf="catNivel.mdatos.tienehijo === 0">
+                        <p-table [value]="refactListaBalanceActivos(catNivel.pk)" [scrollable]="true" scrollHeight="475px">
+                            <ng-template pTemplate="caption">
+                                <div class="flex justify-between flex-wrap">
+                                    <div class="flex items-center justify-center text-lg font-bold">{{catNivel.nombre}}</div>
+                                    <button type="button" class="!w-auto" pButton icon="pi pi-plus-circle" (click)="mostrarLovCatalogoDetalle(catNivel.pk)" label="Agregar"
+                                        class="flex items-center justify-center f-btn f-float-right p-button-warn"></button>
+                                </div>
+                            </ng-template>
+                            <ng-template pTemplate="body" let-reg>
+                                <tr>
+                                    <td>{{reg.mdatos.cuenta}}</td>
+                                    <td>
+                                        <p-inputgroup>
+                                            <p-inputgroup-addon>
+                                                <i class="pi pi-dollar"></i>
+                                            </p-inputgroup-addon>
+                                            <input class="!w-full" type="text" id="monto_{{i}}" name="monto_{{i}}" pInputText [(ngModel)]="reg.monto" numero [maxlength]="19"
+                                                (ngModelChange)="validarBalanceWithoutMessage()" />
+                                        </p-inputgroup>
+                                    </td>
+                                    <td width="50">
+                                        <div class="f-table-actions">
+                                            <acciones-reg [componente]="componentehijo" [reg]="reg" [mostrarEditar]="false"></acciones-reg>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </ng-template>
+                            <ng-template pTemplate="footer">
+                                <tr>
+                                    <td style="text-align: right">Total:</td>
+                                    <td>
+                                        <p-inputgroup>
+                                            <p-inputgroup-addon>
+                                                <i class="pi pi-dollar"></i>
+                                            </p-inputgroup-addon>
+                                            <input class="!w-full" pInputText type="text" numero [readOnly]="true" [value]="calcularTotalTabla('PAS', catNivel.pk)" />
+                                        </p-inputgroup>
+                                    </td>
+                                    <td></td>
+                                    <td width="50"></td>
+                                </tr>
+                            </ng-template>
+                        </p-table>
+                    </div>
+                    <div *ngIf="catNivel.mdatos.tienehijo === 1">
+                        <p-table [value]="refactListaBalanceConHijo(catNivel.lhijo, catNivel.pk)" [scrollable]="true" sortField="financieroccatalogo" sortMode="single" dataKey="financieroccatalogo"
+                            rowGroupMode="subheader" groupRowsBy="financieroccatalogo" [expandedRowKeys]="expandedRows">
+                            <ng-template pTemplate="caption">
+                                <div class="flex justify-between flex-wrap">
+                                    <div class="flex items-center justify-center text-lg font-bold">{{catNivel.nombre}}</div>
+                                    <button type="button" class="!w-auto" pButton icon="pi pi-plus-circle" (click)="mostrarLovCatalogoDetalle(catNivel.pk)" label="Agregar"
+                                        class="flex items-center justify-center f-btn f-float-right p-button-warn"></button>
+                                </div>
+                            </ng-template>
+                            <ng-template pTemplate="groupheader" let-reg let-rowIndex="rowIndex" let-expanded="expanded">
+                                <tr>
+                                    <td colspan="4">
+                                        <div class="flex flex-row flex-wrap">
+                                            <p-button type="button" pRipple [pRowToggler]="reg" [text]="true" [rounded]="true" [plain]="true"
+                                                [icon]="expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'" />
+
+                                            <span class="flex items-center justify-center text-bold p-ml-2">{{ reg.mdatos.ncuenta}}</span>
+                                            <button *ngIf="reg.financieroccatalogo != catNivel.pk" type="button" pButton icon="pi pi-plus-circle"
+                                                (click)="mostrarLovCatalogoDetalle(reg.financieroccatalogo)" label="Agregar"
+                                                class="flex items-center justify-center f-btn f-float-right p-button-warn ml-3"></button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </ng-template>
+                            <ng-template #expandedrow let-reg>
+                                <tr *ngIf="reg.mdatos.cuenta">
+                                    <td>{{reg.mdatos.cuenta}}</td>
+                                    <td>
+                                        <p-inputgroup>
+                                            <p-inputgroup-addon>
+                                                <i class="pi pi-dollar"></i>
+                                            </p-inputgroup-addon>
+                                            <input class="!w-full" type="text" id="monto_{{i}}" name="monto_{{i}}" pInputText [(ngModel)]="reg.monto" numero [maxlength]="19"
+                                                (ngModelChange)="validarBalanceWithoutMessage()" />
+                                        </p-inputgroup>
+                                    </td>
+                                    <td width="50">
+                                        <div class="f-table-actions">
+                                            <acciones-reg [componente]="componentehijo" [reg]="reg" [mostrarEditar]="false"></acciones-reg>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </ng-template>
+                            <ng-template pTemplate="footer">
+                                <tr>
+                                    <td style="text-align: right">Total:</td>
+                                    <td>
+                                        <p-inputgroup>
+                                            <p-inputgroup-addon>
+                                                <i class="pi pi-dollar"></i>
+                                            </p-inputgroup-addon>
+                                            <input class="!w-full" pInputText type="text" numero [readOnly]="true" [value]="calcularTotalTabla('ACT', catNivel.pk)" />
+                                        </p-inputgroup>
+                                    </td>
+                                    <td></td>
+                                    <td width="50"></td>
+                                </tr>
+                            </ng-template>
+                        </p-table>
+                    </div>
+                </div>
+                <br />
+                <br />
+                <div class="flex flex-row-reverse flex-wrap">
+                    <p-inputgroup>
+                        <p-inputgroup-addon>
+                            <i class="pi pi-dollar"></i>
+                        </p-inputgroup-addon>
+                        <input class="!w-full" type="text" pInputText [(ngModel)]="totalesEstadoFinanciero.pasivo.total" numero [readOnly]="true" />
+                    </p-inputgroup>
+                    <span class="p-inputgroup-addon">TOTAL PASIVO</span>
+                </div>
+
+                <br />
+                <br />
+                <h2 class="!text-4xl font-bold">Patrimonio</h2>
+                <p-table [value]="refactListaBalanceActivos(ccatologoPatrimonio)">
+                    <ng-template pTemplate="caption">
+                        <div class="flex flex-row-reverse flex-wrap">
+                            <button type="button" class="!w-auto" pButton icon="pi pi-plus-circle" (click)="mostrarLovCatalogoDetalle(ccatologoPatrimonio)" label="Agregar"
+                                class="f-btn f-float-right p-button-warn"></button>
+                        </div>
+                        <br />
+                    </ng-template>
+                    <ng-template pTemplate="body" let-reg>
+                        <tr>
+                            <td>{{reg.mdatos.cuenta}}</td>
+                            <td>
+                                <p-inputgroup>
+                                    <p-inputgroup-addon>
+                                        <i class="pi pi-dollar"></i>
+                                    </p-inputgroup-addon>
+                                    <input class="!w-full" type="text" id="monto_{{i}}" name="monto_{{i}}" pInputText [(ngModel)]="reg.monto" numero [maxlength]="19"
+                                        (ngModelChange)="validarBalanceWithoutMessage()" />
+                                </p-inputgroup>
+                            </td>
+                            <td></td>
+                            <td width="50">
+                                <div class="f-table-actions">
+                                    <acciones-reg [componente]="componentehijo" [reg]="reg" [mostrarEditar]="false"></acciones-reg>
+                                </div>
+                            </td>
+                        </tr>
+                    </ng-template>
+                </p-table>
+                <br />
+                <br />
+                <div class="flex flex-row-reverse flex-wrap">
+                    <p-inputgroup>
+                        <p-inputgroup-addon>
+                            <i class="pi pi-dollar"></i>
+                        </p-inputgroup-addon>
+                        <input class="!w-full" type="text" pInputText [(ngModel)]="totalesEstadoFinanciero.patrimonio.total" numero [readOnly]="true" />
+                    </p-inputgroup>
+                    <span class="p-inputgroup-addon">TOTAL PATRIMONIO</span>
+                </div>
+                <br />
+                <hr />
+                <h4 class="!text-4xl font-bold">Total Pasivo + Total Patrimonio</h4>
+                <br />
+                <p-inputgroup>
+                    <p-inputgroup-addon>
+                        <i class="pi pi-dollar"></i>
+                    </p-inputgroup-addon>
+                    <input class="!w-full" type="text" pInputText [(ngModel)]="totalgeneral" numero [readOnly]="true" (ngModelChange)="validarBalanceWithoutMessage()" />
+                </p-inputgroup>
+            </div>
+        </div>
+    </div>
+</div>

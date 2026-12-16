@@ -1,0 +1,215 @@
+<div class="f-acciones-cabecera col-span-12">
+	<acciones-cabecera [componente]="componentehijo" etiquetaGrabar="Iniciar solicitud" [mostrarGrabar]="false "></acciones-cabecera>
+</div>
+
+<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1" autocomplete="off">
+	<div class="grid grid-cols-12 col-span-12 gap-1">
+		<div class="col-span-2 md:col-span-1">
+			<label for="persona" class="f-outputlabel required">Persona</label>
+		</div>
+		<div class="col-span-2">
+			<p-floatlabel class="md-inputfield md-inputfield-fill">
+				<input class="!w-full" name="fpkcpersona" type="text" pInputText [(ngModel)]="mcampos.identificacion" readonly required />
+				<label>Identificación</label>
+			</p-floatlabel>
+		</div>
+		<div class="col-span-9 md:col-span-4">
+			<p-floatlabel class="md-inputfield md-inputfield-fill">
+				<input class="!w-full" type="text" pInputText name="fnpersona" [(ngModel)]="mcampos.npersona" readonly required />
+				<label>Nombre de Persona</label>
+			</p-floatlabel>
+		</div>
+		<div class="col-span-1 md:col-span-3">
+			<button pButton type="button" name="lovpersonas" (click)="mostrarLovPersonas()" icon="pi pi-directions" class="p-button-rounded">
+			</button>
+		</div>
+		<app-lov-personas (eventoCliente)="fijarLovPersonasSelec($event)"></app-lov-personas>
+	</div>
+	<div class="grid grid-cols-12 col-span-12 gap-1">
+		<div class="grid grid-cols-12 col-span-12 gap-1 md:col-span-4">
+			<div class="col-span-12 md:col-span-4">
+				<label for="csuc" class="f-outputlabel">Sucursal</label>
+			</div>
+			<div class="col-span-12 md:col-span-8">
+				<p-select class="w-full" appendTo="body" id="sucursal" name="sucursal" [options]="lsucursales" [(ngModel)]="registro.csucursal" [filter]="true" filterBy="label"
+					(onChange)="fijarListaAgencias($event.value)" [disabled]="!editable">
+				</p-select>
+			</div>
+		</div>
+
+		<div class="grid grid-cols-12 col-span-12 gap-1 md:col-span-4">
+			<div class="col-span-12 md:col-span-4">
+				<label for="csuc" class="f-outputlabel">Agencia</label>
+			</div>
+			<div class="col-span-12 md:col-span-8">
+				<p-select class="w-full" appendTo="body" id="agencia" name="agencia" [options]="lagencias" [(ngModel)]="registro.cagencia" [filter]="true" filterBy="label" [disabled]="!editable">
+				</p-select>
+			</div>
+		</div>
+
+		<div class="grid grid-cols-12 col-span-12 gap-1 md:col-span-4">
+			<div class="col-span-12 text-right">
+				<button type="button" pButton icon="pi pi-search" (click)="consultaScoreEquifax()" class="f-btn" label="Consulta Score" style="margin-left:10px"></button>
+			</div>
+		</div>
+	</div>
+
+</form>
+
+<app-persona-detalle></app-persona-detalle>
+<app-serv-gauge></app-serv-gauge>
+
+<div class="f-contenedor-transaccion">
+	<div class="f-datacontent grid grid-cols-12 gap-2">
+
+		<div class="col-span-12 md:col-span-7">
+			<!-- <div highchartsChart [constructorType]="gauge.chartConstructor" [options]="gauge.chartOptions" [(update)]="gauge.updateFlag"></div> -->
+
+			<!-- <highcharts-chart [constructorType]="gauge.chartConstructor" [options]="gauge.chartOptions" [(update)]="gauge.updateFlag"
+				style="width: 100%; height: 300px; display: block;"></highcharts-chart> -->
+
+			<div [chart]="gauge.chart"></div>
+
+		</div>
+
+		<div class="col-span-12 md:col-span-5">
+			<div class="col-span-12">
+				<div class="title_separator_bg">
+					<i class="material-icons">label_outline</i>
+					<span>Datos de la persona</span>
+				</div>
+				<hr />
+			</div>
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-4">
+					<label for="operacionesvigentes" class="f-outputlabel">Operaciones Vigentes</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<input class="!w-full" type="text" pInputText name="operacionesvigentes" entero [(ngModel)]="registro.operacionesvigentes" [disabled]="true" />
+				</div>
+			</div>
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-4">
+					<label for="operacionesvencidas" class="f-outputlabel">Operaciones Vencidas</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<input class="!w-full" type="text" pInputText name="operacionesvencidas" entero [(ngModel)]="registro.operacionesvencidas" [disabled]="true" />
+				</div>
+			</div>
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-4">
+					<label for="valorvencido" class="f-outputlabel">Valor vencido actual</label>
+				</div>
+				<div class="col-span-12 md:col-span-7">
+					<input class="!w-full" type="text" pInputText name="valorvencido" numero [(ngModel)]="registro.valorvencidototal" [disabled]="true" />
+				</div>
+				<div class="col-span-12 md:col-span-1">
+					<acciones-consulta [componente]="accionDetalleVencido" [anterior]="false" [siguiente]="false"></acciones-consulta>
+				</div>
+			</div>
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-4">
+					<label for="montojudicial" class="f-outputlabel">Demanda Judicial</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<input class="!w-full" type="text" pInputText name="montojudicial" numero [(ngModel)]="registro.montojudicial" [disabled]="true" />
+				</div>
+			</div>
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-4">
+					<label for="montocastigo" class="f-outputlabel">Cartera Castigada</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<input class="!w-full" type="text" pInputText name="montocastigo" numero [(ngModel)]="registro.montocastigo" [disabled]="true" />
+				</div>
+			</div>
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-4">
+					<label for="montobancos" class="f-outputlabel">Deuda Bancos</label>
+				</div>
+				<div class="col-span-12 md:col-span-7">
+					<input class="!w-full" type="text" pInputText name="montobancos" numero [(ngModel)]="registro.montobancos" [disabled]="true" />
+				</div>
+				<div class="col-span-12 md:col-span-1">
+					<acciones-consulta [componente]="accionDetalleBanco" [anterior]="false" [siguiente]="false"></acciones-consulta>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-4">
+					<label for="montocooperativas" class="f-outputlabel">Deuda Cooperativas</label>
+				</div>
+				<div class="col-span-12 md:col-span-7">
+					<input class="!w-full" type="text" pInputText name="montocooperativas" numero [(ngModel)]="registro.montocooperativas" [disabled]="true" />
+				</div>
+				<div class="col-span-12 md:col-span-1">
+					<acciones-consulta [componente]="accionDetalleCooperativa" [anterior]="false" [siguiente]="false"></acciones-consulta>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-4">
+					<label for="montotarjetas" class="f-outputlabel">Deuda Tarjeta</label>
+				</div>
+				<div class="col-span-12 md:col-span-7">
+					<input class="!w-full" type="text" pInputText name="montotarjetas" numero [(ngModel)]="registro.montotarjetas" [disabled]="true" />
+				</div>
+			</div>
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-4">
+					<label for="deudatotal" class="f-outputlabel">Deuda Total</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<input class="!w-full" type="text" pInputText name="deudatotal" style="font-size: medium;font-weight: bold;" numero [(ngModel)]="registro.deudatotal" [disabled]="true" />
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="mostrarreporte">
+				<div class="col-span-12 md:col-span-4">
+					<label for="Descargar" class="f-outputlabel">Descargar</label>
+				</div>
+				<div class="col-span-12 md:col-span-8">
+					<app-jasper [componente]="componentehijo" [formulario]="formFiltros" [mostrarVisorDialogo]="true" metododescargar="descargarReporte" [mostrarexcel]="false">
+					</app-jasper>
+				</div>
+			</div>
+			<div class="grid grid-cols-12 col-span-12" [style.display]="mostrarconsentimiento ? 'block' : 'none'">
+				<div class="col-span-12 md:col-span-8">
+					<app-jasper [componente]="componentehijo" [formulario]="formFiltros" [mostrarVisorDialogo]="true" metododescargar="descargarAutorizacion" [mostrarexcel]="false">
+					</app-jasper>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<!-- Dialogo detalle de operaciones vigentes -->
+<p-dialog appendTo="body" [header]="tituloDialogoDetalle" [(visible)]="mostrarDialogoDetalle" [modal]="true" [style]="{width: '80vw'}" position="center" [closable]="true">
+	<p-table [value]="detalleOperaciones" [scrollable]="true" scrollHeight="350px" *ngIf="detalleOperaciones.length > 0">
+		<ng-template pTemplate="header">
+			<tr>
+				<th *ngFor="let col of columnasDetalle">{{col.header}}</th>
+			</tr>
+		</ng-template>
+		<ng-template pTemplate="body" let-item>
+			<tr>
+				<td *ngFor="let col of columnasDetalle">
+					<ng-container *ngIf="col.header === 'SALDO' || col.header === 'MONTO' || col.header === 'POR VENCER'; else sinFormato">
+						{{item[col.field] | number:'1.2-2'}}
+					</ng-container>
+					<ng-template #sinFormato>{{item[col.field]}}</ng-template>
+				</td>
+			</tr>
+		</ng-template>
+		<ng-template pTemplate="footer">
+			<tr>
+				<td *ngFor="let col of columnasDetalle; let i = index">
+					<span *ngIf="col.header === 'SALDO'" style="font-weight: bold;">{{totalSaldoDetalle | number:'1.2-2'}}</span>
+				</td>
+			</tr>
+		</ng-template>
+	</p-table>
+	<div *ngIf="detalleOperaciones.length === 0" class="p-3 text-center">
+		No existen operaciones vigentes registradas.
+	</div>
+</p-dialog>

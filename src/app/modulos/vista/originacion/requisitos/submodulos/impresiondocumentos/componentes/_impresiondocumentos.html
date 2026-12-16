@@ -1,0 +1,111 @@
+<div>
+	<div class="title_separator">
+		<i class="material-icons">adjust</i>
+		<span>Impresión de documentos</span>
+	</div>
+
+	@if(mostrarSolicitudConsejoAdmi){
+	@if(!this.estaVacio(solicitud.registro.firmadigital) && solicitud.mcampos.idtarea && this.tipopersona == 'N'){
+	<div class="col-span-6">
+		<app-docs-tramites #documentSoliAdmiComponent [parametros]="initParametrosCertificadoAporNatural()" [componenteprincipal]="componentehijo"></app-docs-tramites>
+	</div>
+	}
+
+	@if(!this.estaVacio(solicitud.registro.firmadigital) && solicitud.mcampos.idtarea && this.tipopersona == 'J'){
+	<div class="col-span-6">
+		<app-docs-tramites #documentSoliAdmiComponent [parametros]="initParametrosCertificadoAporJuridica()" [componenteprincipal]="componentehijo"></app-docs-tramites>
+	</div>
+	}
+	}
+
+	@if(!this.estaVacio(solicitud.registro.firmadigital) && solicitud.mcampos.idtarea && this.tipopersona == 'N'){
+	<div class="col-span-6">
+		<app-docs-tramites #aperturaAComponent [parametros]="initAperturaNatural()" [componenteprincipal]="componentehijo"></app-docs-tramites>
+	</div>
+	}
+
+	@if(!this.estaVacio(solicitud.registro.firmadigital) && solicitud.mcampos.idtarea && this.tipopersona == 'J'){
+	<div class="col-span-6">
+		<app-docs-tramites #aperturaAComponent [parametros]="initAperturaJuridica()" [componenteprincipal]="componentehijo"></app-docs-tramites>
+	</div>
+	}
+
+	@if(!mostrarDocumentoCRS){
+	@if(!this.estaVacio(solicitud.registro.firmadigital) && solicitud.mcampos.idtarea && this.tipopersona == 'N'){
+	<div class="col-span-6">
+		<app-docs-tramites #documentCRSComponent [parametros]="initParametrosCRSNatural()" [componenteprincipal]="componentehijo"></app-docs-tramites>
+	</div>
+	}
+
+	@if(!this.estaVacio(solicitud.registro.firmadigital) && solicitud.mcampos.idtarea && this.tipopersona == 'J'){
+	<div class="col-span-6">
+		<app-docs-tramites #documentCRSComponent [parametros]="initParametrosCRSJuridica()" [componenteprincipal]="componentehijo"></app-docs-tramites>
+	</div>
+	}
+	}
+
+
+	@if(!this.estaVacio(solicitud.registro.firmadigital) && this.tipopersona == 'N' && solicitud.registro.cpersona){
+	<div class="col-span-6">
+		<app-docs-tramites #documentTraDatComponent [parametros]="initParametrosTratamientoDeDatosNatural()" [componenteprincipal]="componentehijo"></app-docs-tramites>
+	</div>
+	}
+
+	@if(!this.estaVacio(solicitud.registro.firmadigital) && this.tipopersona == 'J' && solicitud.registro.cpersona){
+	<div class="col-span-6">
+		<app-docs-tramites #documentTraDatComponent [parametros]="initParametrosTratamientoDeDatosJuridica()" [componenteprincipal]="componentehijo"></app-docs-tramites>
+	</div>
+	}
+
+	@if(mostrarContrato){
+	@if(!this.estaVacio(solicitud.registro.firmadigital) && solicitud.mcampos.idtarea && this.tipopersona == 'N'){
+	<div class="col-span-6">
+		<app-docs-tramites #documentContratoComponent [parametros]="initParametrosContratoNatural()" [componenteprincipal]="componentehijo"></app-docs-tramites>
+	</div>
+	}
+
+	@if(!this.estaVacio(solicitud.registro.firmadigital) && solicitud.mcampos.idtarea && this.tipopersona == 'J'){
+	<div class="col-span-6">
+		<app-docs-tramites #documentContratoComponent [parametros]="initParametrosContratoJuridica()" [componenteprincipal]="componentehijo"></app-docs-tramites>
+	</div>
+	}
+	}
+</div>
+<div class="grid grid-cols-12 col-span-6 gap-1">
+	<div class="col-span-12 md:col-span-3">
+		<label class="f-outputlabel">Enlace CMS:</label>
+	</div>
+	<div class="col-span-12 md:col-span-8">
+		<a [href]="enlaceCms" target="_blank" class="text-blue-600 underline hover:text-blue-800">Página CMS</a>
+	</div>
+	<div class="col-span-12 md:col-span-3">
+		<label class="f-outputlabel">Enlace Banca Virtual:</label>
+	</div>
+	<div class="col-span-12 md:col-span-8">
+		<a [href]="enlaceBancaVirtual" target="_blank" class="text-blue-600 underline hover:text-blue-800">Banca Virtual</a>
+	</div>
+</div>
+
+
+<p-dialog appendTo="body" header="Reportes Tratamiento de Datos - Firmantes" [(visible)]="mostrarDialogoReporte" [modal]="true" position="center" [style]="{width: '500px'}">
+	<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+		<app-alert-dialog></app-alert-dialog>
+	</div>
+	<form #formDialogo="ngForm" autocomplete="off">
+		<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+			<table>
+				<tbody>
+					<tr *ngFor="let reg of ltratamientoDatosFiltrado">
+						<td class="!text-left">{{reg.mdatos.nombre}}</td>
+						<td class="!text-right" width="200"><button pButton (click)="descargarReporteTratamientoDeDatos(reg)" icon="f-pdf"></button></td>
+					</tr>
+				</tbody>
+			</table>
+			<app-jasper #tratdatos class="pointer-events-none hidden" [componente]="componentehijo" [mostrarexcel]="false">
+			</app-jasper>
+		</div>
+	</form>
+	<footer>
+		<acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo" [mostrarConfirmar]="false" metodoCancelar="cerrarDialogoReportes"></acciones-dialogo>
+	</footer>
+</p-dialog>

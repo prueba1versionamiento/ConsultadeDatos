@@ -1,0 +1,57 @@
+<div class="f-acciones-cabecera grid grid-cols-1">
+	<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+</div>
+<div class="f-contenedor-transaccion col-span-12 md:col-span-10 lg:col-span-8 md:col-start-2 lg:col-start-2">
+
+
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 col-span-12 gap-1 mb-1 border border-1">
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-3">
+				<label for="fcmodulo" class="f-outputlabel required">Módulo</label>
+			</div>
+			<div class="col-span-12 md:col-span-8">
+				<p-select class="w-full" appendTo="body" name="fcmodulo" [options]="lmodulos" [(ngModel)]="rqMantenimiento.cmoduloarchivo" required [disabled]="grabo" [filter]="true" filterBy="label"
+					(onChange)="cambiaModulo()">
+				</p-select>
+			</div>
+		</div>
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-3">
+				<label for="fctipoarchivo" class="f-outputlabel required">Tipo de archivo</label>
+			</div>
+			<div class="col-span-12 md:col-span-8">
+				<p-select class="w-full" appendTo="body" name="fctipoarchivo" [options]="ltipoarchivo" [(ngModel)]="rqMantenimiento.ctipoarchivo" required [disabled]="grabo" [filter]="true"
+					filterBy="label"></p-select>
+			</div>
+		</div>
+		<app-lov-operacion-obligacion class="grid grid-cols-12 col-span-12 gap-1 mb-1 mt-5" (eventoOperObligacion)="fijarLovOperacionObligacionSelec($event)"
+			[componentePadre]="componentehijo"></app-lov-operacion-obligacion>
+	</form>
+
+
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-3"></div>
+			<div class="col-span-6">
+				<p-fileUpload [chooseLabel]="nombreArchivoGeneral || 'Escoger archivo'" [chooseIcon]="!estaVacio(nombreArchivoGeneral) ? 'pi pi-check' : 'pi pi-upload'" [auto]="true" name="archivos[]"
+					(onSelect)="onSelectArchivo($event)" (onClear)="onCancelArchivo($event)" [multiple]="false" accept=".csv,.txt" [uploadLabel]="" maxFileSize="10000000" [showUploadButton]="!grabo"
+					[disabled]="grabo" [showCancelButton]="!grabo">
+				</p-fileUpload>
+			</div>
+		</div>
+
+		<div class="col-span-12" *ngIf="grabo">
+			<p-tabView>
+				<p-tabPanel header="Bitacora" [selected]="true">
+					<app-bitacora [cmoduloarchivo]="rqMantenimiento.cmoduloarchivo" [ctipoarchivo]="rqMantenimiento.ctipoarchivo" class="w-full"></app-bitacora>
+				</p-tabPanel>
+				<p-tabPanel header="Log de errores">
+					<app-bitacora-errores [cmoduloarchivo]="rqMantenimiento.cmoduloarchivo" [ctipoarchivo]="rqMantenimiento.ctipoarchivo" class="w-full"></app-bitacora-errores>
+				</p-tabPanel>
+				<p-tabPanel header="Tabla amortización">
+					<app-tabla-amortizacion #tablaAmortizacion [coperacion]="mcampos.coperacion" [mostraracciones]="false" class="w-full"></app-tabla-amortizacion>
+				</p-tabPanel>
+			</p-tabView>
+		</div>
+	</div>
+</div>

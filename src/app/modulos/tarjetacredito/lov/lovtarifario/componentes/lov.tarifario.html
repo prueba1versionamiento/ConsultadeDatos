@@ -1,0 +1,81 @@
+<p-dialog appendTo="body" header="Lista de Tarifarios" [(visible)]="displayLov" [style]="{width: '600px'}" [draggable]="false" position="top" (onShow)="activarfocus()">
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <app-alert-dialog></app-alert-dialog>
+    </div>
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="col-span-12 ">
+            <p-table [value]="lregistros" [scrollable]="true" selectionMode="single" (onRowSelect)="seleccionaRegistro($event)" dataKey="idreg" scrollHeight="475px">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Tarifarios</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="40" class="p-text-left" pSortableColumn="pk">
+                            Cod. Tarifario
+                            <p-sortIcon field="pk"></p-sortIcon>
+                        </th>
+                        <th width="30" class="p-text-left">N. Catalogo</th>
+                        <th width="30" class="p-text-left">N. Catalogo Detalle</th>
+                        <th width="30" class="p-text-left">Monto Inicio</th>
+                        <th width="30" class="p-text-left">Monto Fin</th>
+                        <th width="30" class="p-text-left">Dia Inicio</th>
+                        <th width="30" class="p-text-left">Dia Fin</th>
+                        <th width="70" class="p-text-left">Cargo</th>
+                        <!-- <th width="70" class="p-text-left">IVA</th>
+                        <th width="70" class="p-text-left">Total</th> -->
+                        <th width="200" class="p-text-left">Observacion</th>
+                    </tr>
+                    <tr>
+                        <th width="100" class="!text-right">
+                            <p-floatlabel class="md-inputfield md-inputfield-fill">
+                                <p-inputNumber [(ngModel)]="mfiltros.t_CTARIFARIO" name="fpk" (keyup.enter)="consultar()" inputId="filtroctarifario" placeholder="Filtro" mode="decimal" locale="en-US"
+                                    [useGrouping]="false" [maxFractionDigits]="0"></p-inputNumber>
+                            </p-floatlabel>
+                        </th>
+                        <th width="100" class="!text-right">
+                            <p-floatlabel class="md-inputfield md-inputfield-fill">
+                                `<input class="!w-full" type="text" pInputText name="fnombrecatalogo" placeholder="Filtro" [(ngModel)]="mfiltros.t3_NOMBRECATALOGO" [autofocus]="activefocus"
+                                    maxlength="64" (keyup.enter)="consultar()" />
+                            </p-floatlabel>
+                        </th>
+                        <th width="100" class="!text-right">
+                            <p-floatlabel class="md-inputfield md-inputfield-fill">
+                                <input class="!w-full" type="text" pInputText name="fnombrecatalogodetalle" placeholder="Filtro" [(ngModel)]="mfiltros.t2_NOMBRECATALOGODETALLE" maxlength="64"
+                                    (keyup.enter)="consultar()" />
+                            </p-floatlabel>
+                        </th>
+                        <th colspan="3"></th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr [pSelectableRow]="reg">
+                        <td width="40" class="p-text-left">{{reg.CTARIFARIO}}</td>
+                        <td width="30" class="p-text-left">
+                            {{reg.nombreccatalogo}}
+                        </td>
+                        <td width="30" class="p-text-left">{{reg.nombreccatalogodetalle}}</td>
+                        <td width="30" class="p-text-left">
+                            {{reg.MONTOINICIO}}
+                        </td>
+                        <td width="30" class="p-text-left">
+                            {{reg.MONTOFIN}}
+                        </td>
+                        <td width="30" class="p-text-left">
+                            {{reg.DIAINICIO}}
+                        </td>
+                        <td width="30" class="p-text-left">
+                            {{reg.DIAFIN}}
+                        </td>
+                        <td width="30" class="p-text-left">
+                            {{reg.CARGO}}
+                        </td>
+                        <td width="30" class="p-text-left">
+                            {{reg.OBSERVACION}}
+                        </td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</p-dialog>

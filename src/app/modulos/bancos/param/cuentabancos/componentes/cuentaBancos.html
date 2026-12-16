@@ -1,0 +1,169 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+    </div>
+
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="col-span-12">
+            <p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Bancos</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th>Banco</th>
+                        <th>Emisor</th>
+                        <th width="150" class="!text-left">No. Cta.</th>
+                        <th width="150" class="!text-left">Cta. Contable</th>
+                        <th width="120" class="!text-center">Mostrar en todas las sucursales?</th>
+                        <th width="70" class="!text-center">Activo?</th>
+                        <th width="100"></th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td>{{reg.mdatos.nbanco}}</td>
+                        <td>{{reg.mdatos.nemisor}}</td>
+                        <td width="150" class="!text-left">
+                            {{reg.pk.numerocuenta}}
+                        </td>
+                        <td width="150" class="!text-left">
+                            {{reg.codigocontable}}
+                        </td>
+                        <td width="120">
+                            <div class="flex justify-center">
+                                <p-checkbox size="large" name="{{reg.idreg}}" [ngModel]="reg.mostrarentodassucursales" [binary]="true" [disabled]="true"></p-checkbox>
+                            </div>
+                        </td>
+                        <td width="70">
+                            <div class="flex justify-center">
+                                <p-checkbox size="large" name="{{reg.idreg}}" [ngModel]="reg.activo" [binary]="true" [disabled]="true"></p-checkbox>
+                            </div>
+                        </td>
+                        <td width="100">
+                            <div class="f-table-actions">
+                                <acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="summary">
+                    <div class="f-acciones-footer" *ngIf="ins">
+                        <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+                    </div>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>
+
+<p-dialog appendTo="body" header="Módulo" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center">
+    <form #formDialogo="ngForm" autocomplete="off">
+        <div class="f-dialogo" style="max-width: 700px">
+            <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="cbanco" class="f-outputlabel required">Banco:</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <p-select class="w-full" appendTo="body" id="cbanco" name="cbanco" [options]="lbancos" [(ngModel)]="registro.pk.cbanco" appendTo="body" [filter]="true" filterBy="label"
+                            required [disabled]="!editable || !registro.esnuevo" (onChange)="registrarEtiqueta(registro, lbancos, 'pk.cbanco', 'nbanco')"></p-select>
+
+                        <!--<p-select class="w-full" appendTo="body"id="cbanco" name="cbanco" [options]="lbancos" [(ngModel)]="registro.pk.cbanco" required [disabled]="!editable || !registro.esnuevo" [filter]="true" filterBy="label" 
+							(onChange)="registrarEtiqueta(registro, lbancos, 'pk.cbanco', 'nbanco')"></p-select>-->
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="numcta" class="f-outputlabel required">No. Cta.:</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-4">
+                        <input class="!w-full" type="text" pInputText id="numcta" name="numcta" [(ngModel)]="registro.pk.numerocuenta" required entero [disabled]="!editable || !registro.esnuevo" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="ctacont" class="f-outputlabel required">Cta. Contable:</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-4">
+                        <input class="!w-full" type="text" pInputText id="ncta" name="ncta" [(ngModel)]="registro.mdatos.ncuenta" required [readOnly]="true" />
+                    </div>
+                    <div class="col-span-12 md:col-span-3">
+                        <input class="!w-full" type="text" pInputText id="ctacont" name="ctacont" [(ngModel)]="registro.codigocontable" required [readOnly]="true" />
+                    </div>
+                    <div class="col-span-12 md:col-span-1">
+                        <button pButton type="button" (click)="mostrarLovCuentaContable()" icon="pi pi-directions" class="p-button-rounded" *ngIf="editable"></button>
+                        <app-lov-cuentas-contables (eventoCuentaContable)="fijarLovCuentaContableSelec($event)" class="!text-right"></app-lov-cuentas-contables>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="cemisor" class="f-outputlabel required">Emisor</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-1">
+                        <input class="!w-full" id="cemisor" name="cemisor" type="text" pInputText [(ngModel)]="registro.cemisor" required [readOnly]="true" [disabled]="!editable" />
+                    </div>
+                    <div class="col-span-12 md:col-span-6">
+                        <input class="!w-full" type="text" pInputText id="nemisor" name="nemisor" [(ngModel)]="registro.mdatos.nemisor" [readOnly]="true" [disabled]="!editable" />
+                    </div>
+                    <div class="col-span-12 md:col-span-1">
+                        <button pButton type="button" id="lovemisor" name="lovemisor" (click)="mostrarLovEmisor()" icon="pi pi-directions" class="p-button-rounded f-float-right"
+                            [disabled]="!editable"></button>
+                        <app-lov-emisor (eventoRemesadora)="fijarLoEmisorSelec($event)"></app-lov-emisor>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="sucret" class="f-outputlabel required">Sucursal:</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-1">
+                        <input class="!w-full" type="text" pInputText id="csuc" name="csuc" [(ngModel)]="registro.csucursal" entero [disabled]="true" />
+                    </div>
+                    <div class="col-span-12 md:col-span-7">
+                        <p-select class="w-full" appendTo="body" id="sucret" name="sucret" [options]="lsucursales" [(ngModel)]="registro.csucursal" (onChange)="cambiarSucursal($event)"
+                            [disabled]="!editable" required [filter]="true" filterBy="label"></p-select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="ageret" class="f-outputlabel required">Agencia:</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-1">
+                        <input class="!w-full" type="text" pInputText id="cage" name="cage" [(ngModel)]="registro.cagencia" entero [disabled]="true" />
+                    </div>
+                    <div class="col-span-12 md:col-span-7">
+                        <p-select class="w-full" appendTo="body" id="ageret" name="ageret" [options]="lagencias" [(ngModel)]="registro.cagencia" [disabled]="!editable" required [filter]="true"
+                            filterBy="label"></p-select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="activo" class="f-outputlabel">Activo?</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <p-checkbox size="large" id="activo" name="activo" [(ngModel)]="registro.activo" [binary]="true" [disabled]="!editable"></p-checkbox>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="mostrarentodassucursales" class="f-outputlabel">Mostrar en todas las sucursales?</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <p-checkbox size="large" id="mostrarentodassucursales" name="mostrarentodassucursales" [(ngModel)]="registro.mostrarentodassucursales" [binary]="true"
+                            [disabled]="!editable"></p-checkbox>
+                    </div>
+                </div>
+            </div>
+            <footer>
+                <acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo"></acciones-dialogo>
+            </footer>
+        </div>
+    </form>
+</p-dialog>

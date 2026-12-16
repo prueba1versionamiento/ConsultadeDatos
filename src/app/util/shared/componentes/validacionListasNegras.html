@@ -1,0 +1,72 @@
+<p-dialog appendTo="body" #dialogreversocaja header="CONFIRMACIÓN" [(visible)]="mostrarDialogoGenerico" [draggable]="false" position="center" [style]="{ width: '80vw' }"
+    styleClass="w-10 md:w-7 lg:w-4" appendTo="body">
+    <div class="col-span-12">
+        <div class="text-left mb-1">
+            <p>{{message}}</p>
+        </div>
+    </div>
+    <form #formAutorizacion="ngForm" (ngSubmit)="onSubmit()">
+        <div class="col-span-12 my-2">
+            <div class="text-left mb-1 f-outputlabel">
+                <p>{{nombrepeps}}</p>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-5">
+                    <label for="peps" class="f-outputlabel"> Condición PEPS:</label>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-7 gap-1">
+                    <div class="col-span-5">
+                        <p-checkbox size="large" name="titular" [(ngModel)]="titular" [binary]="true" [disabled]="true"></p-checkbox>
+                        <label for="titular" class="mx-1 font-semibold text-base">Titular</label>
+                    </div>
+
+                    <div class="col-span-5">
+                        <p-checkbox size="large" name="conyugue" [(ngModel)]="conyugue" [binary]="true" [disabled]="true"></p-checkbox>
+                        <label for="conyugue" class="mx-1 font-semibold text-base">Cónyuge</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-5">
+                    <label for="fnombramiento" class="f-outputlabel required">Fecha de nombramiento</label>
+                </div>
+                <div class="col-span-12 md:col-span-7">
+                    <p-datepicker name="fnombramiento" [(ngModel)]="fnombramiento" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+                        [yearRange]="componente.anioactual-100+':'+componente.anioactual" [dateFormat]="componente.formatofecha" showButtonBar="true" required appendTo="body"
+                        [maxDate]="componente.fechaactual"></p-datepicker>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-5">
+                    <label for="fculminacion" class="f-outputlabel required">Fecha de culminación</label>
+                </div>
+                <div class="col-span-12 md:col-span-7">
+                    <p-datepicker name="fculminacion" [(ngModel)]="fculminacion" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+                        [yearRange]="componente.anioactual-100+':'+componente.anioactual" [dateFormat]="componente.formatofecha" showButtonBar="true" appendTo="body"
+                        [minDate]="fnombramiento"></p-datepicker>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-span-12">
+            <div class="text-left mb-1">
+                <p> ¿SOLICITAR REVISIÓN?</p>
+            </div>
+        </div>
+        <footer class="dialog-footer py-3">
+            <div class="flex justify-end flex-wrap gap-2">
+                <div class="flex items-center justify-center">
+                    <button pButton type="submit" label="Sí" icon="pi pi-check" [disabled]="formAutorizacion.invalid"></button>
+                </div>
+                <div class="flex items-center justify-center">
+                    <button pButton type="button" label="No" icon="pi pi-times" class="f-btn" (click)="cancelar()"></button>
+                </div>
+            </div>
+        </footer>
+
+    </form>
+</p-dialog>

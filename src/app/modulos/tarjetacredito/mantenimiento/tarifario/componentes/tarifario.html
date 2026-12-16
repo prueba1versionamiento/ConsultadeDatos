@@ -1,0 +1,213 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+    </div>
+
+    <div class="f-datacontent col-span-12">
+        <p-table #dt1 [value]="lregistros" [scrollable]="true" scrollHeight="350px">
+            <ng-template pTemplate="caption">
+                <div class="text-lg font-bold">TARIFARIO</div>
+                <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+            </ng-template>
+            <ng-template pTemplate="header">
+                <tr>
+                    <th width="70" class="p-text-left">Tarifario</th>
+                    <th width="30" class="p-text-left">Monto inicio</th>
+                    <th width="30" class="p-text-left">Monto fin</th>
+                    <th width="30" class="p-text-left">Día inicio</th>
+                    <th width="30" class="p-text-left">Día fin</th>
+                    <th width="30" class="p-text-left">Cargo</th>
+                    <th width="30" class="p-text-left">Iva</th>
+                    <th width="30" class="p-text-left">Total</th>
+                    <th width="200" class="p-text-left" pSortableColumn="descripcion">
+                        Observacion
+                        <p-sortIcon field="descripcion"></p-sortIcon>
+                    </th>
+                    <th width="80" class="p-text-left">Acciones</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-reg>
+                <tr>
+                    <td width="30" class="p-text-left">{{reg.nombre}}</td>
+                    <td width="30" class="p-text-left">{{reg.montoinicio}}</td>
+                    <td width="30" class="p-text-left">{{reg.montofin}}</td>
+                    <td width="30" class="p-text-left">{{reg.diainicio}}</td>
+                    <td width="30" class="p-text-left">{{reg.diafin}}</td>
+                    <td width="30" class="p-text-left">{{reg.cargo}}</td>
+                    <td width="30" class="p-text-left">{{reg.iva}}</td>
+                    <td width="30" class="p-text-left">{{reg.total}}</td>
+                    <td width="30" class="p-text-left">{{reg.observacion}}</td>
+                    <td width="80">
+                        <div class="f-table-actions">
+                            <acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+                        </div>
+                    </td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="summary">
+                <div class="f-acciones-footer" *ngIf="ins">
+                    <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+                </div>
+            </ng-template>
+        </p-table>
+    </div>
+</div>
+
+<app-lov-catalogodetalle (eventoCliente)="selectCatalogoDetallePadre($event)"></app-lov-catalogodetalle>
+
+<p-dialog appendTo="body" header="Tarifario" [(visible)]="mostrarDialogoGenerico" [style]="{width: '800px'}" [draggable]="false" position="center">
+    <form #formDialogoCatalogo="ngForm" autocomplete="off">
+        <div class="f-dialogo" style="max-width: 800px">
+            <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-2">
+                        <label for="ccatalogodetalleservicio" class="f-outputlabel" required>Servicio
+                        </label>
+                    </div>
+                    <div class="col-span-12 md:col-span-3">
+                        <input class="!w-full" type="text" pInputText id="ccatalogodetalleservicio" required name="ccatalogodetalleservicio" [(ngModel)]="registro.ccatalogodetalleservicio"
+                            [disabled]="habilitar" maxlength="32" [readOnly]="true" placeholder="Cod. catalogo detalle" />
+                    </div>
+                    <div class="col-span-12 md:col-span-3">
+                        <input class="!w-full" type="text" pInputText id="ccatalogoservicio" required name="ccatalogoservicio" [(ngModel)]="registro.ccatalogoservicio" [disabled]="habilitar"
+                            maxlength="32" [readOnly]="true" placeholder="Cod. catalogo" />
+                    </div>
+                    <div class="col-span-12 md:col-span-3">
+                        <input class="!w-full" type="text" pInputText id="estadoServicio" name="nombre" [(ngModel)]="registro.nombre" [disabled]="habilitar" [readOnly]="true" placeholder="Estado" />
+                    </div>
+                    <div class="col-span-12 md:col-span-1">
+                        <button pButton type="button" name="lovcatalogodetalle" (click)="showDialogLovCatalogoDetalle()" icon="pi pi-directions" class="p-button-rounded" autofoco></button>
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-6">
+                        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                            <div class="col-span-12 md:col-span-4">
+                                <label class="f-outputlabel" required>Monto inicio</label>
+                            </div>
+                            <div class="col-span-12 md:col-span-6">
+                                <p-inputNumber name="montoinicio" [(ngModel)]="registro.montoinicio" mode="decimal" locale="en-US" [minFractionDigits]="2" [disabled]="!editable"
+                                    (keypress)="onKeypressEventMonto()"></p-inputNumber>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" [hidden]="habilitaBandMontoInicio">
+                            <label [hidden]="habilitaBandMontoInicio" style="color: red" class="f-outputlabel">Nota: El monto inicio no puede ser mayor a
+                                monto</label>
+                        </div>
+                        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                            <div class="col-span-12 md:col-span-4">
+                                <label class="f-outputlabel" required>Monto fin</label>
+                            </div>
+                            <div class="col-span-12 md:col-span-6">
+                                <p-inputNumber name="montofin" [(ngModel)]="registro.montofin" mode="decimal" locale="en-US" [minFractionDigits]="2" [disabled]="habilitabandMonto"
+                                    (keypress)="onKeypressEventMonto()"></p-inputNumber>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                            <div class="col-span-12 md:col-span-4">
+                                <label for="montomenor" class="f-outputlabel" required>Es menor monto inicio</label>
+                            </div>
+                            <div class="col-span-12 md:col-span-6">
+                                <p-inputSwitch name="montomenor" (onChange)="cambiaEstadoMontoMayor($event)" [(ngModel)]="registro.ismenormontoinicio" [disabled]="estadoMontoMayor">
+                                </p-inputSwitch>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                            <div class="col-span-12 md:col-span-4">
+                                <label for="montomayor" class="f-outputlabel" required>Es mayor monto inicio</label>
+                            </div>
+                            <div class="col-span-12 md:col-span-6">
+                                <p-inputSwitch name="montomayor" (onChange)="cambiaEstadoMontoMenor($event)" [(ngModel)]="registro.ismayormontoinicio" [disabled]="estadoMontoMenor">
+                                </p-inputSwitch>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-span-12 md:col-span-6">
+                        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                            <div class="col-span-12 md:col-span-4">
+                                <label for="diainicio" class="f-outputlabel" required>Dia inicio</label>
+                            </div>
+                            <div class="col-span-12 md:col-span-6">
+                                <p-inputNumber entero name="diainicio" [(ngModel)]="registro.diainicio" inputId="expiry" [disabled]="!editable" (keypress)="onKeypressEventDia()">
+                                </p-inputNumber>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" [hidden]="habilitaBandDiaInicio">
+                            <label [hidden]="habilitaBandDiaInicio" style="color: red" class="f-outputlabel">Nota: El dia inicio no puede ser mayor al dia
+                                fin</label>
+                        </div>
+                        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                            <div class="col-span-12 md:col-span-4">
+                                <label for="diafin" class="f-outputlabel" required>Dia fin</label>
+                            </div>
+                            <div class="col-span-12 md:col-span-6">
+                                <p-inputNumber entero name="diafin" [(ngModel)]="registro.diafin" inputId="expiry" [disabled]="habilitabandDia" (keypress)="onKeypressEventDia()">
+                                </p-inputNumber>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                            <div class="col-span-12 md:col-span-4">
+                                <label for="menordiainicio" class="f-outputlabel" required>Es menor dia inicio</label>
+                            </div>
+                            <div class="col-span-12 md:col-span-6">
+                                <p-inputSwitch name="menordiainicio" (onChange)="cambiaEstadoDiaMayor($event)" [(ngModel)]="registro.ismenordiainicio" [disabled]="estadoDiaMayor">
+                                </p-inputSwitch>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                            <div class="col-span-12 md:col-span-4">
+                                <label for="mayordiainicio" class="f-outputlabel" required>Es mayor dia inicio</label>
+                            </div>
+                            <div class="col-span-12 md:col-span-6">
+                                <p-inputSwitch name="mayordiainicio" (onChange)="cambiaEstadoDiaMenor($event)" [(ngModel)]="registro.ismayordiainicio" [disabled]="estadoDiaMenor">
+                                </p-inputSwitch>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-2">
+                        <label for="cargo" class="f-outputlabel" required>Cargo</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-3">
+                        <p-inputNumber id="cargo" required name="cargo" [(ngModel)]="registro.cargo" mode="decimal" locale="en-US" [minFractionDigits]="2" [disabled]="!editable"
+                            (keypress)="onKeypressEventTotal()"></p-inputNumber>
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-2">
+                        <label for="iva" class="f-outputlabel" required>Iva</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-3">
+                        <p-inputNumber id="iva" required name="iva" [(ngModel)]="registro.iva" mode="decimal" locale="en-US" [minFractionDigits]="2" [disabled]="!editable"
+                            (keypress)="onKeypressEventTotal()"></p-inputNumber>
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-2">
+                        <label for="total" class="f-outputlabel" required>Total</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-3">
+                        <p-inputNumber id="total" name="total" [(ngModel)]="registro.total" mode="decimal" locale="en-US" [minFractionDigits]="2" [disabled]="desactivarTotal"></p-inputNumber>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-2">
+                        <label for="tarifarioObservacion" class="f-outputlabel">Observacion</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-10 md:col-start-2">
+                        <textarea type="text" variant="filled" class="!w-full" pTextarea rows="10" cols="40" id="tarifarioObservacion" name="observacion" [(ngModel)]="registro.observacion"
+                            [disabled]="!editable"></textarea>
+                    </div>
+                </div>
+            </div>
+            <footer>
+                <acciones-dialogo [formAcciones]="formDialogoCatalogo" [componente]="componentehijo"></acciones-dialogo>
+            </footer>
+        </div>
+    </form>
+</p-dialog>

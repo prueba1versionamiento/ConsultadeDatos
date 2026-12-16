@@ -1,0 +1,132 @@
+<div class="f-contenedor-transaccion">
+	<br>
+	<div class="col-span-12">
+		<div class="title_separator">
+			<i class="material-icons">adjust</i>
+			<span>Firmantes</span>
+		</div>
+		<hr />
+	</div>
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Firmantes</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true">
+						<ng-container *ngIf="enrolaHuella.controlEdad then controlaedad else nocontrolaedad"></ng-container>
+						<ng-template #controlaedad>
+							<button *ngIf="tipopersona === 'N' else juridico" pButton type="button" class="f-btn p-button-secondary" (click)="registrarHuellaFirmantes()" [disabled]="!esmayoredad">
+								<i class="material-icons" style="font-size: 15px;">fingerprint</i>
+							</button>
+							<ng-template #juridico>
+								<button pButton type="button" class="f-btn p-button-secondary" (click)="registrarHuellaFirmantes()">
+									<i class="material-icons" style="font-size: 15px;">fingerprint</i>
+								</button>
+							</ng-template>
+						</ng-template>
+						<ng-template #nocontrolaedad>
+							<button pButton type="button" class="f-btn p-button-secondary" (click)="registrarHuellaFirmantes()">
+								<i class="material-icons" style="font-size: 15px;">fingerprint</i>
+							</button>
+						</ng-template>
+					</acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th class="!text-left">Tipo Firma</th>
+						<th class="!text-left">Persona</th>
+						<th width="55" class="!text-left">Y/O</th>
+						<!-- <th width="120" class="!text-left">Monto Máximo</th> -->
+						<th width="100" class="!text-left">Acciones</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td class="!text-left">{{reg.mdatos.ntipofirma}}</td>
+						<td class="!text-left">{{reg.mdatos.npersona}}</td>
+						<td width="55" class="!text-left">{{reg.relacion}}</td>
+						<!-- <td width="120" class="!text-left">{{reg.montomaximo | number:'1.2-2'}}</td> -->
+						<td width="100">
+							<div class="f-table-actions">
+								<acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary">
+					<div class="f-acciones-footer" *ngIf="ins">
+						<button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+					</div>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>
+
+<p-dialog appendTo="body" header="Firmantes" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center">
+	<form #formDialogo="ngForm" autocomplete="off">
+		<div class="f-dialogo" style="max-width: 850px">
+			<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="personafirma" class="f-outputlabel required">Persona:</label>
+					</div>
+					<div class="col-span-2 md:col-span-1">
+						<input class="!w-full" id="personafirma" name="personafirma" type="text" pInputText [(ngModel)]="registro.cpersona" required [readOnly]="true" />
+					</div>
+					<div class="col-span-8 md:col-span-7">
+						<input class="!w-full" type="text" pInputText id="npersonafirma" name="npersonafirma" [(ngModel)]="registro.mdatos.npersona" [disabled]="true" />
+					</div>
+					<div class="col-span-2 md:col-span-1">
+						<button pButton type="button" id="lovpersonafirma" name="lovpersonafirma" (click)="mostrarLovFirmante()" icon="pi pi-directions" class="p-button-rounded"
+							[disabled]="!editable || !registro.esnuevo" class="f-float-right">
+						</button>
+					</div>
+					<app-lov-personas (eventoCliente)="fijarLovFirmanteSelec($event)"></app-lov-personas>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="tipofirma" class="f-outputlabel required">Tipo de firma:</label>
+					</div>
+					<div class="col-span-2 md:col-span-1">
+						<input class="!w-full" type="text" pInputText id="ctipofirma" name="ctipofirma" [(ngModel)]="registro.ctipofirma" required [disabled]="true" />
+					</div>
+					<div class="col-span-10 md:col-span-8">
+						<p-select class="w-full" appendTo="body" id="tipofirma" name="tipofirma" [options]="ltipofirma" [(ngModel)]="registro.ctipofirma" required [disabled]="!editable"
+							[filter]="true" filterBy="label"></p-select>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="escotitular" class="f-outputlabel">Cotitular:</label>
+					</div>
+					<div class="col-span-12 md:col-span-1">
+						<div class="flex justify-center">
+							<p-checkbox size="large" name="escotitular" [(ngModel)]="registro.cotitular" [binary]="true" [required]=" mcampos.tp ==='J'"
+								[disabled]="mcampos.cpersonatitular === this.registro.cpersona"></p-checkbox>
+						</div>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="orden" class="f-outputlabel required">Orden presentación:</label>
+					</div>
+					<div class="col-span-12 md:col-span-2">
+						<input class="!w-full" type="text" pInputText name="orden" [(ngModel)]="registro.ordenpresentacion" required entero [maxLength]="2" [disabled]="true" />
+					</div>
+				</div>
+
+
+			</div>
+			<footer>
+				<acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo"></acciones-dialogo>
+			</footer>
+		</div>
+	</form>
+</p-dialog>
+
+<app-enrola-huella></app-enrola-huella>

@@ -1,0 +1,52 @@
+<div class="f-datacontent">
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-2 md:col-span-8">
+        <div class="grid grid-cols-12 col-span-6 gap-1 mb-2">
+            <div class="col-span-8">
+                <label for="activodet" class="f-outputlabel">Contabilizada?</label>
+            </div>
+            <div class="col-span-4">
+                <p-checkbox size="large" name="activodet" [(ngModel)]="ingresoventa.retencion.registro.contabilizada" [binary]="true" [disabled]="true"></p-checkbox>
+            </div>
+        </div>
+
+        <div class="col-span-6" *ngIf="!ingresoventa.retencion.registro.contabilizada">
+            <p-fileUpload [chooseLabel]="nombreArchivoGeneral || 'Cargar/Contabilizar Retención'" [chooseIcon]="!estaVacio(nombreArchivoGeneral) ? 'pi pi-check' : 'pi pi-upload'" [auto]="true"
+                #fileuploadcomprobante name="comprobanteretencion[]" customUpload="true" (uploadHandler)="onSelectArchivoComprobante($event)" mode="basic" [uploadLabel]="" maxFileSize="1000000"
+                [auto]="true" [disabled]="!['CON','PAG','ABN'].includes(ingresoventa.comprobante.registro.cestatus) " class="f-float-left">
+            </p-fileUpload>
+        </div>
+    </div>
+    <div class="col-span-12">
+        <p-table [value]="lregistros" [scrollable]="true" scrollHeight="400px">
+            <ng-template pTemplate="header">
+                <tr>
+                    <th width="100" class="!text-left">Tipo de Impuesto</th>
+                    <th width="70" class="!text-right">Base imponible</th>
+                    <th width="70" class="!text-right">Código retención</th>
+                    <th width="70" class="!text-right">Porcentaje</th>
+                    <th width="70" class="!text-right">Valor retenido</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-reg>
+                <tr>
+                    <td width="100" class="!text-left">{{reg.mdatos.ntipoimpuesto}}</td>
+                    <td width="70" class="!text-right">{{reg.baseimponible | number:'1.2-2'}}</td>
+                    <td width="70" class="!text-right">{{reg.mdatos.clegal}}</td>
+                    <td width="70" class="!text-right">{{reg.porcentaje | number:'1.2-2'}} %</td>
+                    <td width="70" class="!text-right">{{reg.valorretenido | number:'1.2-2'}}</td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="footer">
+                <tr>
+                    <td width="100"></td>
+                    <td width="70"></td>
+                    <td width="70"></td>
+                    <td width="70"></td>
+                    <td width="70" class="!text-right !px-0">
+                        Total: {{ totalretencion | number:'1.2-2' }}
+                    </td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </div>
+</div>

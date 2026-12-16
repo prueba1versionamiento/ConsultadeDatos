@@ -1,0 +1,235 @@
+<div class="f-contenedor-transaccion">
+    <form #formularioSolicitud="ngForm" autocomplete="off">
+        <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+            <acciones-editar [formAcciones]="formularioSolicitud" [componentes]="[componentehijo]" class="grid grid-cols-12 col-span-12 gap-1 mb-1"></acciones-editar>
+            <div class="col-span-12">
+                <div class="title_separator_bg">
+                    <i class="material-icons">adjust</i>
+                    <span>Datos de la solicitud</span>
+                </div>
+                <hr />
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="fcproducto" class="f-outputlabel required">Producto</label>
+                </div>
+                <div class="col-span-2 md:col-span-1">
+                    <input class="!w-full" type="text" pInputText id="fcproducto" name="fcproducto" [(ngModel)]="solicitud.registro.cproducto" entero required autofoco maxlength="5"
+                        [disabled]="!editable" />
+                </div>
+                <div class="col-span-10 md:col-span-7">
+                    <p-select class="w-full" appendTo="body" id="fcproducto" name="fcproducto" [options]="solicitud.lproducto" [(ngModel)]="solicitud.registro.cproducto"
+                        (onChange)="solicitud.cambiarTipoProducto($event)" required [disabled]="!editable" [filter]="true" filterBy="label" appendTo="body"></p-select>
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="fctipoproducto" class="f-outputlabel required">Tipo Producto</label>
+                </div>
+                <div class="col-span-2 md:col-span-1">
+                    <input class="!w-full" type="text" pInputText id="fctipoproducto" name="fctipoproducto" [(ngModel)]="solicitud.registro.ctipoproducto" entero required maxlength="5"
+                        [disabled]="true" />
+                </div>
+                <div class="col-span-10 md:col-span-7">
+                    <p-select class="w-full" appendTo="body" id="fctipoproducto" name="fctipoproducto" [options]="solicitud.ltipoproducto" (onClick)="solicitud.disabledPorMonto()"
+                        [(ngModel)]="solicitud.registro.ctipoproducto" required [disabled]="!editable" [filter]="true" filterBy="label" appendTo="body"></p-select>
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="cuposugerido" class="f-outputlabel required">Cupo sugerido</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <input class="!w-full" type="text" pInputText name="cuposugerido" maxlength="15" [(ngModel)]="solicitud.registro.cuposugerido" required numero [disabled]="true" />
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="cuposolicitado" class="f-outputlabel required">Cupo solicitado</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <input class="!w-full" type="text" pInputText name="cuposolicitado" maxlength="15" [(ngModel)]="solicitud.registro.cuposolicitado" required numero [disabled]="!editable" />
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="cupoautorizado" class="f-outputlabel required">Cupo autorizado</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <input class="!w-full" type="text" pInputText name="cupoautorizado" maxlength="15" [(ngModel)]="solicitud.registro.cupoautorizado" required numero [disabled]="!editable" />
+                </div>
+            </div>
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="score" class="f-outputlabel required">Puntaje Score</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <input class="!w-full" type="text" pInputText name="score" maxlength="3" [(ngModel)]="solicitud.registro.score" entero [disabled]="true" />
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="resultadoevaluacion" class="f-outputlabel required">Resultado evaluación entregado por buro</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <input class="!w-full" type="text" pInputText name="resultadoevaluacion" maxlength="3" [(ngModel)]="solicitud.registro.resultadoevaluacion" required entero [disabled]="true" />
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="tipodeproducto" class="f-outputlabel required">Tipo de producto entregado por buro</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <input class="!w-full" type="text" pInputText name="tipodeproducto" maxlength="3" [(ngModel)]="solicitud.registro.tipodeproducto" required entero [disabled]="true" />
+                </div>
+            </div>
+
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="formadepago" class="f-outputlabel required">Forma de pago</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <p-select class="w-full" appendTo="body" name="formadepago" [options]="solicitud.lformapago" required [filter]="true" filterBy="label" [(ngModel)]="solicitud.registro.formadepago"
+                        [disabled]="!editable" appendTo="body">
+                    </p-select>
+                </div>
+                @if(solicitud.registro.formadepago == 'D') {
+                <div class="col-span-12">
+                    <div class="title_separator f-margin-0">
+                        <i class="material-icons pi pi-user-outline"></i>
+                        <span>Debito a la cuenta</span>
+                    </div>
+                    <hr />
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 mt-3">
+                    <div class="col-span-12 md:col-span-3">
+                        <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" name="fcoperaciondebito" type="text" pInputText [(ngModel)]="solicitud.registro.coperaciondebito"
+                                (keyup.enter)="fijarValorBusquedaOperacion( solicitud.registro.coperaciondebito, true )" required [disabled]="!editable" />
+                            <label>Operacion</label></p-floatlabel>
+                    </div>
+                    <div class="col-span-12 md:col-span-2">
+                        <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="fcmoneda" [(ngModel)]="mcampos.cmodena" readonly
+                                [disabled]="!editable" />
+                            <label>Moneda</label></p-floatlabel>
+                    </div>
+                    <div class="col-span-12 md:col-span-6 flex items-start gap-2">
+                        <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="fnombre" [(ngModel)]="mcampos.nombre" readonly
+                                [disabled]="!editable" />
+                            <label>Nombre</label></p-floatlabel>
+                        <button pButton type="button" name="lovoperbco" (click)="mostrarLovOperacionVista()" icon="pi pi-search" [disabled]="!editable"></button>
+                    </div>
+                </div>
+                <app-lov-oper-vista (eventoOperVista)="fijarLovOperacionVistaSelec($event)" [componentePadre]="componentehijo" [mostrarD]="false"> </app-lov-oper-vista>
+                }
+            </div>
+
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="tipopago" class="f-outputlabel required">Tipo de pago</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <p-select class="w-full" appendTo="body" name="tipopago" [options]="solicitud.ltipopago" required [filter]="true" filterBy="label" [(ngModel)]="solicitud.registro.tipopago"
+                        [disabled]="!editable" appendTo="body"></p-select>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="estadocuenta" class="f-outputlabel required">Estado de cuenta</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <p-select class="w-full" appendTo="body" name="estadocuenta" [options]="solicitud.lestadocuenta" required [filter]="true" filterBy="label"
+                        [(ngModel)]="solicitud.registro.estadocuenta" [disabled]="!editable" appendTo="body">
+                    </p-select>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="entregatarjeta" class="f-outputlabel required">Entrega tarjeta</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <p-select class="w-full" appendTo="body" name="entregatarjeta" [options]="solicitud.lentregatarjeta" required [filter]="true" filterBy="label"
+                        [(ngModel)]="solicitud.registro.entregatarjeta" [disabled]="!editable" appendTo="body">
+                    </p-select>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="nombretarjeta" class="f-outputlabel required">Nombre de la tarjeta</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <input class="!w-full" type="text" pInputText name="nombretarjeta" maxlength="21" [(ngModel)]="solicitud.registro.nombretarjeta" required mayusculas letras
+                        [disabled]="!editable" />
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="segurodesgravamen" class="f-outputlabel">Seguro de desgravamen?</label>
+                </div>
+                <div class="col-span-12 md:col-span-8 flex flex-wrap gap-4">
+                    <div class="flex items-center">
+                        <p-radiobutton size="large" name="segurodesgravamen" value="true" [(ngModel)]="solicitud.registro.segurodesgravamen" inputId="segurodesgravamensi" required *ngIf="editable">
+                        </p-radiobutton>
+                        <label for="segurodesgravamensi" *ngIf="(!editable && solicitud.registro.segurodesgravamen) || (editable)">SI</label>
+                    </div>
+                    <div class="flex items-center">
+                        <p-radiobutton size="large" name="segurodesgravamen" value="false" [(ngModel)]="solicitud.registro.segurodesgravamen" inputId="segurodesgravamenno" required *ngIf="editable">
+                        </p-radiobutton>
+                        <label for="segurodesgravamenno" *ngIf="(!editable && !solicitud.registro.segurodesgravamen)  || (editable)">NO</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="nombretarjeta" class="f-outputlabel required">Nombre de la tarjeta</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <input class="!w-full" type="text" pInputText name="nombretarjeta" maxlength="21" [(ngModel)]="solicitud.registro.nombretarjeta" required mayusculas letras
+                        [disabled]="!editable" />
+                </div>
+            </div>
+
+            @if(solicitud.registro.mdatos.ntipopersona === 'N'){
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+                <div class="col-span-12 md:col-span-4">
+                    <label for="firmadigital" class="f-outputlabel">Digitalizar documentos?</label>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <p-checkbox size="large" name="firmadigital" [(ngModel)]="solicitud.registro.firmadigital" [binary]="true" [disabled]="!editable  || !digitalizarDocumentos"></p-checkbox>
+                </div>
+            </div>
+            }
+
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6 mt-4" *ngIf="validarCondiciones(solicitud)">
+                <div class="col-span-2 md:col-span-4">
+                    <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" name="codeudor" type="text" pInputText [ngModel]="solicitud.registro.cpersonacodeudor"
+                            [readOnly]="true" required />
+                        <label>Codeudor</label></p-floatlabel>
+                </div>
+                <!-- <div class="col-span-12 md:col-span-2">
+                    <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" name="fidenti" type="text" pInputText [ngModel]="mcampos.identificacion" [readOnly]="true" />
+                        <label>Identificación</label></p-floatlabel>
+                </div> -->
+                <div class="col-span-12 md:col-span-7">
+                    <p-floatlabel class="md-inputfield md-inputfield-fill"><input class="!w-full" type="text" pInputText name="npersonacodeudor"
+                            [(ngModel)]="solicitud.registro.mdatos.npersonacodeudor" [disabled]="true" />
+                        <label>Nombre</label></p-floatlabel>
+                </div>
+
+                <div class="col-span-12 md:col-span-1">
+                    <button pButton type="button" id="lovpersona" name="lovpersona" (click)="solicitud.mostrarLovPersona()" icon="pi pi-directions" class="p-button-rounded f-float-right"
+                        [disabled]="!editable"></button>
+                </div>
+            </div>
+
+        </div>
+    </form>
+</div>

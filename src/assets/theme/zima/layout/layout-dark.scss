@@ -1,0 +1,10 @@
+/*
+Deber heredar todo del sass-layout y ahi aplicar los estilos o cambios necesarios
+*/
+
+@import '../../../sass/styles/layout/layout.scss';
+
+@import '../../../sass/styles/layout/preloading.scss';
+
+@import './topbar_zima_dark';
+@import './menu_zima';

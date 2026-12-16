@@ -1,0 +1,135 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+    </div>
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 border border-1">
+        <div class="col-span-12 md:col-span-11">
+            <app-lov-oper-plazo (eventoOperPlazo)="fijarLovOperacionPlazoSelec($event)" [componentePadre]="componentehijo" [digdocumentos]="true"></app-lov-oper-plazo>
+        </div>
+
+    </form>
+
+    <div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="existePlazo">
+        <div class="col-span-6">
+            <!--div class="col-span-12 md:col-span-3">
+				<label class="f-outputlabel">Tabla de pagos</label>
+			</div>
+			<div class="col-span-12 md:col-span-8">
+				<app-jasper #tblapagos [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporteTablaPagos">
+				</app-jasper>
+			</div-->
+            <app-docs-tramites #tablapagos metododescargarJasper="descargarNuevoReporteTablaPagos" [cdocumentotarea]="cdocumentotareaTablaP" [coperacion]="coperacionDocs"
+                [componenteprincipal]="componentehijo" [labelReporte]="'Tabla de pagos'" *ngIf="coperacionDocs" [esplazo]="esplazo" [readOnlyDoc]="true" [validacionAdional]="mcampos.firmadigital"
+                [firma]="false" [porcentajeCompresion]="porcentajeCompresion"></app-docs-tramites>
+        </div>
+
+        <div class="col-span-6" *ngIf="controlEspecies">
+            <!--div class="col-span-12 md:col-span-3">
+				<label class="f-outputlabel">Certificado de depósito</label>
+			</div>S
+			<div class="col-span-12 md:col-span-8">
+				<app-jasper #certdep [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporteCertificado">
+				</app-jasper>
+			</div-->
+            <app-docs-tramites #certdeposito metododescargar="descargarNuevoReporteCertificado" [cdocumentotarea]="cdocumentotareaPoliza" [coperacion]="coperacionDocs"
+                [componenteprincipal]="componentehijo" [labelReporte]="'Certificado de depósito'" *ngIf="coperacionDocs" (genReporte)="validarLicitudFondos($event)" [esplazo]="esplazo"
+                [readOnlyDoc]="true" [validacionAdional]="mcampos.firmadigital" [porcentajeCompresion]="porcentajeCompresion"></app-docs-tramites>
+        </div>
+
+        <div class="col-span-6" *ngIf="mostrarLicitudFondos">
+            <!--div class="col-span-12 md:col-span-3">
+				<label class="f-outputlabel">Licitud de fondos</label>
+			</div>
+			<div class="col-span-12 md:col-span-8">
+				<app-jasper #licitudfondos [componente]="componentehijo" [mostrarexcel]="false" metododescargar="descargarReporteLicitudFondos">
+				</app-jasper>
+			</div-->
+            <app-docs-tramites #licitudComponente metododescargar="descargarNuevoReporteLicitudFondos" [cdocumentotarea]="cdocumentotareaLicitud" [coperacion]="coperacionDocs"
+                [componenteprincipal]="componentehijo" [labelReporte]="'Licitud de fondos'" *ngIf="coperacionDocs" (genReporte)="validarLicitudFondos($event)" [esplazo]="esplazo" [readOnlyDoc]="true"
+                [validacionAdional]="mcampos.firmadigital" [porcentajeCompresion]="porcentajeCompresion"></app-docs-tramites>
+        </div>
+
+        <div class="col-span-6" *ngIf="existePlazo">
+            <!--div class="col-span-12 md:col-span-3">
+				<label class="f-outputlabel">Orden Pago</label>
+			</div>
+			<div class="col-span-12 md:col-span-8">
+				<app-jasper #fiscal [componente]="componentehijo" [mostrarexcel]="false" metododescargar="descargarOrdenPago">
+				</app-jasper>
+			</div-->
+            <app-docs-tramites #ordenPagoComponente metododescargarJasper="descargarNuevoOrdenPago" [cdocumentotarea]="cdocumentotareaOrdenPago" [coperacion]="coperacionDocs"
+                [componenteprincipal]="componentehijo" [labelReporte]="'Orden Pago'" [firma]="false" *ngIf="coperacionDocs" (genReporte)="validarLicitudFondos($event)" [esplazo]="esplazo"
+                [readOnlyDoc]="true" [validacionAdional]="mcampos.firmadigital" [porcentajeCompresion]="porcentajeCompresion"></app-docs-tramites>
+        </div>
+
+        <div class="col-span-6" *ngIf="existePlazo">
+            <!--div class="col-span-12 md:col-span-3">
+				<label class="f-outputlabel"> Especie</label>
+			</div>
+			<div class="col-span-12 md:col-span-8">
+				<app-jasper #fiscal [componente]="componentehijo" [mostrarexcel]="false" metododescargar="descargarImpresionEspecie">
+				</app-jasper>
+			</div-->
+            <app-docs-tramites #especieFiscal metododescargar="descargarNuevoReporteEspecie" [cdocumentotarea]="cdocumentotareaEspecie" [coperacion]="coperacionDocs"
+                [componenteprincipal]="componentehijo" [labelReporte]="'Especie'" *ngIf="coperacionDocs" (genReporte)="validarLicitudFondos($event)" [esplazo]="esplazo" [readOnlyDoc]="true"
+                [validacionAdional]="mcampos.firmadigital" [porcentajeCompresion]="porcentajeCompresion"></app-docs-tramites>
+        </div>
+
+        <div class="col-span-6" *ngIf="existePlazo">
+            <!--div class="col-span-12 md:col-span-3">
+				<label class="f-outputlabel">Documento CRS</label>
+			</div>
+			<div class="col-span-12 md:col-span-8">
+				<app-jasper [componente]="componentehijo" [mostrarexcel]="false" metododescargar="descargarReporteCRS"></app-jasper>
+			</div-->
+            <app-docs-tramites #reporteCRS metododescargar="descargarNuevoReporteCRS" [cdocumentotarea]="cdocumentotareaCRS" [coperacion]="coperacionDocs" [componenteprincipal]="componentehijo"
+                [labelReporte]="'Documento CRS'" *ngIf="coperacionDocs" [esplazo]="esplazo" [readOnlyDoc]="true" [validacionAdional]="mcampos.firmadigital"
+                [porcentajeCompresion]="porcentajeCompresion"></app-docs-tramites>
+        </div>
+
+        <div class="col-span-6" *ngIf="tieneboletos">
+            <!--div class="col-span-12 md:col-span-3">
+				<label for="activo" class="f-outputlabel">Cupón Boleto</label>
+			</div>
+			<div class="col-span-12 md:col-span-8">
+				<app-jasper #boletos [componente]="componentehijo" [mostrarexcel]="false" [formulario]="formFiltros" metododescargar="descargarReporteBoletos"></app-jasper>
+			</div-->
+            <app-docs-tramites #boletosComponente metododescargarJasper="descargarNuevoReporteBoletos" [cdocumentotarea]="cdocumentotareaBoleto" [coperacion]="coperacionDocs"
+                [componenteprincipal]="componentehijo" [labelReporte]="'Cupón Boleto'" [firma]="false" *ngIf="coperacionDocs" [esplazo]="esplazo" [readOnlyDoc]="true"
+                [validacionAdional]="mcampos.firmadigital" [porcentajeCompresion]="porcentajeCompresion"></app-docs-tramites>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-6 gap-1" *ngIf="tieneboletos">
+            <div class="col-span-12 md:col-span-3">
+                <label for="activo" class="f-outputlabel">Transferencia Sorteo</label>
+            </div>
+            <div class="col-span-12 md:col-span-8">
+                <app-jasper #transferencia [componente]="componentehijo" [mostrarexcel]="false" [formulario]="formFiltros" metododescargar="descargarReporteTransferencia">
+                </app-jasper>
+            </div>
+        </div>
+
+
+        <div class="grid grid-cols-12 col-span-6 gap-1" *ngIf="operacionTienePremio">
+            <div class="col-span-12 md:col-span-3">
+                <label class="f-outputlabel">PREMIO</label>
+            </div>
+            <div class="col-span-12 md:col-span-8">
+                <app-jasper #lavado [componente]="componentehijo" [mostrarexcel]="false" metododescargar="descargarReportePremio">
+                </app-jasper>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-12 col-span-6 gap-1" *ngIf="controlSolicitudPerdida">
+            <div class="col-span-12 md:col-span-3">
+                <label class="f-outputlabel">Solicitud Perdida</label>
+            </div>
+            <div class="col-span-12 md:col-span-8">
+                <app-jasper #solicitudPerdida [componente]="componentehijo" [mostrarexcel]="false" metododescargar="generarSolicitudPerdida">
+                </app-jasper>
+            </div>
+        </div>
+
+    </div>
+
+</div>

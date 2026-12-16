@@ -1,0 +1,106 @@
+<div class="f-acciones-cabecera grid grid-cols-1">
+  <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+</div>
+<div class="f-contenedor-transaccion grid grid-cols-12">
+  <div class="f-contenedor-transaccion grid grid-cols-12 col-span-12 sm:col-span-10 sm:col-start-2">
+
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 col-span-12 border border-1">
+      <app-lov-oper-vista (eventoOperVista)="fijarLovOperacionVistaSelec($event)" [componentePadre]="componentehijo" class="col-span-12 my-4">
+      </app-lov-oper-vista>
+
+      <div class="col-span-12" *ngIf="tran === 66">
+        <div class="title_separator">
+          <i class="material-icons">adjust</i>
+          <span>Cheque a devolver</span>
+        </div>
+        <hr />
+      </div>
+
+      <div class="col-span-12" *ngIf="tran === 67">
+        <div class="title_separator">
+          <i class="material-icons">adjust</i>
+          <span>Cheque a confirmar</span>
+        </div>
+        <hr />
+      </div>
+
+      <div class="col-span-12" *ngIf="tran === 68">
+        <div class="title_separator">
+          <i class="material-icons">adjust</i>
+          <span>Cheque a entregar</span>
+        </div>
+        <hr />
+      </div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-3">
+          <label for="fctachq" class="f-outputlabel required">Cuenta / Número cheque / Valor</label>
+        </div>
+        <div class="col-span-9 md:col-span-3">
+          <input class="!w-full" name="fctachq" type="text" pInputText [(ngModel)]="mcampos.cuentaduenacheque" [readOnly]="true" />
+        </div>
+        <div class="col-span-2 md:col-span-2">
+          <input class="!w-full" type="text" pInputText name="fnumchq" [(ngModel)]="mcampos.numerocheque" [readOnly]="true" />
+        </div>
+        <div class="col-span-2 md:col-span-3">
+          <input class="!w-full" type="text" pInputText name="fvalchq" [(ngModel)]="mcampos.valorcheque" numero [readOnly]="true" />
+        </div>
+        <div class="col-span-1">
+          <button pButton type="button" name="lovcheque" (click)="mostrarLovCheques()" icon="pi pi-directions" class="p-button-rounded" *ngIf="!grabo">
+          </button>
+        </div>
+        <app-lov-cheques (eventoCheque)="fijarLovChequesSelec($event)"></app-lov-cheques>
+      </div>
+
+      <div class="col-span-12" *ngIf="tran === 56">
+        <div class="title_separator">
+          <i class="material-icons">adjust</i>
+          <span>Costo devolución</span>
+        </div>
+        <hr />
+      </div>
+
+      <form #formulario="ngForm" autocomplete="off" class="grid grid-cols-12 col-span-12" *ngIf="tran !== 68">
+        <div class="f-datacontent grid grid-cols-12 col-span-12 md:col-span-10 md:col-start-2 gap-1 mb-2">
+          <div class="col-span-12">
+            <p-table [value]="lregistros" [scrollable]="true" #tblret>
+              <ng-template pTemplate="caption">
+                <div class="text-lg font-bold">Rubros</div>
+              </ng-template>
+              <ng-template pTemplate="header">
+                <tr>
+                  <th>Rubro</th>
+                  <th class="!text-right">Monto</th>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="body" let-reg>
+                <tr>
+                  <td>{{reg.nombre}}</td>
+                  <td>
+                    <p-inputgroup>
+                      <p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+                      <input class="!w-full" [name]="reg.nombre" pInputText [(ngModel)]="reg.monto" numero maxlength="10" style="text-align:right" [disabled]="reg.desabilitar"
+                        (ngModelChange)="sumaTotal()" (keydown.enter)="calculaComision(reg.monto)" />
+                    </p-inputgroup>
+                  </td>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="footer">
+                <tr>
+                  <td class="!text-right">TOTAL: </td>
+                  <td class="!text-right">{{total | number:'1.2-2' }}</td>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="summary">
+              </ng-template>
+            </p-table>
+
+            <div class="col-span-12"></div>
+
+          </div>
+        </div>
+      </form>
+
+    </form>
+  </div>
+</div>

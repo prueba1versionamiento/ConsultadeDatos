@@ -1,0 +1,98 @@
+<div class="grid grid-cols-12 gap-1">
+    <div class="col-span-12" *ngIf="[105].includes(tran)">
+        <button pButton type="button" name="getfactura" label="Generar factura electrónica" class="text-left mr-2 p-button-grabar f-btn" icon="fa fa-building-o" (click)="emiteFacturaElectronica()"
+            *ngIf="!estaVacio(ingresoventa.mcampos.cfactura) && estaVacio(ingresoventa.mcampos.ccomprobante)">
+        </button>
+    </div>
+
+    <div class="col-span-12">
+        <p-table [value]="lregistros" [scrollable]="true">
+            <ng-template pTemplate="header">
+                <tr>
+                    <th class="!text-center" width="80">F. ingreso</th>
+                    <th class="!text-left" width="60">Usuario ing.</th>
+                    <th class="!text-left" width="120">Tipo</th>
+                    <th class="!text-left" width="170">Clave acceso</th>
+                    <th class="!text-left" width="100">Sucursal</th>
+                    <th class="!text-right" width="40">Punto de emisión</th>
+                    <th class="!text-left" width="80">Estado</th>
+                    <th class="!text-left" width="40">Tipo ambiente</th>
+                    <th class="!text-right" width="70">Num. comprobante</th>
+                    <th class="!text-right" width="50">Versión</th>
+                    <th class="!text-right" width="90">Acciones</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-reg>
+                <tr>
+                    <td class="!text-center" width="80">{{reg.fingreso | fechaentero}}</td>
+                    <td class="!text-left" width="60">{{reg.cusuarioing}}</td>
+                    <td class="!text-left" width="120">{{reg.mdatos.ntipocomprobante}}</td>
+                    <td class="text-left white-space-nowrap overflow-hidden text-overflow-ellipsis" width="170">
+                        {{reg.claveacceso}}</td>
+                    <td class="!text-left" width="100">{{reg.mdatos.nsucursal}}</td>
+                    <td class="!text-right" width="40">{{reg.numpuntoemision}}</td>
+                    <td class="!text-left" width="80">{{reg.mdatos.nestado}}</td>
+                    <td class="!text-left" width="40">{{reg.tipoambiente==1 ? 'Pruebas':'Producción'}}</td>
+                    <td class="!text-right" width="70">{{reg.numdocumento}}</td>
+                    <td class="!text-right" width="50">{{reg.version}}</td>
+                    <td class="!text-right" width="90">
+                        <div class="f-table-actions">
+                            <button type="button" pButton icon="pi pi-list" class="p-button-danger p-button-rounded" title="Mostrar errores"
+                                *ngIf="reg.estadosricdet=='NAT' || reg.estadosricdet=='DEV'" (click)="mostrarErrores(reg)"></button>
+
+                            <button type="button" pButton icon="pi pi-reply" class="p-button-warn p-button-rounded" title="Reenviar" (click)="emiteFacturaElectronica()"
+                                *ngIf="reg.ctipocomprobante==1 && (reg.estadosricdet=='NAT' || reg.estadosricdet=='DEV')"></button>
+
+                            <button type="button" pButton icon="pi pi-search" class="p-button-rounded" title="Consultar autorización" (click)="verificaComprobanteElectronico(reg.pk)"
+                                *ngIf="reg.estadosricdet!='AUT' && reg.estadosricdet!='ANU'"></button>
+
+                            <button type="button" pButton icon="f-pdf-round" class="p-button-rounded" title="Ride" *ngIf="reg.estadosricdet=='AUT'" (click)="procesados.descargarRide(reg)">
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </div>
+</div>
+
+
+<app-comp-electronico-proc [compelectronicos]="componentehijo"></app-comp-electronico-proc>
+<app-comprobante-errores></app-comprobante-errores>
+
+
+<p-dialog header="ERRORES - SRI - COMPROBANTE ELECTRÓNICO" [(visible)]="comprobanteErrores.mostrarDialogoGenerico" [modal]="true" position="center" [style]="{width: '70vw'}">
+    <div class="col-span-12">
+        <app-alert-dialog></app-alert-dialog>
+    </div>
+    <form #formDialogo="ngForm" autocomplete="off">
+        <div class="f-datacontent grid grid-cols-12">
+            <div class="col-span-12">
+                <p-table [value]="comprobanteErrores.lregistros" [scrollable]="true" scrollHeight="350px">
+                    <ng-template pTemplate="caption">
+                        <div class="text-lg font-bold">Lista de errores</div>
+                    </ng-template>
+                    <ng-template pTemplate="header">
+                        <tr>
+                            <th class="!text-left" width="40">Tipo</th>
+                            <th class="!text-right" width="30">Código</th>
+                            <th class="!text-left" width="120">Mensaje</th>
+                            <th class="!text-left" width="200">Información adicional</th>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-reg>
+                        <tr>
+                            <td class="!text-left" width="40">{{reg.mdatos.ntipo}}</td>
+                            <td class="!text-right" width="30">{{reg.mdatos.codigo}}</td>
+                            <td class="!text-left" width="120">{{reg.mdatos.mensaje}}</td>
+                            <td class="!text-left" width="200">{{reg.mdatos.infadicional}}</td>
+                        </tr>
+                    </ng-template>
+                </p-table>
+            </div>
+        </div>
+        <footer>
+            <acciones-dialogo [formAcciones]="formDialogo" [componente]="comprobanteErrores.componentehijo" [mostrarConfirmar]="false"></acciones-dialogo>
+        </footer>
+    </form>
+</p-dialog>

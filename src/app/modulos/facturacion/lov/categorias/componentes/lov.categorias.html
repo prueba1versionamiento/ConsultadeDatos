@@ -1,0 +1,39 @@
+<p-dialog appendTo="body" header="Categorías" [(visible)]="displayLov" [draggable]="false" position="top" [style]="{width: '700px'}">
+	<div class="f-dialogo" style="max-height: 550px; overflow: auto;">
+		<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+			<div class="col-span-12 ">
+				<p-treeTable [value]="root" selectionMode="single" [(selection)]="selectedNode" (onNodeSelect)="seleccionaNodo($event)">
+					<ng-template pTemplate="header">
+						<tr>
+							<th width="80" class="!text-right">Nivel</th>
+							<th width="70" class="!text-right">Código</th>
+							<th class="!text-left">Nombre</th>
+						</tr>
+					</ng-template>
+					<ng-template pTemplate="body" let-rowNode let-data="rowData">
+						<tr [ttSelectableRow]="rowNode">
+							<td width="150">
+								<p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
+								{{data.reg.nivel}}
+							</td>
+							<td width="90" class="!text-left">{{data.reg.pk}}</td>
+							<td class="!text-left"><span>{{data.nombre}}</span></td>
+						</tr>
+					</ng-template>
+				</p-treeTable>
+			</div>
+		</div>
+	</div>
+	<footer>
+		<div class="flex">
+			<div>
+				<button type="button" class="w-full" pButton icon="pi pi-check-circle" (click)="confirmar()" label="Confirmar">
+				</button>
+			</div>
+			<div>
+				<button type="button" class="w-full" pButton icon="pi pi-times-circle" (click)="cancelar()" label="Cancelar">
+				</button>
+			</div>
+		</div>
+	</footer>
+</p-dialog>

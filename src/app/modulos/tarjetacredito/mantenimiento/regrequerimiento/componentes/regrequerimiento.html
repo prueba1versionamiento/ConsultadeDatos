@@ -1,0 +1,158 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="true"></acciones-cabecera>
+    </div>
+
+    <div class="f-datacontent col-span-12">
+        <p-table #dt1 [value]="lregistros" [scrollable]="true" scrollHeight="350px">
+            <ng-template pTemplate="caption">
+                <div class="text-lg font-bold">REQUERIMIENTOS</div>
+                <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true">
+                </acciones-consulta>
+            </ng-template>
+            <ng-template pTemplate="header">
+                <tr>
+                    <th width="100" class="p-text-left">
+                        Fecha Servicio
+                    </th>
+                    <th width="100" class="p-text-center">
+                        Secuencia
+                    </th>
+                    <th width="70" class="p-text-center">
+                        Cuenta TH
+                    </th>
+                    <th width="70" class="p-text-center">
+                        Nombre TH
+                    </th>
+                    <th width="70" class="p-text-center">
+                        Cod. Servicio
+                    </th>
+                    <th width="100" class="p-text-left">
+                        Detalle Servicio
+                    </th>
+                    <th width="70" class="p-text-center">
+                        Monto
+                    </th>
+                    <th width="70" class="p-text-center">
+                        Plazo (Meses)
+                    </th>
+                    <th width="100" class="p-text-left">
+                        Observacion
+                        <p-sortIcon field="descripcion"></p-sortIcon>
+                    </th>
+                    <th width="80" class="p-text-left">Acciones</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-reg>
+                <tr>
+                    <td width="200" class="p-text-left">
+                        {{reg.fechaservicio | date:'yyyy-MM-dd'}}
+                    </td>
+                    <td width="70" class="p-text-left">
+                        {{reg.pk}}
+                    </td>
+                    <td width="70" class="p-text-left">{{reg.cuentath}}</td>
+                    <td width="70" class="p-text-left">{{reg.nombreth}}</td>
+                    <td width="70" class="p-text-left">{{reg.cservicio}}</td>
+                    <td width="70" class="p-text-left">{{reg.detalleservicio}}</td>
+                    <td width="70" class="p-text-left">{{reg.monto}}</td>
+                    <td width="70" class="p-text-left">{{reg.plazo}}</td>
+                    <td width="200" class="p-text-left">{{reg.observacion}}</td>
+                    <td width="80">
+                        <div class="f-table-actions">
+                            <acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+                        </div>
+                    </td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="summary">
+                <div class="f-acciones-footer" *ngIf="ins">
+                    <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-primary"></button>
+                </div>
+            </ng-template>
+        </p-table>
+    </div>
+</div>
+
+<app-lov-parametrizacion (eventoCliente)="selectParamPadre($event)"></app-lov-parametrizacion>
+
+<p-dialog appendTo="body" header="Registro de Requerimiento" [(visible)]="mostrarDialogoGenerico" [style]="{width: '800px'}" [draggable]="false" position="center">
+    <form #formDialogoRegistroRequerimiento="ngForm" autocomplete="off">
+        <div class="f-dialogo" style="max-width: 800px">
+            <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" [hidden]="!habilitar">
+                    <div class="col-span-12 md:col-span-2" [hidden]="!habilitar">
+                        <label for="nombrecompleto" class="f-outputlabel" required>Nombre TH</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-10 md:col-start-2" [hidden]="!habilitar">
+                        <input class="!w-full" type="text" pInputText id="nombreth" required name="nombrecompleto" [(ngModel)]="registro.nombreth" [disabled]="habilitar" />
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" [hidden]="!habilitar">
+                    <div class="col-span-12 md:col-span-2" [hidden]="!habilitar">
+                        <label for="numerocuenta" class="f-outputlabel" required>Cuenta TH</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-3" [hidden]="!habilitar">
+                        <input class="!w-full" type="text" pInputText id="cuentath" required name="numerocuenta" [(ngModel)]="registro.cuentath" [disabled]="habilitar" />
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" [hidden]="habilitar">
+                    <div class="col-span-12" [hidden]="habilitar">
+                        <app-lov-operacion-tarjeta (eventoOperTarjeta)="fijarLovOperacionSelec($event)" [componentePadre]="componentehijo"></app-lov-operacion-tarjeta>
+                    </div>
+
+                    <div class="col-span-12 md:col-span-2">
+                        <label for="fservicio" class="f-outputlabel" required>Fecha Servicio</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-3">
+                        <p-datepicker  appendTo="body" name="fservicio" inputId="fechaservicio" [placeholder]="muestrafechaAux" [(ngModel)]="registro.fechaservicio" [showIcon]="true"
+                            [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual" [dateFormat]="formatofecha" showButtonBar="true" [readonlyInput]="true">
+                        </p-datepicker>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-2">
+                        <label for="detalleservicio" class="f-outputlabel" required>Servicio</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-7">
+                        <input class="!w-full" type="text" pInputText name="detalleservicio" required [(ngModel)]="registro.detalleservicio" placeholder="Detalle servicio" [readOnly]="true" />
+                    </div>
+                    <div class="col-span-12 md:col-span-1">
+                        <button pButton type="button" name="lovCservicio" (click)="mostrarLovParametrizacion()" icon="pi pi-directions" class="p-button-rounded" autofoco></button>
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-2">
+                        <label for="regmonto" class="f-outputlabel">Monto</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-3">
+                        <p-inputNumber [(ngModel)]="registro.monto" name="regmonto" inputId="monto" mode="decimal" maxlength="9" locale="en-US" [useGrouping]="false" [minFractionDigits]="0"
+                            [disabled]="permiteEditar()" [maxFractionDigits]="2"></p-inputNumber>
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-2">
+                        <label for="regplazo" class="f-outputlabel">Plazo (Meses)</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-3">
+                        <input class="!w-full" type="text" pInputText id="plazo" (keypress)="permitirNumeros($event)" maxlength="2" name="regplazo" [(ngModel)]="registro.plazo"
+                            [disabled]="!plazoAux" />
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-2">
+                        <label for="servicioobservacion" class="f-outputlabel">Observacion</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-10 md:col-start-2">
+                        <textarea type="text" variant="filled" class="!w-full" pTextarea id="servicioobservacion" name="observacion" maxlength="199" [(ngModel)]="registro.observacion"
+                            [disabled]="!editable"></textarea>
+                    </div>
+                </div>
+            </div>
+            <footer>
+                <acciones-dialogo [formAcciones]="formDialogoRegistroRequerimiento" [componente]="componentehijo"></acciones-dialogo>
+            </footer>
+        </div>
+    </form>
+</p-dialog>

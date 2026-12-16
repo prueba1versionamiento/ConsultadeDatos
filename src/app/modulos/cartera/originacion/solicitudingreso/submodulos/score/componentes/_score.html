@@ -1,0 +1,146 @@
+<p-dialog header="Detalles evaluación score" [(visible)]="mostralscore" [modal]="true" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [style]="{ width: '80vw', height: '70vh' }"
+    [draggable]="false" [contentStyle]="{ height: '100%' }">
+    <div class="grid grid-cols-12 gap-1 p-4">
+        <div class="col-span-12 md:col-span-3" style="display: flex; justify-content: center; padding: 2rem;">
+            <p-card [style]="{ 
+        'width': '100%', 
+        'max-width': '500px',
+        'border-radius': '24px',
+        'box-shadow': '0 10px 40px rgba(0, 0, 0, 0.1)'
+      }">
+                <div style="display: flex; flex-direction: column; align-items: center; gap: 2rem; padding: 2rem;">
+
+                    <!-- Semáforo circular -->
+                    <div [style]="{
+            'position': 'relative',
+            'width': '100px',
+            'height': '100px',
+            'border-radius': '50%',
+            'background-color': scoreColor,
+            'box-shadow': '0 0 0 10px rgba(255, 255, 255, 0.3), 0 10px 40px rgba(0, 0, 0, 0.2)',
+            'animation': 'pulse 2s ease-in-out infinite'
+          }">
+                        <div [style]="{
+              'position': 'absolute',
+              'inset': '-4px',
+              'border-radius': '50%',
+              'background': scoreColor,
+              'filter': 'blur(15px)',
+              'opacity': '0.6'
+            }"></div>
+                    </div>
+
+                    <!-- Score grande -->
+                    <div style="text-align: center;">
+                        <div [style]="{
+              'font-size': '6rem',
+              'font-weight': '800',
+              'line-height': '1',
+              'color': scoreColor,
+              'margin-bottom': '0.5rem',
+              'font-family': 'system-ui, -apple-system, sans-serif'
+            }">
+                            {{ totalGeneral | number:'1.2-2' }}
+                        </div>
+                        <div style="font-size: 1.25rem; font-weight: 600; color: #64748b; text-transform: uppercase; letter-spacing: 0.15em;">
+                            Total Score
+                        </div>
+                        <div style="font-size: 1.25rem; font-weight: 600; color: #64748b; text-transform: uppercase; letter-spacing: 0.15em;">
+                            <app-jasper [componente]="componentehijo" [formulario]="formFiltros" [mostrarVisorDialogo]="true" metododescargar="descargarReporte" [mostrarexcel]="false">
+                            </app-jasper>
+                        </div>
+                    </div>
+
+
+                    <div [style]="{
+            'background-color': scoreColor,
+            'color': 'white',
+            'padding': '0.75rem 2.5rem',
+            'border-radius': '50px',
+            'font-size': '1.1rem',
+            'font-weight': '700',
+            'text-transform': 'uppercase',
+            'letter-spacing': '0.1em',
+            'box-shadow': '0 4px 15px rgba(0, 0, 0, 0.2)'
+          }">
+                        {{ resultado }}
+                    </div>
+                </div>
+            </p-card>
+        </div>
+        <div class="col-span-12 md:col-span-4">
+            <div class="surface-card p-4 shadow-2 border-round">
+                <!--<div class="flex justify-between items-center mb-4">
+                    <h2 class="m-0 text-900">TOTAL SCORE</h2>
+                    <p-tag  value="Total: {{totalGeneral | number:'1.2-2'}}" [style]="{'font-size': '1.2rem'}"></p-tag>
+                </div>
+                <div class="flex justify-between items-center mb-4">
+                    <h4 class="m-0 text-900">Resultado</h4>
+
+                    <label style="background: #00E676;"> <i class="pi pi-check" style="font-size: 1rem"></i> {{resultado }} </label>
+                </div>-->
+
+                <p-table [value]="categorias" selectionMode="single" [(selection)]="categoriaSeleccionada" dataKey="titulo" responsiveLayout="scroll" styleClass="p-datatable-sm">
+                    <ng-template pTemplate="header">
+                        <tr>
+                            <th>Dimensión</th>
+                            <th>Peso (Max)</th>
+                            <th class="!text-right">Peso</th>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-cat>
+                        <tr [pSelectableRow]="cat" style="cursor: pointer">
+                            <td class="font-bold text-uppercase">{{cat.titulo}}</td>
+                            <td class="font-bold text-uppercase">{{cat.totalDimension}}</td>
+
+                            <td class="!text-right">
+                                <span>
+                                    {{cat.total | number:'1.2-2'}}
+                                </span>
+                            </td>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="footer">
+                        <tr>
+                            <td class="font-bold text-uppercase">Total Dimensión</td>
+                            <td class="font-bold text-uppercase">{{totalDimension}}</td>
+                            <td></td>
+                        </tr>
+                    </ng-template>
+                </p-table>
+            </div>
+        </div>
+
+        <div class="col-span-12 md:col-span-5">
+            <div *ngIf="categoriaSeleccionada; else noSelection" class="surface-card p-4 shadow-2 border-round">
+                <h4 class="mt-0 mb-4">Detalle de la dimesión {{categoriaSeleccionada.titulo}}</h4>
+
+                <p-table [value]="categoriaSeleccionada.datos" styleClass="p-datatable-striped">
+                    <ng-template pTemplate="header">
+                        <tr>
+                            <th>Variable</th>
+                            <th>Valor</th>
+                            <th>Peso</th>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-item>
+                        <tr>
+                            <td>{{item.nombre}}</td>
+                            <td>{{item.valor}}</td>
+                            <td>{{item.peso}}</td>
+
+                        </tr>
+                    </ng-template>
+                </p-table>
+            </div>
+
+            <ng-template #noSelection>
+                <div class="flex flex-col items-center justify-center h-full surface-100 border-round border-2 border-dashed border-300 p-8">
+                    <i class="pi pi-mouse-pointer text-4xl text-400 mb-3"></i>
+                    <p class="text-400">Selecciona una dimesión para ver sus detalless</p>
+                </div>
+            </ng-template>
+        </div>
+    </div>
+
+</p-dialog>

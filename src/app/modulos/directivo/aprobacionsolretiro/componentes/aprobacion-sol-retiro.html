@@ -1,0 +1,205 @@
+<div class="f-acciones-cabecera p-col-span-12">
+	<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+</div>
+
+<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1 ">
+	<div class="grid grid-cols-12 col-span-12 gap-1">
+		<div class="col-span-12 md:col-span-2">
+			<label for="finicio" class="f-outputlabel font-semibold text-lg">Fecha Inicio:</label>
+		</div>
+		<div class="col-span-12 md:col-span-3">
+			<p-datepicker name="finicio" [(ngModel)]="mcampos.finicio" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual"
+				[dateFormat]="formatofecha" [maxDate]="fechaactual" showButtonBar="true" required></p-datepicker>
+		</div>
+		<div class="col-span-12 md:col-span-2">
+			<label for="ffin" class="f-outputlabel font-semibold text-lg">Fecha Fin:</label>
+		</div>
+		<div class="col-span-12 md:col-span-3">
+			<p-datepicker name="ffin" [minDate]="mcampos.finicio" [maxDate]="fechaactual" [(ngModel)]="mcampos.ffin" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+				[yearRange]="anioactual-100+':'+anioactual" [dateFormat]="formatofecha" showButtonBar="true" required></p-datepicker>
+		</div>
+	</div>
+	<div class="grid grid-cols-12 col-span-12 gap-1">
+		<div class="col-span-12 md:col-span-2 lg:col-span-2">
+			<label for="fpkcpersona" class="f-outputlabel font-semibold text-lg">Socio</label>
+		</div>
+		<div class="col-span-1 md:col-span-1 lg:col-span-1">
+			<input class="!w-full" name="fpkcpersona" type="text" pInputText [(ngModel)]="mcampos.cpersona" [readOnly]="true" />
+		</div>
+		<div class="col-span-6 md:col-span-7 lg:col-span-7">
+			<input class="!w-full" type="text" pInputText name="fnpersona" [(ngModel)]="mcampos.npersona" [readOnly]="true" />
+		</div>
+		<div class="col-span-1 md:col-span-1  lg:col-span-1">
+			<button pButton type="button" name="lovpersonas" (click)="mostrarLovPersonas()" icon="pi pi-directions" class="p-button-rounded" autofoco>
+			</button>
+		</div>
+	</div>
+	<app-lov-personas (eventoCliente)="fijarLovPersonasSelec($event)"></app-lov-personas>
+
+	<div class="grid grid-cols-12 col-span-12 gap-1">
+		<div class="col-span-12 md:col-span-2">
+			<label for="nagencia" class="f-outputlabel font-semibold text-lg">Agencia:</label>
+		</div>
+		<div class="col-span-12 flex md:col-span-3">
+			<input class="!w-full" type="text" pInputText id="nagencia" name="nagencia" [(ngModel)]="mcampos.nsucursal" [readOnly]="true" />
+			&nbsp;&nbsp;
+			<button pButton type="button" (click)="mostrarLovAgencias()" icon="pi pi-directions" class="p-button-rounded"></button>
+		</div>
+	</div>
+	<app-lov-agencias (eventoLov)="fijarLovAgenciasSelected($event)"></app-lov-agencias>
+	<div class="grid grid-cols-12 col-span-12 gap-1" *ngIf="lregistros.length > 0">
+		<div class="col-span-12 md:col-span-2">
+			<label for="comentariogeneral" class="f-outputlabel font-semibold text-lg">Número de Acta: </label>
+		</div>
+		<div class="col-span-12 md:col-span-8">
+			<textarea rows="2" cols="30" variant="filled" class="!w-full" pTextarea [(ngModel)]="comentariogeneral" [maxlength]="100" name="comentariogeneral" [minlength]="50" mayusculas
+				placeholder="Ingrese el número de acta."></textarea>
+		</div>
+	</div>
+	<div class="grid grid-cols-12 col-span-12 gap-1 items-center justify-around">
+		<div class="col-span-12 md:col-span-2">
+			<button pButton type="button" (click)="consultar()" icon="pi pi-search" class="p-button-rounded" [label]="'Buscar'"></button>
+		</div>
+	</div>
+	<div class="grid grid-cols-12 col-span-12 gap-1">
+		<div class="col-span-12 md:col-span-4">
+		</div>
+		<div class="col-span-5 text-right font-semibold">
+			N° aprobaciones: {{ totalAprobaciones }}
+		</div>
+		<div class="col-span-3 text-right font-semibold" *ngIf="mostrarLovNoProcesados">
+			<span style="color: var(--primary-color);">LISTA DE CUENTAS CON OBSERVACIONES&nbsp;&nbsp;&nbsp;</span>
+			<button type="button" class="w-full" pButton icon="pi pi-chart-bar" (click)="mostrarDialogoNoProcesados()" label=""></button>
+		</div>
+	</div>
+	<div class="grid grid-cols-12 col-span-12 gap-1 items-center justify-around" *ngIf="lregistros.length > 0 && false">
+		<div class="col-span-12 md:col-span-2">
+			<button pButton pRipple type="button" icon="pi pi-check" label="Aprobado" (click)="validaBtnAprobado(true)" class="p-button-outlined p-button-rounded p-button-label font-bold"
+				pTooltip="Se esta aprobando todas las solicitudes de la tabla."></button>
+		</div>
+		<div class="col-span-12 md:col-span-2">
+			<button pButton pRipple type="button" icon="pi pi-times" label="No Aprobado" (click)="validaBtnAprobado(false)"
+				class="p-button-outlined p-button-rounded p-button-danger p-button-label font-bold" pTooltip="Se esta anulando todas las solicitudes de la tabla."></button>
+		</div>
+
+	</div>
+</form>
+<br />
+<br />
+<div class="f-datacontent grid grid-cols-12 col-span-12 gap-1">
+	<div class="col-span-12">
+		<p-table [value]="lregistros" [scrollable]="true" scrollHeight="600px" [rows]="10" [paginator]="true" currentPageReportTemplate="Total {{ totalRegistros }} registros."
+			[showCurrentPageReport]="true">
+			<ng-template pTemplate="caption">
+				<div class="text-lg font-bold"> SOLICITUDES</div>
+				<acciones-consulta [componente]="componentehijo" [anterior]="false" [siguiente]="false"></acciones-consulta>
+			</ng-template>
+			<ng-template pTemplate="header">
+				<tr>
+					<th class="!text-center"># Solicitud</th>
+					<th class="!text-center">Fecha solicitud</th>
+					<th>Identificacion</th>
+					<th>Nombre</th>
+					<th>Número cuenta</th>
+					<th class="!text-center">Comentario</th>
+					<th class="!text-center">Accion</th>
+				</tr>
+			</ng-template>
+			<ng-template pTemplate="body" let-registro>
+				<tr>
+					<td class="!text-center">{{ registro.pk.csolicitud }}</td>
+					<td class="!text-center">{{ integerToDate(registro.fsolicitud) | date: 'yyyy-MM-dd' }}</td>
+					<td>{{ registro.mdatos.identificacion }}</td>
+					<td>{{ registro.mdatos.npersona }}</td>
+					<td>{{ registro.operacion }}</td>
+					<td class="!text-center">{{ registro.comentario }}</td>
+					<td class="!text-center">
+						<div class="flex col-span-12 justify-end items-center">
+							<button pButton class="mr-2 blue-grey-btn p-button-rounded" icon="pi pi-inbox" pTooltip="Ingrese comentario especifico." (click)="mostrarDialogComentarioEsp(registro)"
+								styleClass="p-button-rounded  p-button-outlined"></button>
+							<button type="button" class="w-full" pButton class="mr-2 blue-grey-btn f-btn" title="Aprobar" [disabled]="registro.cestatussolicitud !== 'ENV'"
+								[ngStyle]="{'background-color': registro.cestatussolicitud === 'APR' ? '#901717' : '#c97979', 'border-color': registro.cestatussolicitud === 'APR' ? '#901717' : '#c97979', 'color': '#fff', 'opacity': 1, 'filter': 'none'}"
+								(click)="cambiarEstadoRegistro(registro, true)">Aprobar</button>
+							<button type="button" class="w-full" pButton class="mr-2 blue-grey-btn f-btn" title="No Aprobado" [disabled]="registro.cestatussolicitud !== 'APR'"
+								[ngStyle]="{'background-color': registro.cestatussolicitud === 'ENV' ? '#901717' : '#c97979', 'border-color': registro.cestatussolicitud === 'ENV' ? '#901717' : '#c97979', 'color': '#fff', 'opacity': 1, 'filter': 'none'}"
+								(click)="cambiarEstadoRegistro(registro, false)">No Aprobado</button>
+						</div>
+					</td>
+				</tr>
+			</ng-template>
+			<!-- <ng-template #summary>
+				<tr>
+					<td colspan="4"></td>
+					<td colspan="3">
+						<div class="flex items-center justify-between w-full">
+
+							<span *ngIf="totalRegistros > 0" class="text-gray-500">
+								Total {{ totalRegistros }} registros.
+							</span>
+
+							<div class="flex gap-2">
+								<button type="button" pButton icon="pi pi-angle-left" (click)="queryLeft()" class="p-button-rounded" title="Anterior">
+								</button>
+
+								<button type="button" pButton icon="pi pi-angle-right" (click)="queryRight()" class="p-button-rounded" title="Siguiente">
+								</button>
+							</div>
+
+						</div>
+					</td>
+				</tr>
+			</ng-template> -->
+		</p-table>
+
+		<p-dialog appendTo="body" header="Solicitud #{{ registro.pk?.csolicitud }}" [(visible)]="ismostrarComentarioEspecifico" [modal]="true" [style]="{width: '50vw'}" [draggable]="false"
+			[resizable]="false">
+			<div class="grid grid-cols-12 gap-1">
+				<div class="col-span-12 md:col-span-2">
+					<label for="comentarioespecifico" class="f-outputlabel font-semibold">Comentario: </label>
+				</div>
+				<div class="col-span-12 md:col-span-10">
+					<textarea rows="5" cols="30" variant="filled" class="!w-full" pTextarea [(ngModel)]="registro.comentario" [maxlength]="200" name="comentarioespecifico" [minlength]="50" mayusculas
+						placeholder="Ingrese un comentario."></textarea>
+				</div>
+			</div>
+			<ng-template pTemplate="footer">
+				<p-button icon="pi pi-check" (click)="confirmarComentarioEspecifico(true)" label="Aceptar" styleClass="p-button-text"></p-button>&nbsp;
+			</ng-template>
+		</p-dialog>
+	</div>
+</div>
+
+<p-dialog appendTo="body" header="LISTA DE CUENTAS CON OBSERVACIONES" [(visible)]="mostrarNoProcesados" [modal]="true" position="center" [style]="{width: '1000px'}">
+	<div class="col-span-12 mb-1">
+		<app-alert-dialog></app-alert-dialog>
+	</div>
+	<form #formDialogo="ngForm" autocomplete="off">
+		<div class="f-datacontent w-full">
+			<p-table [value]="lstOpeNoAprobadas" [scrollable]="true" scrollHeight="475px">
+				<ng-template pTemplate="header">
+					<tr>
+						<th class="!text-center" width="80"># Solicitud</th>
+						<th class="!text-center" width="100">Fecha solicitud</th>
+						<th width="110">Identificacion</th>
+						<th width="280">Nombre</th>
+						<th width="100">Número cuenta</th>
+						<th width="230">Observación</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-registro>
+					<tr>
+						<td class="!text-center" width="80">{{ registro.csolicitud }}</td>
+						<td class="!text-center" width="100">{{ integerToDate(registro.fsolicitud) | date: 'yyyy-MM-dd' }}</td>
+						<td width="110">{{ registro.identificacion }}</td>
+						<td width="280">{{ registro.npersona }}</td>
+						<td width="100">{{ registro.operacion }}</td>
+						<td width="230">{{ registro.observacion }}</td>
+					</tr>
+				</ng-template>
+			</p-table>
+		</div>
+		<footer>
+			<acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo" [mostrarConfirmar]="false" metodoCancelar="cerrarDialogoNoProcesados"></acciones-dialogo>
+		</footer>
+	</form>
+</p-dialog>

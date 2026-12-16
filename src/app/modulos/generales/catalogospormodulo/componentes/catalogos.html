@@ -1,0 +1,28 @@
+<div class="f-acciones-cabecera grid grid-cols-1">
+    <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+</div>
+
+<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="col-span-12 md:col-span-2">
+            <label for="fpk" class="f-outputlabel required">Catalogo</label>
+        </div>
+        <div class="col-span-12 md:col-span-1">
+            <input class="!w-full" id="fpk" name="fpk" type="text" pInputText [(ngModel)]="mcampos.pk" required [readOnly]="true" />
+        </div>
+        <div class="col-span-12 md:col-span-4">
+            <input class="!w-full" type="text" pInputText id="fncatalogo" name="fncatalogo" [(ngModel)]="mcampos.ncatalogo" [readOnly]="true" />
+        </div>
+        <div class="col-span-12 md:col-span-3">
+            <button pButton type="button" id="lovcatalogos" name="lovcatalogos" (click)="mostrarLovCatalogos()" icon="pi pi-directions" class="p-button-rounded" autofoco>
+            </button>
+        </div>
+        <app-lov-catalogos (eventoLov)="fijarLovCatalogosSelec($event)"></app-lov-catalogos>
+    </div>
+</form>
+
+<app-catalogo-padre></app-catalogo-padre>
+
+<div class="separador-linea"></div>
+
+<app-catalogo-detalle></app-catalogo-detalle>

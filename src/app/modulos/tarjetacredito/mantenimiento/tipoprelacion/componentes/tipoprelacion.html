@@ -1,0 +1,119 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+    </div>
+
+    <div class="f-datacontent col-span-12">
+        <p-table #dt1 [value]="lregistros" [scrollable]="true" scrollHeight="350px">
+            <ng-template pTemplate="caption">
+                <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+            </ng-template>
+            <ng-template pTemplate="header">
+                <tr>
+                    <!-- <th width="30" class="p-text-left">Cod. Tipo prelación</th>-->
+                    <th width="30" class="p-text-left">Cod. Transacción</th>
+                    <th width="200" class="p-text-left">Orden</th>
+                    <th width="70" class="p-text-left">Componente</th>
+                    <th width="70" class="p-text-left">Nombre</th>
+                    <th width="200" class="p-text-left">
+                        Observacion
+                        <p-sortIcon field="descripcion"></p-sortIcon>
+                    </th>
+                    <!--<th width="70" class="p-text-left">Estado</th>
+                    <th width="70" class="p-text-left">F. Creacion</th>-->
+                    <th width="80" class="p-text-left">Acciones</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-reg>
+                <tr>
+                    <!--<td width="40" class="p-text-left">{{reg.pk}}</td>-->
+                    <td width="40" class="p-text-left">
+                        {{reg.codigoTransaccion}}
+                    </td>
+                    <td width="40" class="p-text-left">{{reg.orden}}</td>
+                    <td width="30" class="p-text-left">{{reg.componente}}</td>
+                    <td width="30" class="p-text-left">{{reg.nombre}}</td>
+                    <td width="200" class="p-text-left">{{reg.observacion}}</td>
+                    <!--<td width="70" class="p-text-left">
+                        {{reg.estado? 'Activo':'Inactivo'}}
+                    </td>
+                    <td width="70" class="p-text-left">
+                        {{reg.fcreacion | date:'yyyy-MM-dd HH:mm:ss'}}
+                    </td>-->
+                    <td width="80">
+                        <div class="f-table-actions">
+                            <acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+                        </div>
+                    </td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="summary">
+                <div class="f-acciones-footer" *ngIf="ins">
+                    <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+                </div>
+            </ng-template>
+        </p-table>
+    </div>
+    <br />
+</div>
+
+<!-- <app-lov-catalogo (eventoCliente)="selectCatalogoPadre($event)" ></app-lov-catalogo> -->
+
+<p-dialog appendTo="body" header="Tipo relación" [(visible)]="mostrarDialogoGenerico" [style]="{width: '800px'}" [draggable]="false" position="top">
+    <form #formDialogTipoRelacion="ngForm" autocomplete="off">
+        <div class="f-dialogo" style="max-width: 800px">
+            <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-2">
+                        <label for="dtrcodigotransaccion" class="f-outputlabel" required>Cod. Transacción</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-9">
+                        <textarea pTextarea variant="filled" class="!w-full" id="dtrcodigotransaccion" required name="codtransaccion" [(ngModel)]="registro.codigoTransaccion" [disabled]="!editable"
+                            maxlength="255" rows="4">
+                        </textarea>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-2">
+                        <label for="dtrorden" class="f-outputlabel" required>Orden</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-3">
+                        <input class="!w-full" type="text" pInputText id="dtrorden" entero required name="orden" [(ngModel)]="registro.orden" maxlength="6" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-2">
+                        <label for="dtrcomponente" class="f-outputlabel" required>Componente</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-9">
+                        <input class="!w-full" type="text" pInputText id="dtrcomponente" required name="componente" maxlength="128" [(ngModel)]="registro.componente" [disabled]="!editable" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-2">
+                        <label for="dtrnombre" class="f-outputlabel" required>Nombre</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-9">
+                        <input class="!w-full" type="text" pInputText id="dtrnombre" required name="nombre" maxlength="128" [(ngModel)]="registro.nombre" [disabled]="!editable" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-2">
+                        <label for="dtrobservacion" class="f-outputlabel">Observacion</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-9">
+                        <textarea pTextarea variant="filled" class="!w-full" id="dtrobservacion" name="observacion" [(ngModel)]="registro.observacion" [disabled]="!editable" rows="4"
+                            maxlength="255"></textarea>
+                    </div>
+                </div>
+            </div>
+            <footer>
+                <acciones-dialogo [formAcciones]="formDialogTipoRelacion" [componente]="componentehijo"></acciones-dialogo>
+            </footer>
+        </div>
+    </form>
+</p-dialog>

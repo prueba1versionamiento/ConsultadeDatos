@@ -1,0 +1,80 @@
+<div class="f-acciones-cabecera grid grid-cols-1">
+	<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+</div>
+<div class="f-contenedor-transaccion grid grid-cols-12">
+	<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-10 md:col-start-2">
+
+		<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 col-span-12 gap-1 mb-1 border border-1">
+			<div class="col-span-12 gap-1 my-4">
+				<app-lov-oper-vista (eventoOperVista)="fijarLovOperacionVistaSelec($event)" [componentePadre]="componentehijo"></app-lov-oper-vista>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-2">
+					<label for="fcoperacion" class="f-outputlabel required">Operación cartera</label>
+				</div>
+				<div class="col-span-9 md:col-span-8">
+					<input class="!w-full" id="fcopercartera" name="fcopercartera" type="text" pInputText [(ngModel)]="rqMantenimiento.coperacioncartera" required />
+				</div>
+				<div class="col-span-2 md:col-span-1">
+					<input class="!w-full" type="text" pInputText id="fcmonedacar" name="fcmonedacar" [(ngModel)]="mcampos.cmonedacartera" [readOnly]="true" />
+				</div>
+				<div class="col-span-1">
+					<button pButton type="button" id="lovoperacioncartera" name="lovoperacioncartera" (click)="mostrarLovOperacionCartera()" icon="pi pi-directions" class="p-button-rounded">
+					</button>
+				</div>
+				<app-lov-operacion-cartera (eventoOperCartera)="fijarLovOperacionCarteraSelec($event)"></app-lov-operacion-cartera>
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+				<div class="col-span-12 md:col-span-2">
+					<label for="fcoperacion" class="f-outputlabel">Comentario</label>
+				</div>
+				<div class="col-span-12 md:col-span-10">
+					<textarea pTextarea variant="filled" class="!w-full" id="comentario" name="cometario" [(ngModel)]="rqMantenimiento.comentario" rows="3" required mayusculas maxlength="200"
+						[disabled]="!editable"></textarea>
+				</div>
+			</div>
+		</form>
+
+
+		<div class="f-datacontent grid grid-cols-12 col-span-12">
+			<form #formulario="ngForm" autocomplete="off" class="grid grid-cols-12 col-span-12">
+				<div class="f-datacontent grid grid-cols-12 col-span-12 md:col-span-10 md:col-start-2 gap-1">
+					<div class="col-span-12">
+						<p-table [value]="lregistros" [scrollable]="true">
+							<ng-template pTemplate="caption">
+								<div class="text-lg font-bold">Rubros</div>
+							</ng-template>
+							<ng-template pTemplate="header">
+								<tr>
+									<th>Rubro</th>
+									<th class="!text-right">Monto</th>
+								</tr>
+							</ng-template>
+							<ng-template pTemplate="body" let-reg>
+								<tr>
+									<td>{{reg.nombre}}</td>
+									<td>
+										<p-inputgroup>
+											<p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+											<input class="!w-full" [name]="reg.nombre" pInputText [(ngModel)]="reg.monto" numero maxlength="10" style="text-align:right"
+												(ngModelChange)="sumaTotal()" />
+										</p-inputgroup>
+									</td>
+								</tr>
+							</ng-template>
+							<ng-template pTemplate="footer">
+								<tr>
+									<td class="!text-right">TOTAL: </td>
+									<td class="!text-right">{{total | number:'1.2-2' }}</td>
+								</tr>
+							</ng-template>
+						</p-table>
+					</div>
+				</div>
+			</form>
+
+		</div>
+	</div>
+</div>

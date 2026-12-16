@@ -1,0 +1,85 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+    </div>
+
+
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div class="col-span-12 md:col-span-3">
+                <p-floatLabel>
+                    <p-datepicker name="fdesde" [(ngModel)]="mcampos.fdesde" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual"
+                        [dateFormat]="formatofecha" required showButtonBar="true" [maxDate]="actualFecha"></p-datepicker>
+                    <label for="fdesde" class="required">Fecha desde</label>
+                </p-floatLabel>
+            </div>
+            <div class="col-span-12 md:col-span-3">
+                <p-floatLabel>
+                    <p-datepicker name="fhasta" [(ngModel)]="mcampos.fhasta" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true" [yearRange]="anioactual-100+':'+anioactual"
+                        [dateFormat]="formatofecha" required showButtonBar="true" [maxDate]="actualFecha"></p-datepicker>
+                    <label for="fhasta" class="required">Fecha hasta</label>
+                </p-floatLabel>
+            </div>
+            <div class="col-span-12 md:col-span-3">
+                <p-floatLabel>
+                    <input class="!w-full" type="number" pInputText name="ntramite" [(ngModel)]="mcampos.ntramite" />
+                    <label for="ntramite" class="required"># Trámite</label>
+                </p-floatLabel>
+            </div>
+        </div>
+    </form>
+
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div class="col-span-9">
+                <div class="title_separator">
+                    <i class="material-icons">adjust</i>
+                    <span>No. Tareas Procesadas</span>
+                </div>
+            </div>
+            <div class="col-span-3">
+                <app-jasper #reptotal [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporteTotal" clasealineacion="f-float-right"></app-jasper>
+            </div>
+            <hr />
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div class="col-span-9">
+                <div class="title_separator">
+                    <i class="material-icons">adjust</i>
+                    <span>Detalle Tareas</span>
+                </div>
+            </div>
+            <div class="col-span-3">
+                <app-jasper #jasperdetalle [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporteDetalle" clasealineacion="f-float-right"></app-jasper>
+            </div>
+            <hr />
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div class="col-span-9">
+                <div class="title_separator">
+                    <i class="material-icons">adjust</i>
+                    <span>Créditos Aprobados – Negados</span>
+                </div>
+            </div>
+            <div class="col-span-3">
+                <app-jasper #jasperaprobadosnegados [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporteAprobadosNegados"
+                    clasealineacion="f-float-right"></app-jasper>
+            </div>
+            <hr />
+        </div>
+
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div class="col-span-9">
+                <div class="title_separator">
+                    <i class="material-icons">adjust</i>
+                    <span>Ritmo de Producción Reprocesos</span>
+                </div>
+            </div>
+            <div class="col-span-3">
+                <app-jasper #jasperreprocesos [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporteReprocesos" clasealineacion="f-float-right"></app-jasper>
+            </div>
+            <hr />
+        </div>
+    </div>

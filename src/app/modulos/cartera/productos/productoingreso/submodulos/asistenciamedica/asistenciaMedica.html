@@ -1,0 +1,123 @@
+<div class="f-datacontent grid grid-cols-12">
+	<div class="col-span-12">
+		<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+			<ng-template pTemplate="caption">
+				<div class="text-lg font-bold">RANGO DE MONTOS ASISTENCIA MÉDICA</div>
+				<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+			</ng-template>
+			<ng-template pTemplate="header">
+				<tr>
+					<th class="!text-right">Monto mínimo</th>
+					<th class="!text-right">Monto máximo</th>
+					<th class="!text-right">Plazo Promedio</th>
+					<th class="!text-right">Costo Mensual</th>
+					<th class="!text-right">Valor debito</th>
+					<th class="!text-right">Activo</th>
+					<th width="100" class="!text-left">Acciones</th>
+				</tr>
+			</ng-template>
+			<ng-template pTemplate="body" let-reg>
+				<tr>
+					<td class="!text-right">{{reg.montominimo | number:'1.2-2'}}</td>
+					<td class="!text-right">{{reg.montomaximo | number:'1.2-2'}}</td>
+					<td class="!text-right">{{reg.plazo}}</td>
+					<td class="!text-right">{{reg.costomensual | number:'1.2-2'}}</td>
+					<td class="!text-right">{{reg.valordebito | number:'1.2-2'}}</td>
+					<td width="50" class="!text-right">
+						<p-checkbox size="large" [(ngModel)]="reg.activo" [binary]="true" [disabled]="true" ></p-checkbox>
+					</td>
+					<td width="100">
+						<div class="f-table-actions">
+							<acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+						</div>
+					</td>
+				</tr>
+			</ng-template>
+			<ng-template pTemplate="summary">
+				<div class="f-acciones-footer" *ngIf="ins">
+					<button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+				</div>
+			</ng-template>
+		</p-table>
+	</div>
+</div>
+
+<p-dialog appendTo="body" header="Asistencia Médica por Producto" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center">
+	<form #formDialogo="ngForm" autocomplete="off">
+		<div class="f-dialogo" style="max-width: 400px">
+			<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-6">
+						<label for="montominimo" class="f-outputlabel required">Monto mínimo</label>
+					</div>
+					<div class="col-span-12 md:col-span-6">
+						<p-inputgroup>
+							<p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+							<input class="!w-full" type="text" pInputText id="montominimo" name="montominimo" [(ngModel)]="registro.montominimo" required numero [disabled]="!editable" />
+						</p-inputgroup>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-6">
+						<label for="montomaximo" class="f-outputlabel required">Monto máximo</label>
+					</div>
+					<div class="col-span-12 md:col-span-6">
+						<p-inputgroup>
+							<p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+							<input class="!w-full" type="text" pInputText id="montomaximo" name="montomaximo" [(ngModel)]="registro.montomaximo" required numero [disabled]="!editable" />
+						</p-inputgroup>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-6">
+						<label for="plazo" class="f-outputlabel required">Plazo promedio</label>
+					</div>
+					<div class="col-span-12 md:col-span-6">
+						<input class="!w-full" type="text" pInputText id="plazo" name="plazo" [(ngModel)]="registro.plazo" required entero [disabled]="!editable" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-6">
+						<label for="costomensual" class="f-outputlabel required">Costo Mensual</label>
+					</div>
+					<div class="col-span-12 md:col-span-6">
+						<p-inputgroup>
+							<p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+							<input class="!w-full" type="text" pInputText id="costomensual" name="costomensual" [(ngModel)]="registro.costomensual" required numero [disabled]="!editable" />
+						</p-inputgroup>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-6">
+						<label for="valordebito" class="f-outputlabel required">Valor Débito</label>
+					</div>
+					<div class="col-span-12 md:col-span-6">
+						<p-inputgroup>
+							<p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+							<input class="!w-full" type="text" pInputText id="valordebito" name="valordebito" [(ngModel)]="registro.valordebito" required numero [disabled]="!editable" />
+						</p-inputgroup>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-6">
+						<label for="activo" class="f-outputlabel required">Activo</label>
+					</div>
+					<div class="col-span-12 md:col-span-6">
+						<p-checkbox size="large" id="activo" name="activo" [(ngModel)]="registro.activo" [binary]="true" [disabled]="!editable">
+						</p-checkbox>
+					</div>
+				</div>
+
+			</div>
+			<footer>
+				<acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo"></acciones-dialogo>
+			</footer>
+		</div>
+	</form>
+</p-dialog>

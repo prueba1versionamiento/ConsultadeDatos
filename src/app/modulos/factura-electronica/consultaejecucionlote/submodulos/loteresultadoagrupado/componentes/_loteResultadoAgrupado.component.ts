@@ -1,0 +1,126 @@
+import { Component, OnInit, AfterViewInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
+import { NgForm } from '@angular/forms';
+import { AppService } from '@cima/libreria/servicios/cima-lib-app.service';
+import { BaseComponent } from '@cima/libreria/util/componentes/base.component';
+
+@Component({
+  selector: 'app-lote-resultado-agrupado',
+  templateUrl: '_loteResultadoAgrupado.html',
+  standalone: false
+})
+export class LoteResultadoAgrupadoComponent extends BaseComponent implements OnInit, AfterViewInit {
+
+  @ViewChild('formFiltros', { static: false }) formFiltros: NgForm;
+
+  //  @Input() lote: any;
+
+  fprocesoAgrupado: any;
+  pageNumber: number;
+  pageSize: number;
+  tipoEstado: any;
+  tipoConsulta: number;
+
+
+  constructor(router: Router, appService: AppService) {// ya estan definidos los alias
+    super(router, appService, 'TloteResultadoAgrupado', 'LOTEAGRUPADO', false, true); // true cuendo es pk compuesto
+    this.componentehijo = this;
+  }
+
+  ngOnInit() {
+    super.init(this.formFiltros);
+  }
+
+  ngAfterViewInit() {
+  }
+
+  crearNuevo() {// primero crea un registro
+    //    super.crearNuevo();
+  }
+
+  actualizar() { // Cuando doy confirmar se ejecuta
+    super.actualizar();
+  }
+
+  eliminar() {
+    //    super.eliminar();
+  }
+
+  public consultarSiguiente() {
+    this.pageNumber++;
+
+    this.rqConsulta.CODIGOCONSULTA = 'CONSULTASWFACTURACION';
+
+    this.rqConsulta.flote = this.fechaToInteger(this.fprocesoAgrupado);
+    this.rqConsulta.pageNumber = this.pageNumber;
+    this.rqConsulta.pageSize = this.pageSize;
+    this.rqConsulta.tipoConsulta = this.tipoConsulta;
+    this.rqConsulta.tipoEstado = this.tipoEstado;
+    super.consultarSiguiente();
+  }
+
+  public consultarAnterior() {
+    if (this.rqConsulta.pageNumber <= 0) {
+      return;
+    }
+    this.pageNumber--;
+
+    this.rqConsulta.CODIGOCONSULTA = 'CONSULTASWFACTURACION';
+
+    this.rqConsulta.flote = this.fechaToInteger(this.fprocesoAgrupado);
+    this.rqConsulta.pageNumber = this.pageNumber;
+    this.rqConsulta.pageSize = this.pageSize;
+    this.rqConsulta.tipoConsulta = this.tipoConsulta;
+    this.rqConsulta.tipoEstado = this.tipoEstado;
+
+    super.consultarAnterior();
+  }
+
+  // Inicia CONSULTA *********************
+  consultar() {
+    super.consultar();
+  }
+
+
+  public fijarFiltrosConsulta() {
+
+  }
+
+  validaFiltrosConsulta(): boolean {
+    return true;
+  }
+
+  /**Se llama automaticamente luego de ejecutar una consulta. */
+  public postQuery(resp: any, fproceso: any, paginaInicio: number, numeroRegistros: number, tipoConsulta: number, selectedEstado: any) {
+
+    // if (resp.facturas.length <= 0 || resp.facturas == null) {
+    //   this.mostrarMensajeInfo('NO EXISTEN FACTURAS REGISTRADOS EN LA FECHA SELECCIONADA');
+    // }
+
+    if (resp.cod === 'OK') {
+      this.lregistros = resp.facturas;
+    }
+
+
+    if (fproceso != null || fproceso.length > 0) {
+      this.fprocesoAgrupado = fproceso;
+      this.pageNumber = paginaInicio;
+      this.pageSize = numeroRegistros;
+      this.tipoEstado = selectedEstado;
+      this.tipoConsulta = tipoConsulta;
+    }
+
+    super.postQueryEntityBean(resp);
+  }
+  grabar(): void {
+  }
+
+  public crearDtoMantenimiento() {
+  }
+
+  public postCommit(resp: any, dtoext = null) {
+    super.postCommitEntityBean(resp, dtoext);
+  }
+
+}
+

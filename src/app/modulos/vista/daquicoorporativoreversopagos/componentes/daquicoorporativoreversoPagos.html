@@ -1,0 +1,88 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera grid grid-cols-1">
+        <acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="false"></acciones-cabecera>
+    </div>
+    <form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+        <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+            <div class="col-span-12 md:col-span-1">
+                <label for="identificacionEmpresa" class="f-outputlabel">Identificación</label>
+            </div>
+            <div class="col-span-3 md:col-span-4">
+                <input class="!w-full" id="identificacionEmpresa" name="identificacionEmpresa" type="text" pInputText [(ngModel)]="mfiltros.identificacionEmpresa" (keyup.enter)="consultar()" />
+            </div>
+
+            <div class="col-span-1 md:col-span-1">
+                <button pButton type="button" id="btnconsultar" name="btnconsultar" (click)="consultar()" icon="pi pi-search" class="p-button-rounded"></button>
+            </div>
+        </div>
+
+    </form>
+</div>
+
+<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+    <div class="col-span-12">
+        <p-table [value]="listapagos" scrollable="true" dataKey="LOTE">
+            <ng-template pTemplate="caption">
+                <div class="text-lg font-bold">Lista de Pagos Realizados.</div>
+                <acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+            </ng-template>
+            <ng-template pTemplate="header">
+                <tr>
+                    <th style="width: 3rem"></th>
+                    <th class="!text-left" width="120">Lote</th>
+                    <th class="!text-left" width="200">Identificación Empresa</th>
+                    <th class="!text-left" width="400">Nombre Empresa</th>
+                    <th class="!text-right" width="100">Opción</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-reg let-expanded="expanded">
+                <tr>
+                    <td style="width: 3rem">
+                        <p-button type="button" pRipple [pRowToggler]="reg" [text]="true" [rounded]="true" [plain]="true" [icon]="expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'" />
+                    </td>
+                    <td class="!text-left" width="120">{{reg.LOTE}}</td>
+                    <td class="!text-left" width="200">{{reg.IDENTIFICACION}}</td>
+                    <td class="!text-left" width="400">{{reg.NOMBRE}}</td>
+                    <td class="!text-right" width="100">
+                        <button pButton type="button" class="p-mr-2 blue-grey-btn" (click)="reversar(reg)">Reversar</button>
+                    </td>
+                </tr>
+            </ng-template>
+            <ng-template #expandedrow let-reg>
+                <tr>
+                    <td colspan="6">
+                        <div class="p-3">
+                            <p-table [value]="reg.detalle" dataKey="IDTRANSACCIONCORPORATIVA">
+                                <ng-template pTemplate="header">
+                <tr>
+                    <th pSortableColumn="id">Id <p-sortIcon field="price"></p-sortIcon></th>
+                    <th pSortableColumn="customer">Identificación Beneficiario <p-sortIcon field="customer"></p-sortIcon></th>
+                    <th pSortableColumn="customer">Nombre Beneficiario <p-sortIcon field="customer"></p-sortIcon></th>
+                    <th pSortableColumn="status">N° Cuenta <p-sortIcon field="status"></p-sortIcon></th>
+                    <th pSortableColumn="fecha">Fecha<p-sortIcon field="fecha"></p-sortIcon></th>
+                    <th pSortableColumn="amount">Monto <p-sortIcon field="amount"></p-sortIcon></th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-order>
+                <tr>
+                    <td>{{order.IDTRANSACCIONCORPORATIVA}}</td>
+                    <td>{{order.IDENTIFICACIONBENEFICIARIO}}</td>
+                    <td>{{order.NOMBRESBENEFICIARIO}}</td>
+                    <td>{{order.NUMEROCUENTABENEFICIARIO}}</td>
+                    <td>{{order.FCREACION}}</td>
+                    <td>{{order.MONTO | number:'1.2-2'}}</td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+                <tr>
+                    <td colspan="6">No hay detalle del pago</td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </div>
+    </td>
+    </tr>
+    </ng-template>
+    </p-table>
+</div>
+</div>

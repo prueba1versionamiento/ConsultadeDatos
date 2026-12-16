@@ -1,0 +1,152 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-2">
+				<label for="fcpersona" class="f-outputlabel required">Servicio:</label>
+			</div>
+			<div class="col-span-1 md:col-span-1">
+				<input class="!w-full" name="fcserv" type="text" pInputText [ngModel]="mfiltros.cservicio" [disabled]="true" />
+			</div>
+			<div class="col-span-10 md:col-span-3">
+				<input class="!w-full" type="text" pInputText name="fnserv" [(ngModel)]="mcampos.nservicio" required [disabled]="true" />
+			</div>
+			<div class="col-span-1">
+				<button pButton type="button" name="lovserv" (click)="mostrarLovServicio()" icon="pi pi-directions" class="p-button-rounded">
+				</button>
+			</div>
+			<div class="col-span-2 md:col-span-3">
+				<button type="button" class="w-full" pButton icon="pi pi-search" (click)="consultar()" *ngIf="!estaVacio(mfiltros.cservicio)" class="f-btn" label="Consultar" style="margin-left:10px">
+				</button>
+			</div>
+			<app-lov-servicios (eventoCliente)=fijarLovServicioSelec($event)></app-lov-servicios>
+		</div>
+	</form>
+
+	<app-ind-serv-dia></app-ind-serv-dia>
+	<app-ind-serv-mes></app-ind-serv-mes>
+
+	<div class="f-datacontent grid grid-cols-12 gap-1">
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 shadow shadow-2">
+				<div class="col-span-8">
+					<div class="title_separator">
+						<i class="material-icons">insert_char</i>
+						<span>Indicadores diarios</span>
+					</div>
+				</div>
+				<div class="col-span-4">
+					<app-jasper #repdiario [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporteTotal" clasealineacion="f-float-right"></app-jasper>
+				</div>
+			</div>
+		</div>
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12">
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-8">
+						<div class="title_separator">
+							<i class="material-icons">insert_char</i>
+							<span>Máximos-Promedios-Mínimos</span>
+						</div>
+					</div>
+				</div>
+				<hr />
+			</div>
+			<div class="col-span-12 lg:col-span-6" *ngFor="let ind of diarios.lIndicadoresMPM">
+				<p-chart type="bar" [data]="ind.lineChartData" [options]="ind.opciones" height="300"></p-chart>
+			</div>
+		</div>
+
+		<div class="col-span-12"></div>
+
+		<div class="col-span-6">
+			<div class="col-span-12">
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-8">
+						<div class="title_separator">
+							<i class="material-icons">insert_char</i>
+							<span>Ejecuciones exitosas</span>
+						</div>
+					</div>
+				</div>
+				<hr />
+			</div>
+			<div class="col-span-12" *ngFor="let ind of diarios.lIndicadoresNumExito">
+				<p-chart type="bar" [data]="ind.lineChartData" [options]="ind.opciones" height="150"></p-chart>
+			</div>
+		</div>
+		<div class="col-span-6">
+			<div class="col-span-12">
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-8">
+						<div class="title_separator">
+							<i class="material-icons">insert_char</i>
+							<span>Ejecuciones fallidas</span>
+						</div>
+					</div>
+				</div>
+				<hr />
+			</div>
+
+			<div class="col-span-12" *ngFor="let ind of diarios.lIndicadoresNumFail">
+				<p-chart type="bar" [data]="ind.lineChartData" [options]="ind.opciones" height="150"></p-chart>
+			</div>
+		</div>
+
+
+
+
+
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 shadow shadow-2">
+				<div class="col-span-8">
+					<div class="title_separator">
+						<i class="material-icons">show_chart</i>
+						<span>Indicadores mensuales</span>
+					</div>
+				</div>
+				<div class="col-span-4">
+					<app-jasper #repmensual [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporteTotal" clasealineacion="f-float-right"></app-jasper>
+				</div>
+			</div>
+		</div>
+		<div class="col-span-6">
+			<div class="col-span-12">
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-8">
+						<div class="title_separator">
+							<i class="material-icons">insert_char</i>
+							<span>Ejecuciones exitosas</span>
+						</div>
+					</div>
+				</div>
+				<hr />
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngFor="let ind of mensuales.lIndicadoresMensualesExito">
+				<p-chart type="line" [data]="ind.lineChartData" [options]="ind.opciones" height="200"></p-chart>
+			</div>
+		</div>
+		<div class="col-span-6">
+			<div class="col-span-12">
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-8">
+						<div class="title_separator">
+							<i class="material-icons">insert_char</i>
+							<span>Ejecuciones fallidas</span>
+						</div>
+					</div>
+				</div>
+				<hr />
+			</div>
+
+			<div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngFor="let ind of mensuales.lIndicadoresMensualesFail">
+				<p-chart type="bar" [data]="ind.lineChartData" [options]="ind.opciones" height="200"></p-chart>
+			</div>
+		</div>
+	</div>
+</div>

@@ -1,0 +1,179 @@
+<div class="f-acciones-cabecera grid grid-cols-1">
+	<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+</div>
+
+<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+	<div class="col-span-12">
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-8">
+			<div class="col-span-12 md:col-span-2">
+				<label for="tipoproceso" class="f-outputlabel font-semibold">Tipo proceso</label>
+			</div>
+			<div class="col-span-12 md:col-span-3">
+				<p-select class="w-full" appendTo="body" name="tipoproceso" [(ngModel)]="mcampos.tipoproceso" [options]="lTipoProceso" [filter]="true" filterBy="label"></p-select>
+			</div>
+		</div>
+	</div>
+
+	<div class="col-span-12">
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-8">
+			<div class="col-span-12 md:col-span-2">
+				<label for="fpkcpersona" class="f-outputlabel required">Persona</label>
+			</div>
+			<div class="col-span-2 md:col-span-1">
+				<input class="!w-full" name="fpkcpersona" type="text" pInputText [(ngModel)]="mcampos.cpersona" [readOnly]="true" required />
+			</div>
+			<div class="col-span-3 md:col-span-2">
+				<input class="!w-full" type="text" pInputText name="fidentificacion" [(ngModel)]="mcampos.identificacion" [readOnly]="true" />
+			</div>
+			<div class="col-span-9 md:col-span-4">
+				<input class="!w-full" type="text" pInputText name="fnpersona" [(ngModel)]="mcampos.npersona" [readOnly]="true" />
+			</div>
+			<div class="col-span-1 md:col-span-3">
+				<button pButton type="button" name="lovpersonas" (click)="mostrarLovPersonas()" icon="pi pi-directions" class="p-button-rounded" autofoco>
+				</button>
+			</div>
+		</div>
+		<app-lov-personas (eventoCliente)="fijarLovPersonasSelec($event)"></app-lov-personas>
+	</div>
+
+	@if(estaVacio(mcampos.tipoproceso)){
+	<div class="col-span-12">
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-8">
+			<div class="col-span-12 md:col-span-2">
+				<label for="fpkcpreaprobacion" class="f-outputlabel required">Pre aprobado</label>
+			</div>
+			<div class="col-span-2 md:col-span-1">
+				<input class="!w-full" name="fpkcpreaprobacion" type="text" pInputText [(ngModel)]="mcampos.cpreaprobacion" [readOnly]="true" required />
+			</div>
+			<div class="col-span-3 md:col-span-4">
+				<input class="!w-full" type="text" pInputText name="fuuid" [(ngModel)]="mcampos.uuid" [readOnly]="true" />
+			</div>
+			<div class="col-span-1 md:col-span-3">
+				<button pButton type="button" name="lovpreaprobados" (click)="mostrarLovPreaprobados()" icon="pi pi-directions" class="p-button-rounded" autofoco
+					[disabled]="estaVacio(mcampos.cpersona)">
+				</button>
+			</div>
+		</div>
+	</div>
+	}
+
+	<app-lov-preaprobados-cartera (eventoLovPreaprobadoCartera)="fijarLovPreaprobados($event)"></app-lov-preaprobados-cartera>
+
+	<div class="col-span-12 md:col-span-4">
+		<button type="button" class="w-full" pButton icon="pi pi-search" (click)="consultar()" class="f-btn" label="Consultar" style="margin-left:10px">
+		</button>
+	</div>
+</form>
+
+
+
+<p-table [value]="lresultados" dataKey="idreg" [tableStyle]="{ 'min-width': '60rem' }">
+	<ng-template pTemplate="header">
+		<tr>
+			<th width="50"></th>
+			<th width="50"> #</th>
+			<th width="150">Fecha de creación</th>
+			<th width="120">Ip usuario</th>
+			<th width="150">Tipo de proceso</th>
+			<th width="120">Estado Petición</th>
+			<th width="120">Id relacionado</th>
+			<th width="50">Trama enviada</th>
+			<th width="50">Trama recibida</th>
+			<th width="50">Tiempo de respuesta</th>
+			<th width="150">User Agent</th>
+			<th width="125">Comentario</th>
+			<th width="50">Foto prueba de vida</th>
+			<th width="50">Foto registro civil</th>
+			<th width="50">3D livenness</th>
+			<th width="50">Match level Registro civil</th>
+		</tr>
+	</ng-template>
+	<ng-template pTemplate="body" let-reg let-expanded="expanded" let-index="rowIndex">
+		<tr>
+			<td>
+				<p-button type="button" pRipple [pRowToggler]="reg" [text]="true" [rounded]="true" [plain]="true" [icon]="expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'" />
+			</td>
+			<td>{{index + 1}}</td>
+			<td>{{ reg.freal | date:'yyyy-MM-dd HH:mm:ss' }}</td>
+			<td>{{ reg.ip }}</td>
+			<td>{{ reg.tipopeticion }}</td>
+			<td>{{ reg.procesado ? 'PROCESADO' : 'FALLO' }}</td>
+			<td>{{ reg.idrelacionadocore }}</td>
+			<td>
+				<p-button icon="pi pi-code" class="p-button-text p-button-sm" tooltip="Ver Trama Enviada" tooltipPosition="top" (onClick)="openDialog(reg.tramaenviada, 'Trama Enviada')">
+				</p-button>
+			</td>
+			<td> <p-button icon="pi pi-file" class="p-button-text p-button-sm" tooltip="Ver Trama Recibida" tooltipPosition="top" (onClick)="openDialog(reg.tramarecibida, 'Trama Recibida')">
+				</p-button>
+			</td>
+			<td>{{ reg.tiempofacetec }}</td>
+			<td>{{ reg.useragent | slice:0:20 }}{{ reg.useragent.length > 20 ? '...' : '' }}</td>
+			<td>{{ reg.comentariosplit}}</td>
+			<td>
+				<img *ngIf="reg.requestenrolar?.lowQualityAuditTrailImage" [src]="detectImageType(reg.requestenrolar.lowQualityAuditTrailImage)" [alt]="reg.pk"
+					style="width:50px;object-fit:cover;display:block;" (click)="openImageDialog(detectImageType(reg.requestenrolar?.lowQualityAuditTrailImage))" />
+			</td>
+			<td>
+				<img *ngIf="reg.requestmatch?.image" [src]="detectImageType(reg.requestmatch.image)" [alt]="reg.pk" style="width:50px;object-fit:cover;display:block;"
+					(click)="openImageDialog(detectImageType(reg.requestmatch.image))" />
+			</td>
+
+
+			<td>
+				@if(reg.ctipopeticion === 2 && reg.origen==="FACETEC"){
+				{{ reg.responseenrolar?.faceScanSecurityChecks?.faceScanLivenessCheckSucceeded ? 'PASO' : 'NO PASO' }}
+				}@else{
+				&nbsp;
+				}
+			</td>
+			<td>{{ reg.matchlevel }}</td>
+		</tr>
+	</ng-template>
+	<ng-template #expandedrow let-expand>
+		<tr>
+			<td></td>
+			<td colspan="15">
+				<div class="p-3">
+					<p-table [value]="expand.detallesSubArray">
+						<ng-template pTemplate="header">
+		<tr>
+			<th width="150">Id log {{ expand.origen | lowercase }}</th>
+			<th> User agent</th>
+			<th> Comentario</th>
+			@if(expand.origen =="FACETEC"){
+			<th width="250">Trámite externo (uuid) Facetec</th>
+			}
+		</tr>
+	</ng-template>
+	<ng-template pTemplate="body" let-subReg>
+		<tr>
+			<td>{{ subReg.idregistro }}</td>
+			<td>{{ subReg.useragent }}</td>
+			<td>{{ subReg.comentario }}</td>
+			@if(expand.origen =="FACETEC"){
+			<td>{{subReg.tramext}}</td>
+			}
+		</tr>
+	</ng-template>
+</p-table>
+</div>
+</td>
+</tr>
+</ng-template>
+</p-table>
+
+
+
+<p-dialog appendTo="body" header="Detalle" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center">
+	@if(tipodedato==='img'){
+	<div class="!text-center" [style]="{ 'width': '300px' }">
+		<img [src]="imagenSeleccionada" style="width:200px; max-width:100%; max-height:70vh;" />
+	</div>
+	}@else{
+	<p-scrollPanel [style]="{ 'width': '600px','height': '50vh' }">
+		<div class="px-3">
+			<pre>{{ selectedData | json }}</pre>
+		</div>
+	</p-scrollPanel>
+	}
+</p-dialog>

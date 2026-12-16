@@ -1,0 +1,183 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-8">
+			<div class="col-span-12 md:col-span-3">
+				<label for="fpkcmod" class="f-outputlabel required">Módulo</label>
+			</div>
+			<div class="col-span-2 md:col-span-1">
+				<input class="!w-full" name="fpkcmod" type="text" pInputText [ngModel]="mfiltros.pk_cmodulo" required [disabled]="!editable" [readOnly]="true" />
+			</div>
+			<div class="col-span-6 md:col-span-6">
+				<input class="!w-full" type="text" pInputText name="fpkcmod" [(ngModel)]="mcampos.nmodulo" required [disabled]="!editable" [readOnly]="true" />
+			</div>
+			<div class="col-span-1 md:col-span-1">
+				<button pButton type="button" name="lovmod" (click)="mostrarLovModulo()" icon="pi pi-directions" class="p-button-rounded f-float-right"></button>
+			</div>
+			<app-lov-modulos #modulofiltros (eventoLov)=fijarLovModuloSelec($event)></app-lov-modulos>
+		</div>
+
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-8">
+			<div class="col-span-12 md:col-span-3">
+				<label for="fpkctransaccion" class="f-outputlabel">Transacción</label>
+			</div>
+			<div class="col-span-2 md:col-span-1">
+				<input class="!w-full" name="fpkctransaccion" type="text" pInputText [(ngModel)]="mfiltros.pk_ctransaccion" [readOnly]="true" />
+			</div>
+			<div class="col-span-9 md:col-span-6">
+				<input class="!w-full" type="text" pInputText id="fntransaccion" name="fntransaccion" [(ngModel)]="mcampos.ntransaccion" [readOnly]="true" />
+			</div>
+			<div class="col-span-1 md:col-span-1">
+				<button pButton type="button" id="lovtransacciones" name="lovtransacciones" (click)="mostrarLovTransacciones()" icon="pi pi-directions" class="p-button-rounded"
+					[disabled]="estaVacio(mfiltros.pk_cmodulo)"></button>
+			</div>
+			<app-lov-transacciones #transaccionfiltros (eventoTransaccion)="fijarLovTransaccionesSelec($event)"></app-lov-transacciones>
+		</div>
+
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-2">
+				<label for="fpkdiasemana" class="f-outputlabel">Día de la semana</label>
+			</div>
+			<div class="col-span-12 md:col-span-3">
+				<p-select class="w-full" appendTo="body" id="fpkdiasemana" name="fpkdiasemana" [options]="ldiassemana" (onChange)="consultar()" [(ngModel)]="mfiltros.pk_diasemana" [filter]="true"
+					filterBy="label"></p-select>
+			</div>
+		</div>
+	</form>
+
+
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Horarios por usuario</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th width="100" class="!text-left">Módulo</th>
+						<th class="!text-left">Transacción</th>
+						<th class="!text-left">Día de la semana</th>
+						<th class="!text-right">Hora inicio</th>
+						<th class="!text-right">Hora fin</th>
+						<th width="70" class="!text-center">Activo?</th>
+						<th width="100" class="!text-left">Acciones</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td width="100" class="!text-left">{{reg.mdatos.nmodulo}}</td>
+						<td class="!text-left">{{reg.mdatos.ntransaccion}}</td>
+						<td class="!text-left">{{obtenerDiaSemana(reg.pk.diasemana)}}</td>
+						<td class="!text-right">{{reg.horaini}}</td>
+						<td class="!text-right">{{reg.horafin}}</td>
+						<td width="70">
+							<div class="flex justify-center">
+								<p-checkbox size="large" [ngModel]="reg.activo" [binary]="true" [disabled]="true"></p-checkbox>
+							</div>
+						</td>
+						<td width="100">
+							<div class="f-table-actions">
+								<acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary">
+					<div class="f-acciones-footer" *ngIf="ins">
+						<button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+					</div>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>
+
+<app-lov-usuarios (eventoCliente)="fijarLovUsuariosSelec($event)"></app-lov-usuarios>
+
+<p-dialog appendTo="body" header="Horario" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" [contentStyle]="{'overflow':'visible'}">
+	<form #formDialogoHorario="ngForm" autocomplete="off">
+		<div class="f-dialogo" style="max-width: 600px">
+			<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="regpkcmod" class="f-outputlabel required">Módulo</label>
+					</div>
+					<div class="col-span-2 md:col-span-1">
+						<input class="!w-full" name="regpkcmod" type="text" pInputText [ngModel]="registro.pk.cmodulo" required [disabled]="!editable" [readOnly]="true" />
+					</div>
+					<div class="col-span-6 md:col-span-6">
+						<input class="!w-full" type="text" pInputText name="regpknmod" [(ngModel)]="registro.mdatos.nmodulo" required [disabled]="!editable" [readOnly]="true" />
+					</div>
+					<div class="col-span-1 md:col-span-1">
+						<button pButton type="button" name="reglovmod" (click)="mostrarLovModuloReg()" icon="pi pi-directions" class="p-button-rounded f-float-right"></button>
+					</div>
+					<app-lov-modulos #moduloreg (eventoLov)=fijarLovModuloSelecReg($event)></app-lov-modulos>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="regpkctransaccion" class="f-outputlabel">Transacción</label>
+					</div>
+					<div class="col-span-2 md:col-span-1">
+						<input class="!w-full" name="regpkctransaccion" type="text" pInputText [(ngModel)]="registro.pk.ctransaccion" required [readOnly]="true" />
+					</div>
+					<div class="col-span-9 md:col-span-6">
+						<input class="!w-full" type="text" pInputText name="regpkntransaccion" [(ngModel)]="registro.mdatos.ntransaccion" required [readOnly]="true" />
+					</div>
+					<div class="col-span-1 md:col-span-1">
+						<button pButton type="button" name="reglovtransacciones" (click)="mostrarLovTransaccionesReg()" icon="pi pi-directions" class="p-button-rounded"
+							[disabled]="estaVacio(registro.pk.cmodulo)"></button>
+					</div>
+					<app-lov-transacciones #transaccionreg (eventoTransaccion)="fijarLovTransaccionesSelecReg($event)"></app-lov-transacciones>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="diasemana" class="f-outputlabel required">Día semana</label>
+					</div>
+					<div class="col-span-12 md:col-span-3">
+						<p-select class="w-full" appendTo="body" id="pkdiasemana" name="pkdiasemana" [options]="ldiassemana" required [disabled]="!editable || !registro.esnuevo"
+							[(ngModel)]="registro.pk.diasemana" [filter]="true" filterBy="label"></p-select>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="horaini" class="f-outputlabel required">Hora inicio</label>
+					</div>
+					<div class="col-span-12 md:col-span-2">
+						<p-inputMask id="horaini" name="horaini" [(ngModel)]="registro.horaini" required mask="99:99"></p-inputMask>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="horafin" class="f-outputlabel required">Hora fin</label>
+					</div>
+					<div class="col-span-12 md:col-span-2">
+						<p-inputMask id="horafin" name="horafin" [(ngModel)]="registro.horafin" required mask="99:99"></p-inputMask>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="estaactivo" class="f-outputlabel">Activo?</label>
+					</div>
+					<div class="col-span-12 md:col-span-3">
+						<p-checkbox size="large" name="estaactivo" [(ngModel)]="registro.activo" [binary]="true" [disabled]="!editable"></p-checkbox>
+					</div>
+				</div>
+
+			</div>
+			<footer>
+				<acciones-dialogo [formAcciones]="formDialogoHorario" [componente]="componentehijo"></acciones-dialogo>
+			</footer>
+		</div>
+	</form>
+</p-dialog>

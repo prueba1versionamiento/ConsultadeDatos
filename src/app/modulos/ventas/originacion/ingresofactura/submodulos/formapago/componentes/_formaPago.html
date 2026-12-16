@@ -1,0 +1,153 @@
+<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+    <div class="col-span-12">
+        <p-table [value]="lregistros" [scrollable]="true" scrollHeight="350px" dataKey="idreg">
+            <ng-template pTemplate="header">
+                <tr>
+                    <th class="!text-left">Tipo</th>
+                    <th class="!text-left">Banco</th>
+                    <th class="!text-right">Monto</th>
+                    <th class="!text-left">Estado</th>
+                    <th class="!text-right" width="100">Acciones</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-reg>
+                <tr>
+                    <td>
+                        <span class="font-bold">{{reg.mdatos.ntipopago}}</span>
+                        <span class="lowercase font-italic" *ngIf="!['3', '6'].includes(reg.mdatos.cformapago)">({{reg.mdatos.nformapago}})</span>
+                    </td>
+                    <td>
+                        <span *ngIf="!estaVacio(reg.mdatos.nbancotarjeta)">{{reg.mdatos.nbancotarjeta}}</span>
+                        <span *ngIf="!estaVacio(reg.mdatos.nbancocuenta)">{{reg.mdatos.nbancocuenta}}</span>
+                        <span *ngIf="!estaVacio(reg.mdatos.nbancocheque)">{{reg.mdatos.nbancocheque}}</span>
+                    </td>
+                    <td class="!text-right">{{reg.monto | number:'1.2-2'}}</td>
+                    <td>{{reg.mdatos.nestadopago}}</td>
+                    <td class="!text-right" width="150">
+                        <div class="f-table-actions">
+                            <button type="button" pButton icon="pi pi-money-bill" (click)="realizarPago(reg)" label="Pagar" class="f-btn f-float-left"
+                                *ngIf="!['BOR','ANU'].includes(ingresoventa.comprobante.registro.cestatus) && ['PEN'].includes(reg.cestadopago)"></button>
+
+                            <acciones-reg [componente]="componentehijo" [reg]="reg" [mostrarEditar]="['BOR'].includes(ingresoventa.comprobante.registro.cestatus)"
+                                [mostrarEliminar]="['BOR'].includes(ingresoventa.comprobante.registro.cestatus)"></acciones-reg>
+                        </div>
+                    </td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="summary">
+                <div class="f-acciones-footer" *ngIf="ins">
+                    <button type="button" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Agregar Forma de Pago" class="f-btn f-float-left p-button-warn"
+                        *ngIf="['BOR'].includes(ingresoventa.comprobante.registro.cestatus)"></button>
+                </div>
+            </ng-template>
+        </p-table>
+    </div>
+</div>
+
+<p-dialog header="Forma de Pago" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center" [breakpoints]="{'960px': '80vw', '640px': '100vw'}"
+    [style]="{width: '75vw', 'max-width': '550px'}" appendTo="body">
+    <div class="col-span-12">
+        <app-alert-dialog></app-alert-dialog>
+    </div>
+    <form #formDialogo="ngForm" autocomplete="off">
+        <div class="f-datacontent">
+            <div class="grid grid-cols-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="ctipopago" class="f-outputlabel required">Forma de Pago</label>
+                </div>
+                <div class="col-span-12 md:col-span-9">
+                    <p-select class="w-full" appendTo="body" name="ctipopago" [options]="ltipopago" [(ngModel)]="registro.ctipopago" required [disabled]="!editable" [filter]="true" filterBy="label"
+                        (onChange)="cambiaTipoPago()"></p-select>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 gap-1 mb-1" *ngIf="[4].includes(registro.ctipopago)">
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-2">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="cbancocuenta" class="f-outputlabel required">Banco</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-9">
+                        <p-select class="w-full" appendTo="body" name="cbancocuenta" [options]="lbancoscoop" [(ngModel)]="registro.cbancocuenta" [disabled]="!editable" [filter]="true" filterBy="label"
+                            (onChange)="filtrarCuentasBanco()" appendTo="body" required></p-select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-2">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="numerocuenta" class="f-outputlabel required">Número de cuenta</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-6">
+                        <p-select class="w-full" appendTo="body" name="numerocuenta" [options]="lcuentasbanco" [(ngModel)]="registro.numerocuenta" required [disabled]="!editable" [filter]="true"
+                            filterBy="label" appendTo="body"></p-select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 gap-1 mb-1" *ngIf="[2,3].includes(registro.ctipopago)">
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-2">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="cbancotarjeta" class="f-outputlabel required">Banco</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-9">
+                        <p-select class="w-full" appendTo="body" name="cbancotarjeta" [options]="linstfinanciera" [(ngModel)]="registro.cbancotarjeta" required [disabled]="!editable" [filter]="true"
+                            filterBy="label" (onChange)="registrarEtiqueta(registro, linstfinanciera, 'cbancotarjeta', 'nbancotarjeta')" appendTo="body"></p-select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-2">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="nomtarjeta" class="f-outputlabel required">Nombre tarjeta</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-9">
+                        <input class="!w-full" type="text" pInputText name="nomtarjeta" [(ngModel)]="registro.nomtarjeta" required mayusculas maxlength="30" [disabled]="!editable" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-2">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="numtarjeta" class="f-outputlabel required">Número de tarjeta</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-3">
+                        <input class="!w-full" type="text" pInputText name="numtarjeta" [(ngModel)]="registro.numtarjeta" required mayusculas maxlength="20" [disabled]="!editable" />
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="grid grid-cols-12 gap-1 mb-1" *ngIf="[5].includes(registro.ctipopago)">
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-2">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="cbancocheque" class="f-outputlabel required">Banco</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-9">
+                        <p-select class="w-full" appendTo="body" name="cbancocheque" [options]="linstfinanciera" [(ngModel)]="registro.cbancocheque" required [disabled]="!editable" [filter]="true"
+                            filterBy="label" (onChange)="registrarEtiqueta(registro, linstfinanciera, 'cbancocheque', 'nbancocheque')" appendTo="body"></p-select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-2">
+                    <div class="col-span-12 md:col-span-3">
+                        <label for="numcheque" class="f-outputlabel required">Número de cheque</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-3">
+                        <input class="!w-full" type="text" pInputText name="numcheque" [(ngModel)]="registro.numcheque" required entero maxlength="10" [disabled]="!editable" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 gap-1 mb-1">
+                <div class="col-span-12 md:col-span-3">
+                    <label for="monto" class="f-outputlabel required">Monto</label>
+                </div>
+
+                <div class="col-span-12 md:col-span-3">
+                    <p-inputNumber name="monto" [(ngModel)]="registro.monto" [disabled]="!editable" inputId="locale-us" mode="decimal" locale="en-US" [minFractionDigits]="2"></p-inputNumber>
+                </div>
+            </div>
+
+        </div>
+        <footer>
+            <acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo"></acciones-dialogo>
+        </footer>
+    </form>
+</p-dialog>

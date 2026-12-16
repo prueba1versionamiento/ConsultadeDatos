@@ -1,0 +1,41 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+        <div class="col-span-12">
+            <p-table [value]="lregistros" [scrollable]="true" scrollHeight="350px" dataKey="idreg">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Facturas Individuales</div>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="30" class="!text-center">Lote</th>
+                        <th width="120" class="!text-center">Factura</th>
+                        <th width="200" class="!text-center">Nombre</th>
+                        <th width="150" class="!text-center">Identificación</th>
+                        <th width="150" class="!text-center">Email</th>
+                        <th width="250" class="!text-center">Servicio</th>
+                        <th width="190" class="!text-center">Fecha emicion</th>
+                        <th width="30" class="!text-center">Cantidad</th>
+                        <th width="80" class="!text-center">Valor unitario</th>
+                        <th width="30" class="!text-center">Descuento</th>
+                        <th width="80" class="!text-center">Iva</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td width="30" class="!text-center">{{reg.idLote}}</td>
+                        <td width="120" class="!text-center"> {{reg.idSecuencial}} </td>
+                        <td width="200" class="!text-center">{{reg.nombre}}</td>
+                        <td width="150" class="!text-center"> {{reg.identificacion}}</td>
+                        <td width="150" class="!text-center">{{reg.email}}</td>
+                        <td width="250" class="!text-center"> {{reg.nombreservicio}}</td>
+                        <td width="190" class="!text-center"> {{reg.fechaemision | date: 'yyyy-MM-dd hh:mm:ss'}} </td>
+                        <td width="30" class="!text-center">{{reg.cantidad}}</td>
+                        <td width="80" class="!text-center"> {{ reg.valorunitario | number:'1.2-2'}} </td>
+                        <td width="30" class="!text-center"> {{reg.descuento}} </td>
+                        <td width="80" class="!text-center">{{reg.iva}}</td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>

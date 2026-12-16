@@ -1,0 +1,102 @@
+<div class="f-contenedor-transaccion">
+    <form #formAsignacionDet="ngForm" autocomplete="off">
+        <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+
+            <div class="col-span-12">
+                <div class="title_separator">
+                    <i class="material-icons">adjust</i>
+                    <span>Activos a recibir</span>
+                </div>
+                <hr />
+            </div>
+
+            <div class="col-span-12">
+                <p-table [value]="lregistros" [scrollable]="true" dataKey="idreg">
+                    <ng-template pTemplate="header">
+                        <tr>
+                            <th width="70" class="!text-right">Código de Asignación</th>
+                            <th width="45" class="!text-right">Orden</th>
+                            <th width="70" class="!text-right">Código de Activo</th>
+                            <th width="200" class="!text-left">Nombre</th>
+                            <th width="120" class="!text-left">Tipo</th>
+                            <th width="80" class="!text-right">Valor de adquisición</th>
+                            <th width="100" class="!text-left">Estado entrega</th>
+                            <th width="100" class="!text-left">Estado recibe</th>
+                            <th class="!text-left">Observación</th>
+                            <th *ngIf="esRecepcionUsuario" width="120" class="!text-left">Disponibilidad</th>
+                            <th width="80" class="!text-center">Aceptar</th>
+                            <th *ngIf="esRecepcionUsuario" width="80" class="!text-center">Rechazar</th>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-reg>
+                        <tr>
+                            <td width="70" class="!text-right">{{reg.pk.casignacion}}</td>
+                            <td width="45" class="!text-right">{{reg.orden}}</td>
+                            <td width="70" class="!text-right">{{reg.pk.coperacion}}</td>
+                            <td width="200" class="!text-left">{{reg.mdatos.nactivo}}</td>
+                            <td width="120" class="!text-left">{{reg.mdatos.ntipo}}</td>
+                            <td width="80" class="!text-right">{{reg.mdatos.valorcompra | number:'1.2-2'}}</td>
+                            <td width="100" class="!text-left">{{reg.mdatos.nestadoentrega}}</td>
+                            <td width="100" class="!text-left">
+                                <p-select *ngIf="!esRecepcionUsuario" class="w-full" appendTo="body" name="{{reg.idreg}}-estado" [options]="lestadosConservacion"
+                                    [(ngModel)]="reg.estconservrecibecdetalle" [disabled]="!reg.mdatos.seleccionado" required [filter]="true" filterBy="label">
+                                </p-select>
+                                <span *ngIf="esRecepcionUsuario">{{reg.mdatos.nestadoentrega}}</span>
+                            </td>
+                            <td class="!text-left">
+                                <textarea variant="filled" class="!w-full" pTextarea name="{{reg.idreg}}-obs" [(ngModel)]="reg.obsrecibe" rows="2" maxlength="150"
+                                    [disabled]="!reg.mdatos.seleccionado && !reg.esrechazado"></textarea>
+                            </td>
+                            <td *ngIf="esRecepcionUsuario" width="120" class="!text-center">{{reg.mdatos.ndisponibilidad}}</td>
+                            <td width="90">
+                                <div class="flex justify-center">
+                                    <p-checkbox size="large" name="{{reg.idreg}}-chk" [(ngModel)]="reg.mdatos.seleccionado" [binary]="true" [disabled]="esRecepcionUsuario && reg.esrechazado"
+                                        (onChange)="onSeleccionarChange(reg)"></p-checkbox>
+                                </div>
+                            </td>
+                            <td *ngIf="esRecepcionUsuario" width="90">
+                                <div class="flex justify-center">
+                                    <p-checkbox size="large" name="{{reg.idreg}}-rechazar" [(ngModel)]="reg.esrechazado" [binary]="true" [disabled]="reg.mdatos.seleccionado"
+                                        (onChange)="onRechazarChange(reg)"></p-checkbox>
+                                </div>
+                            </td>
+                        </tr>
+                    </ng-template>
+                </p-table>
+            </div>
+        </div>
+    </form>
+</div>
+
+<app-lov-activos (eventoLov)="fijarLovActivoSelec($event)"></app-lov-activos>
+
+
+<p-dialog appendTo="body" header="Activo" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center">
+    <form #formDialogoRol="ngForm" autocomplete="off">
+        <div class="f-dialogo" style="max-width: 700px">
+            <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="nombre" class="f-outputlabel required">Nombre:</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <input class="!w-full" type="text" pInputText name="nombre" [(ngModel)]="registro.mdatos.nactivo" [disabled]="true" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-4">
+                        <label for="nombre" class="f-outputlabel required">Nombre:</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-8">
+                        <input class="!w-full" type="text" pInputText name="nombre" [(ngModel)]="registro.nombre" required mayusculas maxlength="100" [disabled]="!editable" />
+                    </div>
+                </div>
+
+            </div>
+            <footer>
+                <acciones-dialogo [formAcciones]="formDialogoRol" [componente]="componentehijo"></acciones-dialogo>
+            </footer>
+        </div>
+    </form>
+</p-dialog>

@@ -1,0 +1,88 @@
+<div class="grid border border-1 p-3 pb-2" style="width: 100%">
+    <!--
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6" *ngIf="ltiposprocesos.length > 0 && tran !== 4 && tran !== 7 && tran !== 8">
+        <div class="field col-span-2">
+            <label for="tipopoceso" class="f-outputlabel">Tipo</label>
+        </div>
+        <div class="field col-span-10">
+            <p-select class="w-full" appendTo="body"
+                inputId="tipoproceso"
+                [options]="ltiposprocesos"
+                [(ngModel)]="seleccionadotipoproceso"
+            >
+            </p-select>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="ltiposprocesos.length > 0 && (tran === 4 || tran === 7 || tran === 8)">
+        <div class="field col-span-2">
+            <label for="tipopoceso" class="f-outputlabel">Tipo</label>
+        </div>
+        <div class="field col-span-10">
+            <p-select class="w-full" appendTo="body"
+                inputId="tipoproceso"
+                [options]="ltiposprocesos"
+                [(ngModel)]="seleccionadotipoproceso"
+            >
+            </p-select>
+        </div>
+    </div>
+    -->
+
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6" *ngIf="lestadosprocesos.length > 0 && tran !== 4 && tran !== 7 && tran !== 8">
+        <div class="field col-span-2">
+            <label for="estadoproceso" class="f-outputlabel">Estado</label>
+        </div>
+        <div class="field col-span-10">
+            <p-select class="w-full" appendTo="body" inputId="estadoproceso" [options]="lestadosprocesos" [(ngModel)]="seleccionadoestadoproceso" (onChange)="onChangeFiltro()">
+            </p-select>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+        <div class="col-span-12 md:col-span-2">
+            <label for="cusuario" class="f-outputlabel required">Agencia</label>
+        </div>
+        <div class="col-span-10 md:col-span-8">
+            <input class="!w-full" type="text" pInputText id="nagencia" name="nagencia" [(ngModel)]="mcampos.nsucursal" [disabled]="true" />
+        </div>
+        <div class="col-span-1 md:col-span-2">
+            <button pButton type="button" (click)="mostrarLovAgencias()" icon="pi pi-directions" class="p-button-rounded" [disabled]="tran === 7 || tran === 10 || tran === 11"></button>
+        </div>
+        <app-lov-agencias (eventoLov)="fijarLovAgenciasSelected($event)"></app-lov-agencias>
+    </div>
+
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+        <div class="col-span-12 md:col-span-2">
+            <label for="cusuario" class="f-outputlabel required">Usuario</label>
+        </div>
+        <div class="col-span-10 md:col-span-8">
+            <input class="!w-full" type="text" pInputText id="nusuario" name="nusuario" [(ngModel)]="mcampos.nusuario" [disabled]="true" />
+        </div>
+        <div class="col-span-1 md:col-span-2">
+            <button pButton type="button" (click)="mostrarLovUsuarios()" icon="pi pi-directions" class="p-button-rounded" [disabled]="tran === 8 || tran === 9 || tran === 12"></button>
+        </div>
+        <app-lov-asesor [mostrarSucursal]="false" (eventoCliente)="fijarLovUsuarioSelected($event)"></app-lov-asesor>
+    </div>
+
+    <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+        <div class="grid grid-cols-12 col-span-6 gap-1">
+            <div class="field md:col-span-3 col-span-12">
+                <label for="fdesde" class="f-outputlabel">Fecha {{ (tran === 5 || tran === 11 || tran === 12) ? 'ingreso' : 'seguimiento' }} desde</label>
+            </div>
+            <div class="field md:col-span-9 col-span-12">
+                <p-datepicker name="fdesde" [(ngModel)]="mcampos.fdesde" [showIcon]="true" [monthNavigator]="false" [yearNavigator]="false" [yearRange]="anioactual+':'+anioactual"
+                    [dateFormat]="formatofecha" showButtonBar="true" appendTo="body" (onSelect)="dateChange('desde')" [showButtonBar]="false"></p-datepicker>
+            </div>
+        </div>
+        <div class="grid grid-cols-12 col-span-6 gap-1">
+            <div class="field md:col-span-3 col-span-12">
+                <label for="fhasta" class="f-outputlabel">Fecha {{ (tran === 5 || tran === 11 || tran === 12) ? 'ingreso' : 'seguimiento' }} hasta</label>
+            </div>
+            <div class="field md:col-span-9 col-span-12">
+                <p-datepicker name="fhasta" [(ngModel)]="mcampos.fhasta" [showIcon]="true" [monthNavigator]="false" [yearNavigator]="false" [yearRange]="anioactual+':'+anioactual"
+                    [dateFormat]="formatofecha" showButtonBar="true" appendTo="body" (onSelect)="dateChange('hasta')" [minDate]="mcampos.fdesde" [showButtonBar]="false"></p-datepicker>
+            </div>
+        </div>
+    </div>
+</div>

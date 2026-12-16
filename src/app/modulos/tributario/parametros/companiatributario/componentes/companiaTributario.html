@@ -1,0 +1,183 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-acciones-cabecera col-span-12">
+        <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+    </div>
+
+    <form #formFiltros="ngForm" class="f-filtros gap-1 border border-1">
+        <div class="grid grid-cols-12 gap-1 my-4">
+            <div class="col-span-12 md:col-span-2">
+                <p-floatlabel class="md-inputfield md-inputfield-fill">
+                    <input class="!w-full" name="pk_coperacion" type="text" pInputText [(ngModel)]="compania.mdatos.identificacion" disabled />
+                    <label>Identificación</label></p-floatlabel>
+            </div>
+
+            <div class="col-span-12 md:col-span-6">
+                <p-floatlabel class="md-inputfield md-inputfield-fill">
+                    <input class="!w-full" name="numcomprobante" type="text" pInputText [(ngModel)]="compania.mdatos.npersona" disabled />
+                    <label>Nombre</label></p-floatlabel>
+            </div>
+
+            <div class="col-span-12 md:col-span-3 lg:col-span-2">
+                <p-floatlabel class="md-inputfield md-inputfield-fill">
+                    <input class="!w-full" type="text" pInputText name="ntipodepersona" [(ngModel)]="compania.mdatos.ntipodepersona" disabled />
+                    <label>Tipo de personería</label></p-floatlabel>
+            </div>
+        </div>
+    </form>
+</div>
+
+<div class="f-contenedor-transaccion">
+    <form #formularioUsuario="ngForm" autocomplete="off">
+        <div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+            <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-8 md:col-start-3">
+                <div class="col-span-12">
+                    <acciones-editar [formAcciones]="formularioUsuario" [componentes]="[componentehijo]"></acciones-editar>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-5">
+                        <label for="ctacont" class="f-outputlabel required">Tipo de contribuyente:</label>
+                    </div>
+                    <div class="col-span-11 md:col-span-6">
+                        <input class="!w-full" type="text" pInputText name="ctacont" [(ngModel)]="registro.mdatos.ncontribuyente" [disabled]="!editable" required readonly />
+                    </div>
+                    <div class="col-span-1">
+                        <button pButton type="button" (click)="mostrarLovTipoContribuyente()" icon="pi pi-directions" class="p-button-rounded" [disabled]="!editable"></button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-5">
+                        <label for="ftiporegimen" class="f-outputlabel">Tipo regimen</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-7">
+                        <label class="f-outputtext">{{registro.mdatos.ntiporegimen}}</label>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-5">
+                        <label for="fetreg" class="f-outputlabel">Etiqueta regimen (XML)</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-7">
+                        <input class="!w-full" type="text" pInputText name="etiquetaregimen" [(ngModel)]="registro.etiquetaregimen" maxlength="80" [disabled]="!editable" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-5">
+                        <label for="fletreg" class="f-outputlabel">Leyenda regimen (XML)</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-7">
+                        <label class="f-outputtext">{{registro.leyendaregimen}}</label>
+                        <input class="!w-full" type="text" pInputText name="leyendaregimen" [(ngModel)]="registro.leyendaregimen" maxlength="150" [disabled]="!editable" />
+                    </div>
+                </div>
+
+                <div class="col-span-12">
+                    <p-divider></p-divider>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 items-center">
+                    <div class="col-span-12 md:col-span-5">
+                        <label for="obligadollevarcontab" class="f-outputtext">Obligado a llevar contabilidad</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-7">
+                        <p-checkbox size="large" name="obligadollevarcontab" [(ngModel)]="registro.mdatos.obligadollevarcontab" [binary]="true" [disabled]="true"></p-checkbox>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-5">
+                        <label for="feticont" class="f-outputlabel">Leyenda obligado a llevar contab. (RIDE)</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-7">
+                        <input class="!w-full" type="text" pInputText name="leyendaobligadocontab" [(ngModel)]="registro.leyendaobligadocontab" maxlength="150" [disabled]="!editable"
+                            [required]="registro.mdatos.obligadollevarcontab" />
+                    </div>
+                </div>
+
+
+                <div class="col-span-12">
+                    <p-divider></p-divider>
+                </div>
+
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 items-center">
+                    <div class="col-span-12 md:col-span-5">
+                        <label for="escontribuyenteespecial" class="f-outputtext">Es contribuyente especial?</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-7">
+                        <p-checkbox size="large" name="escontribuyenteespecial" [(ngModel)]="registro.mdatos.escontribuyenteespecial" [binary]="true" [disabled]="true"></p-checkbox>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-5">
+                        <label for="flcesp" class="f-outputlabel">Leyenda contribuyente especial(RIDE)</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-7">
+                        <input class="!w-full" type="text" pInputText name="leyendacontribuyenteespecial" [(ngModel)]="registro.leyendacontribuyenteespecial" maxlength="150" [disabled]="!editable"
+                            [required]="registro.mdatos.escontribuyenteespecial" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-5">
+                        <label for="numcontesp" class="f-outputlabel">Número contribuyente especial (RIDE|XML)</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-7">
+                        <input class="!w-full" type="text" pInputText name="numcontribespecial" [(ngModel)]="registro.numcontribespecial" maxlength="10" entero-l [disabled]="!editable"
+                            [required]="registro.mdatos.escontribuyenteespecial" />
+                    </div>
+                </div>
+
+
+                <div class="col-span-12">
+                    <p-divider></p-divider>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 items-center">
+                    <div class="col-span-12 md:col-span-5">
+                        <label for="esagenteretencion" class="f-outputlabel">Es agente de retención?</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-7">
+                        <p-checkbox size="large" name="esagenteretencion" [(ngModel)]="registro.esagenteretencion" [binary]="true" [disabled]="!editable"></p-checkbox>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-5">
+                        <label for="fetag" class="f-outputlabel">Etiqueta agente retención (XML)</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-7">
+                        <input class="!w-full" type="text" pInputText name="etiquetaagenteretencion" [(ngModel)]="registro.etiquetaagenteretencion" maxlength="150" [disabled]="!editable"
+                            [required]="registro.esagenteretencion" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-5">
+                        <label for="fleyag" class="f-outputlabel">Leyenda agente retención (RIDE)</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-7">
+                        <input class="!w-full" type="text" pInputText name="leyendaagenteretencion" [(ngModel)]="registro.leyendaagenteretencion" maxlength="150" [disabled]="!editable"
+                            [required]="registro.esagenteretencion" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+                    <div class="col-span-12 md:col-span-5">
+                        <label for="numagenret" class="f-outputlabel">Número agente retención (RIDE|XML)</label>
+                    </div>
+                    <div class="col-span-12 md:col-span-7">
+                        <input class="!w-full" type="text" pInputText name="numagenteretencion" [(ngModel)]="registro.numagenteretencion" maxlength="10" entero-l [disabled]="!editable"
+                            [required]="registro.esagenteretencion" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+<app-lov-tipo-contribuyente #lovTipoContribuyente (eventoCliente)=fijarLovTipoContribSelec($event)></app-lov-tipo-contribuyente>

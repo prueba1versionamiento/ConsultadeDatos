@@ -1,0 +1,200 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-2">
+				<label for="fnproducto" class="f-outputlabel">Producto</label>
+			</div>
+			<div class="col-span-12 md:col-span-4">
+				<input class="!w-full" type="text" pInputText name="fnproducto" [(ngModel)]="mcampos.nproducto" [readOnly]="true" />
+			</div>
+			<div class="col-span-1 md:col-span-1">
+				<button pButton type="button" name="lovproducto" (click)="mostrarLovProducto()" icon="pi pi-directions" class="p-button-rounded"></button>
+			</div>
+			<app-lov-producto (eventoCliente)="fijarLovProducto($event)"></app-lov-producto>
+		</div>
+
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-2">
+				<label for="fntipoproducto" class="f-outputlabel">Tipo Producto</label>
+			</div>
+			<div class="col-span-12 md:col-span-4">
+				<input class="!w-full" type="text" pInputText name="fntipoproducto" [(ngModel)]="mcampos.ntipoproducto" [readOnly]="true" />
+			</div>
+			<div class="col-span-1 md:col-span-1">
+				<button pButton type="button" name="lovtipoProducto" (click)="mostrarLovTipoProducto()" icon="pi pi-directions" class="p-button-rounded"></button>
+			</div>
+			<app-lov-tipo-producto (eventoCliente)="fijarLovTipoProducto($event)"></app-lov-tipo-producto>
+		</div>
+
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+			<div class="col-span-12 md:col-span-2">
+				<label for="pkcmodulo" class="f-outputlabel required">Transacción</label>
+			</div>
+			<div class="col-span-2 md:col-span-1">
+				<input class="!w-full" type="text" pInputText name="pkctransaccion" [(ngModel)]="mfiltros.ctransaccion" [readOnly]="true" />
+			</div>
+			<div class="col-span-8 md:col-span-4">
+				<input class="!w-full" type="text" pInputText name="ntransaccion" [(ngModel)]="mcampos.ntransaccion" [readOnly]="true" />
+			</div>
+			<div class="col-span-1 md:col-span-1">
+				<button pButton type="button" name="lovtransacciones" (click)="mostrarLovTransacciones()" icon="pi pi-directions" class="p-button-rounded f-float-right"></button>
+			</div>
+			<app-lov-transacciones (eventoTransaccion)="fijarLovTransaccionesSelec($event)"></app-lov-transacciones>
+		</div>
+	</form>
+
+
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Documentos</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th class="!text-left">Modelo</th>
+						<th class="!text-left">Tipo de documento</th>
+						<th class="!text-left" width="60">Orden</th>
+						<th class="!text-left" width="100">ID reacionado (Campo entidad)</th>
+						<th class="!text-left" width="80">Documento requerido?</th>
+						<th class="!text-left" width="80">Requiere verificación?</th>
+						<th class="!text-center" width="60">Activo?</th>
+						<th class="!text-center" width="100">Acciones</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td class="!text-left">{{reg.mdatos.nmodelo}}</td>
+						<td class="!text-left">{{reg.mdatos.ntipodocumento}}</td>
+						<td class="!text-left" width="60">{{reg.orden}}</td>
+						<td class="!text-left" width="100">{{reg.ccampobeanid}}</td>
+						<td class="!text-left" width="80">
+							<p-checkbox size="large" [ngModel]="reg.esobligatorio" [binary]="true" [disabled]="true"></p-checkbox>
+						</td>
+						<td class="!text-left" width="80">
+							<p-checkbox size="large" [ngModel]="reg.requiereverificacion" [binary]="true" [disabled]="true"></p-checkbox>
+						</td>
+						<td width="60">
+							<div class="flex justify-center">
+								<p-checkbox size="large" [(ngModel)]="reg.activo" [binary]="true" [disabled]="true"></p-checkbox>
+							</div>
+						</td>
+
+						<td class="!text-center" width="100">
+							<div class="f-table-actions">
+								<acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary">
+					<div class="f-acciones-footer" *ngIf="ins">
+						<button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Agregar tipo de documento"
+							class="f-btn f-float-left p-button-warn"></button>
+					</div>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>
+
+
+
+<p-dialog appendTo="body" header="Tipo de documento por transaccion" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center">
+	<form #formDialogoModelo="ngForm" autocomplete="off">
+		<div class="f-dialogo" style="max-width: 700px">
+			<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="nmodelo" class="f-outputlabel required">Tipo documento</label>
+					</div>
+					<div class="col-span-1 md:col-span-3">
+						<input class="!w-full" id="nmodelo" name="nmodelo" type="text" pInputText [(ngModel)]="registro.mdatos.nmodelo" required [readOnly]="true" />
+					</div>
+					<div class="col-span-2 md:col-span-4">
+						<input class="!w-full" type="text" pInputText id="ntipodocumento" name="ntipodocumento" [(ngModel)]="registro.mdatos.ntipodocumento" [readOnly]="true" />
+					</div>
+					<div class="col-span-1 md:col-span-1">
+						<button pButton type="button" id="lovtipodoc" name="lovtipodoc" (click)="mostrarLovTipoDocumento()" icon="pi pi-directions" class="p-button-rounded f-float-right"
+							[disabled]="!editable || !registro.esnuevo"></button>
+					</div>
+					<app-lov-doc-tipodoc (eventoCliente)="fijarLovTipoDocumento($event)"></app-lov-doc-tipodoc>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="pk" class="f-outputlabel required">Orden</label>
+					</div>
+					<div class="col-span-12 md:col-span-1">
+						<input class="!w-full" type="text" pInputText id="orden" name="orden" [(ngModel)]="registro.orden" autofoco required entero maxlength="4" [disabled]="!editable" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="ccampobeanid" class="f-outputlabel required">ID relacionado (Campo entidad)</label>
+					</div>
+					<div class="col-span-12 md:col-span-4">
+						<input class="!w-full" type="text" pInputText id="ccampobeanid" name="ccampobeanid" [(ngModel)]="registro.ccampobeanid" required maxlength="80" [disabled]="!editable" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="ccampobeanid" class="f-outputlabel required">Nombre documento (Campo entidad)</label>
+					</div>
+					<div class="col-span-12 md:col-span-4">
+						<input class="!w-full" type="text" pInputText id="ccampopaginanombre" name="ccampopaginanombre" [(ngModel)]="registro.ccampopaginanombre" required maxlength="80"
+							[disabled]="!editable" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="ccampobeanid" class="f-outputlabel">Nombre subcarpeta (Campo entidad)</label>
+					</div>
+					<div class="col-span-12 md:col-span-4">
+						<input class="!w-full" type="text" pInputText id="ccampobeansubcarpeta" name="ccampobeansubcarpeta" [(ngModel)]="registro.ccampobeansubcarpeta" maxlength="80"
+							[disabled]="!editable" />
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="esobligatorio" class="f-outputlabel">Documento requerido?</label>
+					</div>
+					<div class="col-span-12 md:col-span-3">
+						<p-checkbox size="large" name="esobligatorio" [(ngModel)]="registro.esobligatorio" [binary]="true" [disabled]="!editable"></p-checkbox>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="estaactivo" class="f-outputlabel">Requiere verificación?</label>
+					</div>
+					<div class="col-span-12 md:col-span-3">
+						<p-checkbox size="large" name="requiereverificacion" [(ngModel)]="registro.requiereverificacion" [binary]="true" [disabled]="!editable"></p-checkbox>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-4">
+						<label for="activo" class="f-outputlabel">Activo:</label>
+					</div>
+					<div class="col-span-12 md:col-span-1">
+						<p-checkbox size="large" name="activo" [(ngModel)]="registro.activo" [binary]="true"></p-checkbox>
+					</div>
+				</div>
+
+			</div>
+			<footer>
+				<acciones-dialogo [formAcciones]="formDialogoModelo" [componente]="componentehijo"></acciones-dialogo>
+			</footer>
+		</div>
+	</form>
+</p-dialog>

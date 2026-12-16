@@ -1,0 +1,116 @@
+<div class="f-contenedor-transaccion">
+
+	<div class="f-datacontent grid grid-cols-12 gap-1 mb-1">
+		<div class="col-span-12">
+			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="475px" dataKey="idreg">
+				<ng-template pTemplate="caption">
+					<div class="text-lg font-bold">Fimantes</div>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+				</ng-template>
+				<ng-template pTemplate="header">
+					<tr>
+						<th class="!text-left">Tipo Firma</th>
+						<th class="!text-left">Persona</th>
+						<th width="50" class="!text-left">Y/O</th>
+						<th width="100" class="!text-right">Monto Máximo</th>
+						<th width="100" class="!text-left">Acciones</th>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="body" let-reg>
+					<tr>
+						<td width="60" class="!text-left">{{reg.mdatos.ntipofirma}}</td>
+						<td class="!text-left">{{reg.mdatos.npersona}}</td>
+						<td width="50" class="!text-left">{{reg.mdatos.relacion}}</td>
+						<td width="100" class="!text-left">{{reg.montomaximo | number:'1.2-2'}}</td>
+						<td width="100">
+							<div class="f-table-actions">
+								<acciones-reg [componente]="componentehijo" [reg]="reg"></acciones-reg>
+							</div>
+						</td>
+					</tr>
+				</ng-template>
+				<ng-template pTemplate="summary">
+					<div class="f-acciones-footer" *ngIf="ins">
+						<button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+					</div>
+				</ng-template>
+			</p-table>
+		</div>
+	</div>
+</div>
+
+<p-dialog appendTo="body" header="Firmantes" [(visible)]="mostrarDialogoGenerico" [modal]="true" position="center">
+	<form #formDialogo="ngForm" autocomplete="off">
+		<div class="f-dialogo" style="max-width: 700px">
+			<div class="f-datacontent grid grid-cols-12 gap-1">
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 items-center">
+					<div class="col-span-12 md:col-span-3">
+						<label for="persona" class="f-outputlabel required">Persona:</label>
+					</div>
+					<div class="col-span-12 md:col-span-1">
+						<input class="!w-full" id="persona" name="persona" type="text" pInputText [(ngModel)]="registro.cpersona" [readOnly]="true" />
+					</div>
+					<div class="col-span-12 md:col-span-7">
+						<input class="!w-full" type="text" pInputText id="npersona" name="npersona" [(ngModel)]="registro.mdatos.npersona" [disabled]="true" />
+					</div>
+					<div class="col-span-12 md:col-span-1">
+						<button pButton type="button" id="lovpersona" name="lovpersona" (click)="mostrarLovFirmante()" icon="pi pi-directions" class="p-button-rounded"
+							[disabled]="!editable || !registro.esnuevo">
+						</button>
+					</div>
+					<app-lov-personas (eventoCliente)="fijarLovFirmanteSelec($event)"></app-lov-personas>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="tipofirma" class="f-outputlabel required">Tipo de firma:</label>
+					</div>
+					<div class="col-span-12 md:col-span-1">
+						<input class="!w-full" type="text" pInputText id="tipofirma" name="tipofirma" [(ngModel)]="registro.ctipofirma" [disabled]="true" />
+					</div>
+					<div class="col-span-12 md:col-span-7">
+						<p-select class="w-full" appendTo="body" id="tipofirma" name="tipofirma" [options]="ltipofirma" [(ngModel)]="registro.ctipofirma" required [disabled]="!editable"
+							[filter]="true" filterBy="label"></p-select>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="relacion" class="f-outputlabel ">Relación:</label>
+					</div>
+					<div class="col-span-12 md:col-span-2">
+						<p-select class="w-full" appendTo="body" id="relacion" name="relacion" [options]="lrelacion" [(ngModel)]="registro.relacion" [disabled]="!editable" [filter]="true"
+							filterBy="label"></p-select>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="montomax" class="f-outputlabel required">Monto máximo:</label>
+					</div>
+					<div class="col-span-12 md:col-span-2">
+						<p-inputgroup>
+							<p-inputgroup-addon><i class="pi pi-dollar"></i></p-inputgroup-addon>
+							<input class="!w-full" type="text" pInputText name="montomax" [(ngModel)]="registro.montomaximo" required numero />
+						</p-inputgroup>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+					<div class="col-span-12 md:col-span-3">
+						<label for="orden" class="f-outputlabel required">Orden presentación:</label>
+					</div>
+					<div class="col-span-12 md:col-span-2">
+						<input class="!w-full" type="text" pInputText name="orden" [(ngModel)]="registro.ordenpresentacion" required entero [maxLength]="2" />
+					</div>
+				</div>
+
+
+			</div>
+			<footer>
+				<acciones-dialogo [formAcciones]="formDialogo" [componente]="componentehijo"></acciones-dialogo>
+			</footer>
+		</div>
+	</form>
+</p-dialog>

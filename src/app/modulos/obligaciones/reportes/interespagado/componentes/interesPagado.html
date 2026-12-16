@@ -1,0 +1,57 @@
+<div class="f-contenedor-transaccion">
+	<div class="f-acciones-cabecera grid grid-cols-1">
+		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+	</div>
+
+	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-1 border border-1">
+		<div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-5">
+			<div class="col-span-12 md:col-span-3">
+				<label for="fcalculo" class="f-outputlabel">Fecha:</label>
+			</div>
+			<div class="col-span-12 md:col-span-6">
+				<p-datepicker appendTo="body" name="fcalculo" [(ngModel)]="mcampos.fcalculo" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+					[yearRange]="anioactual-100+':'+anioactual" [dateFormat]="formatofecha" [maxDate]="maxDateValue" showButtonBar="true" required></p-datepicker>
+			</div>
+		</div>
+	</form>
+
+	<div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="tran == 604">
+		<div class="col-span-2"> </div>
+		<div class="col-span-3">
+			<p-fieldset legend="Interes pagado">
+				<div class="grid grid-cols-12">
+					<div class="col-span-12 md:col-span-8 flex justify-end">
+						<app-jasper #pagado [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporteInteresPagado"></app-jasper>
+					</div>
+				</div>
+			</p-fieldset>
+		</div>
+	</div>
+
+	<div class="f-datacontent grid grid-cols-12 col-span-12 gap-1 mb-1" *ngIf="tran == 606">
+		<div class="col-span-2"> </div>
+		<div class="col-span-3">
+			<p-fieldset legend="Consolidado">
+				<div class="grid grid-cols-12">
+					<div class="col-span-12 md:col-span-8 flex justify-end">
+						<app-jasper #consolidado [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarReporteConsolidado"></app-jasper>
+					</div>
+				</div>
+			</p-fieldset>
+		</div>
+	</div>
+
+	<div class="f-datacontent grid grid-cols-12 col-span-12 gap-1" *ngIf="tran == 612">
+		<div class="col-span-2"> </div>
+		<div class="col-span-3">
+			<p-fieldset legend="Reporte de obligaciones financieras">
+				<div class="grid grid-cols-12">
+					<div class="col-span-12 md:col-span-8 flex justify-end">
+						<app-jasper #obldiario [componente]="componentehijo" [formulario]="formFiltros" metododescargar="descargarOblDiario"></app-jasper>
+					</div>
+				</div>
+			</p-fieldset>
+		</div>
+	</div>
+
+</div>

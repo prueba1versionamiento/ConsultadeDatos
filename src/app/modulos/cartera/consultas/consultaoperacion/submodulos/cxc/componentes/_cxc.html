@@ -1,0 +1,49 @@
+<div class="f-contenedor-transaccion">
+    <div class="f-datacontent">
+        <div class="flex flex-wrap gap-4">
+            <div class="flex items-center">
+                <p-radiobutton size="large" name="rtipo" value="COB-EXTJU-71" label="Cobranza extrajudicial. " [(ngModel)]="mcampos.csaldo" (onClick)="consultar()" class="mr-1"></p-radiobutton>
+                <label>Cobranza extrajudicial</label>
+            </div>
+            <div class="flex items-center">
+                <p-radiobutton size="large" name="rtipo" value="GASTO-JUD-71" label="Gastos judiciales. " [(ngModel)]="mcampos.csaldo" (onClick)="consultar()" class="mr-1"></p-radiobutton>
+                <label>Gastos judiciales</label>
+            </div>
+            <div class="flex items-center">
+                <p-radiobutton size="large" name="rtipo" value="CXC-INT-71" label="Intereses diferidos. " [(ngModel)]="mcampos.csaldo" (onClick)="consultar()" class="mr-1"></p-radiobutton>
+                <label>Intereses diferidos</label>
+            </div>
+        </div>
+
+        <div class="col-span-12">
+            <p-table [value]="lregistros" [scrollable]="true" scrollHeight="350px" dataKey="idreg">
+                <ng-template pTemplate="caption">
+                    <div class="text-lg font-bold">Cuentas por cobrar</div>
+                    <acciones-consulta [componente]="componentehijo" [anterior]="false" [siguiente]="false"></acciones-consulta>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th width="80" class="!text-left">F.Ingreso</th>
+                        <th width="80" class="!text-right">Monto</th>
+                        <th width="80" class="!text-right">Pagado</th>
+                        <th width="80" class="!text-right">Pendiente</th>
+                        <th width="80" class="!text-right">Condonado</th>
+                        <th class="!text-left">Comentario</th>
+                        <th class="!text-left">Concepto</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-reg>
+                    <tr>
+                        <td width="80" class="!text-left"> {{ integerToFormatoFecha(reg.fingreso) }}</td>
+                        <td width="80" class="!text-right">{{ reg.montooriginal | number:'1.2-2'}}</td>
+                        <td width="80" class="!text-right">{{ reg.montopagado | number:'1.2-2'}}</td>
+                        <td width="80" class="!text-right">{{ reg.montopendiente | number:'1.2-2'}}</td>
+                        <td width="80" class="!text-right">{{ reg.montodescuento | number:'1.2-2'}}</td>
+                        <td class="!text-left">{{ reg.comentario }}</td>
+                        <td class="!text-left">{{ reg.mdatos.nconcepto }}</td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>
