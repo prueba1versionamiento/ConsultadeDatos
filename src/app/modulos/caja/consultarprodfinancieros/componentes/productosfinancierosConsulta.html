@@ -1,9 +1,13 @@
+<!--CONTENEDOR DE TODA LA PANTALLA-->
 <div class="f-contenedor-transaccion">
+	<!--CABECERA DE RECARGAR Y GRABAR-->
 	<div class="f-acciones-cabecera grid grid-cols-1">
 		<acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
 	</div>
 
+	<!--FORM - LOV DE LOS FILTRO - TIPO DE PRODUCTO Y ESTADO-->
 	<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 gap-2 border border-1 p-2">
+		<!--FILTRO POR TIPO DE PRODUCTO-->
 		<div class="grid grid-cols-12 col-span-12 md:col-span-6 gap-1 items-center">
 			<div class="col-span-12 md:col-span-4">
 				<label for="tipoproducto" class="f-outputlabel required">Tipo Producto</label>
@@ -15,6 +19,7 @@
 			</div>
 		</div>
 
+		<!--FILTRO POR ESTADO-->
 		<div class="grid grid-cols-12 col-span-12 md:col-span-6 gap-1 items-center">
 			<div class="col-span-12 md:col-span-4">
 				<label for="estadofinan" class="f-outputlabel required">Estado</label>
@@ -26,14 +31,19 @@
 		</div>
 	</form>
 
+	<!--ES LA PARTE DE LA PANTALLA DE LA CONSULTA-->
 	<div class="f-datacontent grid grid-cols-12 gap-1 mt-2">
+		<!--SE CREA EL DIV PARA LA TABLA-->
 		<div class="col-span-12">
+			<!--LA TABLA-->
 			<p-table [value]="lregistros" [scrollable]="true" scrollHeight="450px" #tblproductos>
+				<!--EL TITULO Y LOS BOTONES DE CONSULTA-->
 				<ng-template pTemplate="caption">
 					<div class="text-lg font-bold">Productos Financieros</div>
-					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta>
+					<acciones-consulta [componente]="componentehijo" [anterior]="true" [siguiente]="true"></acciones-consulta> <!--BOTON DE CONSULTA-->
 				</ng-template>
 
+				<!--TITULOS DE LA TABLA-->
 				<ng-template pTemplate="header">
 					<tr>
 						<th style="width: 80px;">Código</th>
@@ -44,22 +54,20 @@
 					</tr>
 				</ng-template>
 
+				<!--VALORES DE LA TABLA / LOS DATOS QUE VIENNE DE LA ENTIDAD EN EL BACKEND-->
 				<ng-template pTemplate="body" let-reg>
 					<tr>
 						<td>{{ reg.pk}}</td>
 						<td>{{ reg.nombre }}</td>
 						<td>{{ reg.tipoproducto }}</td>
 						<td class="!text-right">{{ reg.tasasinteres | number:'1.2-2' }}%</td>
-						<td class="!text-center">
-							<!--<p-tag [value]="reg.estado" [severity]="reg.estado === 'ACTIVO' ? 'success' : 'danger'"></p-tag>-->
-							{{ reg.estado }}
-						</td>
+						<td class="!text-center">{{ reg.estado }}</td>
 					</tr>
 				</ng-template>
 
 				<ng-template pTemplate="emptymessage">
 					<tr>
-						<td colspan="5" class="text-center">No se encontraron productos financieros con los filtros seleccionados.</td>
+						<td colspan="5" class="text-center">No existen productos financieros para mostrar según el filtro.</td>
 					</tr>
 				</ng-template>
 			</p-table>

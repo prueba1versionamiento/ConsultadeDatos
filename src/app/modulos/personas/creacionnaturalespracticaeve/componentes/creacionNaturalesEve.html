@@ -1,0 +1,136 @@
+<div class="f-acciones-cabecera grid grid-cols-1">
+  <acciones-cabecera [componente]="componentehijo"></acciones-cabecera>
+</div>
+
+<app-persona-natural #natural></app-persona-natural>
+
+<p-tabView [scrollable]="true" scrollHeight="450px">
+  <p-tabPanel header="Información general" [selected]="true">
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1.5rem;">
+
+      <div class="grid grid-cols-12 col-span-6 gap-1 mb-1 md:col-span-6">
+        <div class="col-span-12 md:col-span-2">
+          <label for="primerNombre" [ngClass]="'f-outputlabel'">Primer Nombre</label>
+        </div>
+        <div class="col-span-12 md:col-span-4">
+          <input class="!w-full" type="text" pInputText id="primerNombre" name="primerNombre" [(ngModel)]="registro.primernombre" maxlength="100" required mayusculas />
+        </div>
+        <!--</div>
+
+      <div class="grid grid-cols-12 col-span-6 gap-1 mb-1 md:col-span-6">-->
+        <div class="col-span-12 md:col-span-2">
+          <label for="segundoNombre" [ngClass]="'f-outputlabel'">Segundo Nombre</label>
+        </div>
+        <div class="col-span-12 md:col-span-4">
+          <input class="!w-full" type="text" pInputText id="segundoNombre" name="segundoNombre" [(ngModel)]="registro.segundonombre" maxlength="100" required mayusculas />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+        <div class="col-span-12 md:col-span-2">
+          <label for="apellidoPaterno" [ngClass]="'f-outputlabel'">Apellido Paterno</label>
+        </div>
+        <div class="col-span-12 md:col-span-4">
+          <input class="!w-full" type="text" pInputText id="apellidoPaterno" name="apellidoPaterno" [(ngModel)]="registro.apellidopaterno" maxlength="100" required mayusculas />
+        </div>
+        <!--</div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">-->
+        <div class="col-span-12 md:col-span-2">
+          <label for="apellidoMaterno" [ngClass]="'f-outputlabel'">Apellido Materno</label>
+        </div>
+        <div class="col-span-12 md:col-span-4">
+          <input class="!w-full" type="text" pInputText id="apellidoMaterno" name="apellidoMaterno" [(ngModel)]="registro.apellidomaterno" maxlength="100" required mayusculas />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+        <div class="col-span-12 md:col-span-2">
+          <label for="fcadidenti" [ngClass]="tran !== 5 ? 'f-outputlabel required': 'f-outputlabel'">Fecha de nacimiento</label>
+        </div>
+        <div class="col-span-12 md:col-span-4">
+          <p-datepicker name="registro.fechanacimiento" [(ngModel)]="registro.fechanacimiento" (ngModelChange)="calcularEdad()" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+            [yearRange]="(anioactual-10)+':'+(anioactual+20)" [disabled]="!editable" [dateFormat]="formatofecha" showButtonBar="true" required="{{tran !== 5}}"></p-datepicker>
+        </div>
+        <!--</div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">-->
+        <div class="col-span-12 md:col-span-2">
+          <label for="edad" [ngClass]="'f-outputlabel'">Edad</label>
+        </div>
+        <div class="col-span-12 md:col-span-4">
+          <input class="!w-full" type="text" pInputText id="edad" name="edad" [(ngModel)]="registro.edad" maxlength="100" required mayusculas />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+        <div class="col-span-12 md:col-span-2">
+          <label for="cedula" [ngClass]="'f-outputlabel'">Cédula</label>
+        </div>
+        <div class="col-span-12 md:col-span-4">
+          <input class="!w-full" type="text" pInputText id="cedula" name="cedula" [(ngModel)]="registro.pk" maxlength="100" required mayusculas />
+        </div>
+        <!--</div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">-->
+        <div class="col-span-12 md:col-span-2">
+          <label for="genero" [ngClass]="'f-outputlabel'">Género</label>
+        </div>
+        <div class="col-span-12 md:col-span-4">
+          <p-dropdown class="w-full" id="genero" name="genero" [options]="generos" [(ngModel)]="registro.genero" maxlength="100" optionLabel="label" optionValue="value"
+            placeholder="Seleccione género">
+          </p-dropdown>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+        <div class="col-span-12 md:col-span-2">
+          <label for="telefono" [ngClass]="'f-outputlabel'">Teléfono</label>
+        </div>
+        <div class="col-span-12 md:col-span-4">
+          <input class="!w-full" type="text" pInputText id="telefono" name="telefono" [(ngModel)]="registro.telefono" maxlength="100" required mayusculas />
+        </div>
+        <!--</div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">-->
+        <div class="col-span-12 md:col-span-2">
+          <label for="estadoCivil" [ngClass]="'f-outputlabel'">Estado civil</label>
+        </div>
+        <div class="col-span-12 md:col-span-4">
+
+          <p-select class="w-full" appendTo="body" id="estadoCivil" name="estadoCivil" [options]="estadosCiviles" [(ngModel)]="registro.estadocivil" optionLabel="label" optionValue="value"
+            [disabled]="!editable" placeholder="Seleccione estado civil">
+          </p-select>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+        <div class="col-span-12 md:col-span-2">
+          <label for="profesion" [ngClass]="'f-outputlabel'">Profesión</label>
+        </div>
+        <div class="col-span-12 md:col-span-4">
+          <p-select class="w-full" appendTo="body" id="profesion" name="profesion" [options]="lprofesion" [(ngModel)]="registro.profesion" optionLabel="label" optionValue="value"
+            [disabled]="!editable" [filter]="true" filterBy="label">
+          </p-select>
+
+        </div>
+
+      </div>
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+        <div class="col-span-12 md:col-span-2">
+          <label for="correo" [ngClass]="'f-outputlabel'">Correo</label>
+        </div>
+        <div class="col-span-12 md:col-span-4">
+          <input class="!w-full" type="text" pInputText id="correo" name="correo" [(ngModel)]="registro.correo" required />
+        </div>
+      </div>
+
+    </div>
+
+  </p-tabPanel>
+  <div class="f-acciones-footer">
+    <button type="button" class="w-full" pButton icon="pi pi-plus-circle" (click)="crearNuevo()" label="Nuevo" class="f-btn f-float-left p-button-warn"></button>
+  </div>
+
+</p-tabView>

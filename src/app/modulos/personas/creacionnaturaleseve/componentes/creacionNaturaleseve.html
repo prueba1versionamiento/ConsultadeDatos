@@ -1,0 +1,157 @@
+<div class="f-acciones-cabecera grid grid-cols-1">
+  <acciones-cabecera [componente]="componentehijo" [mostrarGrabar]="mostrarGrabar"></acciones-cabecera>
+</div>
+
+<form #formFiltros="ngForm" class="f-filtros grid grid-cols-12 col-span-12 gap-1 mb-1 border border-1">
+  <app-persona-natural #natural></app-persona-natural>
+  <div class="grid grid-cols-12 col-span-12 gap-1 mb-1">
+    <div class="col-span-12 md:col-span-2">
+      <label for="fpkcpersona" class="f-outputlabel required">Persona</label>
+    </div>
+    <div class="col-span-2 md:col-span-1">
+      <input class="!w-full" name="fpkcpersona" type="text" pInputText [(ngModel)]="mcampos.cpersona" required [readOnly]="true" />
+    </div>
+    <div class="col-span-9 md:col-span-4">
+      <input class="!w-full" type="text" pInputText name="fnpersona" [(ngModel)]="mcampos.npersona" [readOnly]="true" />
+    </div>
+    <div class="col-span-1 md:col-span-3">
+      <button pButton type="button" name="lovpersonas" (click)="mostrarLovPersonas()" icon="pi pi-directions" class="p-button-rounded" autofoco>
+      </button>
+    </div>
+  </div>
+
+  <app-lov-personas-eve (eventoCliente)="fijarLovPersonasSelec($event)"></app-lov-personas-eve>
+
+  <app-lov-regcivil (eventoLov)="fijarLovRegCivil($event)"></app-lov-regcivil>
+</form>
+
+<div class="f-contenedor-transaccion">
+  <form #formActivo="ngForm" autocomplete="off">
+
+    <acciones-editar [mostrarEditar]="true" [formAcciones]="formActivo" [componentes]="[componentehijo]" class="grid grid-cols-12 col-span-12 gap-1 mb-1"></acciones-editar>
+
+    <p-tabView>
+      <p-tabPanel header="Información general" [selected]="true">
+
+      </p-tabPanel>
+
+      <div class="grid grid-cols-12 col-span-6 gap-1 mb-1 md:col-span-6">
+        <div class="col-span-12 md:col-span-2">
+          <label for="primerNombre" [ngClass]="'f-outputlabel'">Primer Nombre</label>
+        </div>
+        <div class="col-span-12 md:col-span-4">
+          <input class="!w-full" type="text" pInputText id="primerNombre" name="primerNombre" [(ngModel)]="mcampos.primernombre" [disabled]="!editable" maxlength="100" required mayusculas />
+        </div>
+        <!--</div>
+
+      <div class="grid grid-cols-12 col-span-6 gap-1 mb-1 md:col-span-6">-->
+        <div class="col-span-12 md:col-span-2">
+          <label for="segundoNombre" [ngClass]="'f-outputlabel'">Segundo Nombre</label>
+        </div>
+        <div class="col-span-12 md:col-span-4">
+          <input class="!w-full" type="text" pInputText id="segundoNombre" name="segundoNombre" [(ngModel)]="mcampos.segundonombre" [disabled]="!editable" maxlength="100" required mayusculas />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+        <div class="col-span-12 md:col-span-2">
+          <label for="apellidoPaterno" [ngClass]="'f-outputlabel'">Apellido Paterno</label>
+        </div>
+        <div class="col-span-12 md:col-span-4">
+          <input class="!w-full" type="text" pInputText id="apellidoPaterno" name="apellidoPaterno" [(ngModel)]="mcampos.apellidopaterno" [disabled]="!editable" maxlength="100" required mayusculas />
+        </div>
+        <!--</div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">-->
+        <div class="col-span-12 md:col-span-2">
+          <label for="apellidoMaterno" [ngClass]="'f-outputlabel'">Apellido Materno</label>
+        </div>
+        <div class="col-span-12 md:col-span-4">
+          <input class="!w-full" type="text" pInputText id="apellidoMaterno" name="apellidoMaterno" [(ngModel)]="mcampos.apellidomaterno" [disabled]="!editable" maxlength="100" required mayusculas />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+
+        <div class="col-span-12 md:col-span-2">
+          <label for="fcadidenti" [ngClass]="tran !== 5 ? 'f-outputlabel required': 'f-outputlabel'">Fecha de nacimiento</label>
+        </div>
+        <div class="col-span-12 md:col-span-4">
+          <p-datepicker name="registro.fechanacimiento" [(ngModel)]="registro.fechanacimiento" (ngModelChange)="calcularEdad()" [showIcon]="true" [monthNavigator]="true" [yearNavigator]="true"
+            [yearRange]="(anioactual-10)+':'+(anioactual+20)" [disabled]="!editable" [dateFormat]="formatofecha" showButtonBar="true" required="{{tran !== 5}}"></p-datepicker>
+        </div>
+
+        <div class="col-span-12 md:col-span-2">
+          <label for="edad" [ngClass]="'f-outputlabel'">Edad</label>
+        </div>
+        <div class="col-span-12 md:col-span-4">
+          <input class="!w-full" type="text" pInputText id="edad" name="edad" [(ngModel)]="mcampos.edad" maxlength="100" [disabled]="!editable" required mayusculas />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+        <div class="col-span-12 md:col-span-2">
+          <label for="cedula" [ngClass]="'f-outputlabel'">Cédula</label>
+        </div>
+        <div class="col-span-12 md:col-span-4">
+          <input class="!w-full" type="text" pInputText id="cedula" name="cedula" [(ngModel)]="mcampos.pk" [disabled]="!editable" maxlength="100" required mayusculas />
+        </div>
+        <!--</div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">-->
+        <div class="col-span-12 md:col-span-2">
+          <label for="genero" [ngClass]="tran !== 5 ? 'f-outputlabel required': 'f-outputlabel'">Género</label>
+        </div>
+        <div class="col-span-12 md:col-span-4">
+          <p-select class="w-full" appendTo="body" id="genero" name="genero" [options]="natural.lgenero" [(ngModel)]="mcampos.genero" [disabled]="!editable" [filter]="true"
+            filterBy="label"></p-select>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+        <div class="col-span-12 md:col-span-2">
+          <label for="telefono" [ngClass]="'f-outputlabel'">Teléfono</label>
+        </div>
+        <div class="col-span-12 md:col-span-4">
+          <input class="!w-full" type="text" pInputText id="telefono" name="telefono" [(ngModel)]="mcampos.telefono" [disabled]="!editable" maxlength="100" required mayusculas />
+        </div>
+        <!--</div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">-->
+        <div class="col-span-12 md:col-span-2">
+          <label for="estadocivil" [ngClass]="tran !== 5 ? 'f-outputlabel required': 'f-outputlabel'">Estado civil</label>
+        </div>
+        <div class="col-span-12 md:col-span-4">
+          <p-dropdown class="w-full" id="estadoCivil" name="estadoCivil2" [options]="estadosCiviles" [(ngModel)]="registro.estadocivil" maxlength="100" optionLabel="label" optionValue="value"
+            placeholder="Seleccione estado civil">
+          </p-dropdown>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+        <div class="col-span-12 md:col-span-2">
+          <label for="correo" [ngClass]="'f-outputlabel'">Correo</label>
+        </div>
+        <div class="col-span-12 md:col-span-4">
+          <input class="!w-full" type="text" pInputText id="correo" name="correo" [(ngModel)]="mcampos.correo" [disabled]="!editable" required />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-12 col-span-12 gap-1 mb-1 md:col-span-6">
+        <div class="col-span-12 md:col-span-2">
+          <label for="profesion2" [ngClass]="'f-outputlabel'">Profesión:</label>
+        </div>
+        <div class="col-span-12 md:col-span-4">
+          <p-select class="w-full" appendTo="body" id="profesion2" name="profesion2" [options]="natural.lprofesion" [(ngModel)]="mcampos.profesion" [disabled]="!editable" [filter]="true"
+            filterBy="label"></p-select>
+        </div>
+      </div>
+
+    </p-tabView>
+
+  </form>
+</div>
+
+<valida-listas-negras (registroevent)="registrarVerificacionListasNegras($event)" [componente]="componentehijo"></valida-listas-negras>
+
+<p-confirmDialog styleClass="!w-[90%] md:!w-[40%]"></p-confirmDialog>
